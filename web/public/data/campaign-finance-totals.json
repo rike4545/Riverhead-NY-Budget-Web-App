@@ -3,7 +3,7 @@
   "label": "New York State Board of Elections, Campaign Finance Disclosure Reports Data (data.ny.gov)",
   "url": "https://data.ny.gov/Transparency/Campaign-Finance-Disclosure-Reports-Data-Beginning/e9ss-239a"
  },
- "fetchedOn": "2026-11-07",
+ "fetchedOn": "2026-11-30",
  "window": [
   2005,
   2026
@@ -13,18 +13,18 @@
    "filerIDs": [
     "506796"
    ],
-   "raised": 24093.04,
-   "directContributions": 24093.04,
+   "raised": 26273.04,
+   "directContributions": 26273.04,
    "transfersIn": 0,
    "internalTransfers": 0,
    "inKind": 0,
    "refunds": 1000.0,
-   "lastContribution": "2026-10-19",
+   "lastContribution": "2026-11-14",
    "loansReceived": 5600.0,
    "owed": 5600.0,
-   "owedReport": "2026 11-Day Pre-General",
-   "cycleRaised": 11139.3,
-   "cycleItems": 74
+   "owedReport": "2026 27-Day Post-General",
+   "cycleRaised": 13319.3,
+   "cycleItems": 82
   },
   "Kenneth Rothwell": {
    "filerIDs": [
