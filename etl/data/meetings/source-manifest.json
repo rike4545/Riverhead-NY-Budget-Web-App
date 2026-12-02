@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-01T02:59:18Z",
+  "generatedAt": "2026-12-02T11:10:10Z",
   "meetings": {
     "2025-01-07": {
       "eventId": 1314,
@@ -1885,17 +1885,17 @@
       "eventId": 6445,
       "eventName": "Town Board Meeting",
       "minutesPending": true,
-      "sourceVersionAt": "2026-12-01T02:59:18Z",
+      "sourceVersionAt": "2026-12-02T11:10:10Z",
       "startDateTime": "2026-12-01T14:00:00Z",
       "votePacket": {
-        "bytes": 20680978,
-        "changedAt": "2026-12-01T02:59:18Z",
+        "bytes": 20682788,
+        "changedAt": "2026-12-02T11:10:10Z",
         "current": true,
-        "fileId": 12645,
+        "fileId": 12648,
         "hasVoteBlocks": true,
         "name": "Agenda Packet",
-        "pages": 161,
-        "portalUrl": "https://riverheadny.portal.civicclerk.com/event/6445/files/agenda/12645",
+        "pages": 162,
+        "portalUrl": "https://riverheadny.portal.civicclerk.com/event/6445/files/agenda/12648",
         "resolutionNumbers": [
           "2012-2015",
           "2023-315",
@@ -1949,10 +1949,16 @@
           "2026-907",
           "2026-960"
         ],
-        "revisionCount": 0,
-        "revisions": [],
-        "sha256": "f48db472654cb6d5a73a1d8207e4ab03098e9651106ee6db95d5d2a2860f25b3",
-        "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=12645,plainText=false)",
+        "revisionCount": 1,
+        "revisions": [
+          {
+            "archivedTextPath": "etl/data/meetings/revisions/2026-12-01/vote-packet-f48db472654cb6d5.txt",
+            "sha256": "f48db472654cb6d5a73a1d8207e4ab03098e9651106ee6db95d5d2a2860f25b3",
+            "supersededAt": "2026-12-02T11:10:10Z"
+          }
+        ],
+        "sha256": "22be02e6ca9d324ad46477053f88a540f90971ea20ca214324c24513d469db4f",
+        "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=12648,plainText=false)",
         "textPath": "etl/data/meetings/2026-12-01-vote-packet.txt",
         "type": "Agenda Packet",
         "voteBlockCount": 40
