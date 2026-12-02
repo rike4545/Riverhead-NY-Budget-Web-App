@@ -101,8 +101,7 @@ at a moving tag such as `@v1`.
 ## unslop-anything
 
 `.claude/skills/unslop-anything/` is erkamyaman/unslop-anything (MIT License,
-Erkam Yaman), copied unchanged from commit 476314f (release v3.4.0, December
-2, 2026), with its `LICENSE` and a `SOURCE.md`. Reviewed December 2, 2026: no
+Erkam Yaman), copied unchanged from commit 476314f (release v3.4.0), with its `LICENSE` and a `SOURCE.md`. Reviewed December 1, 2026: no
 hooks and nothing that runs on its own; its detector
 (`scripts/detect.js`) is plain Node using only `fs` and `path`, with no
 network calls or child processes. Its own test suite passed (461 tests, 2
