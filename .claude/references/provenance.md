@@ -97,3 +97,15 @@ prompt, no @claude mentions), with the tool list in the workflow's
 `workflow_run` triggers. To update it, read the newer release's action.yml and
 docs/security.md, then change the pinned commit and this entry; never point it
 at a moving tag such as `@v1`.
+
+## unslop-anything
+
+`.claude/skills/unslop-anything/` is erkamyaman/unslop-anything (MIT License,
+Erkam Yaman), copied unchanged from commit 476314f (release v3.4.0), with its `LICENSE` and a `SOURCE.md`. Reviewed December 1, 2026: no
+hooks and nothing that runs on its own; its detector
+(`scripts/detect.js`) is plain Node using only `fs` and `path`, with no
+network calls or child processes. Its own test suite passed (461 tests, 2
+skipped). It reviews and fixes generic, AI-looking UI with `/unslop-anything`.
+Where its advice conflicts with `DESIGN.md` or CLAUDE.md, those win. To update
+it, copy `skills/unslop-anything/` from a newer commit over the folder and
+record that commit here.

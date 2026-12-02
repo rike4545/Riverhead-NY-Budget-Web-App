@@ -159,8 +159,10 @@ agents in affaan-m/ECC (MIT License).
 incremental work, TDD, debugging, review, security, performance,
 documentation), plus `verification-before-completion`,
 `receiving-code-review`, `writing-for-agents` (use it when editing this file,
-a skill or an agent) and `handoff` (`/handoff` writes a summary a fresh
-session can pick up). Check resident-facing copy against
+a skill or an agent), `handoff` (`/handoff` writes a summary a fresh
+session can pick up) and `unslop-anything` (erkamyaman/unslop-anything at
+commit 476314f: `/unslop-anything review` finds generic, AI-looking UI;
+`DESIGN.md` wins where they disagree). Check resident-facing copy against
 `.claude/references/copy-tells.md` and `ux-writing.md`.
 Where each came from, its commit and its licence are in
 `.claude/references/provenance.md`; read it before adding, updating or
