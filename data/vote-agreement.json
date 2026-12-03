@@ -1,8 +1,8 @@
 {
  "from": "2025-01-07",
- "to": "2026-11-17",
- "meetings": 50,
- "resolutions": 2061,
+ "to": "2026-12-01",
+ "meetings": 51,
+ "resolutions": 2101,
  "members": [
   {
    "last": "Hubbard",
@@ -20,11 +20,11 @@
    "last": "Kern",
    "name": "Robert Kern",
    "first": "2025-01-07",
-   "last_meeting": "2026-11-17",
+   "last_meeting": "2026-12-01",
    "votes": {
-    "aye": 2019,
+    "aye": 2058,
     "nay": 12,
-    "abstain": 1,
+    "abstain": 2,
     "absent": 1
    }
   },
@@ -32,11 +32,11 @@
    "last": "Merrifield",
    "name": "Denise Merrifield",
    "first": "2025-01-07",
-   "last_meeting": "2026-11-17",
+   "last_meeting": "2026-12-01",
    "votes": {
-    "aye": 2049,
+    "aye": 2088,
     "nay": 9,
-    "abstain": 3,
+    "abstain": 4,
     "absent": 0
    }
   },
@@ -44,9 +44,9 @@
    "last": "Rothwell",
    "name": "Kenneth Rothwell",
    "first": "2025-01-07",
-   "last_meeting": "2026-11-17",
+   "last_meeting": "2026-12-01",
    "votes": {
-    "aye": 2016,
+    "aye": 2056,
     "nay": 4,
     "abstain": 4,
     "absent": 2
@@ -56,9 +56,9 @@
    "last": "Waski",
    "name": "Joann Waski",
    "first": "2025-01-07",
-   "last_meeting": "2026-11-17",
+   "last_meeting": "2026-12-01",
    "votes": {
-    "aye": 2059,
+    "aye": 2099,
     "nay": 2,
     "abstain": 0,
     "absent": 0
@@ -68,9 +68,9 @@
    "last": "Halpin",
    "name": "Jerry Halpin",
    "first": "2026-01-06",
-   "last_meeting": "2026-11-17",
+   "last_meeting": "2026-12-01",
    "votes": {
-    "aye": 1013,
+    "aye": 1053,
     "nay": 5,
     "abstain": 7,
     "absent": 0
@@ -81,26 +81,26 @@
   {
    "a": "Halpin",
    "b": "Kern",
-   "both": 19,
-   "same": 7
+   "both": 21,
+   "same": 8
   },
   {
    "a": "Halpin",
    "b": "Merrifield",
-   "both": 19,
-   "same": 6
+   "both": 21,
+   "same": 7
   },
   {
    "a": "Halpin",
    "b": "Rothwell",
-   "both": 19,
-   "same": 3
+   "both": 21,
+   "same": 5
   },
   {
    "a": "Halpin",
    "b": "Waski",
-   "both": 19,
-   "same": 7
+   "both": 21,
+   "same": 9
   },
   {
    "a": "Hubbard",
@@ -129,38 +129,38 @@
   {
    "a": "Kern",
    "b": "Merrifield",
-   "both": 39,
+   "both": 41,
    "same": 16
   },
   {
    "a": "Kern",
    "b": "Rothwell",
-   "both": 39,
-   "same": 24
+   "both": 41,
+   "same": 25
   },
   {
    "a": "Kern",
    "b": "Waski",
-   "both": 39,
-   "same": 26
+   "both": 41,
+   "same": 27
   },
   {
    "a": "Merrifield",
    "b": "Rothwell",
-   "both": 39,
-   "same": 21
+   "both": 41,
+   "same": 22
   },
   {
    "a": "Merrifield",
    "b": "Waski",
-   "both": 39,
-   "same": 27
+   "both": 41,
+   "same": 28
   },
   {
    "a": "Rothwell",
    "b": "Waski",
-   "both": 39,
-   "same": 33
+   "both": 41,
+   "same": 35
   }
  ],
  "contested": [
@@ -707,6 +707,34 @@
     "Rothwell": "aye",
     "Kern": "aye",
     "Merrifield": "aye",
+    "Waski": "aye"
+   }
+  },
+  {
+   "date": "2026-12-01",
+   "number": "2026-1047",
+   "title": "Ratifies the Resignation of a Deputy Town Attorney",
+   "result": "ADOPTED [4 - 1]",
+   "adopted": true,
+   "votes": {
+    "Halpin": "aye",
+    "Rothwell": "aye",
+    "Kern": "abstain",
+    "Merrifield": "aye",
+    "Waski": "aye"
+   }
+  },
+  {
+   "date": "2026-12-01",
+   "number": "2026-1062",
+   "title": "Amends Terms and Conditions of Employment for Department Heads and Other Management or Non-Union Personnel (Health Insurance Buybacks)",
+   "result": "ADOPTED [4 - 0]",
+   "adopted": true,
+   "votes": {
+    "Halpin": "aye",
+    "Rothwell": "aye",
+    "Kern": "aye",
+    "Merrifield": "abstain",
     "Waski": "aye"
    }
   }
