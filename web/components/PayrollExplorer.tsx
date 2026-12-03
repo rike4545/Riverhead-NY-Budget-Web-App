@@ -184,7 +184,7 @@ export default function PayrollExplorer({ link }: { link?: PayrollLink }) {
         <input
           value={q}
           onChange={(e) => { setQ(e.target.value); setLimit(100) }}
-          placeholder="Search name, title, department, or file #…"
+          aria-label="Search payroll" placeholder="Search name, title, department, or file #…"
           style={{ flex: 1, minWidth: 220, padding: '10px 13px', border: '1px solid var(--rbl-border-strong)', borderRadius: 9, fontSize: 15 }}
         />
       </section>
@@ -261,7 +261,17 @@ export default function PayrollExplorer({ link }: { link?: PayrollLink }) {
                       <td style={{ ...td, textAlign: 'right', color: r.overtime > 0 ? 'var(--rbl-warn)' : 'var(--rbl-text-muted)', fontWeight: r.overtime > 0 ? 700 : 400 }}>{usd(r.overtime)}</td>
                       <td style={{ ...td, textAlign: 'right', color: r.other > 0 ? '#0369a1' : 'var(--rbl-text-muted)', fontWeight: r.other > 0 ? 700 : 400 }}>{usd(r.other)}</td>
                       <td style={{ ...td, textAlign: 'right', fontWeight: 800 }}>{usd(r.gross)}</td>
-                      <td style={{ ...td, textAlign: 'center', color: 'var(--rbl-accent)', fontWeight: 800 }}>{open ? '▾' : '▸'}</td>
+                      <td style={{ ...td, textAlign: 'center' }}>
+                        <button
+                          type="button"
+                          onClick={(e) => { e.stopPropagation(); setExpanded(open ? null : key) }}
+                          aria-expanded={open}
+                          aria-label={`${open ? 'Hide' : 'Show'} pay details for ${r.name}`}
+                          style={{ minWidth: 32, minHeight: 32, border: 0, background: 'transparent', color: 'var(--rbl-accent)', fontWeight: 800, cursor: 'pointer' }}
+                        >
+                          <span aria-hidden="true">{open ? '▾' : '▸'}</span>
+                        </button>
+                      </td>
                     </tr>
                     {open && (
                       <tr style={{ borderBottom: '1px solid var(--rbl-border-subtle)', background: 'var(--rbl-surface-2)' }}>

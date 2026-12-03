@@ -58,7 +58,7 @@ function TranscriptViewer({ path, video }: { path: string; video?: string }) {
         {mediaSources.ours.note} This one: Whisper {data.model}, {Math.round(data.durationSec / 60)} minutes of the
         Town&apos;s recording. Click a time to open the video there.
       </p>
-      <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Find a word in the transcript…"
+      <input value={q} onChange={(e) => setQ(e.target.value)} aria-label="Search the transcript" placeholder="Find a word in the transcript…"
         style={{ width: '100%', boxSizing: 'border-box', padding: '8px 11px', border: '1px solid var(--rbl-border-strong)', borderRadius: 9, fontSize: 14, marginBottom: 8 }} />
       <div style={{ maxHeight: 420, overflowY: 'auto', fontSize: 13.5, lineHeight: 1.55 }}>
         {rows.map(([start, , text], i) => (

@@ -37,7 +37,7 @@ export default function BuyoutEligible({ employees }: { employees: EligibleEmplo
             }}>{p === 'all' ? `All (${employees.length})` : p === 'CSEA' ? `CSEA (${counts.CSEA})` : `Police (${counts.Police})`}</button>
           ))}
         </div>
-        <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search a name or title…"
+        <input value={q} onChange={(e) => setQ(e.target.value)} aria-label="Search eligible employees" placeholder="Search a name or title…"
           style={{ flex: 1, minWidth: 200, padding: '10px 13px', border: '1px solid var(--rbl-border-strong)', borderRadius: 9, fontSize: 15 }} />
       </section>
 

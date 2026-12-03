@@ -1,15 +1,22 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { lookup } from '../lib/glossary'
 
 // An inline term with a plain-English definition. Tap or click to open a small
-// popover; tap anywhere else to close. Works on touch and desktop.
+// popover; tap anywhere else, or press Escape, to close. Works on touch and desktop.
 //
 // Inside a link, pass `plain`: HTML allows no button inside an <a>, so the term
 // is drawn the same way but as text, with the definition as its tooltip.
 export default function Term({ id, children, plain }: { id: string; children?: React.ReactNode; plain?: boolean }) {
   const [open, setOpen] = useState(false)
+  // Escape closes the popover, so keyboard users aren't left with it open.
+  useEffect(() => {
+    if (!open) return
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpen(false) }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [open])
   const entry = lookup(id)
   if (!entry) return <>{children ?? id}</>
   const label = children ?? entry.term

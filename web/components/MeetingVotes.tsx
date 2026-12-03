@@ -161,7 +161,7 @@ export default function MeetingVotes() {
                 </button>
               ))}
             </div>
-            <input value={q} onChange={(e) => { const value = e.target.value; setQ(value); syncUrl(slug, value) }} placeholder="Search resolutions by number or topic…" style={{ flex: '1 1 240px', minWidth: 0, padding: '10px 13px', border: '1px solid var(--rbl-border-strong)', borderRadius: 9, fontSize: 15 }} />
+            <input value={q} onChange={(e) => { const value = e.target.value; setQ(value); syncUrl(slug, value) }} aria-label="Search resolutions" placeholder="Search resolutions by number or topic…" style={{ flex: '1 1 240px', minWidth: 0, padding: '10px 13px', border: '1px solid var(--rbl-border-strong)', borderRadius: 9, fontSize: 15 }} />
           </section>
 
           <section style={{ display: 'grid', gap: 10 }}>
