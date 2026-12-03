@@ -1,11 +1,11 @@
 {
- "generatedAt": "2026-12-02T11:17:06Z",
- "generatedAtDisplay": "December 2, 2026",
- "dataVersion": "8b8c327d2f9d74e6",
+ "generatedAt": "2026-12-03T15:24:56Z",
+ "generatedAtDisplay": "December 3, 2026",
+ "dataVersion": "f7a319158d7aea2a",
  "datasets": {
-  "meetings": 53,
-  "votes": 2233,
-  "latestMeeting": "November 17, 2026",
+  "meetings": 54,
+  "votes": 2273,
+  "latestMeeting": "December 1, 2026",
   "budgetLineItems": 1009,
   "payrollYears": [
    2018,
@@ -17,7 +17,7 @@
    2024,
    2025
   ],
-  "searchEntries": 17591
+  "searchEntries": 17631
  },
  "datasetDetails": {
   "budget": {
@@ -36,18 +36,18 @@
   },
   "meetings": {
    "label": "Town Board minutes and votes",
-   "asOf": "November 17, 2026",
+   "asOf": "December 1, 2026",
    "status": "official",
    "cadence": "Checked weekly as the Town publishes minutes; meetings are not held every week",
-   "records": 2233,
+   "records": 2273,
    "freshness": "current",
-   "freshnessNote": "Source date is 15 days old, inside the expected window.",
+   "freshnessNote": "Source date is 2 days old, inside the expected window.",
    "freshnessPolicy": {
     "mode": "date",
     "currentDays": 28,
     "staleDays": 56
    },
-   "sourceDate": "2026-11-17"
+   "sourceDate": "2026-12-01"
   },
   "payroll": {
    "label": "Actual payroll",
@@ -79,7 +79,7 @@
   },
   "projection": {
    "label": "2027 projection model",
-   "asOf": "December 2, 2026",
+   "asOf": "December 3, 2026",
    "status": "projected",
    "cadence": "Regenerated with the ETL pipeline",
    "records": null,
@@ -90,14 +90,14 @@
     "currentDays": 7,
     "staleDays": 14
    },
-   "sourceDate": "2026-12-02"
+   "sourceDate": "2026-12-03"
   },
   "search": {
    "label": "Unified search index",
-   "asOf": "December 2, 2026",
+   "asOf": "December 3, 2026",
    "status": "calculated",
    "cadence": "Regenerated with source datasets",
-   "records": 17591,
+   "records": 17631,
    "freshness": "current",
    "freshnessNote": "Source date is 0 days old, inside the expected window.",
    "freshnessPolicy": {
@@ -105,9 +105,9 @@
     "currentDays": 7,
     "staleDays": 14
    },
-   "sourceDate": "2026-12-02",
+   "sourceDate": "2026-12-03",
    "format": "sharded",
-   "bytes": 5997544
+   "bytes": 6006358
   }
  }
 }
