@@ -110,7 +110,7 @@ export default function DownloadsPage() {
   return (
     <PageShell
       title="Data Downloads"
-      subtitle="Every dataset on this site, free to download as CSV (for spreadsheets) or JSON (for developers). All figures trace back to official Town documents."
+      subtitle="Every dataset on this site, ready to download as CSV (for spreadsheets) or JSON (for developers). All figures trace back to official Town documents."
     >
       <PlainCallout
         tips={[
