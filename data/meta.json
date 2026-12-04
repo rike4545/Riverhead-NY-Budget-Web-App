@@ -1,6 +1,6 @@
 {
- "generatedAt": "2026-12-03T15:31:23Z",
- "generatedAtDisplay": "December 3, 2026",
+ "generatedAt": "2026-12-04T01:39:05Z",
+ "generatedAtDisplay": "December 4, 2026",
  "dataVersion": "f7a319158d7aea2a",
  "datasets": {
   "meetings": 54,
@@ -41,7 +41,7 @@
    "cadence": "Checked weekly as the Town publishes minutes; meetings are not held every week",
    "records": 2273,
    "freshness": "current",
-   "freshnessNote": "Source date is 2 days old, inside the expected window.",
+   "freshnessNote": "Source date is 3 days old, inside the expected window.",
    "freshnessPolicy": {
     "mode": "date",
     "currentDays": 28,
@@ -79,7 +79,7 @@
   },
   "projection": {
    "label": "2027 projection model",
-   "asOf": "December 3, 2026",
+   "asOf": "December 4, 2026",
    "status": "projected",
    "cadence": "Regenerated with the ETL pipeline",
    "records": null,
@@ -90,11 +90,11 @@
     "currentDays": 7,
     "staleDays": 14
    },
-   "sourceDate": "2026-12-03"
+   "sourceDate": "2026-12-04"
   },
   "search": {
    "label": "Unified search index",
-   "asOf": "December 3, 2026",
+   "asOf": "December 4, 2026",
    "status": "calculated",
    "cadence": "Regenerated with source datasets",
    "records": 17631,
@@ -105,7 +105,7 @@
     "currentDays": 7,
     "staleDays": 14
    },
-   "sourceDate": "2026-12-03",
+   "sourceDate": "2026-12-04",
    "format": "sharded",
    "bytes": 6006358
   }
