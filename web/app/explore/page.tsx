@@ -127,7 +127,7 @@ const stops: Stop[] = [
   },
   {
     n: 13, kicker: 'Go deeper', title: 'Search it, or take the raw data', accent: 'var(--rbl-series-teal)',
-    body: <>Every number here traces back to an official document. One search box covers budget line items, payroll, salaries, votes, and thousands of pages of source PDFs — and every dataset is free to download as a spreadsheet or JSON. Nothing here is a black box.</>,
+    body: <>Every number here traces back to an official document. One search box covers budget line items, payroll, salaries, votes, and thousands of pages of source PDFs — and every dataset can be downloaded as a spreadsheet or JSON. Nothing here is a black box.</>,
     href: `${base}/downloads/`, cta: 'Download the data',
   },
 ]
