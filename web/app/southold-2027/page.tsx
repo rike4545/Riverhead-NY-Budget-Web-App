@@ -68,7 +68,7 @@ export default function SoutholdComparisonPage() {
       <ProposalLineStageNotice basis="tentative" />
       <PlainCallout
         tips={[
-          { label: 'Two proposals', text: 'both are Tentative budgets, each Supervisor’s proposal. Each Town Board can change its own before it adopts a budget by November 20.' },
+          { label: 'Two Tentatives', text: 'both are the Supervisors’ September proposals. Riverhead’s Town Board amended its Tentative and adopted the 2027 budget on November 17, 2026 (Resolution 2026-995, 5–0); this site has not read Southold’s adopted budget.' },
           { label: 'Savings', text: '“appropriated fund balance”, which Southold’s Summary calls “unexpended balance”: money left from earlier years that a budget counts as income.' },
           { label: 'Read from a scan', text: 'Southold’s copy has no text layer, so its figures were read from the page images and checked by adding up its own tables.' },
         ]}
@@ -338,8 +338,9 @@ export default function SoutholdComparisonPage() {
                 Their changes can: {pct(ts.rates.total.pct, 2)} and {pct(rh.main.ratePct, 2)}.
               </Li>
               <Li>
-                <strong>Stage.</strong> Both are proposals. {SOUTHOLD_NEWS.outlet} reports Southold’s public hearings on November 4. Either Town
-                Board may change its budget before it adopts one.
+                <strong>Stage.</strong> Both figures are the Tentatives. {SOUTHOLD_NEWS.outlet} reported Southold’s public hearings on November 4. Riverhead
+                adopted its 2027 budget on November 17, 2026 with the Board’s amendments; see{' '}
+                <a href={`${base}/what-changed/`} style={{ color: 'var(--rbl-link)', fontWeight: 700 }}>what changed</a>. Southold’s adopted budget is not in this site’s records.
               </Li>
             </ul>
           </Section>

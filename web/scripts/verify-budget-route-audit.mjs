@@ -8,7 +8,7 @@ import { resolve } from 'node:path'
 
 const root = resolve(process.cwd())
 const routeContracts = [
-  { route: 'app/analytics/page.tsx', tier: 'indirect', deps: ['all-funds', 'financial-data'], why: 'Cross-topic operating-fund and fund-balance summaries.' },
+  { route: 'app/analytics/page.tsx', tier: 'stage-sensitive', deps: ['budget-stages', 'financial-data'], why: 'Its headline totals are the newest Adopted budget’s Summary page and must say which year.' },
   { route: 'app/explore/page.tsx', tier: 'indirect', deps: ['programs', 'all-funds', 'tentative-2027', 'debt-profile'], why: 'Combines program costs, payroll, debt and budget forecasts.' },
   { route: 'app/annual-report/page.tsx', tier: 'historical-plus-current', deps: ['afr', 'audits', 'general-fund'], why: 'Audited historical results must remain distinct from current budget claims.' },
   { route: 'app/credit-rating/page.tsx', tier: 'indirect', deps: ['debt-profile', 'reserve-policy'], why: 'Debt and reserve ratios may use appropriation denominators.' },
@@ -35,7 +35,7 @@ const routeContracts = [
   { route: 'app/fund-balance-draws/page.tsx', tier: 'historical-plus-current', deps: ['fund-balance-draws'], why: 'Committed/drawn amounts must not be treated as the current unassigned balance.' },
   { route: 'app/reserves/page.tsx', tier: 'indirect', deps: ['reserve-availability', 'reserve-policy'], why: 'Reserve percentages and policy comparisons may change with appropriation totals.' },
   { route: 'app/predict-2027/page.tsx', tier: 'stage-sensitive', deps: ['predict-2027-update'], why: 'Keep the original forecast, revised proposal-stage estimate and eventual adopted result separate.' },
-  { route: 'app/taxpayer-impact/page.tsx', tier: 'historical', deps: ['all-funds', 'financial-data'], why: 'This page explicitly allocates the adopted 2026 Town operating levy; preserve its year label rather than forcing a 2027 proposal dependency.' },
+  { route: 'app/taxpayer-impact/page.tsx', tier: 'stage-sensitive', deps: ['all-funds', 'budget-stages'], why: 'Allocates the newest Adopted budget’s levy by fund and labels its year; it must never read a Tentative or Preliminary.' },
   { route: 'app/tax-bill/page.tsx', tier: 'stage-sensitive', deps: ['tax-bill'], why: 'The calculator must state which published Town-wide rate it uses.' },
   { route: 'app/zero-percent-2027/page.tsx', tier: 'stage-sensitive', deps: ['zero-percent-2027'], why: 'A zero-levy scenario must be recalculated against the current proposal, not treated as official.' },
   { route: 'app/spending-reduction-2027/page.tsx', tier: 'stage-sensitive', deps: ['spending-reduction-2027', 'ProposalLineStageNotice'], why: 'Savings estimates must be distinguished from official budget reductions and amendments.' },
