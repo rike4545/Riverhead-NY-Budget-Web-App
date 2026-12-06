@@ -342611,7 +342611,7 @@
       "category": "tentative_budget",
       "page": 60,
       "line_number": 19,
-      "raw_text": "A01\u20101240\u2010110\u201000000\u20101 Civil\u00a0Penalties\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0 10,000.00\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0 10,000.00 10,000.00",
+      "raw_text": "A01\u20101240\u2010110\u201000000\u20101 Civil\u00a0Penalties\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0 10,000.00\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0 \u00a0 10,000.00 10,000.00",
       "account_code_candidate": null,
       "amounts": [
         "10,000.00",
@@ -342649,7 +342649,7 @@
       "category": "tentative_budget",
       "page": 60,
       "line_number": 25,
-      "raw_text": "A01\u20101255\u2010125\u201000000\u20101 Marriage\u00a0Certs\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0 5,000.00\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0 4,000.00 4,000.00",
+      "raw_text": "A01\u20101255\u2010125\u201000000\u20101 Marriage\u00a0Certs\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0 5,000.00\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0 \u00a0 4,000.00 4,000.00",
       "account_code_candidate": null,
       "amounts": [
         "5,000.00",
@@ -342687,7 +342687,7 @@
       "category": "tentative_budget",
       "page": 60,
       "line_number": 27,
-      "raw_text": "A01\u20101255\u2010127\u201000000\u20101 Marriage\u00a0License\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0 4,000.00\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0 4,500.00 4,500.00",
+      "raw_text": "A01\u20101255\u2010127\u201000000\u20101 Marriage\u00a0License\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0 4,000.00\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0 \u00a0 4,500.00 4,500.00",
       "account_code_candidate": null,
       "amounts": [
         "4,000.00",
@@ -342744,7 +342744,7 @@
       "category": "tentative_budget",
       "page": 60,
       "line_number": 33,
-      "raw_text": "A01\u20101520\u2010151\u201000000\u2010J Gifts\u00a0&\u00a0Donations\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0 2,000.00\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0 2,500.00 2,500.00",
+      "raw_text": "A01\u20101520\u2010151\u201000000\u2010J Gifts\u00a0&\u00a0Donations\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0 2,000.00\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0 \u00a0 2,500.00 2,500.00",
       "account_code_candidate": null,
       "amounts": [
         "2,000.00",
@@ -342782,7 +342782,7 @@
       "category": "tentative_budget",
       "page": 60,
       "line_number": 35,
-      "raw_text": "A01\u20101520\u2010153\u201000000\u20103 Police\u00a0Accident\u00a0Report\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0 2,500.00\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0 2,000.00 2,000.00",
+      "raw_text": "A01\u20101520\u2010153\u201000000\u20103 Police\u00a0Accident\u00a0Report\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0 2,500.00\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0 \u00a0 2,000.00 2,000.00",
       "account_code_candidate": null,
       "amounts": [
         "2,500.00",
@@ -342820,7 +342820,7 @@
       "category": "tentative_budget",
       "page": 60,
       "line_number": 37,
-      "raw_text": "A01\u20101550\u2010160\u201000000\u20103 Other\u00a0Dog\u00a0Fees\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0 8,000.00\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0 12,000.00 12,000.00",
+      "raw_text": "A01\u20101550\u2010160\u201000000\u20103 Other\u00a0Dog\u00a0Fees\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0 8,000.00\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0 \u00a0 12,000.00 12,000.00",
       "account_code_candidate": null,
       "amounts": [
         "8,000.00",
@@ -342877,7 +342877,7 @@
       "category": "tentative_budget",
       "page": 60,
       "line_number": 41,
-      "raw_text": "A01\u20101560\u2010172\u201000000\u20103 Bldg\u00a0Dept\u00a0Title\u00a0Research\u00a0Fees\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0 45,000.00\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0 47,500.00 47,500.00",
+      "raw_text": "A01\u20101560\u2010172\u201000000\u20103 Bldg\u00a0Dept\u00a0Title\u00a0Research\u00a0Fees\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0 45,000.00\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0 \u00a0 47,500.00 47,500.00",
       "account_code_candidate": null,
       "amounts": [
         "45,000.00",
@@ -342915,7 +342915,7 @@
       "category": "tentative_budget",
       "page": 60,
       "line_number": 43,
-      "raw_text": "A01\u20101560\u2010174\u201000000\u20103 Excavation\u00a0Fees\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0 12,000.00\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0 10,000.00 10,000.00",
+      "raw_text": "A01\u20101560\u2010174\u201000000\u20103 Excavation\u00a0Fees\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0 12,000.00\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0 \u00a0 10,000.00 10,000.00",
       "account_code_candidate": null,
       "amounts": [
         "12,000.00",
@@ -342991,7 +342991,7 @@
       "category": "tentative_budget",
       "page": 60,
       "line_number": 47,
-      "raw_text": "A01\u20101560\u2010180\u201000000\u20103 Mortgage\u00a0in\u00a0Default\u00a0Registration\u00a0Fee\u00a0\u00a0\u00a0\u00a0 35,000.00\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0 35,000.00 35,000.00",
+      "raw_text": "A01\u20101560\u2010180\u201000000\u20103 Mortgage\u00a0in\u00a0Default\u00a0Registration\u00a0Fee\u00a0\u00a0\u00a0\u00a0 35,000.00\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0 \u00a0 35,000.00 35,000.00",
       "account_code_candidate": null,
       "amounts": [
         "35,000.00",
@@ -343029,7 +343029,7 @@
       "category": "tentative_budget",
       "page": 60,
       "line_number": 49,
-      "raw_text": "A01\u20101589\u2010191\u201000000\u20103 Reimbursement\u00a0Public\u00a0Safety\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0 75,000.00\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0 80,000.00 80,000.00",
+      "raw_text": "A01\u20101589\u2010191\u201000000\u20103 Reimbursement\u00a0Public\u00a0Safety\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0 75,000.00\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0 \u00a0 80,000.00 80,000.00",
       "account_code_candidate": null,
       "amounts": [
         "75,000.00",
@@ -343085,7 +343085,7 @@
       "category": "tentative_budget",
       "page": 60,
       "line_number": 53,
-      "raw_text": "A01\u20101603\u2010197\u201000000\u20104 Death\u00a0Certificate\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0 35,000.00\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0 42,000.00 42,000.00",
+      "raw_text": "A01\u20101603\u2010197\u201000000\u20104 Death\u00a0Certificate\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0 35,000.00\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0 \u00a0 42,000.00 42,000.00",
       "account_code_candidate": null,
       "amounts": [
         "35,000.00",
@@ -343123,7 +343123,7 @@
       "category": "tentative_budget",
       "page": 60,
       "line_number": 55,
-      "raw_text": "A01\u20101972\u2010201\u201000000\u20106 SNAP\u00a0Donations\u00a0(Meals\u00a0on\u00a0Wheels)\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0 15,000.00\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0 20,000.00 20,000.00",
+      "raw_text": "A01\u20101972\u2010201\u201000000\u20106 SNAP\u00a0Donations\u00a0(Meals\u00a0on\u00a0Wheels)\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0 15,000.00\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0 \u00a0 20,000.00 20,000.00",
       "account_code_candidate": null,
       "amounts": [
         "15,000.00",
@@ -343364,7 +343364,7 @@
       "category": "tentative_budget",
       "page": 61,
       "line_number": 20,
-      "raw_text": "A01\u20102115\u2010282\u201000000\u20108 Subdivision\u00a0Fees\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0 5,000.00\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0 5,000.00 5,000.00",
+      "raw_text": "A01\u20102115\u2010282\u201000000\u20108 Subdivision\u00a0Fees\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0 5,000.00\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0 \u00a0 5,000.00 5,000.00",
       "account_code_candidate": null,
       "amounts": [
         "5,000.00",
@@ -343401,7 +343401,7 @@
       "category": "tentative_budget",
       "page": 61,
       "line_number": 26,
-      "raw_text": "A01\u20102401\u2010000\u201000000\u2010G Interest\u00a0and\u00a0Earnings\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0 10,000.00\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0 50,000.00 50,000.00",
+      "raw_text": "A01\u20102401\u2010000\u201000000\u2010G Interest\u00a0and\u00a0Earnings\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0 10,000.00\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0 \u00a0 50,000.00 50,000.00",
       "account_code_candidate": null,
       "amounts": [
         "10,000.00",
@@ -343420,7 +343420,7 @@
       "category": "tentative_budget",
       "page": 61,
       "line_number": 28,
-      "raw_text": "A01\u20102410\u2010351\u201000000\u20101 Floating\u00a0Dock\u00a0License\u00a0Fee\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0 2,000.00\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0 500.00 500.00",
+      "raw_text": "A01\u20102410\u2010351\u201000000\u20101 Floating\u00a0Dock\u00a0License\u00a0Fee\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0 2,000.00\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0 \u00a0 500.00 500.00",
       "account_code_candidate": null,
       "amounts": [
         "2,000.00"
@@ -343456,7 +343456,7 @@
       "category": "tentative_budget",
       "page": 61,
       "line_number": 30,
-      "raw_text": "A01\u20102410\u2010353\u201000000\u20107 Rental\u00a0Income\u00a0\u2010\u00a0Senior\u00a0Facility\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0 2,000.00\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0 1,000.00 1,000.00",
+      "raw_text": "A01\u20102410\u2010353\u201000000\u20107 Rental\u00a0Income\u00a0\u2010\u00a0Senior\u00a0Facility\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0 2,000.00\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0 \u00a0 1,000.00 1,000.00",
       "account_code_candidate": null,
       "amounts": [
         "2,000.00",
@@ -343494,7 +343494,7 @@
       "category": "tentative_budget",
       "page": 61,
       "line_number": 32,
-      "raw_text": "A01\u20102410\u2010355\u201000000\u20101 Rental\u00a0of\u00a0Town\u00a0Property\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0 18,000.00\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0 21,000.00 21,000.00",
+      "raw_text": "A01\u20102410\u2010355\u201000000\u20101 Rental\u00a0of\u00a0Town\u00a0Property\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0 18,000.00\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0 \u00a0 21,000.00 21,000.00",
       "account_code_candidate": null,
       "amounts": [
         "18,000.00",
@@ -343532,7 +343532,7 @@
       "category": "tentative_budget",
       "page": 61,
       "line_number": 34,
-      "raw_text": "A01\u20102410\u2010357\u201000000\u20101 Rental\u00a0Income\u00a0\u2010\u00a0Town\u00a0Square\u00a0Properties\u00a0\u00a0 59,500.00\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0 60,000.00 60,000.00",
+      "raw_text": "A01\u20102410\u2010357\u201000000\u20101 Rental\u00a0Income\u00a0\u2010\u00a0Town\u00a0Square\u00a0Properties\u00a0\u00a0 59,500.00\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0 \u00a0 60,000.00 60,000.00",
       "account_code_candidate": null,
       "amounts": [
         "59,500.00",
@@ -343569,7 +343569,7 @@
       "category": "tentative_budget",
       "page": 61,
       "line_number": 38,
-      "raw_text": "A01\u20102540\u2010000\u201000000\u20101 Bingo\u00a0Licenses\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0 1,000.00\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0 1,000.00 1,000.00",
+      "raw_text": "A01\u20102540\u2010000\u201000000\u20101 Bingo\u00a0Licenses\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0 1,000.00\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0 \u00a0 1,000.00 1,000.00",
       "account_code_candidate": null,
       "amounts": [
         "1,000.00",
@@ -343588,7 +343588,7 @@
       "category": "tentative_budget",
       "page": 61,
       "line_number": 40,
-      "raw_text": "A01\u20102590\u2010400\u201000000\u20101 Yard\u00a0Sale\u00a0Permits\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0 1,500.00\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0 1,000.00 1,000.00",
+      "raw_text": "A01\u20102590\u2010400\u201000000\u20101 Yard\u00a0Sale\u00a0Permits\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0 1,500.00\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0 \u00a0 1,000.00 1,000.00",
       "account_code_candidate": null,
       "amounts": [
         "1,500.00",
@@ -343626,7 +343626,7 @@
       "category": "tentative_budget",
       "page": 61,
       "line_number": 42,
-      "raw_text": "A01\u20102590\u2010402\u201000000\u20101 Exhibition\u00a0Permits\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0 1,000.00\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0 1,000.00 1,000.00",
+      "raw_text": "A01\u20102590\u2010402\u201000000\u20101 Exhibition\u00a0Permits\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0 1,000.00\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0 \u00a0 1,000.00 1,000.00",
       "account_code_candidate": null,
       "amounts": [
         "1,000.00",
@@ -343664,7 +343664,7 @@
       "category": "tentative_budget",
       "page": 61,
       "line_number": 44,
-      "raw_text": "A01\u20102590\u2010405\u201000000\u20101 Beach\u00a0Buggy\u00a0Permits\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0 1,000.00\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0 0.00 0.00",
+      "raw_text": "A01\u20102590\u2010405\u201000000\u20101 Beach\u00a0Buggy\u00a0Permits\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0 1,000.00\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0 \u00a0 0.00 0.00",
       "account_code_candidate": null,
       "amounts": [
         "1,000.00"
@@ -343734,7 +343734,7 @@
       "category": "tentative_budget",
       "page": 61,
       "line_number": 54,
-      "raw_text": "A01\u20102665\u2010475\u201000000\u2010I Sales\u00a0of\u00a0Abandoned\u00a0Mer\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0 1,000.00\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0 1,000.00 1,000.00",
+      "raw_text": "A01\u20102665\u2010475\u201000000\u2010I Sales\u00a0of\u00a0Abandoned\u00a0Mer\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0 1,000.00\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0 \u00a0 1,000.00 1,000.00",
       "account_code_candidate": null,
       "amounts": [
         "1,000.00",
@@ -343772,7 +343772,7 @@
       "category": "tentative_budget",
       "page": 61,
       "line_number": 56,
-      "raw_text": "A01\u20102690\u2010000\u201000000\u2010I Other\u00a0Compensation\u00a0for\u00a0Loss\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0 1,000.00\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0 1,000.00 1,000.00",
+      "raw_text": "A01\u20102690\u2010000\u201000000\u2010I Other\u00a0Compensation\u00a0for\u00a0Loss\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0 1,000.00\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0 \u00a0 1,000.00 1,000.00",
       "account_code_candidate": null,
       "amounts": [
         "1,000.00",
@@ -343791,7 +343791,7 @@
       "category": "tentative_budget",
       "page": 61,
       "line_number": 58,
-      "raw_text": "A01\u20102706\u2010525\u201000000\u20106 SNAP\u00a0(Nutrition)\u00a0Program\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0 25,000.00\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0 20,000.00 20,000.00",
+      "raw_text": "A01\u20102706\u2010525\u201000000\u20106 SNAP\u00a0(Nutrition)\u00a0Program\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0 25,000.00\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0 \u00a0 20,000.00 20,000.00",
       "account_code_candidate": null,
       "amounts": [
         "25,000.00",
@@ -343867,7 +343867,7 @@
       "category": "tentative_budget",
       "page": 61,
       "line_number": 62,
-      "raw_text": "A01\u20102706\u2010529\u201000000\u20107 County\u00a0Aid\u00a0\u2010\u00a0JAB\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0 30,000.00\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0 5,000.00 5,000.00",
+      "raw_text": "A01\u20102706\u2010529\u201000000\u20107 County\u00a0Aid\u00a0\u2010\u00a0JAB\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0 30,000.00\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0 \u00a0 5,000.00 5,000.00",
       "account_code_candidate": null,
       "amounts": [
         "30,000.00",
@@ -344071,7 +344071,7 @@
       "category": "tentative_budget",
       "page": 62,
       "line_number": 25,
-      "raw_text": "A01\u20103910\u2010630\u201000000\u20108 DEC\u00a0State\u00a0AID\u00a0\u2010\u00a0STOP\u00a0Facility\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0 25,000.00\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0 20,000.00 20,000.00",
+      "raw_text": "A01\u20103910\u2010630\u201000000\u20108 DEC\u00a0State\u00a0AID\u00a0\u2010\u00a0STOP\u00a0Facility\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0 25,000.00\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0 \u00a0 20,000.00 20,000.00",
       "account_code_candidate": null,
       "amounts": [
         "25,000.00",
@@ -344276,7 +344276,7 @@
       "category": "tentative_budget",
       "page": 63,
       "line_number": 11,
-      "raw_text": "A04\u20102025\u2010246\u201000000\u20107In\u2010Town\u00a0Soccer\u00a0Registration\u00a0Fees\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0 13,500.00\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0 14,650.00 14,650.00",
+      "raw_text": "A04\u20102025\u2010246\u201000000\u20107In\u2010Town\u00a0Soccer\u00a0Registration\u00a0Fees\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0 13,500.00\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0 \u00a0 14,650.00 14,650.00",
       "account_code_candidate": null,
       "amounts": [
         "13,500.00",
@@ -344314,7 +344314,7 @@
       "category": "tentative_budget",
       "page": 63,
       "line_number": 13,
-      "raw_text": "A04\u20102025\u2010251\u201000000\u20107 Lacrosse\u00a0Registration\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0 24,900.00\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0 26,000.00 26,000.00",
+      "raw_text": "A04\u20102025\u2010251\u201000000\u20107 Lacrosse\u00a0Registration\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0 24,900.00\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0 \u00a0 26,000.00 26,000.00",
       "account_code_candidate": null,
       "amounts": [
         "24,900.00",
@@ -344390,7 +344390,7 @@
       "category": "tentative_budget",
       "page": 64,
       "line_number": 15,
-      "raw_text": "A06\u20102025\u2010232\u201000000\u20107 Phys\u00a0Fitness\u00a0Program\u00a0Fees\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0 42,000.00\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0 42,000.00 42,000.00",
+      "raw_text": "A06\u20102025\u2010232\u201000000\u20107 Phys\u00a0Fitness\u00a0Program\u00a0Fees\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0 42,000.00\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0 \u00a0 42,000.00 42,000.00",
       "account_code_candidate": null,
       "amounts": [
         "42,000.00",
@@ -344409,7 +344409,7 @@
       "category": "tentative_budget",
       "page": 64,
       "line_number": 17,
-      "raw_text": "A06\u20102025\u2010234\u201000000\u20107 Bus\u00a0Trip\u00a0Fees\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0 80,000.00\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0 35,000.00 35,000.00",
+      "raw_text": "A06\u20102025\u2010234\u201000000\u20107 Bus\u00a0Trip\u00a0Fees\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0 80,000.00\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0 \u00a0 35,000.00 35,000.00",
       "account_code_candidate": null,
       "amounts": [
         "80,000.00",
@@ -344447,7 +344447,7 @@
       "category": "tentative_budget",
       "page": 64,
       "line_number": 21,
-      "raw_text": "A06\u20102025\u2010241\u201000000\u20107 Sr.\u00a0Citizen\u00a0Club\u00a0Lunch\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0 4,000.00\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0 4,000.00 4,000.00",
+      "raw_text": "A06\u20102025\u2010241\u201000000\u20107 Sr.\u00a0Citizen\u00a0Club\u00a0Lunch\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0 4,000.00\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0 \u00a0 4,000.00 4,000.00",
       "account_code_candidate": null,
       "amounts": [
         "4,000.00",
@@ -344578,7 +344578,7 @@
       "category": "tentative_budget",
       "page": 65,
       "line_number": 13,
-      "raw_text": "CM1\u20105031\u2010A01\u201000000\u2010K Interfund\u00a0Transfers\u00a0\u2010\u00a0Transfer\u00a0From\u00a0A01\u00a0 41,100.00\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0 42,000.00 42,000.00",
+      "raw_text": "CM1\u20105031\u2010A01\u201000000\u2010K Interfund\u00a0Transfers\u00a0\u2010\u00a0Transfer\u00a0From\u00a0A01\u00a0 41,100.00\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0 \u00a0 42,000.00 42,000.00",
       "account_code_candidate": null,
       "amounts": [
         "41,100.00",
@@ -344635,7 +344635,7 @@
       "category": "tentative_budget",
       "page": 66,
       "line_number": 13,
-      "raw_text": "CM2\u20102410\u2010352\u201000000\u20101 Rental\u00a0Income\u00a0\u2010\u00a0Utilities\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0 12,000.00\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0 8,000.00 8,000.00",
+      "raw_text": "CM2\u20102410\u2010352\u201000000\u20101 Rental\u00a0Income\u00a0\u2010\u00a0Utilities\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0 12,000.00\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0 \u00a0 8,000.00 8,000.00",
       "account_code_candidate": null,
       "amounts": [
         "12,000.00",
@@ -344709,7 +344709,7 @@
       "category": "tentative_budget",
       "page": 67,
       "line_number": 12,
-      "raw_text": "CM4\u20102401\u2010000\u201000000\u2010G Interest\u00a0and\u00a0Earnings\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0 7,800.00\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0 0.00 0.00",
+      "raw_text": "CM4\u20102401\u2010000\u201000000\u2010G Interest\u00a0and\u00a0Earnings\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0 7,800.00\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0 \u00a0 0.00 0.00",
       "account_code_candidate": null,
       "amounts": [
         "7,800.00"
@@ -344802,7 +344802,7 @@
       "category": "tentative_budget",
       "page": 68,
       "line_number": 14,
-      "raw_text": "DA1\u20102401\u2010000\u201000000\u2010G Interest\u00a0and\u00a0Earnings\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0 2,000.00\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0 5,000.00 5,000.00",
+      "raw_text": "DA1\u20102401\u2010000\u201000000\u2010G Interest\u00a0and\u00a0Earnings\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0 2,000.00\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0 \u00a0 5,000.00 5,000.00",
       "account_code_candidate": null,
       "amounts": [
         "2,000.00",
@@ -344840,7 +344840,7 @@
       "category": "tentative_budget",
       "page": 68,
       "line_number": 16,
-      "raw_text": "DA1\u20102650\u2010000\u201000000\u2010I Sale\u00a0of\u00a0Scrap\u00a0&\u00a0Excess\u00a0Materials\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0 1,500.00\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0 1,500.00 1,500.00",
+      "raw_text": "DA1\u20102650\u2010000\u201000000\u2010I Sale\u00a0of\u00a0Scrap\u00a0&\u00a0Excess\u00a0Materials\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0 1,500.00\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0 \u00a0 1,500.00 1,500.00",
       "account_code_candidate": null,
       "amounts": [
         "1,500.00",
@@ -344935,7 +344935,7 @@
       "category": "tentative_budget",
       "page": 69,
       "line_number": 13,
-      "raw_text": "ES1\u20101081\u2010100\u201000000\u20103 PILOT\u00a0\u2010\u00a0LIPA\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0 1,600.00\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0 1,700.00 1,700.00",
+      "raw_text": "ES1\u20101081\u2010100\u201000000\u20103 PILOT\u00a0\u2010\u00a0LIPA\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0 1,600.00\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0 \u00a0 1,700.00 1,700.00",
       "account_code_candidate": null,
       "amounts": [
         "1,600.00",
@@ -345087,7 +345087,7 @@
       "category": "tentative_budget",
       "page": 70,
       "line_number": 14,
-      "raw_text": "ES3\u20109999\u2010000\u201000000\u20100 Appropriated\u00a0Fund\u00a0Balance\u00a0(Budget\u00a0Prep\u00a0O 25,000.00\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0 25,000.00 25,000.00",
+      "raw_text": "ES3\u20109999\u2010000\u201000000\u20100 Appropriated\u00a0Fund\u00a0Balance\u00a0(Budget\u00a0Prep\u00a0O 25,000.00\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0 \u00a0 25,000.00 25,000.00",
       "account_code_candidate": null,
       "amounts": [
         "25,000.00",
@@ -345220,7 +345220,7 @@
       "category": "tentative_budget",
       "page": 72,
       "line_number": 12,
-      "raw_text": "EW1\u20101081\u2010100\u201000000\u2010B PILOT\u00a0\u2010\u00a0LIPA\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0 10,700.00\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0 10,900.00 10,900.00",
+      "raw_text": "EW1\u20101081\u2010100\u201000000\u2010B PILOT\u00a0\u2010\u00a0LIPA\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0 10,700.00\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0 \u00a0 10,900.00 10,900.00",
       "account_code_candidate": null,
       "amounts": [
         "10,700.00",
@@ -345258,7 +345258,7 @@
       "category": "tentative_budget",
       "page": 72,
       "line_number": 14,
-      "raw_text": "EW1\u20102144\u2010000\u201000000\u20108 Water\u00a0Service\u00a0Charges\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0 65,000.00\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0 100,000.00 100,000.00",
+      "raw_text": "EW1\u20102144\u2010000\u201000000\u20108 Water\u00a0Service\u00a0Charges\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0 65,000.00\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0 \u00a0 100,000.00 100,000.00",
       "account_code_candidate": null,
       "amounts": [
         "65,000.00",
@@ -345826,7 +345826,7 @@
       "category": "tentative_budget",
       "page": 80,
       "line_number": 12,
-      "raw_text": "Z14\u20102410\u2010355\u201000000\u20108 Rental\u00a0of\u00a0Town\u00a0Property\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0 40,000.00\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0 43,000.00 43,000.00",
+      "raw_text": "Z14\u20102410\u2010355\u201000000\u20108 Rental\u00a0of\u00a0Town\u00a0Property\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0 40,000.00\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0 \u00a0 43,000.00 43,000.00",
       "account_code_candidate": null,
       "amounts": [
         "40,000.00",
@@ -809816,10 +809816,10 @@
       "category": "audit",
       "page": 36,
       "line_number": 26,
-      "raw_text": "Payments to corrtractors (6,684,439) (2,281,984) (8,966,423)",
+      "raw_text": "Payments to corrtractors (6,684 ,439) (2,281,984) (8,966,423)",
       "account_code_candidate": null,
       "amounts": [
-        "(6,684,439)",
+        "(6,684",
         "(2,281,984)",
         "(8,966,423)"
       ],
@@ -810231,7 +810231,7 @@
       "category": "audit",
       "page": 36,
       "line_number": 55,
-      "raw_text": "\u2022This includes $1,086,634 of restricted cash in the Sewer Fund, $1,568,133 of restricted cash in the Water Fund, and $150,000",
+      "raw_text": "\u2022This includes $1,086,634 of restricted cash in the Sewer Fund , $1,568,133 of restricted cash in the Water Fund, and $150,000",
       "account_code_candidate": null,
       "amounts": [
         "$1,086,634",
@@ -810590,10 +810590,10 @@
       "category": "audit",
       "page": 36,
       "line_number": 84,
-      "raw_text": "(641,819)",
+      "raw_text": "(64 1,819)",
       "account_code_candidate": null,
       "amounts": [
-        "(641,819)"
+        "1,819)"
       ],
       "confidence": "low",
       "source_url": "https://www.townofriverheadny.gov/DocumentCenter/View/271/2020-Audited-Basic-Financial-Statement-PDF",
@@ -910484,11 +910484,11 @@
       "category": "audit",
       "page": 34,
       "line_number": 70,
-      "raw_text": "Unrestricted (2,459,283) (1,71 1,236) (4,170,519) 155,373",
+      "raw_text": "Unrestricted (2,459,283) (1, 71 1,236 ) (4,170,519) 155,373",
       "account_code_candidate": null,
       "amounts": [
         "(2,459,283)",
-        "1,236)",
+        "1,236",
         "(4,170,519)",
         "155,373"
       ],
@@ -917648,7 +917648,7 @@
       "category": "audit",
       "page": 76,
       "line_number": 29,
-      "raw_text": "applies to Sewer Fund and $522,139 applies to the Water District Fund. As of December 31, 2019, there",
+      "raw_text": "applies to Sewer Fund and $522,139 applies to the Water District Fund . As of December 31, 2019, there",
       "account_code_candidate": null,
       "amounts": [
         "$522,139"
