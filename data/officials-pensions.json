@@ -1,13 +1,13 @@
 {
  "title": "Elected officials who also collect a public pension",
  "asOf": "2026",
- "intro": "Some of Riverhead's elected officials spent long careers in government, retired, and then served in elected office while collecting a New York State pension. This page reviews every current elected official — plus recently former ones with a notable pension story — and says plainly which ones do — a straightforward transparency question, since both the pension and the salary are public money.",
- "legalNote": "This is legal and fairly common. Under New York law, an elected office is generally exempt from the earnings caps (Retirement and Social Security Law §§211–212) that limit other public retirees who return to government work — so a retiree can hold elected office and keep a full pension. This page is disclosure, not an accusation; several of these officials had long, decorated public-service careers.",
+ "intro": "Some of Riverhead's elected officials spent long careers in government, retired, and then served in elected office while collecting a New York State pension. This page reviews every current elected official, plus recently former ones with a notable pension story, and says plainly which ones do: a straightforward transparency question, since both the pension and the salary are public money.",
+ "legalNote": "This is legal and fairly common. Under New York law, an elected office is generally exempt from the earnings caps (Retirement and Social Security Law §§211–212) that limit other public retirees who return to government work, so a retiree can hold elected office and keep a full pension. This page is disclosure, not an accusation; several of these officials had long, decorated public-service careers.",
  "statusLabels": {
   "pension": "Collects a public pension",
-  "active": "Career public employee — still working (accruing, not collecting)",
+  "active": "Career public employee, still working (accruing, not collecting)",
   "none": "No public pension identified",
-  "unconfirmed": "Public-service background — pension status not confirmed",
+  "unconfirmed": "Public-service background: pension status not confirmed",
   "review": "Not yet reviewed"
  },
  "officials": [
@@ -20,12 +20,12 @@
   {
    "name": "Timothy C. Hubbard", "office": "Former Town Supervisor (2024–2025); previously an 8-year Councilman", "party": "R", "status": "pension",
    "background": "A 32-year career with the Riverhead Town Police Department, retiring 12/28/2014 as a Detective 1st Grade. Served 8 years as Town Councilman, then was sworn in as the Town's 64th Supervisor on January 1, 2024. Lost the November 2025 election to Jerry Halpin by 37 votes after a recount.",
-   "pension": "As a retired 32-year Riverhead police officer, he collects a New York State Police & Fire Retirement System (PFRS) pension — meaning he was drawing it throughout his time as both Councilman and Supervisor. SeeThroughNY reported it at $92,195 in 2025.",
+   "pension": "As a retired 32-year Riverhead police officer, he collects a New York State Police & Fire Retirement System (PFRS) pension: meaning he was drawing it throughout his time as both Councilman and Supervisor. SeeThroughNY reported it at $92,195 in 2025.",
    "sources": ["RiverheadLOCAL, “A new day in Riverhead: Tim Hubbard… sworn in as the county seat's 64th town supervisor” (Jan. 2, 2024).", "East End Beacon, “With Recount Complete, Riverhead Town Supervisor Tim Hubbard Concedes.”", "Dan's Papers, “Timothy Hubbard: Riverhead's Homegrown Town Supervisor” (April 2024).", "Empire Center, SeeThroughNY pension database — Timothy C Hubbard, Town of Riverhead, NYS Police and Fire Retirement System, retirement date 12/28/2014, $92,195 (2025)."]
   },
   {
    "name": "Denise Merrifield", "office": "Councilwoman", "party": "R", "status": "pension",
-   "background": "Retired January 2, 2018 after about 30 years as a Suffolk County prosecutor — Assistant District Attorney, 11 years in the Homicide Bureau, and Deputy Bureau Chief of the Child Abuse & Domestic Violence Bureau. Now also an adjunct law professor.",
+   "background": "Retired January 2, 2018 after about 30 years as a Suffolk County prosecutor: Assistant District Attorney, 11 years in the Homicide Bureau, and Deputy Bureau Chief of the Child Abuse & Domestic Violence Bureau. Now also an adjunct law professor.",
    "pension": "As a 30-year county employee who retired January 2, 2018, she collects a New York State & Local Employees' Retirement System (ERS) pension. SeeThroughNY reported it at $99,818 in 2025.",
    "sources": ["Rocky Point Rotary, “From Courtroom to Council: Denise Merrifield’s Path to Leadership.”", "Committee to Elect Denise Merrifield — candidate biography.", "Empire Center, SeeThroughNY pension database — Denise M Merrifield, retirement date 1/2/2018, $99,818 (2025)."]
   },
@@ -43,7 +43,7 @@
   },
   {
    "name": "Mike Zaleski", "office": "Superintendent of Highways", "party": "R", "status": "active",
-   "background": "A career Highway Department employee — about 30 years, including deputy superintendent — before being elected Superintendent in 2021. Named a 2024 Public Servant of the Year.",
+   "background": "A career Highway Department employee (about 30 years, including deputy superintendent) before being elected Superintendent in 2021. Named a 2024 Public Servant of the Year.",
    "pension": "Still an active public employee, so he is building toward a pension rather than collecting one.",
    "sources": ["Riverhead News-Review, “2024 Public Servants of the Year: Mike Zaleski and the Riverhead Highway Department.”", "RiverheadLOCAL, superintendent-of-highways candidate coverage (Oct. 2025)."]
   },
@@ -73,7 +73,7 @@
   },
   {
    "name": "Joann Waski", "office": "Councilwoman", "party": "R", "status": "none",
-   "background": "President of Peconic Abstract, Inc., a Riverhead title-insurance company. Private-sector career. (Her husband is a retired Riverhead police detective — a separate household matter, not her pension.)",
+   "background": "President of Peconic Abstract, Inc., a Riverhead title-insurance company. Private-sector career. (Her husband is a retired Riverhead police detective: a separate household matter, not her pension.)",
    "pension": "No public pension identified.",
    "sources": ["joannwaski.com — biography.", "Riverhead News-Review candidate coverage (2023, 2025)."]
   },
@@ -101,5 +101,5 @@
   "Empire Center for Public Policy — SeeThroughNY pension database (seethroughny.net/pensions).",
   "RiverheadLOCAL, Riverhead News-Review, East End Beacon, and Patch candidate profiles and biographies (2015–2026)."
  ],
- "note": "‘Not confirmed’ and ‘not yet reviewed’ do not mean an official has no pension — only that public reporting did not settle it. Anyone can look up a specific retiree on SeeThroughNY. If you can source a correction, please flag it."
+ "note": "‘Not confirmed’ and ‘not yet reviewed’ do not mean an official has no pension: only that public reporting did not settle it. Anyone can look up a specific retiree on SeeThroughNY. If you can source a correction, please flag it."
 }
