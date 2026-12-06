@@ -122,7 +122,7 @@ export default function FundDrilldown({ fund, proposed = null, lineSource = null
         <input
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder="Search account number or line description…"
+          aria-label="Search accounts" placeholder="Search account number or line description…"
           style={{ flex: 1, minWidth: 240, padding: '11px 14px', border: '1px solid var(--rbl-border-strong)', borderRadius: 10, fontSize: 15 }}
         />
         {matchCount != null && (

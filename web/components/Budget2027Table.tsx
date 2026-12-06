@@ -72,7 +72,7 @@ export default function Budget2027Table() {
           <option value="pct">Sort: % change</option>
           <option value="name">Sort: Name (A–Z)</option>
         </select>
-        <input value={q} onChange={(e) => { setQ(e.target.value); setLimit(60) }} placeholder="Search a line item, department, or account…"
+        <input value={q} onChange={(e) => { setQ(e.target.value); setLimit(60) }} aria-label="Search the 2027 budget lines" placeholder="Search a line item, department, or account…"
           style={{ flex: 1, minWidth: 220, padding: '10px 13px', border: '1px solid var(--rbl-border-strong)', borderRadius: 9, fontSize: 15 }} />
       </section>
 

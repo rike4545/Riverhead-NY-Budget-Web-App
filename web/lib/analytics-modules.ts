@@ -101,7 +101,7 @@ export const analyticsModules: AnalyticsModule[] = [
   {
     name: 'Open Data Downloads',
     status: 'active',
-    description: 'Ten datasets — payroll, salaries, raises, votes, member records, line items, fund history, and actual results — free to download as CSV for spreadsheets or JSON for developers, regenerated automatically.',
+    description: 'Ten datasets — payroll, salaries, raises, votes, member records, line items, fund history, and actual results — ready to download as CSV for spreadsheets or JSON for developers, regenerated automatically.',
     sourceBasis: 'Every structured dataset on the site.',
     nextStep: 'Add a data dictionary describing each column.',
   },

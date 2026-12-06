@@ -13,7 +13,7 @@
   "label": "New York State Board of Elections, Campaign Finance Disclosure Reports Data (data.ny.gov)",
   "url": "https://data.ny.gov/Transparency/Campaign-Finance-Disclosure-Reports-Data-Beginning/e9ss-239a"
  },
- "fetchedOn": "2026-10-28",
+ "fetchedOn": "2026-11-30",
  "filerIDs": [
   "2378",
   "3085",
@@ -296,6 +296,36 @@
   {
    "filerID": "506796",
    "report": "11-Day Pre-General",
+   "amended": false,
+   "schedule": "N",
+   "amount": 5600.0,
+   "rows": 2,
+   "firstDate": "2025-08-11",
+   "lastDate": "2026-04-22"
+  },
+  {
+   "filerID": "506796",
+   "report": "27-Day Post-General",
+   "amended": false,
+   "schedule": "A",
+   "amount": 2180.0,
+   "rows": 8,
+   "firstDate": "2026-10-26",
+   "lastDate": "2026-11-14"
+  },
+  {
+   "filerID": "506796",
+   "report": "27-Day Post-General",
+   "amended": false,
+   "schedule": "F",
+   "amount": 2249.05,
+   "rows": 6,
+   "firstDate": "2026-10-20",
+   "lastDate": "2026-11-10"
+  },
+  {
+   "filerID": "506796",
+   "report": "27-Day Post-General",
    "amended": false,
    "schedule": "N",
    "amount": 5600.0,

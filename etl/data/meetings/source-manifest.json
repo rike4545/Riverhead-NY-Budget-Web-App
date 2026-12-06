@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-18T20:52:35Z",
+  "generatedAt": "2026-12-04T11:41:41Z",
   "meetings": {
     "2025-01-07": {
       "eventId": 1314,
@@ -1879,6 +1879,108 @@
         "textPath": "etl/data/meetings/2026-11-17-vote-packet.txt",
         "type": "Agenda Packet",
         "voteBlockCount": 31
+      }
+    },
+    "2026-12-01": {
+      "eventId": 6445,
+      "eventName": "Town Board Meeting",
+      "minutes": {
+        "bytes": 316915,
+        "changedAt": "2026-12-04T11:41:41Z",
+        "fileId": 12657,
+        "hasVoteSummary": true,
+        "name": "Minutes",
+        "pages": 10,
+        "revisionCount": 1,
+        "revisions": [
+          {
+            "archivedTextPath": "etl/data/meetings/revisions/2026-12-01/minutes-842a85b492ff306e.txt",
+            "sha256": "842a85b492ff306e00c73fa2e42517a048a1f13fac7ead7a86b154e164ff62da",
+            "supersededAt": "2026-12-04T11:41:41Z"
+          }
+        ],
+        "sha256": "e20c849df82f58e1de6cfe324f142af8237e80206c166b498c641380db7bdb9d",
+        "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=12657,plainText=false)",
+        "textPath": "etl/data/meetings/2026-12-01-minutes.txt",
+        "type": "Minutes"
+      },
+      "sourceVersionAt": "2026-12-04T11:41:41Z",
+      "startDateTime": "2026-12-01T14:00:00Z",
+      "votePacket": {
+        "bytes": 20682788,
+        "changedAt": "2026-12-02T11:10:10Z",
+        "current": true,
+        "fileId": 12648,
+        "hasVoteBlocks": true,
+        "name": "Agenda Packet",
+        "pages": 162,
+        "portalUrl": "https://riverheadny.portal.civicclerk.com/event/6445/files/agenda/12648",
+        "resolutionNumbers": [
+          "2012-2015",
+          "2023-315",
+          "2023-482",
+          "2025-254",
+          "2025-423",
+          "2026-1001",
+          "2026-1027",
+          "2026-1028",
+          "2026-1029",
+          "2026-1030",
+          "2026-1031",
+          "2026-1032",
+          "2026-1033",
+          "2026-1034",
+          "2026-1035",
+          "2026-1036",
+          "2026-1037",
+          "2026-1038",
+          "2026-1039",
+          "2026-1040",
+          "2026-1041",
+          "2026-1042",
+          "2026-1043",
+          "2026-1044",
+          "2026-1045",
+          "2026-1046",
+          "2026-1047",
+          "2026-1048",
+          "2026-1049",
+          "2026-1050",
+          "2026-1051",
+          "2026-1052",
+          "2026-1053",
+          "2026-1054",
+          "2026-1055",
+          "2026-1056",
+          "2026-1057",
+          "2026-1058",
+          "2026-1059",
+          "2026-1060",
+          "2026-1061",
+          "2026-1062",
+          "2026-1063",
+          "2026-1064",
+          "2026-1065",
+          "2026-1066",
+          "2026-2029",
+          "2026-833",
+          "2026-877",
+          "2026-907",
+          "2026-960"
+        ],
+        "revisionCount": 1,
+        "revisions": [
+          {
+            "archivedTextPath": "etl/data/meetings/revisions/2026-12-01/vote-packet-f48db472654cb6d5.txt",
+            "sha256": "f48db472654cb6d5a73a1d8207e4ab03098e9651106ee6db95d5d2a2860f25b3",
+            "supersededAt": "2026-12-02T11:10:10Z"
+          }
+        ],
+        "sha256": "22be02e6ca9d324ad46477053f88a540f90971ea20ca214324c24513d469db4f",
+        "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=12648,plainText=false)",
+        "textPath": "etl/data/meetings/2026-12-01-vote-packet.txt",
+        "type": "Agenda Packet",
+        "voteBlockCount": 40
       }
     }
   },

@@ -75,7 +75,7 @@ export default function BudgetAccuracyOutliers({
       <input
         value={q}
         onChange={(e) => setQ(e.target.value)}
-        placeholder="Filter by line name, account or fund…"
+        aria-label="Filter budget lines" placeholder="Filter by line name, account or fund…"
         style={{
           width: '100%', boxSizing: 'border-box', padding: '8px 11px', marginBottom: 12, fontSize: 14,
           borderRadius: 9, border: '1px solid var(--rbl-border-subtle)', background: 'var(--rbl-surface-2)', color: 'var(--rbl-text-strong)',

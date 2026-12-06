@@ -134,7 +134,7 @@ export default function FiscalImpactTable({ resolutions, meetingRecord, voteDeta
             }}>{label}</button>
           ))}
         </div>
-        <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search a resolution # or title…"
+        <input value={q} onChange={(e) => setQ(e.target.value)} aria-label="Search resolutions" placeholder="Search a resolution # or title…"
           style={{ flex: 1, minWidth: 200, padding: '10px 13px', border: '1px solid var(--rbl-border-strong)', borderRadius: 9, fontSize: 15 }} />
       </section>
 
