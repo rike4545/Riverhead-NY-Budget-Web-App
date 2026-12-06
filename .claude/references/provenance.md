@@ -109,3 +109,13 @@ skipped). It reviews and fixes generic, AI-looking UI with `/unslop-anything`.
 Where its advice conflicts with `DESIGN.md` or CLAUDE.md, those win. To update
 it, copy `skills/unslop-anything/` from a newer commit over the folder and
 record that commit here.
+
+## humanizer
+
+`.claude/skills/humanizer/SKILL.md` is blader/humanizer (MIT License, Siqi
+Chen), copied unchanged from commit a32f244 (v4.0.0), with its `LICENSE` and a
+`SOURCE.md`. Reviewed December 6, 2026: one instructions file, with no hooks,
+scripts or network calls. It rewrites prose that reads as machine-written,
+working from Wikipedia's "Signs of AI writing" list, with `/humanizer`. It
+overlaps `.claude/references/copy-tells.md`; for site copy, `copy-tells.md`,
+`ux-writing.md` and CLAUDE.md's writing rules win where they differ.
