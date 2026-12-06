@@ -17,6 +17,7 @@ import {
 } from '../../lib/fiscal-commitments-2027'
 import {
   whatTheFormOmits, appointmentTiming, retirementAnnualisation, linesWithRepeatedActions, hireAnnualisation,
+  departureAnnualisation, netStaffChange2027, headcount,
   bothDirections, limits as annualisationLimits,
 } from '../../lib/annualization-2027'
 import {
@@ -685,6 +686,13 @@ export default function Predict2027Page() {
               </div>
             </div>
             <div style={{ background: 'var(--rbl-surface)', border: '1px solid var(--rbl-border-subtle)', borderRadius: 9, padding: '10px 12px' }}>
+              <div style={{ color: 'var(--rbl-text-muted)', fontSize: 13, fontWeight: 700 }}>Civilian departure saving 2027 carries and 2026 does not</div>
+              <strong style={{ fontSize: 19, color: 'var(--rbl-success-strong)' }}>{usd(departureAnnualisation.carriedInto2027)}</strong>
+              <div style={{ color: 'var(--rbl-text-muted)', fontSize: 12.3, marginTop: 2 }}>
+                of {usd(departureAnnualisation.fullYear)} a year for {departureAnnualisation.count} year-round civilians who left, at the going rate for each title
+              </div>
+            </div>
+            <div style={{ background: 'var(--rbl-surface)', border: '1px solid var(--rbl-border-subtle)', borderRadius: 9, padding: '10px 12px' }}>
               <div style={{ color: 'var(--rbl-text-muted)', fontSize: 13, fontWeight: 700 }}>Staff hired to start in the second half of 2026</div>
               <strong style={{ fontSize: 19, color: 'var(--rbl-title)' }}>{appointmentTiming.secondHalf}</strong>
               <div style={{ color: 'var(--rbl-text-muted)', fontSize: 12.3, marginTop: 2 }}>
@@ -713,6 +721,51 @@ export default function Predict2027Page() {
               {hireAnnualisation.unpriced.noRateOrDate} with no stated rate or 2026 start).
             </p>
             <p style={{ color: 'var(--rbl-text-muted)', fontSize: 12.4, lineHeight: 1.5, margin: 0 }}>{hireAnnualisation.note}</p>
+          </div>
+
+          <div style={{ background: 'var(--rbl-surface)', border: '1px solid var(--rbl-border-subtle)', borderRadius: 9, padding: '10px 12px', marginBottom: 10 }}>
+            <strong style={{ color: 'var(--rbl-title)', fontSize: 13.4 }}>Salaried staff by title, January to now</strong>
+            <p style={{ color: 'var(--rbl-text-strong)', fontSize: 13.3, lineHeight: 1.55, margin: '4px 0 6px' }}>
+              The January 2026 salary resolutions set pay for <strong>{headcount.january}</strong> salaried employees. Since then the
+              Board has hired <strong>{headcount.hired}</strong> year-round staff and accepted <strong>{headcount.left}</strong>{' '}
+              departures from salaried titles, which leaves about <strong>{headcount.now}</strong>. Hires add{' '}
+              {usd(hireAnnualisation.carriedInto2027)} to 2027 and civilian departures take away{' '}
+              {usd(departureAnnualisation.carriedInto2027)}, a net {netStaffChange2027 >= 0 ? 'cost' : 'saving'} of{' '}
+              <strong>{usd(Math.abs(netStaffChange2027))}</strong> before the sworn retirements above.
+              {' '}{headcount.leftNotOnSalariedList} more departures were from hourly or part-time posts and are left out of the count.
+            </p>
+            <div style={{ overflowX: 'auto' }}>
+              <table style={{ borderCollapse: 'collapse', fontSize: 12.6, width: '100%', minWidth: 420 }}>
+                <caption style={{ textAlign: 'left', color: 'var(--rbl-text-muted)', fontSize: 12.3, paddingBottom: 4 }}>
+                  Titles with a 2026 hire, departure or promotion. Promotions move a person between titles without changing the total.
+                </caption>
+                <thead>
+                  <tr style={{ textAlign: 'right', color: 'var(--rbl-text-muted)' }}>
+                    <th scope="col" style={{ textAlign: 'left', padding: '3px 6px' }}>Title</th>
+                    <th scope="col" style={{ padding: '3px 6px' }}>January</th>
+                    <th scope="col" style={{ padding: '3px 6px' }}>Hired</th>
+                    <th scope="col" style={{ padding: '3px 6px' }}>Left</th>
+                    <th scope="col" style={{ padding: '3px 6px' }}>Promoted in or out</th>
+                    <th scope="col" style={{ padding: '3px 6px' }}>Now</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {headcount.titles.map((t) => (
+                    <tr key={t.title} style={{ borderTop: '1px solid var(--rbl-border-subtle)', textAlign: 'right' }}>
+                      <th scope="row" style={{ textAlign: 'left', fontWeight: 400, padding: '3px 6px' }}>
+                        {t.title}{t.onJanuaryList ? '' : ' (new in 2026)'}
+                      </th>
+                      <td style={{ padding: '3px 6px' }}>{t.january}</td>
+                      <td style={{ padding: '3px 6px' }}>{t.hired || ''}</td>
+                      <td style={{ padding: '3px 6px' }}>{t.left || ''}</td>
+                      <td style={{ padding: '3px 6px' }}>{t.movedIn || t.movedOut ? `+${t.movedIn} / −${t.movedOut}` : ''}</td>
+                      <td style={{ padding: '3px 6px', fontWeight: 700 }}>{t.now}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p style={{ color: 'var(--rbl-text-muted)', fontSize: 12.4, lineHeight: 1.5, margin: '6px 0 0' }}>{departureAnnualisation.note}</p>
           </div>
 
           <div style={{ color: 'var(--rbl-text-body)', fontSize: 13.3, lineHeight: 1.6 }}>

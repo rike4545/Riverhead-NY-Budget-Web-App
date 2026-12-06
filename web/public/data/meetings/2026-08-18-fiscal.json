@@ -1165,7 +1165,8 @@
    "personnel": {
     "kind": "termination",
     "effective": "2026-07-29",
-    "position": null,
+    "position": "Office Assistant",
+    "partTime": true,
     "people": 1,
     "quote": null
    },
@@ -1220,7 +1221,8 @@
    "personnel": {
     "kind": "termination",
     "effective": "2026-07-27",
-    "position": null,
+    "position": "Maintenance Mechanic II",
+    "partTime": false,
     "people": 1,
     "quote": null
    },

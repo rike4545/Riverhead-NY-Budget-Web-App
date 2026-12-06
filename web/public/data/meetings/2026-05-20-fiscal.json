@@ -1571,6 +1571,7 @@
     "kind": "termination",
     "effective": "2026-04-17",
     "position": null,
+    "partTime": false,
     "people": 1,
     "quote": null
    },

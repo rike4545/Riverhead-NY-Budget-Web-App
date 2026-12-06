@@ -208,6 +208,66 @@ export const hireAnnualisation = (() => {
   }
 })()
 
+// ── Civilian departures, priced at the title's January salary ───────────────
+//
+// A resignation, termination or civilian retirement names a title, never a
+// salary, so each year-round one is priced at the median salary the January
+// 2026 salary resolutions set for that title (resolution-events.json carries it
+// as estimatedSalary). Sworn retirements are left out: retirementAnnualisation
+// above prices them from the contract steps. A departure with no stated
+// effective date is dated by the meeting that accepted it, which is usually a
+// little after the last day worked, so the 2027 figure leans high.
+type DepartureEvent = HireEvent & { estimatedSalary?: { amount: number; basis: string; holders: number | null } }
+const SWORN_TITLE = /police|detective|sergeant|lieutenant|captain/i
+const departures = (eventsDoc.events as DepartureEvent[]).filter(
+  (e) => e.group === 'departure' && (e.meeting ?? '').startsWith('2026'),
+)
+
+export const departureAnnualisation = (() => {
+  const civilian = departures.filter((e) => !SWORN_TITLE.test(e.position ?? ''))
+  const priceable = civilian.filter((e) => e.estimatedSalary && !e.partTime)
+  const rows = priceable
+    .map((e) => {
+      const dated = e.effective ?? e.meeting
+      const full = e.estimatedSalary!.amount
+      const in2026 = full * shareOf2026Left(dated)
+      return {
+        number: e.number,
+        kind: e.kind,
+        position: e.position ?? null,
+        date: dated,
+        dateIsMeeting: !e.effective,
+        salary: full,
+        fullYear: Math.round(full),
+        in2026: Math.round(in2026),
+        carriedInto2027: Math.round(full - in2026),
+      }
+    })
+    .sort((a, b) => a.date.localeCompare(b.date))
+  const sum = (k: 'fullYear' | 'in2026' | 'carriedInto2027') => rows.reduce((s, r) => s + r[k], 0)
+  return {
+    rows,
+    count: rows.length,
+    fullYear: sum('fullYear'),
+    in2026: sum('in2026'),
+    carriedInto2027: sum('carriedInto2027'),
+    datedByMeeting: rows.filter((r) => r.dateIsMeeting).length,
+    swornLeftOut: departures.length - civilian.length,
+    unpriced: civilian.length - rows.length,
+    note:
+      'Each row is a 2026 civilian resignation, termination or retirement of a year-round employee, priced at the median salary the January 2026 salary resolutions set for the title. ' +
+      'The resolutions name no salary for the person who left, so this is the going rate for the seat, not that person’s pay. ' +
+      'It is a saving only while the seat stays empty: a replacement hire shows up on the hire side above, and the two net. ' +
+      'Part-time posts and titles not on the January salary list are counted, not priced.',
+  }
+})()
+
+/** The 2026 salaried headcount by title: January's salary resolutions, then each adopted hire, departure and move. */
+export const headcount = eventsDoc.headcount
+
+/** What 2027 carries from 2026's staff changes, hires less civilian departures, before sworn retirements. */
+export const netStaffChange2027 = hireAnnualisation.carriedInto2027 - departureAnnualisation.carriedInto2027
+
 /** When the 2026 staff hires started, which decides how much carries into 2027. */
 export const appointmentTiming = (() => {
   // New staff hires only (not board seats or pay changes), counted in people and
@@ -260,6 +320,8 @@ export const bothDirections = {
 
 export const limits = [
   'The hire side is priced only where a resolution states an annual salary and a 2026 start date; hourly, seasonal and temporary hires, contract-rate promotions and appointments with no stated start are counted, not priced. The salary is the rate the resolution set, before any 2027 raise.',
+  'Civilian departures are priced at the median January 2026 salary for the title, not the departing person’s pay, which the resolutions do not state. Where a resolution gives no effective date the meeting date stands in for it. Titles not on the January salary list (a title created later in the year, or an hourly post) and part-time posts are counted, not priced.',
+  'The headcount ledger starts from the January 2026 salary resolutions and moves each title by the hires, departures and promotions the Board adopted. It misses a change made without a resolution, and three departures name no title.',
   'Appointment month is the meeting that approved or ratified the appointment, which is close to but not the same as the start date. Several resolutions ratify an appointment already made.',
   'Repeated actions on one payroll line are a signal of turnover, not proof of it: a line can be named twice for two different seats in the same department.',
   'Nothing here covers contractual step movement or an across-the-board raise. Those are separate 2027 pressures and are modeled elsewhere on this site.',

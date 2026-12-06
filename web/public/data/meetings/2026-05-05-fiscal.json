@@ -1393,6 +1393,7 @@
    "personnel": {
     "kind": "reclassification",
     "position": "Maintenance Mechanic III",
+    "fromPosition": "Maintenance Mechanic II",
     "effective": "2026-04-19",
     "through": null,
     "pay": {

@@ -818,7 +818,8 @@
    "personnel": {
     "kind": "termination",
     "effective": "2026-07-17",
-    "position": null,
+    "position": "Senior Accountant",
+    "partTime": false,
     "people": 1,
     "quote": null
    },
@@ -1041,7 +1042,8 @@
    "personnel": {
     "kind": "termination",
     "effective": null,
-    "position": null,
+    "position": "Water Treatment Plant Operator Trainee",
+    "partTime": false,
     "people": 1,
     "quote": null
    },
@@ -2938,7 +2940,7 @@
    "statementBelowTable": null,
    "personnel": {
     "kind": "promotion",
-    "position": null,
+    "position": "Accountant",
     "effective": "2026-08-09",
     "through": null,
     "pay": {

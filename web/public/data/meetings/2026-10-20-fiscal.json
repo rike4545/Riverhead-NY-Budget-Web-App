@@ -2118,7 +2118,8 @@
    "personnel": {
     "kind": "termination",
     "effective": "2026-10-05",
-    "position": null,
+    "position": "Maintenance Mechanic III",
+    "partTime": false,
     "people": 1,
     "quote": null
    },

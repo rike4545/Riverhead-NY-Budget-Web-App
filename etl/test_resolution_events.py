@@ -124,6 +124,40 @@ class EventsFileTest(unittest.TestCase):
         self.assertGreater(len(seats), 50)
         self.assertGreater(sum(1 for s in seats if s["termEnd"]), len(seats) * 0.8)
 
+    def test_committee_appointment_without_term_words_is_a_board_seat(self):
+        # 2026-294 names a committee and no term.
+        e = next(e for e in DOC["events"] if e["number"] == "2026-294")
+        self.assertEqual(e["kind"], "board-appointment")
+        self.assertIn("Working Waterfront Committee", e["board"])
+
+
+class HeadcountLedgerTest(unittest.TestCase):
+    H = DOC["headcount"]
+
+    def test_totals_add_up(self):
+        h = self.H
+        self.assertEqual(h["hired"], sum(t["hired"] for t in h["titles"]))
+        self.assertEqual(h["left"], sum(t["left"] for t in h["titles"]) + h["leftTitleNotStated"])
+        self.assertEqual(h["now"], h["january"] + h["hired"] - h["left"])
+        moved_in = sum(t["movedIn"] for t in h["titles"])
+        self.assertEqual(moved_in, sum(t["movedOut"] for t in h["titles"]))
+
+    def test_no_title_goes_below_zero(self):
+        for t in self.H["titles"]:
+            self.assertGreaterEqual(t["now"], 0, t)
+
+    def test_base_title_finds_grade_one(self):
+        # "Public Safety Dispatcher" hires land on the January list's "Public Safety Dispatcher I".
+        row = next(t for t in self.H["titles"] if t["title"].startswith("Public Safety Dispatcher"))
+        self.assertTrue(row["onJanuaryList"])
+        self.assertGreater(row["january"], 0)
+
+    def test_departures_priced_only_from_the_january_list(self):
+        for e in DOC["events"]:
+            if e.get("estimatedSalary"):
+                self.assertEqual(e["group"], "departure")
+                self.assertGreater(e["estimatedSalary"]["amount"], 20000)
+
 
 if __name__ == "__main__":
     unittest.main()

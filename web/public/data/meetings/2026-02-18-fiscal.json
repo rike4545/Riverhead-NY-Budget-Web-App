@@ -620,6 +620,7 @@
    "personnel": {
     "kind": "reclassification",
     "position": "Principal Account Clerk",
+    "fromPosition": "Senior Account Clerk",
     "effective": "2026-01-26",
     "through": null,
     "pay": {

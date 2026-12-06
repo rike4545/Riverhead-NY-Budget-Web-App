@@ -637,6 +637,7 @@
    "personnel": {
     "kind": "reclassification",
     "position": "Senior Office Assistant",
+    "fromPosition": "Office Assistant",
     "effective": "2026-03-08",
     "through": null,
     "pay": {
@@ -722,6 +723,7 @@
    "personnel": {
     "kind": "reclassification",
     "position": "Senior Account Clerk",
+    "fromPosition": "Account Clerk",
     "effective": "2026-02-22",
     "through": null,
     "pay": {

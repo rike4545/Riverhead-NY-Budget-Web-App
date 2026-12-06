@@ -3147,7 +3147,8 @@
    "statementBelowTable": null,
    "personnel": {
     "kind": "promotion",
-    "position": "Police Sergeant",
+    "position": "Sergeant",
+    "fromPosition": "Police Officer",
     "effective": "2026-02-04",
     "through": null,
     "pay": null,

@@ -1388,7 +1388,7 @@ def _effective(text: str) -> tuple[str | None, str | None]:
 
 
 def _position(text: str) -> str | None:
-    m = re.search(r"(?:position|positions|title|rank)\s+of\s+(?:a\s+|an\s+)?(.{3,80}?)(?=\s*(?:,|;|\.\s|\beffective\b|\bat\b|\band\b|\bfrom\b|\bto be paid\b|\bwith\b|\bin the\b|\bfor the\b|\bplacing\b|\bpending\b|$))", text, re.I)
+    m = re.search(r"(?:position|positions|title|rank)\s+of\s+(?:a\s+|an\s+)?(.{3,80}?)(?=\s*(?:,|;|\.\s|\beffective\b|\bat\b|\band\b(?!\s+(?-i:[A-Z]))|\bfrom\b|\bto be paid\b|\bwith\b|\bin the\b|\bfor the\b|\bplacing\b|\bpending\b|$))", text, re.I)
     if not m:
         return None
     title = re.sub(r"\s*-\s*", "-", m.group(1)).strip(" ,;")
@@ -1445,7 +1445,9 @@ def personnel_terms(title: str, body: str) -> dict | None:
         return None
     head = f"{title} {text[:400]}"
     start, end = _effective(text)
-    is_board = bool(BOARD_WORDS.search(title)) and not NOT_A_BOARD.search(title) and re.search(r"\bterm\b|\bmember\b|\bChair", text, re.I)
+    is_board = bool(BOARD_WORDS.search(title)) and not NOT_A_BOARD.search(title) and (
+        re.search(r"\bterm\b|\bmember\b|\bChair", text, re.I)
+        or re.search(r"\bto\s+the\s+.{0,60}?\b(?:Committee|Commission|Council|Task\s*Force|Board)\b", title, re.I))
     if is_board and re.search(r"appoint|reappoint", head, re.I):
         board = board_name(title) or board_name(text)
         years = re.search(r"\b(?:a|an)?\s*(\w+)\s*\(\s*(\d+)\s*\)\s*year\s+term", text, re.I)
@@ -1473,7 +1475,12 @@ def personnel_terms(title: str, body: str) -> dict | None:
             if kind in ("termination",) or re.search(r"GFZ\s*#?\s*\d", text):
                 # Named by payroll file number only; build_personnel_actions.py
                 # handles these and decides whether a name may be shown.
-                return {"kind": kind, "effective": start, "position": None, "people": 1, "quote": None}
+                # The title the resolution's own heading gives ("Ratifies the
+                # Termination of a Senior Accountant"); "an Employee" gives none.
+                named = re.search(r"Termination\s+of\s+(?:(?:an|a|the)\s+)?(?:Part-?\s?time\s+)?(.{3,70}?)(?:\s*\(|$)", title, re.I)
+                position = named.group(1).strip() if named and not re.fullmatch(r"Employee", named.group(1).strip(), re.I) else None
+                return {"kind": kind, "effective": start, "position": position,
+                        "partTime": bool(re.search(r"part-?\s?time", title, re.I)), "people": 1, "quote": None}
             pos = re.search(r"(?:Retirement|Resignation|Separation)\s+of\s+(?:(?:an|a|the)\s+)?(?:Part-?\s?time\s+)?(.{3,70}?)(?:\s*\(|$)", title, re.I)
             position = pos.group(1).strip() if pos else None
             if position:
@@ -1517,9 +1524,20 @@ def personnel_terms(title: str, body: str) -> dict | None:
             heading = re.search(r"\b(?:Appoints|Hires|Promotes|Reclassifies)\s+(?:(?:an|a|two|three|four)\s+)?(.{3,70}?)\s+(?:to\s+the\b|$)", title, re.I)
             if heading and (not position or (heading.group(1).lower().startswith(position.lower()) and len(heading.group(1)) > len(position))):
                 position = heading.group(1).strip()
+            moved_from = None
+            if kind in ("promotion", "reclassification"):
+                move = re.search(
+                    r"(?:Reclassif\w*|Promot\w*)\s+(?:of\s+)?(?:(?:an|a|two|three)\s+)?(.{3,60}?)\s+(?:from\s+.+?\s+)?to\s+(?:the\s+(?:Rank|Position|Title)\s+of\s+)?(?:(?:an|a)\s+)?(.{3,60}?)(?:\s*\(|\s+and\b|$)",
+                    title, re.I)
+                if move:
+                    src = re.sub(r"^(?:the\s+)?", "", move.group(1).strip())
+                    moved_from = None if re.fullmatch(r"(?:an?\s+)?Employees?", src, re.I) else re.sub(r"s$", "", src) if re.search(r"Officers$", src) else src
+                    if not position or re.search(r"Rank|Position", move.group(0), re.I):
+                        position = move.group(2).strip()
             return {
                 "kind": kind,
                 "position": position,
+                **({"fromPosition": moved_from} if moved_from else {}),
                 "effective": start,
                 "through": end if end and end != start else None,
                 "pay": pay,

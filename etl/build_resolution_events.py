@@ -31,12 +31,19 @@ from __future__ import annotations
 
 import json
 import re
+import statistics
+import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "etl"))
+from build_peer_title_pay import canonical  # noqa: E402
+from build_purchasing_power import is_salary  # noqa: E402
+
 MEETINGS = ROOT / "web/public/data/meetings"
 OUT = MEETINGS / "resolution-events.json"
+AUTHORIZED = ROOT / "web/public/data/salary/authorized-{year}.json"
 
 HIRES = ("appointment", "reappointment", "rehire", "promotion", "reclassification",
          "status-change", "salary-adjustment", "salary-schedule")
@@ -54,6 +61,104 @@ def appointee(title: str) -> str | None:
     if not re.match(r"[A-Z][a-z'’.-]+(?:\s+[A-Z]\.?)?\s+[A-Z]", name) or re.search(r"\b(?:Members?|Committee|Board)\b", name):
         return None
     return name
+
+
+def title_key(title: str | None) -> str | None:
+    """A job title in the form the January salary resolutions use, so "Police
+    Detective" finds "Detective", "Minibus Driver" finds "Mini-Bus Driver" and
+    "Network & Systems" finds "Network and Systems"."""
+    if not title:
+        return None
+    t = re.sub(r"[’']s\b", "", title)
+    t = re.sub(r"^(?:Probationary|Provisional|Temporary)\s+", "", t.strip(), flags=re.I)
+    t = re.sub(r"&", " and ", t)
+    t = re.sub(r"\bmini-?\s?bus\b", "mini bus", t, flags=re.I)
+    t = re.sub(r"^Police\s+(?=(?:Detective|Sergeant|Lieutenant|Captain)\b)", "", t.strip(), flags=re.I)
+    t = re.sub(r"s$", "", t) if re.search(r"(?:Operator|Dispatcher|Officer|Mechanic|Attendant|Specialist)s$", t) else t
+    return canonical(t)
+
+
+# Year-round staff move the headcount; hourly, seasonal, part-time and unpaid
+# appointments are not on the January salary resolutions and are left out.
+def year_round(e: dict) -> bool:
+    return not e.get("partTime") and (e.get("pay") or {}).get("basis") not in ("hourly", "unpaid", "no-change")
+
+
+def headcount_ledger(events: list[dict], year: int) -> dict:
+    """Salaried positions by title: the January salary resolutions, then each
+    adopted hire, departure and move between titles in the year."""
+    doc = json.loads(Path(str(AUTHORIZED).format(year=year)).read_text())
+    january: dict[str, list[float]] = defaultdict(list)
+    label: dict[str, str] = {}
+    for r in doc["records"]:
+        if is_salary(r) and r.get("title"):
+            k = title_key(r["title"])
+            january[k].append(float(r["annual"]))
+            label.setdefault(k, r["title"])
+    def on_list(k: str | None) -> str | None:
+        # "Public Safety Dispatcher" hires are to the list's "Public Safety Dispatcher I".
+        if k and k not in january and f"{k} i" in january:
+            return f"{k} i"
+        return k
+
+    rows: dict[str, Counter] = defaultdict(Counter)
+    untitled = 0
+    not_salaried = 0
+    for e in events:
+        if not (e.get("meeting") or "").startswith(str(year)) or not year_round(e):
+            continue
+        n = e.get("people") or 1
+        if e["kind"] in ("appointment", "rehire"):
+            k = on_list(title_key(e.get("position")))
+            if k:
+                rows[k]["hired"] += n
+                label.setdefault(k, e["position"])
+        elif e["group"] == "departure":
+            k = on_list(title_key(e.get("position")))
+            if not k:
+                untitled += n
+            elif k not in january and not (rows.get(k) or {}).get("hired"):
+                # A title neither on the January salary list nor hired into this
+                # year is an hourly or part-time post (Traffic Control
+                # Specialist); it is not a salaried seat.
+                not_salaried += n
+            else:
+                rows[k]["left"] += n
+                label.setdefault(k, e["position"])
+        elif e["kind"] in ("promotion", "reclassification") and e.get("fromPosition"):
+            src, dst = on_list(title_key(e["fromPosition"])), on_list(title_key(e.get("position")))
+            if src and dst and src != dst:
+                rows[src]["movedOut"] += n
+                rows[dst]["movedIn"] += n
+                label.setdefault(src, e["fromPosition"])
+                label.setdefault(dst, e["position"])
+    out = []
+    for k, c in rows.items():
+        start = len(january.get(k, []))
+        out.append({
+            "title": label[k],
+            "january": start,
+            "hired": c["hired"], "left": c["left"], "movedIn": c["movedIn"], "movedOut": c["movedOut"],
+            "now": start + c["hired"] + c["movedIn"] - c["left"] - c["movedOut"],
+            "onJanuaryList": k in january,
+        })
+    out.sort(key=lambda r: (-(r["hired"] + r["left"] + r["movedIn"] + r["movedOut"]), r["title"]))
+    jan_total = sum(len(v) for v in january.values())
+    hired = sum(r["hired"] for r in out)
+    left = sum(r["left"] for r in out) + untitled
+    return {
+        "year": year,
+        "source": f"Town Board January {year} salary resolutions (web/public/data/salary/authorized-{year}.json), salaried titles only",
+        "january": jan_total,
+        "hired": hired,
+        "left": left,
+        "leftTitleNotStated": untitled,
+        "leftNotOnSalariedList": not_salaried,
+        "now": jan_total + hired - left,
+        "titles": out,
+        "medianSalary": {k: round(statistics.median(v), 2) for k, v in january.items()},
+        "labels": label,
+    }
 
 
 def charge_account(res: dict) -> dict | None:
@@ -108,6 +213,25 @@ def build() -> dict:
         target.setdefault("amendedBy", []).append(e["number"])
         e["appliedTo"] = target["number"]
 
+    ledger = headcount_ledger(events, 2026)
+    # A year-round departure priced at the median January salary for its title,
+    # never at a named person's pay: the resolution states no salary for one.
+    for e in events:
+        if e["group"] != "departure" or not year_round(e):
+            continue
+        k = title_key(e.get("position"))
+        if k and k not in ledger["medianSalary"] and f"{k} i" in ledger["medianSalary"]:
+            k = f"{k} i"
+        median = ledger["medianSalary"].get(k) if k else None
+        if median is not None:
+            holders = next((r["january"] for r in ledger["titles"] if title_key(r["title"]) == k), None)
+            e["estimatedSalary"] = {
+                "amount": median,
+                "basis": f"median January {ledger['year']} salary for the title",
+                "holders": holders,
+            }
+    del ledger["medianSalary"], ledger["labels"]
+
     by_kind = Counter(e["kind"] for e in events)
 
     # Board seats: the latest appointment the record shows for each person on
@@ -146,6 +270,7 @@ def build() -> dict:
             "byKind": dict(sorted(by_kind.items())),
             "notAdopted": not_adopted,
         },
+        "headcount": ledger,
         "boards": {b: seats_ for b, seats_ in sorted(boards.items())},
         "events": events,
     }

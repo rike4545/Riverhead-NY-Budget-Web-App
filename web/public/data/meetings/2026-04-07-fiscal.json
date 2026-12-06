@@ -1704,6 +1704,7 @@
    "personnel": {
     "kind": "reclassification",
     "position": "Heavy Equipment Operator",
+    "fromPosition": "Automotive Equipment Operator",
     "effective": "2026-03-08",
     "through": null,
     "pay": {
@@ -2094,12 +2095,13 @@
    "statedCost": null,
    "statementBelowTable": null,
    "personnel": {
-    "kind": "appointment",
-    "position": "Charles Thomas",
-    "effective": null,
-    "through": null,
+    "kind": "board-appointment",
+    "board": "Suffolk County Working Waterfront Committee",
+    "chair": false,
+    "termYears": null,
+    "termStart": null,
+    "termEnd": null,
     "pay": null,
-    "partTime": false,
     "people": 1,
     "quote": "RESOLVED, that the Town Board hereby appoints Charles Thomas to the Suffolk County Working Waterfront Committee as the Town of Riverhead appointee; and be it further; RESOLVED, that the Town Clerk be and is hereby authorized to forward a copy of this resolution to Charles Thomas at cdthomas63@aol.com, and the Office of the Town Supervisor; and be it further; "
    },
@@ -3396,6 +3398,7 @@
     "kind": "termination",
     "effective": "2026-03-10",
     "position": null,
+    "partTime": false,
     "people": 1,
     "quote": null
    },

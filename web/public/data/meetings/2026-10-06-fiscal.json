@@ -914,6 +914,7 @@
    "personnel": {
     "kind": "promotion",
     "position": "Detective Grade III",
+    "fromPosition": "Police Officer",
     "effective": "2026-10-07",
     "through": null,
     "pay": {
@@ -990,7 +991,8 @@
    "statementBelowTable": null,
    "personnel": {
     "kind": "promotion",
-    "position": "Police Sergeant",
+    "position": "Sergeant",
+    "fromPosition": "Police Officer",
     "effective": "2026-10-07",
     "through": null,
     "pay": null,
