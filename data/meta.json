@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-06T15:02:34Z",
+ "generatedAt": "2026-12-06T15:36:02Z",
  "generatedAtDisplay": "December 6, 2026",
  "dataVersion": "19486b10be73cbb2",
  "datasets": {
@@ -21,17 +21,17 @@
  },
  "datasetDetails": {
   "budget": {
-   "label": "2026 Adopted Budget",
-   "asOf": "2026",
+   "label": "2027 Adopted Budget",
+   "asOf": "2027",
    "status": "official",
    "cadence": "Adopted annually; amendments may occur during the year",
    "records": 1009,
    "freshness": "current",
-   "freshnessNote": "2026 is the expected annual release for the current cycle.",
+   "freshnessNote": "2027 is the expected annual release for the current cycle. The line-item count is the 2026 account history.",
    "freshnessPolicy": {
     "mode": "year",
-    "expectedLagYears": 0,
-    "staleAfterLagYears": 1
+    "expectedLagYears": -1,
+    "staleAfterLagYears": 0
    }
   },
   "meetings": {
