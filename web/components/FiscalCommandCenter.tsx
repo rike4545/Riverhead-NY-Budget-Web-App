@@ -75,7 +75,7 @@ export default function FiscalCommandCenter() {
         </span>
       </div>
 
-          {/* Lead with the numbers — the striking figures orient a first-time
+          {/* Lead with the numbers: the striking figures orient a first-time
               visitor before the tool cards. */}
           <section style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(190px,1fr))', gap: 14, marginTop: 18 }}>
             {automatedKpis.map((kpi) => {
@@ -106,7 +106,7 @@ export default function FiscalCommandCenter() {
               href={`${base}/funds/`}
               tag="New · Account-level"
               title="Funds & Sub-Accounts"
-              body="Drill every operating fund down to department, category, and individual account line items — 1,000+ lines reconciled to the dollar."
+              body="Drill every operating fund down to department, category, and individual account line items: 1,000+ lines reconciled to the dollar."
             />
             <FeatureCard
               href={`${base}/compare/`}
@@ -118,7 +118,7 @@ export default function FiscalCommandCenter() {
               href={`${base}/general-fund/`}
               tag="New · 20-year"
               title="General Fund History"
-              body="Two decades of the principal operating fund (2005–2026): appropriations, tax levy, and revenues charted year by year — appropriations have more than doubled."
+              body="Two decades of the principal operating fund (2005–2026): appropriations, tax levy, and revenues charted year by year. Appropriations have more than doubled."
             />
             <FeatureCard
               href={`${base}/annual-report/`}
@@ -130,13 +130,13 @@ export default function FiscalCommandCenter() {
               href={`${base}/meetings/`}
               tag="New · Voting record"
               title="Town Board Votes"
-              body="How the Board voted, resolution by resolution — who moved, seconded, and how each member voted. Filter straight to the contested and failed votes."
+              body="How the Board voted, resolution by resolution, who moved, seconded, and how each member voted. Filter straight to the contested and failed votes."
             />
           </section>
 
           <section id="insights" style={{ ...shell, scrollMarginTop: 24, marginTop: 18, padding: 24 }}>
             <h2 style={{ margin: 0 }}>What&apos;s worth knowing</h2>
-            <p style={{ color: muted }}>The handful of things that actually moved — what changed, why it matters to you, and what we&apos;re still double-checking.</p>
+            <p style={{ color: muted }}>The handful of things that moved: what changed, why it matters to you, and what we&apos;re still double-checking.</p>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(280px,100%),1fr))', gap: 14, marginTop: 16 }}>
               {narrativeInsights.map((insight) => (
                 <article key={insight.title} style={{ border: '1px solid var(--rbl-border-subtle)', borderRadius: 18, padding: 16, background: 'var(--rbl-surface)' }}>
@@ -151,13 +151,13 @@ export default function FiscalCommandCenter() {
           </section>
 
           <section id="funds" style={{ ...shell, scrollMarginTop: 24, marginTop: 18, padding: 24 }}>
-            <h2 style={{ marginTop: 0 }}>Where the money sits — every operating fund</h2>
+            <h2 style={{ marginTop: 0 }}>Where the money sits, every operating fund</h2>
             <p style={{ color: muted }}>A town budget isn&apos;t one pot; it&apos;s a set of separate &quot;funds,&quot; each with its own money. Here&apos;s all of them from the adopted budget. Want to go deeper? The <a href={`${base}/funds/`} style={{ color: 'var(--rbl-accent)', fontWeight: 800 }}>Funds &amp; Sub-Accounts explorer</a> lets you open any fund right down to the individual line items, with year-by-year trends.</p>
             <div style={{ display: 'grid', gap: 10 }}>
               {allOperatingFunds2026.map((fund) => (
                 <details key={fund.code} style={{ border: '1px solid var(--rbl-border-subtle)', borderRadius: 16, padding: 14, background: 'var(--rbl-surface)' }}>
                   <summary style={{ cursor: 'pointer', fontWeight: 950, display: 'flex', justifyContent: 'space-between', gap: 12 }}>
-                    <span>{fund.code} — {fund.name}</span>
+                    <span>{fund.code}: {fund.name}</span>
                     <span>{dollars(fund.appropriations2026)}</span>
                   </summary>
                   <p style={{ color: 'var(--rbl-text-sub)' }}>{fund.description}</p>
@@ -209,9 +209,9 @@ export default function FiscalCommandCenter() {
           </section>
 
           <section id="retirement" style={{ ...shell, scrollMarginTop: 24, marginTop: 18, padding: 24 }}>
-            <h2 style={{ marginTop: 0 }}>The retirement buyout — and what to watch</h2>
+            <h2 style={{ marginTop: 0 }}>The retirement buyout, and what to watch</h2>
             <div style={{ background: 'var(--rbl-note-bg)', border: '1px solid var(--rbl-note-border)', borderRadius: 12, padding: '12px 16px', marginBottom: 14 }}>
-              <strong style={{ color: 'var(--rbl-note-text)' }}>Update — the buyout is now final.</strong>{' '}
+              <strong style={{ color: 'var(--rbl-note-text)' }}>Update: the buyout is now final.</strong>{' '}
               <span style={{ color: 'var(--rbl-note-sub)' }}>
                 The Town has executed 2026 Voluntary Retirement Incentive agreements with all three unions (CSEA $12,500;
                 PBA &amp; SOA $1,000/yr of service + sick-day payout).{' '}
@@ -263,9 +263,9 @@ export default function FiscalCommandCenter() {
           <section id="disclaimers" style={{ ...shell, scrollMarginTop: 24, marginTop: 18, padding: 24, borderColor: 'var(--rbl-danger-border)' }}>
             <h2 style={{ marginTop: 0, color: 'var(--rbl-danger)' }}>The fine print</h2>
             <p>This website is an independent public-information and fiscal-analysis project. It is not an official Town of Riverhead website and is not affiliated with, endorsed by, sponsored by, or operated by the Town of Riverhead or any Town department, political subdivision, political party or political organization or candidate.</p>
-            <p>The figures are pulled automatically from public source documents, so the author cannot guarantee they are accurate or complete. A number can be misread, mislabeled, or lag behind the latest filing — a scanning glitch, a stray column, or a report that hadn&apos;t caught up yet.</p>
-            <p>Nothing here is legal, financial, tax, or investment advice. The explanations, projections, classifications, and “realistic” analyses are the author&apos;s own interpretation of public records — not the Town&apos;s position and not a professional opinion.</p>
-            <p>So before you rely on any figure, check it against the original official document; the source is linked on every page. And if you spot something wrong, please flag it — corrections are genuinely welcome and make this better for everyone.</p>
+            <p>The figures are pulled automatically from public source documents, so the author cannot guarantee they are accurate or complete. A number can be misread, mislabeled, or lag behind the latest filing: a scanning glitch, a stray column, or a report that hadn&apos;t caught up yet.</p>
+            <p>Nothing here is legal, financial, tax, or investment advice. The explanations, projections, classifications, and “realistic” analyses are the author&apos;s own interpretation of public records, not the Town&apos;s position and not a professional opinion.</p>
+            <p>So before you rely on any figure, check it against the original official document; the source is linked on every page. And if you spot something wrong, please flag it: corrections are welcome and make this better for everyone.</p>
           </section>
     </div>
   )

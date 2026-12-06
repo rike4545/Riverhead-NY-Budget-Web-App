@@ -30,7 +30,7 @@ const VOTE_STYLE: Record<string, { label: string; bg: string; fg: string }> = {
 }
 
 export const metadata = {
-  title: 'Board votes — who votes with whom',
+  title: 'Board votes: who votes with whom',
   description: 'How each Riverhead Town Board member voted on the resolutions where the Board did not agree, and how often each pair voted alike.',
 }
 

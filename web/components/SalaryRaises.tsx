@@ -67,7 +67,7 @@ export default function SalaryRaises({ link }: { link?: PayrollLink }) {
   }, [arriving, comparison])
 
   if (!comparison && !loadError) return <LoadingCard label="Loading the raise comparison…" />
-  if (loadError) return <LoadingCard label="Could not load the raise data — check your connection and reload." />
+  if (loadError) return <LoadingCard label="Could not load the raise data: check your connection and reload." />
 
   return (
     <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0,1fr)', gap: 16 }}>

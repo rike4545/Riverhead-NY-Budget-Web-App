@@ -292,7 +292,7 @@ export const incentiveCostIfAllElected = {
   basis:
     'Years of service come from the eligible-pool model for a retiree matched by name. An unmatched civilian is carried at the flat CSEA rate; an unmatched sworn officer at the $20,000 implied by the 20 years of PFRS-qualifying service the incentive requires, which is a minimum and not an estimate.',
   excludes:
-    'Up to 30 accrued sick days per sworn retiree, paid at their 2024-2026 average base. The Town publishes no accrual balances, so this site cannot price it — the scenario above is understated to that extent.',
+    'Up to 30 accrued sick days per sworn retiree, paid at their 2024-2026 average base. The Town publishes no accrual balances, so this site cannot price it: the scenario above is understated to that extent.',
   whyNotAFloor:
     'The Town does not publish who elected the incentive, only whose retirement the Board accepted. Without election records the lower bound on incentive cost is zero, and calling this figure a floor would assert participation the record does not show.',
 }
@@ -321,7 +321,7 @@ export const savingEstimate = {
   firstFullYear: 2027,
   townEstimate: buyout2026.estimatedSavings,
   note:
-    'A sworn retirement is worth a top-step officer minus a rookie, not the retiree’s own rank salary minus a rookie — the rank itself stays filled by promotion. Civilian retirements are not priced here because the resolutions do not name the individual.',
+    'A sworn retirement is worth a top-step officer minus a rookie, not the retiree’s own rank salary minus a rookie: the rank itself stays filled by promotion. Civilian retirements are not priced here because the resolutions do not name the individual.',
 }
 
 /**
@@ -337,7 +337,7 @@ export const limits = [
   'A retirement accepted during the incentive window is not proof the retiree elected the incentive. Somebody can retire on their own terms in the same months. Every count here is a ceiling on participation.',
   `A further ${uptake.awaitingVoteRecord} retirements (${uptake.swornAwaitingVoteRecord} of them sworn) were filed at a meeting whose vote record the Clerk has not published. They are excluded from every figure here, because this site does not infer adoption from agenda placement. If all are later confirmed the count becomes ${uptake.ifPendingConfirmed} and the annual saving ${savingEstimate.annualIfPendingConfirmed.toLocaleString('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 })}.`,
   'Savings count salary only. Each retiree keeps Town-paid retiree health for life, and a refilled seat then carries both a retiree and an active employee, so the net figure is smaller than the salary arithmetic shows.',
-  'The saving assumes every vacated seat is refilled — which is what the Town said it expects. A seat left empty saves more; a seat filled by promotion from outside the modeled chain saves less.',
+  'The saving assumes every vacated seat is refilled, which is what the Town said it expects. A seat left empty saves more; a seat filled by promotion from outside the modeled chain saves less.',
   'Civilian retirements in the window are carried at the flat CSEA incentive because the resolutions name a title rather than a person, so they cannot be matched to a years-of-service figure.',
   `${retiredOutsideModeledPool.length > 0 ? `${retiredOutsideModeledPool.length} named retiree${retiredOutsideModeledPool.length === 1 ? ' is' : 's are'} absent from this site's modeled eligible pool` : 'Every named retiree appears in the modeled eligible pool'}. That pool is built from hire date and union; actual retirement eligibility also turns on age and service credit the Town does not publish, so it is neither a superset nor a subset of who could really go.`,
 ]

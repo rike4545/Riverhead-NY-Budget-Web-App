@@ -26,7 +26,7 @@ export const ruling = {
   court: 'Supreme Court of the United States',
   vote: 'Unanimous, 9–0. Opinion by Justice Amy Coney Barrett.',
   facts:
-    'James Freed ran a Facebook page from before he became city manager of Port Huron, Michigan. He updated it to say he was city manager and kept posting — mostly about his own life, sometimes about city business. When Kevin Lindke criticised the city’s COVID-19 response, Freed deleted the comments and blocked him. Lindke sued.',
+    'James Freed ran a Facebook page from before he became city manager of Port Huron, Michigan. He updated it to say he was city manager and kept posting, mostly about his own life, sometimes about city business. When Kevin Lindke criticised the city’s COVID-19 response, Freed deleted the comments and blocked him. Lindke sued.',
   holding:
     'A public official who prevents someone from commenting on the official’s social-media page engages in state action only if the official both (1) possessed actual authority to speak on the State’s behalf on a particular matter, and (2) purported to exercise that authority when speaking in the relevant social-media posts.',
   url: 'https://www.supremecourt.gov/opinions/23pdf/22-611_ap6c.pdf',
@@ -37,7 +37,7 @@ export const elements: Element[] = [
     n: 1,
     title: 'Did they actually have authority to speak for the Town?',
     body:
-      'Not whether speaking publicly appears in a job description, but whether making that kind of announcement is genuinely part of the job the government entrusted to them. A Supervisor announcing a policy decision is a different thing from a council member sharing an opinion.',
+      'Not whether speaking publicly appears in a job description, but whether making that kind of announcement is part of the job the government entrusted to them. A Supervisor announcing a policy decision is a different thing from a council member sharing an opinion.',
   },
   {
     n: 2,
@@ -52,7 +52,7 @@ export const elements: Element[] = [
 export const labelRule = {
   headline: 'A label does most of the work',
   body:
-    'The Court was specific about this. An account marked as personal earns its owner a strong presumption that everything on it is personal — and an account that carries the office, or gets handed to whoever holds the office next, plainly speaks for the government.',
+    'The Court was specific about this. An account marked as personal earns its owner a strong presumption that everything on it is personal, and an account that carries the office, or gets handed to whoever holds the office next, plainly speaks for the government.',
   personalQuote:
     'Had Freed’s account carried a label (e.g., “this is the personal page of James R. Freed”) or a disclaimer (e.g., “the views expressed are strictly my own”), he would be entitled to a heavy (though not irrebuttable) presumption that all of the posts on his page were personal.',
   officialQuote:
@@ -66,7 +66,7 @@ export const blockingVsDeleting = {
   body:
     'A deleted comment only puts that one post in question. Blocking is page-wide: it stops the person commenting on everything, so a court has to look at every post they might have wanted to comment on. On a mixed account there may be no way to shut someone out of the personal posts without also shutting them out of the official ones.',
   quote:
-    'The bluntness of Facebook’s blocking tool highlights the cost of a “mixed use” social-media account: If page-wide blocking is the only option, a public official might be unable to prevent someone from commenting on his personal posts without risking liability for also preventing comments on his official posts.',
+    'The bluntness of Facebook’s blocking tool shows the cost of a “mixed use” social-media account: If page-wide blocking is the only option, a public official might be unable to prevent someone from commenting on his personal posts without risking liability for also preventing comments on his official posts.',
   footnote:
     'The Court also noted, in a footnote, that an official cannot insulate government business from scrutiny simply by conducting it on a personal page.',
 }
@@ -88,14 +88,14 @@ export const townAccounts = {
 export const individualAccounts = {
   headline: 'The individual accounts are the ones the test is actually for',
   body:
-    'Members of the Town Board also maintain their own accounts. Those are where the interesting question lives, because they are the ones that can be personal, official, or a mix — and it is the mix that creates exposure. Two examples, offered as examples only:',
+    'Members of the Town Board also maintain their own accounts. Those are where the interesting question lives, because they are the ones that can be personal, official, or a mix, and it is the mix that creates exposure. Two examples, offered as examples only:',
   examples: [
     {
       who: 'Supervisor Jerry Halpin',
       what: 'An Instagram account whose handle carries the office itself — “supervisorjerryhalpin.”',
       url: 'https://www.instagram.com/supervisorjerryhalpin/',
       note:
-        'A handle built around the office is the sort of signal the Court said points toward official. That is a starting observation, not a conclusion — the test turns on the content and function of particular posts.',
+        'A handle built around the office is the sort of signal the Court said points toward official. That is a starting observation, not a conclusion: the test turns on the content and function of particular posts.',
     },
     {
       who: 'Councilwoman Joann Waski',
@@ -106,15 +106,15 @@ export const individualAccounts = {
     },
   ],
   caveat:
-    'Neither account could be read from this site’s build environment — Instagram and Facebook both refuse automated requests, and the Instagram fetch returned a rate-limit response rather than a page. So nothing here describes what is on them, who can comment, or whether anyone has ever been blocked. A resident who wants to know can look, using the questions above.',
+    'Neither account could be read from this site’s build environment: Instagram and Facebook both refuse automated requests, and the Instagram fetch returned a rate-limit response rather than a page. So nothing here describes what is on them, who can comment, or whether anyone has ever been blocked. A resident who wants to know can look, using the questions above.',
 }
 
 export const whatToDo = [
   'Look for a label. Does the account say it is personal, or carry a disclaimer? Does it instead carry the office in its name?',
   'Read the posts, not the bio. Is this account announcing Town decisions, or sharing things already public?',
-  'If you were blocked, note the date and what you had said. Viewpoint is the thing that matters — being shut out for criticism is the problem, not being shut out for abuse.',
+  'If you were blocked, note the date and what you had said. Viewpoint is the thing that matters: being shut out for criticism is the problem, not being shut out for abuse.',
   'Ask at a Town Board meeting. The Board’s own rules set out when the public may speak; they are on this site’s Town Board Votes page.',
-  'A public-records request reaches official communications regardless of where they were posted — the Court said an official cannot put government business beyond scrutiny by running it through a personal page.',
+  'A public-records request reaches official communications regardless of where they were posted: the Court said an official cannot put government business beyond scrutiny by running it through a personal page.',
 ]
 
 export const harassmentNote =
@@ -122,22 +122,22 @@ export const harassmentNote =
 
 export const sources = [
   {
-    title: 'Lindke v. Freed, 601 U.S. 187 (2024) — slip opinion (Supreme Court of the United States, March 15, 2024)',
+    title: 'Lindke v. Freed, 601 U.S. 187 (2024): slip opinion (Supreme Court of the United States, March 15, 2024)',
     url: 'https://www.supremecourt.gov/opinions/23pdf/22-611_ap6c.pdf',
     covers: 'The controlling two-part test, the labelling presumption, and the blocking-versus-deleting distinction. Quoted directly from the opinion.',
   },
   {
-    title: 'Lindke v. Freed — Legal Information Institute, Cornell Law School',
+    title: 'Lindke v. Freed: Legal Information Institute, Cornell Law School',
     url: 'https://www.law.cornell.edu/supremecourt/text/22-611',
     covers: 'The opinion in HTML, if the PDF is awkward to read.',
   },
   {
-    title: 'City & State New York — AOC settles Twitter lawsuit, avoids court showdown (November 5, 2019)',
+    title: 'City & State New York: AOC settles Twitter lawsuit, avoids court showdown (November 5, 2019)',
     url: 'https://www.cityandstateny.com/policy/2019/11/aoc-settles-twitter-lawsuit-avoids-court-showdown/176752/',
     covers: 'The settlement with former Assemblyman Dov Hikind, the apology, and the reservation about harassment. Decided under the pre-Lindke framework.',
   },
   {
-    title: 'Knight First Amendment Institute at Columbia University — Lindke v. Freed case page',
+    title: 'Knight First Amendment Institute at Columbia University: Lindke v. Freed case page',
     url: 'https://knightcolumbia.org/cases/lindke-v-freed',
     covers: 'Background and filings, from the institute that brought the earlier Trump case.',
   },

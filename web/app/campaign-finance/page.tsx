@@ -11,7 +11,7 @@ import general2026 from '../../public/data/campaign-finance-2026-general.json'
 const base = process.env.NEXT_PUBLIC_BASE_PATH || ''
 
 export const metadata = {
-  title: "Campaign finance — who's funding the Town Board",
+  title: "Campaign finance, who's funding the Town Board",
   description:
     "Explore Riverhead Town Board campaign committees, contribution patterns, employee-donor matches, and New York contribution limits.",
 }
@@ -41,7 +41,7 @@ export default function CampaignFinancePage() {
           background: 'var(--rbl-warn-bg)', border: '1px solid var(--rbl-gold-border)',
           borderRadius: 12, padding: '12px 16px', marginBottom: 16, fontSize: 14, color: 'var(--rbl-warn-strong)',
         }}>
-          <strong>Next filing deadline: {deadline.label}</strong> — due {deadline.date} ({deadline.periodNote}).
+          <strong>Next filing deadline: {deadline.label}</strong>: due {deadline.date} ({deadline.periodNote}).
           Filing obligations vary by committee and filing status; consult the official calendar for the applicable requirement. Source:{' '}
           <a href="https://elections.ny.gov/system/files/documents/2025/12/2026-filing-calendar-12112025-approved.secure.accessible.pdf" style={{ color: 'var(--rbl-warn)', fontWeight: 800 }}>
             NY BOE 2026 filing calendar ↗

@@ -86,7 +86,7 @@ const usd = (n: number) => new Intl.NumberFormat('en-US', { style: 'currency', c
 
 export function groundingBlock(records: Entry[]): string {
   const rows = records.map((e, i) => {
-    const val = e.v != null ? ` — ${usd(e.v)}` : ''
+    const val = e.v != null ? `: ${usd(e.v)}` : ''
     return `[${i + 1}] (${RECORD_LABEL[e.t]}) ${neutralize(e.n)}${val}\n    ${neutralize(e.x)}`
   })
   return `<records>\n${rows.join('\n')}\n</records>`

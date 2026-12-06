@@ -153,7 +153,7 @@ export const findings: Finding[] = budgetYear !== FOR_YEAR ? [] : [
   {
     id: 'surplus',
     title: `Where ${LAST}’s surplus came from`,
-    body: `Pay came within ${usd(Math.abs(pay.actual - pay.budget))} of its ${LAST} budget. Pensions, health insurance, workers’ compensation, Social Security and other benefits came in ${usd(benefitsUnder)} under their budgets. Revenue from outside sources — everything but the tax levy and money moved between the Town’s own funds — came in ${usd(surplusFinding.outsideCollected - surplusFinding.outsideEstimated)} over its estimate; interest alone was budgeted at ${usd(surplusFinding.interestBudget)} and brought in ${usd(surplusFinding.interestActual)}. The ${budgetYear} Tentative raises the interest estimate to ${usd(surplusFinding.interestTentative)}.`,
+    body: `Pay came within ${usd(Math.abs(pay.actual - pay.budget))} of its ${LAST} budget. Pensions, health insurance, workers’ compensation, Social Security and other benefits came in ${usd(benefitsUnder)} under their budgets. Revenue from outside sources, everything but the tax levy and money moved between the Town’s own funds, came in ${usd(surplusFinding.outsideCollected - surplusFinding.outsideEstimated)} over its estimate; interest alone was budgeted at ${usd(surplusFinding.interestBudget)} and brought in ${usd(surplusFinding.interestActual)}. The ${budgetYear} Tentative raises the interest estimate to ${usd(surplusFinding.interestTentative)}.`,
     link: { href: `${base}/revenue/`, label: 'Every revenue stream' },
   },
   {

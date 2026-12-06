@@ -25,9 +25,9 @@ const totalApprop = allOperatingFunds2026.reduce((sum, f) => sum + f.appropriati
 const perResident = totalApprop / riverheadPopulation.estimate
 
 export const metadata = {
-  title: 'Explore the Riverhead Town Budget — a guided tour',
+  title: 'Explore the Riverhead Town Budget: a guided tour',
   description:
-    'A step-by-step, plain-English walkthrough of the Town of Riverhead budget: what it is, where the money comes from, where it goes, who pays, and who decides — with the real numbers and a link to dig into each one.',
+    'A step-by-step, plain-English walkthrough of the Town of Riverhead budget: what it is, where the money comes from, where it goes, who pays, and who decides, with the real numbers and a link to dig into each one.',
 }
 
 // Real figures pulled from the site's own datasets.
@@ -47,32 +47,32 @@ type Stop = {
 
 const stops: Stop[] = [
   {
-    n: 1, kicker: 'Start here', title: 'What “the budget” actually is', accent: 'var(--rbl-series-blue)',
+    n: 1, kicker: 'Start here', title: 'What “the budget” is', accent: 'var(--rbl-series-blue)',
     body: <>Once a year the Town Board writes down what it plans to spend and how it plans to pay for it, and votes it into law. That plan is the budget. For 2026 it comes to <b>{usd0(approp)}</b>, split across {fundCount} separate “funds” — buckets of money that can only be spent on certain things. New to any of this? The plain-language guide explains every term.</>,
     stats: [{ label: '2026 total plan', value: M(approp) }, { label: 'Operating funds', value: String(fundCount) }],
     href: `${base}/guide/`, cta: 'Read the plain-English guide',
   },
   {
-    n: 2, kicker: 'The whole pie', title: 'It’s not one budget — it’s many funds', accent: 'var(--rbl-series-blue)',
-    body: <>The General Fund pays for most day-to-day town services, but Highway, the Water District, street-lighting, sewer, and the ambulance district each get their own fund with its own taxes and spending. You can open any fund and drill all the way down to a single line item — reconciled to the dollar against the Town’s own summary.</>,
+    n: 2, kicker: 'The whole pie', title: 'It’s not one budget: it’s many funds', accent: 'var(--rbl-series-blue)',
+    body: <>The General Fund pays for most day-to-day town services, but Highway, the Water District, street-lighting, sewer, and the ambulance district each get their own fund with its own taxes and spending. You can open any fund and drill all the way down to a single line item: reconciled to the dollar against the Town’s own summary.</>,
     stats: [{ label: 'Funds you can open', value: String(fundCount) }],
     href: `${base}/funds/`, cta: 'Open the funds',
   },
   {
     n: 3, kicker: 'Where it comes from', title: 'About half is your property taxes', accent: 'var(--rbl-success)',
-    body: <>Of that {M(approp)}, roughly <b>{usd0(levy)}</b> is raised from the property-tax levy; the rest comes from state aid, fees, grants, and reserves. New York caps how much the levy can grow each year (~2%) — but for 2026 the Board voted to override that cap and raise the levy 7.74%. The story of that cap (and the years it was pierced by mistake) is worth knowing.</>,
+    body: <>Of that {M(approp)}, roughly <b>{usd0(levy)}</b> is raised from the property-tax levy; the rest comes from state aid, fees, grants, and reserves. New York caps how much the levy can grow each year (~2%), but for 2026 the Board voted to override that cap and raise the levy 7.74%. The story of that cap (and the years it was pierced by mistake) is worth knowing.</>,
     stats: [{ label: 'Raised from taxes', value: M(levy) }, { label: '2026 levy increase', value: '7.74%' }],
     href: `${base}/tax-cap/`, cta: 'See the tax-cap story',
   },
   {
     n: 4, kicker: 'Who pays', title: 'A few big properties carry a lot of it', accent: 'var(--rbl-success)',
-    body: <>About <b>{riverheadPopulation.estimate.toLocaleString()}</b> people live here (the Census Bureau&apos;s estimate for {riverheadPopulation.asOf}), but the levy is spread across the assessed value of every taxable property — roughly <b>${(community.taxBase.impliedFullValuation / 1e9).toFixed(1)}B</b> of market value. A handful of big commercial ratables (Tanger Outlets, PSEG, Costco) shoulder an outsized share, and 300+ tax grievances a year quietly shift the burden around.</>,
+    body: <>About <b>{riverheadPopulation.estimate.toLocaleString()}</b> people live here (the Census Bureau&apos;s estimate for {riverheadPopulation.asOf}), but the levy is spread across the assessed value of every taxable property: roughly <b>${(community.taxBase.impliedFullValuation / 1e9).toFixed(1)}B</b> of market value. A handful of big commercial ratables (Tanger Outlets, PSEG, Costco) shoulder an outsized share, and 300+ tax grievances a year quietly shift the burden around.</>,
     stats: [{ label: `Residents (${riverheadPopulation.vintage} estimate)`, value: riverheadPopulation.estimate.toLocaleString() }, { label: 'Tax base (full value)', value: `$${(community.taxBase.impliedFullValuation / 1e9).toFixed(1)}B` }],
     href: `${base}/community/`, cta: 'See the tax base',
   },
   {
     n: 5, kicker: 'Where it goes', title: 'Mostly people', accent: 'var(--rbl-warn)',
-    body: <>The single biggest controllable cost in any town is its workforce. In 2025 Riverhead paid <b>{usd0(pay.totalGross)}</b> in gross wages to <b>{pay.headcount.toLocaleString()}</b> employees, including <b>{usd0(pay.totalOvertime)}</b> of overtime. You can look up any employee and now see exactly how their gross pay is built — base, overtime, and the “other” extras like longevity and stipends.</>,
+    body: <>The single biggest controllable cost in any town is its workforce. In 2025 Riverhead paid <b>{usd0(pay.totalGross)}</b> in gross wages to <b>{pay.headcount.toLocaleString()}</b> employees, including <b>{usd0(pay.totalOvertime)}</b> of overtime. You can look up any employee and now see exactly how their gross pay is built: base, overtime, and the “other” extras like longevity and stipends.</>,
     stats: [{ label: '2025 gross payroll', value: M(pay.totalGross) }, { label: 'Employees', value: pay.headcount.toLocaleString() }],
     href: `${base}/payroll/`, cta: 'Search the payroll',
   },
@@ -84,24 +84,24 @@ const stops: Stop[] = [
   },
   {
     n: 7, kicker: 'What we owe', title: 'Borrowing pays for the big things', accent: 'var(--rbl-series-gold)',
-    body: <>Roads, buildings, and water mains are paid for by borrowing, then repaid over decades — so part of every budget is last decade&apos;s decisions. Riverhead owes about <b>{M(debtProfile.totalBondedDebt)}</b> in bonds plus <b>{M(debtProfile.bondAnticipationNotes)}</b> in short-term notes, and carries a {debtProfile.moodyRating} credit rating. Debt service falls steadily from here, which frees room in later budgets.</>,
+    body: <>Roads, buildings, and water mains are paid for by borrowing, then repaid over decades, so part of every budget is last decade&apos;s decisions. Riverhead owes about <b>{M(debtProfile.totalBondedDebt)}</b> in bonds plus <b>{M(debtProfile.bondAnticipationNotes)}</b> in short-term notes, and carries a {debtProfile.moodyRating} credit rating. Debt service falls steadily from here, which frees room in later budgets.</>,
     stats: [{ label: 'Bonded debt', value: M(debtProfile.totalBondedDebt) }, { label: 'Short-term notes', value: M(debtProfile.bondAnticipationNotes) }],
     href: `${base}/capital-debt/`, cta: 'See what the Town owes',
   },
   {
     n: 8, kicker: 'What it costs you', title: 'About $6,700 a year, per household', accent: 'var(--rbl-series-teal)',
-    body: <>Divide the whole {M(totalApprop)} town-wide budget by the roughly <b>{riverheadPopulation.estimate.toLocaleString()}</b> people who live here and it comes to about <b>{usd0(perResident)}</b> per resident per year. Some of that is money moving between Town funds, and about a fifth of what is left is paid by the people who use a service — water bills, permits, beach passes. Strip both out and the part carried by taxes and general revenue is <b>{usd0(programPerResident.everything)}</b> per resident, or <b>{usd0(programPerHousehold.everything)}</b> per household — {programPerHousehold.shareOfMedianIncome.toFixed(1)}% of what the median Riverhead household earns. Your own share arrives as a tax bill built from your assessed value, not that average. Whether it buys a lot or a little is the fair question: Riverhead spends <b>{usd0(riverheadRoads.perMile)}</b> per maintained mile of road, {riverheadRankPhrase} Suffolk towns, against a median of {usd0(medianPerMile)}.</>,
+    body: <>Divide the whole {M(totalApprop)} town-wide budget by the roughly <b>{riverheadPopulation.estimate.toLocaleString()}</b> people who live here and it comes to about <b>{usd0(perResident)}</b> per resident per year. Some of that is money moving between Town funds, and about a fifth of what is left is paid by the people who use a service: water bills, permits, beach passes. Strip both out and the part carried by taxes and general revenue is <b>{usd0(programPerResident.everything)}</b> per resident, or <b>{usd0(programPerHousehold.everything)}</b> per household, {programPerHousehold.shareOfMedianIncome.toFixed(1)}% of what the median Riverhead household earns. Your own share arrives as a tax bill built from your assessed value, not that average. Whether it buys a lot or a little is the fair question: Riverhead spends <b>{usd0(riverheadRoads.perMile)}</b> per maintained mile of road, {riverheadRankPhrase} Suffolk towns, against a median of {usd0(medianPerMile)}.</>,
     stats: [{ label: 'Per household, all in', value: usd0(programPerHousehold.everything) }, { label: 'Per resident', value: usd0(programPerResident.everything) }, { label: 'Road spend per mile', value: usd0(riverheadRoads.perMile) }],
     href: `${base}/programs/`, cta: 'See what each service costs',
   },
   {
-    n: 9, kicker: 'Plan vs. reality', title: 'The budget is a promise — the audit is the receipt', accent: 'var(--rbl-series-blue)',
-    body: <>The budget says what the Town intends to do; the year-end Annual Financial Report, filed with the State Comptroller, shows what actually happened. Comparing the two — where revenue came in high, where a department overspent — is where the real accountability lives.</>,
+    n: 9, kicker: 'Plan vs. reality', title: 'The budget is a promise; the audit is the receipt', accent: 'var(--rbl-series-blue)',
+    body: <>The budget says what the Town intends to do; the year-end Annual Financial Report, filed with the State Comptroller, shows what actually happened. Comparing the two (where revenue came in high, where a department overspent) is where the real accountability lives.</>,
     href: `${base}/annual-report/`, cta: 'Compare budget vs. actual',
   },
   {
     n: 10, kicker: 'Who decides', title: 'Every dollar is a vote', accent: 'var(--rbl-series-violet)',
-    body: <>Nothing gets spent without the Town Board voting for it. We’ve logged <b>{votes.votes.toLocaleString()}</b> votes across <b>{votes.meetings}</b> meetings — most pass unanimously, but <b>{votes.contested}</b> were contested. You can see how each member voted, and read a plain-English fiscal-impact read on recent resolutions (including where the Town’s own “no fiscal impact” box was wrong).</>,
+    body: <>Nothing gets spent without the Town Board voting for it. We’ve logged <b>{votes.votes.toLocaleString()}</b> votes across <b>{votes.meetings}</b> meetings: most pass unanimously, but <b>{votes.contested}</b> were contested. You can see how each member voted, and read a plain-English fiscal-impact read on recent resolutions (including where the Town’s own “no fiscal impact” box was wrong).</>,
     stats: [{ label: 'Votes on record', value: votes.votes.toLocaleString() }, { label: 'Contested', value: String(votes.contested) }],
     href: `${base}/meetings/`, cta: 'See the votes',
   },
@@ -127,7 +127,7 @@ const stops: Stop[] = [
   },
   {
     n: 13, kicker: 'Go deeper', title: 'Search it, or take the raw data', accent: 'var(--rbl-series-teal)',
-    body: <>Every number here traces back to an official document. One search box covers budget line items, payroll, salaries, votes, and thousands of pages of source PDFs — and every dataset can be downloaded as a spreadsheet or JSON. Nothing here is a black box.</>,
+    body: <>Every number here traces back to an official document. One search box covers budget line items, payroll, salaries, votes, and thousands of pages of source PDFs, and every dataset can be downloaded as a spreadsheet or JSON. Nothing here is a black box.</>,
     href: `${base}/downloads/`, cta: 'Download the data',
   },
 ]
@@ -136,7 +136,7 @@ export default function ExplorePage() {
   return (
     <PageShell
       title="Explore the Riverhead Town Budget"
-      subtitle="A short, guided tour — thirteen stops that take you from “what is the budget?” all the way to the raw data, in plain English. Follow it top to bottom, or jump to whatever you came for."
+      subtitle="A short, guided tour: thirteen stops that take you from “what is the budget?” all the way to the raw data, in plain English. Follow it top to bottom, or jump to whatever you came for."
     >
       <PreliminaryUpdate />
       <div style={{ position: 'relative', display: 'grid', gap: 16 }}>
@@ -172,7 +172,7 @@ export default function ExplorePage() {
         <section style={{ background: '#0f2942', color: 'white', borderRadius: 16, padding: '26px 24px', textAlign: 'center' }}>
           <h2 style={{ margin: '0 0 6px', fontSize: 22, color: 'white' }}>That’s the tour.</h2>
           <p style={{ color: '#cbd8e6', fontSize: 15.5, lineHeight: 1.6, margin: '0 auto 16px', maxWidth: 620 }}>
-            You now know where Riverhead’s money comes from, where it goes, who pays, and who decides. Pick a thread and pull on it — it all traces back to official documents.
+            You now know where Riverhead’s money comes from, where it goes, who pays, and who decides. Pick a thread and pull on it: it all traces back to official documents.
           </p>
           <div style={{ display: 'flex', gap: 10, justifyContent: 'center', flexWrap: 'wrap' }}>
             <a href={`${base}/funds/`} style={{ background: 'var(--rbl-cta-bg)', color: 'var(--rbl-cta-fg)', fontWeight: 900, padding: '11px 20px', borderRadius: 10, textDecoration: 'none' }}>Open the budget</a>

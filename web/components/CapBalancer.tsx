@@ -34,7 +34,7 @@ export default function CapBalancer({ levy2026, predictedLevy, allowedLevy, appr
           <Slider label="New non-tax revenue" value={revenue} min={0} max={2000000} step={50000} onChange={setRevenue}
             display={usd(revenue)} hint="State aid, mortgage tax, fees, interest earnings" />
           <Slider label="Reserves used (one-time)" value={reserves} min={0} max={3000000} step={50000} onChange={setReserves}
-            display={usd(reserves)} hint="Appropriated fund balance — spends the cushion, can't repeat forever" />
+            display={usd(reserves)} hint="Appropriated fund balance: spends the cushion, can't repeat forever" />
         </div>
 
         {/* Result */}
@@ -44,7 +44,7 @@ export default function CapBalancer({ levy2026, predictedLevy, allowedLevy, appr
           <div style={{ fontSize: 18, fontWeight: 800, color: col }}>{newPct >= 0 ? '+' : ''}{newPct.toFixed(1)}% vs 2026</div>
           <div style={{ marginTop: 12, padding: '10px 12px', borderRadius: 10, background: col, color: 'white', fontWeight: 800, fontSize: 14.5 }}>
             {under
-              ? `✓ Under the ~${capPct}% cap — no override needed`
+              ? `✓ Under the ~${capPct}% cap: no override needed`
               : `✗ Still over the cap by ${usd(remaining)}`}
           </div>
           <div style={{ color: 'var(--rbl-text-muted)', fontSize: 12.5, marginTop: 10, lineHeight: 1.45 }}>
@@ -53,7 +53,7 @@ export default function CapBalancer({ levy2026, predictedLevy, allowedLevy, appr
           </div>
           {(reserves > 0 && under) && (
             <div style={{ color: 'var(--rbl-warn)', fontSize: 12, marginTop: 8, lineHeight: 1.4 }}>
-              Note: {usd(reserves)} of this is one-time reserve money — it balances 2027 but reopens the gap in 2028.
+              Note: {usd(reserves)} of this is one-time reserve money: it balances 2027 but reopens the gap in 2028.
             </div>
           )}
         </div>

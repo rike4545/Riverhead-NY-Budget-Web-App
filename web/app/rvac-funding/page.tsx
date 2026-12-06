@@ -13,17 +13,17 @@ const sourceLink = { color: 'var(--rbl-accent)', fontWeight: 700 }
 const revenue = [
   { name: 'Property taxes', account: 'SM1-1001-001-00000-A', actual2025: 1_658_799.99, amount: 1_704_224, ytd: 1_704_224.02, note: 'The district’s main tax-supported revenue.' },
   { name: 'LIPA PILOT', account: 'SM1-1081-100-00000-B', actual2025: 43_295.85, amount: 43_300, ytd: 0, note: 'Payment in lieu of taxes.' },
-  { name: 'Ambulance charges — medical billing', account: 'SM1-1640-000-00000-4', actual2025: 205_790.24, amount: 640_000, ytd: -205_790.24, note: '2025 actual and 2026 YTD are equal and opposite; the journal entry needs explanation.' },
-  { name: 'Ambulance charges — full billing', account: 'SM1-1640-100-00000-4', actual2025: 0, amount: 0, ytd: 0, note: 'Separate revenue line; budgeted at $0 in 2026.' },
+  { name: 'Ambulance charges: medical billing', account: 'SM1-1640-000-00000-4', actual2025: 205_790.24, amount: 640_000, ytd: -205_790.24, note: '2025 actual and 2026 YTD are equal and opposite; the journal entry needs explanation.' },
+  { name: 'Ambulance charges: full billing', account: 'SM1-1640-100-00000-4', actual2025: 0, amount: 0, ytd: 0, note: 'Separate revenue line; budgeted at $0 in 2026.' },
   { name: 'Interest and earnings', account: 'SM1-2401-000-00000-G', actual2025: 37_418.99, amount: 1_300, ytd: 15_120.64, note: 'Budget estimate.' },
 ]
 const operating = [
   { name: 'RVAC service contract', account: 'SM1-4-4540-436-203-00000', amount: 1_274_924, note: 'Adopted starting amount, before the two adjustments below.' },
   { name: 'Vehicles / equipment', account: 'SM1-4-4540-280-000-00000', amount: 85_000, note: 'Vehicle and equipment appropriation.' },
-  { name: 'Building maintenance', account: 'SM1-4-4540-402-000-00000', amount: 25_000, note: 'Repairs and maintenance — buildings.' },
-  { name: 'Vehicle repairs', account: 'SM1-4-4540-405-000-00000', amount: 45_000, note: 'Repairs and maintenance — vehicles.' },
+  { name: 'Building maintenance', account: 'SM1-4-4540-402-000-00000', amount: 25_000, note: 'Repairs and maintenance: buildings.' },
+  { name: 'Vehicle repairs', account: 'SM1-4-4540-405-000-00000', amount: 45_000, note: 'Repairs and maintenance: vehicles.' },
   { name: 'Fuel', account: 'SM1-4-4540-426-000-00000', amount: 35_000, note: 'Gasoline and diesel.' },
-  { name: 'Office rent', account: 'SM1-4-4540-462-100-00000', amount: 6_900, note: 'Rents and leases — office.' },
+  { name: 'Office rent', account: 'SM1-4-4540-462-100-00000', amount: 6_900, note: 'Rents and leases: office.' },
   { name: 'Telephone', account: 'SM1-4-4540-471-000-00000', amount: 6_000, note: 'Utilities.' },
   { name: 'Electricity', account: 'SM1-4-4540-472-000-00000', amount: 25_000, note: 'Utilities.' },
   { name: 'Heating fuel / oil', account: 'SM1-4-4540-473-000-00000', amount: 10_000, note: 'Utilities.' },
@@ -38,7 +38,7 @@ const revisedTotal = baseTotal + 80_000 + 45_000
 const ytdRevenueTotal = revenue.reduce((s, r) => s + r.ytd, 0)
 
 export const metadata = {
-  title: 'Riverhead Volunteer Ambulance Corps — funding explained',
+  title: 'Riverhead Volunteer Ambulance Corps: funding explained',
   description: 'A source-linked account of Riverhead Ambulance District funding: the 2026 adopted budget, property taxes and billing revenue, RVAC contract appropriations, fund-balance use, and the Town Board adjustments.',
 }
 
@@ -286,14 +286,14 @@ export default function RvacFundingPage() {
       <section style={{ ...card, marginBottom: 16 }}>
         <h2 style={{ marginTop: 0, color: 'var(--rbl-title)' }}>Sources and related views</h2>
         <ul style={{ color: 'var(--rbl-text-body)', lineHeight: 1.8, paddingLeft: 20, fontSize: 14 }}>
-          <li><a href="https://www.townofriverheadny.gov/DocumentCenter/View/2967/2026-Adopted-Budget" target="_blank" rel="noreferrer" style={sourceLink}>Town of Riverhead — 2026 Adopted Budget</a> (fund SM1 and the account lines above).</li>
-          <li><a href={`${base}/tentative-2027/`} style={sourceLink}>2027 Budget Supplement analysis</a> — line-level 2026 actuals through June 30, 2026, including RVAC expenditures and the negative medical-billing entry.</li>
-          <li><a href="https://www.townofriverheadny.gov/476/2026-Adopted-Budget" target="_blank" rel="noreferrer" style={sourceLink}>Town’s 2026 Adopted Budget line tables</a> — the original RVAC appropriation of $1,274,924 before the February adjustment.</li>
+          <li><a href="https://www.townofriverheadny.gov/DocumentCenter/View/2967/2026-Adopted-Budget" target="_blank" rel="noreferrer" style={sourceLink}>Town of Riverhead: 2026 Adopted Budget</a> (fund SM1 and the account lines above).</li>
+          <li><a href={`${base}/tentative-2027/`} style={sourceLink}>2027 Budget Supplement analysis</a>: line-level 2026 actuals through June 30, 2026, including RVAC expenditures and the negative medical-billing entry.</li>
+          <li><a href="https://www.townofriverheadny.gov/476/2026-Adopted-Budget" target="_blank" rel="noreferrer" style={sourceLink}>Town’s 2026 Adopted Budget line tables</a>: the original RVAC appropriation of $1,274,924 before the February adjustment.</li>
           <li><a href="https://www.townofriverheadny.gov/129/Agendas-Minutes" target="_blank" rel="noreferrer" style={sourceLink}>Town Board agendas and minutes</a>: Resolution 2026-156 (February 18, 2026), Resolution 2026-470 (May 20, 2026), Resolution 2026-842 (September 15, 2026), Resolution 2025-944 (adoption of the 2026 budget), and the RVAC agreement Resolution 2023-932.</li>
-          <li><a href="https://rike4545.github.io/Riverhead-NY-Budget-Web-App/supervisor-promises/" style={sourceLink}>The Supervisor’s promises and the record</a> — the $450,000 shortfall claim and the evidence for the RVAC budget correction.</li>
-          <li><a href={`${base}/funds/SM1/`} style={sourceLink}>Ambulance District fund drilldown</a> — account-level adopted budget data.</li>
-          <li><a href={`${base}/fund-balance-draws/`} style={sourceLink}>Where the surplus went</a> — fund-balance use across Town resolutions.</li>
-          <li><a href={`${base}/records/`} style={sourceLink}>Records to request</a> — use this if you want to pursue the contract, invoices, actual billing receipts, and year-end ledger.</li>
+          <li><a href="https://rike4545.github.io/Riverhead-NY-Budget-Web-App/supervisor-promises/" style={sourceLink}>The Supervisor’s promises and the record</a>: the $450,000 shortfall claim and the evidence for the RVAC budget correction.</li>
+          <li><a href={`${base}/funds/SM1/`} style={sourceLink}>Ambulance District fund drilldown</a>: account-level adopted budget data.</li>
+          <li><a href={`${base}/fund-balance-draws/`} style={sourceLink}>Where the surplus went</a>: fund-balance use across Town resolutions.</li>
+          <li><a href={`${base}/records/`} style={sourceLink}>Records to request</a>: use this if you want to pursue the contract, invoices, actual billing receipts, and year-end ledger.</li>
         </ul>
         <p style={{ color: 'var(--rbl-text-muted)', fontSize: 12.5, lineHeight: 1.55, marginBottom: 0 }}>
           Method: amounts marked “adopted” are from the Town’s 2026 budget. Revised figures are arithmetic from the cited resolutions. The page distinguishes planned revenues, spending authority, transfers, and reserve contributions; it does not treat them as interchangeable cash flows.

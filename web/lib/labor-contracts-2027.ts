@@ -101,7 +101,7 @@ export const units: UnitStatus[] = [
     resolutions: forUnit('CSEA'),
     candidates: forUnit('CSEA').filter((r) => !r.isRetirementIncentive),
     finding:
-      'Signed and before the Board. The 2026–2029 agreement names 2027 — 2.5% plus a flat $1,000 that compounds into later years — so the projection uses a contractual figure for this unit, not an estimate.',
+      'Signed and before the Board. The 2026–2029 agreement names 2027: 2.5% plus a flat $1,000 that compounds into later years, so the projection uses a contractual figure for this unit, not an estimate.',
   },
   {
     unit: 'PBA',
@@ -194,7 +194,7 @@ export const triborough = (() => {
       'An expired contract is not a pay freeze. Step movement is a term of the agreement and it continues, so the Town owes this in 2027 whether or not anything is signed. What does not continue is the across-the-board increase: that raises the ladder itself, and the ladder stays at its 2026 rates until a successor is negotiated.',
     caveats: [
       'The Police Officer ladder only. Detectives, sergeants and the superior-officer unit move on their own schedules, which this figure does not include, so the real Triborough cost is higher.',
-      'Officers at the top step — the largest single group — get nothing from step movement. The cost is concentrated in the officers still climbing.',
+      'Officers at the top step, the largest single group, get nothing from step movement. The cost is concentrated in the officers still climbing.',
       'Seven sworn retirements were accepted between July and October 2026, several of them top-step. Those seats change the roster this is computed from, and the two effects have to be read together rather than added up.',
       'Step placement is inferred from where each officer landed in the 2025-to-2026 authorized-salary comparison. The Town does not publish a step roster.',
     ],
@@ -206,7 +206,7 @@ export const placeholderVsFloor = settled(pbaWatch) && settled(soaWatch)
     '$500 on each 2027 salary. The Triborough floor below is what the Town would have owed with no agreement; it is ' +
     'kept for comparison and no longer applies.'
   : 'This matters for how the projection above should be read. For the PBA and the SOA it applies each unit’s ' +
-  'trailing average raise, which is an across-the-board figure — so it is modelling a SETTLEMENT, at roughly ' +
+  'trailing average raise, which is an across-the-board figure, so it is modelling a SETTLEMENT, at roughly ' +
   'the rate the last one landed. Triborough gives the other bound: the floor the Town owes if nothing is ' +
   'signed at all. Neither is a forecast. The real 2027 number sits somewhere between them, and which end it ' +
   'lands nearer depends on a negotiation that is not public.'
@@ -239,7 +239,7 @@ export const whyItMatters = openUnits.length === 0
     '2027: about 4.28% and 4.09% in 2027 on average base pay, by this site’s calculation, so the model’s placeholder ran low for the PBA.'
   : 'These are the police units, and police is the largest single department in the General Fund. The 2027 ' +
   'projection has to put some number against their payroll, so it uses each unit’s own trailing average raise ' +
-  'as a placeholder. That is a defensible stand-in and it is still a guess — the difference between the ' +
+  'as a placeholder. That is a defensible stand-in and it is still a guess: the difference between the ' +
   'placeholder and a settlement is real money on the levy, and nobody will know which until an agreement is ' +
   'signed. A page that showed the projected figure without saying this would be presenting an estimate as a fact.'
 

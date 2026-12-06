@@ -15,13 +15,13 @@ const audited = AUDITED_OPERATIONS[2025]
 const m = (n: number) => `$${(n / 1e6).toFixed(1)}M`
 
 export const metadata = {
-  title: '2025 Annual Report — actual year-end results',
+  title: '2025 Annual Report: actual year-end results',
   description:
     `What actually happened with Riverhead’s money in 2025: the audited General Fund result (${m(audited.netChange)} added, ${m(audited.ending)} at year-end), the Town’s own unaudited report beside it, plan-vs-actual, and results for all 14 funds.`,
 }
 
 const CLASS_PLAIN: Record<string, string> = {
-  Unassigned: 'The true "rainy-day" savings — money with no strings attached that the Town can use for any purpose.',
+  Unassigned: 'The true "rainy-day" savings: money with no restrictions on its use that the Town can use for any purpose.',
   Assigned: 'Savings the Town intends to use for a particular purpose but has not formally locked in.',
   Committed: 'Savings the Town Board has formally set aside for a specific use.',
   Restricted: 'Money that can only be spent on a legally required purpose.',
@@ -55,11 +55,11 @@ export default function AnnualReportPage() {
   return (
     <PageShell
       title="2025 Annual Financial Report"
-      subtitle="What actually happened with the Town's money in 2025 — the independent audit's General Fund result, and the year-end results for every fund filed with the New York State Comptroller, compared with the prior two years and with the 2025 budget plan."
+      subtitle="What actually happened with the Town's money in 2025: the independent audit's General Fund result, and the year-end results for every fund filed with the New York State Comptroller, compared with the prior two years and with the 2025 budget plan."
     >
       <PlainCallout
         tips={[
-          { label: 'Budget vs. actual', text: 'The budget is the plan made before the year starts. This report is the scorecard afterward — what was really collected and spent.' },
+          { label: 'Budget vs. actual', text: 'The budget is the plan made before the year starts. This report is the scorecard afterward: what was really collected and spent.' },
           { label: 'Surplus', text: 'When a fund takes in more than it spends in a year, the extra adds to its savings (fund balance). A deficit draws savings down.' },
           { label: 'Two sources', text: 'The General Fund figures at the top are the independent audit\'s. Everything else comes from the Town\'s own Annual Financial Report, which is not audited. Columns show 2025, 2024, and 2023 so you can see the direction of travel.' },
         ]}
@@ -168,7 +168,7 @@ export default function AnnualReportPage() {
           </div>
           <p style={{ color: 'var(--rbl-text-body)', marginTop: 14, marginBottom: 0, lineHeight: 1.55 }}>
             The Town planned to spend {dollars(adopted2025)}. By its own report it actually spent {dollars(exp)} but took
-            in {dollars(rev)}, so revenues came in well above plan — which is what produced the report&apos;s{' '}
+            in {dollars(rev)}, so revenues came in well above plan, which is what produced the report&apos;s{' '}
             {dollars(surplus)} surplus. These totals include transfers between funds and are counted differently from the
             audit&apos;s, which is why they run higher than the audited figures above.
           </p>

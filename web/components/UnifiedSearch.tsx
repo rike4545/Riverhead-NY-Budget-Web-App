@@ -55,7 +55,7 @@ type PageRow = { d: number; p: number; x: string; k?: string }
 type PageShard = { docs: { n: string; u: string }[]; entries: PageRow[] }
 const expandPages = (data: PageShard): Entry[] => data.entries.map((r) => {
   const doc = data.docs[r.d] ?? { n: 'Document', u: '' }
-  return { t: 'page', n: `${doc.n} — p. ${r.p}`, x: r.x, k: r.k, u: doc.u }
+  return { t: 'page', n: `${doc.n}: p. ${r.p}`, x: r.x, k: r.k, u: doc.u }
 })
 type SearchDataset = { entries: Entry[]; source: 'sharded' | 'legacy'; loadedTypes: Set<EntryType> }
 type Mode = 'find' | 'ask'

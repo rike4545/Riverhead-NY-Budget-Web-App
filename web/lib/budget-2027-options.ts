@@ -63,7 +63,7 @@ export const overlapCaveat =
   `The catalogued package and the Town's adopted retirement incentive are not additive. ` +
   `${usd(retirementRefillInPackage)} of the package is itself a "targeted retirement + refill" line, ` +
   `covering the same mechanism as the incentive. Wherever the two are combined below, that overlap has ` +
-  `been subtracted first — the conservative reading, and the reason some combined totals look smaller ` +
+  `been subtracted first: the conservative reading, and the reason some combined totals look smaller ` +
   `than a straight addition would suggest.`
 
 export type BoardOption = {
@@ -92,7 +92,7 @@ const decreaseMustFind = mustFind(decreaseLevy)
 export const boardOptions: BoardOption[] = [
   {
     id: 'zero',
-    name: 'A zero year — hold the levy flat',
+    name: 'A zero year: hold the levy flat',
     shortName: 'Zero',
     levy: levy2026,
     changePct: 0,
@@ -100,11 +100,11 @@ export const boardOptions: BoardOption[] = [
     legal: 'No override needed. A flat levy is comfortably inside the cap.',
     legalTone: 'routine',
     whatItTakes:
-      `Hold the levy at ${usd(levy2026)} — the same dollars the Town raised for 2026 — and close a ` +
+      `Hold the levy at ${usd(levy2026)}, the same dollars the Town raised for 2026, and close a ` +
       `${usd(zeroMustFind)} hole against the projection.`,
     canWeGetThere:
       `On paper, barely. The full catalogued savings package is ${usd(packageTotal)}, or about ` +
-      `${covers(packageTotal, zeroMustFind)}% of what a freeze has to find. But that is the whole catalogue — ` +
+      `${covers(packageTotal, zeroMustFind)}% of what a freeze has to find. But that is the whole catalogue: ` +
       `it only works by taking every item, including the volatile, price-driven ones nobody can guarantee. ` +
       `The firm items alone come to ${usd(firmTotal)}, roughly ${covers(firmTotal, zeroMustFind)}% of the target. ` +
       `That distance is why a reserve draw is on the table for this option and not for the others.`,
@@ -117,13 +117,13 @@ export const boardOptions: BoardOption[] = [
       'same cost pressure returns in 2028 against a smaller cushion. A freeze funded by trims is durable; a ' +
       'freeze funded by fund balance buys one year.',
     ourWork: [
-      { label: 'Zero or 1% for 2027 — the full arithmetic', href: `${base}/zero-percent-2027/` },
-      { label: 'Reserves & Fund Balance — what surplus can and cannot do', href: `${base}/reserves/` },
+      { label: 'Zero or 1% for 2027: the full arithmetic', href: `${base}/zero-percent-2027/` },
+      { label: 'Reserves & Fund Balance: what surplus can and cannot do', href: `${base}/reserves/` },
     ],
   },
   {
     id: 'decrease',
-    name: 'A decrease — cut the levy',
+    name: 'A decrease: cut the levy',
     shortName: 'Decrease',
     levy: decreaseLevy,
     changePct: -1,
@@ -147,7 +147,7 @@ export const boardOptions: BoardOption[] = [
       'problem: the levy has to climb back from a lower floor in 2028, and the reserves that paid for the cut ' +
       'are gone.',
     ourWork: [
-      { label: '2027 Spending Reduction — the package, item by item', href: `${base}/spending-reduction-2027/` },
+      { label: '2027 Spending Reduction: the package, item by item', href: `${base}/spending-reduction-2027/` },
       { label: 'Reserves & Fund Balance', href: `${base}/reserves/` },
     ],
   },
@@ -161,11 +161,11 @@ export const boardOptions: BoardOption[] = [
     legal: 'No override needed. This is the default lawful ceiling.',
     legalTone: 'routine',
     whatItTakes:
-      `Bring the levy in at or under ${usd(capAllowed)} — the cap-allowed figure — by closing the ` +
+      `Bring the levy in at or under ${usd(capAllowed)}, the cap-allowed figure, by closing the ` +
       `${usd(cg.gap)} cap gap.`,
     canWeGetThere:
       `Yes, with room. The full package (${usd(packageTotal)}) is about ${covers(packageTotal, cg.gap)}% of the ` +
-      `gap. Even the firm items alone reach ${usd(firmTotal)}, roughly ${covers(firmTotal, cg.gap)}% — short on ` +
+      `gap. Even the firm items alone reach ${usd(firmTotal)}, roughly ${covers(firmTotal, cg.gap)}%: short on ` +
       `their own, but the Town's adopted retirement incentive closes the remainder. Firm savings plus that ` +
       `incentive, with the overlapping refill line netted out, come to ${usd(firmPlusIncentiveLow)}–` +
       `${usd(firmPlusIncentiveHigh)} against a ${usd(cg.gap)} target.`,
@@ -176,8 +176,8 @@ export const boardOptions: BoardOption[] = [
       'It is still an increase in what residents pay, in a year when both candidates for Supervisor campaigned ' +
       'on tax restraint.',
     ourWork: [
-      { label: 'Close the 2027 gap — the levers', href: `${base}/spending-reduction-2027/` },
-      { label: 'Tax Cap — how the limit actually works', href: `${base}/tax-cap/` },
+      { label: 'Close the 2027 gap: the levers', href: `${base}/spending-reduction-2027/` },
+      { label: 'Tax Cap: how the limit actually works', href: `${base}/tax-cap/` },
     ],
   },
   {
@@ -188,31 +188,31 @@ export const boardOptions: BoardOption[] = [
     changePct: Number((((levyPredicted / levy2026) - 1) * 100).toFixed(1)),
     mustFind: 0,
     legal:
-      'Requires a local law authorizing the override, passed by 60% of the Board — three of five votes — and ' +
+      'Requires a local law authorizing the override, passed by 60% of the Board, three of five votes, and ' +
       'adopted BEFORE the budget itself.',
     legalTone: 'override',
     whatItTakes:
       'Nothing has to be found. This is simply what the projection says happens if current trends are carried ' +
-      'into the budget with no offsetting action — which is why it is the baseline the other three are measured against.',
+      'into the budget with no offsetting action, which is why it is the baseline the other three are measured against.',
     canWeGetThere:
       'Not a savings question. The constraint here is procedural, not arithmetic: the override local law has to ' +
       'be adopted first, at a public meeting, on a recorded vote. Riverhead did that properly in 2023, 2024 and ' +
-      '2026 — and failed to do it at all in each of the five years from 2018 to 2022.',
+      '2026, and failed to do it at all in each of the five years from 2018 to 2022.',
     reach: 'none',
     theCase:
       'If the services are worth it, the cap can be exceeded lawfully. Doing it deliberately and in public is ' +
       'the honest version of an increase.',
     theCost:
-      'It is the largest increase on the table and the only one requiring a recorded override vote — which is ' +
+      'It is the largest increase on the table and the only one requiring a recorded override vote, which is ' +
       'precisely why it is the most visible choice a Board can make.',
     ourWork: [
-      { label: 'Tax Cap — and Riverhead’s five-year override failure', href: `${base}/tax-cap/` },
+      { label: 'Tax Cap, and Riverhead’s five-year override failure', href: `${base}/tax-cap/` },
       { label: 'The line-by-line projection behind this number', href: '#go-deeper' },
     ],
   },
   {
     id: 'hybrid',
-    name: 'A hybrid — savings for what recurs, reserves for what does not',
+    name: 'A hybrid: savings for what recurs, reserves for what does not',
     shortName: 'Hybrid',
     levy: capAllowed,
     changePct: 2,
@@ -225,8 +225,8 @@ export const boardOptions: BoardOption[] = [
       'willing to bank.',
     canWeGetThere:
       `This is the option with slack in it. Closing the ${usd(cg.gap)} cap gap out of the ${usd(packageTotal)} ` +
-      `package leaves about ${usd(packageTotal - cg.gap)} of headroom — roughly ` +
-      `${(((packageTotal - cg.gap) / onePercent)).toFixed(1)} percentage points of levy — which could push the ` +
+      `package leaves about ${usd(packageTotal - cg.gap)} of headroom: roughly ` +
+      `${(((packageTotal - cg.gap) / onePercent)).toFixed(1)} percentage points of levy, which could push the ` +
       `levy below the cap without touching surplus at all. It does not reach a freeze on its own, but it does ` +
       `not depend on any single lever working perfectly either.`,
     reach: 'covered',
@@ -237,8 +237,8 @@ export const boardOptions: BoardOption[] = [
       'It is the hardest to explain in a sentence and the easiest to quietly weaken. A hybrid that leans on ' +
       'reserves for the recurring part is a zero year wearing a different label.',
     ourWork: [
-      { label: '2027 Spending Reduction — build your own package', href: `${base}/spending-reduction-2027/` },
-      { label: 'Zero or 1% for 2027 — what savings can and cannot do', href: `${base}/zero-percent-2027/` },
+      { label: '2027 Spending Reduction: build your own package', href: `${base}/spending-reduction-2027/` },
+      { label: 'Zero or 1% for 2027: what savings can and cannot do', href: `${base}/zero-percent-2027/` },
     ],
   },
 ]
@@ -254,13 +254,13 @@ export const leversAvailable = {
     'site’s own catalogue of line trims and policy items, each with a confidence rating; "firm" counts only the ' +
     'items rated firm. The retirement incentive is the Town’s own projection of a program it has already ' +
     'adopted. The surplus figure is the unassigned balance above the 15% floor in the Town’s fund balance ' +
-    'policy (Resolution 918 of 2011), which lists cutting the next year’s taxes as one use for it — real money, but ' +
+    'policy (Resolution 918 of 2011), which lists cutting the next year’s taxes as one use for it: real money, but ' +
     'one-time money.',
 }
 
 // NY Town Law fixes the calendar, and in 2026 it collides with an election.
 export const calendar = {
-  headline: 'The statutory clock — and why 2026 is unusual',
+  headline: 'The statutory clock, and why 2026 is unusual',
   steps: [
     {
       when: 'On or before September 30, 2026',
@@ -282,7 +282,7 @@ export const calendar = {
     },
     {
       when: 'On or before Thursday, November 5, 2026',
-      what: 'Public hearing on the preliminary budget — the Thursday immediately following the general election.',
+      what: 'Public hearing on the preliminary budget: the Thursday immediately following the general election.',
       law: 'Town Law §108',
       done: stageDoc(2027, 'adopted') ? { label: 'Done: held November 5', href: '/budget-amendments-2027/' } : null,
     },
@@ -297,7 +297,7 @@ export const calendar = {
     'The tentative budget is due about five weeks BEFORE the election, and the ' +
     'public hearing falls two days AFTER it. So residents see a proposed levy while they are voting, but get ' +
     'to comment on the Board’s revised version only once the result is known. That is the ordinary operation ' +
-    'of the statute, not anything unusual the Town has done — but it does mean this year’s tentative budget ' +
+    'of the statute, not anything unusual the Town has done, but it does mean this year’s tentative budget ' +
     'is a campaign document as well as a fiscal one.',
   overrideNote:
     'If the Board intends to exceed the cap it must adopt the override local law BEFORE adopting the budget. ' +
@@ -349,7 +349,7 @@ export const scorecard: ScorecardRow[] = [
     estimateLabel: `+${le.levyIncreasePct}%`,
     actual: null,
     actualLabel: filed && filed.levyPct !== null ? `${filed.levyPct > 0 ? '+' : ''}${filed.levyPct.toFixed(1)}%` : undefined,
-    note: 'Compare against the four options above — which one did the filed budget actually land on?',
+    note: 'Compare against the four options above, which one did the filed budget actually land on?',
   },
   {
     metric: 'Total appropriations',
@@ -363,7 +363,7 @@ export const scorecard: ScorecardRow[] = [
     basis: 'A01 only',
     ourEstimate: generalFund2027,
     actual: filed?.generalFund ? filed.generalFund.appropriations : null,
-    note: 'The fund carrying the police department and most employee benefits — where the cost pressure actually sits.',
+    note: 'The fund carrying the police department and most employee benefits, where the cost pressure actually sits.',
   },
   {
     metric: 'Appropriated fund balance',
@@ -371,7 +371,7 @@ export const scorecard: ScorecardRow[] = [
     ourEstimate: null,
     estimateLabel: 'Not forecast',
     actual: filed ? filed.fundBalance : null,
-    note: 'We do not project this — it is a policy choice, not a trend. It is the number telling you whether a low levy was funded by savings or by surplus.',
+    note: 'We do not project this: it is a policy choice, not a trend. It is the number telling you whether a low levy was funded by savings or by surplus.',
   },
   {
     metric: 'Cap override local law adopted',
@@ -390,7 +390,7 @@ export const scorecard: ScorecardRow[] = [
 ]
 
 export const accountability = {
-  headline: 'What this measures — and what it does not',
+  headline: 'What this measures, and what it does not',
   fair:
     'Both candidates for Supervisor have put tax restraint on the record. The incumbent, Jerome (Jerry) ' +
     'Halpin, campaigns on keeping "a tight lid on Town spending" and on growing new tax dollars through ' +
@@ -401,7 +401,7 @@ export const accountability = {
   method:
     'The comparison is between three things: what this site projected from trend alone, what each of the ' +
     'Board’s realistic options would cost, and what was actually filed. A budget close to our projection means ' +
-    'trends were carried forward. A budget materially below it means a deliberate choice was made — and the ' +
+    'trends were carried forward. A budget materially below it means a deliberate choice was made, and the ' +
     'interesting question becomes which lever paid for it.',
   limits:
     'This measures a proposal against arithmetic, not against what is right. A higher levy funding something ' +
@@ -413,22 +413,22 @@ export const accountability = {
 
 export const sources = [
   {
-    title: 'NY Town Law §106 — Preparation and filing of tentative and preliminary budgets',
+    title: 'NY Town Law §106: Preparation and filing of tentative and preliminary budgets',
     url: 'https://newyork.public.law/laws/n.y._town_law_section_106',
     covers: 'The September 30 deadline for the tentative budget, and the Board review that turns it into the preliminary budget.',
   },
   {
-    title: 'NY Town Law §108 — Public hearing',
+    title: 'NY Town Law §108: Public hearing',
     url: 'https://newyork.public.law/laws/n.y._town_law_section_108',
     covers: 'The hearing must be held on or before the Thursday immediately following the general election.',
   },
   {
-    title: 'NY Town Law §109 — Final revision and adoption',
+    title: 'NY Town Law §109: Final revision and adoption',
     url: 'https://newyork.public.law/laws/n.y._town_law_section_109',
     covers: 'Adoption by resolution no later than November 20.',
   },
   {
-    title: 'Town of Riverhead — Financial Reports',
+    title: 'Town of Riverhead: Financial Reports',
     url: 'https://www.townofriverheadny.gov/206/Financial-Reports',
     covers: 'Where the tentative, preliminary and adopted budgets are published when filed.',
   },

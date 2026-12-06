@@ -401,7 +401,7 @@ function PartyCommitteesSection({
                 <strong>Individual:</strong> Up to $117,300 per calendar year to any constituted committee.
               </div>
               <div style={{ fontSize: 13, color: 'var(--rbl-violet-strong)', lineHeight: 1.5 }}>
-                <strong>Corporate:</strong> Corporations face a separate $5,000 aggregate limit per calendar year across <em>all</em> NY political contributions statewide — this does not override individual per-committee limits.
+                <strong>Corporate:</strong> Corporations face a separate $5,000 aggregate limit per calendar year across <em>all</em> NY political contributions statewide: this does not override individual per-committee limits.
               </div>
               <div style={{ fontSize: 13, color: 'var(--rbl-violet-strong)', lineHeight: 1.5 }}>
                 <strong>Housekeeping:</strong> No contribution limits for funds designated toward housekeeping expenses. Only constituted committees may maintain a housekeeping fund for headquarters upkeep.
@@ -584,7 +584,7 @@ function CampaignFilingsList({ filings, endYear, hasFetched }: { filings: Filing
                   <span style={{ color: 'var(--rbl-text-strong)' }}>
                     <strong>{f.filingDesc}</strong>
                     {generalElectionOf(f.electionYear, f.filingDesc) && <span style={{ color: 'var(--rbl-text-muted)' }}> ({generalElectionOf(f.electionYear, f.filingDesc)})</span>}
-                    <span style={{ color: 'var(--rbl-text-muted)' }}> — {f.category}, {f.isAmendment ? 'Amendment' : 'Original'}, {f.electionType}</span>
+                    <span style={{ color: 'var(--rbl-text-muted)' }}>: {f.category}, {f.isAmendment ? 'Amendment' : 'Original'}, {f.electionType}</span>
                     {hasMultipleCommittees && <span style={{ color: 'var(--rbl-text-muted)' }}> ({f.committeeName})</span>}
                   </span>
                   <span style={{ color: 'var(--rbl-text-body)' }}>
@@ -598,9 +598,9 @@ function CampaignFilingsList({ filings, endYear, hasFetched }: { filings: Filing
         ))}
       </div>
       <div style={{ color: 'var(--rbl-text-muted)', fontSize: 13, marginTop: 6 }}>
-        &ldquo;Through&rdquo; is the latest transaction date reported inside that filing, not the date the filing was submitted — the
+        &ldquo;Through&rdquo; is the latest transaction date reported inside that filing, not the date the filing was submitted: the
         bulk data doesn&apos;t carry a submission timestamp, only per-transaction dates (which can be old for a recurring loan
-        balance re-reported each period). This list also only shows filings that reported at least one itemized transaction —
+        balance re-reported each period). This list also only shows filings that reported at least one itemized transaction:
         a filing with no reportable activity for that period won&apos;t appear here at all, since the bulk data has no row for it.
       </div>
     </div>
@@ -648,11 +648,11 @@ function YearBreakdownList({ years }: { years: YearBreakdown[] }) {
 
 const petrocelliScopeNote = (endYear: number, currentlyServing: boolean) =>
   `Scope (2005–${currentlyServing ? endYear : endYear - 1}): this is a corporate/project-interest watch, not candidate immediate-family support. ` +
-  'It matches any donor field containing "Petrocelli" — covering J. Petrocelli Development Associates, ' +
+  'It matches any donor field containing "Petrocelli": covering J. Petrocelli Development Associates, ' +
   'J. Petrocelli Contracting, J. Petrocelli Construction, J. Petrocelli Development Inc, ' +
   'J. Petrocelli Cellars LLC, J. Petrocelli Wine Cellars LLC, J. Petrocelli Riverhead Town Square LLC, ' +
   'M. Petrocelli, Marie Petrocelli, Michael Petrocelli, Jennifer Petrocelli, and other variants. ' +
-  'Also matches HP East End Riverhead LLC / H.P. East End Riverhead LLC — the operating entity for the ' +
+  'Also matches HP East End Riverhead LLC / H.P. East End Riverhead LLC: the operating entity for the ' +
   'Hyatt Place Long Island / East End hotel at 451 East Main Street, Riverhead, developed by J. Petrocelli. ' +
   'Additional venue/entity watch terms from public profiles: Jacqueline Phillips, Alexandra Bussi, ' +
   'The Preston House, Atlantis Banquets, Sea Star Ballroom, Taste the East End, Raphael Vineyard, ' +
@@ -705,7 +705,7 @@ function EthicsAnalysisPanel({
 
       {allClear && !showCombinedWarning && (
         <div style={{ fontSize: 13, color: 'var(--rbl-success-strong)' }}>
-          No donor&rsquo;s combined contributions exceeded $1,000 in any campaign — the aggregate recusal/disclosure threshold of § 113-4(B)(1)(f) is not reached for this watch. Transparency is still appropriate if {watchLabel} matters come before the Town.
+          No donor&rsquo;s combined contributions exceeded $1,000 in any campaign: the aggregate recusal/disclosure threshold of § 113-4(B)(1)(f) is not reached for this watch. Transparency is still appropriate if {watchLabel} matters come before the Town.
         </div>
       )}
 
@@ -718,7 +718,7 @@ function EthicsAnalysisPanel({
             <span style={{ fontWeight: 700, color: 'var(--rbl-warn)', fontSize: 13, display: 'inline-flex', alignItems: 'center', gap: 4 }}><AlertTriangle size={14} strokeWidth={2.25} aria-hidden="true" />Combined total exceeds $1,000</span>
           </div>
           <div style={{ fontSize: 13, color: 'var(--rbl-warn-strong)', marginTop: 2, lineHeight: 1.4 }}>
-            {usd(combinedTotal)} total across {groups.length} {watchLabel}-linked entities or individuals — no single entity reached the $1,000 per-person threshold of § 113-4(B)(1)(f) individually,
+            {usd(combinedTotal)} total across {groups.length} {watchLabel}-linked entities or individuals: no single entity reached the $1,000 per-person threshold of § 113-4(B)(1)(f) individually,
             but the combined relationship with {watchLabel}-associated interests totals {usd(combinedTotal)}.
             Voluntary disclosure of this aggregate relationship is appropriate when any {watchLabel}-related matter comes before the Town.
           </div>
@@ -737,9 +737,9 @@ function EthicsAnalysisPanel({
               <span style={{ fontWeight: 700, color: 'var(--rbl-danger)', fontSize: 13, display: 'inline-flex', alignItems: 'center', gap: 4 }}><AlertTriangle size={14} strokeWidth={2.25} aria-hidden="true" />Threshold exceeded</span>
             </div>
             <div style={{ fontSize: 13, color: 'var(--rbl-danger-strong)', marginTop: 2, lineHeight: 1.4 }}>
-              {usd(groupTotal)} received in aggregate — exceeds the $1,000 per-campaign limit of § 113-4(B)(1)(f).
+              {usd(groupTotal)} received in aggregate: exceeds the $1,000 per-campaign limit of § 113-4(B)(1)(f).
               {isStructured && (
-                <> Composed of {rows.length} contributions (largest: {usd(maxSingle)}) each individually below $1,000 — the threshold is an <em>in-aggregate</em> limit, so the total triggers disclosure/recusal regardless of per-transaction size.</>
+                <> Composed of {rows.length} contributions (largest: {usd(maxSingle)}) each individually below $1,000: the threshold is an <em>in-aggregate</em> limit, so the total triggers disclosure/recusal regardless of per-transaction size.</>
               )}
               {' '}Elected officials must publicly disclose this relationship when any matter involving this donor comes before the Town.
               Recusal is also an option and may be required depending on the nature of the matter and legal advice.
@@ -757,14 +757,14 @@ function EthicsAnalysisPanel({
             <span style={{ fontWeight: 800, color: 'var(--rbl-warn)', fontSize: 13 }}>Approaching $1,000</span>
           </div>
           <div style={{ fontSize: 13, color: 'var(--rbl-warn-strong)', marginTop: 2, lineHeight: 1.4 }}>
-            {usd(groupTotal)} received{rows.length > 1 ? ` across ${rows.length} contributions` : ''} — below the $1,000 aggregate threshold of § 113-4(B)(1)(f) but close. Any additional contribution in the same campaign would trigger the recusal/disclosure requirement.
+            {usd(groupTotal)} received{rows.length > 1 ? ` across ${rows.length} contributions` : ''}: below the $1,000 aggregate threshold of § 113-4(B)(1)(f) but close. Any additional contribution in the same campaign would trigger the recusal/disclosure requirement.
           </div>
         </div>
       ))}
 
       <div style={{ fontSize: 13, color: 'var(--rbl-text-muted)', marginTop: 6, lineHeight: 1.4, fontStyle: 'italic', borderTop: '1px solid var(--rbl-border-subtle)', paddingTop: 6 }}>
         § 113-4(B)(1)(f) of the Town of Riverhead Code of Ethics prohibits a Town officer from taking or failing to take any action
-        that may benefit a person who contributed more than $1,000 <strong>in aggregate</strong> during their most recent or current campaign —
+        that may benefit a person who contributed more than $1,000 <strong>in aggregate</strong> during their most recent or current campaign,
         unless the officer recuses or (for elected officials) publicly discloses the relationship on the record.
         The threshold is per-campaign aggregate: multiple contributions from the same donor that individually fall below $1,000
         still count toward the total and trigger disclosure/recusal obligations when they collectively exceed $1,000.
@@ -1421,7 +1421,7 @@ function CandidateFamilyWatch({
                           <span style={{ fontWeight: 700, color: 'var(--rbl-title)' }}>
                             {donor} <span style={{ fontWeight: 400, color: 'var(--rbl-text-muted)' }}>({year} election)</span>
                           </span>
-                          <span style={{ fontWeight: 800, color: 'var(--rbl-violet)', fontSize: 13 }}>No cap — self-funding</span>
+                          <span style={{ fontWeight: 800, color: 'var(--rbl-violet)', fontSize: 13 }}>No cap: self-funding</span>
                         </div>
                         <div style={{ fontSize: 13, color: 'var(--rbl-text-body)' }}>
                           {usd(groupTotal)} · Candidate self-funding is unlimited for local town races not in NY&apos;s public financing program.
@@ -1475,7 +1475,7 @@ function CandidateFamilyWatch({
 
           <div style={{ fontSize: 13, color: 'var(--rbl-text-body)', fontStyle: 'italic', lineHeight: 1.5 }}>
             Candidate self-loans, family gifts, and PAC contributions are lawful under NY Election Law. This watch surfaces them for
-            transparency — voters and journalists can weigh whether personal, family, or organized interests are a primary funding source.
+            transparency: voters and journalists can weigh whether personal, family, or organized interests are a primary funding source.
           </div>
         </>
       )}

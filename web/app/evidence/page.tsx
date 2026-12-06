@@ -3,7 +3,7 @@ import RecordTrail from '../../components/RecordTrail'
 import DataStatus from '../../components/DataStatus'
 
 export const metadata = {
-  title: 'Evidence & Sources — how to verify the numbers',
+  title: 'Evidence & Sources: how to verify the numbers',
   description: 'A plain-English guide to how Riverhead Budget Live labels, calculates, and sources its public financial information.',
 }
 

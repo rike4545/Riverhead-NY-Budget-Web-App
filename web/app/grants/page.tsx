@@ -18,7 +18,7 @@ const big = (v: number) => (v >= 1e6 ? `$${(v / 1e6).toFixed(2)} million` : usd(
 const longDate = (iso: string) => new Date(`${iso}T12:00:00`).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })
 
 export const metadata = {
-  title: 'Grants — what Riverhead received, from whom, and the Town’s share',
+  title: 'Grants: what Riverhead received, from whom, and the Town’s share',
   description: 'Grants and State and federal aid the Town of Riverhead received since 2018, each grant the Town Board accepted since 2025 with its award and match, and the federal awards in the Town’s single audit.',
 }
 

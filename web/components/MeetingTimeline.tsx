@@ -102,7 +102,7 @@ export default function MeetingTimeline() {
     <section aria-label="Meeting timeline" style={{ marginBottom: 20 }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', gap: 12, alignItems: 'end', flexWrap: 'wrap', marginBottom: 10 }}>
         <div>
-          <h2 style={{ margin: '3px 0 0', color: 'var(--rbl-title)', fontSize: 23 }}>What just happened — and what comes next</h2>
+          <h2 style={{ margin: '3px 0 0', color: 'var(--rbl-title)', fontSize: 23 }}>What just happened, and what comes next</h2>
         </div>
         <a href={schedule.source.url} target="_blank" rel="noreferrer" style={{ color: 'var(--rbl-link)', fontWeight: 800, fontSize: 12.5, textDecoration: 'none' }}>Official meeting portal ↗</a>
       </div>
@@ -163,7 +163,7 @@ export default function MeetingTimeline() {
                   {next.docket.length} published resolution item{next.docket.length === 1 ? '' : 's'}
                 </summary>
                 <ol style={{ margin: '7px 0 0', paddingLeft: 22, color: 'var(--rbl-text-strong)', fontSize: 12.5, lineHeight: 1.45 }}>
-                  {next.docket.map((d) => <li key={d.number}><strong>{d.number}</strong> — {d.title}</li>)}
+                  {next.docket.map((d) => <li key={d.number}><strong>{d.number}</strong>: {d.title}</li>)}
                 </ol>
               </details>
             )}

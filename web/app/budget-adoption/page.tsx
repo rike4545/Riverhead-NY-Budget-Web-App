@@ -26,7 +26,7 @@ const muted = { color: 'var(--rbl-text-muted)', fontSize: 12.5, lineHeight: 1.5 
 export const metadata = {
   title: `How Riverhead adopts its budget, 2005–${RECORD[RECORD.length - 1].year}`,
   description:
-    'Every Riverhead budget since 2005: what the Town Board changed in each Supervisor’s Tentative, whether it changed it before or after the public hearing, and whether it ever voted to adopt the result — from the Town’s budget books and minutes.',
+    'Every Riverhead budget since 2005: what the Town Board changed in each Supervisor’s Tentative, whether it changed it before or after the public hearing, and whether it ever voted to adopt the result, from the Town’s budget books and minutes.',
 }
 
 const LAW: [string, string, string][] = [
@@ -103,7 +103,7 @@ export default function BudgetAdoptionPage() {
         <h3 style={{ marginTop: 0, color: 'var(--rbl-title)' }}>The sequence the law sets</h3>
         <ol style={{ margin: 0, paddingLeft: 20, color: 'var(--rbl-text-body)', fontSize: 14, lineHeight: 1.7 }}>
           {LAW.map(([when, what, law]) => (
-            <li key={when}><strong>{when}</strong> — {what} <span style={{ color: 'var(--rbl-text-muted)' }}>({law})</span></li>
+            <li key={when}><strong>{when}</strong>: {what} <span style={{ color: 'var(--rbl-text-muted)' }}>({law})</span></li>
           ))}
         </ol>
       </section>
@@ -200,7 +200,7 @@ export default function BudgetAdoptionPage() {
       </section>
 
       <section id="reasons" style={{ ...card, marginBottom: 16 }}>
-        <h3 style={{ marginTop: 0, color: 'var(--rbl-title)' }}>Why the Board stopped following the sequence — possible reasons</h3>
+        <h3 style={{ marginTop: 0, color: 'var(--rbl-title)' }}>Why the Board stopped following the sequence: possible reasons</h3>
         <p style={{ ...body, marginTop: 0 }}>
           These are inferences from the record, not findings. Each lists the years it rests on; none is stated as a motive by anyone in the minutes.
         </p>
@@ -228,7 +228,7 @@ export default function BudgetAdoptionPage() {
         </p>
         <ul style={{ margin: 0, paddingLeft: 18, color: 'var(--rbl-text-body)', fontSize: 14, lineHeight: 1.7 }}>
           {OUTLOOK.calendar.map(([d, what, law]) => (
-            <li key={d}><strong>{d}</strong> — {what}{law && <span style={{ color: 'var(--rbl-text-muted)' }}> ({law})</span>}</li>
+            <li key={d}><strong>{d}</strong>: {what}{law && <span style={{ color: 'var(--rbl-text-muted)' }}> ({law})</span>}</li>
           ))}
         </ul>
         <p style={{ ...muted, marginBottom: 0 }}>
@@ -240,7 +240,7 @@ export default function BudgetAdoptionPage() {
       <section style={{ ...card, marginBottom: 16 }}>
         <h3 style={{ marginTop: 0, color: 'var(--rbl-title)' }}>How this was built, and what it cannot tell you</h3>
         <p style={{ ...body, marginTop: 0 }}>
-          Each adopted budget book prints its stages side by side — Department Requested, Tentative, Preliminary, Adopted — and the
+          Each adopted budget book prints its stages side by side (Department Requested, Tentative, Preliminary, Adopted) and the
           changes here are read from those columns, line by line, then checked against the same book’s fund recap or Summary page.
           The votes, dates and quotes are read from the Town Clerk’s minutes on CivicClerk; the files that are scanned images were read
           page by page and are marked. A date the minutes did not show is left blank.
@@ -299,7 +299,7 @@ function YearDetail({ r }: { r: YearRecord }) {
         {b && b.layout !== 'tentative-only' && b.zeroedInPreliminary && (
           <p style={muted}>
             The book’s Preliminary column prints {b.zeroedInPreliminary.lines} lines ({usd(b.zeroedInPreliminary.amount)}) as zero that its Adopted
-            column restores unchanged — a gap in how that column was produced, left out of the changes above.
+            column restores unchanged: a gap in how that column was produced, left out of the changes above.
           </p>
         )}
         {b && b.layout !== 'tentative-only' && !b.reconciliation.complete && (

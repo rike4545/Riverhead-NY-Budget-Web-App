@@ -6,7 +6,7 @@ import { budgetHistory, budgetColumns, proposalColumn, columnTotal, columnOperat
 import { LETTER_2027 } from '../../lib/tentative-letters'
 
 export const metadata = {
-  title: 'What Changed in Riverhead’s Budget? — Budget Compare',
+  title: 'What Changed in Riverhead’s Budget?: Budget Compare',
   description:
     'See what changed in Riverhead’s budget, which funds moved the most, and how the 2027 Tentative compares with the 2026 adopted budget.',
 }

@@ -16,14 +16,14 @@ const PARTY: Record<string, { color: string; tint: string }> = {
 export const metadata = {
   title: 'Candidate proposals: a cost–benefit look',
   description:
-    "A neutral, even-handed cost–benefit analysis of every stated platform plank in the 2026 Riverhead Town Supervisor race — each with a benefit, a cost, and a tradeoff, grounded in the Town's own budget figures — plus a non-partisan fiscal view of the Town's repeated tax increases.",
+    "A neutral, even-handed cost–benefit analysis of every stated platform plank in the 2026 Riverhead Town Supervisor race (each with a benefit, a cost, and a tradeoff, grounded in the Town's own budget figures) plus a non-partisan fiscal view of the Town's repeated tax increases.",
 }
 
 export default function CandidateCostBenefitPage() {
   return (
     <PageShell
       title="Candidate proposals: cost & benefit"
-      subtitle={`Every stated platform plank in the ${race.electionDate} ${race.office} race, weighed evenly — each with a benefit, a cost, and a tradeoff, tied to the Town's own numbers. Not an endorsement.`}
+      subtitle={`Every stated platform plank in the ${race.electionDate} ${race.office} race, weighed evenly, each with a benefit, a cost, and a tradeoff, tied to the Town's own numbers. Not an endorsement.`}
     >
       <UnofficialElectionResult />
       <PlainCallout title="How to read this">
@@ -49,7 +49,7 @@ export default function CandidateCostBenefitPage() {
 
       {/* Synthesis */}
       <section style={{ ...card, marginTop: 16 }}>
-        <h2 style={{ margin: '0 0 8px', color: 'var(--rbl-title)', fontSize: 18 }}>Where the two platforms actually converge — and diverge</h2>
+        <h2 style={{ margin: '0 0 8px', color: 'var(--rbl-title)', fontSize: 18 }}>Where the two platforms converge, and where they diverge</h2>
         <SubList title="What they share" items={synthesis.common} color="var(--rbl-success-strong)" />
         <SubList title="Where they differ" items={synthesis.divergence} color="#b45309" />
         <div style={{ background: 'var(--rbl-violet-bg)', border: '1px solid var(--rbl-violet-border)', borderRadius: 10, padding: '12px 14px', marginTop: 12 }}>

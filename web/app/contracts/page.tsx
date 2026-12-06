@@ -8,7 +8,7 @@ const card = { background: 'var(--rbl-surface)', border: '1px solid var(--rbl-bo
 const usd = (n: number) => `$${Math.round(n).toLocaleString('en-US')}`
 
 export const metadata = {
-  title: 'Contracts and bids — who the Town Board agreed to pay in 2026',
+  title: 'Contracts and bids: who the Town Board agreed to pay in 2026',
   description:
     'Every 2026 Riverhead Town Board resolution that awards a bid, extends one, buys equipment, changes a construction contract or hires a firm, with the vendor and amount in the resolution’s own words.',
 }

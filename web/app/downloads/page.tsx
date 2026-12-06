@@ -7,7 +7,7 @@ const base = process.env.NEXT_PUBLIC_BASE_PATH || ''
 const card = { background: 'var(--rbl-surface)', border: '1px solid var(--rbl-border-subtle)', borderRadius: 16, padding: 18 } as const
 
 export const metadata = {
-  title: 'Data Downloads — CSV, JSON & research packets',
+  title: 'Data Downloads: CSV, JSON & research packets',
   description: 'Download Riverhead budget, payroll, salary, voting and financial-report data as CSV, JSON or curated ZIP research packets.',
 }
 
@@ -119,7 +119,7 @@ export default function DownloadsPage() {
           { label: 'Attribution', text: 'data is derived from public Town of Riverhead records; verify against the official documents before publishing.' },
         ]}
       >
-        Working on a story, a study, or your own analysis? Take the data with you — no scraping required.
+        Working on a story, a study, or your own analysis? Take the data with you: no scraping required.
       </PlainCallout>
 
       <section style={{ ...card, marginBottom: 18 }}>

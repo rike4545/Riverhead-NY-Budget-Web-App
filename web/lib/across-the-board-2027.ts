@@ -48,10 +48,10 @@ export const acrossTheBoard2027 = {
 
   // Applying 2.5% to different bases (all funds, from the Supplement).
   bases: [
-    { label: '2.5% of every expenditure line, all funds', base: all, note: 'Blunt maximum — treats salaries, pensions, and debt service as if they could be shaved 2.5% by directive. They can’t.' },
+    { label: '2.5% of every expenditure line, all funds', base: all, note: 'Blunt maximum: treats salaries, pensions, and debt service as if they could be shaved 2.5% by directive. They can’t.' },
     { label: '2.5% of General Fund appropriations', base: generalFund, note: 'The usual target of a “everyone cut 2.5%” memo.' },
-    { label: '2.5% of controllable + personnel (no mandated)', base: notMandated, note: 'Excludes pension, debt, insurance, payroll taxes — costs a directive can’t change.' },
-    { label: '2.5% of controllable lines only', base: controllableTotal, note: 'The genuinely discretionary base — supplies, contracts, equipment, professional services.' },
+    { label: '2.5% of controllable + personnel (no mandated)', base: notMandated, note: 'Excludes pension, debt, insurance, payroll taxes: costs a directive can’t change.' },
+    { label: '2.5% of controllable lines only', base: controllableTotal, note: 'The discretionary base: supplies, contracts, equipment, professional services.' },
   ],
 
   // Per fund: the Tentative and the 2.5% slice, plus the slice of just that
@@ -70,8 +70,8 @@ export const acrossTheBoard2027 = {
   ].sort((a, b) => b.tentative - a.tentative),
 
   takeaway:
-    `A flat 2.5% General Fund cut pencils out to about ${usd(gfCut)} — ${(gfCut / GAP).toFixed(1)} times the ${usd(GAP)} payroll-pressure gap. ` +
-    `But about ${Math.round(fixedShare * 100)}% of spending is personnel and mandated cost that a directive can’t touch; trim only the genuinely controllable lines and 2.5% yields about ${usd(controllableCut)}` +
-    (controllableCut < GAP ? ` — short of the gap on its own.` : `, which covers the gap only if every controllable line in every fund is cut.`) +
+    `A flat 2.5% General Fund cut pencils out to about ${usd(gfCut)}: ${(gfCut / GAP).toFixed(1)} times the ${usd(GAP)} payroll-pressure gap. ` +
+    `But about ${Math.round(fixedShare * 100)}% of spending is personnel and mandated cost that a directive can’t touch; trim only the controllable lines and 2.5% yields about ${usd(controllableCut)}` +
+    (controllableCut < GAP ? `: short of the gap on its own.` : `, which covers the gap only if every controllable line in every fund is cut.`) +
     ` That’s why the targeted, line-item package above (which reaches the controllable over-budget lines specifically) does more than a blunt across-the-board percentage.`,
 }

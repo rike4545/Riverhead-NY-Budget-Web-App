@@ -36,7 +36,7 @@ export default function ManagementSalaryHistory() {
         </h3>
         <p style={{ color: 'var(--rbl-text-body)', fontSize: 14.5, lineHeight: 1.6, marginTop: 0 }}>
           One year-over-year step tells you something happened. Four tells you whether it is a pattern. These are the
-          Board-authorized salaries for the positions the Town sets <strong>individually</strong> — the ones whose
+          Board-authorized salaries for the positions the Town sets <strong>individually</strong>: the ones whose
           schedule line carries no grade and step, because they are not on the union grid. That blank column is the
           Town&apos;s own distinction, not one drawn here.
         </p>
@@ -69,7 +69,7 @@ export default function ManagementSalaryHistory() {
         )}
 
         <p style={{ color: 'var(--rbl-text-body)', fontSize: 13.6, lineHeight: 1.6, marginTop: 0, marginBottom: 12 }}>
-          A graded employee also moves up steps inside their grade, so neither column is a pure raise rate — and{' '}
+          A graded employee also moves up steps inside their grade, so neither column is a pure raise rate, and{' '}
           {comparison.management.n} people is a small sample, which is why the difference is shown as a reason to look
           rather than a conclusion. What it is not is an artifact of who got excluded: counting every position whose
           printed title moved, promotions included, leaves the gap in the same direction.
@@ -122,7 +122,7 @@ export default function ManagementSalaryHistory() {
         <h3 style={{ marginTop: 0, color: 'var(--rbl-title)' }}>Why the schedule is not the answer on its own</h3>
         <p style={{ color: 'var(--rbl-text-body)', fontSize: 14.5, lineHeight: 1.6, marginTop: 0 }}>
           Every figure above is the schedule <em>as adopted in January</em>. On January 4, 2023 the Board adopted the
-          schedule and then adopted {january2023.count} resolutions paying people above it — each one worded as an
+          schedule and then adopted {january2023.count} resolutions paying people above it, each one worded as an
           increase &ldquo;in addition to the salary set forth in resolution setting salaries for 2023.&rdquo; None of
           them appears in the 2023 column. They surface a year later, in the 2024 schedule, with nothing on that line
           to say where the increase came from.
@@ -177,7 +177,7 @@ export default function ManagementSalaryHistory() {
           {limits.map((l, i) => <li key={i} style={{ marginBottom: 6 }}>{l}</li>)}
         </ul>
         <p style={{ color: 'var(--rbl-text-muted)', fontSize: 12.8, lineHeight: 1.55, marginTop: 12, marginBottom: 0 }}>
-          Source: {source.title} — {source.detail}
+          Source: {source.title}: {source.detail}
         </p>
       </section>
     </>

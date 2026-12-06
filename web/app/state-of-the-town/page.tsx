@@ -14,7 +14,7 @@ const link = { color: 'var(--rbl-link)', fontWeight: 600 } as const
 const muted = { color: 'var(--rbl-text-muted)', fontSize: 14 } as const
 
 export const metadata = {
-  title: 'State of the Town and inaugural addresses — what Riverhead’s Supervisors said',
+  title: 'State of the Town and inaugural addresses: what Riverhead’s Supervisors said',
   description: 'Why a Supervisor’s State of the Town and inaugural addresses matter, what the law does and does not require, and what each Riverhead Supervisor since 2010 did, with every source labelled.',
 }
 

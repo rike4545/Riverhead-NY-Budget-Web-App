@@ -86,7 +86,7 @@ export const cpfAuthority = {
     { year: 2022, what: 'The Peconic Bay Region Community Housing Act authorized a separate community-housing fund alongside the CPF.' },
   ],
   note:
-    "The Peconic Bay Region Community Preservation Fund was created by Chapter 114 of the Laws of 1998. Town Law § 64-e is the enabling statute that lets the five East End towns establish the fund by local law, and Tax Law Article 31-D authorizes the real-estate transfer tax that pays for it. None of this runs through the General Municipal Law reserve-fund article — so the CPF is not interchangeable with the reserve funds a town may create by board resolution.",
+    "The Peconic Bay Region Community Preservation Fund was created by Chapter 114 of the Laws of 1998. Town Law § 64-e is the enabling statute that lets the five East End towns establish the fund by local law, and Tax Law Article 31-D authorizes the real-estate transfer tax that pays for it. None of this runs through the General Municipal Law reserve-fund article, so the CPF is not interchangeable with the reserve funds a town may create by board resolution.",
 }
 
 // ADOPTED — the Town Board voted unanimously on July 7, 2026 (Resolution
@@ -109,7 +109,7 @@ export const cpfDebtPayoffProposal = {
   projectedAfterReserves: 19_700_000,
   voteUrl: '/meetings/',
   source: {
-    title: 'RiverheadLOCAL — "Riverhead looks to pay off remaining land-preservation debt five years early" (July 1, 2026)',
+    title: 'RiverheadLOCAL: "Riverhead looks to pay off remaining land-preservation debt five years early" (July 1, 2026)',
     url: 'https://riverheadlocal.com/2026/07/01/riverhead-looks-to-pay-off-remaining-land-preservation-debt-five-years-early/',
   },
 }

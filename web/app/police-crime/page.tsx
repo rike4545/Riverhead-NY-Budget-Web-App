@@ -20,9 +20,9 @@ const SPEND = 'var(--rbl-series-blue)'
 const CRIME = 'var(--rbl-series-gold)'
 
 export const metadata = {
-  title: 'Police spending and reported crime — Riverhead',
+  title: 'Police spending and reported crime: Riverhead',
   description:
-    'What the Town of Riverhead appropriates for its Police Department, next to the Index Crime its department reports to New York State — two public series, shown separately and compared on a common base.',
+    'What the Town of Riverhead appropriates for its Police Department, next to the Index Crime its department reports to New York State: two public series, shown separately and compared on a common base.',
 }
 
 export default function PoliceCrimePage() {
@@ -32,11 +32,11 @@ export default function PoliceCrimePage() {
   return (
     <PageShell
       title="Police spending and reported crime"
-      subtitle="What the Town appropriates for its Police Department, next to the Index Crime the department reports to New York State — shown as two series, not one line arguing with itself."
+      subtitle="What the Town appropriates for its Police Department, next to the Index Crime the department reports to New York State: shown as two series, not one line arguing with itself."
     >
       <PlainCallout
         tips={[
-          { label: 'Index Crime', text: 'the FBI’s seven-offence definition — murder, rape, robbery, aggravated assault, burglary, larceny, motor-vehicle theft. It is what New York State publishes by agency, and it is far from everything a police department does.' },
+          { label: 'Index Crime', text: 'the FBI’s seven-offence definition: murder, rape, robbery, aggravated assault, burglary, larceny, motor-vehicle theft. It is what New York State publishes by agency, and it is far from everything a police department does.' },
           { label: 'Self-reported', text: 'the counts come from the department itself. A change in how incidents are recorded moves the line without anything changing on the street.' },
           { label: 'Adopted, not spent', text: 'the dollars are adopted appropriations. Police overtime in particular routinely runs above the adopted line.' },
           { label: 'Why no single chart', text: 'dollars and crime counts have nothing to do with each other numerically. Drawing them on one axis with two scales is the oldest way to make two unrelated lines look related, so this page does not.' },
@@ -44,7 +44,7 @@ export default function PoliceCrimePage() {
       >
         Between <strong>{BASE_YEAR}</strong> and <strong>{latest?.year}</strong>, Riverhead’s Police appropriation rose{' '}
         <strong>{pct(sinceBase.spendingPct)}</strong> and the Index Crime the department reported rose{' '}
-        <strong>{pct(sinceBase.crimePct)}</strong> — almost all of it property crime, and almost all of that larceny.
+        <strong>{pct(sinceBase.crimePct)}</strong>: almost all of it property crime, and almost all of that larceny.
         Violent crime over the same years moved <strong>{pct(sinceBase.violentPct)}</strong>.
         {longRun && (
           <>
@@ -66,7 +66,7 @@ export default function PoliceCrimePage() {
       <section style={{ ...card, marginBottom: 18 }}>
         <LineChart
           title={`Both series rebased to ${BASE_YEAR} = 100`}
-          lede={`The only defensible way to show dollars and crime counts on a single axis is to stop showing dollars and crime counts — index each to its own starting value and compare the growth. The base is ${BASE_YEAR}, not 2020: Riverhead recorded ${num(joined[0]?.totalIndexCrimes ?? 0)} index crimes in the pandemic year, far below every year around it, and anchoring to that would manufacture a crime surge out of a return to normal. 2020 is still plotted below in the raw charts.`}
+          lede={`The only defensible way to show dollars and crime counts on a single axis is to stop showing dollars and crime counts: index each to its own starting value and compare the growth. The base is ${BASE_YEAR}, not 2020: Riverhead recorded ${num(joined[0]?.totalIndexCrimes ?? 0)} index crimes in the pandemic year, far below every year around it, and anchoring to that would manufacture a crime surge out of a return to normal. 2020 is still plotted below in the raw charts.`}
           source={`${sources[0].title}; Town of Riverhead adopted budgets`}
           categories={indexed.map((i) => String(i.year))}
           series={[
@@ -124,8 +124,8 @@ export default function PoliceCrimePage() {
           Riverhead polices itself because it declined to hand the job to the county. After New York passed the{' '}
           <strong>{whyOwnDepartment.enablingLegislation}</strong> legislation creating Suffolk&apos;s county-executive
           government, a referendum put a county police force to the towns. The five western towns —{' '}
-          {whyOwnDepartment.joinedCountyDistrict.join(', ')} — voted to join. The five eastern towns —{' '}
-          {whyOwnDepartment.keptOwnDepartment.join(', ')} — kept their own. The Suffolk County Police Department began
+          {whyOwnDepartment.joinedCountyDistrict.join(', ')}: voted to join. The five eastern towns —{' '}
+          {whyOwnDepartment.keptOwnDepartment.join(', ')}: kept their own. The Suffolk County Police Department began
           operating on <strong>{whyOwnDepartment.countyDepartmentBegan}</strong>, and the split has held ever since.
         </p>
         <p style={{ color: 'var(--rbl-text-body)', fontSize: 14, lineHeight: 1.65, margin: '0 0 10px' }}>
@@ -172,7 +172,7 @@ export default function PoliceCrimePage() {
         )}
         <BarRows
           title={`Reported Index Crime across the East End, ${peersComparable[0]?.year ?? ''}`}
-          lede={`Every other town police department in Suffolk County — not a selection of nearby ones, the complete set, because the western towns have no town police department to compare. Only agencies reporting a full twelve months are shown: a partial year is not a smaller number, it is an incomplete one.${peersHavePopulation ? '' : ' These are raw counts, not rates.'}`}
+          lede={`Every other town police department in Suffolk County, not a selection of nearby ones, the complete set, because the western towns have no town police department to compare. Only agencies reporting a full twelve months are shown: a partial year is not a smaller number, it is an incomplete one.${peersHavePopulation ? '' : ' These are raw counts, not rates.'}`}
           source={sources[0].title}
           rows={peersComparable.map((p) => ({
             label: p.agency.replace(' Town PD', '').replace(' PD', ''),
@@ -197,7 +197,7 @@ export default function PoliceCrimePage() {
           <p style={{ color: 'var(--rbl-warn)', fontSize: 12.8, lineHeight: 1.55, margin: '12px 0 0', fontWeight: 600 }}>
             Read these as counts, not as risk. The East End towns differ substantially in size, and a bar that is twice as
             long can mean twice the crime, twice the people, or twice the reporting. Turning counts into a rate per 10,000
-            residents needs Census population, which this build did not have — the parser computes it automatically the
+            residents needs Census population, which this build did not have: the parser computes it automatically the
             moment the key is available, rather than this page carrying a population figure typed in by hand.
           </p>
         )}
@@ -214,7 +214,7 @@ export default function PoliceCrimePage() {
       <section style={{ ...card, marginBottom: 18 }}>
         <h3 style={{ marginTop: 0, color: 'var(--rbl-title)' }}>Dollars per reported index crime</h3>
         <p style={{ color: 'var(--rbl-text-body)', fontSize: 14, lineHeight: 1.6, margin: '0 0 12px' }}>
-          This is arithmetic, not a performance measure, and it is included because someone will work it out anyway — better
+          This is arithmetic, not a performance measure, and it is included because someone will work it out anyway: better
           with the caveat attached than without. A department that prevents a crime records fewer of them, which moves this
           number the wrong way. It says nothing about whether the Town is getting value.
         </p>

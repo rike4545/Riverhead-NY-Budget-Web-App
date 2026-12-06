@@ -11,7 +11,7 @@ import data from '../../public/data/tax-bill.json'
 import { homes, uniformPercent } from '../../lib/assessment'
 
 export const metadata = {
-  title: 'My tax bill — what would I actually pay?',
+  title: 'My tax bill: what would I actually pay?',
   description:
     `Estimate the Town's portion of your property-tax bill at the 2025 and 2026 adopted rates and the ${stageDoc(2027, 'adopted') ? 'adopted' : 'proposed'} 2027 rate, from the Town's own budget books.`,
 }

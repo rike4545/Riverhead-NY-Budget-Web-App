@@ -21,19 +21,19 @@ export default function CapitalDebtCalculator() {
   return (
     <div style={{ display: 'flex', flexWrap: 'wrap', gap: 16 }}>
       <div style={{ ...card, flex: '1 1 280px', minWidth: 0, display: 'grid', gap: 16, alignContent: 'start' }}>
-        <Field label="Project cost" value={usd(projectCost)} hint="A hypothetical capital project — a road program, a facility, equipment.">
+        <Field label="Project cost" value={usd(projectCost)} hint="A hypothetical capital project: a road program, a facility, equipment.">
           <input type="range" aria-label="Project cost" min={500_000} max={30_000_000} step={100_000} value={projectCost} onChange={(e) => setProjectCost(Number(e.target.value))} style={slider} />
         </Field>
         <Field label="BAN period" value={`${banYears} yr${banYears === 1 ? '' : 's'}`} hint="How long the project is financed short-term before converting to a permanent bond.">
           <input type="range" aria-label="BAN period" min={1} max={5} step={1} value={banYears} onChange={(e) => setBanYears(Number(e.target.value))} style={slider} />
         </Field>
-        <Field label="BAN rate (assumption)" value={`${banRatePct.toFixed(2)}%`} hint="Short-term note rate — you set this; it is not a quoted Town rate.">
+        <Field label="BAN rate (assumption)" value={`${banRatePct.toFixed(2)}%`} hint="Short-term note rate: you set this; it is not a quoted Town rate.">
           <input type="range" aria-label="BAN rate assumption" min={1} max={7} step={0.05} value={banRatePct} onChange={(e) => setBanRatePct(Number(e.target.value))} style={slider} />
         </Field>
         <Field label="Bond term" value={`${bondYears} yrs`} hint="Length of the permanent, long-term serial bond once issued.">
           <input type="range" aria-label="Bond term" min={5} max={30} step={1} value={bondYears} onChange={(e) => setBondYears(Number(e.target.value))} style={slider} />
         </Field>
-        <Field label="Bond rate (assumption)" value={`${bondRatePct.toFixed(2)}%`} hint="Long-term bond rate — also user-set, not a quoted Town rate.">
+        <Field label="Bond rate (assumption)" value={`${bondRatePct.toFixed(2)}%`} hint="Long-term bond rate: also user-set, not a quoted Town rate.">
           <input type="range" aria-label="Bond rate assumption" min={1} max={7} step={0.05} value={bondRatePct} onChange={(e) => setBondRatePct(Number(e.target.value))} style={slider} />
         </Field>
       </div>
@@ -69,9 +69,9 @@ export default function CapitalDebtCalculator() {
           </div>
           <p style={{ color: 'var(--rbl-text-body)', fontSize: 13.5, lineHeight: 1.55, marginTop: 8, marginBottom: 0 }}>
             {cmp.banPremium >= 0
-              ? `At these assumptions, BAN-then-bond costs ${usd(Math.abs(cmp.banPremium))} more in total interest than bonding immediately — the price of ${banYears} year${banYears === 1 ? '' : 's'} of interest-only carrying cost on top of the eventual bond.`
-              : `At these assumptions, BAN-then-bond actually costs ${usd(Math.abs(cmp.banPremium))} less — that happens when the BAN rate is low enough relative to the bond rate that the short-term carrying cost is cheaper than locking in the long-term rate sooner.`}
-            {' '}Towns use BANs anyway when a project's final cost isn't settled yet, to avoid borrowing — and paying interest on — money that
+              ? `At these assumptions, BAN-then-bond costs ${usd(Math.abs(cmp.banPremium))} more in total interest than bonding immediately: the price of ${banYears} year${banYears === 1 ? '' : 's'} of interest-only carrying cost on top of the eventual bond.`
+              : `At these assumptions, BAN-then-bond actually costs ${usd(Math.abs(cmp.banPremium))} less: that happens when the BAN rate is low enough relative to the bond rate that the short-term carrying cost is cheaper than locking in the long-term rate sooner.`}
+            {' '}Towns use BANs anyway when a project's final cost isn't settled yet, to avoid borrowing, and paying interest on, money that
             isn't ready to be spent, and to keep the option open on when to lock in a long-term rate.
           </p>
         </section>

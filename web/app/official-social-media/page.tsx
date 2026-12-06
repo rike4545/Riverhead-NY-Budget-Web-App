@@ -9,7 +9,7 @@ const base = process.env.NEXT_PUBLIC_BASE_PATH || ''
 const card = { background: 'var(--rbl-surface)', border: '1px solid var(--rbl-border-subtle)', borderRadius: 16, padding: 20 } as const
 
 export const metadata = {
-  title: 'Personal vs. official social media — when a block becomes a First Amendment problem',
+  title: 'Personal vs. official social media: when a block becomes a First Amendment problem',
   description:
     "The Supreme Court's 2024 test in Lindke v. Freed for when a public official's social media account counts as government speech, what it means for Riverhead's Town accounts and its Board members' own pages, and what a resident who has been blocked can do.",
 }
@@ -30,7 +30,7 @@ export default function OfficialSocialMediaPage() {
   return (
     <PageShell
       title="Personal vs. official social media"
-      subtitle="A public official's social media account can be their own, or it can be the government speaking. The Supreme Court settled how to tell the difference in 2024 — and the answer decides whether blocking a resident is a private choice or a First Amendment violation."
+      subtitle="A public official's social media account can be their own, or it can be the government speaking. The Supreme Court settled how to tell the difference in 2024, and the answer decides whether blocking a resident is a private choice or a First Amendment violation."
     >
       <PlainCallout
         title="Why this sits on a budget site"
@@ -42,7 +42,7 @@ export default function OfficialSocialMediaPage() {
       >
         A great deal of what the Town decides gets announced, explained and argued over on social media before it
         ever reaches an agenda. A resident who is blocked loses access to that. This page explains the test the
-        Supreme Court set out — and it makes <strong>no claim that any Riverhead official has blocked anyone</strong>.
+        Supreme Court set out, and it makes <strong>no claim that any Riverhead official has blocked anyone</strong>.
         Nobody has audited that, and saying otherwise would need evidence this site does not have.
       </PlainCallout>
 
@@ -59,7 +59,7 @@ export default function OfficialSocialMediaPage() {
           <p style={{ color: 'var(--rbl-info-text)', fontSize: 14.2, lineHeight: 1.6, margin: '4px 0 0' }}>{ruling.holding}</p>
         </div>
         <p style={{ color: 'var(--rbl-text-muted)', fontSize: 12.6, marginTop: 10, marginBottom: 0 }}>
-          Widely-cited earlier cases — the Second Circuit&apos;s Trump ruling, the 2019 Ocasio-Cortez settlement — were
+          Widely-cited earlier cases: the Second Circuit&apos;s Trump ruling, the 2019 Ocasio-Cortez settlement, were
           decided under a different framework. <strong>Lindke replaced it.</strong> Anything describing the 2019
           approach as current law is out of date.
         </p>
@@ -111,7 +111,7 @@ export default function OfficialSocialMediaPage() {
       {/* Riverhead's accounts. */}
       <h2 style={{ color: 'var(--rbl-title)' }}>How this lands in Riverhead</h2>
       <section style={{ ...card, marginBottom: 14 }}>
-        <h3 style={{ marginTop: 0, marginBottom: 4, color: 'var(--rbl-title)', fontSize: 17 }}>The Town&apos;s own accounts — the easy case</h3>
+        <h3 style={{ marginTop: 0, marginBottom: 4, color: 'var(--rbl-title)', fontSize: 17 }}>The Town&apos;s own accounts: the easy case</h3>
         <p style={{ color: 'var(--rbl-text-body)', fontSize: 14.2, lineHeight: 1.6, marginTop: 0 }}>{townAccounts.note}</p>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(230px,1fr))', gap: 10 }}>
           {townAccounts.accounts.map((a) => (

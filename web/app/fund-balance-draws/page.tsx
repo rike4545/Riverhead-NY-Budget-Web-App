@@ -258,7 +258,7 @@ export default function FundBalanceDrawsPage() {
           {sources.map((s) => (
             <li key={s.url} style={{ marginBottom: 6 }}>
               <a href={s.url} target="_blank" rel="noreferrer" style={{ color: 'var(--rbl-accent)', fontWeight: 700 }}>{s.title} ↗</a>
-              <span style={{ color: 'var(--rbl-text-muted)' }}> — {s.detail}</span>
+              <span style={{ color: 'var(--rbl-text-muted)' }}>: {s.detail}</span>
             </li>
           ))}
         </ul>

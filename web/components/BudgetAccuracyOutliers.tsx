@@ -33,7 +33,7 @@ export default function BudgetAccuracyOutliers({
     {
       key: 'chronicOverrun',
       label: `Chronic overruns (${chronicOverrun.length})`,
-      blurb: `${columns.actual} spending ran well past the ${columns.adopted} adopted amount — the opposite problem, and a sign the baseline is set too low to be believed.`,
+      blurb: `${columns.actual} spending ran well past the ${columns.adopted} adopted amount: the opposite problem, and a sign the baseline is set too low to be believed.`,
       rows: chronicOverrun,
     },
     {

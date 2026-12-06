@@ -24,7 +24,7 @@ export const analyticsModules: AnalyticsModule[] = [
   {
     name: 'Town Board Voting Records',
     status: 'active',
-    description: 'Every recorded Town Board vote since January 2025 — 39 meetings and 1,672 resolutions with results, movers, seconders, and how each member voted — plus per-member career records listing every dissent and abstention.',
+    description: 'Every recorded Town Board vote since January 2025 (39 meetings and 1,672 resolutions with results, movers, seconders, and how each member voted) plus per-member career records listing every dissent and abstention.',
     sourceBasis: 'Official meeting minutes, fetched automatically every week from the Town’s CivicClerk portal and parsed into structured votes.',
     nextStep: 'Extend backfill to pre-2025 meetings and tag budget-related resolutions.',
   },
@@ -96,12 +96,12 @@ export const analyticsModules: AnalyticsModule[] = [
     status: 'active',
     description: 'A weekly run fetches new meeting minutes from the Town’s CivicClerk portal and re-scrapes the Town’s Financial Reports page for new PDFs, parses everything with a dedicated parser per document type (budget, AFR, payroll, salary schedule, meeting votes), rebuilds search and CSV downloads, verifies the build, commits changes, and redeploys the site.',
     sourceBasis: 'GitHub Actions running the open-source ETL against Town document sources, on a weekly schedule.',
-    nextStep: 'When the Town starts publishing a genuinely new document type, a maintainer still has to write that type’s structured parser once before its numbers show up on the site.',
+    nextStep: 'When the Town starts publishing a new document type, a maintainer still has to write that type’s structured parser once before its numbers show up on the site.',
   },
   {
     name: 'Open Data Downloads',
     status: 'active',
-    description: 'Ten datasets — payroll, salaries, raises, votes, member records, line items, fund history, and actual results — ready to download as CSV for spreadsheets or JSON for developers, regenerated automatically.',
+    description: 'Ten datasets (payroll, salaries, raises, votes, member records, line items, fund history, and actual results) ready to download as CSV for spreadsheets or JSON for developers, regenerated automatically.',
     sourceBasis: 'Every structured dataset on the site.',
     nextStep: 'Add a data dictionary describing each column.',
   },
@@ -135,7 +135,7 @@ export const automatedKpis = [
   {
     label: 'Appropriated fund balance used',
     value: dollars(fundBalanceUseSummary.totalAppropriatedFundBalanceInSummary),
-    explanation: 'Reserve and fund-balance use in the adopted budget summary — not recurring operating revenue.',
+    explanation: 'Reserve and fund-balance use in the adopted budget summary, not recurring operating revenue.',
   },
   {
     label: 'Operating funds indexed',

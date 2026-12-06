@@ -58,9 +58,9 @@ function liveFreshness(detail: Detail, now: number | null): { state: Freshness; 
   if (!basis) return { state: 'unknown', note: 'No parseable freshness date is available.' }
   const days = ageDays(now, basis)
   if (days == null) return { state: 'unknown', note: 'No parseable freshness date is available.' }
-  if (days <= policy.currentDays) return { state: 'current', note: `${days} day${days === 1 ? '' : 's'} old — inside the expected refresh window.` }
-  if (days <= policy.staleDays) return { state: 'delayed', note: `${days} days old — newer source material may be pending.` }
-  return { state: 'stale', note: `${days} days old — verify against the publisher before relying on it.` }
+  if (days <= policy.currentDays) return { state: 'current', note: `${days} day${days === 1 ? '' : 's'} old: inside the expected refresh window.` }
+  if (days <= policy.staleDays) return { state: 'delayed', note: `${days} days old: newer source material may be pending.` }
+  return { state: 'stale', note: `${days} days old: verify against the publisher before relying on it.` }
 }
 
 export default function DataQualityPage() {

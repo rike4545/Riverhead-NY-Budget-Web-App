@@ -3,7 +3,7 @@ import PlainCallout from '../../components/PlainCallout'
 import UnifiedSearch from '../../components/UnifiedSearch'
 
 export const metadata = {
-  title: 'Search Everything — budgets, payroll, salaries & votes',
+  title: 'Search Everything: budgets, payroll, salaries & votes',
   description:
     'Search Town of Riverhead budget line items, employee payroll, authorized salaries, Town Board votes, funds, and 12,000+ pages of financial documents, or ask a question and get a short answer that cites its records.',
 }

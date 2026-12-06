@@ -102,7 +102,7 @@ export const payrollSource = {
   url: 'https://www.townofriverheadny.gov/206/Financial-Reports',
 }
 export const payrollNote =
-  'Actual paid earnings (including overtime) by employee and year — retired, deceased, terminated, and on-leave people ' +
+  'Actual paid earnings (including overtime) by employee and year: retired, deceased, terminated, and on-leave people ' +
   'who earned nothing that year are excluded, so the count reflects who was actually paid, not the Town’s full roster. ' +
   'The Town’s export reports department, title, and pay class from 2022 onward. For 2018–2021, titles come from the Board’s January salary resolution for each year where the person is on it, marked as such.'
 
@@ -160,7 +160,7 @@ export function yearSummary(year: number): YearSummary | undefined {
 
 export function unionLabel(code: string): string {
   if (!code) return 'Unspecified'
-  return unionLabels[code] ? `${code} — ${unionLabels[code]}` : code
+  return unionLabels[code] ? `${code}: ${unionLabels[code]}` : code
 }
 
 // Town-wide totals across all available years.

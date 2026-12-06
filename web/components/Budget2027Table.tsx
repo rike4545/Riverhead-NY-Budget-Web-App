@@ -52,7 +52,7 @@ export default function Budget2027Table() {
     v2027: rows.reduce((s, r) => s + r.v2027, 0),
   }), [rows])
 
-  if (error) return <section style={card}>Could not load the line-item projection — reload to try again.</section>
+  if (error) return <section style={card}>Could not load the line-item projection: reload to try again.</section>
   if (!data) return <section style={card}>Loading the line-by-line projection…</section>
 
   return (

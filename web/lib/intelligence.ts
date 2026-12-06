@@ -45,7 +45,7 @@ export const narrativeInsights: IntelligenceInsight[] = [
     status: 'positive',
     value: `${dollars(gf2025.netChange)} added`,
     explanation: `The 2025 audit shows the General Fund took in ${dollars(gf2025.revenues)} and spent ${dollars(gf2025.expenditures)}. After ${dollars(gf2025.transfersOut - gf2025.transfersIn)} of net transfers to other funds, its balance grew ${dollars(gf2025.netChange)} to ${dollars(gf2025.ending)}. Revenue grew ${revenueGrowth}% on 2024 and spending ${spendingGrowth}%.`,
-    whyItMatters: `A surplus grows the Town’s savings and reduces pressure to raise taxes — but it can also mean revenues were under-forecast. The Town’s own unaudited Annual Financial Report had put the surplus at ${dollars(generalFundAfr.surplus?.['2025'] ?? 0)} and the balance at ${dollars(generalFundAfr.fundBalance?.['2025'] ?? 0)}.`,
+    whyItMatters: `A surplus grows the Town’s savings and reduces pressure to raise taxes, but it can also mean revenues were under-forecast. The Town’s own unaudited Annual Financial Report had put the surplus at ${dollars(generalFundAfr.surplus?.['2025'] ?? 0)} and the balance at ${dollars(generalFundAfr.fundBalance?.['2025'] ?? 0)}.`,
     source: `2025 audited financial statements (accepted ${AUDIT_2025.accepted.date}, Resolution ${AUDIT_2025.accepted.resolution})`,
   },
 ]

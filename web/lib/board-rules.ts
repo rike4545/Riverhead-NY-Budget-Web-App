@@ -17,7 +17,7 @@ export const meetingSchedule = {
     'If a meeting date lands on a holiday, it moves to the next business day at the same time.',
   ],
   workSessions: 'Work sessions are held Thursdays at 10:00 AM.',
-  setBy: 'The schedule is set by Board resolution, so it can change — check the current calendar before relying on it.',
+  setBy: 'The schedule is set by Board resolution, so it can change: check the current calendar before relying on it.',
   quorum: 'A majority of the Board is a quorum.',
 }
 
@@ -50,7 +50,7 @@ export const speakingRules: SpeakingRule[] = [
   {
     rule: 'On a resolution, five minutes',
     detail:
-      'Before resolutions are introduced, the Supervisor may allow any member of the audience to speak for up to five minutes on a resolution that is on the agenda but not set down for a public hearing. It is discretionary — the Supervisor sets the terms.',
+      'Before resolutions are introduced, the Supervisor may allow any member of the audience to speak for up to five minutes on a resolution that is on the agenda but not set down for a public hearing. It is discretionary: the Supervisor sets the terms.',
   },
   {
     rule: 'At a public hearing, no time limit',

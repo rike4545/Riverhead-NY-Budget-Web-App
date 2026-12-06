@@ -19,7 +19,7 @@ const th = { padding: '8px 10px', fontSize: 13, color: 'var(--rbl-text-muted)', 
 const td = { padding: '7px 10px' } as const
 
 export const metadata = {
-  title: 'Assessment roll — what Riverhead’s property is worth, by kind',
+  title: 'Assessment roll: what Riverhead’s property is worth, by kind',
   description: 'Graphs from the Assessor’s 2026 tentative and final rolls: market value by property class, exemptions, one-family home values and what changed between the two rolls.',
 }
 

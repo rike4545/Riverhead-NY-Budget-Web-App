@@ -34,9 +34,9 @@ export { FUND_BALANCE_OBJECT }
 // it is not a draw on any operating fund's accumulated surplus.
 const NON_OPERATING_FUNDS: Record<string, string> = {
   H01: 'Capital Projects Fund',
-  EW3: 'Water District — developer fees',
-  ES2: 'Sewer — developer fees',
-  CM5: 'Community Preservation — capital',
+  EW3: 'Water District: developer fees',
+  ES2: 'Sewer: developer fees',
+  CM5: 'Community Preservation: capital',
   CD1: 'Community Development',
   // Two sewer funds the 2026 capital statements use that the adopted-budget
   // extract does not carry. Labeled from the Town's own account descriptions
@@ -379,11 +379,11 @@ export function grantCost(funding: ResolutionFunding | null | undefined): string
   if (funding.matchRequired) {
     const pct = funding.matchPercent
     return pct
-      ? `Requires a ${pct}% local match — that share is Town money, not grant money.`
-      : 'Requires a local match — that share is Town money, not grant money.'
+      ? `Requires a ${pct}% local match: that share is Town money, not grant money.`
+      : 'Requires a local match: that share is Town money, not grant money.'
   }
   if (funding.reimbursementBasis) {
-    return 'Paid on a reimbursement basis — the Town spends first and is paid back.'
+    return 'Paid on a reimbursement basis: the Town spends first and is paid back.'
   }
   if (funding.matchRequired === false) return 'The statement says no local match is required.'
   return null

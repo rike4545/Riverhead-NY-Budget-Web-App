@@ -14,7 +14,7 @@ const link = { color: 'var(--rbl-link)', fontWeight: 600 } as const
 const muted = { color: 'var(--rbl-text-muted)', fontSize: 14 } as const
 
 export const metadata = {
-  title: 'Comprehensive Plan tracker — what Riverhead has and has not adopted',
+  title: 'Comprehensive Plan tracker: what Riverhead has and has not adopted',
   description: 'The 2024 Comprehensive Plan Update’s main land use recommendations, each checked against Town Board resolutions: which became law, which are under way, and which have seen no action.',
 }
 

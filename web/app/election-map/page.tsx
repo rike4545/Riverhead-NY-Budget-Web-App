@@ -18,7 +18,7 @@ const longDate = (iso: string) => new Date(`${iso.slice(0, 10)}T12:00:00`).toLoc
 const counted = (n: number) => ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'][n] ?? String(n)
 
 export const metadata = {
-  title: 'Election map — how each Riverhead district voted',
+  title: 'Election map: how each Riverhead district voted',
   description: "Riverhead's 22 election districts, colored by how each voted from 2013 to 2026, from Supervisor to President, with any two candidates compared district by district, and turnout since 2013.",
 }
 

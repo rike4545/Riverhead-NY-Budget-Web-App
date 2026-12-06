@@ -183,7 +183,7 @@ const ORDINAL = ['', '', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh
 
 const NARRATIVES: Record<ProgramKey, { plain: string; buys: string[]; narrative: (f: Facts) => string }> = {
   '1': {
-    plain: 'Running the Town itself — the offices, the records, the lawyers, the buildings.',
+    plain: 'Running the Town itself: the offices, the records, the lawyers, the buildings.',
     narrative: (f) =>
       `This is the machinery every other service runs on top of. It pays the Town Board and Supervisor, the Town Clerk who holds the records, the Assessors who value every property in Town, the Tax Receiver who collects on them, the Attorney who defends the Town, the Justice Court, and the finance and purchasing staff who move the money. It also keeps Town Hall standing, heats it, insures it, and runs the IT that everything else depends on. Almost none of it can be charged to a user, so in ${f.title} it recovers about ${Math.round(f.p.recoveryPct)} cents on the dollar.`,
     buys: [
@@ -215,7 +215,7 @@ const NARRATIVES: Record<ProgramKey, { plain: string; buys: string[]; narrative:
   '4': {
     plain: 'The ambulance district, the registrar of births and deaths, and narcotics guidance.',
     narrative: (f) => {
-      const opening = 'Small in dollars, and almost entirely the Ambulance District — a separate taxing district that pays for emergency medical response. The rest is the Registrar of Vital Statistics, who issues the birth and death certificates residents actually come to Town Hall for, and a contribution to the Narcotics Guidance Council.'
+      const opening = 'Small in dollars, and almost entirely the Ambulance District: a separate taxing district that pays for emergency medical response. The rest is the Registrar of Vital Statistics, who issues the birth and death certificates residents actually come to Town Hall for, and a contribution to the Narcotics Guidance Council.'
       if (f.p.recoveryPct < 100) return `${opening} In ${f.title}, about ${percent(f.p.recoveryPct)} of the cost comes back through ambulance billing and certificate fees.`
       const reserve = f.figures.setAsideLines.filter((l) => l.fund === 'SM1').reduce((s, l) => s + l.amount, 0)
       return `${opening} In ${f.title}, ambulance billing was budgeted above the whole function’s cost${reserve > 0 ? `, and the Ambulance District budgeted ${usd(reserve)} into the reserve its budget calls “RVAC & Improvements Reserve”. This page counts money put into savings as set aside rather than spent` : ''}, so Health shows fees above its cost that year.`
@@ -229,7 +229,7 @@ const NARRATIVES: Record<ProgramKey, { plain: string; buys: string[]; narrative:
   '5': {
     plain: 'Roads, snow, streetlights and public parking.',
     narrative: () =>
-      'The Highway Fund keeps roughly 200 centerline miles of Town road passable — resurfacing, patching, drainage, brush, and the plows and sanders that come out overnight in a storm. The Street Lighting District pays the power bill and maintains the fixtures; the Public Parking District covers the downtown lots. Almost none of this is charged to users, so it is carried by the Highway Fund’s own tax levy. What the Town spends per mile is worth comparing against the other nine Suffolk towns.',
+      'The Highway Fund keeps roughly 200 centerline miles of Town road passable: resurfacing, patching, drainage, brush, and the plows and sanders that come out overnight in a storm. The Street Lighting District pays the power bill and maintains the fixtures; the Public Parking District covers the downtown lots. Almost none of this is charged to users, so it is carried by the Highway Fund’s own tax levy. What the Town spends per mile is worth comparing against the other nine Suffolk towns.',
     buys: [
       'General road repairs, resurfacing and drainage',
       'Snow removal and storm response',
@@ -241,7 +241,7 @@ const NARRATIVES: Record<ProgramKey, { plain: string; buys: string[]; narrative:
   '6': {
     plain: 'Senior nutrition and home aid, plus economic development and veterans’ services.',
     narrative: (f) =>
-      `Mostly Programs for the Aging — the senior nutrition centre and Meals on Wheels, plus the in-home services that keep older residents out of institutional care. This is the program most dependent on money from somewhere else: state and county aid, SNAP reimbursement and donations cover ${percent(f.p.recoveryPct)} of its cost in ${f.title}, so the Town’s own net cost is modest against what it delivers. The remainder is publicity and economic development, and a small line for veterans’ services.`,
+      `Mostly Programs for the Aging: the senior nutrition centre and Meals on Wheels, plus the in-home services that keep older residents out of institutional care. This is the program most dependent on money from somewhere else: state and county aid, SNAP reimbursement and donations cover ${percent(f.p.recoveryPct)} of its cost in ${f.title}, so the Town’s own net cost is modest against what it delivers. The remainder is publicity and economic development, and a small line for veterans’ services.`,
     buys: [
       'Senior nutrition centre and Meals on Wheels',
       'EISEP in-home services and residential repair for older residents',
@@ -252,7 +252,7 @@ const NARRATIVES: Record<ProgramKey, { plain: string; buys: string[]; narrative:
   '7': {
     plain: 'Recreation, parks, beaches, youth and senior programs, the marina and the Town Historian.',
     narrative: (f) =>
-      `The most visible thing the Town does per dollar spent, and one of the few that pays much of its own way — recreation programs, beach passes, facility rentals, marina slips and parking permits together return ${percent(f.p.recoveryPct)} of what the function costs in ${f.title}. Its staff count is large next to its dollars: ${f.staff} people were paid in ${f.staffYear}, ${f.staffRank === 1 ? 'more than any other program' : `the ${ORDINAL[f.staffRank]} most of any program`}, because summer recreation and beach staffing run on a large seasonal and part-time workforce.`,
+      `The most visible thing the Town does per dollar spent, and one of the few that pays much of its own way: recreation programs, beach passes, facility rentals, marina slips and parking permits together return ${percent(f.p.recoveryPct)} of what the function costs in ${f.title}. Its staff count is large next to its dollars: ${f.staff} people were paid in ${f.staffYear}, ${f.staffRank === 1 ? 'more than any other program' : `the ${ORDINAL[f.staffRank]} most of any program`}, because summer recreation and beach staffing run on a large seasonal and part-time workforce.`,
     buys: [
       'Recreation programs, instruction and adult leagues',
       'Parks, playgrounds and recreation centres',
@@ -445,7 +445,7 @@ export const method = [
   },
   {
     title: 'Revenue is matched to programs by the Town’s own account tag',
-    body: 'The last segment of every revenue account carries the same function group as the spending side. Building Inspection Fees end in 3, so they land against Public Safety; Site Plan Fees end in 8 and land against Home & Community Services. Revenue with a letter instead — property tax, sales tax, PILOTs, mortgage tax — belongs to no single program and is reported separately.',
+    body: 'The last segment of every revenue account carries the same function group as the spending side. Building Inspection Fees end in 3, so they land against Public Safety; Site Plan Fees end in 8 and land against Home & Community Services. Revenue with a letter instead (property tax, sales tax, PILOTs, mortgage tax) belongs to no single program and is reported separately.',
   },
   {
     title: 'Pension and health insurance are pushed back onto the programs that earned them',
@@ -469,11 +469,11 @@ export const method = [
   },
   {
     title: 'Staff counts are the one thing we classified ourselves',
-    body: `Payroll department names are operational units — "Squad 4 - Police" — rather than account codes, so mapping them to functions is our work, not the Town’s. Each budget year uses that year’s payroll, or the latest one (${payrollYear}) for years the payroll has not reached; all ${latestPayroll.headcount} people in the ${payrollYear} payroll are accounted for. Headcount is bodies on the payroll, not full-time equivalents, so seasonal recreation staff count the same as a full-time clerk.`,
+    body: `Payroll department names are operational units, "Squad 4 - Police", rather than account codes, so mapping them to functions is our work, not the Town’s. Each budget year uses that year’s payroll, or the latest one (${payrollYear}) for years the payroll has not reached; all ${latestPayroll.headcount} people in the ${payrollYear} payroll are accounted for. Headcount is bodies on the payroll, not full-time equivalents, so seasonal recreation staff count the same as a full-time clerk.`,
   },
   {
     title: 'Per-resident and per-household are scale, not a bill',
-    body: `Population is the Census Bureau’s ${population.toLocaleString()} estimate; households are ${households.toLocaleString()} ± ${householdsMoe} from ${censusDataset}. Dividing the Town’s net cost by either one says how big Town government is relative to the people in it, and the same counts divide every year. It is not what you owe — commercial property carries a large share of the levy, and your actual bill depends on your assessment.`,
+    body: `Population is the Census Bureau’s ${population.toLocaleString()} estimate; households are ${households.toLocaleString()} ± ${householdsMoe} from ${censusDataset}. Dividing the Town’s net cost by either one says how big Town government is relative to the people in it, and the same counts divide every year. It is not what you owe: commercial property carries a large share of the levy, and your actual bill depends on your assessment.`,
   },
 ]
 

@@ -52,7 +52,7 @@ export const timeline: Milestone[] = [
     kind: 'property',
     what: 'The science center moves to buy the old Swezey’s building',
     detail:
-      'Board president Laurence Oxman announced the purchase of 111 East Main Street, the former Swezey’s Department Store, for a permanent home — 24,000 square feet over two floors, quadruple its existing space. Plans were unveiled at a February 14 press conference where Supervisor Yvette Aguiar called it “a heart transplant for Riverhead.” The completed purchase, in April 2020, was $1.45 million.',
+      'Board president Laurence Oxman announced the purchase of 111 East Main Street, the former Swezey’s Department Store, for a permanent home: 24,000 square feet over two floors, quadruple its existing space. Plans were unveiled at a February 14 press conference where Supervisor Yvette Aguiar called it “a heart transplant for Riverhead.” The completed purchase, in April 2020, was $1.45 million.',
     source: 'RiverheadLOCAL, February 4 and 14, 2020; April 1, 2025',
   },
   {
@@ -60,7 +60,7 @@ export const timeline: Milestone[] = [
     kind: 'property',
     what: 'The Town buys three buildings east of the science center',
     detail:
-      'Two were demolished, creating the green space that became the public plaza. The third, 127 East Main Street, was left standing and cost the Town $2,650,000 — a two-storey building with two ground-floor storefronts and offices above, partly tenanted. One storefront was leased to the bar Craft’d; the other now houses the Riverhead Chamber of Commerce and the Business Improvement District.',
+      'Two were demolished, creating the green space that became the public plaza. The third, 127 East Main Street, was left standing and cost the Town $2,650,000: a two-storey building with two ground-floor storefronts and offices above, partly tenanted. One storefront was leased to the bar Craft’d; the other now houses the Riverhead Chamber of Commerce and the Business Improvement District.',
     source: 'RiverheadLOCAL, April 1, 2025',
   },
   {
@@ -68,7 +68,7 @@ export const timeline: Milestone[] = [
     kind: 'money',
     what: 'A bond anticipation note funds the property purchases',
     detail:
-      'A $2,800,000 note for “Purchase of Town Square properties.” It stood at $2,725,000 at the close of 2025 and reached its maturity date on August 14, 2026 — five years after issue, which is the statutory outside limit for converting a capital note into long-term bonds.',
+      'A $2,800,000 note for “Purchase of Town Square properties.” It stood at $2,725,000 at the close of 2025 and reached its maturity date on August 14, 2026: five years after issue, which is the statutory outside limit for converting a capital note into long-term bonds.',
     source: '2025 Annual Financial Report, Statement of Indebtedness',
   },
   {
@@ -76,7 +76,7 @@ export const timeline: Milestone[] = [
     kind: 'build',
     what: 'The developer files a $32.7M private budget for review',
     detail:
-      'The Community Development Agency’s Qualified and Eligible review produced a CPA verification of the developer’s financial capacity and a development budget totalling $32,672,889.76 — about 97% of it a construction loan and developer equity, with a $1,000,000 Restore NY grant the only public money in it. J. Petrocelli had already been designated master developer in April 2022; this was the review that had to clear before the land could change hands.',
+      'The Community Development Agency’s Qualified and Eligible review produced a CPA verification of the developer’s financial capacity and a development budget totalling $32,672,889.76, about 97% of it a construction loan and developer equity, with a $1,000,000 Restore NY grant the only public money in it. J. Petrocelli had already been designated master developer in April 2022; this was the review that had to clear before the land could change hands.',
     source: 'Town of Riverhead, Town Square QE Documents',
   },
   {
@@ -84,7 +84,7 @@ export const timeline: Milestone[] = [
     kind: 'money',
     what: 'The Board approves the developer agreement and the land sale',
     detail:
-      'Resolution 2025-696 declared J. Petrocelli Riverhead Town Square LLC a qualified and eligible sponsor under the State Urban Renewal Law, which lets the Town sell it the land — including the standing building at 127 East Main Street — for $2,625,000 without competitive bidding. The same action authorized the master developer agreement, under which the Town pays the company a construction management fee of 7% of the cost of building the public plaza, playground, walkways and amphitheatre, and takes on certain maintenance obligations for them. Adopted unanimously, moved by Rothwell and seconded by Kern, after fifteen letters of objection and a run of critical public comment.',
+      'Resolution 2025-696 declared J. Petrocelli Riverhead Town Square LLC a qualified and eligible sponsor under the State Urban Renewal Law, which lets the Town sell it the land, including the standing building at 127 East Main Street, for $2,625,000 without competitive bidding. The same action authorized the master developer agreement, under which the Town pays the company a construction management fee of 7% of the cost of building the public plaza, playground, walkways and amphitheatre, and takes on certain maintenance obligations for them. Adopted unanimously, moved by Rothwell and seconded by Kern, after fifteen letters of objection and a run of critical public comment.',
     source: 'Town Board resolution 2025-696; RiverheadLOCAL, August 6, 2025',
   },
   {
@@ -100,7 +100,7 @@ export const timeline: Milestone[] = [
     kind: 'build',
     what: 'Groundbreaking',
     detail:
-      'The Town held its groundbreaking ceremony and published a full accounting of the public money behind the project — $34.9 million across seven federal, state and county awards. Supervisor Tim Hubbard called it “a vision that has been 30 years in the making.”',
+      'The Town held its groundbreaking ceremony and published a full accounting of the public money behind the project: $34.9 million across seven federal, state and county awards. Supervisor Tim Hubbard called it “a vision that has been 30 years in the making.”',
     source: 'Town of Riverhead press release, December 12, 2025',
   },
   {
@@ -114,7 +114,7 @@ export const timeline: Milestone[] = [
   {
     date: 'April–June 2026',
     kind: 'legal',
-    what: 'The Board votes to take the property — over the Supervisor’s objection',
+    what: 'The Board votes to take the property: over the Supervisor’s objection',
     detail:
       'Three votes, none unanimous. The acquisition was affirmed 3-2 on April 7 and the condemnation hearing set 3-2 on April 21, with Supervisor Halpin and Councilman Kern against both. The findings under the Eminent Domain Procedure Law passed 3-1 on June 2 with the same two abstaining.',
     source: 'Town Board resolutions 2026-327, 2026-404 and 2026-553',
@@ -148,7 +148,7 @@ export const timeline: Milestone[] = [
     kind: 'build',
     what: 'The Peconic River Hotel wins site plan and special permit approval',
     detail:
-      'A unanimous 5-0 vote on resolution 2026-746, for a five-storey, 94-room Tapestry by Hilton at 117–127 East Main Street — 69,738 square feet on about 0.42 acres, with retail, a restaurant, a café and nine staff parking spaces below. The same meeting ratified resolution 2026-762. The developer had used its right to six more months of site work, delaying the sale, so in the interim the note would be paid with $1,874,218 of General Fund appropriated fund balance and $122,500 of rent, and the fund balance “will be reimbursed” once the sale is complete.',
+      'A unanimous 5-0 vote on resolution 2026-746, for a five-storey, 94-room Tapestry by Hilton at 117–127 East Main Street: 69,738 square feet on about 0.42 acres, with retail, a restaurant, a café and nine staff parking spaces below. The same meeting ratified resolution 2026-762. The developer had used its right to six more months of site work, delaying the sale, so in the interim the note would be paid with $1,874,218 of General Fund appropriated fund balance and $122,500 of rent, and the fund balance “will be reimbursed” once the sale is complete.',
     source: 'RiverheadLOCAL, August 5, 2026; Town Board resolutions 2026-746 and 2026-762',
   },
   {
@@ -206,20 +206,20 @@ export const developmentBudget = {
   ],
   uses: [
     { label: 'Hard costs', amount: 26_079_289.76, note: 'Includes $2,125,000 of parking garage construction, $1,579,000 of hotel infrastructure at the plaza, and $450,000 to demolish the existing building.' },
-    { label: 'Land acquisition', amount: 2_625_000, note: 'The developer acquiring the parcels — money flowing toward the Town, not out of it. Credits against this price reduce what the Town actually banks; see the land sale below.' },
+    { label: 'Land acquisition', amount: 2_625_000, note: 'The developer acquiring the parcels: money flowing toward the Town, not out of it. Credits against this price reduce what the Town actually banks; see the land sale below.' },
     { label: 'Soft costs', amount: 3_365_600, note: 'Architecture and engineering, appraisal, legal, financing points, and a $1,680,000 interest reserve.' },
     { label: 'Contingency', amount: 603_000, note: 'Held against hard costs.' },
   ],
   // Worth stating plainly, because it is the thing most easily got wrong.
   whoPays:
-    'Of the $32.7 million, roughly 97% is private — a construction loan and developer equity. The only public money in this budget is a $1,000,000 Restore NY grant awarded in 2024. None of it is Town fund balance. A letter of support in the same filing describes it as “this privately funded project.” Two things qualify that without contradicting it: the budget is a July 2025 snapshot the developer later revised upward to about $35.1 million, and it books cash only — it does not show the tax abatement now pending before the Industrial Development Agency, nor the public commitments listed further down that carry no price.',
+    'Of the $32.7 million, roughly 97% is private: a construction loan and developer equity. The only public money in this budget is a $1,000,000 Restore NY grant awarded in 2024. None of it is Town fund balance. A letter of support in the same filing describes it as “this privately funded project.” Two things qualify that without contradicting it: the budget is a July 2025 snapshot the developer later revised upward to about $35.1 million, and it books cash only. It does not show the tax abatement now pending before the Industrial Development Agency, nor the public commitments listed further down that carry no price.',
 }
 
 // The two documents disagree about the building, and both are dated.
 export const scopeDiscrepancy = {
   headline: 'The condominiums were dropped, and that has a tax consequence',
   detail:
-    'The July 2025 budget describes 76 hotel rooms and 12 condominium units — 88 keys, the figure its cost-per-key is calculated on. The approved building has none: 94 rooms, of which 80 are guest rooms and 14 are suites, hotel-only. Twelve owner-occupied condominiums would have entered the assessment roll as taxable residential property paying town, county and school taxes; hotel rooms do not. Laura Jens-Smith asked the Board in June 2026 whether it had evaluated that difference in assessed value, property tax and school tax revenue. No analysis answering that question has been published.',
+    'The July 2025 budget describes 76 hotel rooms and 12 condominium units: 88 keys, the figure its cost-per-key is calculated on. The approved building has none: 94 rooms, of which 80 are guest rooms and 14 are suites, hotel-only. Twelve owner-occupied condominiums would have entered the assessment roll as taxable residential property paying town, county and school taxes; hotel rooms do not. Laura Jens-Smith asked the Board in June 2026 whether it had evaluated that difference in assessed value, property tax and school tax revenue. No analysis answering that question has been published.',
 }
 
 // THE VOTES. The September offer was unanimous, and reporting only that would
@@ -239,12 +239,12 @@ export type BoardVote = {
 export const boardRecord: BoardVote[] = [
   {
     date: 'April 1, 2025', number: '2025-316',
-    title: 'Sets the public hearing on acquiring SNR Bar 25 Corp’s lease — the Craft’d bar at 127 East Main Street',
+    title: 'Sets the public hearing on acquiring SNR Bar 25 Corp’s lease: the Craft’d bar at 127 East Main Street',
     result: 'Adopted unanimously', contested: false,
   },
   {
     date: 'June 3, 2025', number: '2025-499',
-    title: 'Findings and determination under the Eminent Domain Procedure Law — the Craft’d leasehold',
+    title: 'Findings and determination under the Eminent Domain Procedure Law: the Craft’d leasehold',
     result: 'Adopted 4–1', contested: true, dissent: 'Kern voted no.',
   },
   {
@@ -254,7 +254,7 @@ export const boardRecord: BoardVote[] = [
   },
   {
     date: 'August 5, 2025', number: '2025-696',
-    title: 'Designates J. Petrocelli Riverhead Town Square LLC a qualified and eligible sponsor and authorizes the master developer agreement — the vote that permits the $2,625,000 land sale without competitive bidding',
+    title: 'Designates J. Petrocelli Riverhead Town Square LLC a qualified and eligible sponsor and authorizes the master developer agreement: the vote that permits the $2,625,000 land sale without competitive bidding',
     result: 'Adopted unanimously', contested: false,
   },
   {
@@ -284,7 +284,7 @@ export const boardRecord: BoardVote[] = [
   },
   {
     date: 'June 2, 2026', number: '2026-553',
-    title: 'Findings and determination under the Eminent Domain Procedure Law — fee title to 111 East Main Street',
+    title: 'Findings and determination under the Eminent Domain Procedure Law: fee title to 111 East Main Street',
     result: 'Adopted 3–1', contested: true, dissent: 'Halpin and Kern abstained rather than voting no.',
   },
   {
@@ -310,7 +310,7 @@ export const boardRecord: BoardVote[] = [
 ]
 
 export const voteSummary =
-  'Every money vote on this project has been unanimous. Every vote to take the property was not. The Supervisor voted against the acquisition in April 2026 and against setting the condemnation hearing two weeks later, then abstained when the findings were adopted in June. Councilman Kern did the same, and had voted no on the leasehold findings a year earlier. Three members — Rothwell, Merrifield and Waski — carried it each time.'
+  'Every money vote on this project has been unanimous. Every vote to take the property was not. The Supervisor voted against the acquisition in April 2026 and against setting the condemnation hearing two weeks later, then abstained when the findings were adopted in June. Councilman Kern did the same, and had voted no on the leasehold findings a year earlier. Three members (Rothwell, Merrifield and Waski) carried it each time.'
 
 // PUBLIC MONEY. The Town published a complete itemisation at the December 2025
 // groundbreaking, which is a better source than any reporting: seven awards from
@@ -326,7 +326,7 @@ export const publicMoney = {
     { label: 'NYS Downtown Revitalization Initiative, Department of State', amount: 4_200_000, level: 'state' as const,
       note: 'Riverhead’s downtown won a $10 million DRI award in January 2022; this is the share directed to the Town Square itself.' },
     { label: 'Empire State Development', amount: 3_200_000, level: 'state' as const,
-      note: 'Includes the $1,400,000 for the riverfront amphitheatre that the Board accepted by resolution 2025-591 — a part of this line, not an addition to it.' },
+      note: 'Includes the $1,400,000 for the riverfront amphitheatre that the Board accepted by resolution 2025-591: a part of this line, not an addition to it.' },
     { label: 'Suffolk County Jumpstart', amount: 2_400_000, level: 'county' as const, note: '' },
     { label: 'NYS Parks, Recreation and Historic Preservation', amount: 500_000, level: 'state' as const, note: '' },
     { label: 'Brownfield Opportunity Area funds, Department of State', amount: 400_000, level: 'state' as const, note: '' },
@@ -352,13 +352,13 @@ export const landAssembly = {
   ],
   knownTotal: 7_020_000,
   whatStaysPublic:
-    'Of the three buildings bought in 2020–21, 117 East Main Street — tax lot 12 — is not part of the sale to the developer. It stays in public hands and becomes part of the square. What is being sold on is 121 and 127, plus an adjoining parcel.',
+    'Of the three buildings bought in 2020–21, 117 East Main Street, tax lot 12, is not part of the sale to the developer. It stays in public hands and becomes part of the square. What is being sold on is 121 and 127, plus an adjoining parcel.',
   financing:
     'The Board authorized $5,500,000 of bonding in August 2020 to cover the purchase price, site work and demolition. The $2,800,000 bond anticipation note issued in August 2021 is part of that authorization rather than money on top of it. The 2026 taking, by contrast, is being paid from fund balance.',
   missing:
-    'The settlement figure is known — $170,000, with the company to vacate by September 30, 2025 and the Town to pay by October 15. The Board had funded a $120,000 offer six weeks earlier and topped it up on September 16. The full settlement agreement was not attached to the resolution released to the press, so the terms beyond those dates and that number are not public.',
+    'The settlement figure is known: $170,000, with the company to vacate by September 30, 2025 and the Town to pay by October 15. The Board had funded a $120,000 offer six weeks earlier and topped it up on September 16. The full settlement agreement was not attached to the resolution released to the press, so the terms beyond those dates and that number are not public.',
   referendum:
-    'Both 2020 resolutions were subject to permissive referendum. Residents could have forced a town-wide vote on the purchase and the borrowing with 594 signatures — 10% of the 11,882 who voted in the 2018 governor’s election — within 30 days. No petition was filed.',
+    'Both 2020 resolutions were subject to permissive referendum. Residents could have forced a town-wide vote on the purchase and the borrowing with 594 signatures (10% of the 11,882 who voted in the 2018 governor’s election) within 30 days. No petition was filed.',
 }
 
 // WHAT COMES BACK, AND WHAT GOES BACK OUT. Everything in this section is from
@@ -368,17 +368,17 @@ export const landAssembly = {
 // Town has obligations running the other way that carry real numbers.
 export const landSale = {
   headline: 'The Town is selling most of the site back out',
-  resolution: 'Resolution 2025-696, adopted unanimously August 5, 2025 — moved by Rothwell, seconded by Kern',
+  resolution: 'Resolution 2025-696, adopted unanimously August 5, 2025: moved by Rothwell, seconded by Kern',
   document: 'Master Developer Agreement, Section 3.04, executed August 19, 2025',
   parcels:
-    'Not whole lots. The “Hotel Property” is four strips: a portion of Lot 14 measuring about 60ʹ × 220ʹ, a portion of Lot 13 at 14ʹ × 200ʹ, a portion of Lot 15 at about 10ʹ × 220ʹ, and a portion of Lot 86.1 at 14ʹ × 20ʹ — roughly 18,500 square feet, which matches the 0.42-acre site in the approved plan. Lot 12, which is 117 East Main Street, and the remaining portions of Lots 13, 14, 15 and 86.1 stay with the Town and become the square itself.',
+    'Not whole lots. The “Hotel Property” is four strips: a portion of Lot 14 measuring about 60ʹ × 220ʹ, a portion of Lot 13 at 14ʹ × 200ʹ, a portion of Lot 15 at about 10ʹ × 220ʹ, and a portion of Lot 86.1 at 14ʹ × 20ʹ, roughly 18,500 square feet, which matches the 0.42-acre site in the approved plan. Lot 12, which is 117 East Main Street, and the remaining portions of Lots 13, 14, 15 and 86.1 stay with the Town and become the square itself.',
   price: 2_625_000,
   deposit: 131_250,
   credits: [
     { label: 'Grant-match funding commitments', amount: 660_000, certain: true,
-      note: 'Section 3.04(a) itemises three commitments the developer made as part of grant applications for the hotel and the square — $360,000, $150,000 and $150,000. To the extent they have been paid to the Town, they are credited against the balance due at closing.' },
+      note: 'Section 3.04(a) itemises three commitments the developer made as part of grant applications for the hotel and the square: $360,000, $150,000 and $150,000. To the extent they have been paid to the Town, they are credited against the balance due at closing.' },
     { label: 'Year one of the Town Square operation and maintenance fee', amount: 150_000, certain: false,
-      note: 'Section 3.04(b): if the Town has substantially completed the square and opened it to the public by closing, the price drops by $150,000 — year one of the ten-year license under which the Town pays the developer to run and maintain it.' },
+      note: 'Section 3.04(b): if the Town has substantially completed the square and opened it to the public by closing, the price drops by $150,000 (year one of the ten-year license under which the Town pays the developer to run and maintain it).' },
     { label: 'Construction management fees, at the Town’s option', amount: null, certain: false,
       note: 'The Town “reserves the right at its option” to credit against the balance due whatever is then owed, or about to be owed, to the developer under the three construction management agreements. No figure can be put on this: it is 7% of construction costs that have not been published.' },
   ],
@@ -402,21 +402,21 @@ export const townPays = {
   items: [
     {
       label: 'Town Square Operation & Management Agreement',
-      amount: '$150,000 a year for 10 years — $1,500,000',
+      amount: '$150,000 a year for 10 years: $1,500,000',
       note: 'Section 3.04(b) and the Article III closing terms. Uniquely among the outstanding documents this fee is already fixed: the parties must complete negotiation of all terms at or prior to closing “with the exception of annual fee set at $150,000.00 per year for 10 year term.” Year one is credited against the purchase price if the square is open to the public by closing.',
     },
     {
       label: 'Three construction management agreements',
       amount: '7% of total construction costs, uncapped',
-      note: 'Exhibits G, H and I cover the Town Square upper deck and public gathering space, the lower deck and playground, and the East End Arts relocation and amphitheatre. Each is written as a professional services agreement: “Town will pay Consultant the total sum of seven (7%) percent of the total construction costs to be billed for completion of the project,” billed per phase where the design and bid awards are phased, net thirty days. There is no cap and no stated construction cost, so the fee cannot be quantified here — but it is charged on the public half of the project, which the grant table puts at $34.9 million.',
+      note: 'Exhibits G, H and I cover the Town Square upper deck and public gathering space, the lower deck and playground, and the East End Arts relocation and amphitheatre. Each is written as a professional services agreement: “Town will pay Consultant the total sum of seven (7%) percent of the total construction costs to be billed for completion of the project,” billed per phase where the design and bid awards are phased, net thirty days. There is no cap and no stated construction cost, so the fee cannot be quantified here, but it is charged on the public half of the project, which the grant table puts at $34.9 million.',
     },
   ],
   exhibitJ:
-    'What the Town gets for that $1,500,000 is not published. The agreement points to “a list of responsibilities for operation/maintenance attached hereto as Exhibit ‘J’,” which it says will be incorporated into the Operation & Management Agreement. Exhibit J is not in the copy the Town posts. The document runs to 124 pages and ends with the third construction management agreement; Exhibits A through I are all there and J is not. So the fee is fixed and public while the duties bought with it are neither — and the Operation & Management Agreement itself is still to be negotiated at or before closing, which has not happened.',
+    'What the Town gets for that $1,500,000 is not published. The agreement points to “a list of responsibilities for operation/maintenance attached hereto as Exhibit ‘J’,” which it says will be incorporated into the Operation & Management Agreement. Exhibit J is not in the copy the Town posts. The document runs to 124 pages and ends with the third construction management agreement; Exhibits A through I are all there and J is not. So the fee is fixed and public while the duties bought with it are neither, and the Operation & Management Agreement itself is still to be negotiated at or before closing, which has not happened.',
   offset:
     'One protection runs the Town’s way. If the developer defaults on the construction management agreements, a fee of $300,000 becomes due to the Town for its use of the staging areas it was licensed to occupy.',
   note:
-    'These are ordinary arrangements — a municipality hiring the developer already mobilised on the site is usually cheaper than a separate procurement. They are set out because they are Town expenditures on a project the Town’s own communications describe as privately financed, and neither appears in the grant table or the developer’s budget.',
+    'These are ordinary arrangements: a municipality hiring the developer already mobilised on the site is usually cheaper than a separate procurement. They are set out because they are Town expenditures on a project the Town’s own communications describe as privately financed, and neither appears in the grant table or the developer’s budget.',
 }
 
 // THE PIECE THAT TIES THE PROJECT TO THE TOWN'S DEBT. This is the most useful
@@ -433,13 +433,13 @@ export const preposession = {
   rentRule:
     'Section 3.03 sets the rent at “not less than cost of annual payment due for repayment of bond principal and interest related to purchase and demolition of 117, 121, and 127.” The rent is not a market rent. It is the Town’s carrying cost on the land, passed through.',
   schedule: [
-    { label: 'Monthly rent to August 15, 2026', amount: 17_500, note: 'Due on the 15th. The first payment was due on execution. Twelve months of it is $210,000, against $209,000 of note debt service — $100,000 principal and $109,000 interest for the year to August 15, 2026.' },
+    { label: 'Monthly rent to August 15, 2026', amount: 17_500, note: 'Due on the 15th. The first payment was due on execution. Twelve months of it is $210,000, against $209,000 of note debt service: $100,000 principal and $109,000 interest for the year to August 15, 2026.' },
     { label: 'Monthly rent, six-month extension', amount: 19_000, note: 'If closing slipped past August 14, 2026 the parties could extend by mutual agreement, running to March 14, 2027 at the higher rate. The closing did slip.' },
     { label: 'Backstop payment if no closing by March 14, 2027', amount: 2_493_750, note: 'The purchase price less the 5% deposit. The obligation is “absolute and unconditional without offset or counterclaim,” and the developer consents in advance to the Town releasing the money to pay down the debt.' },
   ],
   deposit: 131_250,
   avoidBonding:
-    'The agreement states the purpose of that backstop in its own words: the money is to be released “to make payment related to indebtedness necessary to avoid long term bonding.” Without it the Town was required to convert the note into a fifteen-year bond on August 15, 2026 — roughly $175,000 of principal a year at an estimated 3.75%, $2,625,000 of principal over the term and more than $500,000 of interest on top. The purchase price and the bond principal are the same number, which is the whole design: the sale is meant to retire the debt on the land.',
+    'The agreement states the purpose of that backstop in its own words: the money is to be released “to make payment related to indebtedness necessary to avoid long term bonding.” Without it the Town was required to convert the note into a fifteen-year bond on August 15, 2026: roughly $175,000 of principal a year at an estimated 3.75%, $2,625,000 of principal over the term and more than $500,000 of interest on top. The purchase price and the bond principal are the same number, which is the whole design: the sale is meant to retire the debt on the land.',
   risk:
     'The protection is not total. The developer must post a performance bond or claw-back letter of credit before excavation, but the Town’s own departments set the amount and it is not fixed in the agreement, and the restoration obligation expressly does not cover the demolished buildings. If the project failed between demolition and closing, the Town would get back a cleared lot rather than the buildings it bought.',
 }
@@ -453,23 +453,23 @@ export const idaAssistance = {
   headline: 'A tax-abatement application is pending, and nothing has been decided',
   status: 'Application accepted for review, August 3, 2026. No assistance approved.',
   timeline:
-    'J. Petrocelli Riverhead Town Square LLC applied to the Riverhead Industrial Development Agency for financial assistance in November 2025 and amended the application on June 12, 2026 to reflect the hotel-only plan. The IDA accepted the amended application on August 3, 2026 — one day before the Town Board granted site plan and special permit approval.',
+    'J. Petrocelli Riverhead Town Square LLC applied to the Riverhead Industrial Development Agency for financial assistance in November 2025 and amended the application on June 12, 2026 to reflect the hotel-only plan. The IDA accepted the amended application on August 3, 2026: one day before the Town Board granted site plan and special permit approval.',
   whatWasAsked:
-    'Sales and use tax exemptions, mortgage recording tax exemptions, and real property tax abatement through a payment-in-lieu-of-taxes agreement. At the June 2026 hearing the developer’s attorney, Eric Russo, put a term on it: a twenty-year PILOT. Against that he set the project’s jobs case — an estimated 210 construction jobs, 26 full-time and 14 part-time hotel staff, and about 50 more across the ground-floor retail. Those are the applicant’s figures, given at a hearing; no independent verification of them has been published.',
+    'Sales and use tax exemptions, mortgage recording tax exemptions, and real property tax abatement through a payment-in-lieu-of-taxes agreement. At the June 2026 hearing the developer’s attorney, Eric Russo, put a term on it: a twenty-year PILOT. Against that he set the project’s jobs case: an estimated 210 construction jobs, 26 full-time and 14 part-time hotel staff, and about 50 more across the ground-floor retail. Those are the applicant’s figures, given at a hearing; no independent verification of them has been published.',
   notPublic:
     'The application itself is not public. Newsday reported in June 2026 that it had filed a Freedom of Information Law request to obtain it. So the twenty-year figure above rests on what the developer’s attorney said in a public meeting rather than on a document anyone outside the agency has read.',
   whatWasDecided:
     'Nothing yet. The IDA resolution accepts the amended application for review and authorizes Chairman James Farley to engage Camoin Associates to prepare an absorption and impact study at the applicant’s expense. A public hearing must be held before the agency decides, and none has been noticed: the agency’s own public hearing notices page carried nothing for this project when this page was written, its most recent posting of any kind dating to February 2024.',
   whatToWatchFor:
-    'When the hearing is noticed it will appear on the Riverhead IDA’s public hearing notices page, linked in the sources below. Judging by what the agency posted for comparable applications, the notice is usually accompanied by the application itself, a Camoin Associates report, a cost-benefit calculator and the authorizing resolution — which together are the documents that would let a resident work out what the abatement is worth and who bears it. That hearing is the point at which the public can be heard on this, and it is the only one.',
+    'When the hearing is noticed it will appear on the Riverhead IDA’s public hearing notices page, linked in the sources below. Judging by what the agency posted for comparable applications, the notice is usually accompanied by the application itself, a Camoin Associates report, a cost-benefit calculator and the authorizing resolution, which together are the documents that would let a resident work out what the abatement is worth and who bears it. That hearing is the point at which the public can be heard on this, and it is the only one.',
   projectCost:
-    'The amended application estimates total project cost at about $35.1 million — a branded 94-room hotel with roughly 8,800 square feet of first-floor specialty retail, restaurant and food-hall space. That is a later and larger figure than the $32.67 million in the July 2025 development budget shown above.',
+    'The amended application estimates total project cost at about $35.1 million: a branded 94-room hotel with roughly 8,800 square feet of first-floor specialty retail, restaurant and food-hall space. That is a later and larger figure than the $32.67 million in the July 2025 development budget shown above.',
   alreadyPromised:
-    'The Master Developer Agreement does not treat the abatement as an open question. Its recitals state that obtaining a PILOT agreement “is a material requirement of this Agreement,” that the PILOT payment, escalation and term must be “acceptable to Master Developer in its sole, but reasonable, discretion,” and that failing to obtain one on those terms “shall have a material adverse impact on the economics of the transactions contemplated in this Agreement.” The Town signed that in August 2025. The agency that must decide is legally separate from the Town Board and is not bound by it, and no PILOT has been granted — but the Board committed the Town to a deal built on the expectation of one, and wrote in that the developer, not the agency, judges whether the terms are acceptable.',
+    'The Master Developer Agreement does not treat the abatement as an open question. Its recitals state that obtaining a PILOT agreement “is a material requirement of this Agreement,” that the PILOT payment, escalation and term must be “acceptable to Master Developer in its sole, but reasonable, discretion,” and that failing to obtain one on those terms “shall have a material adverse impact on the economics of the transactions contemplated in this Agreement.” The Town signed that in August 2025. The agency that must decide is legally separate from the Town Board and is not bound by it, and no PILOT has been granted, but the Board committed the Town to a deal built on the expectation of one, and wrote in that the developer, not the agency, judges whether the terms are acceptable.',
   whyItMatters:
-    'A PILOT does not spend money; it forgoes it. Property tax abated on the hotel is revenue the Town, the county, the fire district and — the largest share by far — the school district do not collect, which means the cost of running them is spread across everybody else’s assessment for the life of the agreement. None of that appears in the grant table or the developer’s budget, and none of it can be quantified until the IDA acts. What is on the record is that the master developer agreement treats IDA approval of financial assistance as integral to the project.',
+    'A PILOT does not spend money; it forgoes it. Property tax abated on the hotel is revenue the Town, the county, the fire district and, the largest share by far, the school district do not collect, which means the cost of running them is spread across everybody else’s assessment for the life of the agreement. None of that appears in the grant table or the developer’s budget, and none of it can be quantified until the IDA acts. What is on the record is that the master developer agreement treats IDA approval of financial assistance as integral to the project.',
   whoDecides:
-    'The Riverhead Industrial Development Agency is a public benefit corporation created in 1980, separate from the Town Board and not elected. Its members are James Farley as chair, Lee Mendelsen as vice-chair, Lori Ann Pipczynski as secretary and Douglas Williams as treasurer, with Council Member Joann Waski as Town Board liaison. It has the authority to issue industrial development bonds and to grant real property tax abatements, sales and compensating use tax exemptions and mortgage recording tax exemptions — the three things sought here. It meets at 5pm on the first Monday of each month at Town Hall, and the meetings are open.',
+    'The Riverhead Industrial Development Agency is a public benefit corporation created in 1980, separate from the Town Board and not elected. Its members are James Farley as chair, Lee Mendelsen as vice-chair, Lori Ann Pipczynski as secretary and Douglas Williams as treasurer, with Council Member Joann Waski as Town Board liaison. It has the authority to issue industrial development bonds and to grant real property tax abatements, sales and compensating use tax exemptions and mortgage recording tax exemptions: the three things sought here. It meets at 5pm on the first Monday of each month at Town Hall, and the meetings are open.',
   caution:
     'This page takes no position on whether the abatement should be granted. It notes that a fourth pot of public support is in play, that its size is unknown, and that the decision belongs to a body residents do not elect.',
 }
@@ -485,7 +485,7 @@ export const idaPrecedent = {
     'The Petrocelli hotel is not on this list. Its application has been accepted for review, not approved, and it would join this list only if the agency grants assistance. These are shown so the pending application can be read against the agency’s own practice rather than against nothing.',
   rows: [
     { project: 'Bradford Allen Hospitality, formerly Browning Hotels', where: '2038 Old Country Road', term: '2023–2027', years: 4, note: 'The closest comparison on the list: a hotel.' },
-    { project: 'Atlantis Marine World Aquarium', where: '431 and 428 East Main Street', term: '2016–2030 and 2017–2027', years: 14, note: 'Downtown, and built by the same developer. The aquarium has held an IDA agreement since 1999, amended repeatedly — most recently in 2025.' },
+    { project: 'Atlantis Marine World Aquarium', where: '431 and 428 East Main Street', term: '2016–2030 and 2017–2027', years: 14, note: 'Downtown, and built by the same developer. The aquarium has held an IDA agreement since 1999, amended repeatedly: most recently in 2025.' },
     { project: 'Peconic Crossing', where: '11 West Main Street', term: '2018–2028', years: 10, note: 'Downtown apartments.' },
     { project: '331 East Main, The Shipyard', where: '331 East Main Street', term: '2021–2032', years: 11, note: 'Downtown mixed use.' },
     { project: 'Restaurant Depot', where: '756 Old Country Road', term: '2024–2034', years: 10, note: 'Commercial.' },
@@ -494,7 +494,7 @@ export const idaPrecedent = {
     { project: 'Riverhead Housing LP, River Pointe', where: '821 East Main Street', term: '2024–2054', years: 30, note: 'Affordable housing.' },
   ],
   reading:
-    'The pattern is legible without any arithmetic on the hotel: commercial and mixed-use projects downtown have generally received about ten years, affordable housing thirty, and the one existing hotel four. The request on the table is for twenty. That is roughly double what this agency has given comparable downtown commercial projects and five times what it gave the other hotel, and it is the single most checkable thing a resident can carry into the hearing. It is not a reason the request should be refused — the agency weighs jobs, investment and blight, not precedent alone — but it is the question the agency will have to answer.',
+    'The pattern is legible without any arithmetic on the hotel: commercial and mixed-use projects downtown have generally received about ten years, affordable housing thirty, and the one existing hotel four. The request on the table is for twenty. That is roughly double what this agency has given comparable downtown commercial projects and five times what it gave the other hotel, and it is the single most checkable thing a resident can carry into the hearing. It is not a reason the request should be refused (the agency weighs jobs, investment and blight, not precedent alone) but it is the question the agency will have to answer.',
 }
 
 // ORGANIZED OPPOSITION, reported with its actual size and its actual author.
@@ -505,7 +505,7 @@ export const idaPrecedent = {
 export const opposition = {
   headline: 'The organized opposition, and who is behind it',
   whoRunsIt:
-    'The petitions and the Riverhead Watch blog are the work of John McAuliff, a Riverhead resident and non-profit executive director who has blogged since 2006. He is the same John McAuliff who has spoken against the project at Town Board hearings in July and August 2025 and again in June and August 2026, quoted elsewhere on this page. Naming him is not a mark against the arguments — a resident who shows up for years and organizes is doing exactly what residents are supposed to do. It is here because “a petition,” “a blog” and “a speaker at the podium” read as three independent currents of opposition when they are one, and a reader weighing how much opposition exists should have that.',
+    'The petitions and the Riverhead Watch blog are the work of John McAuliff, a Riverhead resident and non-profit executive director who has blogged since 2006. He is the same John McAuliff who has spoken against the project at Town Board hearings in July and August 2025 and again in June and August 2026, quoted elsewhere on this page. Naming him is not a mark against the arguments: a resident who shows up for years and organizes is doing exactly what residents are supposed to do. It is here because “a petition,” “a blog” and “a speaker at the podium” read as three independent currents of opposition when they are one, and a reader weighing how much opposition exists should have that.',
   petitions: [
     {
       title: 'No Hotel/Condo in Riverhead Town Square',
@@ -526,7 +526,7 @@ export const opposition = {
   theCase:
     'The substantive argument, set out in a letter published in the Riverhead News-Review on July 10, 2025 and on the blog: that eminent domain is a power meant for roads, schools and hospitals rather than for handing public land to a private developer; that five-storey buildings on both sides would wall in the open space the square was meant to create, the west side having been spared in 2025 and the east side not; that a hotel could go on the riverfront near Spicey’s on West Main Street instead; and that Riverhead would do better with an open park along the lines of Greenport’s Mitchell Park.',
   notRelied:
-    'His case also includes a claim about the developer’s political donations. This page has not checked it against campaign filings, does not repeat it as fact, and relies on it for nothing. Some of the illustrative material on the blog and the petitions is generated by ChatGPT — the author says so himself, and notes in one case that the image “contains errors.” Every figure on this page comes from the Town’s own filings, the agency’s own records, the lease agreement, or named reporting.',
+    'His case also includes a claim about the developer’s political donations. This page has not checked it against campaign filings, does not repeat it as fact, and relies on it for nothing. Some of the illustrative material on the blog and the petitions is generated by ChatGPT: the author says so himself, and notes in one case that the image “contains errors.” Every figure on this page comes from the Town’s own filings, the agency’s own records, the lease agreement, or named reporting.',
   why:
     'This belongs beside the abatement because that is the one decision on this project still open, and because the agency must hold a public hearing before it decides. That hearing has not been scheduled. Whatever a reader makes of these petitions, it is the moment when support and objection both formally count.',
 }
@@ -536,7 +536,7 @@ export const opposition = {
 export const parkingDistrict = {
   headline: 'The parking agreement did not exist when the hotel was approved',
   whatTheAgreementSays:
-    'The Master Developer Agreement sets out the shape of it. On completion of the hotel, the Town — acting through Parking District No. 1 rather than as the Town generally — is to enter a Parking Lot Lease Agreement with the hotel over part of the lot behind the Suffolk Theater. That lease expires when the garage is finished and an agreement for the hotel’s use of part of the garage takes effect, “with pay to reserve and pay to park per parking stall.” The Town also acknowledges in the agreement that, despite the site sitting inside the parking district, designated parking for hotel guests “is integral and necessary” for the use. The terms are to be negotiated by the Town Attorney, approved by Town Board resolution, and folded into the site plan approval — which is what had not happened by August 2026.',
+    'The Master Developer Agreement sets out the shape of it. On completion of the hotel, the Town: acting through Parking District No. 1 rather than as the Town generally, is to enter a Parking Lot Lease Agreement with the hotel over part of the lot behind the Suffolk Theater. That lease expires when the garage is finished and an agreement for the hotel’s use of part of the garage takes effect, “with pay to reserve and pay to park per parking stall.” The Town also acknowledges in the agreement that, despite the site sitting inside the parking district, designated parking for hotel guests “is integral and necessary” for the use. The terms are to be negotiated by the Town Attorney, approved by Town Board resolution, and folded into the site plan approval, which is what had not happened by August 2026.',
   detail:
     'The hotel site sits inside the Riverhead Parking District, a special taxing district established in 1967 and governed by the Town Board itself sitting as its trustees. Since the 2007 revitalisation zoning the Town has not required downtown residential or hotel developers to provide their own parking; they rely on municipal lots. The master developer agreement refers to a parking agreement, but at the August 4, 2026 approval it had not been negotiated. Town Attorney Erik Howard said it “will be negotiated shortly” and would be incorporated into the approval once complete.',
   arithmetic:
@@ -551,13 +551,13 @@ export const parkingDistrict = {
 export const inKindSupport = {
   headline: 'Public assets committed to the building, none of them priced',
   items: [
-    { label: 'Guest parking in public lots — to be paid for', detail: 'Hotel guests use valet service, with cars parked in the public lot behind the Suffolk Theater until the garage is built, then in the garage on a pay-to-reserve and pay-to-park basis. This one is not free: the developer’s attorney said in June 2026 that his client was negotiating to pay for roughly 100 spaces in the interim lot. What it will pay has not been published, and the agreement did not exist when the site plan was approved two months later.' },
+    { label: 'Guest parking in public lots, to be paid for', detail: 'Hotel guests use valet service, with cars parked in the public lot behind the Suffolk Theater until the garage is built, then in the garage on a pay-to-reserve and pay-to-park basis. This one is not free: the developer’s attorney said in June 2026 that his client was negotiating to pay for roughly 100 spaces in the interim lot. What it will pay has not been published, and the agreement did not exist when the site plan was approved two months later.' },
     { label: 'Easements and staging licenses over Town land', detail: 'Annexed to the Master Developer Agreement as Exhibits C through F: a non-exclusive license to stage construction over Lots 12 and 13, an exclusive staging license over the retained portion of Lot 14, an easement for utilities and drainage under the retained portion of Lot 13, a driveway access easement from Heidi Behr Way across portions of Lots 14 and 23, and an easement for grease traps on Lot 15. Granted for the term of construction rather than sold.' },
     { label: 'Stormwater onto Town land', detail: 'Stormwater from the hotel is directed to 25 leaching galleys on the adjacent town square property, under an agreement with the Town.' },
     { label: 'Access across the square', detail: 'The hotel’s lower-level parking is reached from Heidi Behr Way through the town square parcel, under an agreement with the Town.' },
   ],
   note:
-    'None of these is improper and all are ordinary in a public-private downtown project. The parking is to be paid for. They are listed together because the grant table and the developer’s budget are both cash ledgers, and a reader who adds those two up has still not seen any of this. Maintenance of the square used to sit in this list; it does not belong here, because it has a price and the money runs the other way — see what the Town pays, above.',
+    'None of these is improper and all are ordinary in a public-private downtown project. The parking is to be paid for. They are listed together because the grant table and the developer’s budget are both cash ledgers, and a reader who adds those two up has still not seen any of this. Maintenance of the square used to sit in this list; it does not belong here, because it has a price and the money runs the other way: see what the Town pays, above.',
 }
 
 // WHAT ACTUALLY GETS BUILT, AND WHEN. A resident's most practical question is
@@ -596,7 +596,7 @@ export const garage = {
   detail:
     'The Town has about $17 million available for the structured parking garage, roughly $2 million of it for design, but said the total construction cost will not be known until the project goes out to bid. It is currently sized at about 504 spaces; Council Member Denise Merrifield noted the Town’s 1995 downtown vision plan contemplated 589. Size, construction method and circulation remain undetermined, and the Town is weighing whether a modular structure could allow later expansion. It is also applying for funding for a police substation inside it.',
   why:
-    'The garage is the backstop for every parking commitment made elsewhere in this project. Hotel guests are to park in the public lot behind the Suffolk Theater until it opens, then shift into the garage under an agreement with the Town. On the current schedule that is 2030 — four years of hotel operation, and two years of hotel occupancy, before the structure it depends on exists.',
+    'The garage is the backstop for every parking commitment made elsewhere in this project. Hotel guests are to park in the public lot behind the Suffolk Theater until it opens, then shift into the garage under an agreement with the Town. On the current schedule that is 2030: four years of hotel operation, and two years of hotel occupancy, before the structure it depends on exists.',
 }
 
 // The amphitheatre has a grant and a design that has not been settled.
@@ -616,39 +616,39 @@ export const publicObjections = {
     'The money votes have been unanimous, but the hearings have not been quiet. These are the objections actually made on the record, and the answers actually given.',
   raised: [
     {
-      who: 'Angela DeVito, South Jamesport — July 2025',
+      who: 'Angela DeVito, South Jamesport: July 2025',
       what: 'Asked the Board to hold the qualified-and-eligible hearing open thirty days because the documents presented were not available to the public before or at the hearing; they were posted the following day. She also questioned what standard the Town used to judge the finances of J. Petrocelli Riverhead Town Square LLC, the new entity replacing the one originally designated master developer, noting the Board had no information about that LLC’s own finances or development record.',
     },
     {
-      who: 'Adele Wallach, Riverhead — August 2025',
+      who: 'Adele Wallach, Riverhead: August 2025',
       what: 'Questioned the clause crediting the developer against the purchase price for its 2022 grant-match pledge, and asked whether that pledge had effectively obligated the Town to the qualified-and-eligible designation.',
     },
     {
-      who: 'John McAuliff, Riverhead — August 2025 and August 2026',
+      who: 'John McAuliff, Riverhead: August 2025 and August 2026',
       what: 'Asked the Board to pause until September so residents could examine the financials, and questioned whether a five-storey hotel is the best use of the site. A year later he argued the hotel would hurt nearby businesses whose customers already struggle to park, and called the design a “five-story box” that would block views of the Peconic River and sunlight to the art galleries next door. The developer’s team answered that the building was designed to suit the neighbourhood and that its upper floors step back to reduce visual impact.',
     },
     {
-      who: 'Kathy McGraw, Northville — June 2026',
+      who: 'Kathy McGraw, Northville: June 2026',
       what: 'Argued the application was being treated as a final site plan while processed as a preliminary one, contrary to the Town’s two-step code. Community Development Administrator Dawn Thomas answered that the Town has long used a single application and a single hearing, followed by approval with conditions and later signoff.',
     },
     {
-      who: 'Laura Jens-Smith, Laurel — June and August 2026',
-      what: 'Called for a cost-benefit analysis of the total public investment — land conveyed, easements, parking commitments, infrastructure and future maintenance — and for a statement separating infrastructure costs borne by the developer from those ultimately borne by taxpayers. She asked whether the Town had evaluated the loss of assessed value, property tax and school tax revenue in dropping the condominiums for a hotel-only plan, and argued the approval was premature given the site’s designation as a potential environmental justice area.',
+      who: 'Laura Jens-Smith, Laurel: June and August 2026',
+      what: 'Called for a cost-benefit analysis of the total public investment (land conveyed, easements, parking commitments, infrastructure and future maintenance) and for a statement separating infrastructure costs borne by the developer from those ultimately borne by taxpayers. She asked whether the Town had evaluated the loss of assessed value, property tax and school tax revenue in dropping the condominiums for a hotel-only plan, and argued the approval was premature given the site’s designation as a potential environmental justice area.',
     },
     {
-      who: 'Cindy Clifford, Heart of Riverhead Civic Association president — May 2026',
+      who: 'Cindy Clifford, Heart of Riverhead Civic Association president: May 2026',
       what: 'Told the Board she understood that “just saying this is for public use is not going to cut it” in the eyes of a court, and argued the science center would itself have drawn visitors from the aquarium and produced the foot traffic the square was promised to create.',
     },
     {
-      who: 'Colin Tooker, Riverhead — May 2026',
+      who: 'Colin Tooker, Riverhead: May 2026',
       what: 'Asked what the eminent domain process was going to cost. The Town Attorney answered that he did not know, because there was no appraisal yet. Claudette Bianco of Baiting Hollow followed by saying she heard little concern from the Board about the cost to taxpayers, while stating she was neither for the taking nor against it.',
     },
     {
-      who: 'Desmond Wong, Baiting Hollow — May and June 2026',
-      what: 'At the condemnation hearing: “The question in front of this board is not really should we seize this parcel. The question is why does every problem in this downtown have the same solution?” A month later, on the hotel’s parking arrangement, he objected that it depends on infrastructure that does not exist yet — the First Street garage, which on the Town’s own August 2026 schedule is not finished until 2030. “That is not a parking plan — that is a hope.”',
+      who: 'Desmond Wong, Baiting Hollow: May and June 2026',
+      what: 'At the condemnation hearing: “The question in front of this board is not really should we seize this parcel. The question is why does every problem in this downtown have the same solution?” A month later, on the hotel’s parking arrangement, he objected that it depends on infrastructure that does not exist yet: the First Street garage, which on the Town’s own August 2026 schedule is not finished until 2030. “That is not a parking plan — that is a hope.”',
     },
     {
-      who: 'Martin Sendlewski, Parking District Advisory Committee chair — June and August 2026',
+      who: 'Martin Sendlewski, Parking District Advisory Committee chair: June and August 2026',
       what: 'Questioned approving the site plan before the parking agreement existed, and set out the arithmetic of spaces being lost on Main Street.',
     },
   ],
@@ -657,7 +657,7 @@ export const publicObjections = {
   tone:
     'The exchanges have not always been temperate. Supervisor Tim Hubbard, voting yes in August 2025, called requests to delay “disingenuous” and speculated about objectors’ party affiliation; Claudette Bianco of Baiting Hollow told him taxpayers “paid for the right to disagree with you,” and he replied “if the shoe fits, wear it.” In June 2026 Council Member Denise Merrifield pressed Jens-Smith to state whether she chairs the Riverhead Democratic Committee, which Jens-Smith declined to do, saying the same standard would then have to apply to board members and Town officials. Joann Waski pointed to the eleven members of the public in the room as evidence that opposition was not widespread.',
   balance:
-    'Support was also on the record and is not incidental: roughly twenty speakers appeared at the 2025 hearing, the developer submitted nine letters from local businesses and nonprofits — including the Long Island Science Center, whose building the Town later moved to condemn — and business owners including Suffolk Theater’s Bob Castaldi and Riverhead Flower Shop’s Peggy Kneski spoke in favour. Fifteen letters of objection were filed before the August 2025 vote.',
+    'Support was also on the record and is not incidental: roughly twenty speakers appeared at the 2025 hearing, the developer submitted nine letters from local businesses and nonprofits (including the Long Island Science Center, whose building the Town later moved to condemn) and business owners including Suffolk Theater’s Bob Castaldi and Riverhead Flower Shop’s Peggy Kneski spoke in favour. Fifteen letters of objection were filed before the August 2025 vote.',
 }
 
 // THE WHOLE SHAPE. Three separate pots pay for this, and the Town's own money is
@@ -666,22 +666,22 @@ export const publicObjections = {
 // project describes only one.
 export const threeLedgers = {
   lede:
-    'About $74.6 million is going into the Town Square between grants, private development and the Town’s own land assembly. Riverhead’s share — every parcel and interest it has bought or taken — is roughly 9% of that, and part of it was borrowed rather than paid from surplus.',
+    'About $74.6 million is going into the Town Square between grants, private development and the Town’s own land assembly. Riverhead’s share, every parcel and interest it has bought or taken, is roughly 9% of that, and part of it was borrowed rather than paid from surplus.',
   note:
     'These are not a single budget and should not be read as one. Grants and the developer’s financing pay for different things, on different schedules, and the Town’s figure is land assembly rather than construction. What the comparison shows is scale: the Town’s own cash exposure is small relative to the money moving through the project.',
   incomplete:
-    'Three ledgers are also not all of it, and the missing pieces run in both directions. The Town expects about $1.8 million net from selling the hotel strips back to the developer. Against that it has agreed to pay the developer $150,000 a year for ten years to run the square, plus 7% of the construction cost of the public works — a rate with no cap and no published base. A twenty-year tax abatement is pending that would forgo revenue nobody has sized. And parking, stormwater and access commitments carry no price at all. Each has its own section below. Nobody has published a single figure that nets these against one another, and this page does not invent one.',
+    'Three ledgers are also not all of it, and the missing pieces run in both directions. The Town expects about $1.8 million net from selling the hotel strips back to the developer. Against that it has agreed to pay the developer $150,000 a year for ten years to run the square, plus 7% of the construction cost of the public works: a rate with no cap and no published base. A twenty-year tax abatement is pending that would forgo revenue nobody has sized. And parking, stormwater and access commitments carry no price at all. Each has its own section below. Nobody has published a single figure that nets these against one another, and this page does not invent one.',
 }
 
 // The building has been redescribed several times. Rather than pick, show the run.
 export const scopeEvolution = {
   headline: 'The hotel has been four different buildings on paper',
   rows: [
-    { when: 'April 19, 2022', what: 'Four storeys, 84 rooms', extra: 'Plus a two-storey building west of the square, a boat house on the river, and a four-storey riverfront condominium building — all since dropped from the plan.', source: 'RiverheadLOCAL, April 17, 2024' },
+    { when: 'April 19, 2022', what: 'Four storeys, 84 rooms', extra: 'Plus a two-storey building west of the square, a boat house on the river, and a four-storey riverfront condominium building, all since dropped from the plan.', source: 'RiverheadLOCAL, April 17, 2024' },
     { when: 'July 22, 2025', what: '76 hotel rooms and 12 condominium units', extra: '88 keys, which is what the developer’s cost-per-key of $371,283 is calculated on.', source: 'Town of Riverhead, Town Square QE Documents' },
-    { when: 'August 4, 2026', what: 'Five storeys, 94 rooms — approved', extra: 'A 69,738 sq ft building on roughly 0.42 acres at 117–127 East Main Street, with retail, a restaurant, a café and nine staff parking spaces on the lower level. Branded as a Tapestry by Hilton. This is the version that holds site plan and special permit approval, granted unanimously by resolution 2026-746.', source: 'RiverheadLOCAL, August 5, 2026; Town Board resolution 2026-746' },
-    { when: 'June 11, 2026', what: 'Five storeys, 94 rooms — condominiums gone', extra: '80 guest rooms and 14 suites, a Tapestry by Hilton, with a roughly 5,100 sq ft, 116-seat restaurant and bar with terrace seating, a coffee shop and retail, and nine staff parking spaces on the lower level. The fifth-floor condominiums of the earlier scheme are not in it.', source: 'RiverheadLOCAL and Newsday, June 11–12, 2026' },
-    { when: 'June 12, 2026', what: 'About $35.1 million, per the amended IDA filing', extra: 'The developer’s amended application to the Industrial Development Agency puts total project cost near $35.1 million with about 8,800 sq ft of first-floor retail, restaurant and food-hall space — a later and larger figure than the $32.67 million filed with the Town in July 2025.', source: 'RiverheadLOCAL, August 5, 2026' },
+    { when: 'August 4, 2026', what: 'Five storeys, 94 rooms: approved', extra: 'A 69,738 sq ft building on roughly 0.42 acres at 117–127 East Main Street, with retail, a restaurant, a café and nine staff parking spaces on the lower level. Branded as a Tapestry by Hilton. This is the version that holds site plan and special permit approval, granted unanimously by resolution 2026-746.', source: 'RiverheadLOCAL, August 5, 2026; Town Board resolution 2026-746' },
+    { when: 'June 11, 2026', what: 'Five storeys, 94 rooms: condominiums gone', extra: '80 guest rooms and 14 suites, a Tapestry by Hilton, with a roughly 5,100 sq ft, 116-seat restaurant and bar with terrace seating, a coffee shop and retail, and nine staff parking spaces on the lower level. The fifth-floor condominiums of the earlier scheme are not in it.', source: 'RiverheadLOCAL and Newsday, June 11–12, 2026' },
+    { when: 'June 12, 2026', what: 'About $35.1 million, per the amended IDA filing', extra: 'The developer’s amended application to the Industrial Development Agency puts total project cost near $35.1 million with about 8,800 sq ft of first-floor retail, restaurant and food-hall space: a later and larger figure than the $32.67 million filed with the Town in July 2025.', source: 'RiverheadLOCAL, August 5, 2026' },
     { when: 'September 2, 2026', what: 'Described as 92 rooms', extra: 'Later reporting gives a slightly different count than the approved plan. The approved figure is the one to rely on.', source: 'RiverheadLOCAL, September 2, 2026' },
   ],
 }
@@ -695,9 +695,9 @@ export const acquisition = {
     'State law requires the Town to make a formal written offer based on its own highest approved appraisal. $1.95 million is that appraisal.',
   // The single most important thing for a reader to understand about the number.
   notFinal:
-    'The owner may take the $1.95 million as full payment, or take it as an advance payment and keep seeking more in court. Once title vests the remaining dispute is usually only about money — whether the appraisal reflects fair value. So $1.95 million is a floor on what this parcel costs the Town, not a ceiling.',
+    'The owner may take the $1.95 million as full payment, or take it as an advance payment and keep seeking more in court. Once title vests the remaining dispute is usually only about money: whether the appraisal reflects fair value. So $1.95 million is a floor on what this parcel costs the Town, not a ceiling.',
   whyItMatters:
-    'The parcel borders the Town Square site on its west side and officials have called it integral to the plan. Board members have repeatedly cited the lack of progress on redeveloping the building as their reason for condemning it — the science center had not begun its first phase and held no building permits, and its representatives cancelled a scheduled Town Board update in March 2026 as a roughly $1 million grant tied to the project neared its deadline.',
+    'The parcel borders the Town Square site on its west side and officials have called it integral to the plan. Board members have repeatedly cited the lack of progress on redeveloping the building as their reason for condemning it: the science center had not begun its first phase and held no building permits, and its representatives cancelled a scheduled Town Board update in March 2026 as a roughly $1 million grant tied to the project neared its deadline.',
   theHearing:
     'The EDPL hearing on May 20, 2026 ran nearly three hours and was contentious enough that reporting described the line between public testimony and board debate as blurred, with members rebutting critics from the dais. The Town’s case was put by Community Development Director Dawn Thomas: the building is “vacant, deteriorated, substandard and blighted,” the science center’s 2020 proposal for a roughly 24,000 square foot facility with a planetarium had repeatedly shrunk despite years of extensions, and at an April work session it emerged that the organization “was experiencing financial difficulties and could not promise that the funding was available.” Environmental consultant Jeff Seeman added the flood argument: the square, the hotel and the East End Arts campus are being designed as one integrated flood mitigation system, and “one parcel would cause the other parcels to continue to flood unless they’re all systemically raised.” Council Member Joann Waski put the Town’s position in a line: “This is not about the science center. This is about 111 East Main Street.”',
   costUnknownAtTheHearing:
@@ -719,7 +719,7 @@ export const fundBalanceImpact = {
       label: 'Acquisition offer for 111 East Main Street',
       amount: 1_950_000,
       certainty: 'authorized' as const,
-      note: 'Authorized September 1, 2026, explicitly from the General Fund balance. Could rise if the owner pursues more in court. Board members said at the May hearing that the money could later be restored to fund balance if the Town eventually sold the property on for redevelopment — the same structure used for the hotel parcels, but with no buyer, no price and no agreement behind it.',
+      note: 'Authorized September 1, 2026, explicitly from the General Fund balance. Could rise if the owner pursues more in court. Board members said at the May hearing that the money could later be restored to fund balance if the Town eventually sold the property on for redevelopment: the same structure used for the hotel parcels, but with no buyer, no price and no agreement behind it.',
     },
     {
       label: 'Town Square note paydown',
@@ -729,7 +729,7 @@ export const fundBalanceImpact = {
     },
   ],
   offsets:
-    'Both draws have money running the other way against them, though only one of them is contracted. The pre-possession lease has the developer paying the Town $17,500 a month to August 2026 and $19,000 a month through the six-month extension, set deliberately at the Town’s own debt service on the land. And if the sale has not closed by March 14, 2027 the developer must remit $2,493,750 — an obligation the agreement makes “absolute and unconditional” — which the Town may apply straight to the debt. Resolution 2026-762 itself says the fund balance “will be reimbursed for the amount utilized” once the sale is complete. Retiring the note out of surplus was not surplus spent and gone; it was surplus advanced against a contracted receipt, and it saved the Town a fifteen-year bond carrying more than $500,000 of interest. The 111 East Main Street draw is different in kind: the Board has said that money could come back if the parcel is sold on for redevelopment, but unlike the hotel parcels there is no buyer, no price and no signed agreement — only an intention.',
+    'Both draws have money running the other way against them, though only one of them is contracted. The pre-possession lease has the developer paying the Town $17,500 a month to August 2026 and $19,000 a month through the six-month extension, set deliberately at the Town’s own debt service on the land. And if the sale has not closed by March 14, 2027 the developer must remit $2,493,750: an obligation the agreement makes “absolute and unconditional” — which the Town may apply straight to the debt. Resolution 2026-762 itself says the fund balance “will be reimbursed for the amount utilized” once the sale is complete. Retiring the note out of surplus was not surplus spent and gone; it was surplus advanced against a contracted receipt, and it saved the Town a fifteen-year bond carrying more than $500,000 of interest. The 111 East Main Street draw is different in kind: the Board has said that money could come back if the parcel is sold on for redevelopment, but unlike the hotel parcels there is no buyer, no price and no signed agreement, only an intention.',
   verdict:
     'Together the two draws leave the unassigned balance well above the 15% floor in the Town’s own fund balance policy. This is a real draw on surplus, it is comfortably affordable, and one of the two draws is due back: the resolution that made it says the fund balance will be reimbursed from the sale. All three things are true, and a page that reported only one of them would be misleading.',
   caveat:
@@ -759,7 +759,7 @@ export const legalQuestions = {
   disclaimer:
     'This page is not written by a lawyer and none of what follows is legal advice or an allegation that the Town broke any law. Each item sets a statutory requirement beside the text of the agreement and says what the public record does and does not show. Municipal records that are not published are not thereby missing: most of these would be answered by a document request, and several may already have been done correctly out of public view.',
   howToRead:
-    'Every item names the one document that would settle it. That is the point of the section — not to reach a verdict, but to make the questions specific enough that they can actually be answered.',
+    'Every item names the one document that would settle it. That is the point of the section, not to reach a verdict, but to make the questions specific enough that they can actually be answered.',
   items: [
     {
       id: 'procurement',
@@ -804,7 +804,7 @@ export const legalQuestions = {
       id: 'exhibit-j',
       question: 'What is the Town buying for $1,500,000?',
       requirement:
-        'Not a statute — a governance question. A board voting a ten-year obligation should be able to say what it is obliged to receive.',
+        'Not a statute: a governance question. A board voting a ten-year obligation should be able to say what it is obliged to receive.',
       document:
         'The fee is fixed and explicitly carved out of what remains to be negotiated: all terms are to be settled at or before closing “with the exception of annual fee set at $150,000.00 per year for 10 year term.” The duties are “a list of responsibilities for operation/maintenance attached hereto as Exhibit ‘J’.”',
       record:
@@ -832,7 +832,7 @@ export const legalQuestions = {
       document:
         'The price is $2,625,000, reduced by $660,000 of grant-match credits and a further $150,000 if the square is open by closing, with construction management fees creditable on top at the Town’s option.',
       record:
-        'The price and the 7% fee were public nineteen days before the hearing, which is well beyond the ten days the statute requires — an earlier draft of this page suggested otherwise and was wrong. What is still not in the record reviewed here is any appraisal, or any agency determination fixing a minimum price, against which $2,625,000 could be tested.',
+        'The price and the 7% fee were public nineteen days before the hearing, which is well beyond the ten days the statute requires: an earlier draft of this page suggested otherwise and was wrong. What is still not in the record reviewed here is any appraisal, or any agency determination fixing a minimum price, against which $2,625,000 could be tested.',
       resolves: 'The Community Development Agency’s determination of the minimum price, and any appraisal behind it.',
       weight: 'open' as const,
     },
@@ -863,9 +863,9 @@ export const legalQuestions = {
     },
   ] as LegalQuestion[],
   forTheTown:
-    'Several things cut the Town’s way and belong in the same frame. The hearing was noticed three weeks ahead, not the statutory ten days, and the price and the 7% construction management fee were reported publicly nineteen days before it — this was disclosed, not buried. Selling urban renewal land to a designated sponsor without competitive bidding is an ordinary and lawful route, and the Town Attorney said so on the record in May 2025. The developer takes the property as is with no warranty including environmental condition, bears the whole cost of demolition, carries $5,000,000 of liability insurance, must post a performance bond, and owes the Town $300,000 if it defaults on the construction management agreements. And §104-b(5) says in terms that “the unintentional failure to fully comply with the provisions of this section shall not be grounds to void action taken or give rise to a cause of action” — so a documentation gap, if there is one, is a transparency problem rather than a legal vulnerability.',
+    'Several things cut the Town’s way and belong in the same frame. The hearing was noticed three weeks ahead, not the statutory ten days, and the price and the 7% construction management fee were reported publicly nineteen days before it: this was disclosed, not buried. Selling urban renewal land to a designated sponsor without competitive bidding is an ordinary and lawful route, and the Town Attorney said so on the record in May 2025. The developer takes the property as is with no warranty including environmental condition, bears the whole cost of demolition, carries $5,000,000 of liability insurance, must post a performance bond, and owes the Town $300,000 if it defaults on the construction management agreements. And §104-b(5) says in terms that “the unintentional failure to fully comply with the provisions of this section shall not be grounds to void action taken or give rise to a cause of action” — so a documentation gap, if there is one, is a transparency problem rather than a legal vulnerability.',
   notAFinding:
-    'None of this establishes that anything was done improperly. It establishes that a resident reading the Town’s own documents alongside the statutes they were written under is left with specific, answerable questions — and that the answers are not currently published.',
+    'None of this establishes that anything was done improperly. It establishes that a resident reading the Town’s own documents alongside the statutes they were written under is left with specific, answerable questions, and that the answers are not currently published.',
 }
 
 export const openQuestions = [
@@ -874,171 +874,171 @@ export const openQuestions = [
   'What is the 7% construction management fee worth in dollars? The agreement fixes the rate and caps nothing. It is charged on the total construction cost of the public plaza, playground, amphitheatre and East End Arts relocation, and that cost has not been published.',
   'What does the Town actually get for $150,000 a year? The duties are Exhibit J to the Master Developer Agreement, and Exhibit J is not attached to the copy the Town publishes. The fee is settled; the obligations bought with it are not public, and the agreement setting them out has still to be negotiated.',
   'What will the hotel pay for its roughly 100 interim parking spaces, and what will pay-to-park in the garage cost it? Both agreements were still unnegotiated when the site plan was approved.',
-  'What will the Industrial Development Agency grant, and what is it worth? A twenty-year PILOT has been requested, along with sales tax and mortgage recording tax relief. Nobody outside the agency has read the application, no hearing has been scheduled, and the school district — which stands to forgo the largest share — has no vote in it.',
+  'What will the Industrial Development Agency grant, and what is it worth? A twenty-year PILOT has been requested, along with sales tax and mortgage recording tax relief. Nobody outside the agency has read the application, no hearing has been scheduled, and the school district, which stands to forgo the largest share, has no vote in it.',
   'What will the developer pay for the roughly 100 public parking spaces it is negotiating to use, and for how long? The agreement did not exist when the site plan was approved.',
   'What did dropping the twelve condominiums cost the tax base? Owner-occupied units would have been taxable residential property; the question was asked of the Board in June 2026 and has not been answered publicly.',
-  'What has the Town itself spent in total — land, demolition, site work, flood mitigation, outside counsel for the condemnations — as opposed to what the developer is spending? The developer’s budget is published; no equivalent consolidated figure for the Town’s own outlay is. This is the cost-benefit statement residents asked for in June 2026 and did not receive.',
+  'What has the Town itself spent in total (land, demolition, site work, flood mitigation, outside counsel for the condemnations) as opposed to what the developer is spending? The developer’s budget is published; no equivalent consolidated figure for the Town’s own outlay is. This is the cost-benefit statement residents asked for in June 2026 and did not receive.',
 ]
 
 
 export const sources = [
   {
-    title: 'RiverheadLOCAL — Riverhead moves ahead with eminent domain of science center property, approves $1.95M offer (September 2, 2026)',
+    title: 'RiverheadLOCAL: Riverhead moves ahead with eminent domain of science center property, approves $1.95M offer (September 2, 2026)',
     url: 'https://riverheadlocal.com/2026/09/02/riverhead-approves-1-95-million-offer-for-long-island-science-center-site/',
     covers: 'The offer, the vesting order, the unchallenged determination, the project scope, and that the money comes from fund balance.',
   },
   {
-    title: 'Town of Riverhead 2025 Annual Financial Report — Statement of Indebtedness',
+    title: 'Town of Riverhead 2025 Annual Financial Report: Statement of Indebtedness',
     url: 'https://www.townofriverheadny.gov/DocumentCenter/View/3513/2025-Annual-Financial-Report',
     covers: 'The bond anticipation note: $2,800,000 issued August 15, 2021, $2,725,000 outstanding at December 31, 2025, matured August 14, 2026.',
   },
   {
-    title: 'Town of Riverhead — press release, groundbreaking ceremony (December 12, 2025)',
+    title: 'Town of Riverhead: press release, groundbreaking ceremony (December 12, 2025)',
     url: 'https://www.townofriverheadny.gov/',
-    covers: 'The complete itemisation of public funding — seven federal, state and county awards totalling $34,920,869 — and the groundbreaking itself. The Town’s own accounting, and the source for every grant figure on this page.',
+    covers: 'The complete itemisation of public funding (seven federal, state and county awards totalling $34,920,869) and the groundbreaking itself. The Town’s own accounting, and the source for every grant figure on this page.',
   },
   {
-    title: 'Riverhead News-Review — Riverhead may seize L.I. Science Center property amid delays (March 27, 2026)',
+    title: 'Riverhead News-Review: Riverhead may seize L.I. Science Center property amid delays (March 27, 2026)',
     url: 'https://riverheadnewsreview.timesreview.com/2026/03/132743/riverhead-may-seize-l-i-science-center-amid-delays/',
     covers: 'Why the Town revived eminent domain: no building permits, no start on phase one, a cancelled Board update, and a $1 million grant nearing its deadline.',
   },
   {
-    title: 'RiverheadLOCAL — Petrocelli hotel wins site plan and special permit approvals (August 5, 2026)',
+    title: 'RiverheadLOCAL: Petrocelli hotel wins site plan and special permit approvals (August 5, 2026)',
     url: 'https://riverheadlocal.com/2026/08/05/https-riverheadlocal-com-2026-08-05-petrocelli-hotel-approvals-riverhead/',
     covers: 'The approved building: five storeys, 94 rooms, 69,738 sq ft at 117–127 East Main Street, branded Tapestry by Hilton.',
   },
   {
-    title: 'RiverheadLOCAL — Town plans to apply for state grant to aid Petrocelli hotel project (April 17, 2024)',
+    title: 'RiverheadLOCAL: Town plans to apply for state grant to aid Petrocelli hotel project (April 17, 2024)',
     url: 'https://riverheadlocal.com/2024/04/17/town-plans-to-apply-for-state-grant-to-aid-petrocelli-hotel-project-on-town-square/',
     covers: 'The 2022 master developer designation, the original 84-room scheme and the elements since dropped, and the Restore NY application.',
   },
   {
-    title: 'Newsday — Riverhead close to selecting town square developer, but some criticize hotel part of plan (July 23, 2025)',
+    title: 'Newsday: Riverhead close to selecting town square developer, but some criticize hotel part of plan (July 23, 2025)',
     url: 'https://www.newsday.com/long-island/towns/riverhead-town-square-hotel-plan-wd7j9ckh',
-    covers: 'The developer selection. Cited for its headline and opening only — the article is behind a paywall and was not read in full here.',
+    covers: 'The developer selection. Cited for its headline and opening only: the article is behind a paywall and was not read in full here.',
   },
   {
-    title: 'Town of Riverhead — Town Square QE Documents (Qualified and Eligible filing)',
+    title: 'Town of Riverhead: Town Square QE Documents (Qualified and Eligible filing)',
     url: 'https://www.townofriverheadny.gov/DocumentCenter/View/2344/Town-Square-QE-Documents',
     covers: 'The July 22, 2025 development budget in full, the CPA financial verification, and letters of support. The source for every developer figure on this page.',
   },
   {
-    title: 'Town of Riverhead — Downtown Revitalization Projects',
+    title: 'Town of Riverhead: Downtown Revitalization Projects',
     url: 'https://www.townofriverheadny.gov/213/Downtown-Revitalization-Projects',
     covers: 'Where the QE documents and presentation are published, alongside the East Main Street Urban Renewal Area Plan and the 2021 Pattern Book.',
   },
   {
-    title: 'Town of Riverhead — Master Developer Agreement (executed August 19, 2025; 124pp)',
+    title: 'Town of Riverhead: Master Developer Agreement (executed August 19, 2025; 124pp)',
     url: 'https://www.townofriverheadny.gov/DocumentCenter/View/1197/Master-Developer-Agreement-PDF',
     covers: 'The primary document for the sale and for what the Town pays: Section 3.04 on the $2,625,000 price and every credit against it, Section 3.03 on why the Craft’d leasehold had to be cleared, the recital making a PILOT “a material requirement,” the parking lease and pay-to-park structure, the annexed easements and staging licenses, and Exhibits G–I fixing the construction management fee at 7% of construction cost. Read directly rather than through reporting. Exhibits A through I are attached; Exhibit J, the schedule of maintenance duties, is not.',
   },
   {
-    title: 'Town of Riverhead — Pre-Possession and Lease Agreement with J. Petrocelli Riverhead Town Square LLC (2025)',
+    title: 'Town of Riverhead: Pre-Possession and Lease Agreement with J. Petrocelli Riverhead Town Square LLC (2025)',
     url: 'https://www.townofriverheadny.gov/213/Downtown-Revitalization-Projects',
     covers: 'The primary document behind the lease section: the $17,500 and $19,000 monthly payments, the rule tying them to bond principal and interest, the $131,250 deposit, the $2,493,750 backstop due March 14, 2027, the fifteen-year bond it was written to avoid, and the demolition, insurance and claw-back terms.',
   },
   {
-    title: 'RiverheadLOCAL — Riverhead weighs whether Petrocelli is ‘qualified and eligible’ for town square development (July 24, 2025)',
+    title: 'RiverheadLOCAL: Riverhead weighs whether Petrocelli is ‘qualified and eligible’ for town square development (July 24, 2025)',
     url: 'https://riverheadlocal.com/2025/07/24/riverhead-weighs-whether-petrocelli-is-qualified-and-eligible-for-town-square-development/',
     covers: 'The draft master developer agreement as released: the $2.625 million price, the $660,000 of grant-match credits, the further credits available for construction management and maintenance, the 5% deposit, the 7% fee, and the objections raised at the hearing.',
   },
   {
-    title: 'RiverheadLOCAL — Riverhead approves town square developer agreement (August 6, 2025)',
+    title: 'RiverheadLOCAL: Riverhead approves town square developer agreement (August 6, 2025)',
     url: 'https://riverheadlocal.com/2025/08/06/town-square-moves-forward-as-riverhead-designates-petrocelli-qualified-and-eligible/',
     covers: 'The unanimous qualified-and-eligible vote, the sale without competitive bidding, the fifteen letters of objection, and the exchange between Supervisor Hubbard and residents over the decision to proceed.',
   },
   {
-    title: 'RiverheadLOCAL — Craft’d sets closing date after Riverhead acquires lease through eminent domain (August 29, 2025)',
+    title: 'RiverheadLOCAL: Craft’d sets closing date after Riverhead acquires lease through eminent domain (August 29, 2025)',
     url: 'https://riverheadlocal.com/2025/08/29/craftd-sets-closing-date-after-riverhead-acquires-lease-through-eminent-domain/',
     covers: 'The August 27 court order, the lease that ran to November 2033, the $120,000 offer funded on August 5, and the bar’s September 20 closing.',
   },
   {
-    title: 'Riverhead News-Review — Craft’d, Riverhead officials at odds over eminent domain (May 2025)',
+    title: 'Riverhead News-Review: Craft’d, Riverhead officials at odds over eminent domain (May 2025)',
     url: 'https://riverheadnewsreview.timesreview.com/2025/05/126450/craftd-riverhead-officials-at-odds-over-eminent-domain/',
     covers: 'The May 21 hearing, the Town’s HUD enquiry about block grant funds to help relocate the bar, the 2021 StreetSense study recommending a hotel as highest and best use, and the Town Attorney’s statement that urban renewal properties need no request for proposals.',
   },
   {
-    title: 'RiverheadLOCAL — Peconic River Hotel plan draws support, questions and opposition at hearing (June 11, 2026)',
+    title: 'RiverheadLOCAL: Peconic River Hotel plan draws support, questions and opposition at hearing (June 11, 2026)',
     url: 'https://riverheadlocal.com/2026/06/11/peconic-river-hotel-plan-hearing/',
     covers: 'The 94-room hotel-only plan, the valet and public-lot parking arrangement, the stormwater and access agreements over Town land, and the call for a full public cost-benefit accounting.',
   },
   {
-    title: 'RiverheadLOCAL — Riverhead’s downtown transformation enters construction phase (August 7, 2026)',
+    title: 'RiverheadLOCAL: Riverhead’s downtown transformation enters construction phase (August 7, 2026)',
     url: 'https://riverheadlocal.com/2026/08/07/riverheads-downtown-transformation-enters-construction-phase/',
     covers: 'The six-project construction schedule through 2030, the $17 million available for the parking garage, the 504-space sizing, the slippage against the 2024 timetable, and the undecided amphitheatre.',
   },
   {
-    title: 'Town of Riverhead — Industrial Development Agency',
+    title: 'Town of Riverhead: Industrial Development Agency',
     url: 'https://www.townofriverheadny.gov/256/Industrial-Development-Agency-IDA',
-    covers: 'The agency’s composition, powers and meeting schedule — 5pm on the first Monday of each month at Town Hall.',
+    covers: 'The agency’s composition, powers and meeting schedule: 5pm on the first Monday of each month at Town Hall.',
   },
   {
-    title: 'Town of Riverhead — Agendas and Minutes',
+    title: 'Town of Riverhead: Agendas and Minutes',
     url: 'https://www.townofriverheadny.gov/129/Agendas-Minutes',
     covers: 'The Town’s own agendas and minutes, where the resolutions cited throughout this page originate.',
   },
   {
-    title: 'Newsday — Riverhead hearing on downtown hotel raises questions about parking plan, by Tara Smith (June 12, 2026)',
+    title: 'Newsday: Riverhead hearing on downtown hotel raises questions about parking plan, by Tara Smith (June 12, 2026)',
     url: 'https://www.newsday.com/long-island/towns/riverhead-hotel-parking-downtown-revitalization-slsr2lnl',
-    covers: 'The twenty-year PILOT term stated by the developer’s attorney, the jobs estimates, the negotiation to pay for roughly 100 public parking spaces, and that the IDA application is not public — Newsday filed a records request for it.',
+    covers: 'The twenty-year PILOT term stated by the developer’s attorney, the jobs estimates, the negotiation to pay for roughly 100 public parking spaces, and that the IDA application is not public: Newsday filed a records request for it.',
   },
   {
-    title: 'RiverheadLOCAL — Eminent domain hearing on science center property turns contentious (May 21, 2026)',
+    title: 'RiverheadLOCAL: Eminent domain hearing on science center property turns contentious (May 21, 2026)',
     url: 'https://riverheadlocal.com/2026/05/21/eminent-domain-hearing-on-science-center-property-turns-contentious/',
     covers: 'The three-hour condemnation hearing: the Town’s blight and flood-mitigation case, the “general municipal purposes” notice, the Town Attorney’s answer that the cost was unknown for want of an appraisal, and the Board’s statement that the money could be restored to fund balance if the parcel were later sold.',
   },
   {
-    title: 'change.org — No Hotel/Condo in Riverhead Town Square (opened July 2, 2025)',
+    title: 'change.org: No Hotel/Condo in Riverhead Town Square (opened July 2, 2025)',
     url: 'https://www.change.org/p/no-hotel-condo-in-riverhead-town-square',
     covers: 'The earlier petition to the Town Board, and its signature count. Cited for what it asks and how large it is, not as evidence for any figure.',
   },
   {
-    title: 'change.org — No IDA Subsidy for Town Square Hotel (opened August 8, 2026)',
+    title: 'change.org: No IDA Subsidy for Town Square Hotel (opened August 8, 2026)',
     url: 'https://www.change.org/p/no-ida-subsidy-for-town-square-hotel',
     covers: 'The petition asking the agency to refuse the abatement, its stated reasoning, and its signature count. Same basis: what it says and how large it is.',
   },
   {
-    title: 'Riverhead Watch — More on Saving Town Square (July 13, 2025)',
+    title: 'Riverhead Watch: More on Saving Town Square (July 13, 2025)',
     url: 'https://saveepcal.blogspot.com/2025/07/more-on-saving-town-square.html',
-    covers: 'The fullest statement of the opposition case, published as a letter in the Riverhead News-Review on July 10, 2025. The blog is written by John McAuliff, who also created both petitions — confirmed from the Blogger profile it links to.',
+    covers: 'The fullest statement of the opposition case, published as a letter in the Riverhead News-Review on July 10, 2025. The blog is written by John McAuliff, who also created both petitions: confirmed from the Blogger profile it links to.',
   },
   {
-    title: 'Riverhead Industrial Development Agency — Projects',
+    title: 'Riverhead Industrial Development Agency: Projects',
     url: 'https://www.riverheadida.org/ida-projects',
     covers: 'The agency’s own list of active and past agreements, with the term of each. The source for the comparison table, and confirmation that the Town Square hotel is not yet among them.',
   },
   {
-    title: 'New York General Municipal Law §507 — Disposition of property (Urban Renewal)',
+    title: 'New York General Municipal Law §507: Disposition of property (Urban Renewal)',
     url: 'https://newyork.public.law/laws/n.y._general_municipal_law_section_507',
     covers: 'The route the Town used: §507(2)(d) permits sale to a qualified and eligible sponsor without auction or sealed bids, provided the price and all essential terms are in the published notice and the governing body approves after a hearing held not less than ten days later. §507(2)(d)(3) adds approval by the commissioner where a project is aided by a state grant.',
   },
   {
-    title: 'New York General Municipal Law §104-b — Procurement policies and procedures',
+    title: 'New York General Municipal Law §104-b: Procurement policies and procedures',
     url: 'https://newyork.public.law/laws/n.y._general_municipal_law_section_104-b',
     covers: 'What a town must adopt for procurements not subject to competitive bidding: a documented basis for any determination that bidding is not required, documentation of the method used, and justification for any award to other than the lowest responsible offeror. Subdivision 5 provides that unintentional non-compliance does not void the action.',
   },
   {
-    title: 'New York General Municipal Law §103 — Advertising for bids',
+    title: 'New York General Municipal Law §103: Advertising for bids',
     url: 'https://newyork.public.law/laws/n.y._general_municipal_law_section_103',
     covers: 'The thresholds: competitive bidding for public work over $35,000 and for purchase contracts, “including contracts for service work,” over $20,000.',
   },
   {
-    title: 'Town of Riverhead — Purchasing',
+    title: 'Town of Riverhead: Purchasing',
     url: 'https://www.townofriverheadny.gov/190/Purchasing',
     covers: 'The Town’s own statement of its procurement standards: bidding under §103, non-bid procurement under §104-b, and a policy meant to guard “against favoritism” and ensure “objective and unbiased competition.”',
   },
   {
-    title: 'RiverheadLOCAL — Town Board sets key hearing for advancement of town square project (July 3, 2025)',
+    title: 'RiverheadLOCAL: Town Board sets key hearing for advancement of town square project (July 3, 2025)',
     url: 'https://riverheadlocal.com/2025/07/03/riverhead-town-board-sets-key-hearing-for-advancement-of-town-square-project-july-1-meeting-wrap-up/',
-    covers: 'The hearing was set on July 1 for July 22, and the $2.625 million price and the 7% construction management fee were reported publicly on July 3 — nineteen days ahead. Also records the separate hearing that evening on transferring land from the Parking District to the Town.',
+    covers: 'The hearing was set on July 1 for July 22, and the $2.625 million price and the 7% construction management fee were reported publicly on July 3: nineteen days ahead. Also records the separate hearing that evening on transferring land from the Parking District to the Town.',
   },
   {
-    title: 'Riverhead Industrial Development Agency — Public Hearing Notices',
+    title: 'Riverhead Industrial Development Agency: Public Hearing Notices',
     url: 'https://www.riverheadida.org/ida-public-hearing-notices',
     covers: 'Where an IDA hearing on the hotel abatement would be noticed. Checked directly: it carried no notice for this project, and its most recent posting of any kind was February 2024.',
   },
   {
-    title: 'Riverhead Budget Live — Town Board Votes',
+    title: 'Riverhead Budget Live: Town Board Votes',
     url: 'https://rike4545.github.io/Riverhead-NY-Budget-Web-App/meetings/',
     covers: 'Resolution 2026-641 of July 7, 2026, the vote to pay the note down from the sale, and 2026-762 of August 4, 2026, which paid it from fund balance until the sale closes.',
   },

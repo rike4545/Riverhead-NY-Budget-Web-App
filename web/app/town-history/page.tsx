@@ -45,7 +45,7 @@ export default function TownHistoryPage() {
       <h2 style={{ color: 'var(--rbl-title)' }}>Town Council</h2>
       <PlainCallout title="Why this list looks incomplete for older years">
         The Town Board always has four council seats at once, but only the seat-holders who could be confirmed with
-        a specific, sourced date are listed here — mostly from the mid-2000s onward. Current members show only their
+        a specific, sourced date are listed here, mostly from the mid-2000s onward. Current members show only their
         first-elected date; see the Council Scorecard for their current term.
       </PlainCallout>
       <div style={{ display: 'grid', gap: 12, marginTop: 12 }}>

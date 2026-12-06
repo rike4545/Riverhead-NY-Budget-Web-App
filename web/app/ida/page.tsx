@@ -111,7 +111,7 @@ export default function IdaPage() {
       <section style={card} aria-labelledby="net">
         <h2 id="net" style={h2}>Has it been a net gain or a net loss?</h2>
         <p style={prose}>
-          The records cannot settle that, because the real question is what would have happened without each deal, and no record answers it. Here is
+          The records cannot settle that, because it turns on what would have happened without each deal, and no record answers it. Here is
           what the records do show.
         </p>
         <ul style={{ ...prose, paddingLeft: 20, display: 'grid', gap: 8 }}>

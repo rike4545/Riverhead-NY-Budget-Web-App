@@ -10,9 +10,9 @@ const usd = (n: number) => new Intl.NumberFormat('en-US', { style: 'currency', c
 const pct = (v: number, digits = 1) => `${(v * 100).toFixed(digits)}%`
 
 export const metadata = {
-  title: 'Peconic Bay Community Preservation Fund — is the 2% rate still enough?',
+  title: 'Peconic Bay Community Preservation Fund: is the 2% rate still enough?',
   description:
-    "The CPF's 2% real-estate transfer tax revenue history across every audited year with usable data — a trend explainer on what the volatility means, without taking a position on whether the rate should change.",
+    "The CPF's 2% real-estate transfer tax revenue history across every audited year with usable data: a trend explainer on what the volatility means, without taking a position on whether the rate should change.",
 }
 
 export default function CommunityPreservationFundPage() {
@@ -25,18 +25,18 @@ export default function CommunityPreservationFundPage() {
   return (
     <PageShell
       title="Peconic Bay Community Preservation Fund"
-      subtitle="The 2% real-estate transfer tax that pays for land preservation — its revenue history, what it owes, and the real question behind talk of raising the rate."
+      subtitle="The 2% real-estate transfer tax that pays for land preservation: its revenue history, what it owes, and what talk of raising the rate turns on."
     >
       <PlainCallout
         tips={[
           { label: 'What the CPF is', text: `a ${pct(cpfMechanics.ratePercent, 0)} tax on real-estate sales above $${(cpfMechanics.unimprovedThreshold / 1000).toFixed(0)}K (unimproved) or $${(cpfMechanics.improvedThreshold / 1000).toFixed(0)}K (improved), dedicated to farmland, open space, and historic-site preservation.` },
-          { label: 'Why it swings', text: 'the tax is a cut of real-estate sale prices, so its revenue rises and falls with the housing market — not with anything the Town controls year to year.' },
+          { label: 'Why it swings', text: 'the tax is a cut of real-estate sale prices, so its revenue rises and falls with the housing market, not with anything the Town controls year to year.' },
           { label: 'This page', text: 'lays out the real numbers so residents can judge the volatility question themselves. It is not an argument for or against a rate increase.' },
         ]}
       >
         Since {cpfMechanics.authorityBeganYear}, the CPF has funded{' '}
         {cpfMechanics.lifetimeLandPurchases != null ? <strong>{usd(cpfMechanics.lifetimeLandPurchases)}</strong> : 'a large amount'} of
-        land purchases, protecting over <strong>{cpfMechanics.acresProtected.toLocaleString()}</strong> acres — but its
+        land purchases, protecting over <strong>{cpfMechanics.acresProtected.toLocaleString()}</strong> acres, but its
         transfer-tax revenue swung from <strong>{usd(revenueSwing.lowAmount)}</strong> in {revenueSwing.lowYear} to{' '}
         <strong>{usd(revenueSwing.peakAmount)}</strong> in {revenueSwing.peakYear}
         {isPeakLatest ? (
@@ -56,12 +56,12 @@ export default function CommunityPreservationFundPage() {
           categories={cpfHistory.map((y) => String(y.year))}
           series={[{ label: 'Transfer-tax revenue', color: 'var(--rbl-series-teal)', values: cpfHistory.map((y) => y.transferTaxRevenue), area: true }]}
           format={(n) => `$${(n / 1e6).toFixed(1)}M`}
-          source="Each figure is the transfer-tax line from that year's CPF financial statement — not a projection. Older years are absent because their source PDFs are scanned images with no extractable text."
+          source="Each figure is the transfer-tax line from that year's CPF financial statement, not a projection. Older years are absent because their source PDFs are scanned images with no extractable text."
         />
         <div style={{ display: 'grid', gap: 10, marginTop: 18 }}>
           {cpfHistory.map((y) => (
             <div key={y.year} style={{ display: 'flex', justifyContent: 'space-between', fontSize: 12.5, color: 'var(--rbl-text-muted)' }}>
-              <span><strong style={{ color: 'var(--rbl-title)' }}>{y.year}</strong> — {usd(y.transferTaxRevenue)} + {usd(y.interestIncome)} interest</span>
+              <span><strong style={{ color: 'var(--rbl-title)' }}>{y.year}</strong>: {usd(y.transferTaxRevenue)} + {usd(y.interestIncome)} interest</span>
               <span>Fund balance, year end: {usd(y.fundBalanceEnd)}</span>
             </div>
           ))}
@@ -71,7 +71,7 @@ export default function CommunityPreservationFundPage() {
           {revenueSwing.lowYear} to {revenueSwing.peakYear}, transfer-tax revenue rose about{' '}
           {revenueSwing.lowToPeakMultiple.toFixed(1)}x as the real-estate market ran hot
           {isPeakLatest ? (
-            ', and the most recent year is still the high point — no pullback to report yet.'
+            ', and the most recent year is still the high point: no pullback to report yet.'
           ) : (
             <>
               ; {revenueSwing.peakYear} to {revenueSwing.latestYear} it pulled back{' '}
@@ -79,7 +79,7 @@ export default function CommunityPreservationFundPage() {
             </>
           )}{' '}
           The fund balance kept growing through all of it, because the Town has been spending less than it takes in
-          most years — but the revenue line itself has no floor built in.
+          most years, but the revenue line itself has no floor built in.
         </p>
       </section>
 
@@ -88,7 +88,7 @@ export default function CommunityPreservationFundPage() {
           <h3 style={{ marginTop: 0, color: 'var(--rbl-title)' }}>What the fund still owes</h3>
           <p style={{ color: 'var(--rbl-text-body)', fontSize: 14.5, marginTop: 0 }}>
             {cpfDebt.description} The fund transfers money to the Town&apos;s debt service fund each year to pay this
-            down — that transfer competes with land-purchase capacity for the same revenue.
+            down: that transfer competes with land-purchase capacity for the same revenue.
           </p>
           {cpfDebt.rows.map((row) => (
             <div key={`${row.description}-${row.issued}`} style={{ borderTop: '1px solid var(--rbl-border-subtle)', paddingTop: 8, marginTop: 8 }}>
@@ -120,8 +120,8 @@ export default function CommunityPreservationFundPage() {
           <a href={`${base}${cpfDebtPayoffProposal.voteUrl}`} style={{ color: 'var(--rbl-success-strong)', fontWeight: 800 }}>{cpfDebtPayoffProposal.resolutionNumber}</a>) to use{' '}
           <strong>{usd(cpfDebtPayoffProposal.cpfFundBalanceUsed)}</strong> of CPF fund balance (plus about{' '}
           <strong>{usd(cpfDebtPayoffProposal.generalFundShare)}</strong> from the general fund) to retire the
-          remaining land-preservation debt — the borrowing that otherwise ran annually through{' '}
-          {cpfDebtPayoffProposal.originalFinalMaturityYear} — about {cpfDebtPayoffProposal.yearsEarly} years early,
+          remaining land-preservation debt: the borrowing that otherwise ran annually through{' '}
+          {cpfDebtPayoffProposal.originalFinalMaturityYear}, about {cpfDebtPayoffProposal.yearsEarly} years early,
           saving an estimated <strong>{usd(cpfDebtPayoffProposal.interestSaved)}</strong> in future interest.
         </p>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(160px,1fr))', gap: 12, margin: '4px 0 12px' }}>
@@ -131,7 +131,7 @@ export default function CommunityPreservationFundPage() {
         </div>
         <p style={{ color: 'var(--rbl-success-strong)', fontSize: 13, lineHeight: 1.6, marginBottom: 0 }}>
           The vote (a budget adjustment to pay down the 2018 Series B refunding bonds) draws the CPF balance down to
-          roughly {usd(cpfDebtPayoffProposal.projectedAfterReserves)} after reserves — a one-time cash use in exchange
+          roughly {usd(cpfDebtPayoffProposal.projectedAfterReserves)} after reserves: a one-time cash use in exchange
           for lower long-run debt service. Sources: the Town Board&apos;s own{' '}
           <a href={`${base}${cpfDebtPayoffProposal.voteUrl}`} style={{ color: 'var(--rbl-success-strong)', fontWeight: 800 }}>July 7 vote record</a>{' '}
           (Resolution {cpfDebtPayoffProposal.resolutionNumber}, {cpfDebtPayoffProposal.resolutionVote}) and{' '}
@@ -145,29 +145,29 @@ export default function CommunityPreservationFundPage() {
         <h3 style={{ marginTop: 0, color: 'var(--rbl-title)' }}>Is the current rate still enough?</h3>
         <p style={{ color: 'var(--rbl-text-strong)', fontSize: 14.5, lineHeight: 1.65 }}>
           There is no acute crisis in these numbers: the fund balance has grown every year shown here
-          {cpfDebt && ' and the outstanding debt is shrinking each year'}. The real question is about reliability, not
-          solvency — the CPF&apos;s only revenue source is a fixed {pct(cpfMechanics.ratePercent, 0)} share of
+          {cpfDebt && ' and the outstanding debt is shrinking each year'}. The concern is reliability, not
+          solvency: the CPF&apos;s only revenue source is a fixed {pct(cpfMechanics.ratePercent, 0)} share of
           real-estate sale prices, which means every dollar of future land-preservation ambition or debt capacity
           rises and falls with a market the Town does not control.
           {!isPeakLatest && (
             <>
               {' '}The {pct(Math.abs(revenueSwing.peakToLatestChangePercent ?? 0))} pullback from{' '}
-              {revenueSwing.peakYear} to {revenueSwing.latestYear} happened without any change in Town policy — it
+              {revenueSwing.peakYear} to {revenueSwing.latestYear} happened without any change in Town policy: it
               was purely the market cooling.
             </>
           )}
         </p>
         <p style={{ color: 'var(--rbl-text-strong)', fontSize: 14.5, lineHeight: 1.65 }}>
           Whether that argues for a higher rate, an expanded eligible-use list, or simply budgeting land purchases
-          more conservatively in strong years to build a cushion for weak ones, is a genuine Town Board policy
-          question. This page does not take a position on it — it lays out the real volatility so residents can weigh
+          more conservatively in strong years to build a cushion for weak ones, is a Town Board policy
+          question. This page does not take a position on it: it lays out the real volatility so residents can weigh
           in with the actual numbers rather than a general impression that preservation funding is either flush or at
           risk.
         </p>
         <p style={{ color: 'var(--rbl-text-muted)', fontSize: 12.5, marginBottom: 0 }}>
           The authority to levy this tax runs through {cpfMechanics.authorityExpiresYear} (extended by referendum in{' '}
           {cpfMechanics.authorityExtendedYear}), and up to {pct(cpfMechanics.waterQualityCapPercent, 0)} of annual
-          revenue may be used for water-quality projects rather than land purchases — both are facts about the
+          revenue may be used for water-quality projects rather than land purchases, both are facts about the
           program&apos;s current scope, not arguments either way on the rate.
         </p>
       </section>
@@ -176,7 +176,7 @@ export default function CommunityPreservationFundPage() {
         <h3 style={{ marginTop: 0, color: 'var(--rbl-title)' }}>The other half-percent: the housing fund Riverhead didn&apos;t adopt</h3>
         <p style={{ color: 'var(--rbl-text-strong)', fontSize: 14.5, lineHeight: 1.65 }}>
           The same state law that created this fund was extended in {statute.enactedYear} to allow a second,
-          separate transfer tax — {(HOUSING_FUND_RATE * 100).toFixed(1)}% dedicated to community housing — in the
+          separate transfer tax: {(HOUSING_FUND_RATE * 100).toFixed(1)}% dedicated to community housing, in the
           same five Peconic Bay towns. Four of them adopted it, put it to their voters in November 2022, and began
           collecting {statute.collectionsBegan}; together they have raised about{' '}
           <strong>${(fourTownTotal.amount / 1e6).toFixed(1)}M</strong> since. Riverhead&apos;s board did not put the question on the
@@ -184,11 +184,11 @@ export default function CommunityPreservationFundPage() {
         </p>
         <p style={{ color: 'var(--rbl-text-strong)', fontSize: 14.5, lineHeight: 1.65 }}>
           Applying that quarter-rate to the audited revenue on this page sizes the difference at roughly{' '}
-          <strong>${(forgoneLow / 1e6).toFixed(2)}M–${(forgoneHigh / 1e6).toFixed(2)}M</strong> through {forgoneThroughYear} — before the exemption
+          <strong>${(forgoneLow / 1e6).toFixed(2)}M–${(forgoneHigh / 1e6).toFixed(2)}M</strong> through {forgoneThroughYear}: before the exemption
           changes that come with adopting it, which would trim both funds.
         </p>
         <a href={`${base}/housing-plan/`} style={{ color: 'var(--rbl-accent)', fontWeight: 800, fontSize: 14.5, textDecoration: 'none' }}>
-          See the Community Housing Plan page — what the law requires, and what the other four towns did →
+          See the Community Housing Plan page: what the law requires, and what the other four towns did →
         </a>
       </section>
 

@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: { params: Promise<{ code: str
   const fund = getFundDetail(code)
   if (!fund) return { title: 'Fund not found' }
   return {
-    title: `${fund.name} (${fund.code}) — budget drilldown`,
+    title: `${fund.name} (${fund.code}): budget drilldown`,
     description: `Every department and account line item in the Town of Riverhead ${fund.name}: 2026 appropriations and revenues, what the ${TENTATIVE_YEAR} ${PROPOSAL_LABEL} Budget ${PROPOSAL_VERB} for each line, and trends back to 2020.`,
   }
 }
@@ -107,7 +107,7 @@ function ActualsStrip({ code }: { code: string }) {
       {shared && (
         <p style={{ color: 'var(--rbl-success-strong)', fontSize: 12.5, margin: '8px 0 0', lineHeight: 1.4 }}>
           {audited ? 'The audit and the Annual Financial Report both report' : 'The Annual Financial Report reports'} actuals
-          for the combined {fund.name} group, which includes this fund and its sibling funds — so these figures cover the
+          for the combined {fund.name} group, which includes this fund and its sibling funds, so these figures cover the
           whole group, not this budget fund alone.
         </p>
       )}
@@ -241,23 +241,23 @@ function FundContextNote({ code }: { code: string }) {
       <strong style={{ color: 'var(--rbl-warn-strong)', fontSize: 15 }}>Why this fund is under pressure</strong>
       <p style={{ color: 'var(--rbl-warn-strong)', fontSize: 13.8, lineHeight: 1.55, margin: '8px 0 0' }}>
         The Riverhead Volunteer Ambulance Corps (RVAC) is a private nonprofit that serves this district under
-        contract with the Town — it doesn&apos;t run the district itself. In 2021 RVAC said its roughly $1.2 million
+        contract with the Town: it doesn&apos;t run the district itself. In 2021 RVAC said its roughly $1.2 million
         town contract couldn&apos;t cover adequate staffing and asked for $1.78 million for 2022; the Town offered a
-        1% increase. Call volume has kept climbing since — over 4,000/year in 2021, about 5,500 by early 2025, nearly
+        1% increase. Call volume has kept climbing since: over 4,000/year in 2021, about 5,500 by early 2025, nearly
         6,000 in 2025. Since 2023, RVAC has billed insurance for every transport (not just crash calls) to raise money
-        without relying only on the tax levy above. RVAC is now separately raising money — through its own donations
-        and billing revenue, not this fund&apos;s tax levy — for a new headquarters: estimated at $6-7 million when
+        without relying only on the tax levy above. RVAC is now separately raising money: through its own donations
+        and billing revenue, not this fund&apos;s tax levy, for a new headquarters: estimated at $6-7 million when
         unveiled in January 2025, cited near $9 million by January 2026 as costs rose, with about $6.4 million raised
         by then.
       </p>
 
       <p style={{ color: 'var(--rbl-warn-strong)', fontSize: 13.8, lineHeight: 1.55, margin: '10px 0 0' }}>
-        RVAC&apos;s own IRS Form 990 filings — separate from this Town fund — show that donation-driven revenue
+        RVAC&apos;s own IRS Form 990 filings, separate from this Town fund, show that donation-driven revenue
         growth: total revenue rose from $1.54 million (FY2022) to $2.23 million (FY2024), and net assets more than
         doubled over the same span. But the insurance-billing ramp-up has been slower than the Town projected: the
         2023 district budget projected $2.06 million in medical billing revenue once RVAC billed every transport,
         while RVAC&apos;s own program-service revenue (mostly billing) was only about $255,000 in FY2023 and
-        $829,734 in FY2024 — still well short of that projection two years in.
+        $829,734 in FY2024, still well short of that projection two years in.
       </p>
       <div style={{ overflowX: 'auto', marginTop: 10 }}>
         <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 12.5 }}>

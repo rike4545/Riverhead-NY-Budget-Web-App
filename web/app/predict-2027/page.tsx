@@ -57,7 +57,7 @@ const OSC_CAP = 'https://www.osc.ny.gov/local-government/property-tax-cap'
 const RIVERHEAD_2026 = 'https://riverheadlocal.com/2025/11/20/riverhead-town-board-approves-2026-budget-nov-18-meeting-wrap-up/'
 
 export const metadata = {
-  title: '2027 Budget Projection — tax-cap scenarios, Board choices, and scorecard',
+  title: '2027 Budget Projection: tax-cap scenarios, Board choices, and scorecard',
   description:
     'A resident-facing 2027 Riverhead budget projection that separates the 2% allowable levy growth factor from the final tax-cap formula, shows override context, Board choices, and the line-by-line model.',
 }
@@ -76,7 +76,7 @@ const cell = (r: PredictionRow, n: number) => (r.kind === 'pct' ? signedPct(n) :
 export default function Predict2027Page() {
   return (
     <PageShell
-      title={adoptedBook ? '2027 budget: what this site predicted, and what the Board adopted' : '2027 budget outlook — what the model says, and what the tax cap really means'}
+      title={adoptedBook ? '2027 budget: what this site predicted, and what the Board adopted' : '2027 budget outlook: what the model says, and what the tax cap really means'}
       subtitle={adoptedBook
         ? 'Two predictions this site made before the vote, set against the budget the Town Board adopted on November 17, 2026: a line-by-line model from September, built from recent cost trends and contract raises, and an October update built from the Tentative and its six amendments. They were projections, not the Town’s budget and not a record of what happened.'
         : 'What this site now expects the Town Board to adopt for 2027, beside the line-by-line model it made before the Tentative, the legal tax-cap calculation and the Board’s choices. This is an independent prediction, not the Town’s budget.'}
@@ -265,7 +265,7 @@ export default function Predict2027Page() {
       <section id="cap-reality" style={{ ...card, marginBottom: 16, scrollMarginTop: 16, borderColor: 'var(--rbl-danger-border)' }}>
         <div style={{ display: 'flex', gap: 12, justifyContent: 'space-between', alignItems: 'baseline', flexWrap: 'wrap' }}>
           <div>
-            <h2 style={{ margin: '4px 0 0', color: 'var(--rbl-title)', fontSize: 20 }}>The model is above the 2% planning proxy — but the final legal limit is not simply “last year × 1.02.”</h2>
+            <h2 style={{ margin: '4px 0 0', color: 'var(--rbl-title)', fontSize: 20 }}>The model is above the 2% planning proxy, but the final legal limit is not simply “last year × 1.02.”</h2>
           </div>
           <span style={{ ...chip, background: 'var(--rbl-danger-bg)', color: 'var(--rbl-danger-strong)', border: '1px solid var(--rbl-danger-border)', fontSize: 13 }}>
             Model gap vs. 2% proxy: {usd(p.capGap.gap)}
@@ -314,7 +314,7 @@ export default function Predict2027Page() {
         <ProvenanceLine
           claimId="2027-growth-factor"
           status="official"
-          source="NYS OSC — 2027 allowable levy growth factor"
+          source="NYS OSC: 2027 allowable levy growth factor"
           sourceHref={OSC_2027}
           asOf="July 15, 2026"
           evidenceHref="/sources/#osc-guidance"
@@ -340,7 +340,7 @@ export default function Predict2027Page() {
         <ProvenanceLine
           claimId="override-trend"
           status="official"
-          source="NYS OSC — planned tax-cap overrides"
+          source="NYS OSC: planned tax-cap overrides"
           sourceHref={OSC_OVERRIDES}
           asOf="August 20, 2026"
           evidenceHref="/sources/#osc-guidance"
@@ -408,7 +408,7 @@ export default function Predict2027Page() {
         <p style={{ color: 'var(--rbl-text-body)', fontSize: 14.2, lineHeight: 1.6, margin: '0 0 14px', maxWidth: 800 }}>
           The surplus these options draw on is the audited position at <strong>December 31, 2025</strong>. The Board
           has been spending against it all through 2026. Every adopted resolution that draws on fund balance reduces
-          what is left for the choices above — so the number to plan against is the netted one, not the opening balance.
+          what is left for the choices above, so the number to plan against is the netted one, not the opening balance.
         </p>
 
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(190px,100%),1fr))', gap: 10, marginBottom: 14 }}>
@@ -453,7 +453,7 @@ export default function Predict2027Page() {
           </strong>
           <p style={{ color: 'var(--rbl-text-body)', fontSize: 13.5, lineHeight: 1.6, margin: '4px 0 10px' }}>
             A pair of totals says the surplus fell. This says which votes spent it. Every row is a General Fund draw,
-            largest first, against the audited opening position — and <strong>{usd(committedDocumented)}</strong> of it is
+            largest first, against the audited opening position, and <strong>{usd(committedDocumented)}</strong> of it is
             now the Town&apos;s own figure, booked against its A01-9999 Appropriated Fund Balance account rather than read
             from prose or bounded by this site.
           </p>
@@ -504,7 +504,7 @@ export default function Predict2027Page() {
           {supersessions.map((sup) => (
             <p key={sup.label} style={{ color: 'var(--rbl-text-body)', fontSize: 13.2, lineHeight: 1.6, margin: '10px 0 0' }}>
               <strong>Reading the account codes changed this figure.</strong> “{sup.label}” was carried here at{' '}
-              <strong>{usd(sup.was)}</strong> — a ceiling, because the resolution that authorized it stated no amount, so
+              <strong>{usd(sup.was)}</strong>: a ceiling, because the resolution that authorized it stated no amount, so
               the most it could have been was the whole balance outstanding. The Town later booked{' '}
               <strong>{usd(sup.by)}</strong> against its own Appropriated Fund Balance account for that paydown. The
               ceiling overstated the draw by <strong>{usd(Math.abs(sup.by - sup.was))}</strong>, and the documented figure
@@ -519,13 +519,13 @@ export default function Predict2027Page() {
               <p style={{ color: 'var(--rbl-text-body)', fontSize: 13.2, lineHeight: 1.6, margin: '4px 0 0' }}>
                 Every figure above is measured against <strong>unassigned</strong> fund balance, which is one of the{' '}
                 <a href={`${base}/reserves/`} style={{ color: 'var(--rbl-link)' }}>five GASB classifications</a>. These
-                votes draw on a different tier, so they are shown but never netted against the headroom — subtracting
+                votes draw on a different tier, so they are shown but never netted against the headroom: subtracting
                 them would report the cushion shrinking when the cushion has not moved.
               </p>
               <ul style={{ color: 'var(--rbl-text-body)', fontSize: 13, lineHeight: 1.55, margin: '6px 0 0', paddingLeft: 18 }}>
                 {otherTierGeneralFundDraws.map((d) => (
                   <li key={d.number ?? d.title}>
-                    <strong>{usd(d.amount)}</strong> — {d.title} (resolution {d.number ?? '—'};{' '}
+                    <strong>{usd(d.amount)}</strong>: {d.title} (resolution {d.number ?? '—'};{' '}
                     {d.tiers.join(', ')} fund balance, per the account&apos;s own description).
                   </li>
                 ))}
@@ -563,7 +563,7 @@ export default function Predict2027Page() {
             Salaries and appointments ({recurringCostCounts.byCategory.personnel ?? 0}), contracts
             ({recurringCostCounts.byCategory.contract ?? 0}), fee changes ({recurringCostCounts.byCategory.fees ?? 0})
             and labour agreements ({recurringCostCounts.byCategory['labor-contract'] ?? 0}). These are a real budget
-            pressure and they land in the <em>levy</em>, not in accumulated surplus — so they are counted here but
+            pressure and they land in the <em>levy</em>, not in accumulated surplus, so they are counted here but
             never netted against the headroom above. Mixing the two would overstate the draw on reserves roughly
             threefold, which is exactly what an earlier version of this page did.
           </p>
@@ -607,14 +607,14 @@ export default function Predict2027Page() {
           {/* An expired contract is not a pay freeze */}
           <div style={{ background: 'var(--rbl-surface)', border: '1px solid var(--rbl-border-strong)', borderRadius: 9, padding: '11px 13px', margin: '0 0 10px' }}>
             <strong style={{ color: 'var(--rbl-title)', fontSize: 13.8 }}>
-              An expired contract is not a pay freeze — it costs {usd(triborough.stepCost2027)} in 2027
+              An expired contract is not a pay freeze: it costs {usd(triborough.stepCost2027)} in 2027
             </strong>
             <p style={{ color: 'var(--rbl-text-body)', fontSize: 13.2, lineHeight: 1.6, margin: '5px 0 8px' }}>
               New York&apos;s Taylor Law makes it an improper practice for a public employer{' '}
               <a href={triborough.statuteUrl} target="_blank" rel="noreferrer" style={{ color: 'var(--rbl-link)', fontWeight: 700, textDecoration: 'none' }}>
                 &ldquo;{triborough.statuteQuote}&rdquo;
-              </a>{' '}
-              — the Triborough Amendment, {triborough.statute}. {triborough.reading}
+              </a>
+              , the Triborough Amendment, {triborough.statute}. {triborough.reading}
             </p>
             <div style={{ overflowX: 'auto' }}>
               <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 12.8 }}>
@@ -637,7 +637,7 @@ export default function Predict2027Page() {
                   ))}
                   <tr>
                     <td style={{ ...td, color: 'var(--rbl-text-muted)' }}>
-                      <strong>{triborough.officersAtTopStep}</strong> already at top step — no movement, no cost
+                      <strong>{triborough.officersAtTopStep}</strong> already at top step: no movement, no cost
                     </td>
                     <td style={{ ...td, textAlign: 'right', color: 'var(--rbl-text-faint)' }}>—</td>
                     <td style={{ ...td, textAlign: 'right', color: 'var(--rbl-text-faint)' }}>—</td>
@@ -681,7 +681,7 @@ export default function Predict2027Page() {
               <div style={{ color: 'var(--rbl-text-muted)', fontSize: 13, fontWeight: 700 }}>Appointments made in the second half of 2026</div>
               <strong style={{ fontSize: 19, color: 'var(--rbl-title)' }}>{appointmentTiming.secondHalf}</strong>
               <div style={{ color: 'var(--rbl-text-muted)', fontSize: 12.3, marginTop: 2 }}>
-                of {appointmentTiming.total} — {Math.round(appointmentTiming.firstHalfShare * 100)}% of the year&apos;s hiring was done by June
+                of {appointmentTiming.total}: {Math.round(appointmentTiming.firstHalfShare * 100)}% of the year&apos;s hiring was done by June
               </div>
             </div>
           </div>
@@ -697,7 +697,7 @@ export default function Predict2027Page() {
             <p style={{ color: 'var(--rbl-text-strong)', fontSize: 13.3, lineHeight: 1.55, margin: '4px 0 0' }}>
               Of <strong>{whatTheFormOmits.personnelResolutions}</strong> personnel resolutions in the 2026 record,{' '}
               <strong>{whatTheFormOmits.namingAnAccount}</strong> name the appropriation account to be charged and{' '}
-              <strong>{whatTheFormOmits.namingAnAmount}</strong> carry a dollar figure of any kind — <strong>{whatTheFormOmits.namingBoth}</strong>{' '}
+              <strong>{whatTheFormOmits.namingAnAmount}</strong> carry a dollar figure of any kind: <strong>{whatTheFormOmits.namingBoth}</strong>{' '}
               state an amount against the account they name. A resident can see which line a new hire lands on and not what
               the line now owes, which is precisely the number that carries into next year. That is why the hire side here
               is counted in people rather than dollars: pricing it would mean inventing a figure.
@@ -794,7 +794,7 @@ export default function Predict2027Page() {
 
       <section id="scorecard" style={{ ...card, marginBottom: 16, scrollMarginTop: 16 }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', gap: 10, alignItems: 'baseline', flexWrap: 'wrap' }}>
-          <h2 style={{ margin: 0, color: 'var(--rbl-title)', fontSize: 18 }}>Scorecard — projection vs. what the Town actually files</h2>
+          <h2 style={{ margin: 0, color: 'var(--rbl-title)', fontSize: 18 }}>Scorecard: projection vs. what the Town actually files</h2>
           <span style={{ ...chip, background: release.status === 'awaiting' ? 'var(--rbl-warn-bg)' : 'var(--rbl-success-bg)', color: release.status === 'awaiting' ? 'var(--rbl-warn-strong)' : 'var(--rbl-success-strong)', border: '1px solid var(--rbl-border-subtle)' }}>
             {release.status === 'awaiting' ? `Tentative budget due ${release.dueBy}` : 'Tentative budget filed'}
           </span>

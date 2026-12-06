@@ -29,7 +29,7 @@ import { changesByAccount, CHANGES_YEAR, CHANGES_THROUGH } from '../../lib/accou
 import { BENEFIT_LOAD_BASIS, explainer as benefitExplainer, source as benefitSource } from '../../lib/benefit-load'
 
 export const metadata = {
-  title: 'Payroll Explorer — employee pay, overtime & salaries',
+  title: 'Payroll Explorer: employee pay, overtime & salaries',
   description:
     'Search actual Town of Riverhead employee pay 2018–2025 (base, overtime, gross), Board-authorized salaries for 2025 and 2026, and every raise between them.',
 }

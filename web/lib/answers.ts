@@ -102,13 +102,13 @@ export const topics: AnswerTopic[] = [
     answers: [
       {
         q: 'Why did my property taxes go up this year?',
-        a: `The Town's total town-wide rate rose from ${rate(r25.totalTownWide)} to ${rate(r26.totalTownWide)} per $1,000 of assessed value for 2026 — an increase of ${ratePct.toFixed(2)}%.`,
+        a: `The Town's total town-wide rate rose from ${rate(r25.totalTownWide)} to ${rate(r26.totalTownWide)} per $1,000 of assessed value for 2026: an increase of ${ratePct.toFixed(2)}%.`,
         href: `${base}/tax-bill/`,
         cta: 'Estimate your own bill',
       },
       {
         q: 'How much more am I actually paying?',
-        a: `On a home assessed at ${usd(exampleAssessed)} — roughly ${usd(exampleMarketValue)} of market value at the Town's ${taxBill.equalization.residentialAssessmentRatio}% residential ratio — the Town's share went from about ${usdCents(bill25)} to ${usdCents(bill26)}. That is roughly ${usdCents(bill26 - bill25)} more for the year.`,
+        a: `On a home assessed at ${usd(exampleAssessed)}: roughly ${usd(exampleMarketValue)} of market value at the Town's ${taxBill.equalization.residentialAssessmentRatio}% residential ratio, the Town's share went from about ${usdCents(bill25)} to ${usdCents(bill26)}. That is roughly ${usdCents(bill26 - bill25)} more for the year.`,
         href: `${base}/tax-bill/`,
         cta: 'Run it on your assessed value',
       },
@@ -120,7 +120,7 @@ export const topics: AnswerTopic[] = [
       },
       {
         q: 'Is this my whole tax bill?',
-        a: 'No — and this is the single most common misreading. Everything on this site covers the TOWN portion only. School, county, fire district and library taxes are levied by separate governments and billed separately; for most Riverhead households the school portion is the largest line on the bill.',
+        a: 'No, and this is the single most common misreading. Everything on this site covers the TOWN portion only. School, county, fire district and library taxes are levied by separate governments and billed separately; for most Riverhead households the school portion is the largest line on the bill.',
         href: `${base}/tax-bill/`,
         cta: 'What the Town does and does not levy',
       },
@@ -133,19 +133,19 @@ export const topics: AnswerTopic[] = [
     answers: [
       {
         q: 'How much does Riverhead spend in a year?',
-        a: `${usd(prediction.totals.appropriations2026)} adopted for 2026 across all 19 operating funds. The General Fund — the one most Town services run through — is ${usd(gf2026?.v2026 ?? 0)} of that.`,
+        a: `${usd(prediction.totals.appropriations2026)} adopted for 2026 across all 19 operating funds. The General Fund, the one most Town services run through, is ${usd(gf2026?.v2026 ?? 0)} of that.`,
         href: `${base}/funds/`,
         cta: 'Every fund, side by side',
       },
       {
         q: 'What does the Town actually spend the most on?',
-        a: `Police and people. Public safety is ${publicSafety?.pct}% of ${whyHarder.basis} (${usd(publicSafety?.amount ?? 0)}) and employee benefits and debt another ${benefits?.pct}% (${usd(benefits?.amount ?? 0)}) — together ${((publicSafety?.pct ?? 0) + (benefits?.pct ?? 0)).toFixed(1)}% before a single other service is funded.`,
+        a: `Police and people. Public safety is ${publicSafety?.pct}% of ${whyHarder.basis} (${usd(publicSafety?.amount ?? 0)}) and employee benefits and debt another ${benefits?.pct}% (${usd(benefits?.amount ?? 0)}): together ${((publicSafety?.pct ?? 0) + (benefits?.pct ?? 0)).toFixed(1)}% before a single other service is funded.`,
         href: `${base}/general-fund/`,
         cta: 'Inside the General Fund',
       },
       {
         q: 'What changed from last year?',
-        a: 'Compare any two budget years line by line — by fund, by department, or by individual account — and sort by what moved most.',
+        a: 'Compare any two budget years line by line (by fund, by department, or by individual account) and sort by what moved most.',
         href: `${base}/compare/`,
         cta: 'Open the comparison tool',
       },
@@ -154,18 +154,18 @@ export const topics: AnswerTopic[] = [
   {
     id: 'people',
     title: 'Who works here and what they earn',
-    blurb: 'Headcount, pay, overtime — the published payroll, not estimates.',
+    blurb: 'Headcount, pay, overtime: the published payroll, not estimates.',
     answers: [
       {
         q: 'How many people work for the Town, and what does that cost?',
-        a: `${pay.headcount.toLocaleString()} people appeared on the ${pay.year} payroll, for ${usd(pay.totalGross)} in gross pay — up from ${usd(payPrior.totalGross)} in ${payPrior.year}.`,
+        a: `${pay.headcount.toLocaleString()} people appeared on the ${pay.year} payroll, for ${usd(pay.totalGross)} in gross pay: up from ${usd(payPrior.totalGross)} in ${payPrior.year}.`,
         href: `${base}/payroll/`,
         cta: 'Search the payroll',
       },
       {
         q: 'Who is the highest-paid Town employee?',
         a: topEarner
-          ? `In ${pay.year} it was ${naturalName(topEarner.name)} (${topEarner.title}) at ${usd(topEarner.gross)} gross. Gross pay includes overtime, longevity and any payout of accrued time — it is not a base salary.`
+          ? `In ${pay.year} it was ${naturalName(topEarner.name)} (${topEarner.title}) at ${usd(topEarner.gross)} gross. Gross pay includes overtime, longevity and any payout of accrued time: it is not a base salary.`
           : `The published payroll lists every employee's gross pay for ${pay.year}.`,
         href: `${base}/payroll/`,
         cta: 'See the full list',
@@ -197,7 +197,7 @@ export const topics: AnswerTopic[] = [
       },
       {
         q: 'What is a BAN, and why should I care?',
-        a: `A bond anticipation note is short-term borrowing — the Town takes the money now and decides later whether to pay it off or convert it into long-term bonds. Riverhead is carrying ${usd(debtProfile.bondAnticipationNotes)} of them, so the decision to bond or repay is a real one with real cost either way.`,
+        a: `A bond anticipation note is short-term borrowing: the Town takes the money now and decides later whether to pay it off or convert it into long-term bonds. Riverhead is carrying ${usd(debtProfile.bondAnticipationNotes)} of them, so the decision to bond or repay is a real one with real cost either way.`,
         href: `${base}/capital-debt/`,
         cta: 'Every note and when it matures',
       },
@@ -216,13 +216,13 @@ export const topics: AnswerTopic[] = [
     answers: [
       {
         q: 'Does the Town have savings?',
-        a: `${usd(unassignedFundBalance)} in unassigned General Fund balance at the end of 2025${reserveYearAudited ? ', as audited' : ''} — ${fbPct.toFixed(1)}% of appropriations, against the ${(policyMinimumPercent * 100).toFixed(0)}% floor in the Town's fund balance policy (Resolution 918 of 2011), which sets no ceiling.`,
+        a: `${usd(unassignedFundBalance)} in unassigned General Fund balance at the end of 2025${reserveYearAudited ? ', as audited' : ''}: ${fbPct.toFixed(1)}% of appropriations, against the ${(policyMinimumPercent * 100).toFixed(0)}% floor in the Town's fund balance policy (Resolution 918 of 2011), which sets no ceiling.`,
         href: `${base}/reserves/`,
         cta: 'Reserves and the policy',
       },
       {
         q: 'Is holding that much savings good or bad?',
-        a: `Both readings are legitimate and the page gives you each. A large cushion protects the credit rating and absorbs a bad year; it is also money collected from taxpayers and not spent, sitting at ${(fbPct / (policyMinimumPercent * 100)).toFixed(1)} times the floor in the Town's own policy — which lists cutting the next year's property taxes as one use for money above it.`,
+        a: `Both readings are legitimate and the page gives you each. A large cushion protects the credit rating and absorbs a bad year; it is also money collected from taxpayers and not spent, sitting at ${(fbPct / (policyMinimumPercent * 100)).toFixed(1)} times the floor in the Town's own policy, which lists cutting the next year's property taxes as one use for money above it.`,
         href: `${base}/reserves/`,
         cta: 'The argument on both sides',
       },
@@ -248,13 +248,13 @@ export const topics: AnswerTopic[] = [
           }
         : {
             q: 'Will my taxes go up again in 2027?',
-            a: `If current trends carry forward with no policy change, the levy across all funds rises from ${usd(levy2026)} to ${usd(levyPredicted)} — ${prediction.levyEstimate.levyIncreasePct}%, about ${usd(prediction.capGap.gap)} more than a 2% increase. That is a projection, not the Town's budget.`,
+            a: `If current trends carry forward with no policy change, the levy across all funds rises from ${usd(levy2026)} to ${usd(levyPredicted)}: ${prediction.levyEstimate.levyIncreasePct}%, about ${usd(prediction.capGap.gap)} more than a 2% increase. That is a projection, not the Town's budget.`,
             href: `${base}/predict-2027/`,
             cta: 'How the projection is built',
           },
       {
         q: "What are the Town Board's options for my 2027 taxes?",
-        a: `There are ${boardOptions.length}: hold the levy flat, cut it, raise it inside the cap, raise it above the cap, or a hybrid of savings and reserves. Each has a levy number, a dollar amount the Board would have to find, and a different legal requirement — only going above the cap needs an override vote.`,
+        a: `There are ${boardOptions.length}: hold the levy flat, cut it, raise it inside the cap, raise it above the cap, or a hybrid of savings and reserves. Each has a levy number, a dollar amount the Board would have to find, and a different legal requirement: only going above the cap needs an override vote.`,
         href: `${base}/predict-2027/#the-choice`,
         cta: 'Compare all five',
       },
@@ -297,7 +297,7 @@ export const topics: AnswerTopic[] = [
       },
       {
         q: 'What is the Town Square project costing taxpayers?',
-        a: 'The land sale, the credits against it, what the Town pays the developer, the parking arrangement and the votes that authorized each piece — read from the master developer agreement itself, not from coverage of it.',
+        a: 'The land sale, the credits against it, what the Town pays the developer, the parking arrangement and the votes that authorized each piece: read from the master developer agreement itself, not from coverage of it.',
         href: `${base}/town-square/`,
         cta: 'The whole deal, in order',
       },
@@ -315,7 +315,7 @@ export type Limit = { q: string; a: string; href?: string; cta?: string }
 export const limits: Limit[] = [
   {
     q: 'What is my actual tax bill?',
-    a: "This site estimates the TOWN portion from the Town's own published rate table. It does not know your parcel. For the real bill — every jurisdiction, amounts due and payment status — use the Town's official lookup.",
+    a: "This site estimates the TOWN portion from the Town's own published rate table. It does not know your parcel. For the real bill (every jurisdiction, amounts due and payment status) use the Town's official lookup.",
     href: 'https://tax.egov.basgov.com/riverhead/Search/Search',
     cta: 'Official tax lookup (BAS eGov) ↗',
   },
@@ -331,16 +331,16 @@ export const limits: Limit[] = [
   },
   {
     q: 'What is my assessed value, and can I challenge it?',
-    a: "Assessment is set by the Town Assessor on the annual roll. This site takes assessed value as an input — it neither sets nor holds it — and grievance is a separate statutory process with its own deadline.",
+    a: "Assessment is set by the Town Assessor on the annual roll. This site takes assessed value as an input, it neither sets nor holds it, and grievance is a separate statutory process with its own deadline.",
   },
   {
     q: 'Why does a particular employee earn what they earn?',
-    a: 'The payroll here shows what was paid. It does not show why — the contract step, the assignment, the accrued time paid out. Gross pay is a fact; the explanation behind any individual figure is not something this data contains.',
+    a: 'The payroll here shows what was paid. It does not show why: the contract step, the assignment, the accrued time paid out. Gross pay is a fact; the explanation behind any individual figure is not something this data contains.',
   },
 ]
 
 export const method = {
   headline: 'How to read these answers',
   body:
-    'Every figure on this page is pulled from the same data the detail pages render — none of it is written in by hand, so when the underlying budget or payroll data updates, these answers move with it. Each answer links to the page that shows the work; treat that page, not this one, as the source. Where a number is a projection rather than a reported figure, it says so.',
+    'Every figure on this page is pulled from the same data the detail pages render: none of it is written in by hand, so when the underlying budget or payroll data updates, these answers move with it. Each answer links to the page that shows the work; treat that page, not this one, as the source. Where a number is a projection rather than a reported figure, it says so.',
 }

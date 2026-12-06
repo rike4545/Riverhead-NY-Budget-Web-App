@@ -68,7 +68,7 @@ export const whatTheFormOmits = {
   namingAnAmount: personnel.filter((p) => p.amount !== null).length,
   namingBoth: personnel.filter((p) => p.accounts.length > 0 && p.accounts.some((a) => a.amount)).length,
   note:
-    'The Fiscal Impact Statement asks for the appropriation account to be charged, and Riverhead fills it in. It does not ask what the appointment pays. So a resident can see which budget line a new hire lands on, and cannot see what the line now owes — which is the number that carries into next year.',
+    'The Fiscal Impact Statement asks for the appropriation account to be charged, and Riverhead fills it in. It does not ask what the appointment pays. So a resident can see which budget line a new hire lands on, and cannot see what the line now owes, which is the number that carries into next year.',
 }
 
 /** When the hiring happened, which is what decides how much annualises. */
@@ -91,7 +91,7 @@ export const appointmentTiming = (() => {
     secondHalf: total - firstHalf,
     firstHalfShare: total > 0 ? firstHalf / total : 0,
     reading:
-      'Most of the year’s hiring happened early, so most of it already sits in the 2026 line at close to a full year’s cost. The annualisation tail on the hire side is real but small — which is worth saying, because the instinct is to assume the opposite.',
+      'Most of the year’s hiring happened early, so most of it already sits in the 2026 line at close to a full year’s cost. The annualisation tail on the hire side is real but small, which is worth saying, because the instinct is to assume the opposite.',
   }
 })()
 
@@ -153,7 +153,7 @@ export const retirementAnnualisation = (() => {
 })()
 
 export const bothDirections = {
-  headline: 'Part-year 2026, full-year 2027 — and it runs both ways',
+  headline: 'Part-year 2026, full-year 2027, and it runs both ways',
   body:
     `Two things in the 2026 record change size in 2027 without anyone voting on them again. ` +
     `${appointmentTiming.secondHalf} of the year’s ${appointmentTiming.total} appointments were made in the second half of the year, ` +

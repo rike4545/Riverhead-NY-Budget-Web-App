@@ -48,7 +48,7 @@ export const statute = {
   firstYearMonths: 9,
   towns: ['East Hampton', 'Riverhead', 'Shelter Island', 'Southampton', 'Southold'],
   ratePlain: `${(HOUSING_FUND_RATE * 100).toFixed(1)}% of the sale price, on top of the CPF's ${(CPF_RATE * 100).toFixed(0)}%`,
-  paidBy: 'the grantee — the buyer — at closing, filed with the Suffolk County Clerk',
+  paidBy: 'the grantee, the buyer, at closing, filed with the Suffolk County Clerk',
   paidByConfidence: 'REPORTED' as Confidence,
   combinedRateInAdoptingTowns: 0.025,
 }
@@ -71,7 +71,7 @@ export const planSteps: PlanStep[] = [
     step: 1,
     title: 'The Town Board adopts a local law establishing the fund',
     detail:
-      'A town in the Peconic Bay region may adopt a local law imposing a supplemental 0.5% real-estate transfer tax dedicated to community housing. Nothing happens without this first vote — which is the step Riverhead\'s board declined to take in 2022.',
+      'A town in the Peconic Bay region may adopt a local law imposing a supplemental 0.5% real-estate transfer tax dedicated to community housing. Nothing happens without this first vote, which is the step Riverhead\'s board declined to take in 2022.',
     confidence: 'STATUTE',
   },
   {
@@ -91,7 +91,7 @@ export const planSteps: PlanStep[] = [
   },
   {
     step: 4,
-    title: 'The Town Board adopts the community housing plan — by local law',
+    title: 'The Town Board adopts the community housing plan, by local law',
     detail:
       'This is the requirement the page is named for, and it is a precondition on spending, not on collecting.',
     quote:
@@ -102,7 +102,7 @@ export const planSteps: PlanStep[] = [
     step: 5,
     title: 'The plan has to follow smart-growth principles',
     detail:
-      'The statute names them: account for and minimize the social, economic, and environmental costs of new development — infrastructure, sewers and wastewater, water, schools, recreation, loss of open space and farmland — and encourage development where transportation, water, and sewer infrastructure are already available or practical.',
+      'The statute names them: account for and minimize the social, economic, and environmental costs of new development (infrastructure, sewers and wastewater, water, schools, recreation, loss of open space and farmland) and encourage development where transportation, water, and sewer infrastructure are already available or practical.',
     confidence: 'STATUTE',
   },
   {
@@ -166,7 +166,7 @@ export const peerTowns: PeerTown[] = [
     collectedAsOf: 'as of May 2025',
     planStatus: 'Community housing plan adopted',
     spending:
-      'Zoning updates and program build-out first; a 2025 request for qualifications sought 10 units across three sites — six studio/one-bedroom and four two-bedroom.',
+      'Zoning updates and program build-out first; a 2025 request for qualifications sought 10 units across three sites: six studio/one-bedroom and four two-bedroom.',
     confidence: 'REPORTED',
   },
   {
@@ -188,7 +188,7 @@ export const peerTowns: PeerTown[] = [
     collected: 0,
     collectedAsOf: 'no fund exists',
     planStatus: 'No community housing plan under § 64-k',
-    spending: 'None — with no fund and no plan, there is nothing to spend.',
+    spending: 'None, with no fund and no plan, there is nothing to spend.',
     confidence: 'VERIFIED',
   },
 ]
@@ -209,7 +209,7 @@ export const shelterIsland = {
     'Local Law No. 1 of 2023 (January 10, 2023) grew the Community Housing Board from five members to seven, adding seats for construction, real estate, finance, environmental, housing-advocacy, and housing-recipient perspectives',
   planYear: 2023,
   planStatus:
-    'The town\'s Community Housing Plan was drafted and taken through public workshops and a hearing during 2023, adopted on the advice of the Community Housing Board as § 64-k requires, and folded into the comprehensive plan update — the first time that plan carried a housing plan.',
+    'The town\'s Community Housing Plan was drafted and taken through public workshops and a hearing during 2023, adopted on the advice of the Community Housing Board as § 64-k requires, and folded into the comprehensive plan update: the first time that plan carried a housing plan.',
   // Named honestly: the exact local-law number and adoption date for the PLAN
   // (as distinct from the FUND law and the board-expansion law above) could not
   // be pinned to a retrievable primary record in this pass.
@@ -247,7 +247,7 @@ export const riverheadTimeline: TimelineEvent[] = [
     date: 'July–August 2022',
     what: 'Riverhead declines to put it on the ballot',
     detail:
-      'The board lets the deadline pass without adopting the local law — the only one of the five towns not to. Then-Councilman Tim Hubbard said he had first thought it could help first-time buyers, but that the proposal "doesn\'t really fit Riverhead" and worked better in Southampton and East Hampton. The board\'s stated position was that the town already carries a large share of the region\'s affordable housing.',
+      'The board lets the deadline pass without adopting the local law: the only one of the five towns not to. Then-Councilman Tim Hubbard said he had first thought it could help first-time buyers, but that the proposal "doesn\'t really fit Riverhead" and worked better in Southampton and East Hampton. The board\'s stated position was that the town already carries a large share of the region\'s affordable housing.',
     confidence: 'REPORTED',
     tone: 'gap',
   },
@@ -263,7 +263,7 @@ export const riverheadTimeline: TimelineEvent[] = [
     date: '2023',
     what: 'Shelter Island adopts its community housing plan',
     detail:
-      'Drafted with its Community Housing Board, taken through public workshops and a hearing, and carried into the comprehensive plan — the statutory precondition on spending, satisfied.',
+      'Drafted with its Community Housing Board, taken through public workshops and a hearing, and carried into the comprehensive plan: the statutory precondition on spending, satisfied.',
     confidence: 'REPORTED',
     tone: 'neutral',
   },
@@ -271,7 +271,7 @@ export const riverheadTimeline: TimelineEvent[] = [
     date: 'September 4, 2024',
     what: 'Riverhead adopts its Comprehensive Plan Update',
     detail:
-      'Unanimously adopted, and it does carry housing recommendations — easing accessory-dwelling-unit rules among them. It is a comprehensive plan under Town Law § 272-a, not a community housing plan under § 64-k, and it comes with no dedicated revenue.',
+      'Unanimously adopted, and it does carry housing recommendations: easing accessory-dwelling-unit rules among them. It is a comprehensive plan under Town Law § 272-a, not a community housing plan under § 64-k, and it comes with no dedicated revenue.',
     confidence: 'REPORTED',
     tone: 'progress',
   },
@@ -279,7 +279,7 @@ export const riverheadTimeline: TimelineEvent[] = [
     date: '2025',
     what: 'Riverhead moves projects, one at a time',
     detail:
-      'The board unanimously approves zoning changes for Northville Commons — the Family Community Life Center\'s affordable housing and community-center project with Georgica Green Ventures — and a separate downtown-area project wins a $1M state grant. Supervisor Hubbard, on Northville Commons: "This is something that I\'ve supported from day one… We\'re losing too many young people [who are] moving off Long Island, [because they] can\'t afford to live here."',
+      'The board unanimously approves zoning changes for Northville Commons (the Family Community Life Center\'s affordable housing and community-center project with Georgica Green Ventures) and a separate downtown-area project wins a $1M state grant. Supervisor Hubbard, on Northville Commons: "This is something that I\'ve supported from day one… We\'re losing too many young people [who are] moving off Long Island, [because they] can\'t afford to live here."',
     confidence: 'REPORTED',
     tone: 'progress',
   },
@@ -346,11 +346,11 @@ export const estimateCaveats = [
   },
   {
     label: 'The exemption floors differ, so the real figure is lower',
-    text: 'Towns that adopted the housing fund also raised the sale-price floor exempt from the transfer tax, and widened the first-time-homebuyer exemption. Riverhead, having opted out, kept the older floors ($75,000 unimproved / $150,000 improved). Applied to Riverhead\'s sales, the housing-fund exemptions would shave real dollars off the quarter-share — treat the range as a ceiling.',
+    text: 'Towns that adopted the housing fund also raised the sale-price floor exempt from the transfer tax, and widened the first-time-homebuyer exemption. Riverhead, having opted out, kept the older floors ($75,000 unimproved / $150,000 improved). Applied to Riverhead\'s sales, the housing-fund exemptions would shave real dollars off the quarter-share: treat the range as a ceiling.',
   },
   {
     label: 'It would have cost the preservation fund something too',
-    text: 'Those higher exemption floors apply to the whole transfer tax, not just the new half-percent — so adopting the housing fund would also have trimmed the 2% CPF take. That trade-off belongs in the total, and this estimate does not net it out.',
+    text: 'Those higher exemption floors apply to the whole transfer tax, not just the new half-percent, so adopting the housing fund would also have trimmed the 2% CPF take. That trade-off belongs in the total, and this estimate does not net it out.',
   },
   {
     label: 'It assumes the sales still happen',
@@ -361,7 +361,7 @@ export const estimateCaveats = [
 // A plausibility check against what the peer towns actually collected, so the
 // estimate can be judged rather than taken on faith.
 export const plausibilityCheck =
-  'The estimate lands between Southold (about $4.8M by May 2025) and East Hampton (about $25.19M through 2025) — which is where Riverhead belongs: its sales volume is high and its prices are far below the South Fork\'s. A number above East Hampton\'s or below Shelter Island\'s would be a sign the arithmetic was wrong.'
+  'The estimate lands between Southold (about $4.8M by May 2025) and East Hampton (about $25.19M through 2025), which is where Riverhead belongs: its sales volume is high and its prices are far below the South Fork\'s. A number above East Hampton\'s or below Shelter Island\'s would be a sign the arithmetic was wrong.'
 
 export type Argument = {
   point: string
@@ -379,7 +379,7 @@ export const argumentsAgainst: Argument[] = [
   {
     point: 'The tax is paid by the buyer',
     detail:
-      'The Peconic Bay transfer tax is paid by the grantee at closing. A tax aimed at affordability is collected from people buying homes — which is the tension the statute\'s first-time-homebuyer exemption exists to answer, and a fair thing to weigh.',
+      'The Peconic Bay transfer tax is paid by the grantee at closing. A tax aimed at affordability is collected from people buying homes, which is the tension the statute\'s first-time-homebuyer exemption exists to answer, and a fair thing to weigh.',
     confidence: 'REPORTED',
   },
   {
@@ -406,17 +406,17 @@ export const argumentsFor: Argument[] = [
   {
     point: 'Riverhead is funding housing project by project, without a plan or a dedicated dollar',
     detail:
-      'Northville Commons, the state grant, the ADU changes in the 2024 comprehensive plan — real progress, each pursued on its own terms. The four other towns did the planning once, by local law, and attached money to it.',
+      'Northville Commons, the state grant, the ADU changes in the 2024 comprehensive plan: real progress, each pursued on its own terms. The four other towns did the planning once, by local law, and attached money to it.',
     confidence: 'REPORTED',
   },
   {
-    point: 'A plan is required before a dollar is spent — so the planning is the long pole',
+    point: 'A plan is required before a dollar is spent, so the planning is the long pole',
     detail:
       'Under § 64-k the plan, the advisory board, and the smart-growth analysis all have to exist before the fund can be used. A town starting today still has that work ahead of it; the four towns that started in 2022 have it behind them.',
     confidence: 'STATUTE',
   },
   {
-    point: 'The tax itself is not the Town Board\'s decision to make — it is the voters\'',
+    point: 'The tax itself is not the Town Board\'s decision to make: it is the voters\'',
     detail:
       'The statute puts the levy to a mandatory referendum. What the board decided in 2022 was not whether Riverhead would have the tax, but whether Riverhead residents would get to vote on it.',
     confidence: 'STATUTE',
@@ -431,67 +431,67 @@ export type HousingSource = {
 
 export const sources: HousingSource[] = [
   {
-    title: 'New York Town Law § 64-k — Peconic Bay Region Community Housing Fund',
+    title: 'New York Town Law § 64-k: Peconic Bay Region Community Housing Fund',
     url: 'https://codes.findlaw.com/ny/town-law/twn-sect-64-k/',
     covers: 'The statute itself: the 0.5% tax, the mandatory referendum, the housing-plan and advisory-board requirements, smart-growth principles, eligible expenses.',
   },
   {
-    title: 'New York Town Law § 64-k (2024) — Justia',
+    title: 'New York Town Law § 64-k (2024): Justia',
     url: 'https://law.justia.com/codes/new-york/twn/article-4/64-k/',
     covers: 'Second text of the same section, including the 2022 amendments.',
   },
   {
-    title: 'S.6492 / A.2633 (2021) — Peconic Bay Region Community Housing Act',
+    title: 'S.6492 / A.2633 (2021): Peconic Bay Region Community Housing Act',
     url: 'https://www.nysenate.gov/legislation/bills/2021/S6492',
     covers: 'The enacting legislation and sponsor memo.',
   },
   {
-    title: 'Riverhead News-Review — "Riverhead passes on chance to place affordable housing tax on the ballot" (July 2022)',
+    title: 'Riverhead News-Review: "Riverhead passes on chance to place affordable housing tax on the ballot" (July 2022)',
     url: 'https://riverheadnewsreview.timesreview.com/2022/07/111730/riverhead-passes-on-chance-to-add-affordable-housing-tax-on-the-ballot/',
     covers: 'The Town Board\'s decision and the board members\' stated reasoning.',
   },
   {
-    title: 'RiverheadLOCAL — "Riverhead will not seek to establish half-percent transfer tax to fund affordable housing" (Aug. 3, 2022)',
+    title: 'RiverheadLOCAL: "Riverhead will not seek to establish half-percent transfer tax to fund affordable housing" (Aug. 3, 2022)',
     url: 'https://riverheadlocal.com/2022/08/03/riverhead-will-not-seek-to-establish-half-percent-transfer-tax-to-fund-affordable-housing/',
     covers: 'Confirmation that Riverhead was the only one of the five towns to skip the referendum.',
   },
   {
-    title: 'RiverheadLOCAL — "2% transfer tax revenues rose in 2025 and .5% housing fund tax has raised $79M since 2023" (Mar. 5, 2026)',
+    title: 'RiverheadLOCAL: "2% transfer tax revenues rose in 2025 and .5% housing fund tax has raised $79M since 2023" (Mar. 5, 2026)',
     url: 'https://riverheadlocal.com/2026/03/05/2-transfer-tax-revenues-rose-in-2025-and-5-housing-fund-tax-has-raised-79m-since-2023/',
     covers: 'The four-town housing-fund total through 2025 and the annual transfer-tax tally.',
   },
   {
-    title: 'The East Hampton Star — "$11.7 Million for Housing Fund in 2025"',
+    title: 'The East Hampton Star: "$11.7 Million for Housing Fund in 2025"',
     url: 'https://www.easthamptonstar.com/government/2026312/117-million-housing-fund-2025',
     covers: 'East Hampton\'s 2025 collections and its cumulative total since 2023.',
   },
   {
-    title: 'Dan\'s Papers — "Community Housing Funds Raise $44M, East End Rolls Out Plans" (May 2025)',
+    title: 'Dan\'s Papers: "Community Housing Funds Raise $44M, East End Rolls Out Plans" (May 2025)',
     url: 'https://www.danspapers.com/2025/05/community-housing-funds-44m-east-end/',
     covers: 'What each town has spent its housing-fund money on, and Southold\'s total as of May 2025.',
   },
   {
-    title: 'Town of Shelter Island — Chapter 52, Community Housing Fund',
+    title: 'Town of Shelter Island: Chapter 52, Community Housing Fund',
     url: 'https://ecode360.com/39605917',
     covers: 'Shelter Island\'s fund law (L.L. 7-2022) and the requirement that its plan be adopted by local law on the Community Housing Board\'s advice.',
   },
   {
-    title: 'Town of Shelter Island — Community Housing Board',
+    title: 'Town of Shelter Island: Community Housing Board',
     url: 'https://www.shelterislandtown.gov/213/Community-Housing-Board',
     covers: 'The board that drafted the 2023 plan, and its role under the statute.',
   },
   {
-    title: 'RiverheadLOCAL — "Riverhead\'s comp plan approved…" (Sept. 4, 2024)',
+    title: 'RiverheadLOCAL: "Riverhead\'s comp plan approved…" (Sept. 4, 2024)',
     url: 'https://riverheadlocal.com/2024/09/04/riverheads-comp-plan-approved-despite-public-objections-and-boards-dire-warnings-about-looming-fiscal-trouble-not-addressed-by-plan/',
     covers: 'Adoption of Riverhead\'s 2024 Comprehensive Plan Update and its housing recommendations.',
   },
   {
-    title: 'RiverheadLOCAL — "Affordable housing project clears major hurdle as Town Board OKs code changes" (Sept. 4, 2025)',
+    title: 'RiverheadLOCAL: "Affordable housing project clears major hurdle as Town Board OKs code changes" (Sept. 4, 2025)',
     url: 'https://riverheadlocal.com/2025/09/04/affordable-housing-project-clears-major-hurdle-as-town-board-oks-code-changes-wednesday/',
     covers: 'Northville Commons and Supervisor Hubbard\'s remarks.',
   },
   {
-    title: 'Town of Southold — who pays the Peconic Bay transfer tax',
+    title: 'Town of Southold: who pays the Peconic Bay transfer tax',
     url: 'https://www.southoldtownny.gov/Faq.aspx?QID=142',
     covers: 'That the tax is paid by the grantee (the buyer) at the County Clerk\'s office.',
   },

@@ -22,7 +22,7 @@ const usd = (n: number) => new Intl.NumberFormat('en-US', { style: 'currency', c
 const pct = (v: number, digits = 1) => `${(v * 100).toFixed(digits)}%`
 
 export const metadata = {
-  title: "Credit rating — Riverhead's Aa2 vs. Brookhaven's AAA",
+  title: "Credit rating: Riverhead's Aa2 vs. Brookhaven's AAA",
   description:
     "Riverhead carries a Moody's Aa2 rating; Brookhaven carries Moody's Aaa and S&P's AAA. What separates them, how Riverhead compares to other Suffolk towns, and concrete steps that map to the rating agencies' own stated criteria.",
 }
@@ -55,38 +55,38 @@ export default function CreditRatingPage() {
   return (
     <PageShell
       title="Credit rating: Aa2 vs. Brookhaven's AAA"
-      subtitle="Riverhead borrows at Moody's Aa2. Brookhaven borrows at Moody's Aaa and S&P's AAA — the top of both scales. Here's what the rating agencies actually said about each town, how Riverhead stacks up against its other Suffolk neighbors, and concrete steps that map to the agencies' own published criteria."
+      subtitle="Riverhead borrows at Moody's Aa2. Brookhaven borrows at Moody's Aaa and S&P's AAA: the top of both scales. Here's what the rating agencies said about each town, how Riverhead stacks up against its other Suffolk neighbors, and concrete steps that map to the agencies' own published criteria."
     >
       <PlainCallout
         tips={[
-          { label: 'What a rating is', text: 'an independent agency\'s opinion of how likely a town is to repay its debt on time — a higher rating usually means lower interest costs when the Town borrows.' },
+          { label: 'What a rating is', text: 'an independent agency\'s opinion of how likely a town is to repay its debt on time: a higher rating usually means lower interest costs when the Town borrows.' },
           { label: 'Aa2 vs. AAA', text: 'both are "investment grade," but AAA is the top of the scale; Aa2 sits two notches below it on Moody\'s ladder.' },
-          { label: 'Sourcing here', text: 'primary rating-agency documents were not directly reachable while building this page — every reported quote and figure below is flagged VERIFIED (from an audited Town filing already used elsewhere on this site) or REPORTED (from news coverage, not independently confirmed).' },
+          { label: 'Sourcing here', text: 'primary rating-agency documents were not directly reachable while building this page: every reported quote and figure below is flagged VERIFIED (from an audited Town filing already used elsewhere on this site) or REPORTED (from news coverage, not independently confirmed).' },
         ]}
       >
-        A credit rating is not a report card on how a town feels about its finances — it&apos;s a specific, published
+        A credit rating is not a report card on how a town feels about its finances: it&apos;s a specific, published
         opinion an independent agency sells to bond buyers. Riverhead and Brookhaven are both rated by Moody&apos;s, which
         makes them directly comparable on the same scale. Brookhaven adds a second rating from S&amp;P, at the top of
         that scale too.
       </PlainCallout>
 
       <section style={{ ...card, display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(190px,1fr))', gap: 12, marginBottom: 16 }}>
-        <Stat label="Riverhead — Moody's" value={riverheadCurrent.rating} sub={`affirmed ${riverheadCurrent.affirmedDate}`} />
-        <Stat label="Brookhaven — Moody's" value={brookhaven.moodyRating} sub={`${brookhaven.consecutiveMoodyAaaYears}th consecutive year`} accent />
-        <Stat label="Brookhaven — S&P" value={brookhaven.spRating} sub={`outlook: ${brookhaven.outlook}`} accent />
-        <Stat label="Riverhead reserve strength" value={pct(riverheadPct)} sub={`of 2026 General Fund budget — above Brookhaven's ${pct(brookhavenNarrowPercent)}`} />
+        <Stat label="Riverhead: Moody's" value={riverheadCurrent.rating} sub={`affirmed ${riverheadCurrent.affirmedDate}`} />
+        <Stat label="Brookhaven: Moody's" value={brookhaven.moodyRating} sub={`${brookhaven.consecutiveMoodyAaaYears}th consecutive year`} accent />
+        <Stat label="Brookhaven: S&P" value={brookhaven.spRating} sub={`outlook: ${brookhaven.outlook}`} accent />
+        <Stat label="Riverhead reserve strength" value={pct(riverheadPct)} sub={`of 2026 General Fund budget: above Brookhaven's ${pct(brookhavenNarrowPercent)}`} />
         <Stat label="Riverhead OPEB rank" value={`${opebRankOfTen} of 10`} sub="highest per-resident retiree-health liability, Suffolk towns" />
       </section>
 
       <section style={{ ...card, marginBottom: 16 }}>
         <h3 style={{ marginTop: 0, color: 'var(--rbl-title)' }}>The puzzle this page is about</h3>
         <p style={{ color: 'var(--rbl-text-strong)', fontSize: 15, lineHeight: 1.65, margin: 0 }}>
-          Riverhead&apos;s reserve cushion — {pct(riverheadPct)} of its General Fund budget — is already{' '}
+          Riverhead&apos;s reserve cushion, {pct(riverheadPct)} of its General Fund budget, is already{' '}
           <strong>above</strong> Brookhaven&apos;s {pct(brookhavenNarrowPercent)} on the same measure, and its debt burden is minimal: just{' '}
           <strong>{debtProfile.debtLimit.debtLimitExhaustedPct}%</strong> of its legal debt limit used. On paper, the two
-          headline numbers rating agencies talk about most — reserves and debt — both favor Riverhead. So why does
+          headline numbers rating agencies talk about most, reserves and debt, both favor Riverhead. So why does
           Brookhaven sit at the top of the scale while Riverhead sits two notches below it? The rating criteria section
-          below breaks out where the two towns most likely diverge — and it isn&apos;t reserves or bonded debt.
+          below breaks out where the two towns most likely diverge, and it isn&apos;t reserves or bonded debt.
         </p>
       </section>
 
@@ -96,7 +96,7 @@ export default function CreditRatingPage() {
           {riverheadRatingHistory.map((e) => (
             <div key={e.date} style={{ borderTop: '1px solid var(--rbl-border-subtle)', paddingTop: 12 }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: 8 }}>
-                <strong style={{ color: 'var(--rbl-title)', fontSize: 14.5 }}>{e.date} — {e.action}: {e.rating}</strong>
+                <strong style={{ color: 'var(--rbl-title)', fontSize: 14.5 }}>{e.date}: {e.action}: {e.rating}</strong>
                 {confidenceBadge(e.confidence)}
               </div>
               {e.quote && (
@@ -124,7 +124,7 @@ export default function CreditRatingPage() {
         <p style={{ color: 'var(--rbl-text-body)', fontSize: 14, lineHeight: 1.6, margin: '0 0 10px', fontStyle: 'italic' }}>
           &ldquo;{brookhaven.spRationale}&rdquo;
           <span style={{ display: 'block', color: 'var(--rbl-text-faint)', fontSize: 12.5, fontStyle: 'normal', marginTop: 3 }}>
-            — S&amp;P rating rationale, as reported {confidenceBadge(brookhaven.spRationaleConfidence)}
+            S&amp;P rating rationale, as reported {confidenceBadge(brookhaven.spRationaleConfidence)}
           </span>
         </p>
         <p style={{ color: 'var(--rbl-text-strong)', fontSize: 14, lineHeight: 1.6, margin: 0 }}>{brookhaven.history}</p>
@@ -132,7 +132,7 @@ export default function CreditRatingPage() {
         <div style={{ marginTop: 14, paddingTop: 12, borderTop: '1px solid var(--rbl-border-subtle)' }}>
           <strong style={{ color: 'var(--rbl-warn)', fontSize: 13.5 }}>About the quote you sent us</strong>
           <p style={{ color: 'var(--rbl-text-body)', fontSize: 13.5, lineHeight: 1.6, margin: '4px 0 0' }}>
-            &ldquo;{brookhavenQuoteNote.suppliedQuote}&rdquo; — this exact line could not be located in any source
+            &ldquo;{brookhavenQuoteNote.suppliedQuote}&rdquo;: this exact line could not be located in any source
             checked for this page, so it isn&apos;t published above as an attributed quote. The closest confirmed,
             adjacent statement found was about a different announcement: {brookhavenQuoteNote.closestConfirmedAdjacent}
           </p>
@@ -143,7 +143,7 @@ export default function CreditRatingPage() {
       <section style={{ ...card, marginBottom: 16 }}>
         <p style={{ color: 'var(--rbl-text-muted)', fontSize: 13.5, marginTop: 0 }}>
           Moody&apos;s scale only, so every bar is the same agency&apos;s opinion. Towns with a separate S&amp;P or
-          Fitch AAA are labeled but not placed on this bar — those are different agencies&apos; scales and this site
+          Fitch AAA are labeled but not placed on this bar: those are different agencies&apos; scales and this site
           won&apos;t invent an equivalence between them.
         </p>
         <div style={{ display: 'grid', gap: 8 }}>
@@ -171,16 +171,16 @@ export default function CreditRatingPage() {
             })}
         </div>
         <p style={{ color: 'var(--rbl-text-muted)', fontSize: 12.5, marginTop: 12, paddingTop: 10, borderTop: '1px solid var(--rbl-border-subtle)' }}>
-          Ratings dated 2015 or 2020 are the newest found for that town in this pass and may no longer be current —
+          Ratings dated 2015 or 2020 are the newest found for that town in this pass and may no longer be current, so
           treat those rows as directional, not as today&apos;s confirmed rating.
         </p>
       </section>
 
-      <h2 style={{ color: 'var(--rbl-title)' }}>What the rating criteria actually weigh</h2>
+      <h2 style={{ color: 'var(--rbl-title)' }}>What the rating criteria weigh</h2>
       <section style={{ ...card, marginBottom: 16 }}>
         <p style={{ color: 'var(--rbl-text-muted)', fontSize: 13.5, marginTop: 0 }}>
           Approximate weights synthesized from secondary summaries of Moody&apos;s and S&amp;P&apos;s published
-          municipal-rating methodologies — treat the percentages as illustrative, not exact.
+          municipal-rating methodologies: treat the percentages as illustrative, not exact.
         </p>
         <div style={{ display: 'grid', gap: 14 }}>
           {ratingCriteria.map((c) => (
@@ -222,11 +222,11 @@ export default function CreditRatingPage() {
       <section style={{ ...card, marginBottom: 16 }}>
         <h3 style={{ marginTop: 0, color: 'var(--rbl-title)' }}>OPEB in context: where Riverhead's per-resident liability ranks</h3>
         <p style={{ color: 'var(--rbl-text-body)', fontSize: 14, lineHeight: 1.6, marginTop: 0 }}>
-          Riverhead&apos;s retiree-health liability is <strong>{usd(riverheadOpebPerResident)} per resident</strong> — the{' '}
+          Riverhead&apos;s retiree-health liability is <strong>{usd(riverheadOpebPerResident)} per resident</strong>: the{' '}
           {opebRankOfTen}th-highest of the 10 Suffolk towns in the Empire Center&apos;s comparison, and well above
           Brookhaven&apos;s {usd(retireeHealthComparison.towns.find((t: any) => t.name === 'Brookhaven')?.perResident ?? 0)}.
           Brookhaven&apos;s much larger population spreads a bigger total liability into a smaller per-resident number,
-          but its rating rationale also explicitly credits &ldquo;manageable pension and OPEB costs&rdquo; — this is a
+          but its rating rationale also explicitly credits &ldquo;manageable pension and OPEB costs&rdquo;: this is a
           named factor, not incidental context.
         </p>
         <div style={{ overflowX: 'auto' }}>
@@ -251,17 +251,17 @@ export default function CreditRatingPage() {
           </table>
         </div>
         <p style={{ color: 'var(--rbl-text-muted)', fontSize: 12, marginTop: 10, marginBottom: 0 }}>
-          Source: Empire Center for Public Policy OPEB Liabilities Tool (Dec. 2020) — see the{' '}
+          Source: Empire Center for Public Policy OPEB Liabilities Tool (Dec. 2020): see the{' '}
           2026 Buyout page for the fuller breakdown and methodology note.
         </p>
       </section>
 
-      <h2 style={{ color: 'var(--rbl-title)' }}>How to actually reduce or fund the OPEB liability</h2>
+      <h2 style={{ color: 'var(--rbl-title)' }}>How to reduce or fund the OPEB liability</h2>
       <section style={{ ...card, marginBottom: 16 }}>
         <p style={{ color: 'var(--rbl-text-body)', fontSize: 14, lineHeight: 1.6, marginTop: 0 }}>
           Two different things: <strong>funding</strong> the liability (how it gets paid for) versus{' '}
           <strong>shrinking</strong> it (how big it gets in the first place). Current retirees&apos; and current
-          employees&apos; accrued benefits are generally vested and can&apos;t be clawed back — the plan-design moves
+          employees&apos; accrued benefits are generally vested and can&apos;t be clawed back: the plan-design moves
           below apply to future hires and to funding mechanics, not to cutting what&apos;s already been promised.
         </p>
         <div style={{ display: 'grid', gap: 16 }}>
@@ -301,7 +301,7 @@ export default function CreditRatingPage() {
         Sources: Town of Riverhead 2025 Annual Financial Report and 2023 Audited Basic Financial Statements (debt
         limit, OPEB liability); RiverheadLOCAL reporting on Moody&apos;s rating actions (2015, 2021, 2024); Town of
         Brookhaven press releases and The Bond Buyer on Brookhaven&apos;s AAA history; Empire Center for Public Policy
-        OPEB Liabilities Tool. Independent public-information project — verify rating-agency quotes against the
+        OPEB Liabilities Tool. Independent public-information project: verify rating-agency quotes against the
         agencies&apos; own published rating letters before relying on them.
       </p>
     </PageShell>

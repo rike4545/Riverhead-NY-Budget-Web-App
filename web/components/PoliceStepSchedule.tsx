@@ -59,22 +59,22 @@ export default function PoliceStepSchedule() {
     <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0,1fr)', gap: 16 }}>
       <PlainCallout
         tips={[
-          { label: 'Two separate raises', text: 'every year the WHOLE schedule gets an across-the-board % increase (the PBA contract rate) — and separately, each officer with under 6 years of service moves up one step on that new schedule.' },
+          { label: 'Two separate raises', text: 'every year the WHOLE schedule gets an across-the-board % increase (the PBA contract rate), and separately, each officer with under 6 years of service moves up one step on that new schedule.' },
           { label: 'Steps compound with the raise', text: 'an officer climbing the ladder gets both effects at once, so their actual year-over-year pay jump is much bigger than the contract’s headline %.' },
-          { label: 'Two-tier system', text: 'officers hired before 12/3/2012 reach the same top pay a year sooner than officers hired on or after that date — a cost-saving structure the Town negotiated for future hires.' },
+          { label: 'Two-tier system', text: 'officers hired before 12/3/2012 reach the same top pay a year sooner than officers hired on or after that date: a cost-saving structure the Town negotiated for future hires.' },
         ]}
       >
         Police pay grows two ways at once: the <strong>across-the-board contract increase</strong> that raises every step on
-        the schedule (2.5% in 2026, per the PBA contract), and <strong>step advancement</strong> — every officer with under 6
+        the schedule (2.5% in 2026, per the PBA contract), and <strong>step advancement</strong>, every officer with under 6
         years of service moves up one step each year, regardless of the contract %. The table below is the actual schedule
         from the signed contract.
       </PlainCallout>
 
       <section style={card}>
-        <h3 style={{ marginTop: 0, color: 'var(--rbl-title)' }}>Police Officer schedule — hired on or after 12/3/2012</h3>
+        <h3 style={{ marginTop: 0, color: 'var(--rbl-title)' }}>Police Officer schedule: hired on or after 12/3/2012</h3>
         <p style={{ color: 'var(--rbl-text-muted)', fontSize: 13.5, marginTop: 0 }}>
           Seven steps from Academy to top pay. The Academy rate applies only until the officer completes the Academy and
-          reports for regular duty — then they move to the 1st Year Officer rate for one year, and so on.
+          reports for regular duty, then they move to the 1st Year Officer rate for one year, and so on.
         </p>
         <StepTable rows={rows} highlightLast />
       </section>
@@ -82,7 +82,7 @@ export default function PoliceStepSchedule() {
       <section style={card}>
         <h3 style={{ marginTop: 0, color: 'var(--rbl-title)' }}>Officers hired before 12/3/2012</h3>
         <p style={{ color: 'var(--rbl-text-body)', fontSize: 14, lineHeight: 1.55 }}>
-          Legacy officers — hired before December 3, 2012 — reach the <strong>same top-step dollar figure</strong> as the
+          Legacy officers (hired before December 3, 2012) reach the <strong>same top-step dollar figure</strong> as the
           post-2012 schedule&apos;s 6th Year Officer rate, but a full year sooner: their ladder has no separate 6th-year step.
           Every officer hired before that date has long since reached the top, so the contract no longer needs to spell out
           their early steps.
@@ -99,7 +99,7 @@ export default function PoliceStepSchedule() {
       </section>
 
       <section style={{ ...card, background: 'var(--rbl-info-bg)', border: '1px solid var(--rbl-info-border)' }}>
-        <h3 style={{ marginTop: 0, color: 'var(--rbl-title)' }}>What a step increase is actually worth</h3>
+        <h3 style={{ marginTop: 0, color: 'var(--rbl-title)' }}>What a step increase is worth</h3>
         <p style={{ color: 'var(--rbl-info-text)', fontSize: 14.5, lineHeight: 1.6 }}>
           Because step movement and the contract&apos;s across-the-board increase both apply in the same year, an officer
           climbing the ladder sees a much bigger raise than the 2.5% headline rate. Comparing each 2025 step to the next
@@ -125,7 +125,7 @@ export default function PoliceStepSchedule() {
         </div>
         <p style={{ color: 'var(--rbl-info-text)', fontSize: 13, marginTop: 10, marginBottom: 0 }}>
           That&apos;s why aggregate Personal Services costs can grow faster than the contract&apos;s headline % in years
-          with a lot of junior officers on the force — every one of them is getting a step increase on top of the raise
+          with a lot of junior officers on the force, every one of them is getting a step increase on top of the raise
           everyone gets. It cuts the other way too: an officer who retires at the top step and is replaced by a rookie at
           Academy pay is the single biggest source of savings in the{' '}
           <a href={`${base}/buyout/`} style={{ color: 'var(--rbl-accent)', fontWeight: 800 }}>2026 retirement buyout</a> model.
@@ -137,7 +137,7 @@ export default function PoliceStepSchedule() {
         <p style={{ color: 'var(--rbl-text-body)', fontSize: 14, lineHeight: 1.6 }}>
           The table above is the theoretical schedule. Here&apos;s what actually happened: every currently-serving Police
           Officer&apos;s 2025 and 2026 Board-authorized salary, grouped by officers who saw the exact same before-and-after
-          pay. Every group lines up with a step move — plus one thing the base contract table doesn&apos;t show.
+          pay. Every group lines up with a step move, plus one thing the base contract table doesn&apos;t show.
         </p>
         <div style={{ overflowX: 'auto' }}>
           <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 13.5 }}>
@@ -170,10 +170,10 @@ export default function PoliceStepSchedule() {
           </table>
         </div>
         <p style={{ color: 'var(--rbl-text-body)', fontSize: 13, marginTop: 10, marginBottom: 0, lineHeight: 1.5 }}>
-          Every single group — from Academy rookies to {realRaiseExamples.find((r) => r.fromStep === r.toStep)?.officerCount} officers already at the top step — landed exactly{' '}
+          Every single group, from Academy rookies to {realRaiseExamples.find((r) => r.fromStep === r.toStep)?.officerCount} officers already at the top step: landed exactly{' '}
           <strong>$2,550 above</strong> what the base Article XXXVI step schedule alone predicts for 2026. That&apos;s too
-          precise and too universal to be a coincidence, but it isn&apos;t itemized anywhere in the salary article we have —
-          it&apos;s likely a holiday-pay or other stipend the Board&apos;s authorized-salary listing folds into
+          precise and too universal to be a coincidence, but it isn&apos;t itemized anywhere in the salary article we have.
+          It&apos;s likely a holiday-pay or other stipend the Board&apos;s authorized-salary listing folds into
           &quot;annual salary&quot; that the base step table doesn&apos;t separately break out. Source: {realRaiseSource.title}.
           {' '}{realRaiseSource.note}
         </p>

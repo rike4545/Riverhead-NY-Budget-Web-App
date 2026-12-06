@@ -16,7 +16,7 @@ const base = process.env.NEXT_PUBLIC_BASE_PATH || ''
 const panel = { background: 'var(--rbl-surface)', border: '1px solid var(--rbl-border-subtle)', borderRadius: 16, padding: 18 } as const
 
 export const metadata = {
-  title: 'Town Board Minutes & Votes — decisions, votes and fiscal impact',
+  title: 'Town Board Minutes & Votes: decisions, votes and fiscal impact',
   description: 'Read Riverhead Town Board meetings as a decision record: resolutions, outcomes, individual votes, official-record status and matched fiscal-impact statements.',
 }
 
@@ -45,7 +45,7 @@ export default function MeetingsPage() {
       subtitle={`Read what the Board decided, who disagreed, and what the action may mean financially. The archive currently contains ${t.votes.toLocaleString()} recorded votes across ${t.meetings} meetings from ${oldest.date} through ${newest.date}; newly completed meetings appear while official vote-bearing minutes are still pending.`}
     >
       <PlainCallout tips={[
-        { label: 'Decision first', text: 'each resolution leads with what happened — passed, split, failed or tabled — before procedural details.' },
+        { label: 'Decision first', text: 'each resolution leads with what happened (passed, split, failed or tabled) before procedural details.' },
         { label: 'Fiscal impact', text: 'where a Town fiscal-impact statement is available, it appears with the resolution and links to the deeper corrected analysis.' },
         { label: 'Evidence state', text: 'a completed meeting can appear before final vote-bearing minutes; the page says exactly which record is available instead of guessing.' },
       ]}>

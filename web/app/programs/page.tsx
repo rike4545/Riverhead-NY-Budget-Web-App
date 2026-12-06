@@ -17,7 +17,7 @@ const last = programYears[programYears.length - 1]
 const current = programYears[programSeries.current]
 
 export const metadata = {
-  title: 'Program Budget — what each Town service costs, what it earns back, and how that changes every year',
+  title: 'Program Budget: what each Town service costs, what it earns back, and how that changes every year',
   description:
     `Riverhead’s budgets from ${first.label} to the ${last.label} budget, regrouped into the seven services the State’s account system says the Town performs: what each costs once pension and health insurance are counted, how much it earns back in fees, what is left for taxpayers, and how each figure moved from year to year.`,
 }
@@ -26,19 +26,19 @@ export default function ProgramsPage() {
   return (
     <PageShell
       title="What the Town Does, and What It Costs"
-      subtitle={`Every budget from ${first.label} to the ${last.label} budget, regrouped into services rather than funds — full cost including pension and health insurance, fees earned back, and what each one leaves for the tax levy. Pick a year and compare it with any other. In ${current.title}: ${usd(perResident.everything)} per resident, all in.`}
+      subtitle={`Every budget from ${first.label} to the ${last.label} budget, regrouped into services rather than funds: full cost including pension and health insurance, fees earned back, and what each one leaves for the tax levy. Pick a year and compare it with any other. In ${current.title}: ${usd(perResident.everything)} per resident, all in.`}
     >
       <ProposalLineStageNotice />
       <PlainCallout
         tips={[
           { label: 'Full cost, not just the department line', text: 'pension and health insurance are pushed back onto the programs whose staff earned them, so Police costs what Police actually costs.' },
-          { label: '"Earns back"', text: 'is fees paid by the people who use the service — permits, water bills, beach passes — not taxes.' },
+          { label: '"Earns back"', text: 'is fees paid by the people who use the service (permits, water bills, beach passes) not taxes.' },
           { label: 'Net is what general revenue covers', text: 'property and sales taxes, mortgage tax, PILOTs and state aid. A program with a high cost and high recovery may ask less of you than a cheaper one that charges nobody.' },
           { label: 'Every year, the same way', text: `each budget from ${first.label} on is regrouped by the same rules, so a change from one year to the next is a change in the budget, not in the method.` },
         ]}
       >
         A budget organized by <strong>fund</strong> answers an accountant&apos;s question. This page reorganizes the
-        same dollars by <strong>what the Town does with them</strong> — and the classification isn&apos;t ours. New
+        same dollars by <strong>what the Town does with them</strong>, and the classification isn&apos;t ours. New
         York&apos;s Uniform System of Accounts already assigns every municipal dollar to a function, and Riverhead
         codes to it on both the spending and the revenue side. We regrouped; we didn&apos;t reclassify.
       </PlainCallout>

@@ -21,15 +21,15 @@ const sourceSans = localFont({
 export const metadata: Metadata = {
   metadataBase: new URL('https://rike4545.github.io/Riverhead-NY-Budget-Web-App'),
   title: {
-    default: 'Riverhead Budget Live — Town of Riverhead budget, payroll & votes explained',
-    template: '%s — Riverhead Budget Live',
+    default: 'Riverhead Budget Live: Town of Riverhead budget, payroll & votes explained',
+    template: '%s: Riverhead Budget Live',
   },
   description:
-    'An independent, plain-English explorer of Town of Riverhead (NY) finances: budgets down to every line item, employee payroll and overtime, Board-authorized salaries and raises, Town Board votes, and 20 years of fiscal history — all sourced from official documents.',
+    'An independent, plain-English explorer of Town of Riverhead (NY) finances: budgets down to every line item, employee payroll and overtime, Board-authorized salaries and raises, Town Board votes, and 20 years of fiscal history, all sourced from official documents.',
   openGraph: {
     title: 'Riverhead Budget Live',
     description:
-      'Where Riverhead’s money comes from and where it goes — budgets, payroll, salaries, and Town Board votes in plain English.',
+      'Where Riverhead’s money comes from and where it goes: budgets, payroll, salaries, and Town Board votes in plain English.',
     type: 'website',
   },
 }

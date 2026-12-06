@@ -14,9 +14,9 @@ const th = { padding: '8px 10px' } as const
 const td = { padding: '9px 10px' } as const
 
 export const metadata = {
-  title: 'Who pays for the school resource officers — Riverhead',
+  title: 'Who pays for the school resource officers: Riverhead',
   description:
-    'The Town Board tabled the renewal of Riverhead’s school resource officer agreement over who pays. Every funding route proposed — two state bills, federal school-safety money, and the COPS Hiring Program — laid out by who each one actually pays.',
+    'The Town Board tabled the renewal of Riverhead’s school resource officer agreement over who pays. Every funding route proposed (two state bills, federal school-safety money, and the COPS Hiring Program) laid out by who each one actually pays.',
 }
 
 export default function SchoolResourceOfficersPage() {
@@ -27,17 +27,17 @@ export default function SchoolResourceOfficersPage() {
   return (
     <PageShell
       title="Who pays for the school resource officers"
-      subtitle="Two police officers work in Riverhead Central School District buildings. On September 15 the Town Board tabled the agreement that renews them — not because anyone wants the program to end, but because nobody can agree whose taxpayers should carry it."
+      subtitle="Two police officers work in Riverhead Central School District buildings. On September 15 the Town Board tabled the agreement that renews them, not because anyone wants the program to end, but because nobody can agree whose taxpayers should carry it."
     >
       <PlainCallout
         tips={[
           { label: 'What an SRO is', text: 'a sworn Riverhead police officer assigned to work inside school buildings. They are Town employees on the Town payroll, not school district staff.' },
-          { label: 'What was tabled', text: 'a one-year renewal through June 30, 2027. Tabling it does not end the program — the officers are still working — it declines to sign this version of the deal.' },
+          { label: 'What was tabled', text: 'a one-year renewal through June 30, 2027. Tabling it does not end the program, the officers are still working, it declines to sign this version of the deal.' },
           { label: 'Why it is hard', text: 'the officers are paid out of the Police department, so no budget line anywhere shows what the program costs or what the district pays back.' },
           { label: 'Where the numbers come from', text: 'press reporting of the Board’s own discussion. The Town publishes no SRO line and does not publish the agreement, so these are the only figures in the public record.' },
         ]}
       >
-        The program runs about <strong>{usd(costHistory[1].total)}</strong> a year for <strong>{officers}</strong> officers —
+        The program runs about <strong>{usd(costHistory[1].total)}</strong> a year for <strong>{officers}</strong> officers,
         roughly <strong>{usd(perOfficer)}</strong> each. The school district’s share has gone from{' '}
         <strong>{Math.round((first.district / first.total) * 100)}%</strong> to a proposed{' '}
         <strong>{Math.round((latest.district / latest.total) * 100)}%</strong>, and the argument is about the rest.
@@ -99,7 +99,7 @@ export default function SchoolResourceOfficersPage() {
         </div>
         <p style={{ color: 'var(--rbl-text-muted)', fontSize: 12.8, lineHeight: 1.55, margin: '12px 0 0' }}>
           Figures as reported, and approximate. For scale, a top-step Riverhead police officer is authorized at{' '}
-          <a href={`${base}/payroll/`} style={{ color: 'var(--rbl-link)', fontWeight: 700 }}>$152,901</a> for 2026 —
+          <a href={`${base}/payroll/`} style={{ color: 'var(--rbl-link)', fontWeight: 700 }}>$152,901</a> for 2026,
           so {usd(perOfficer)} an officer is roughly salary plus the benefits and overtime that ride on it.
         </p>
       </section>
@@ -164,7 +164,7 @@ export default function SchoolResourceOfficersPage() {
 
       {/* Who else has this argument at all */}
       <section style={{ ...card, marginBottom: 18 }}>
-        <h3 style={{ marginTop: 0, color: 'var(--rbl-title)' }}>How other districts handle it — and why most of the county can’t</h3>
+        <h3 style={{ marginTop: 0, color: 'var(--rbl-title)' }}>How other districts handle it, and why most of the county can’t</h3>
         <p style={{ color: 'var(--rbl-text-body)', fontSize: 14.5, lineHeight: 1.65, margin: '0 0 14px' }}>
           Most of Suffolk does not have this argument, because most of Suffolk has no town police department to argue
           about. The county split in 1960 and it still decides who sits at the table.
@@ -200,8 +200,8 @@ export default function SchoolResourceOfficersPage() {
           Suffolk&apos;s Community Relations Bureau publishes an SRO roster. The department, in its own words,{' '}
           <a href={countyProgram.url} target="_blank" rel="noreferrer" style={{ color: 'var(--rbl-link)', fontWeight: 700, textDecoration: 'none' }}>
             “{countyProgram.quote}” ↗
-          </a>{' '}
-          — the police district, which is the five western towns. Riverhead is not in it. That is why the Town cannot
+          </a>
+          . The police district is the five western towns. Riverhead is not in it. That is why the Town cannot
           simply be served by county SROs the way a Brookhaven or Islip district can, and why it is negotiating over its
           own officers at all.
         </p>
@@ -240,14 +240,14 @@ export default function SchoolResourceOfficersPage() {
         </div>
 
         <div style={{ background: 'var(--rbl-surface-2)', border: '1px solid var(--rbl-border-subtle)', borderRadius: 10, padding: '12px 14px', marginBottom: 12 }}>
-          <strong style={{ color: 'var(--rbl-title)', fontSize: 13.8 }}>What the county put in writing — and what it left out</strong>
+          <strong style={{ color: 'var(--rbl-title)', fontSize: 13.8 }}>What the county put in writing, and what it left out</strong>
           <p style={{ color: 'var(--rbl-text-strong)', fontSize: 13.3, lineHeight: 1.6, margin: '5px 0 6px' }}>
             {countyProgram.jobDescription.what} <strong>{countyProgram.jobDescription.notAnMou}</strong> Its first duty is that an
             officer “{countyProgram.jobDescription.topDuty}”.
           </p>
           <p style={{ color: 'var(--rbl-warn)', fontSize: 13.2, lineHeight: 1.6, margin: 0, fontWeight: 600 }}>
             Silent on: {countyProgram.jobDescription.silentOn} And a COPS Hiring Program award requires a <em>signed
-            memorandum of understanding</em> with the school partner — which both parties have said this document is not.
+            memorandum of understanding</em> with the school partner, which both parties have said this document is not.
           </p>
         </div>
 
@@ -281,7 +281,7 @@ export default function SchoolResourceOfficersPage() {
         intro="The officers are paid out of the Police department, so the SRO question is a General Fund question."
         items={[
           { href: '/police-crime/', label: 'Police Spending & Crime', text: 'What the department costs and what it reports, next to the East End towns that also police themselves.' },
-          { href: '/funds/A01/', label: 'General Fund detail', text: 'Every Police line item in the adopted budget — none of which is labeled SRO.' },
+          { href: '/funds/A01/', label: 'General Fund detail', text: 'Every Police line item in the adopted budget: none of which is labeled SRO.' },
           { href: '/meetings/?meeting=2026-09-15', label: 'Town Board Record', text: 'The September 15 meeting where the renewal was tabled.' },
           { href: '/predict-2027/', label: '2027 Prediction', text: 'How police payroll lands on next year’s levy.' },
         ]}

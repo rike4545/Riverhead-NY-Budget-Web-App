@@ -24,7 +24,7 @@ export default function SourcesPage() {
   return (
     <PageShell
       title="The paper trail"
-      subtitle="Riverhead records, governmental accounting authority, and the site’s own calculations are kept in separate evidence layers — with freshness, parser hashes, and external-source checks visible."
+      subtitle="Riverhead records, governmental accounting authority, and the site’s own calculations are kept in separate evidence layers, with freshness, parser hashes, and external-source checks visible."
     >
       <section style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(190px,100%),1fr))', gap: 12, marginBottom: 18 }}>
         <Metric label="Riverhead documents parsed" value={String(parserDatasetStats.documents)} />

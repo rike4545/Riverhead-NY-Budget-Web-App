@@ -198,7 +198,7 @@ export const gfoaCategories: GfoaCategory[] = [
     status: 'partial', selfScore: 12,
     link: `${base}/spending-reduction-2027/`, linkLabel: '2027 pressures',
     gapNote:
-      'The challenges are well covered; the priorities are not. The Town publishes no strategic goals in a form anyone can extract, so this site cannot report what it has not adopted — and says so rather than substituting its own.',
+      'The challenges are well covered; the priorities are not. The Town publishes no strategic goals in a form anyone can extract, so this site cannot report what it has not adopted, and says so rather than substituting its own.',
   },
   {
     kind: 'content', name: 'Value', points: 20,
@@ -211,7 +211,7 @@ export const gfoaCategories: GfoaCategory[] = [
     status: 'strong', selfScore: 15,
     link: `${base}/programs/`, linkLabel: 'Cost per resident and household',
     gapNote:
-      'The cost half of the question is fully answered. The other half — what residents actually get, measured in response times, permits, tonnage or participation — is still descriptive rather than measured, because the Town publishes no performance data.',
+      'The cost half of the question is fully answered. The other half (what residents actually get, measured in response times, permits, tonnage or participation) is still descriptive rather than measured, because the Town publishes no performance data.',
   },
   {
     kind: 'content', name: 'Long-Term Outlook', points: 20,
@@ -249,7 +249,7 @@ export const gfoaCategories: GfoaCategory[] = [
       'What are the major drivers impacting personnel costs?',
     ],
     howWeAddress:
-      'Actual pay by employee and year, authorized salary schedules, raises, overtime against staffing levels, union step schedules, separation pay, and the retirement incentive — the deepest area on the site.',
+      'Actual pay by employee and year, authorized salary schedules, raises, overtime against staffing levels, union step schedules, separation pay, and the retirement incentive: the deepest area on the site.',
     status: 'strong', selfScore: 14,
     link: `${base}/payroll/`, linkLabel: 'Payroll explorer',
   },
@@ -267,7 +267,7 @@ export const gfoaCategories: GfoaCategory[] = [
     status: 'strong', selfScore: 13,
     link: `${base}/funds/`, linkLabel: 'Funds and departments',
     gapNote:
-      'Written narrative now exists for each of the seven service functions, and every department is listed under the one it belongs to — but there is still no prose for each of the 176 individual departments, and no accountability-for-results reporting, because the Town publishes none.',
+      'Written narrative now exists for each of the seven service functions, and every department is listed under the one it belongs to, but there is still no prose for each of the 176 individual departments, and no accountability-for-results reporting, because the Town publishes none.',
   },
   {
     kind: 'content', name: 'Program / Services Budget', points: 15,
@@ -278,11 +278,11 @@ export const gfoaCategories: GfoaCategory[] = [
       'How much revenue does each generate?',
     ],
     howWeAddress:
-      'The whole budget regrouped into the seven services New York’s Uniform System of Accounts says the Town performs, with the full cost of each — including the pension and health insurance of the staff who deliver it — the fee revenue it earns back, its cost-recovery rate, and its net cost per resident and per household. The classification is the State’s and the revenue tagging is the Town’s own, so this is a regrouping rather than an invention.',
+      'The whole budget regrouped into the seven services New York’s Uniform System of Accounts says the Town performs, with the full cost of each, including the pension and health insurance of the staff who deliver it, the fee revenue it earns back, its cost-recovery rate, and its net cost per resident and per household. The classification is the State’s and the revenue tagging is the Town’s own, so this is a regrouping rather than an invention.',
     status: 'strong', selfScore: 11,
     link: `${base}/programs/`, linkLabel: 'Program budget',
     gapNote:
-      'Three of GFOA’s four questions are now answered — the programs, their full cost, and whether they earn revenue. The fourth is not: service-level goals require performance measures the Town does not publish, so no amount of rearranging the budget will produce them.',
+      'Three of GFOA’s four questions are now answered: the programs, their full cost, and whether they earn revenue. The fourth is not: service-level goals require performance measures the Town does not publish, so no amount of rearranging the budget will produce them.',
   },
   {
     kind: 'content', name: 'Capital Budget', points: 15,
@@ -297,7 +297,7 @@ export const gfoaCategories: GfoaCategory[] = [
       'The financing side is covered well: outstanding bonds and notes, the amortization schedule, debt limit headroom, the credit rating, and a bond-versus-note calculator.',
     status: 'partial', selfScore: 8,
     link: `${base}/capital-debt/`, linkLabel: 'Capital and debt',
-    gapNote: 'There is no project-level capital plan here — what is being built, when, and at what cost — because the Town publishes no extractable capital improvement plan.',
+    gapNote: 'There is no project-level capital plan here (what is being built, when, and at what cost) because the Town publishes no extractable capital improvement plan.',
   },
   {
     kind: 'content', name: 'Budget Process', points: 10,
@@ -309,7 +309,7 @@ export const gfoaCategories: GfoaCategory[] = [
       'When can the public participate?',
     ],
     howWeAddress:
-      'The statutory calendar, the tax-cap override mechanics, every Board vote on record with who voted how, fiscal-impact reads on resolutions, and a plain-English guide to the vocabulary. The Board’s own rules of procedure are laid out too — the two public-comment windows, the five-minute limit on resolutions, and the fact that a public hearing carries no time limit at all.',
+      'The statutory calendar, the tax-cap override mechanics, every Board vote on record with who voted how, fiscal-impact reads on resolutions, and a plain-English guide to the vocabulary. The Board’s own rules of procedure are laid out too: the two public-comment windows, the five-minute limit on resolutions, and the fact that a public hearing carries no time limit at all.',
     status: 'strong', selfScore: 10,
     link: `${base}/meetings/`, linkLabel: 'Board votes',
   },
@@ -336,7 +336,7 @@ export const gfoaCategories: GfoaCategory[] = [
       'Is it attractive?',
     ],
     howWeAddress:
-      'The guided tour is exactly this — an eleven-stop walkthrough from "what is a budget" to the raw data — backed by a dashboard that leads with plain-English figures and a glossary.',
+      'The guided tour is exactly this, an eleven-stop walkthrough from "what is a budget" to the raw data, backed by a dashboard that leads with plain-English figures and a glossary.',
     status: 'strong', selfScore: 7,
     link: `${base}/explore/`, linkLabel: 'The guided tour',
     gapNote: 'No printable or mailable version, which is what "newsletter" implies for a resident without reliable internet.',

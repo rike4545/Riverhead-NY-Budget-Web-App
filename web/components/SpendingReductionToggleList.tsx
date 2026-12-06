@@ -117,7 +117,7 @@ export default function SpendingReductionToggleList() {
         <p style={{ margin: 0, color: 'var(--rbl-text-strong)', fontSize: 13.8, lineHeight: 1.55 }}>
           Union wage growth ($907.9K of modeled PBA/SOA/CSEA pressure) is the single largest driver in the 2027
           model, but it&apos;s contractually locked and cannot be treated as a spending-reduction lever without a
-          successor labor agreement — it stays on the pressure side of the budget, not here. Every dollar below is
+          successor labor agreement: it stays on the pressure side of the budget, not here. Every dollar below is
           traceable to either a named formula input or an actual 2025→2026 account-level change in the Town&apos;s
           own 2026 Budget Supplement. Each item is a candidate to test, not a promise the Town can capture all of it:
           personnel items need a Board, bargaining or hiring outcome, and operational items need checking before a
@@ -126,7 +126,7 @@ export default function SpendingReductionToggleList() {
         <p style={{ margin: '10px 0 0', color: 'var(--rbl-text-strong)', fontSize: 13.8, lineHeight: 1.55 }}>
           {adoptedAsPreliminary(2027)
             ? 'PBA and SOA’s 2023–2026 contracts expire 12/31/2026 (CSEA is locked through a ratified 2026–2029 agreement). They did not go to arbitration: on November 17, 2026 the Board approved 2027–2030 stipulations for both, 3.75% a year plus $500 in 2027 (Resolutions 2026-1020 and 2026-1021). The PBA/SOA figures above are the September model’s placeholders, kept as they were.'
-            : 'PBA and SOA contracts both expire 12/31/2026 (CSEA is already locked through a ratified 2026-2029 agreement). New York law routes police/fire bargaining impasses to binding arbitration rather than legislative resolution, and comparable Long Island police contracts have taken 1-3+ years past expiration to settle — so the PBA/SOA figures above will likely remain placeholder estimates through the 2027 budget cycle, with any successor terms applied retroactively once reached.'}
+            : 'PBA and SOA contracts both expire 12/31/2026 (CSEA is already locked through a ratified 2026-2029 agreement). New York law routes police/fire bargaining impasses to binding arbitration rather than legislative resolution, and comparable Long Island police contracts have taken 1-3+ years past expiration to settle, so the PBA/SOA figures above will likely remain placeholder estimates through the 2027 budget cycle, with any successor terms applied retroactively once reached.'}
         </p>
       </section>
 
@@ -158,7 +158,7 @@ export default function SpendingReductionToggleList() {
           items={supplementTrimItems}
           isSelected={isSelected}
           onToggle={toggle}
-          footer="Every controllable, non-mandated line the 2026 Supplement budgets more than 30% above its trailing actuals — trimmed back to that run-rate. Tagged FIRM (operating / professional services), MODERATE (capital / maintenance that fluctuates), or VOLATILE (price-driven fuel and energy). Mandated costs — pension, workers' comp, insurance, debt service — are excluded, since their growth is obligation, not waste."
+          footer="Every controllable, non-mandated line the 2026 Supplement budgets more than 30% above its trailing actuals: trimmed back to that run-rate. Tagged FIRM (operating / professional services), MODERATE (capital / maintenance that fluctuates), or VOLATILE (price-driven fuel and energy). Mandated costs (pension, workers' comp, insurance, debt service) are excluded, since their growth is obligation, not waste."
         />
       )}
     </div>
@@ -194,7 +194,7 @@ function ItemSection({
   return (
     <section style={card}>
       <h2 style={{ margin: '0 0 12px', color: 'var(--rbl-title)', fontSize: 17 }}>
-        {title} — {usd(selectedAmount)} of {usd(fullAmount)}
+        {title}: {usd(selectedAmount)} of {usd(fullAmount)}
       </h2>
       <div style={{ display: 'grid', gap: 10 }}>
         {items.map((item) => {

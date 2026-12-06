@@ -7,7 +7,7 @@ import WorkforceByDepartment from '../../components/WorkforceByDepartment'
 const base = process.env.NEXT_PUBLIC_BASE_PATH || ''
 
 export const metadata = {
-  title: 'Workforce by Title — organization chart and headcount by job, 2022–2025',
+  title: 'Workforce by Title: organization chart and headcount by job, 2022–2025',
   description:
     'How the Town of Riverhead is organized: the offices residents elect, the departments the Town Board oversees, and every job title each one paid in 2025. Then how many employees hold each civil-service title and work in each department, 2022 to 2025, from the Town’s own Gross Earnings reports.',
 }
@@ -95,7 +95,7 @@ export default function WorkforceByTitlePage() {
         in the same classes.
       </p>
       <p style={{ color: 'var(--rbl-text-body)', fontSize: 14.5, lineHeight: 1.6, marginTop: 0, marginBottom: 14 }}>
-        Whether a post is genuinely new or is backfilling a vacancy is a further question this payroll data cannot
+        Whether a post is new or is backfilling a vacancy is a further question this payroll data cannot
         settle; that would need the Town&apos;s authorized position schedule, which this site does not yet parse.
       </p>
 

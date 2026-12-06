@@ -13,7 +13,7 @@ const th = { padding: '8px 10px' } as const
 const td = { padding: '9px 10px' } as const
 
 export const metadata = {
-  title: 'Management pay, and the part that never reaches the salary schedule — Riverhead',
+  title: 'Management pay, and the part that never reaches the salary schedule: Riverhead',
   description:
     'In December 2025 the Town Board moved four appointed positions to fully employer-paid health premiums, "in lieu of merit increases." Three weeks later the 2026 salary schedule raised two of them. Both votes were public; neither is visible from the other.',
 }
@@ -22,18 +22,18 @@ export default function ManagementCompensationPage() {
   return (
     <PageShell
       title="Management pay, and the part that never reaches the salary schedule"
-      subtitle="Riverhead publishes what its employees are paid. It does not publish what they are paid in benefits — and in the space of three weeks the Board used both channels for the same four positions."
+      subtitle="Riverhead publishes what its employees are paid. It does not publish what they are paid in benefits, and in the space of three weeks the Board used both channels for the same four positions."
     >
       <PlainCallout
         tips={[
-          { label: 'Exempt position', text: 'an appointed, at-will job that serves at the pleasure of the Supervisor. No union contract, no step ladder — the Board sets the terms directly by resolution.' },
+          { label: 'Exempt position', text: 'an appointed, at-will job that serves at the pleasure of the Supervisor. No union contract, no step ladder: the Board sets the terms directly by resolution.' },
           { label: 'Premium contribution', text: 'the share of a health insurance premium the employee pays. Moving it from 25% to zero is worth money to the employee and costs the Town money, but it is not a raise and never appears on a salary line.' },
           { label: 'Why both matter together', text: 'the salary schedule is published every January and a resident can read it. The benefit change is a single resolution in a 252-page packet. Read apart, each looks routine.' },
         ]}
       >
         On December 16, 2025 the Board voted unanimously to make health premiums{' '}
         <strong>100% employer paid</strong> for four appointed titles, up from the{' '}
-        <strong>25%</strong> those employees had been contributing — giving as its reason that the change was made{' '}
+        <strong>25%</strong> those employees had been contributing: giving as its reason that the change was made{' '}
         <strong>&ldquo;in lieu of merit increases.&rdquo;</strong> On January 6, 2026 the Board adopted a salary
         schedule raising the Deputy Supervisor and the Chief of Staff by{' '}
         <strong>{scheduleRate === null ? 'the same rate' : `${(scheduleRate * 100).toFixed(3)}%`}</strong> each, the
@@ -152,7 +152,7 @@ export default function ManagementCompensationPage() {
         </p>
         <p style={{ color: 'var(--rbl-text-body)', fontSize: 14.5, lineHeight: 1.6, marginTop: 0 }}>
           Two instruments were used, and the difference is the point. Most of the fourteen moved someone to a named
-          grade and step on a published schedule — a position on a grid anyone can look up. The{' '}
+          grade and step on a published schedule: a position on a grid anyone can look up. The{' '}
           <strong>{raises2023.offScheduleCount} below</strong> did not: each granted a percentage or a flat sum{' '}
           <em>in addition to</em> the schedule, so the schedule no longer states what the position is paid.
           Together they come to <strong>{usd(raises2023.offScheduleTotal)}</strong>.
@@ -189,7 +189,7 @@ export default function ManagementCompensationPage() {
       </section>
 
       <p style={{ color: 'var(--rbl-text-muted)', fontSize: 13, lineHeight: 1.55, marginTop: 16 }}>
-        Sources: {sources.map((s) => `${s.title} — ${s.detail}`).join(' ')}
+        Sources: {sources.map((s) => `${s.title}: ${s.detail}`).join(' ')}
       </p>
     </PageShell>
   )

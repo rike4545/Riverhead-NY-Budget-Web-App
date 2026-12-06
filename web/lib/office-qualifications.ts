@@ -1,4 +1,4 @@
-// What the law actually requires of the people who run the Town.
+// What the law requires of the people who run the Town.
 //
 // Sourced from three places and nowhere else:
 //   • NY Public Officers Law § 3 — the floor for any civil office in the state.
@@ -42,14 +42,14 @@ export const electedRequirements: Requirement[] = [
     label: 'Residency',
     value: 'Must be an elector of the Town',
     detail:
-      'A candidate must be a resident of New York and of the Town, and must be an elector of Riverhead — someone qualified to vote here — both at the time of election and continuously throughout the term. Moving out of Riverhead mid-term vacates the office. See what “elector” means below; it is a lower bar than most people expect.',
+      'A candidate must be a resident of New York and of the Town, and must be an elector of Riverhead, someone qualified to vote here, both at the time of election and continuously throughout the term. Moving out of Riverhead mid-term vacates the office. See what “elector” means below; it is a lower bar than most people expect.',
     source: 'Public Officers Law § 3(1); Town Law § 23',
   },
   {
     label: 'Term limit',
     value: '12 consecutive years',
     detail:
-      'Riverhead limits both the Supervisor and each Council member to 12 consecutive years — six two-year terms, three four-year terms, or any combination. The Town adopted this itself in 2016 and it overrides the state default, which sets no limit.',
+      'Riverhead limits both the Supervisor and each Council member to 12 consecutive years: six two-year terms, three four-year terms, or any combination. The Town adopted this itself in 2016 and it overrides the state default, which sets no limit.',
     source: 'Riverhead Town Code §§ 103-25, 103-26 (L.L. No. 14-2016)',
   },
   {
@@ -66,10 +66,10 @@ export const electedRequirements: Requirement[] = [
 export const notRequired = {
   title: 'What the law does not require',
   items: [
-    'No education requirement — no degree of any kind, in any subject.',
+    'No education requirement: no degree of any kind, in any subject.',
     'No professional credential. The Supervisor is the Town’s chief fiscal officer and need hold no accounting, finance, or management qualification.',
     'No prior experience in government, budgeting, or management.',
-    'No long residency history. Thirty days in the county before the election is the whole durational requirement — someone who moved to Riverhead a month before Election Day is eligible to run the Town.',
+    'No long residency history. Thirty days in the county before the election is the whole durational requirement: someone who moved to Riverhead a month before Election Day is eligible to run the Town.',
     'No competency or examination requirement of any kind.',
   ],
   closing:
@@ -77,7 +77,7 @@ export const notRequired = {
 }
 
 export const termLimitNote = {
-  title: 'Riverhead limits terms — and said why',
+  title: 'Riverhead limits terms, and said why',
   adopted: 'April 19, 2016',
   law: 'Local Law No. 14-2016, codified at Town Code §§ 103-24 through 103-29',
   intent:
@@ -111,14 +111,14 @@ export const appointedStaff = {
       label: 'Residency',
       value: 'State law only',
       detail:
-        'Appointed town officers must also be electors of the Town under Town Law § 23, subject to narrow statutory exceptions — including one that lets a town without a resident attorney appoint a non-resident Town Attorney. The Riverhead Code adds nothing: a search of the Town Code for residency provisions turns up sex-offender restrictions and zoning definitions, and no rule at all for officers or employees.',
+        'Appointed town officers must also be electors of the Town under Town Law § 23, subject to narrow statutory exceptions, including one that lets a town without a resident attorney appoint a non-resident Town Attorney. The Riverhead Code adds nothing: a search of the Town Code for residency provisions turns up sex-offender restrictions and zoning definitions, and no rule at all for officers or employees.',
       source: 'Town Law § 23; Riverhead Town Code (no provision)',
     },
     {
       label: 'Age and citizenship',
       value: 'Same floor as elected office',
       detail:
-        'Eighteen or older, a U.S. citizen, and a New York resident — the general qualification for holding any civil office.',
+        'Eighteen or older, a U.S. citizen, and a New York resident: the general qualification for holding any civil office.',
       source: 'Public Officers Law § 3(1)',
     },
   ] as Requirement[],
@@ -136,7 +136,7 @@ export const appointedStaff = {
 export const elector = {
   title: 'What “elector of the Town” actually means',
   lede:
-    'Both the state and the Town hang their residency rule on this phrase. An elector is a person qualified to vote here — nothing more demanding than that.',
+    'Both the state and the Town hang their residency rule on this phrase. An elector is a person qualified to vote here: nothing more demanding than that.',
   tests: [
     {
       label: 'Citizenship',
@@ -144,7 +144,7 @@ export const elector = {
     },
     {
       label: 'Age',
-      detail: 'Eighteen or older on the day of the election — not on the day of filing or of taking office.',
+      detail: 'Eighteen or older on the day of the election, not on the day of filing or of taking office.',
     },
     {
       label: 'Residency, and its length',
@@ -154,7 +154,7 @@ export const elector = {
     {
       label: 'What “residence” means',
       detail:
-        'Election Law defines it as “that place where a person maintains a fixed, permanent and principal home and to which he, wherever temporarily located, always intends to return.” A second home in Riverhead does not qualify unless it is genuinely the principal one — which is why residency challenges usually turn on where someone actually lives rather than what they own.',
+        'Election Law defines it as “that place where a person maintains a fixed, permanent and principal home and to which he, wherever temporarily located, always intends to return.” A second home in Riverhead does not qualify unless it is genuinely the principal one, which is why residency challenges usually turn on where someone actually lives rather than what they own.',
     },
   ],
   disqualified:
@@ -210,7 +210,7 @@ export const oddYearElections = {
   body: [
     'On November 7, 2024 the Town Board adopted Local Law No. 30-2024, which states that the Supervisor, Town Council, Town Clerk, Receiver of Taxes, Highway Superintendent and Board of Assessors “shall be held on the Tuesday next succeeding the first Monday in November of every odd-numbered year.” Its findings trace the practice to 1899 and rest the Town’s authority on Article IX of the State Constitution and Municipal Home Rule Law § 10(1)(a)(1).',
     'New York’s 2023 Even-Year Election Law moves most town elections to even-numbered years. Riverhead joined the federal challenge to that law, paid outside counsel, and withdrew in June 2026; on June 29, 2026 the court dismissed the government plaintiffs’ claims with prejudice and the even-year law stands.',
-    'So the Town has a local law on its books saying odd years, and a state law — upheld — saying even. In practice the 2026 election was held on the even-year calendar, on November 3, 2026. Which instrument ultimately controls, and whether L.L. 30-2024 has any remaining effect, is a legal question this site cannot answer; it is flagged here because a resident reading the Town Code alone would come away with the wrong idea about when their officials are elected.',
+    'So the Town has a local law on its books saying odd years, and a state law, upheld, saying even. In practice the 2026 election was held on the even-year calendar, on November 3, 2026. Which instrument ultimately controls, and whether L.L. 30-2024 has any remaining effect, is a legal question this site cannot answer; it is flagged here because a resident reading the Town Code alone would come away with the wrong idea about when their officials are elected.',
   ],
   caseHref: '/election-law-case/',
 }

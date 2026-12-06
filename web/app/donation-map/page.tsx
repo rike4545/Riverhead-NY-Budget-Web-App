@@ -15,7 +15,7 @@ const pct = (v: number) => `${(v * 100).toFixed(0)}%`
 const longDate = (iso: string) => new Date(`${iso.slice(0, 10)}T12:00:00`).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })
 
 export const metadata = {
-  title: 'Donation map — where Riverhead campaign money comes from',
+  title: 'Donation map: where Riverhead campaign money comes from',
   description: 'Where each Riverhead Town Board candidate’s and party committee’s itemized contributions came from, by ZIP code, from the State Board of Elections’ filings.',
 }
 

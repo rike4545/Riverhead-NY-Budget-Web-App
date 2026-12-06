@@ -190,7 +190,7 @@ export const RECORD: YearRecord[] = [
     lameDuck: 'Cardinale lost to Sean Walter on Nov. 3, 2009',
     adoption: { outcome: 'vote', date: '2009-11-19', vote: '5–0', resolution: '#1078' },
     summary:
-      'Two weeks after Cardinale lost, the Board amended his Preliminary five times — funding the public safety dispatchers, among other things — and adopted it unanimously.',
+      'Two weeks after Cardinale lost, the Board amended his Preliminary five times (funding the public safety dispatchers, among other things) and adopted it unanimously.',
     quotes: [
       { who: 'Supervisor Cardinale', text: 'We are opening the meeting of the Town Board to finally address the final amount of the budget.', source: civic(8348, 'Minutes, Nov. 19, 2009') },
     ],
@@ -232,7 +232,7 @@ export const RECORD: YearRecord[] = [
     year: 2014, supervisor: 'Sean Walter', party: 'R', board: ['Dunleavy', 'Wooten', 'Gabrielsen', 'Giglio'],
     hearing: '2013-11-06', timing: 'none',
     adoption: { outcome: 'vote', date: '2013-11-19', vote: '5–0', resolution: '#779' },
-    summary: 'Unchanged, and adopted unanimously — the first Walter budget Councilwoman Giglio voted for.',
+    summary: 'Unchanged, and adopted unanimously: the first Walter budget Councilwoman Giglio voted for.',
     quotes: [
       { who: 'Councilwoman Giglio', text: 'this is your first budget that I will be voting for', source: civic(6871, 'Minutes, Nov. 19, 2013') },
       { who: 'Councilman Wooten', text: 'it’s a good budget, it’s tight budget and no you can’t have anything.', source: civic(6871, 'Minutes, Nov. 19, 2013') },
@@ -528,7 +528,7 @@ export const REASONS: Reason[] = [
   {
     title: 'Divided control produces amendments',
     text:
-      'The largest changes came when the Board majority overrode its Supervisor — Cardinale in 2007 and 2008, Walter in 2013, Aguiar in 2023 — or when the Supervisor was leaving, as in 2010 and 2020.',
+      'The largest changes came when the Board majority overrode its Supervisor (Cardinale in 2007 and 2008, Walter in 2013, Aguiar in 2023) or when the Supervisor was leaving, as in 2010 and 2020.',
     years: [2007, 2008, 2010, 2013, 2020, 2023],
   },
   {
@@ -562,7 +562,7 @@ export const OUTLOOK = {
     ['At least 5 days before the hearing', 'Notice published in the official newspaper and posted by the Town Clerk. It must give the time, place and purpose, say the Preliminary can be inspected at the Clerk’s office, and list the proposed salaries of Board members, the elected Town Clerk and the elected Highway Superintendent', 'Town Law §108'],
     ['Nov 5', 'Last day for the public hearing on the Preliminary. Anyone may speak for or against it or any item in it', 'Town Law §108'],
     ['Nov 15', 'Latest the hearing can be adjourned to, if it is continued from day to day', 'Town Law §108'],
-    ['Nov 20', 'Adopt by resolution — or the Preliminary becomes the budget', 'Town Law §109'],
+    ['Nov 20', 'Adopt by resolution, or the Preliminary becomes the budget', 'Town Law §109'],
   ] as [string, string, string][],
   precedents: [2007, 2008, 2009, 2019, 2020],
 }

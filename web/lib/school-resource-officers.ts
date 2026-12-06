@@ -149,10 +149,10 @@ export type FundingPath = {
  */
 export const fundingPaths: FundingPath[] = [
   {
-    name: 'A703 — grants for school resource officer costs',
+    name: 'A703: grants for school resource officer costs',
     authority: 'New York State Assembly, 2025–2026 session',
     url: 'https://www.nysenate.gov/legislation/bills/2025/A703',
-    status: 'Not law — in committee, referred to Education January 8, 2025',
+    status: 'Not law, in committee, referred to Education January 8, 2025',
     paysWhom: 'school district',
     paysTheTown: false,
     enacted: false,
@@ -160,15 +160,15 @@ export const fundingPaths: FundingPath[] = [
     catch: 'The money goes to the district, not the municipality that employs the officers. A town that supplies the officers and carries the cost receives nothing directly under this bill.',
   },
   {
-    name: 'S9336 — SRO Training and Implementation Program',
+    name: 'S9336: SRO Training and Implementation Program',
     authority: 'New York State Senate, sponsored by Sen. James Skoufis',
     url: 'https://www.nysenate.gov/legislation/bills/2025/S9336',
-    status: 'Not law — in committee, referred to Education March 3, 2026',
+    status: 'Not law, in committee, referred to Education March 3, 2026',
     paysWhom: 'school district',
     paysTheTown: false,
     enacted: false,
     what: 'Would create a certification program for RETIRED officers serving as SROs and would raise their pension earnings cap from $35,000 to $65,000 so they could take the work without losing benefits. It has passed neither chamber and has not been signed.',
-    catch: 'Not a funding bill at all. It makes a different staffing model possible — retired officers hired by the district — rather than paying for the serving officers a town assigns.',
+    catch: 'Not a funding bill at all. It makes a different staffing model possible, retired officers hired by the district, rather than paying for the serving officers a town assigns.',
   },
   {
     name: 'Bipartisan Safer Communities Act school-safety money',
@@ -185,7 +185,7 @@ export const fundingPaths: FundingPath[] = [
     name: 'COPS Hiring Program',
     authority: 'U.S. Department of Justice, Office of Community Oriented Policing Services',
     url: 'https://cops.usdoj.gov/chp',
-    status: 'Enacted — but the FY2026 round closed July 29, 2026',
+    status: 'Enacted, but the FY2026 round closed July 29, 2026',
     paysWhom: 'law enforcement agency',
     paysTheTown: true,
     enacted: true,
@@ -212,10 +212,10 @@ export const notLawYet =
  * like dysfunction and is closer to the opposite.
  */
 export const nobodyPublishesTheMoney =
-  'Across the whole county, on both sides of the 1960 line, the cost of school resource officers is not a public number. Suffolk publishes who its eighteen officers are and nothing about what they cost or whether any district reimburses it. The document it agreed with the superintendents is, by both parties\u2019 own account, not a memorandum of understanding, and carries no payment terms. None of the four other East End towns publishes its agreement. Riverhead is the one place where the money is being argued over in public with figures attached — which reads like dysfunction and is nearer the opposite.'
+  'Across the whole county, on both sides of the 1960 line, the cost of school resource officers is not a public number. Suffolk publishes who its eighteen officers are and nothing about what they cost or whether any district reimburses it. The document it agreed with the superintendents is, by both parties\u2019 own account, not a memorandum of understanding, and carries no payment terms. None of the four other East End towns publishes its agreement. Riverhead is the one place where the money is being argued over in public with figures attached, which reads like dysfunction and is nearer the opposite.'
 
 export const theBind =
-  'Put together, the paths do not contradict each other so much as they miss each other. The two state bills would pay the school district, and both have sat in committee — one since January 2025. The federal school-safety money is district and state money for school climate and mental health, not officer salaries. The single program that would pay Riverhead directly is the COPS Hiring Program, and it asks for two things the Town does not currently have: a quarter of the cost from its own budget, and a signed agreement with the school district — which is the document that was tabled.'
+  'Put together, the paths do not contradict each other so much as they miss each other. The two state bills would pay the school district, and both have sat in committee: one since January 2025. The federal school-safety money is district and state money for school climate and mental health, not officer salaries. The single program that would pay Riverhead directly is the COPS Hiring Program, and it asks for two things the Town does not currently have: a quarter of the cost from its own budget, and a signed agreement with the school district, which is the document that was tabled.'
 
 /**
  * Who else even has this argument — and why the county has it differently.
@@ -243,7 +243,7 @@ export const whoElseHasThisArgument = {
   ownForce: {
     towns: ['Riverhead', 'Southampton', 'East Hampton', 'Southold', 'Shelter Island'],
     southampton:
-      'Southampton publishes a program page saying its SROs are “coordinated with several participating school districts within the Township”. It names no district, no officer count and no money — and the plural matters: a town holding several districts is negotiating something structurally different from Riverhead, which has one.',
+      'Southampton publishes a program page saying its SROs are “coordinated with several participating school districts within the Township”. It names no district, no officer count and no money, and the plural matters: a town holding several districts is negotiating something structurally different from Riverhead, which has one.',
     how: 'Each town employs its own police department and negotiates directly with the school districts inside its boundaries.',
     allocation:
       'Whatever each town and district agree. That is the negotiation Riverhead is having, and these four are the only towns in Suffolk facing the same one.',
@@ -287,7 +287,7 @@ export const countyProgram = {
   namesNoDistrict: true,
   publishesNoFunding: true,
   reading:
-    'The county runs a visible program and publishes who is in it. What it does not publish is what any of it costs, who pays, or whether a district reimburses anything — there is no cost-sharing formula, no agreement and no budget figure on the page. So the opacity Riverhead residents run into is not peculiar to Riverhead: a resident inside the police district cannot see what their school resource officers cost either.',
+    'The county runs a visible program and publishes who is in it. What it does not publish is what any of it costs, who pays, or whether a district reimburses anything: there is no cost-sharing formula, no agreement and no budget figure on the page. So the opacity Riverhead residents run into is not peculiar to Riverhead: a resident inside the police district cannot see what their school resource officers cost either.',
   /**
    * What the county and its superintendents actually put in writing — and did
    * not. In 2023 the department and the Suffolk County Schools Superintendents
@@ -329,10 +329,10 @@ export const countyProgram = {
       { period: '2020, to Aug 31', sro: 0, allScpd: 12_991 },
     ],
     reading:
-      'The county reports this program in arrests — a handful a year, never as much as a tenth of one per cent of all SCPD arrests — and never in cost. What a resident can find out about their school resource officers is how often one arrested somebody, not what the program is worth paying for.',
+      'The county reports this program in arrests (a handful a year, never as much as a tenth of one per cent of all SCPD arrests) and never in cost. What a resident can find out about their school resource officers is how often one arrested somebody, not what the program is worth paying for.',
   },
   scaleCaveat:
-    'The two counts are not a ratio worth computing. SROs serve students, not residents, and neither the county nor the Town publishes the enrolment each program covers — so the figures below show scale, and a per-pupil comparison would need numbers that are not published.',
+    'The two counts are not a ratio worth computing. SROs serve students, not residents, and neither the county nor the Town publishes the enrolment each program covers, so the figures below show scale, and a per-pupil comparison would need numbers that are not published.',
 }
 
 export const whatWouldSettleIt = [
@@ -341,7 +341,7 @@ export const whatWouldSettleIt = [
   'The overtime terms. Members asked who authorizes and pays overtime for games and proms. That is a real cost on a $350,000 program and the reported figures do not separate it.',
   'The district boundary against the town boundary. One member’s objection is that Town taxpayers outside the school district help fund a district program. Whether and how much the two differ is a factual question this site has not sourced, and it is the crux of that argument.',
   'What the other East End towns pay. Southampton, East Hampton, Southold and Shelter Island run their own police and face the same negotiation, so their agreements are the only real benchmark. Southampton publishes a program page with no financial terms; none of the four publishes an agreement. Its own page points a resident at a FOIL request, which is the answer to how you would get this.',
-  'What the county\u2019s own program costs. Suffolk publishes its SRO roster but no funding terms at all — no cost share, no agreement, no budget line. Whether districts inside the police district reimburse anything is unanswerable from the public record, which makes the natural comparison unavailable to everyone, not only to Riverhead.',
+  'What the county\u2019s own program costs. Suffolk publishes its SRO roster but no funding terms at all: no cost share, no agreement, no budget line. Whether districts inside the police district reimburse anything is unanswerable from the public record, which makes the natural comparison unavailable to everyone, not only to Riverhead.',
 ]
 
 export const sources = [
@@ -366,22 +366,22 @@ export const sources = [
     covers: 'SRO certification for retired officers and the pension earnings cap.',
   },
   {
-    title: 'BillTrack50 — S9336 detail',
+    title: 'BillTrack50: S9336 detail',
     url: 'https://www.billtrack50.com/billdetail/1831058',
     covers: 'Independent tracking of the bill’s progress.',
   },
   {
-    title: 'U.S. Department of Education — Bipartisan Safer Communities Act',
+    title: 'U.S. Department of Education: Bipartisan Safer Communities Act',
     url: 'https://www.ed.gov/laws-and-policy/laws-preschool-grade-12-education/bipartisan-safer-communities-act',
     covers: 'Stronger Connections and the school mental-health programs.',
   },
   {
-    title: 'U.S. DOJ COPS Office — COPS Hiring Program',
+    title: 'U.S. DOJ COPS Office: COPS Hiring Program',
     url: 'https://cops.usdoj.gov/chp',
     covers: 'Eligibility for law enforcement agencies, SRO positions, the 25% local match and the school MOU requirement.',
   },
   {
-    title: 'Suffolk County Police Department, Community Relations Bureau — School Resource Officer (SRO) program',
+    title: 'Suffolk County Police Department, Community Relations Bureau: School Resource Officer (SRO) program',
     url: 'https://scpdcrb.suffolkcountyny.gov/School-Resource-Officer-SRO',
     covers: 'The county roster, the assignment of SROs “throughout the police district”, and the absence of any published funding terms.',
   },
@@ -391,17 +391,17 @@ export const sources = [
     covers: 'The nineteen-point job description, both parties’ statement that it is not an MOU, and its silence on cost.',
   },
   {
-    title: 'Suffolk County police-reform review — School Resource Officer Statistics',
+    title: 'Suffolk County police-reform review: School Resource Officer Statistics',
     url: 'https://suffolkcountyny.gov/Portals/0/formsdocs/police%20reform/School%20Resource%20Officer%20Statistics.pdf',
-    covers: 'The 17-officer program as reported in the reform review, and the SRO arrest series for 2018 to August 2020 — the only quantities the county publishes about the program.',
+    covers: 'The 17-officer program as reported in the reform review, and the SRO arrest series for 2018 to August 2020: the only quantities the county publishes about the program.',
   },
   {
-    title: 'Town of Southampton — School Resource Officer',
+    title: 'Town of Southampton: School Resource Officer',
     url: 'https://www.southamptontownny.gov/1760/School-Resource-Officer',
     covers: 'The nearest comparable program: several participating districts within the township, and no published financial terms.',
   },
   {
-    title: 'New York State Education Department — school safety plans',
+    title: 'New York State Education Department: school safety plans',
     url: 'https://www.nysed.gov/student-support-services/school-safety-plans',
     covers: 'The district-level safety planning framework SROs sit inside.',
   },

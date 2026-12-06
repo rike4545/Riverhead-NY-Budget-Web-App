@@ -59,7 +59,7 @@ export type DebtIssue = {
 export const debtIssues: DebtIssue[] = [
   {
     kind: 'ban',
-    purpose: 'Purchase of Town Hall properties — Griffing Ave & West Second St',
+    purpose: 'Purchase of Town Hall properties: Griffing Ave & West Second St',
     issued: '2023-02-21',
     matures: '2026-02-20',
     beginning2025: 20_000_000,
@@ -67,12 +67,12 @@ export const debtIssues: DebtIssue[] = [
     outstanding: 19_250_000,
     activity: 'governmental',
     note:
-      'The single largest thing the Town owes. State law gives a capital BAN five years from its original issue date to be converted into long-term bonds, which puts the conversion deadline at February 2028. The COVID-era seven-year extension (Chapter 157 of the Laws of 2020) does not reach this note — it applies only to BANs originally issued in calendar years 2015 through 2021, and this one was issued in 2023.',
+      'The single largest thing the Town owes. State law gives a capital BAN five years from its original issue date to be converted into long-term bonds, which puts the conversion deadline at February 2028. The COVID-era seven-year extension (Chapter 157 of the Laws of 2020) does not reach this note: it applies only to BANs originally issued in calendar years 2015 through 2021, and this one was issued in 2023.',
   },
   {
     kind: 'bond',
     purpose: 'Improvements',
-    issueName: 'General Obligation Serial Bonds — 2018 Refunding Bond',
+    issueName: 'General Obligation Serial Bonds: 2018 Refunding Bond',
     rate: '4.000% – 5.000%',
     issued: '2018-12-01',
     matures: '2030-08-01',
@@ -80,12 +80,12 @@ export const debtIssues: DebtIssue[] = [
     principalPaid2025: 2_625_000,
     outstanding: 9_940_000,
     activity: 'governmental',
-    note: 'The fastest-amortising issue on the books — a quarter of it was retired during 2025 alone.',
+    note: 'The fastest-amortising issue on the books: a quarter of it was retired during 2025 alone.',
   },
   {
     kind: 'bond',
     purpose: 'Sewer improvements (EFC)',
-    issueName: 'NYS Environmental Facilities Corporation Bonds, Series 2016B — Clean Water',
+    issueName: 'NYS Environmental Facilities Corporation Bonds, Series 2016B: Clean Water',
     rate: '0.698% – 3.073%',
     issued: '2016-09-22',
     matures: '2036-08-01',
@@ -97,7 +97,7 @@ export const debtIssues: DebtIssue[] = [
   {
     kind: 'bond',
     purpose: 'Water & street parking improvements',
-    issueName: 'General Obligation Serial Bonds — 2021 Public Improvement',
+    issueName: 'General Obligation Serial Bonds: 2021 Public Improvement',
     rate: '2.00% – 5.00%',
     issued: '2021-08-17',
     matures: '2036-12-31',
@@ -107,12 +107,12 @@ export const debtIssues: DebtIssue[] = [
     activity: 'split',
     split: { governmental: 551_107, businessType: 5_498_893 },
     note:
-      'One issue paying for two unrelated things — a water district (business-type, outside the debt limit) and street parking (governmental, inside it). The audit splits it; the AFR does not.',
+      'One issue paying for two unrelated things: a water district (business-type, outside the debt limit) and street parking (governmental, inside it). The audit splits it; the AFR does not.',
   },
   {
     kind: 'bond',
     purpose: 'Water district improvements',
-    issueName: 'General Obligation Serial Bonds — 2024 Public Improvement',
+    issueName: 'General Obligation Serial Bonds: 2024 Public Improvement',
     rate: '1.00% – 4.00%',
     issued: '2024-12-03',
     matures: '2039-12-01',
@@ -120,12 +120,12 @@ export const debtIssues: DebtIssue[] = [
     principalPaid2025: 0,
     outstanding: 4_975_000,
     activity: 'business-type',
-    note: 'The newest bond, and the only one that paid no principal at all in 2025 — its first principal payment falls later.',
+    note: 'The newest bond, and the only one that paid no principal at all in 2025: its first principal payment falls later.',
   },
   {
     kind: 'bond',
     purpose: 'Improvements',
-    issueName: 'General Obligation Serial Bonds — 2019 Refunding Bond',
+    issueName: 'General Obligation Serial Bonds: 2019 Refunding Bond',
     rate: '2.000% – 5.000%',
     issued: '2019-10-01',
     matures: '2031-11-15',
@@ -139,7 +139,7 @@ export const debtIssues: DebtIssue[] = [
   {
     kind: 'bond',
     purpose: 'Water district improvements',
-    issueName: 'General Obligation Serial Bonds — 2018 Public Improvement',
+    issueName: 'General Obligation Serial Bonds: 2018 Public Improvement',
     rate: '4.000%',
     issued: '2018-12-01',
     matures: '2033-12-01',
@@ -151,7 +151,7 @@ export const debtIssues: DebtIssue[] = [
   {
     kind: 'bond',
     purpose: 'Sewer improvements (EFC)',
-    issueName: 'NYS Environmental Facilities Corporation Bonds, Series 2024 — Clean Water',
+    issueName: 'NYS Environmental Facilities Corporation Bonds, Series 2024: Clean Water',
     rate: '0.000%',
     issued: '2024-06-13',
     matures: '2053-09-01',
@@ -160,7 +160,7 @@ export const debtIssues: DebtIssue[] = [
     outstanding: 3_108_858,
     activity: 'business-type',
     note:
-      'Interest-free, and the reason the repayment schedule runs to 2053: $111,040 of principal a year and nothing else. The two Town documents disagree about it — the AFR says it was issued June 13, 2024 and matures in 2053, the audit says September 1, 2024 and 2041. The AFR reading is the one its own payment schedule supports.',
+      'Interest-free, and the reason the repayment schedule runs to 2053: $111,040 of principal a year and nothing else. The two Town documents disagree about it: the AFR says it was issued June 13, 2024 and matures in 2053, the audit says September 1, 2024 and 2041. The AFR reading is the one its own payment schedule supports.',
   },
   {
     kind: 'ban',
@@ -177,7 +177,7 @@ export const debtIssues: DebtIssue[] = [
   {
     kind: 'bond',
     purpose: 'Sewer improvements (EFC)',
-    issueName: 'NYS Environmental Facilities Corporation Bonds, Series 2021B — Clean Water',
+    issueName: 'NYS Environmental Facilities Corporation Bonds, Series 2021B: Clean Water',
     rate: '0.00% – 4.951%',
     issued: '2021-12-09',
     matures: '2031-10-15',
@@ -285,51 +285,51 @@ export const sinceBalanceSheet = {
   events: [
     {
       date: 'March 18, 2025',
-      what: 'Bond resolution 2025-273 — appropriating $2,350,000',
+      what: 'Bond resolution 2025-273: appropriating $2,350,000',
       why: 'A new borrowing authorization. Authorized is not issued; it joins the authorized-but-unissued balance until bonds are actually sold.',
-      source: 'Town Board meeting of March 18, 2025 — adopted unanimously.',
+      source: 'Town Board meeting of March 18, 2025: adopted unanimously.',
     },
     {
       date: 'October 7, 2025',
-      what: 'Bond resolution 2025-856 — authorizing issuance and appropriating $6,500,000',
+      what: 'Bond resolution 2025-856: authorizing issuance and appropriating $6,500,000',
       why: 'A second, larger authorization in the same year.',
-      source: 'Town Board meeting of October 7, 2025 — adopted unanimously.',
+      source: 'Town Board meeting of October 7, 2025: adopted unanimously.',
     },
     {
       date: 'February 20, 2026',
       what: 'The $19,250,000 Town Hall BAN reached its maturity date',
-      why: 'A note that matures is either paid off or renewed. The Town has until February 2028 — five years from the original 2023 issue — to convert it into long-term bonds.',
+      why: 'A note that matures is either paid off or renewed. The Town has until February 2028, five years from the original 2023 issue, to convert it into long-term bonds.',
       source: '2025 Annual Financial Report, Statement of Indebtedness Debt Records.',
     },
     {
       date: 'July 7, 2026',
-      what: 'Resolution 2026-641 — budget adjustment to pay down the Town Square BAN',
+      what: 'Resolution 2026-641: budget adjustment to pay down the Town Square BAN',
       why: 'The Board voted unanimously to pay the note down with rent from the hotel site and the remaining net proceeds of its $2,625,000 sale. The resolution names no fund balance and states no total.',
-      source: 'Town Board meeting of July 7, 2026 — adopted unanimously.',
+      source: 'Town Board meeting of July 7, 2026: adopted unanimously.',
     },
     {
       date: 'July 7, 2026',
-      what: 'Resolution 2026-642 — budget adjustment to pay down the 2018 Series B bond refunding',
-      why: 'Paid with $7,212,941 of Community Preservation Fund balance and $92,059 from the sale of the Vail-Leavitt Music Hall, on or before August 1, 2026 — retiring principal early to avoid the interest that would have accrued on it.',
-      source: 'Town Board meeting of July 7, 2026 — adopted unanimously.',
+      what: 'Resolution 2026-642: budget adjustment to pay down the 2018 Series B bond refunding',
+      why: 'Paid with $7,212,941 of Community Preservation Fund balance and $92,059 from the sale of the Vail-Leavitt Music Hall, on or before August 1, 2026: retiring principal early to avoid the interest that would have accrued on it.',
+      source: 'Town Board meeting of July 7, 2026: adopted unanimously.',
     },
     {
       date: 'August 4, 2026',
-      what: 'Resolution 2026-762 — fund balance pays the Town Square BAN until the sale closes',
+      what: 'Resolution 2026-762: fund balance pays the Town Square BAN until the sale closes',
       why: 'The developer took a six-month extension, delaying the sale, so the Board ratified paying the note with $1,874,218 of General Fund appropriated fund balance and $122,500 of rent. The resolution says the fund balance will be reimbursed once the sale is complete.',
-      source: 'Town Board meeting of August 4, 2026 — adopted unanimously.',
+      source: 'Town Board meeting of August 4, 2026: adopted unanimously.',
     },
     {
       date: 'August 14, 2026',
       what: 'The Town Square BAN reached its maturity date',
-      why: 'Five years to the day after the original August 2021 issue — but five was not the deadline. Chapter 157 of the Laws of 2020 lets a capital BAN originally issued in calendar years 2015 through 2021 be renewed for up to seven years rather than five, and this note was issued in August 2021, inside that window. The Town could have rolled it to 2028. It chose to retire it instead, paying from fund balance that the Petrocelli parcel sale is to repay (resolution 2026-762).',
+      why: 'Five years to the day after the original August 2021 issue, but five was not the deadline. Chapter 157 of the Laws of 2020 lets a capital BAN originally issued in calendar years 2015 through 2021 be renewed for up to seven years rather than five, and this note was issued in August 2021, inside that window. The Town could have rolled it to 2028. It chose to retire it instead, paying from fund balance that the Petrocelli parcel sale is to repay (resolution 2026-762).',
       source: '2025 Annual Financial Report, Statement of Indebtedness Debt Records.',
     },
     {
       date: 'September 1, 2026',
-      what: 'Resolution 2026-833 — bond resolution for a new ambulance building, up to $8,100,000',
+      what: 'Resolution 2026-833: bond resolution for a new ambulance building, up to $8,100,000',
       why: 'The building at 1111 Osborne Avenue has an estimated maximum cost of $14,100,000. The plan of financing includes “$6,000,000 provided by Riverhead Volunteer Ambulance Corp, as Lessee, from private funding secured by Lessee,” and the rest, not to exceed $8,100,000, from Town bonds, with the lease “providing for payment of amounts from the Lessee to the Lessor sufficient to pay debt service on the bonds.” Authorized, not yet issued.',
-      source: 'Town Board meeting of September 1, 2026 — adopted unanimously. The terms are from the hearing notice in that meeting’s agenda packet.',
+      source: 'Town Board meeting of September 1, 2026: adopted unanimously. The terms are from the hearing notice in that meeting’s agenda packet.',
     },
   ],
   caveat:
@@ -385,7 +385,7 @@ export const longTermObligations: LongTermObligation[] = [
     account: '683',
     label: 'Other post-employment benefits (retiree health)',
     values: { 2025: 129_479_192, 2024: 120_100_149, 2023: 140_439_500 },
-    note: 'By far the largest thing on the Town\'s books — bigger than all bonds, notes, pension and leave liabilities put together. Unfunded and paid year-to-year out of the operating budget.',
+    note: 'By far the largest thing on the Town\'s books: bigger than all bonds, notes, pension and leave liabilities put together. Unfunded and paid year-to-year out of the operating budget.',
   },
   {
     account: '638',
@@ -402,7 +402,7 @@ export const longTermObligations: LongTermObligation[] = [
     account: '628',
     label: 'Bonds payable',
     values: { 2025: 12_498_350, 2024: 16_281_792, 2023: 20_198_462 },
-    note: 'Governmental-activities bonds only. The full bond total across all activities is $38,423,858 — the difference is water and sewer, carried by the enterprise funds.',
+    note: 'Governmental-activities bonds only. The full bond total across all activities is $38,423,858: the difference is water and sewer, carried by the enterprise funds.',
   },
   {
     account: '687',
@@ -414,7 +414,7 @@ export const longTermObligations: LongTermObligation[] = [
     account: '684',
     label: 'Landfill closure and post-closure care',
     values: { 2025: 1_256_895, 2024: 1_325_278, 2023: 1_391_990 },
-    note: 'The only long-term obligation on this schedule that falls every single year without the Town having to do anything — the estimated remaining cost of monitoring a closed landfill winds down on its own.',
+    note: 'The only long-term obligation on this schedule that falls every single year without the Town having to do anything: the estimated remaining cost of monitoring a closed landfill winds down on its own.',
   },
   {
     account: '685',
@@ -435,8 +435,8 @@ export const longTermObligationsTotal = { 2025: 204_164_853.25, 2024: 191_657_32
 // other across years produces a fake trend. Both bases are kept here.
 export const opebLiability = {
   source: {
-    governmental: '2025 Annual Financial Report, Schedule W — Non-Current Government Liabilities, account 683',
-    total: 'Town of Riverhead Audited Basic Financial Statements, Note 8 — Total OPEB Liability',
+    governmental: '2025 Annual Financial Report, Schedule W: Non-Current Government Liabilities, account 683',
+    total: 'Town of Riverhead Audited Basic Financial Statements, Note 8: Total OPEB Liability',
   },
   series: [
     {
@@ -474,7 +474,7 @@ export const opebLiability = {
   // p. 168) shows the cost of another year of service and interest, plus
   // experience worse than assumed, outweighing it.
   whyItMoves:
-    'This liability is an actuarial estimate, not a bill. The discount rate GASB 75 requires an unfunded plan to use — the S&P Municipal Bond 20-Year High Grade index — can swamp everything else. It rose from 4.00% at the 2023 valuation to 4.28% at the 2024 one, which is the bulk of why the reported liability dropped that year. In 2025 it rose again, to 4.43%, and the liability still grew $10.3M to $142.8M: the audit counts $6.6M of service cost, $5.9M of interest and $5.0M of experience worse than assumed, less $4.2M of benefits paid and $2.9M from changed assumptions. Nothing was pre-funded and no benefit was reduced in either year.',
+    'This liability is an actuarial estimate, not a bill. The discount rate GASB 75 requires an unfunded plan to use, the S&P Municipal Bond 20-Year High Grade index, can swamp everything else. It rose from 4.00% at the 2023 valuation to 4.28% at the 2024 one, which is the bulk of why the reported liability dropped that year. In 2025 it rose again, to 4.43%, and the liability still grew $10.3M to $142.8M: the audit counts $6.6M of service cost, $5.9M of interest and $5.0M of experience worse than assumed, less $4.2M of benefits paid and $2.9M from changed assumptions. Nothing was pre-funded and no benefit was reduced in either year.',
   latestGovernmental: 129_479_192,
   latestAuditedTotal: { amount: 142_758_111, asOf: 'December 31, 2025' },
 }

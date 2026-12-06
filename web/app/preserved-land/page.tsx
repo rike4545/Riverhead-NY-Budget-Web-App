@@ -18,7 +18,7 @@ const usd = (n: number) => new Intl.NumberFormat('en-US', { style: 'currency', c
 const longDate = (iso: string) => new Date(`${iso.slice(0, 10)}T12:00:00`).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })
 
 export const metadata = {
-  title: 'Preserved land — Riverhead’s protected farmland, mapped',
+  title: 'Preserved land: Riverhead’s protected farmland, mapped',
   description: 'Every Riverhead farm whose development rights have been bought or restricted, from Suffolk County’s GIS: who holds the rights, how many acres, and when.',
 }
 

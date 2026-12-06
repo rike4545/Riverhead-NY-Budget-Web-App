@@ -13,7 +13,7 @@ const usd = (n: number) => new Intl.NumberFormat('en-US', { style: 'currency', c
 const pct = (v: number) => `${(v * 100).toFixed(1)}%`
 
 export const metadata = {
-  title: 'Budget flow — where the 2027 budget’s money comes from and goes',
+  title: 'Budget flow: where the 2027 budget’s money comes from and goes',
   description: 'One picture of the Town of Riverhead’s 2027 adopted budget: every dollar from its kind of revenue, through the funds, to what it pays for.',
 }
 

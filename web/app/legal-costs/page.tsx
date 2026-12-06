@@ -25,7 +25,7 @@ const longDate = (iso: string) => new Date(`${iso}T12:00:00`).toLocaleDateString
 const counted = (n: number) => ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine'][n] ?? String(n)
 
 export const metadata = {
-  title: 'Legal costs — what the Town spends on lawyers and claims',
+  title: 'Legal costs: what the Town spends on lawyers and claims',
   description: `What the Town of Riverhead spent on outside lawyers, its Town Attorney's office and claims against it, ${firstYear} to the ${budgetYear} ${proposalLabel} budget, from the Town's Budget Supplements.`,
 }
 

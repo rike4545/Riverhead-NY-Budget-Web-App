@@ -53,7 +53,7 @@ const categoriesGF = byCategory('A01').filter((c) => !['property-tax', 'fund-bal
 const OTHER_FUNDS = ['DA1', 'EW1', 'ES1', 'ES3', 'ES5', 'SR1', 'SM1', 'SL1', 'CM4', 'CM2', 'CM1', 'ST1', 'Z14', 'A06', 'A04']
 
 export const metadata = {
-  title: 'Where Revenue Comes From — every stream, estimate against result',
+  title: 'Where Revenue Comes From: every stream, estimate against result',
   description: `Every revenue stream in Riverhead's Budget Supplements, ${revenueActualYears[0]}–${YEAR}: what each source was estimated to bring in, what it did, what has come in so far in ${NOW}, and what the ${YEAR} ${STAGE} budget expects.`,
 }
 
@@ -212,7 +212,7 @@ export default function RevenuePage() {
           </div>
           <p style={{ color: 'var(--rbl-text-muted)', fontSize: 12.5, lineHeight: 1.55, margin: '10px 0 0' }}>
             The Community Preservation Fund&apos;s “Other Non Property Taxes” is the 2% Peconic Bay land-transfer tax. State law limits
-            it to community preservation — open space, farmland, historic places and, in part, water quality — so money it collects
+            it to community preservation (open space, farmland, historic places and, in part, water quality) so money it collects
             above its estimate cannot lower the tax levy.
           </p>
         </section>

@@ -249,12 +249,12 @@ function EntryEditor({ n, count, e, data, set, remove }: { n: number; count: num
   const spending: Option[] = useMemo(() => {
     if (!dept) return []
     const pool = e.wholeFund ? data.departments.filter((d) => d.fund === dept.fund).flatMap((d) => d.accounts) : dept.accounts
-    return pool.map((a) => ({ code: a.code, townName: a.townName, label: `${a.plain} — ${a.code}`, detail: `Town’s name “${a.townName}”. 2025 spent ${usd(a.actual)}; 2026 budget ${usd(a.budget)}; 2027 Preliminary ${usd(a.proposed)}.` }))
+    return pool.map((a) => ({ code: a.code, townName: a.townName, label: `${a.plain}: ${a.code}`, detail: `Town’s name “${a.townName}”. 2025 spent ${usd(a.actual)}; 2026 budget ${usd(a.budget)}; 2027 Preliminary ${usd(a.proposed)}.` }))
   }, [dept, e.wholeFund, data.departments])
   const revenue: Option[] = useMemo(() => {
     const pool = (data.revenue[fund] ?? []).filter((r) => r.kind !== 'savings')
     const fit = e.allRevenue ? pool : pool.filter((r) => r.kind === 'grant' || r.kind === 'donation' || r.kind === 'fees')
-    return fit.map((r) => ({ code: r.code, townName: r.name, label: `${r.name} (${REVENUE_KIND_LABEL[r.kind]}) — ${r.code}`, detail: `2025 collected ${usd(r.actual)}; 2026 estimate ${usd(r.budget)}.` }))
+    return fit.map((r) => ({ code: r.code, townName: r.name, label: `${r.name} (${REVENUE_KIND_LABEL[r.kind]}): ${r.code}`, detail: `2025 collected ${usd(r.actual)}; 2026 estimate ${usd(r.budget)}.` }))
   }, [fund, e.allRevenue, data.revenue])
   const toTotal = e.to.reduce((s, r) => s + (r.amount || 0), 0)
   return (

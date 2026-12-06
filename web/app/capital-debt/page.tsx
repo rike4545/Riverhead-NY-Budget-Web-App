@@ -20,15 +20,15 @@ const day = (iso: string) =>
   new Date(`${iso}T12:00:00Z`).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' })
 
 const ACTIVITY_LABEL: Record<DebtIssue['activity'], string> = {
-  governmental: 'Governmental — counts against the debt limit',
-  'business-type': 'Water/sewer — excluded from the debt limit by statute',
+  governmental: 'Governmental: counts against the debt limit',
+  'business-type': 'Water/sewer: excluded from the debt limit by statute',
   split: 'Split between governmental and water/sewer purposes',
 }
 
 export const metadata = {
-  title: 'Capital & Debt — every bond and note Riverhead owes',
+  title: 'Capital & Debt: every bond and note Riverhead owes',
   description:
-    "Every general obligation bond, EFC bond, and Bond Anticipation Note the Town of Riverhead had outstanding at the close of 2025 — itemised with interest rates, issue and maturity dates, and balances — plus the full repayment schedule through 2053.",
+    "Every general obligation bond, EFC bond, and Bond Anticipation Note the Town of Riverhead had outstanding at the close of 2025 (itemised with interest rates, issue and maturity dates, and balances) plus the full repayment schedule through 2053.",
 }
 
 export default function CapitalDebtPage() {
@@ -40,20 +40,20 @@ export default function CapitalDebtPage() {
   return (
     <PageShell
       title="Capital & Debt"
-      subtitle={`Every bond and note the Town owes, itemised — ${usd(debtIssueTotals.all)} outstanding across ${debtIssues.length} issues as of ${debtProfile.asOf} — plus the repayment schedule through 2053 and a calculator for the two ways a town finances a capital project.`}
+      subtitle={`Every bond and note the Town owes, itemised: ${usd(debtIssueTotals.all)} outstanding across ${debtIssues.length} issues as of ${debtProfile.asOf}, plus the repayment schedule through 2053 and a calculator for the two ways a town finances a capital project.`}
     >
       <ProposalLineStageNotice />
       <PlainCallout
         tips={[
-          { label: 'BAN', text: 'a Bond Anticipation Note — short-term borrowing a town uses while a project is underway, later paid off or replaced with a long-term bond once the final cost is known.' },
-          { label: 'Serial bond', text: 'the long-term borrowing that eventually replaces a BAN — principal repaid in installments over the bond’s term, with interest on the declining balance.' },
-          { label: 'EFC bond', text: 'a bond sold through the NYS Environmental Facilities Corporation for clean-water work. They carry subsidised rates — one of Riverhead’s is interest-free.' },
+          { label: 'BAN', text: 'a Bond Anticipation Note: short-term borrowing a town uses while a project is underway, later paid off or replaced with a long-term bond once the final cost is known.' },
+          { label: 'Serial bond', text: 'the long-term borrowing that eventually replaces a BAN: principal repaid in installments over the bond’s term, with interest on the declining balance.' },
+          { label: 'EFC bond', text: 'a bond sold through the NYS Environmental Facilities Corporation for clean-water work. They carry subsidised rates: one of Riverhead’s is interest-free.' },
           { label: 'Why the debt limit ignores water and sewer', text: 'those districts charge their own users, so State law leaves their debt out of the constitutional limit on town borrowing.' },
         ]}
       >
         As of {debtProfile.asOf}, Riverhead owed <strong>{usd(debtProfile.totalBondedDebt)}</strong> on{' '}
         <strong>{bonds.length} bonds</strong> and <strong>{usd(debtProfile.bondAnticipationNotes)}</strong> on{' '}
-        <strong>{bans.length} bond anticipation notes</strong> — {usd(debtIssueTotals.all)} in all. The Town issued
+        <strong>{bans.length} bond anticipation notes</strong>: {usd(debtIssueTotals.all)} in all. The Town issued
         no new debt during 2025 and retired {usd(debtProfile.principalPaid2025.bonds + debtProfile.principalPaid2025.bans)}{' '}
         of principal. Every issue is listed below.
       </PlainCallout>
@@ -81,7 +81,7 @@ export default function CapitalDebtPage() {
       <h2 style={{ color: 'var(--rbl-title)' }}>Every bond and note, one by one</h2>
       <p style={{ color: 'var(--rbl-text-body)', fontSize: 14.5, lineHeight: 1.6, marginTop: 0, maxWidth: 900 }}>
         Balances are as of {debtProfile.asOf}, from the Town&apos;s Statement of Indebtedness. Interest rates and
-        formal issue names come from the last independent audit, a year earlier — the Annual Financial Report
+        formal issue names come from the last independent audit, a year earlier: the Annual Financial Report
         doesn&apos;t print them. Sorted largest balance first.
       </p>
       <p style={{ color: 'var(--rbl-text-body)', fontSize: 14.5, lineHeight: 1.6, marginTop: 0, maxWidth: 900 }}>
@@ -139,7 +139,7 @@ export default function CapitalDebtPage() {
 
               <div style={{ color: 'var(--rbl-text-muted)', fontSize: 12.4, marginTop: 10 }}>
                 {ACTIVITY_LABEL[d.activity]}
-                {d.split && ` — ${usd(d.split.governmental)} governmental, ${usd(d.split.businessType)} water/sewer at ${debtProfile.splitAsOf}.`}
+                {d.split && `: ${usd(d.split.governmental)} governmental, ${usd(d.split.businessType)} water/sewer at ${debtProfile.splitAsOf}.`}
               </div>
 
               {d.note && (
@@ -155,7 +155,7 @@ export default function CapitalDebtPage() {
         <h2 style={{ marginTop: 0, marginBottom: 4, color: 'var(--rbl-note-text)', fontSize: 22 }}>What has happened since</h2>
         <p style={{ color: 'var(--rbl-note-text)', fontSize: 14.8, lineHeight: 1.6, marginTop: 0 }}>
           The balances above are a photograph taken on {debtProfile.asOf}. Both bond anticipation notes reached their
-          maturity dates during 2026, the Board has voted to pay debt down, and it has authorized new borrowing — so
+          maturity dates during 2026, the Board has voted to pay debt down, and it has authorized new borrowing, so
           here is what the Town&apos;s own record shows after the shutter closed, as of {sinceBalanceSheet.asOf}.
         </p>
         <ol style={{ margin: 0, paddingLeft: 0, listStyle: 'none', display: 'grid', gap: 10 }}>
@@ -237,7 +237,7 @@ export default function CapitalDebtPage() {
           {usd(debtIssueTotals.all)} it is also the part the Town has been paying down. But borrowing is not the
           largest promise on the books. The Comptroller&apos;s Schedule of Non-Current Government Liabilities adds up
           everything the Town owes beyond this year, and the total is{' '}
-          <strong>{usd(longTermObligationsTotal[2025])}</strong> — with retiree health insurance alone larger than all
+          <strong>{usd(longTermObligationsTotal[2025])}</strong>, with retiree health insurance alone larger than all
           the bonds, notes, pension and accrued leave put together.
         </p>
         <div style={{ overflowX: 'auto' }}>
@@ -274,7 +274,7 @@ export default function CapitalDebtPage() {
           </table>
         </div>
         <p style={{ color: 'var(--rbl-text-muted)', fontSize: 13, lineHeight: 1.6, marginBottom: 0, marginTop: 12 }}>
-          Governmental activities only — the water and sewer enterprises carry their own share, which is why the bond
+          Governmental activities only: the water and sewer enterprises carry their own share, which is why the bond
           line here ({usd(longTermObligations.find((o) => o.account === '628')!.values[2025])}) is smaller than the{' '}
           {usd(debtProfile.totalBondedDebt)} of bonds itemised above. Source: {debtProfile.source.title}, Schedule W.
         </p>
@@ -311,7 +311,7 @@ export default function CapitalDebtPage() {
           { label: 'Interest', color: 'var(--rbl-series-gold)', values: debtProfile.amortization.map((r) => r.interest) },
         ]}
         format={(n) => `$${(n / 1e6).toFixed(1)}M`}
-        source={`${debtProfile.source.title} — ${debtProfile.source.detail}.`}
+        source={`${debtProfile.source.title}: ${debtProfile.source.detail}.`}
       />
 
       <section style={{ ...card, marginBottom: 18 }}>
@@ -358,7 +358,7 @@ export default function CapitalDebtPage() {
 
       <h2 style={{ color: 'var(--rbl-title)' }}>Try a hypothetical project</h2>
       <p style={{ color: 'var(--rbl-text-muted)', fontSize: 13.5, marginTop: 0, marginBottom: 12 }}>
-        The rate fields below are assumptions you set — not a quoted Town borrowing rate. Nobody, including the Town,
+        The rate fields below are assumptions you set, not a quoted Town borrowing rate. Nobody, including the Town,
         knows what a future bond or BAN would price at until it&apos;s actually sold; this shows the mechanics of the
         tradeoff, not a prediction.
       </p>
