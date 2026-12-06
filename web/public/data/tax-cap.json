@@ -2,7 +2,7 @@
  "title": "New York's property-tax cap and Riverhead's overrides",
  "capBasics": {
   "law": "Chapter 97 of the Laws of 2011, codified for towns at General Municipal Law §3-c. The State Comptroller publishes the levy-limit formula and collects the annual local-government tax-cap filing.",
-  "limit": "The tax cap limits the property-tax levy, not a home's tax rate. The allowable levy growth factor — the lesser of inflation or 2%, but never below 1.00 — is only one input. The full local-government calculation also uses the prior levy, tax-base growth, PILOT adjustments, available carryover, transfers of function and statutory exclusions before arriving at the final levy limit.",
+  "limit": "The tax cap limits the property-tax levy, not a home's tax rate. The allowable levy growth factor: the lesser of inflation or 2%, but never below 1.00, is only one input. The full local-government calculation also uses the prior levy, tax-base growth, PILOT adjustments, available carryover, transfers of function and statutory exclusions before arriving at the final levy limit.",
   "override": "A town can lawfully adopt a levy above its calculated levy limit if it first enacts an override local law by at least 60% of the governing body's voting power. Authorizing an override does not itself require the final adopted levy to exceed the limit; it can be adopted as procedural protection while the budget is still being reduced."
  },
  "finding": {

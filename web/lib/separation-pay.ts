@@ -83,7 +83,7 @@ function groupOf(r: Raw): string {
 }
 
 export const DERIVED_GROUP_LABELS: Record<string, string> = {
-  '~appointed': 'Department head / appointed — group inferred',
+  '~appointed': 'Department head / appointed: group inferred',
   '~unknown': 'Group not recorded',
 }
 const median = (xs: number[]) => {
@@ -160,7 +160,7 @@ export const separationSummary: SeparationSummary = (() => {
 export const compensatedAbsences = {
   source: {
     title: 'Town of Riverhead 2025 Annual Financial Report',
-    detail: 'Schedule of Non-Current Governmental Liabilities, account 687 — Compensated Absences (town-wide)',
+    detail: 'Schedule of Non-Current Governmental Liabilities, account 687: Compensated Absences (town-wide)',
   },
   series: [
     { asOf: 'December 31, 2023', amount: 8_112_950.99 },
@@ -185,7 +185,7 @@ export const whyItMattersNow =
   'The 2026 retirement incentive the Town Board adopted 5–0 pays PBA and SOA members up to 30 accrued sick days on top of $1,000 per year of service, and CSEA members a flat $12,500. That converts part of this liability into cash inside a single budget year. The savings projection attached to that vote counts the salary the Town stops paying; it does not net out what the payouts cost.'
 
 export const caveats = [
-  'The payroll figures measure a residual, not a payout. Gross pay minus base minus overtime captures longevity, stipends, retroactive contract settlements and leave buyouts together — the Gross Earnings report does not separate them. A retro settlement landing in someone’s final year looks identical here to a leave payout.',
+  'The payroll figures measure a residual, not a payout. Gross pay minus base minus overtime captures longevity, stipends, retroactive contract settlements and leave buyouts together: the Gross Earnings report does not separate them. A retro settlement landing in someone’s final year looks identical here to a leave payout.',
   'Most separations are unremarkable. The median separation year’s residual is small; this is a tail, and the tail is what the totals are made of.',
   'A separation year can be a partial year. Someone who left in March has a smaller base and a compressed record, which distorts any comparison against their own full-year history.',
   'The liability and the payroll data are different measures. One is an audited balance-sheet estimate of leave owed; the other is cash that moved. They should move together over time, but they will not tie out year to year.',
@@ -195,5 +195,5 @@ export const caveats = [
 export const whatWouldSettleIt = {
   document: 'The Town’s audited financial statements and Annual Financial Report',
   line: 'Compensated Absences (account 687), Schedule of Non-Current Governmental Liabilities, plus the notes disclosing how the liability is measured',
-  ask: 'A schedule of accrued leave balances by bargaining unit, and the annual cash paid out on separation — neither of which the Town currently publishes, though both exist in its payroll system.',
+  ask: 'A schedule of accrued leave balances by bargaining unit, and the annual cash paid out on separation, neither of which the Town currently publishes, though both exist in its payroll system.',
 }

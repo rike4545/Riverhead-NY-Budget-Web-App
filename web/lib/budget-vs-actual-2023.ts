@@ -36,8 +36,8 @@ export type BudgetActualRow = {
 }
 
 export const source = {
-  title: 'Town of Riverhead — Audited Basic Financial Statements, year ended December 31, 2023',
-  schedule: 'Schedule of Revenues, Expenditures, and Changes in Fund Balances — Budget and Actual, General Fund',
+  title: 'Town of Riverhead: Audited Basic Financial Statements, year ended December 31, 2023',
+  schedule: 'Schedule of Revenues, Expenditures, and Changes in Fund Balances: Budget and Actual, General Fund',
   url: 'https://www.townofriverheadny.gov/206/Financial-Reports',
 }
 
@@ -65,8 +65,8 @@ export const expenditures: BudgetActualRow[] = [
   { label: 'Culture and recreation', original: 1_432_728, final: 1_513_760, actual: 1_435_774, encumbered: 4_125 },
   { label: 'Home and community services', original: 1_854_281, final: 2_038_621, actual: 1_661_914, encumbered: 124_954 },
   { label: 'Employee benefits', original: 17_035_500, final: 16_322_500, actual: 14_983_044 },
-  { label: 'Debt service — principal', original: 40_700, final: 40_700, actual: 40_262 },
-  { label: 'Debt service — interest', original: 3_300, final: 3_300, actual: 3_288 },
+  { label: 'Debt service: principal', original: 40_700, final: 40_700, actual: 40_262 },
+  { label: 'Debt service: interest', original: 3_300, final: 3_300, actual: 3_288 },
 ]
 
 export const totals = {
@@ -80,7 +80,7 @@ export const totals = {
 export const theMiss = {
   headline: 'The Town planned to draw down $1.9 million and added $6.7 million instead',
   detail:
-    'Against its own final amended budget, Riverhead’s 2023 General Fund took in $4,358,819 more revenue than it assumed and spent $4,004,592 less than it appropriated — of which $507,680 was encumbered rather than saved, leaving a true under-spend of $3,496,912. The budget projected a $1,863,203 reduction in fund balance. The year closed $6,741,373 to the good: a swing of $8,604,576.',
+    'Against its own final amended budget, Riverhead’s 2023 General Fund took in $4,358,819 more revenue than it assumed and spent $4,004,592 less than it appropriated: of which $507,680 was encumbered rather than saved, leaving a true under-spend of $3,496,912. The budget projected a $1,863,203 reduction in fund balance. The year closed $6,741,373 to the good: a swing of $8,604,576.',
   swingFinal: 8_604_576,
   swingOriginal: 7_161_688,
   revenueVariance: 4_358_819,
@@ -89,16 +89,16 @@ export const theMiss = {
 }
 
 export const biggestMisses = [
-  { label: 'Use of money and property', final: 273_500, actual: 1_830_965, note: 'Interest on Town deposits. 2023 was the year rates rose sharply, and the budget was written before that was visible — this one is more forecasting difficulty than forecasting choice.' },
+  { label: 'Use of money and property', final: 273_500, actual: 1_830_965, note: 'Interest on Town deposits. 2023 was the year rates rose sharply, and the budget was written before that was visible: this one is more forecasting difficulty than forecasting choice.' },
   { label: 'Departmental income', final: 2_625_260, actual: 4_219_355, note: 'Fees charged for Town services. A 61% overshoot on a line the Town sets the prices for.' },
-  { label: 'State and local aid', final: 1_650_100, actual: 2_491_359, note: 'Aid is genuinely uncertain when the budget is adopted, and budgeting it low is the conventional prudent choice.' },
+  { label: 'State and local aid', final: 1_650_100, actual: 2_491_359, note: 'Aid is uncertain when the budget is adopted, and budgeting it low is the conventional prudent choice.' },
   { label: 'General government support', final: 12_282_036, actual: 10_767_185, note: 'Under-spent by $1.5 million, the largest single expenditure variance.' },
-  { label: 'Employee benefits', final: 16_322_500, actual: 14_983_044, note: 'Under-spent by $1.3 million — notable because benefits are the category the Town names as its fastest-growing cost pressure.' },
+  { label: 'Employee benefits', final: 16_322_500, actual: 14_983_044, note: 'Under-spent by $1.3 million: notable because benefits are the category the Town names as its fastest-growing cost pressure.' },
 ]
 
 export const whatItMeansForAFreeze = {
   theFairReading:
     `This is not proof of padding. Budgeting revenue conservatively and appropriating generously is ordinary municipal practice and the State Comptroller broadly prefers it to the reverse; an interest-rate spike in particular is not something a budget adopted the previous autumn can be expected to catch. But a pattern this large is also the reason the Town holds unassigned fund balance at ${reserveShare} of appropriations against the 15% floor in its own policy. The surplus is not an accident of one year.`,
   theQuestion:
-    'So the real question a resident can put to the Board is narrower and more answerable than “can we afford zero percent.” It is: if the budget has been beating itself by several million a year, how much of that is now predictable enough to be budgeted for at the front end — where it would hold the levy down — rather than discovered at the back end, where it becomes surplus?',
+    'So the question a resident can put to the Board is narrower and more answerable than “can we afford zero percent.” It is: if the budget has been beating itself by several million a year, how much of that is now predictable enough to be budgeted for at the front end, where it would hold the levy down, rather than discovered at the back end, where it becomes surplus?',
 }

@@ -89,7 +89,7 @@ export default function OvertimeStaffing(p: OvertimeStaffingProps) {
         <strong style={{ color: 'var(--rbl-title)', fontSize: 16 }}>The question this answers</strong>
         <p style={{ color: 'var(--rbl-info-text)', fontSize: 14.5, lineHeight: 1.6, margin: '6px 0 0' }}>
           Overtime is paid at <strong>{p.otPremium}×</strong> the normal rate. So {usd(150_000)} of overtime buys about{' '}
-          {usd(100_000)} worth of actual labor hours — roughly one more officer&apos;s worth of coverage. When one rank
+          {usd(100_000)} worth of actual labor hours: roughly one more officer&apos;s worth of coverage. When one rank
           runs a full position or more of overtime <em>year after year</em>, the Town is staffing that rank by premium
           instead of by headcount, and it is worth costing out whether a hire would be cheaper.
         </p>
@@ -123,7 +123,7 @@ export default function OvertimeStaffing(p: OvertimeStaffingProps) {
         </h3>
         <p style={{ color: 'var(--rbl-text-muted)', fontSize: 14, lineHeight: 1.6, margin: '0 0 12px', maxWidth: 880 }}>
           A rank is flagged when its overtime covers at least one full position&apos;s worth of straight-time hours in{' '}
-          {p.latestYear} <em>and</em> did so in most years on record — a sustained pattern, not a single bad year.
+          {p.latestYear} <em>and</em> did so in most years on record: a sustained pattern, not a single bad year.
         </p>
 
         {p.flagged.length === 0 ? (
@@ -143,7 +143,7 @@ export default function OvertimeStaffing(p: OvertimeStaffingProps) {
       {/* Benefit-load control */}
       <section style={{ ...card, borderColor: 'var(--rbl-warn-border)', background: 'var(--rbl-warn-bg)' }}>
         <h3 style={{ margin: '0 0 6px', color: 'var(--rbl-warn)', fontSize: 16 }}>
-          What a hire costs beyond salary — from Riverhead&apos;s own filing
+          What a hire costs beyond salary, from Riverhead&apos;s own filing
         </h3>
         <p style={{ color: 'var(--rbl-warn-strong)', fontSize: 14.5, lineHeight: 1.6, margin: '0 0 10px' }}>{p.benefitExplainer}</p>
         <p style={{ color: 'var(--rbl-warn-strong)', fontSize: 14.5, lineHeight: 1.6, margin: '0 0 12px' }}>
@@ -172,12 +172,12 @@ export default function OvertimeStaffing(p: OvertimeStaffingProps) {
           ))}
         </div>
         <div style={{ color: 'var(--rbl-warn)', fontSize: 12.5, marginTop: 10 }}>
-          Source: {p.benefitSource.title} — {p.benefitSource.detail}.
+          Source: {p.benefitSource.title}: {p.benefitSource.detail}.
         </div>
         {p.totalOpportunityMid > 0 && load === 'mid' && (
           <p style={{ color: 'var(--rbl-warn-strong)', fontSize: 14.5, lineHeight: 1.6, margin: '12px 0 0' }}>
             At this load, covering the flagged ranks&apos; overtime hours with entry-step hires instead models out to
-            roughly <strong>{usd(p.totalOpportunityMid)} a year</strong> — before the caveats below, every one of which
+            roughly <strong>{usd(p.totalOpportunityMid)} a year</strong>: before the caveats below, every one of which
             matters.
           </p>
         )}
@@ -276,7 +276,7 @@ function RankCard({
                   <>Entry base {usd(c.entryBase)} + {Math.round(benefitLoad[load] * 100)}% benefits</>
                 ) : (
                   <>
-                    This rank is promotional — it can&apos;t be hired into. Promoting an officer costs{' '}
+                    This rank is promotional: it can&apos;t be hired into. Promoting an officer costs{' '}
                     {usd(c.fill.promotionDifferential ?? 0)} more than their current pay, and backfilling the vacancy
                     costs an entry officer at {usd(c.fill.backfillBase ?? 0)}. Both loaded at{' '}
                     {Math.round(benefitLoad[load] * 100)}% benefits.
@@ -287,12 +287,12 @@ function RankCard({
           </div>
           <div style={{ marginTop: 11, fontSize: 14.5, lineHeight: 1.6, color: saving > 0 ? 'var(--rbl-success-strong)' : 'var(--rbl-warn)', fontWeight: 700 }}>
             {saving > 0
-              ? `Filling the post is about ${usd(saving)} a year cheaper than covering it with overtime — roughly ${usd(saving * t.latest.fteCovered)} across the ${t.latest.fteCovered.toFixed(1)} positions' worth this rank actually runs.`
-              : `At this benefit load, filling the post costs about ${usd(Math.abs(saving))} a year more than the overtime it would replace — the case for adding headcount here rests on coverage and fatigue, not savings.`}
+              ? `Filling the post is about ${usd(saving)} a year cheaper than covering it with overtime: roughly ${usd(saving * t.latest.fteCovered)} across the ${t.latest.fteCovered.toFixed(1)} positions' worth this rank actually runs.`
+              : `At this benefit load, filling the post costs about ${usd(Math.abs(saving))} a year more than the overtime it would replace: the case for adding headcount here rests on coverage and fatigue, not savings.`}
           </div>
           <div style={{ marginTop: 8, fontSize: 13, color: 'var(--rbl-text-muted)', lineHeight: 1.55 }}>
             Backfilling at the rank&apos;s <em>average</em> base instead of the bottom of the schedule costs{' '}
-            {usd(c.hireAtAverage[load])} — the saving depends entirely on hiring at the bottom of the ladder, not at
+            {usd(c.hireAtAverage[load])}: the saving depends entirely on hiring at the bottom of the ladder, not at
             the top of it.
           </div>
         </div>

@@ -251,8 +251,8 @@ export const whyOwnDepartment = {
       ? `${(policeDistrict.countyPolicedShare * 100).toFixed(1)}% of Suffolk’s population`
       : 'most of Suffolk’s population'
     return (
-      'Police is the largest single department in Riverhead’s General Fund. That it sits in the town budget at all — ' +
-      `rather than in a county police district tax, as it does for ${share} — is a structural decision taken around 1960 ` +
+      'Police is the largest single department in Riverhead’s General Fund. That it sits in the town budget at all: ' +
+      `rather than in a county police district tax, as it does for ${share}: is a structural decision taken around 1960 ` +
       'and never revisited. It is also why this page compares Riverhead only with the other four East End towns: they ' +
       'are not the nearest neighbours, they are the entire set of Suffolk towns that still have a town police line to compare.'
     )
@@ -261,7 +261,7 @@ export const whyOwnDepartment = {
     'Secondary accounts differ on whether the referendum itself fell in 1958 or 1959; they agree on the 1958 enabling legislation and on the department beginning operations January 1, 1960, so this page states those and not a contested referendum date. The record that would settle it is the Suffolk County Charter’s police-district provisions and the referendum return itself, neither of which is published in a machine-readable form.',
   sources: [
     {
-      title: 'Suffolk County Police Department — history of the county police district referendum',
+      title: 'Suffolk County Police Department: history of the county police district referendum',
       url: 'https://en.wikipedia.org/wiki/Suffolk_County_Police_Department',
       kind: 'secondary' as const,
     },
@@ -271,7 +271,7 @@ export const whyOwnDepartment = {
       kind: 'secondary' as const,
     },
     {
-      title: 'Suffolk County Charter — police district provisions (the primary record, not published machine-readably)',
+      title: 'Suffolk County Charter: police district provisions (the primary record, not published machine-readably)',
       url: 'https://suffolkcountyny.gov/',
       kind: 'primary-unpublished' as const,
     },
@@ -279,11 +279,11 @@ export const whyOwnDepartment = {
 }
 
 export const workSession = {
-  title: 'Town Board Work Session, September 17, 2026 — agenda item 1, monthly report for the Police Department',
+  title: 'Town Board Work Session, September 17, 2026: agenda item 1, monthly report for the Police Department',
   url: 'https://riverheadny.portal.civicclerk.com/event/6497/files/agenda/12360',
   note:
-    'The Police Department reports to the Board monthly and the Justice Court, Code Enforcement and Town Clerk report alongside it. Those monthly figures are published as scanned images inside the agenda packet, with no text layer, so they cannot be read by software — including the Town’s own. This page therefore uses the State’s annual series, which is machine-readable and comparable across departments.',
+    'The Police Department reports to the Board monthly and the Justice Court, Code Enforcement and Town Clerk report alongside it. Those monthly figures are published as scanned images inside the agenda packet, with no text layer, so they cannot be read by software, including the Town’s own. This page therefore uses the State’s annual series, which is machine-readable and comparable across departments.',
 }
 
 export const caution =
-  'Neither line explains the other, and the page does not suggest it does. Spending buys staffing, contractual raises and equipment; reported crime moves with what happens and with what gets reported. A department that prevents a crime records fewer of them, not more — so a falling count is not a failing department and a rising one is not a failing budget. What the pair does answer is narrower and still worth asking: what has the Town been paying, what has it been recording, and how does that sit next to the neighbours who publish the same two numbers.'
+  'Neither line explains the other, and the page does not suggest it does. Spending buys staffing, contractual raises and equipment; reported crime moves with what happens and with what gets reported. A department that prevents a crime records fewer of them, not more, so a falling count is not a failing department and a rising one is not a failing budget. What the pair does answer is narrower and still worth asking: what has the Town been paying, what has it been recording, and how does that sit next to the neighbours who publish the same two numbers.'

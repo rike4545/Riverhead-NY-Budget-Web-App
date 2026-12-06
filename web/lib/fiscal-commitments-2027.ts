@@ -141,7 +141,7 @@ export const drawCounts = {
   adoptedLikelyGeneralFund: adoptedDraws.filter((r) => inferredFund(r.title) === null).length,
   adoptedOtherFunds: adoptedDraws.filter((r) => inferredFund(r.title) !== null).length,
   note:
-    'A resolution is counted here when it is a CAPITAL or DEBT item the Town answered "Yes" on its own Fiscal Impact Statement, and the record shows it was adopted. Fund attribution for the unpriced ones is inferred from the resolution title — the only signal the agenda packet offers — so it is used to characterise the mix, never to produce a dollar figure.',
+    'A resolution is counted here when it is a CAPITAL or DEBT item the Town answered "Yes" on its own Fiscal Impact Statement, and the record shows it was adopted. Fund attribution for the unpriced ones is inferred from the resolution title, the only signal the agenda packet offers, so it is used to characterise the mix, never to produce a dollar figure.',
 }
 
 /**
@@ -421,7 +421,7 @@ export const generalFundCommitments2026: Commitment[] = [
       amount: d.amount,
       certainty: d.certainty,
       fund: 'General Fund' as const,
-      source: 'Town Square — fund-balance impact',
+      source: 'Town Square: fund-balance impact',
       note: d.note,
     })),
   // Two entries stood here, both from July 7, 2026, and both were guesses made
@@ -498,7 +498,7 @@ export const effectOnOptions = {
   coverageBefore: openingSurplusAbovePolicy / zeroYearMustFind,
   coverageAfter: remainingHeadroomCeiling / zeroYearMustFind,
   body:
-    `The options page prices a zero-percent year against the surplus above the Town’s 15% policy floor, the money its fund balance policy says may be used to reduce the next year’s property taxes. On the audited opening position that surplus covers the freeze several times over, which makes a reserve-funded freeze look almost costless. Netting only the draws already on the record cuts it by ${Math.round(reductionPct)}% — and ${drawCounts.unpriced} further adopted draws carry no published amount, so the real figure is lower again. The freeze is still affordable out of surplus. It is not as comfortably affordable as an un-netted number implies, and the difference is the whole point of reading the resolutions.`,
+    `The options page prices a zero-percent year against the surplus above the Town’s 15% policy floor, the money its fund balance policy says may be used to reduce the next year’s property taxes. On the audited opening position that surplus covers the freeze several times over, which makes a reserve-funded freeze look almost costless. Netting only the draws already on the record cuts it by ${Math.round(reductionPct)}%, and ${drawCounts.unpriced} further adopted draws carry no published amount, so the real figure is lower again. The freeze is still affordable out of surplus. It is not as comfortably affordable as an un-netted number implies, and the difference is the whole point of reading the resolutions.`,
   caution:
     'This cuts both ways and the page should not pretend otherwise. The Town Square paydown is carried here at the $1,874,218 the Town booked against fund balance, and it is due back: resolution 2026-762 says the fund balance will be reimbursed once the sale closes, and the developer owes $2,493,750 by March 14, 2027 under an obligation the agreement calls “absolute and unconditional.” Money advanced against a contracted receipt is not the same as money spent. Treating every draw as permanently gone would overstate the problem exactly as ignoring them understates it.',
 }
@@ -509,13 +509,13 @@ export const limits = {
     'There is no 2026 financial report. The audited position is December 31, 2025, so the true current fund balance is unknown and stays unknown until the Town files one.',
     `Of ${drawCounts.adopted} adopted resolutions this site reads as drawing on reserves, only ${drawCounts.priced} carry a dollar amount. The Town’s Fiscal Impact Statements answer Yes/No and “absorbed by existing budget”; the amounts live in interleaved backup tables that do not reliably tie to a single resolution, so this site leaves them blank rather than guessing.`,
     'Because of that, every total here is a floor on what was committed and every remaining-headroom figure is a ceiling on what is left. Neither is a balance.',
-    'Fund balance also moves for reasons no resolution records — revenue beating budget, departments underspending. In 2023 those two together swung the General Fund $8.6 million to the good. Draws are one side of a ledger this page can only see half of.',
+    'Fund balance also moves for reasons no resolution records: revenue beating budget, departments underspending. In 2023 those two together swung the General Fund $8.6 million to the good. Draws are one side of a ledger this page can only see half of.',
   ],
 }
 
 export const sources = [
   {
-    title: 'Town of Riverhead Town Board agenda packets — Fiscal Impact Statements',
+    title: 'Town of Riverhead Town Board agenda packets: Fiscal Impact Statements',
     url: 'https://www.townofriverheadny.gov/129/Agendas-Minutes',
     covers: `Every resolution's own fiscal-impact answer, transcribed as published across ${corpus.meetings} meetings from ${corpus.earliest} to ${corpus.latest}.`,
   },
@@ -525,7 +525,7 @@ export const sources = [
     covers: 'The December 31, 2025 unassigned General Fund balance, from the independent audit the Board accepted on September 1, 2026.',
   },
   {
-    title: 'Town Board Resolution 918 of 2011 — the Town’s fund balance policy',
+    title: 'Town Board Resolution 918 of 2011: the Town’s fund balance policy',
     url: 'https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=7270,plainText=false)',
     covers: 'The 15% floor the surplus is measured above, and the three uses the policy allows for money above it.',
   },

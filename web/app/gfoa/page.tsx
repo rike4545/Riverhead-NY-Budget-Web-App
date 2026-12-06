@@ -17,7 +17,7 @@ const day = (iso: string) => { const [y, m, d] = iso.split('-').map(Number); ret
 const adopted2026 = RECORD.find((r) => r.year === 2026)?.adoption.date ?? null
 
 export const metadata = {
-  title: 'Standards — this site against the GFOA budget-presentation criteria',
+  title: 'Standards: this site against the GFOA budget-presentation criteria',
   description:
     `How this site scores against GFOA's revised Distinguished Budget Presentation Award criteria, which take effect ${day(REVISED_CRITERIA.optionalFrom)}: nine content categories worth 150 points, five material-type categories worth 50, and an honest account of where the coverage runs out.`,
 }
@@ -38,11 +38,11 @@ export default function GfoaPage() {
         tips={[
           { label: 'What GFOA is', text: 'the Government Finance Officers Association. Its Distinguished Budget Presentation Award is the recognized standard for how a government should present a budget.' },
           { label: 'What the revision changes', text: 'mandatory criteria give way to a 200-point scale, the content criteria become questions a member of the public would ask, and the award takes in every kind of budget communication, from websites and dashboards to videos, not just the budget document.' },
-          { label: 'Why bother', text: 'the criteria are a checklist for whether budget information has been presented honestly and completely — including the parts this site gets wrong.' },
+          { label: 'Why bother', text: 'the criteria are a checklist for whether budget information has been presented completely and without omissions, including the parts this site gets wrong.' },
         ]}
       >
         This page is a public scorecard of this site against the{' '}
-        <strong>national standard for budget presentation</strong> — written to be useful where it falls short.
+        <strong>national standard for budget presentation</strong>: written to be useful where it falls short.
       </PlainCallout>
 
       <section data-gfoa-criteria-timing style={{ ...card, marginBottom: 18 }}>
@@ -86,8 +86,8 @@ export default function GfoaPage() {
           <strong>The points are GFOA&apos;s; the scores are this site&apos;s own.</strong> GFOA&apos;s reviewers score
           completeness from 0 to 2 and quality from 0 to 3, so &ldquo;{Q.categoryScore.text}&rdquo;. Then &ldquo;{Q.scaled.text}&rdquo;
           This site set its scores by its own judgment, not on that scale, and {gfoaSummary.offScale} of
-          the {gfoaSummary.total} could not come from a whole-number score out of 5. It is a self-assessment — the reading
-          most likely to flatter itself — so the verdicts and the named gaps matter more than the arithmetic.
+          the {gfoaSummary.total} could not come from a whole-number score out of 5. It is a self-assessment: the reading
+          most likely to flatter itself, so the verdicts and the named gaps matter more than the arithmetic.
         </p>
       </section>
 
@@ -100,8 +100,8 @@ export default function GfoaPage() {
       </section>
 
       {([
-        ['content', `Content — ${gfoaSummary.contentPossible} points`, <>What a member of the public wants to know. GFOA words each category as &ldquo;{Q.contentQuestions.text}&rdquo;. The questions under each heading are GFOA&apos;s, word for word.</>],
-        ['material', `Material type — ${gfoaSummary.materialPossible} points`, <>The tools used to communicate it. GFOA looks at their &ldquo;{Q.materialFocus.text}&rdquo;.</>],
+        ['content', `Content: ${gfoaSummary.contentPossible} points`, <>What a member of the public wants to know. GFOA words each category as &ldquo;{Q.contentQuestions.text}&rdquo;. The questions under each heading are GFOA&apos;s, word for word.</>],
+        ['material', `Material type: ${gfoaSummary.materialPossible} points`, <>The tools used to communicate it. GFOA looks at their &ldquo;{Q.materialFocus.text}&rdquo;.</>],
       ] as const).map(([kind, heading, blurb]) => (
         <section key={kind} style={{ marginBottom: 22 }}>
           <h2 style={{ color: 'var(--rbl-title)', marginBottom: 2 }}>{heading}</h2>
@@ -120,7 +120,7 @@ export default function GfoaPage() {
         GFOA scores: <a href={SRC.scoring.url} target="_blank" rel="noreferrer" style={link}>{SRC.scoring.title}</a>. The
         existing criteria: <a href={SRC.existing.url} target="_blank" rel="noreferrer" style={link}>{SRC.existing.title}</a> and{' '}
         <a href={SRC.existingEligibility.url} target="_blank" rel="noreferrer" style={link}>{SRC.existingEligibility.title}</a>.
-        All checked against gfoa.org on {day(GFOA_CHECKED)}. The scores against them are this site&apos;s own — an
+        All checked against gfoa.org on {day(GFOA_CHECKED)}. The scores against them are this site&apos;s own: an
         independent self-assessment, not a GFOA review.
       </p>
     </PageShell>

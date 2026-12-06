@@ -453,7 +453,7 @@ export const claims: Claim[] = [
     documents: [{ label: cpfPayoff.source.title, url: cpfPayoff.source.url, date: 'July 1, 2026' }],
   },
   {
-    claim: 'Voted against using eminent domain to acquire the Long Island Science Center property — a move that could cost taxpayers millions.',
+    claim: 'Voted against using eminent domain to acquire the Long Island Science Center property: a move that could cost taxpayers millions.',
     status: 'partly',
     summary: 'Partly. He voted no at the two early steps, but on the vote that decided it he abstained rather than voting no.',
     finding:
@@ -512,7 +512,7 @@ export const claims: Claim[] = [
     records: ['TB Resolution 2026-642, July 7, 2026, and its fiscal impact statement', 'TB Resolutions 2026-678, 2026-679 and 2026-680, July 7, 2026', 'TB Resolution 2026-909, Oct. 6, 2026'],
   },
   {
-    claim: 'Repaired bulkheads and beach stairs without impacting the budget — none of it in the 2026 budget.',
+    claim: 'Repaired bulkheads and beach stairs without impacting the budget: none of it in the 2026 budget.',
     status: 'partly',
     summary: 'Partly. The bulkhead was paid for with money already set aside, not new taxes. We found no record of the beach stairs.',
     finding:

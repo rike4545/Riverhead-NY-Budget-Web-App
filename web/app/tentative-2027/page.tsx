@@ -25,7 +25,7 @@ const td = { padding: '8px 10px', verticalAlign: 'top' as const }
 const num = { ...td, textAlign: 'right' as const, whiteSpace: 'nowrap' as const }
 
 export const metadata = {
-  title: 'The 2027 Tentative Budget — our projection against the Town’s',
+  title: 'The 2027 Tentative Budget: our projection against the Town’s',
   description:
     'Riverhead’s 2027 Tentative Budget against this site’s independent projection, fund by fund: appropriations, tax levy, fund balance, what departments asked for, and how often a Tentative has changed before adoption.',
 }
@@ -33,7 +33,7 @@ export const metadata = {
 // Town Law ss.104-109, plus the Town's own notice for the presentation.
 const CALENDAR: [string, string, string][] = [
   ['Sept 20', 'Department estimates due to the budget officer', 'Town Law §104'],
-  ['Sept 24', 'Town Clerk presents the Tentative at a special meeting — no public comment period', 'Town notice, Sept 2026'],
+  ['Sept 24', 'Town Clerk presents the Tentative at a special meeting: no public comment period', 'Town notice, Sept 2026'],
   ['Sept 30', 'Deadline to file the Tentative with the Town Clerk', 'Town Law §106(2)'],
   ['Oct 5', 'Deadline to present it to the Town Board', 'Town Law §106(3)'],
   ['Nov 3', 'General election', ''],
@@ -47,13 +47,13 @@ export default function Tentative2027Page() {
   return (
     <PageShell
       title={`The ${YEAR} Tentative Budget`}
-      subtitle={`This site’s independent ${YEAR} projection against the Town’s own Tentative, fund by fund — and what the record says about whether a Tentative changes before it is adopted.`}
+      subtitle={`This site’s independent ${YEAR} projection against the Town’s own Tentative, fund by fund, and what the record says about whether a Tentative changes before it is adopted.`}
     >
       <PreliminaryUpdate />
       <PlainCallout
         tips={[
           { label: 'A Tentative is a proposal', text: 'it appropriates nothing. Only the budget the Board adopts by Nov 20 creates the authority to spend (Town Law §109).' },
-          { label: 'Who prepares it', text: 'the budget officer — the Supervisor, or someone the Supervisor appoints to serve at the Supervisor’s pleasure (Town Law §103).' },
+          { label: 'Who prepares it', text: 'the budget officer: the Supervisor, or someone the Supervisor appoints to serve at the Supervisor’s pleasure (Town Law §103).' },
           { label: 'Where to be heard', text: 'the Sept 24 presentation has no public comment period. The public hearing is on the Preliminary budget, by Nov 5.' },
         ]}
       >
@@ -62,7 +62,7 @@ export default function Tentative2027Page() {
         ) : (
           <>
             The Town Clerk presents the {YEAR} Tentative on <strong>September 24</strong>. This page compares it with the
-            projection below automatically once the Town posts the document — the site checks the Town’s Financial Reports
+            projection below automatically once the Town posts the document: the site checks the Town’s Financial Reports
             page for it every 15 minutes from September 24 through October 6 and parses it as soon as it appears. Until then
             it shows the projection, and the record of how far past Tentatives moved.
           </>
@@ -287,7 +287,7 @@ export default function Tentative2027Page() {
         <h3 style={{ marginTop: 0, color: 'var(--rbl-title)' }}>The {YEAR} calendar</h3>
         <ul style={{ margin: 0, paddingLeft: 18, color: 'var(--rbl-text-body)', fontSize: 14, lineHeight: 1.7 }}>
           {CALENDAR.map(([d, what, law]) => (
-            <li key={d}><strong>{d}</strong> — {what}{law && <span style={{ color: 'var(--rbl-text-muted)' }}> ({law})</span>}</li>
+            <li key={d}><strong>{d}</strong>: {what}{law && <span style={{ color: 'var(--rbl-text-muted)' }}> ({law})</span>}</li>
           ))}
         </ul>
         <p style={{ color: 'var(--rbl-text-muted)', fontSize: 13, marginBottom: 0 }}>
@@ -479,7 +479,7 @@ function InflationAndReserves({ h }: { h: Headline }) {
       <p style={body}>U.S. CPI-U was 334.980 and the regional index was 362.328 (1982–84 = 100). The U.S. monthly increase was 0.4%, seasonally adjusted. Index levels are not inflation percentages or a comparison of living costs between places. Below-inflation levy growth alone does not establish that a budget is prudent: payroll, benefits, debt and service needs must be examined separately.</p>
       <p style={body}>Sources: <a href="https://www.bls.gov/news.release/archives/cpi_09112026.htm">BLS national August release</a> and <a href="https://www.bls.gov/regions/northeast/news-release/2026/consumerpriceindex_newyork_20260911.htm">BLS New York metro August release</a>, both September 11, 2026.</p>
 
-      <h3 style={{ color: 'var(--rbl-title)' }}>What the reserve figures actually measure</h3>
+      <h3 style={{ color: 'var(--rbl-title)' }}>What the reserve figures measure</h3>
       <p style={body}>At December 31, 2025, the audited General Fund balance was {usd(audit.total)}: assigned balance was {usd(assigned)} and unassigned balance was {usd(unassigned)}. Together, {usd(assigned + unassigned)} equals {((assigned + unassigned) / uses * 100).toFixed(1)}% of audited 2025 expenditures and transfers out ({usd(uses)}). Unassigned alone equals {(unassigned / uses * 100).toFixed(1)}%. This denominator includes transfers; it is not an exact measure of regular operating expenditures.</p>
       <p style={body}>The unaudited Annual Financial Report reported $29,671,084 unassigned, compared with the audit’s {usd(unassigned)}. This analysis uses the audited figures, consistent with the site’s <a href={`${base}/annual-report/`}>Annual Report comparison</a>.</p>
       <p style={body}>These are historical accounting balances, not a current cash surplus available for 2027. Assigned funds include {usd(audit.assigned.subsequentYearsBudget)} already appropriated for 2026. The Town must reconcile 2026 results, existing appropriations, commitments and cash-flow needs before identifying any additional amount available.</p>

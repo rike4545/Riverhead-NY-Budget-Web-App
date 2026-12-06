@@ -30,7 +30,7 @@ const KIND: Record<Milestone['kind'], { label: string; color: string; bg: string
 }
 
 export const metadata = {
-  title: 'Town Square — what the Town is building, and what it is spending',
+  title: 'Town Square: what the Town is building, and what it is spending',
   description:
     "Riverhead's Town Square project in one place: what the land cost and what the Town sells it back for; the lease whose rent is the Town's own debt service; the pending IDA tax abatement; the construction schedule to 2030; and what the draws do to the General Fund balance.",
 }
@@ -44,18 +44,18 @@ export default function TownSquarePage() {
   return (
     <PageShell
       title="Town Square"
-      subtitle={`The Town's largest downtown project, gathered in one place — what is being built, how the land was assembled, and what the ${usd(acquisition.offer)} taking of 111 East Main Street and the note paydown do to the General Fund balance.`}
+      subtitle={`The Town's largest downtown project, gathered in one place: what is being built, how the land was assembled, and what the ${usd(acquisition.offer)} taking of 111 East Main Street and the note paydown do to the General Fund balance.`}
     >
       <PlainCallout
         tips={[
-          { label: 'Eminent domain', text: 'a government taking private property for public use, which it may do — but it must pay fair value, and the owner can argue in court about what fair is.' },
+          { label: 'Eminent domain', text: 'a government taking private property for public use, which it may do, but it must pay fair value, and the owner can argue in court about what fair is.' },
           { label: 'Vesting order', text: 'the court order that transfers title. Once it and the acquisition map are filed with the county clerk, the land is the Town’s.' },
-          { label: 'Fund balance', text: 'accumulated surplus from past years. Spending it is not borrowing — no interest, no repayment — but it is finite, and it is the cushion the reserve policy exists to protect.' },
+          { label: 'Fund balance', text: 'accumulated surplus from past years. Spending it is not borrowing (no interest, no repayment) but it is finite, and it is the cushion the reserve policy exists to protect.' },
         ]}
       >
         On <strong>September 1, 2026</strong> the Town Board voted unanimously to offer{' '}
-        <strong>{usd(acquisition.offer)}</strong> for 111 East Main Street — the building intended for the Long
-        Island Science Center — and to pay for it <strong>out of the General Fund balance</strong>. That follows a
+        <strong>{usd(acquisition.offer)}</strong> for 111 East Main Street: the building intended for the Long
+        Island Science Center, and to pay for it <strong>out of the General Fund balance</strong>. That follows a
         court vesting order on August 26 and an August 4 vote paying down the project&apos;s note from fund balance
         until the hotel-site sale closes.
         Two draws on accumulated surplus for one project, which is why they are shown together below.
@@ -117,7 +117,7 @@ export default function TownSquarePage() {
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(215px,1fr))', gap: 12, marginBottom: 12 }}>
           <Ledger tone="info" label="Grants" amount={usd(publicMoney.total)} note="Federal, state and county awards. Seven of them, itemised below." />
           <Ledger tone="violet" label="Private development" amount={usd(developmentBudget.total)} note={`The vertical build, financed by ${developmentBudget.developer}.`} />
-          <Ledger tone="warn" label="Town land assembly" amount={usd(landAssembly.knownTotal)} note="Every parcel the Town bought or took. Part borrowed, part from surplus — itemised below." />
+          <Ledger tone="warn" label="Town land assembly" amount={usd(landAssembly.knownTotal)} note="Every parcel the Town bought or took. Part borrowed, part from surplus: itemised below." />
         </div>
 
         <p style={{ color: 'var(--rbl-text-muted)', fontSize: 12.8, lineHeight: 1.6, margin: '0 0 14px' }}>{threeLedgers.note}</p>
@@ -172,7 +172,7 @@ export default function TownSquarePage() {
         <h2 style={{ marginTop: 0, marginBottom: 4, color: 'var(--rbl-title)', fontSize: 22 }}>What the land cost the Town</h2>
         <p style={{ color: 'var(--rbl-text-body)', fontSize: 14.6, lineHeight: 1.6, marginTop: 0 }}>
           The price of assembling the site, whatever it was financed with. This is a different question from the fund
-          balance below — the 2021 purchases were paid for with borrowing, the 2026 taking comes out of surplus, and
+          balance below: the 2021 purchases were paid for with borrowing, the 2026 taking comes out of surplus, and
           adding a purchase to the note that financed it would count the same money twice.
         </p>
         <div style={{ color: 'var(--rbl-text-muted)', fontSize: 12.6, marginBottom: 8 }}>
@@ -444,7 +444,7 @@ export default function TownSquarePage() {
         <dl style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(240px,100%),1fr))', gap: 12, margin: '0 0 12px' }}>
           <Field term="Owner" value={acquisition.owner} />
           <Field term="Mortgage holders" value={acquisition.mortgageHolders} />
-          <Field term="Town's offer" value={`${usd(acquisition.offer)} — ${acquisition.basis}`} />
+          <Field term="Town's offer" value={`${usd(acquisition.offer)}: ${acquisition.basis}`} />
         </dl>
         <div style={{ background: 'var(--rbl-warn-bg)', border: '1px solid var(--rbl-warn-border)', borderRadius: 10, padding: '12px 14px', marginBottom: 10 }}>
           <strong style={{ color: 'var(--rbl-warn-strong)' }}>{usd(acquisition.offer)} is a floor, not a ceiling:</strong>{' '}
@@ -506,7 +506,7 @@ export default function TownSquarePage() {
         <h2 style={{ marginTop: 0, marginBottom: 8, color: 'var(--rbl-title)', fontSize: 20 }}>{parkingDistrict.headline}</h2>
         <Collapse summary={`Show the parking terms, the arithmetic raised, and the Board's answer`}>
           <dl style={{ display: 'grid', gap: 9, margin: 0 }}>
-            <Field term="What the agreement actually provides" value={parkingDistrict.whatTheAgreementSays} />
+            <Field term="What the agreement provides" value={parkingDistrict.whatTheAgreementSays} />
             <Field term="Why it is a fiscal question" value={parkingDistrict.detail} />
             <Field term="The arithmetic raised" value={parkingDistrict.arithmetic} />
             <Field term="What the Board said" value={parkingDistrict.answer} />
@@ -598,7 +598,7 @@ export default function TownSquarePage() {
           ))}
         </ul>
         <p style={{ color: 'var(--rbl-text-muted)', fontSize: 13, lineHeight: 1.55, marginTop: 12, marginBottom: 0 }}>
-          These are answerable — at a Town Board meeting, or by a records request. The rules for speaking are on the{' '}
+          These are answerable, at a Town Board meeting, or by a records request. The rules for speaking are on the{' '}
           <a href={`${base}/meetings/`} style={{ color: 'var(--rbl-link)', fontWeight: 700 }}>Town Board Votes</a> page,
           and the note itself is itemised on{' '}
           <a href={`${base}/capital-debt/`} style={{ color: 'var(--rbl-link)', fontWeight: 700 }}>Capital &amp; Debt</a>.
@@ -683,7 +683,7 @@ const PARTS = [
 
 function KeyNumbers() {
   const rows = [
-    { v: usd(publicMoney.total), l: 'Grants awarded', s: 'Federal, state and county — the largest pot by far' },
+    { v: usd(publicMoney.total), l: 'Grants awarded', s: 'Federal, state and county: the largest pot by far' },
     { v: usd(developmentBudget.total), l: 'Private development', s: 'The hotel, financed by the developer' },
     { v: usd(landAssembly.knownTotal), l: 'Land the Town bought', s: 'Six parcels and interests since 2020' },
     { v: usd(landSale.netIfAll), l: 'Net back from the sale', s: 'After documented credits, before construction-management credits' },

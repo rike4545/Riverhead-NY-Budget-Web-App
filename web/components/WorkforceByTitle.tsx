@@ -135,17 +135,17 @@ export default function WorkforceByTitle() {
           &ldquo;2026 authorized rate&rdquo; line is what the Town Board&apos;s January 2026 salary resolutions
           actually print for that title, available for {data.titles.filter((t) => t.wage2026).length} of the titles.
           Those rosters have an ANNUAL SALARY column and an HOURLY column, but the Town fills the hourly one in only
-          for part-time and per-hour staff — and for the Water District, the one department that publishes both. For
+          for part-time and per-hour staff, and for the Water District, the one department that publishes both. For
           every other full-time title, <strong>no hourly rate is published</strong>, so the grey <strong>≈</strong>{' '}
           line brackets it instead: the annual over <strong>2,088</strong> hours (a 40-hour week) at the low end and
           over <strong>1,827</strong> hours (a 35-hour week) at the high end. Those are the two regular workweeks in
           the CSEA agreement, on Riverhead&apos;s 261-workday year; all 16 of the Water District&apos;s published
           hourly rates land on exactly one or the other. (The Town pays biweekly, but the rate is struck on that
-          261-day year, not on 26 × 80 hours — the published rates match 2,088 and miss 2,080.) Police Officers and
+          261-day year, not on 26 × 80 hours: the published rates match 2,088 and miss 2,080.) Police Officers and
           Detectives are bracketed on their own contract instead: the PBA agreement sets an eight-hour tour with a
           duty chart of 238 work days a year, or 260 during an officer&apos;s first 30 months. The rosters
-          don&apos;t say which schedule each title is on, which is why the figure is a range and not a single number
-          — and why it is arithmetic by this site, not a rate the Board voted on. No hourly figure at all is shown
+          don&apos;t say which schedule each title is on, which is why the figure is a range and not a single number,
+          and why it is arithmetic by this site, not a rate the Board voted on. No hourly figure at all is shown
           for elected officials, board members (paid a stipend, not a wage), or sergeants and above, who are a
           separate Superior Officers unit whose duty chart we don&apos;t hold. Source:{' '}
           <a href={data.source.url} target="_blank" rel="noreferrer" style={{ color: 'var(--rbl-link)', fontWeight: 600 }}>{data.source.title}</a>
@@ -174,7 +174,7 @@ function WageLine({ w }: { w: Wage }) {
       {!authorized && w.hrDerivedMin != null && w.hrDerivedMax != null && (
         <div style={{ fontWeight: 400, color: 'var(--rbl-text-muted)', fontSize: 12, marginTop: 2 }}>
           ≈ ${w.hrDerivedMin.toFixed(4)}/hr on {w.hrLowLabel} to ${w.hrDerivedMax.toFixed(4)}/hr on{' '}
-          {w.hrHighLabel} — computed by this site, not a published rate
+          {w.hrHighLabel}: computed by this site, not a published rate
         </div>
       )}
     </>

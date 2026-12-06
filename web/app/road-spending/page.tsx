@@ -9,7 +9,7 @@ const card = { background: 'var(--rbl-surface)', border: '1px solid var(--rbl-bo
 const usd = (n: number) => new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(n)
 
 export const metadata = {
-  title: 'Road spending per mile — Riverhead vs. the Suffolk towns',
+  title: 'Road spending per mile: Riverhead vs. the Suffolk towns',
   description:
     'What Riverhead spends maintaining each mile of its own roads, compared with every other town in Suffolk County, using the State Comptroller’s filings and NYSDOT road mileage.',
 }
@@ -23,7 +23,7 @@ export default function RoadSpendingPage() {
       <PlainCallout title="Why per mile">
         Brookhaven maintains <strong>1,800 miles</strong> of road and Riverhead maintains <strong>208</strong>, so
         comparing total highway budgets tells you nothing except which town is bigger. Dividing by the miles each town
-        actually maintains puts them on the same footing. Only roads the <em>town</em> maintains are counted — state and
+        actually maintains puts them on the same footing. Only roads the <em>town</em> maintains are counted: state and
         county roads running through a town are somebody else’s bill.
       </PlainCallout>
 
@@ -101,7 +101,7 @@ export default function RoadSpendingPage() {
       <section style={{ ...card, marginTop: 16, background: 'var(--rbl-teal-bg)' }}>
         <h2 style={{ margin: '0 0 8px', color: 'var(--rbl-teal)', fontSize: 19 }}>What this does and doesn’t tell you</h2>
         <p style={{ color: 'var(--rbl-teal-strong)', fontSize: 15, lineHeight: 1.7, margin: 0 }}>
-          Spending less per mile than your neighbours is not a result — it is a question. It can mean a lean, efficient
+          Spending less per mile than your neighbours is not a result: it is a question. It can mean a lean, efficient
           operation, or it can mean roads are being allowed to degrade and the bill is being handed to a later budget.
           Nothing in these two datasets can distinguish those, because neither measures the condition of the pavement.
           The Town does not publish a pavement-condition rating, and until it does, a number like{' '}
@@ -134,7 +134,7 @@ function SourceLine({ label, s }: { label: string; s: { source: string; detail: 
     <div style={{ color: 'var(--rbl-text-muted)', fontSize: 13, lineHeight: 1.6 }}>
       <strong style={{ color: 'var(--rbl-title)' }}>{label}:</strong>{' '}
       <a href={s.url} target="_blank" rel="noreferrer" style={{ color: 'var(--rbl-accent)', fontWeight: 700 }}>{s.source}</a>
-      {' — '}{s.detail}
+      {': '}{s.detail}
     </div>
   )
 }

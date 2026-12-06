@@ -57,7 +57,7 @@ const tools = [
 ]
 
 export const metadata = {
-  title: 'Start Here — town budgets in plain English',
+  title: 'Start Here: town budgets in plain English',
   description:
     'New to municipal budgets? A plain-English guide to every tool on Riverhead Budget Live, a 30-second budget primer, and a glossary of budget terms.',
 }
@@ -137,8 +137,8 @@ export default function GuidePage() {
         Statutory detail and deadlines above come from the State Comptroller&apos;s{' '}
         <a href={OSC_TOWN_GUIDE.url} target="_blank" rel="noreferrer" style={{ color: 'var(--rbl-accent)', fontWeight: 700 }}>
           {OSC_TOWN_GUIDE.label} ↗
-        </a>. Riverhead is a town of the <strong>second class</strong> — Town Law §10 places every Suffolk County
-        town in that class regardless of population — so the deadlines shown are the general ones, not the later
+        </a>. Riverhead is a town of the <strong>second class</strong>: Town Law §10 places every Suffolk County
+        town in that class regardless of population, so the deadlines shown are the general ones, not the later
         dates that apply only to Westchester and Monroe County towns.
       </p>
     </PageShell>

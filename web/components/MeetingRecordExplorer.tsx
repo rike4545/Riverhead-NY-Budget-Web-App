@@ -118,7 +118,7 @@ export default function MeetingRecordExplorer() {
   }
 
   if (!meeting && !error) return <LoadingCard label="Loading the Town Board record…" />
-  if (error || !meeting) return <LoadingCard label="Could not load this meeting record — check your connection and reload." />
+  if (error || !meeting) return <LoadingCard label="Could not load this meeting record: check your connection and reload." />
 
   if (meeting.preliminary) {
     const docket = meeting.docket ?? []
@@ -249,7 +249,7 @@ export default function MeetingRecordExplorer() {
       </details>
 
       <p style={{ color: 'var(--rbl-text-muted)', fontSize: 12.5, lineHeight: 1.5, margin: 0 }}>
-        Vote source: {meetingsIndex.source.title} — {meeting.date}. Fiscal-impact labels reproduce the Town&apos;s filed Yes/No treatment and pair it with this project&apos;s independently calculated read; dollar amounts are shown only where they can be tied unambiguously to a resolution. Separately published adopted-resolution documents are marked only when the exact resolution number is found in the current CivicClerk source.
+        Vote source: {meetingsIndex.source.title}: {meeting.date}. Fiscal-impact labels reproduce the Town&apos;s filed Yes/No treatment and pair it with this project&apos;s independently calculated read; dollar amounts are shown only where they can be tied unambiguously to a resolution. Separately published adopted-resolution documents are marked only when the exact resolution number is found in the current CivicClerk source.
       </p>
     </div>
   )
@@ -273,7 +273,7 @@ function MeetingPicker({ slug, changeMeeting, nowKey }: { slug: string; changeMe
     <select id="decision-meeting" value={slug} onChange={(e) => changeMeeting(e.target.value)} style={{ flex: '1 1 320px', minWidth: 0, padding: '10px 12px', border: '1px solid var(--rbl-border-strong)', borderRadius: 9, fontWeight: 700, color: 'var(--rbl-title)', background: 'var(--rbl-surface)' }}>
       {meetingsIndex.meetings.map((m) => (
         <option key={m.slug} value={m.slug}>
-          {m.date} — {m.preliminary
+          {m.date}: {m.preliminary
             ? voteDetailOmitted(m.slug, nowKey)
               ? `${m.docketCount ?? 0} resolutions · vote details omitted from minutes`
               : `${m.docketCount ?? 0} docket items · vote record not yet available`

@@ -8,7 +8,7 @@ const usd0 = (n: number) => new Intl.NumberFormat('en-US', { style: 'currency', 
 const bn = (n: number) => `$${(n / 1e9).toFixed(2)}B`
 
 export const metadata = {
-  title: 'Community & tax base — population, valuation, largest taxpayers',
+  title: 'Community & tax base: population, valuation, largest taxpayers',
   description:
     "Riverhead's population, the assessed and market value of its tax base, its largest commercial taxpayers, and the assessment stresses (grievance lawsuits, the Friar's Head error) that shift the burden between properties.",
 }
@@ -18,13 +18,13 @@ export default function CommunityPage() {
   return (
     <PageShell
       title="Community & tax base"
-      subtitle="Who and what the Town taxes: population sets the scale of demand for services, and the tax base — the assessed value of all taxable property — is what the levy is spread across."
+      subtitle="Who and what the Town taxes: population sets the scale of demand for services, and the tax base, the assessed value of all taxable property, is what the levy is spread across."
     >
       <PlainCallout
         tips={[
-          { label: 'Population', text: 'roughly 36,000 residents — the number of people the Town’s services and budget must cover.' },
+          { label: 'Population', text: 'roughly 36,000 residents: the number of people the Town’s services and budget must cover.' },
           { label: 'Tax base', text: 'the total value of taxable property. A few big commercial parcels carry an outsized share.' },
-          { label: 'Why it matters', text: 'when a large taxpayer wins an assessment reduction, the same levy is re-spread onto everyone else — so the tax base’s health is a resident’s concern.' },
+          { label: 'Why it matters', text: 'when a large taxpayer wins an assessment reduction, the same levy is re-spread onto everyone else, so the tax base’s health is a resident’s concern.' },
         ]}
       >
         {d.intro}
@@ -33,7 +33,7 @@ export default function CommunityPage() {
       <section style={{ ...card, display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(180px,1fr))', gap: 12, marginBottom: 16 }}>
         <Stat label={`Population (${riverheadPopulation.asOf} estimate)`} value={riverheadPopulation.estimate.toLocaleString()} sub={`${d.population.census2020.toLocaleString()} in the 2020 Census`} />
         <Stat label="Employer businesses" value={d.businesses.totalEmployerFirms.toLocaleString()} sub={`${d.businesses.totalEmployerFirmsYear} (Census County Business Patterns)`} />
-        <Stat label="Tax base — full (market) value" value={bn(d.taxBase.impliedFullValuation)} sub="implied from debt limit" accent />
+        <Stat label="Tax base: full (market) value" value={bn(d.taxBase.impliedFullValuation)} sub="implied from debt limit" accent />
         <Stat label="Debt limit (7% of value)" value={usd0(d.taxBase.debtLimit)} sub={`${d.taxBase.debtLimitExhaustedPct}% used`} />
         <Stat label="Credit rating" value="Aa2" sub="Moody’s" />
       </section>
@@ -44,7 +44,7 @@ export default function CommunityPage() {
           <li>{d.taxBase.impliedFullValuationNote}</li>
           <li>{d.taxBase.assessmentRatioNote}</li>
           <li>{d.taxBase.assessedChange2023} {d.taxBase.townWideRateChange2023}</li>
-          <li>The Town’s outstanding general-obligation debt uses only <strong>{d.taxBase.debtLimitExhaustedPct}%</strong> of its legal debt limit (about {usd0(d.taxBase.outstandingGoDebtApprox)} of a {usd0(d.taxBase.debtLimit)} ceiling) — it carries a Moody’s {d.taxBase.moodyRating.replace(' (Moody’s Investors Service)', '')} rating.</li>
+          <li>The Town’s outstanding general-obligation debt uses only <strong>{d.taxBase.debtLimitExhaustedPct}%</strong> of its legal debt limit (about {usd0(d.taxBase.outstandingGoDebtApprox)} of a {usd0(d.taxBase.debtLimit)} ceiling): it carries a Moody’s {d.taxBase.moodyRating.replace(' (Moody’s Investors Service)', '')} rating.</li>
           <li>{d.taxBase.transferTax}</li>
         </ul>
       </section>
@@ -92,7 +92,7 @@ export default function CommunityPage() {
       </section>
 
       <p style={{ color: 'var(--rbl-text-muted)', fontSize: 13, lineHeight: 1.5 }}>
-        Sources: {d.sources.join(' · ')} Independent public-information project — figures are compiled from public
+        Sources: {d.sources.join(' · ')} Independent public-information project: figures are compiled from public
         records and reporting; the largest-taxpayers list is illustrative of major ratables, not an official ranked
         assessment schedule. Verify against the Town Assessor before relying on them.
       </p>

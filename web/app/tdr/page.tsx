@@ -18,7 +18,7 @@ const longDate = (iso: string) => new Date(`${iso}T12:00:00`).toLocaleDateString
 const cite = (key: string, where: string) => <>{' '}(<a href={src(key).url} style={link}>{src(key).title}</a>, {where})</>
 
 export const metadata = {
-  title: 'Transfer of development rights — how Riverhead trades farmland for building room',
+  title: 'Transfer of development rights: how Riverhead trades farmland for building room',
   description: 'How Riverhead’s TDR program works: which land can sell credits, where they can be used, what a credit costs, and how the Walmart expansion on Route 58 uses them.',
 }
 

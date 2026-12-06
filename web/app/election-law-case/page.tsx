@@ -7,9 +7,9 @@ const usd = (n: number) => new Intl.NumberFormat('en-US', { style: 'currency', c
 const usd2 = (n: number) => new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 2 }).format(n)
 
 export const metadata = {
-  title: 'The even-year election law case — what Riverhead spent',
+  title: 'The even-year election law case: what Riverhead spent',
   description:
-    "What the Town of Riverhead paid outside counsel — including hotel and banquet tabs — to fight New York's even-year election law before withdrawing, and how a federal judge dismissed the taxpayer-funded challenge.",
+    "What the Town of Riverhead paid outside counsel, including hotel and banquet tabs, to fight New York's even-year election law before withdrawing, and how a federal judge dismissed the taxpayer-funded challenge.",
 }
 
 export default function ElectionLawCasePage() {
@@ -17,10 +17,10 @@ export default function ElectionLawCasePage() {
   return (
     <PageShell title={c.title} subtitle={c.subtitle}>
       <PlainCallout title="The number on the record">
-        Riverhead paid <strong>{usd2(c.paidDisclosed)}</strong> to outside counsel {c.paidPeriod} — its{' '}
+        Riverhead paid <strong>{usd2(c.paidDisclosed)}</strong> to outside counsel {c.paidPeriod}: its{' '}
         one-<strong>{c.jointEntities}th</strong> share of the <strong>{usd(c.jointTotal)}</strong> billed to a joint
         retainer of {c.jointEntities} Long Island governments (Brewer&apos;s blended rate: {usd(c.blendedRate)}/hour).
-        That is the <em>disclosed</em> amount through 2025; the Town&apos;s full cost has not been released — and on{' '}
+        That is the <em>disclosed</em> amount through 2025; the Town&apos;s full cost has not been released, and on{' '}
         {c.outcome.date} the challenge was <strong>dismissed</strong>.
       </PlainCallout>
 

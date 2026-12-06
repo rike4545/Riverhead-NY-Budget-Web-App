@@ -48,7 +48,7 @@ export const rights: RightsSection[] = [
     lede: 'Public areas and private areas are treated differently, and the difference is a judge’s signature.',
     points: [
       'Agents may enter the public areas of a workplace without a warrant.',
-      'They cannot lawfully enter private areas — break rooms, storage areas, anywhere the public cannot go — without a judicial warrant signed by a judge or magistrate, or the employer’s permission.',
+      'They cannot lawfully enter private areas (break rooms, storage areas, anywhere the public cannot go) without a judicial warrant signed by a judge or magistrate, or the employer’s permission.',
       'You have the right to remain silent.',
       'You have the right to refuse a search of your pockets or belongings. Say it out loud: "I do not consent to the search."',
       'You have the right to speak to an attorney before signing anything or answering questions.',
@@ -61,7 +61,7 @@ export const rights: RightsSection[] = [
     lede: 'The safest thing and the strongest thing are the same thing: stay calm, and say that you are staying silent.',
     points: [
       'Stay calm. Do not run, argue, or obstruct. Keep your hands where they can be seen.',
-      'You have the right to remain silent — and if you intend to use it, say so out loud.',
+      'You have the right to remain silent, and if you intend to use it, say so out loud.',
       'You do not have to answer questions about where you were born, whether you are a U.S. citizen, or how you entered the country.',
       'In a car, both the driver and the passengers have the right to remain silent.',
       'A passenger may ask whether they are free to leave. If the officer says yes, you can calmly leave.',
@@ -72,7 +72,7 @@ export const rights: RightsSection[] = [
 export const warrantNote = {
   title: 'The word "warrant" is doing a lot of work',
   body:
-    'A judicial warrant is signed by a judge or magistrate and names the person or the place to be searched. That is the document that can require a door to be opened. An administrative form issued by the immigration agency itself is not the same thing and does not carry the same authority. You are entitled to read it before deciding anything — through a window, or slid under the door.',
+    'A judicial warrant is signed by a judge or magistrate and names the person or the place to be searched. That is the document that can require a door to be opened. An administrative form issued by the immigration agency itself is not the same thing and does not carry the same authority. You are entitled to read it before deciding anything: through a window, or slid under the door.',
 }
 
 export type StateMeasure = { title: string; detail: string }
@@ -101,12 +101,12 @@ export const stateLaw = {
     {
       title: 'Public employees and schools are off limits',
       detail:
-        'State and local civilian agencies and public school resources — including employee time — may not be used for civil immigration enforcement. Officials may not question or investigate someone solely on civil immigration grounds absent a federal judicial warrant, disclose identifying information to immigration authorities, give access to non-public areas, or use immigration officers as interpreters. A student may not be released or transferred into immigration custody even if a parent has been detained, absent a judicial warrant or court order.',
+        'State and local civilian agencies and public school resources, including employee time, may not be used for civil immigration enforcement. Officials may not question or investigate someone solely on civil immigration grounds absent a federal judicial warrant, disclose identifying information to immigration authorities, give access to non-public areas, or use immigration officers as interpreters. A student may not be released or transferred into immigration custody even if a parent has been detained, absent a judicial warrant or court order.',
     },
     {
       title: 'Sensitive locations stay closed without a judicial warrant',
       detail:
-        'Civilian state, local and school employees may not admit immigration authorities to any non-public area of a state or municipally owned or operated facility without a judicial warrant — housing, parks, childcare, preschools, hospitals, schools, dorms, health care facilities, community centers, libraries and shelters. Polling places are covered too, and privately operated hospitals, daycares, schools, housing and houses of worship are empowered to do the same.',
+        'Civilian state, local and school employees may not admit immigration authorities to any non-public area of a state or municipally owned or operated facility without a judicial warrant: housing, parks, childcare, preschools, hospitals, schools, dorms, health care facilities, community centers, libraries and shelters. Polling places are covered too, and privately operated hospitals, daycares, schools, housing and houses of worship are empowered to do the same.',
     },
     {
       title: 'Every student keeps the right to a free public education',
@@ -128,7 +128,7 @@ export type HelpResource = {
 // Every number here was read from the organization's own website.
 export const help: HelpResource[] = [
   {
-    name: 'New Americans Hotline — New York State Office for New Americans',
+    name: 'New Americans Hotline: New York State Office for New Americans',
     phone: '1-800-566-7636',
     hours: '8:00 AM – 8:00 PM Monday to Friday; 9:00 AM – 5:00 PM Saturday and Sunday',
     detail:
@@ -137,7 +137,7 @@ export const help: HelpResource[] = [
     scope: 'Statewide',
   },
   {
-    name: 'CARECEN — Central American Resource Center, Suffolk office',
+    name: 'CARECEN: Central American Resource Center, Suffolk office',
     phone: '(631) 273-8721',
     detail:
       'Runs the Office for New Americans’ Suffolk Opportunity Center. Free naturalization help, and legal representation in asylum, VAWA, U-visa, family petition, work permit and DACA matters.',
@@ -167,7 +167,7 @@ export const disclaimer =
 
 export const sources = [
   {
-    title: 'New York City Comptroller — Your Rights when Interacting with Immigration and Customs Enforcement (ICE)',
+    title: 'New York City Comptroller: Your Rights when Interacting with Immigration and Customs Enforcement (ICE)',
     url: 'https://comptroller.nyc.gov/services/for-the-public/immigrant-workers-resource-guide/know-your-rights/your-rights-when-interacting-with-immigration-and-customs-enforcement-ice/',
     covers: 'The rights described above, at home, at work, and in public.',
   },
@@ -208,26 +208,26 @@ export const regionalResponses: TownResponse[] = [
   {
     town: 'Southold',
     status: 'adopted',
-    headline: 'Adopted a written police response protocol — as a resolution, not a local law',
+    headline: 'Adopted a written police response protocol, as a resolution, not a local law',
     asOf: 'August 25, 2026',
     detail:
-      'After months of debate that began with federal enforcement in Greenport, the Town Board settled on a resolution memorialising a procedure written by Police Chief Steven Grattan. It chose a resolution over a local law after the town attorney questioned whether parts of a law would be enforceable, and after board members argued over how far a town may direct its own police chief — the final text says the Board “acknowledges” the procedure rather than adopts or directs it.',
+      'After months of debate that began with federal enforcement in Greenport, the Town Board settled on a resolution memorialising a procedure written by Police Chief Steven Grattan. It chose a resolution over a local law after the town attorney questioned whether parts of a law would be enforceable, and after board members argued over how far a town may direct its own police chief: the final text says the Board “acknowledges” the procedure rather than adopts or directs it.',
     what: [
-      'When police learn an outside agency is operating in town — by advance notice, a 911 call, or an officer on patrol — an officer is dispatched to verify it is actually happening.',
-      'Once verified, Southold officers provide a “peacekeeping and calming presence,” activate body-worn cameras, and try to de-escalate confrontations involving bystanders — while not positioning themselves so as to impede the federal operation.',
+      'When police learn an outside agency is operating in town (by advance notice, a 911 call, or an officer on patrol) an officer is dispatched to verify it is actually happening.',
+      'Once verified, Southold officers provide a “peacekeeping and calming presence,” activate body-worn cameras, and try to de-escalate confrontations involving bystanders, while not positioning themselves so as to impede the federal operation.',
       'An earlier draft said officers would “neither obstruct nor assist.” The chief objected that this could stop his officers intervening if someone were attacked, so the final language preserves their duty to “act as required by law.”',
-      'A notification chain runs from the chief to the supervisor, then to Town Board members, the Greenport mayor, and administrators of affected schools, hospitals and clinics — for “situational awareness and preparedness only.”',
+      'A notification chain runs from the chief to the supervisor, then to Town Board members, the Greenport mayor, and administrators of affected schools, hospitals and clinics, for “situational awareness and preparedness only.”',
       'The chief issues a “timely public statement” of non-sensitive information afterwards, which may wait until an operation has ended if releasing it sooner would compromise safety.',
-      'All sworn officers receive ongoing de-escalation training, and the Town Board, sitting as the Board of Police Commissioners, reviews the town’s own response afterwards — explicitly not whether the federal agency was justified.',
+      'All sworn officers receive ongoing de-escalation training, and the Town Board, sitting as the Board of Police Commissioners, reviews the town’s own response afterwards: explicitly not whether the federal agency was justified.',
       'Supervisor Al Krupski said the town is not going in the direction of the OLA model local law. Councilman Brian Mealy put the reasoning plainly at the work session: “We have to do it the Southold way. We can’t do it the same way as East Hampton Village.”',
     ],
     sources: [
       {
-        title: 'North Fork Sun — Southold finalizes police response protocol for future immigration enforcement actions (August 25, 2026)',
+        title: 'North Fork Sun: Southold finalizes police response protocol for future immigration enforcement actions (August 25, 2026)',
         url: 'https://northforksun.com/southold-finalizes-police-response-protocol-for-future-immigration-enforcement-actions/',
       },
       {
-        title: 'The Suffolk Times — Southold Town Board passes communication resolution regarding ICE and outside agency activities (August 26, 2026)',
+        title: 'The Suffolk Times: Southold Town Board passes communication resolution regarding ICE and outside agency activities (August 26, 2026)',
         url: 'https://suffolktimes.timesreview.com/2026/08/southold-town-board-agrees-on-communication-resolution-regarding-ice-and-outside-agency-activities/',
       },
     ],
@@ -247,15 +247,15 @@ export const regionalResponses: TownResponse[] = [
     ],
     sources: [
       {
-        title: 'RiverheadLOCAL — Southampton residents call on town to oppose ICE raids (November 13, 2025)',
+        title: 'RiverheadLOCAL: Southampton residents call on town to oppose ICE raids (November 13, 2025)',
         url: 'https://riverheadlocal.com/2025/11/13/residents-press-southampton-town-board-to-oppose-ice-operations-in-local-communities/',
       },
       {
-        title: '27east — East End municipalities continue to discuss OLA ICE accountability law',
+        title: '27east: East End municipalities continue to discuss OLA ICE accountability law',
         url: 'https://www.27east.com/southampton-press/news/government-news/article_5b925546-fc34-4a24-95d6-4a85bbc5ff31.html',
       },
       {
-        title: 'OLA of Eastern Long Island — East End municipalities continue to discuss the OLA ICE accountability law',
+        title: 'OLA of Eastern Long Island: East End municipalities continue to discuss the OLA ICE accountability law',
         url: 'https://www.olaofeasternlongisland.org/post/east-end-municipalities-continue-to-discuss-ola-ice-accountability-law',
       },
     ],
@@ -266,7 +266,7 @@ export const regionalResponses: TownResponse[] = [
     headline: 'No resolution on immigration enforcement appears in the Town Board record',
     asOf: 'Across 53 meetings on record, January 2025 through November 5, 2026',
     detail:
-      'This site parses every Riverhead Town Board resolution it can obtain. Searching all of them for immigration enforcement — ICE, federal agents, a public-safety-and-accountability law, 287(g) — returns nothing. Southold spent months of work sessions on the question and voted. Southampton’s supervisor answered it at a public meeting. Riverhead’s Board has not taken it up in any resolution we can find, although residents raised immigration enforcement in public comment and letters to the Board at six meetings from August 4 through October 20, 2026.',
+      'This site parses every Riverhead Town Board resolution it can obtain. Searching all of them for immigration enforcement (ICE, federal agents, a public-safety-and-accountability law, 287(g)) returns nothing. Southold spent months of work sessions on the question and voted. Southampton’s supervisor answered it at a public meeting. Riverhead’s Board has not taken it up in any resolution we can find, although residents raised immigration enforcement in public comment and letters to the Board at six meetings from August 4 through October 20, 2026.',
     what: [
       'This describes the resolution record, not the whole of Town policy. A police department can operate under a general order that never reaches a Town Board vote, and this site cannot see those.',
       'The state law described above applies in Riverhead regardless. It is state legislation and does not depend on the Town adopting anything.',
@@ -274,7 +274,7 @@ export const regionalResponses: TownResponse[] = [
     ],
     sources: [
       {
-        title: 'Riverhead Budget Live — Town Board Votes, the resolution record searched for this',
+        title: 'Riverhead Budget Live: Town Board Votes, the resolution record searched for this',
         url: 'https://rike4545.github.io/Riverhead-NY-Budget-Web-App/meetings/',
       },
     ],
@@ -284,11 +284,11 @@ export const regionalResponses: TownResponse[] = [
 // The model law behind most of this, and the county next door deciding what to do.
 export const regionalContext = {
   modelLaw:
-    'Most of the East End activity traces to one draft. OLA of Eastern Long Island — Organización Latino Americana — circulated a Public Safety and Accountability Local Law in February 2026, written by former State Assemblyman Fred Thiele, and invited every municipality with its own police department to adapt it. East Hampton Village went furthest, adding a rule blocking federal access to its license-plate-reader data. Southold ended up with a resolution instead. Southampton has not adopted a version.',
+    'Most of the East End activity traces to one draft. OLA of Eastern Long Island, Organización Latino Americana, circulated a Public Safety and Accountability Local Law in February 2026, written by former State Assemblyman Fred Thiele, and invited every municipality with its own police department to adapt it. East Hampton Village went furthest, adding a rule blocking federal access to its license-plate-reader data. Southold ended up with a resolution instead. Southampton has not adopted a version.',
   nassau:
     'The same question is live west of here. Nassau County, which had signed an agreement deputising county police for federal immigration work, has been weighing its options against the new state law that bars exactly those arrangements.',
   nassauSource: {
-    title: 'ABC7 New York — New York law bans local police cooperation with ICE, Nassau County weighs options',
+    title: 'ABC7 New York: New York law bans local police cooperation with ICE, Nassau County weighs options',
     url: 'https://abc7ny.com/post/new-york-law-bans-local-police-cooperation-ice-nassau-county-weighs-options/19732322/',
   },
 }

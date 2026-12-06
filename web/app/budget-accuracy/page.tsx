@@ -38,7 +38,7 @@ const LAST = historyActualYears[historyActualYears.length - 1]
 const LAST3 = historyActualYears.slice(-3)
 
 export const metadata = {
-  title: 'Budget Accuracy — where the plan and the spending diverge',
+  title: 'Budget Accuracy: where the plan and the spending diverge',
   description:
     `Riverhead budget lines where the adopted amount and the money actually spent are far enough apart that the budget stops being a plan: ${curatedFlags.length} researched flags, ${chronicUnderBudget.length} lines over budget three years running, ${unused.length} lines never used, and every outlier in the ${historyBudgetYear} Budget Supplement.`,
 }
@@ -49,7 +49,7 @@ export default function BudgetAccuracyPage() {
   return (
     <PageShell
       title="Budget accuracy"
-      subtitle={`A budget is a spending plan. This page highlights budget lines where the amount approved and the amount actually spent differ enough to deserve a closer look. It includes ${curatedFlags.length} lines reviewed individually, ${detectedCount} additional lines flagged automatically in the ${historyBudgetYear} Budget Supplement, and comparisons across ${supplementCount} years of budget supplements.`}
+      subtitle={`A budget is a spending plan. This page lists budget lines where the amount approved and the amount actually spent differ enough to deserve a closer look. It includes ${curatedFlags.length} lines reviewed individually, ${detectedCount} additional lines flagged automatically in the ${historyBudgetYear} Budget Supplement, and comparisons across ${supplementCount} years of budget supplements.`}
     >
       <ProposalLineStageNotice showAmendmentOverlay />
       <PlainCallout
@@ -216,7 +216,7 @@ export default function BudgetAccuracyPage() {
           <h3 style={{ marginTop: 0, color: 'var(--rbl-title)' }}>Renumbered, not abandoned</h3>
           <p style={{ color: 'var(--rbl-text-body)', fontSize: 14.5, lineHeight: 1.6, marginTop: 0 }}>
             These accounts stopped and an identically-named one started. Nothing was cut and nothing appeared from
-            nowhere — the money moved account numbers. They are listed so neither half gets read as a finding.
+            nowhere: the money moved account numbers. They are listed so neither half gets read as a finding.
           </p>
           {renumbered.map((r) => (
             <div key={r.oldAccount} style={{ borderTop: '1px solid var(--rbl-border-subtle)', paddingTop: 9, marginTop: 9 }}>
@@ -235,7 +235,7 @@ export default function BudgetAccuracyPage() {
 
       <h2 style={{ color: 'var(--rbl-title)' }}>Researched flags</h2>
       <p style={{ color: 'var(--rbl-text-muted)', fontSize: 14, marginTop: 0 }}>
-        Each carries a specific question for the Finance Department, not just a number. The figures are read from the
+        Each comes with a specific question for the Finance Department. The figures are read from the
         Town&apos;s Budget Supplements for each account named.
       </p>
 
@@ -300,7 +300,7 @@ export default function BudgetAccuracyPage() {
           amount and the {flagYears.tentative} {proposalLabel}. The automatic set comes from the Town&apos;s {historyBudgetYear} Budget
           Supplement{supplementSource ? <> (<a href={supplementSource.url} style={{ color: 'var(--rbl-link)' }}>PDF</a>)</> : null}; the multi-year
           view stacks every Supplement since {historyActualYears[0] + 2}. Actuals are the Town&apos;s books before each year&apos;s audit. None of
-          this is an allegation of waste — a line can miss because costs genuinely rose. The question each raises is whether the budgeted
+          this is an allegation of waste: a line can miss because costs rose. The question each raises is whether the budgeted
           figure was ever realistic.
         </p>
       </section>

@@ -25,7 +25,7 @@ const pipeline = [
     source: 'https://www.governor.ny.gov/news/governor-hochul-announces-more-32-million-long-island-investment-fund-awards-support-new',
   },
   {
-    project: 'Zenith Group — McDermott Avenue / East Main Street',
+    project: 'Zenith Group: McDermott Avenue / East Main Street',
     status: 'Town Board preliminary site approval reported March 17, 2026',
     units: '15 apartments proposed',
     affordability: 'Six units described as affordable in the project coverage',

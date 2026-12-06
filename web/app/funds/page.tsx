@@ -48,7 +48,7 @@ const caption = { textAlign: 'left', color: 'var(--rbl-text-body)', fontWeight: 
 const adoptedSavings = stageDoc(2027, 'adopted')?.totals.fundBalance ?? null
 
 export const metadata = {
-  title: 'Funds Explorer — every fund, department & line item, 2026 and the 2027 proposal',
+  title: 'Funds Explorer: every fund, department & line item, 2026 and the 2027 proposal',
   description:
     `Every Town of Riverhead operating fund, drilled down to departments, spending categories and 848 account lines, reconciled to the official 2026 adopted budget, beside what the ${TENTATIVE_YEAR} ${PROPOSAL_LABEL} Budget ${PROPOSAL_VERB} for each.`,
 }

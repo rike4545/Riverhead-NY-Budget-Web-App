@@ -50,7 +50,7 @@ export const firmRecurringTotal = personnelPolicyTotal + operationalTotal + firm
 
 // The Town's own retirement-incentive program, as a gap-closing lever.
 export const retirementIncentive2027 = {
-  approved: 'July 7, 2026 — unanimous Town Board vote',
+  approved: 'July 7, 2026: unanimous Town Board vote',
   resolutions: '2026-678 (CSEA), 2026-679 (SOA), 2026-680 (PBA)',
   eligibleTotal: 53,
   eligible: [
@@ -84,42 +84,42 @@ export const gapClosingPaths: GapPath[] = [
     closes: '$500K–$800K recurring (Town projection)',
     standing: 'already agreed',
     politics:
-      "The three union incentives passed 5–0 on July 7, 2026. Refilling the vacated posts at a lower step is the one salary saving both the Supervisor and the Republican majority have already endorsed — no new fight to have.",
+      "The three union incentives passed 5–0 on July 7, 2026. Refilling the vacated posts at a lower step is the one salary saving both the Supervisor and the Republican majority have already endorsed: no new fight to have.",
   },
   {
     name: 'Stack the sourced, audit-driven line trims',
     closes: `~${usd(firmRecurringTotal)} in firm-confidence recurring trims`,
     standing: 'low-friction',
     politics:
-      "Each trim is tied to a specific, documented anomaly in the Town's own budget — a line that jumped 800%, 1,563%, or budgeted well above its own trailing actuals. Opposing one means defending an unexplained increase on the record, which is hard to do along party lines. These aren't program choices; they're accountability questions.",
+      "Each trim is tied to a specific, documented anomaly in the Town's own budget: a line that jumped 800%, 1,563%, or budgeted well above its own trailing actuals. Opposing one means defending an unexplained increase on the record, which is hard to do along party lines. These aren't program choices; they're accountability questions.",
   },
   {
     name: 'Grow non-property-tax revenue',
     closes: '$1 off the levy for every $1 of new state aid, fees, mortgage tax, or interest',
     standing: 'neutral',
     politics:
-      'Offsets the cap-busting levy dollar-for-dollar with no service cut and no tax increase — the rare move with nothing for either side to run against.',
+      'Offsets the cap-busting levy dollar-for-dollar with no service cut and no tax increase: the rare move with nothing for either side to run against.',
   },
   {
     name: 'Use a modest, disclosed one-time fund-balance appropriation for the residual only',
     closes: 'whatever gap remains after the recurring measures above',
     standing: 'one-time',
     politics:
-      `An easy vote — it raises no tax and cuts no service — but it spends one-time money on recurring cost, so it can only bridge a transitional remainder, not the whole gap. Appropriating the full ${capGapAsMillions} would burn ~${gapShareOfUnassignedPct}% of the ${`$${(unassignedFundBalance / 1e6).toFixed(1)}M`} unassigned fund balance — the truly flexible cushion — for something that recurs.`,
+      `An easy vote, it raises no tax and cuts no service, but it spends one-time money on recurring cost, so it can only bridge a transitional remainder, not the whole gap. Appropriating the full ${capGapAsMillions} would burn ~${gapShareOfUnassignedPct}% of the ${`$${(unassignedFundBalance / 1e6).toFixed(1)}M`} unassigned fund balance, the truly flexible cushion, for something that recurs.`,
   },
   {
-    name: 'If the Board still wants the spending, override the cap — deliberately and in public',
+    name: 'If the Board still wants the spending, override the cap: deliberately and in public',
     closes: 'the full gap, by raising the legal ceiling',
     standing: 'deliberate',
     politics:
-      `The cap can be exceeded legally: adopt the override local law first, in the open, with the 60% vote on the record — as Riverhead did for the ${yearsPhrase(overrideStreak)} budgets. The problem to avoid is piercing the cap by accident; a disclosed, on-purpose override is a legitimate choice, not a violation.`,
+      `The cap can be exceeded legally: adopt the override local law first, in the open, with the 60% vote on the record, as Riverhead did for the ${yearsPhrase(overrideStreak)} budgets. The problem to avoid is piercing the cap by accident; a disclosed, on-purpose override is a legitimate choice, not a violation.`,
   },
   {
     name: 'The blunt shortcut: an across-the-board 2.5% cut',
     closes: '~$2.1M on paper',
     standing: 'blunt',
     politics:
-      "Politically tempting because it sounds even-handed, but it overstates what's actually cuttable — most of the base is personnel and mandated costs a flat directive can't touch — and it hits services indiscriminately. See the flat-cut table below.",
+      "Politically tempting because it sounds even-handed, but it overstates what's actually cuttable: most of the base is personnel and mandated costs a flat directive can't touch, and it hits services indiscriminately. See the flat-cut table below.",
   },
 ]
 

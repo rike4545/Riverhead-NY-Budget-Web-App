@@ -66,7 +66,7 @@ export const personnelPolicyItems: SpendingReductionItem[] = [
     title: 'Police Uniform OT recovery target',
     amount: overtimeControlSavings,
     source: `2024 actual ($${Math.round(policeUniformOTActual2024).toLocaleString()}) against a 2024 budget of $${Math.round(policeUniformOTBudget2024).toLocaleString()}; the line has been budgeted at $${Math.round(policeUniformOTBudget2025).toLocaleString()} since 2025`,
-    rationale: "Southampton's 2026 adopted Police OT is $13,069.50/officer for 113 officers; at that regional rate Riverhead's ~100 officers would need about $1,306,950 — meaning most of the variance is likely real coverage need, not scheduling waste. Zero OT isn't realistic, so this targets only the residual above that peer benchmark.",
+    rationale: "Southampton's 2026 adopted Police OT is $13,069.50/officer for 113 officers; at that regional rate Riverhead's ~100 officers would need about $1,306,950, meaning most of the variance is likely real coverage need, not scheduling waste. Zero OT isn't realistic, so this targets only the residual above that peer benchmark.",
   },
   {
     id: 'retirementRefill',
@@ -107,49 +107,49 @@ export const operationalItems: SpendingReductionItem[] = [
     id: 'policeHolidayPay',
     title: 'Police holiday pay union',
     amount: 190_600,
-    source: 'A01 Police 3120 — $752,400 (2025) → $943,000 (2026), +25.3%',
+    source: 'A01 Police 3120: $752,400 (2025) → $943,000 (2026), +25.3%',
     rationale: 'Tie to scheduling audit before normalizing as permanent baseline.',
   },
   {
     id: 'policeHealthBuyback',
     title: 'Police health insurance buy-back',
     amount: 112_000,
-    source: 'A01 Police 3120 — $389,000 (2025) → $501,000 (2026), +28.8%',
+    source: 'A01 Police 3120: $389,000 (2025) → $501,000 (2026), +28.8%',
     rationale: 'Active audit needed. Capture savings if participation declines.',
   },
   {
     id: 'es5ScavengerWaste',
     title: 'ES5 scavenger waste disposal',
     amount: 187_000,
-    source: 'ES5 Scavenger Waste 8189 — $490,000 (2025) → $677,000 (2026), +38.2%',
+    source: 'ES5 Scavenger Waste 8189: $490,000 (2025) → $677,000 (2026), +38.2%',
     rationale: 'Largest single enterprise fund jump. Benchmark disposal contracts.',
   },
   {
     id: 'taxCollectionPostage',
     title: 'Tax collection postage',
     amount: 12_000,
-    source: 'A01 Tax Collection 1330 — $1,500 (2025) → $13,500 (2026), +800%',
+    source: 'A01 Tax Collection 1330: $1,500 (2025) → $13,500 (2026), +800%',
     rationale: 'Review billing process changes vs. actual mailing volume.',
   },
   {
     id: 'otherGenGovtMisc',
     title: 'Other Gen Govt - Miscellaneous',
     amount: 50_000,
-    source: 'A01 Other General Government 1989 — $3,200 (2025) → $53,200 (2026), +1,563%',
+    source: 'A01 Other General Government 1989: $3,200 (2025) → $53,200 (2026), +1,563%',
     rationale: "A catchall 'Miscellaneous' line tripling with no stated driver deserves an itemized explanation before adoption.",
   },
   {
     id: 'cdaSpecialEvents',
     title: 'CDA - Special Events',
     amount: 43_200,
-    source: 'A01 Community Development Admin 8686 — $0 (2025) → $43,200 (2026), New',
+    source: 'A01 Community Development Admin 8686: $0 (2025) → $43,200 (2026), New',
     rationale: 'Brand-new discretionary program line with no prior-year baseline or stated participation target.',
   },
   {
     id: 'townAttorneyMgmtBuyback',
     title: 'Atty - Pers Svcs Mgmt Buy Back',
     amount: 32_600,
-    source: 'A01 Town Attorney 1420 — $104,700 (2025) → $137,300 (2026), +31.1%',
+    source: 'A01 Town Attorney 1420: $104,700 (2025) → $137,300 (2026), +31.1%',
     rationale: 'Management buy-back growth should be tied to a specific staffing or policy change, not carried forward automatically.',
   },
 ]
@@ -162,7 +162,7 @@ const rawConfidence = (c: string): 'firm' | 'moderate' | 'volatile' =>
   c === 'moderate' || c === 'volatile' ? c : 'firm'
 
 const supplementConfidenceRationale: Record<'firm' | 'moderate' | 'volatile', string> = {
-  firm: 'Operating or professional-services line budgeted well above its own trailing actuals — the firmest kind of trim.',
+  firm: 'Operating or professional-services line budgeted well above its own trailing actuals: the firmest kind of trim.',
   moderate: 'Capital or maintenance line that fluctuates year to year; the trim depends on 2027 project timing.',
   volatile: 'Price-driven (fuel, energy, utilities); the excess over trend is real but not guaranteed to recur.',
 }
@@ -176,7 +176,7 @@ export const supplementTrimItems: SpendingReductionItem[] = supplementReductions
     id: `supp-${r.account}`,
     title: r.name,
     amount: r.target,
-    source: `${r.fundName} — 2026 tentative ${fmtUSD0(r.tentative2026)} vs 2024 actual ${fmtUSD0(r.actual2024)}; trims to the trailing run-rate`,
+    source: `${r.fundName}: 2026 tentative ${fmtUSD0(r.tentative2026)} vs 2024 actual ${fmtUSD0(r.actual2024)}; trims to the trailing run-rate`,
     rationale: supplementConfidenceRationale[confidence],
     confidence,
   }

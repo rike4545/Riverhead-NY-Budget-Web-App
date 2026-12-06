@@ -244,12 +244,12 @@ export const availabilityReading =
     ? `The ${usd(openingUnassigned)} above is the audited balance at December 31, 2025, from the independent audit the ` +
       `Board accepted on September 1, 2026. The Town's own unaudited filing with the State Comptroller had put it ` +
       `${usd(unassignedFundBalanceAfr - openingUnassigned)} higher, at ${usd(unassignedFundBalanceAfr)}. `
-    : `The ${usd(openingUnassigned)} above is what the Town reported at December 31, 2025 — its own filing with the ` +
+    : `The ${usd(openingUnassigned)} above is what the Town reported at December 31, 2025: its own filing with the ` +
       `State Comptroller, not an independent audit. `) +
   `Through the meetings published so far the Board has committed ` +
   `${usd(committedThisYear)} of it, which puts a ceiling of ${usd(unassignedCeiling)} on what is left: ` +
   `${pct(ceilingPercentOfAppropriations)} of appropriations rather than ${pct(openingPercentOfAppropriations)}. ` +
-  `A ceiling and not a balance — there is no 2026 financial report, several adopted draws state no amount so the ` +
+  `A ceiling and not a balance: there is no 2026 financial report, several adopted draws state no amount so the ` +
   `committed side is itself a floor, and fund balance moves for reasons no resolution records. The compliance ` +
   `verdict does not turn on which end you take: both figures clear the ` +
   `${(policyMinimumPercent * 100).toFixed(0)}% policy floor comfortably. What the netting changes is how much ` +

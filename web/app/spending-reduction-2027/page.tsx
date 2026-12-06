@@ -45,17 +45,17 @@ const comboLow = combined(budgeted ?? ri.projectedSavingsLow)
 const comboHigh = combined(budgeted ?? ri.projectedSavingsHigh)
 
 export const metadata = {
-  title: '2027 Spending Reduction — savings that could hold the levy near 2%',
+  title: '2027 Spending Reduction: savings that could hold the levy near 2%',
   description: released2027
     ? `Before the Tentative, this site’s forecast had Riverhead’s 2027 levy about $${(capGap2027.gap / 1_000_000).toFixed(2)}M above a 2% increase. How the retirement incentive and sourced line trims could cover that distance, with an interactive package, the politics, and the alternatives explained.`
-    : `In plain terms: Riverhead’s 2027 budget is projected to pierce the tax cap by about $${(capGap2027.gap / 1_000_000).toFixed(2)}M. The retirement incentive plus sourced line trims could close it — with an interactive package, the politics, and the alternatives explained.`,
+    : `In plain terms: Riverhead’s 2027 budget is projected to pierce the tax cap by about $${(capGap2027.gap / 1_000_000).toFixed(2)}M. The retirement incentive plus sourced line trims could close it, with an interactive package, the politics, and the alternatives explained.`,
 }
 
 export default function SpendingReduction2027Page() {
   return (
     <PageShell
       title="2027 Spending Reduction"
-      subtitle={`${released2027 ? 'This site’s forecast had Riverhead’s 2027 budget piercing the state tax cap.' : 'Riverhead’s 2027 budget is on track to pierce the state tax cap.'} Here’s how the gap could be closed — start with the three-number plan, then dig in as far as you like.`}
+      subtitle={`${released2027 ? 'This site’s forecast had Riverhead’s 2027 budget piercing the state tax cap.' : 'Riverhead’s 2027 budget is on track to pierce the state tax cap.'} Here’s how the gap could be closed: start with the three-number plan, then dig in as far as you like.`}
     >
       <ProposalLineStageNotice basis="tentative" />
       <TentativeReleased>
@@ -81,9 +81,9 @@ export default function SpendingReduction2027Page() {
           </p>
         ) : (
           <p style={{ color: 'var(--rbl-text-strong)', fontSize: 15, lineHeight: 1.6, margin: 0 }}>
-            On current trends the tax levy would rise about {capGap2027.predictedLevyPct}% — but New York&apos;s cap
+            On current trends the tax levy would rise about {capGap2027.predictedLevyPct}%, but New York&apos;s cap
             allows only about {capGap2027.capBasePct}%. To stay under the cap, the Town has to find roughly{' '}
-            <strong>{usd(capGap2027.gap)}</strong>. The good news: it can be done with real, recurring savings — no
+            <strong>{usd(capGap2027.gap)}</strong>. The good news: it can be done with real, recurring savings, no
             reserve raid, no cap override. Here&apos;s how.
           </p>
         )}
@@ -102,7 +102,7 @@ export default function SpendingReduction2027Page() {
             note={budgeted !== null ? `Budgeted for 2027 · ${outcome.took.total} employees took it` : 'Town projection · already adopted 5–0'}
             green
           />
-          <Tile label="2 · Sourced line trims" value={usd(firmRecurringTotal)} note="Only the firmest — no volatile fuel/energy or capital-timing items" green />
+          <Tile label="2 · Sourced line trims" value={usd(firmRecurringTotal)} note="Only the firmest: no volatile fuel/energy or capital-timing items" green />
           <Tile label="Together" value={comboLow === comboHigh ? `${comboLow}%` : `${comboLow}–${comboHigh}%`} note={`of the ${usd(capGap2027.gap)} gap, after netting the overlap between the two`} accent />
         </div>
         <p style={{ color: 'var(--rbl-text-strong)', fontSize: 14, lineHeight: 1.6, margin: 0 }}>
@@ -119,7 +119,7 @@ export default function SpendingReduction2027Page() {
           <p style={{ color: 'var(--rbl-text-strong)', fontSize: 14, lineHeight: 1.55, margin: '0 0 10px' }}>
             On July 7, 2026 the Board unanimously approved three voluntary retirement incentives ({ri.eligibleTotal}{' '}
             eligible). The Town projected <strong>{usd(ri.projectedSavingsLow)}–{usd(ri.projectedSavingsHigh)}</strong>{' '}
-            in savings over {ri.savingsWindow} — recurring payroll relief, exactly the kind of pressure the gap is made of.
+            in savings over {ri.savingsWindow}: recurring payroll relief, exactly the kind of pressure the gap is made of.
             {budgeted !== null && (
               <>
                 {' '}{['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve'][outcome.took.total] ?? outcome.took.total} employees took it ({outcome.took.csea} CSEA, {outcome.took.pba} PBA), and the 2027 Tentative
@@ -144,9 +144,9 @@ export default function SpendingReduction2027Page() {
         <section style={{ ...card }}>
           <h3 style={{ margin: '0 0 6px', color: 'var(--rbl-title)', fontSize: 16 }}>2 · The sourced line trims</h3>
           <p style={{ color: 'var(--rbl-text-strong)', fontSize: 14, lineHeight: 1.55, margin: '0 0 10px' }}>
-            About <strong>{usd(firmRecurringTotal)}</strong> in firm-confidence recurring trims — every one tied to a
+            About <strong>{usd(firmRecurringTotal)}</strong> in firm-confidence recurring trims, every one tied to a
             specific line the Town&apos;s own 2026 Budget Supplement budgets well above its trailing actuals (a line up
-            800%, 1,563%, and so on). Not program cuts — accountability questions.
+            800%, 1,563%, and so on). Not program cuts: accountability questions.
           </p>
           <p style={{ color: 'var(--rbl-text-strong)', fontSize: 14, lineHeight: 1.55, margin: 0 }}>
             The full menu runs to <strong>{usd(fullRecurringReductionPackage)}</strong> once you add the softer,
@@ -161,7 +161,7 @@ export default function SpendingReduction2027Page() {
         <h3 style={{ margin: '0 0 6px', color: 'var(--rbl-title)', fontSize: 16 }}>The same test on the {tt.year} {tt.stage}</h3>
         <p style={{ color: 'var(--rbl-text-strong)', fontSize: 14, lineHeight: 1.6, margin: '0 0 10px' }}>
           The line trims above were found in the 2026 Tentative, before the {tt.year} budget existed. Run the same test on the{' '}
-          {tt.year} {tt.stage}&apos;s own lines — controllable lines budgeted more than 30% above what they have been running — and it
+          {tt.year} {tt.stage}&apos;s own lines, controllable lines budgeted more than 30% above what they have been running, and it
           finds <strong>{tt.items.length}</strong> lines holding <strong>{usd(tt.total)}</strong> more than recent spending supports:{' '}
           {usd(tt.byConfidence.firm)} firm, {usd(tt.byConfidence.moderate)} in capital or maintenance that fluctuates, and{' '}
           {usd(tt.byConfidence.volatile)} in fuel and energy. {stageDoc(2027, 'adopted') ? 'The Board adopted the budget with these lines in it, so they are questions for its budget-to-actual reports during 2027,' : 'These are questions for the Board before it adopts the budget,'} not
@@ -204,7 +204,7 @@ export default function SpendingReduction2027Page() {
 
       {/* GO DEEPER — everything else, progressively disclosed. */}
       <h2 style={{ margin: '26px 0 4px', color: 'var(--rbl-title)', fontSize: 18 }}>Go deeper</h2>
-      <p style={{ color: 'var(--rbl-text-muted)', fontSize: 13.5, margin: '0 0 8px' }}>Optional detail — open only what you want.</p>
+      <p style={{ color: 'var(--rbl-text-muted)', fontSize: 13.5, margin: '0 0 8px' }}>Optional detail: open only what you want.</p>
 
       <Detail title="Build your own savings package (interactive)">
         <p style={{ color: 'var(--rbl-text-strong)', fontSize: 14, lineHeight: 1.6, margin: '0 0 12px' }}>
@@ -218,7 +218,7 @@ export default function SpendingReduction2027Page() {
         <p style={{ color: 'var(--rbl-text-strong)', fontSize: 14, lineHeight: 1.6, margin: '0 0 4px' }}>
           Closing the gap has to pass a <strong>Supervisor elected on the Democratic line, who is enrolled in no party, and a four-member Republican Council majority</strong>.
           Under NY Town Law the Supervisor prepares the budget and the Council adopts it, so a durable plan needs both.
-          These levers are ordered by how well each survives that split — least partisan first.
+          These levers are ordered by how well each survives that split: least partisan first.
         </p>
         <div style={{ display: 'grid', gap: 10, margin: '14px 0 0' }}>
           {gapClosingPaths.map((p, i) => {
@@ -239,7 +239,7 @@ export default function SpendingReduction2027Page() {
         <p style={{ color: 'var(--rbl-text-strong)', fontSize: 14, lineHeight: 1.6, margin: '14px 0 0' }}>
           <strong>The pragmatic reading:</strong> start with what already has bipartisan support (the 5–0 retirement
           incentive), stack the audit-driven trims and any non-tax revenue on top, and reserve one-time fund balance for
-          the small residual. A cap override stays available, but as a deliberate, disclosed choice — not a number the
+          the small residual. A cap override stays available, but as a deliberate, disclosed choice, not a number the
           budget backs into.
         </p>
         <p style={{ color: 'var(--rbl-text-muted)', fontSize: 12, marginTop: 10, marginBottom: 0 }}>
@@ -251,7 +251,7 @@ export default function SpendingReduction2027Page() {
       <Detail title="The blunt alternative: an across-the-board 2.5% cut">
         <p style={{ color: 'var(--rbl-text-muted)', fontSize: 13.5, margin: '0 0 12px' }}>
           Instead of the targeted lines, a Supervisor could tell every department to cut 2.5%. Here&apos;s how that
-          actually pencils out — and why the blunt version overstates what&apos;s really cuttable.
+          actually pencils out, and why the blunt version overstates what&apos;s really cuttable.
         </p>
         <div style={{ display: 'grid', gap: 8, marginBottom: 14 }}>
           {atb.bases.map((b) => (
@@ -295,9 +295,9 @@ export default function SpendingReduction2027Page() {
 
       <Detail title="Why you'll see two different “gap” numbers">
         <p style={{ color: 'var(--rbl-text-strong)', fontSize: 14, lineHeight: 1.6, margin: 0 }}>
-          The number on this page is the <strong>cap-piercing gap</strong> ({usd(capGap2027.gap)}) — how far the forecast
+          The number on this page is the <strong>cap-piercing gap</strong> ({usd(capGap2027.gap)}): how far the forecast
           levy overshoots a 2% increase, and the one that forces a decision. You&apos;ll also see a smaller{' '}
-          <strong>payroll-pressure gap</strong> ({usd(modeledAutomaticPayrollPressure)}) — just the automatic wage
+          <strong>payroll-pressure gap</strong> ({usd(modeledAutomaticPayrollPressure)}): just the automatic wage
           growth needed to keep the same staff. The interactive package is measured against that smaller one, which is
           why it can read &ldquo;fully covered&rdquo; there while the bigger cap gap is the real target.
         </p>
@@ -305,10 +305,10 @@ export default function SpendingReduction2027Page() {
 
       <Detail title="In real terms: inflation and buying power">
         <p style={{ color: 'var(--rbl-text-strong)', fontSize: 14, lineHeight: 1.6, margin: 0 }}>
-          Most of the payroll-pressure gap isn&apos;t new programs — it&apos;s automatic cost-of-living growth (the model
+          Most of the payroll-pressure gap isn&apos;t new programs: it&apos;s automatic cost-of-living growth (the model
           uses a 2.5% COLA). Meanwhile the tax cap&apos;s growth factor is the <em>lesser</em> of 2% or inflation, so
           contracted costs rise about as fast as the revenue the Town is allowed to raise. Because prices keep rising, a
-          line that merely holds flat in dollars is already a real cut in what it buys — so read this package in
+          line that merely holds flat in dollars is already a real cut in what it buys, so read this package in
           recurring, real terms: keeping recurring costs within recurring revenue, not a one-time patch.
         </p>
         <p style={{ color: 'var(--rbl-text-muted)', fontSize: 12, marginTop: 10, marginBottom: 0 }}>

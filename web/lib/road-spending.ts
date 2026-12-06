@@ -66,5 +66,5 @@ export const riverheadRankPhrase =
       : `${ordinal(riverheadRank)} of the ${towns.length}`
 
 export const headline =
-  `Riverhead spends about $${Math.round(riverhead.perMile).toLocaleString()} a year per mile of road it maintains — ` +
+  `Riverhead spends about $${Math.round(riverhead.perMile).toLocaleString()} a year per mile of road it maintains: ` +
   `${riverheadRankPhrase} Suffolk towns, and roughly ${Math.round((1 - shareOfMedian) * 100)}% below the county median.`

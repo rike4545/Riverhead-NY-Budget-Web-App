@@ -13,9 +13,9 @@ const longDate = (iso: string) => new Date(`${iso}T12:00:00Z`).toLocaleDateStrin
 const year = budgetChanges.year
 
 export const metadata = {
-  title: `Budget Changes, Live — every budget change the Town Board has passed in ${year}`,
+  title: `Budget Changes, Live: every budget change the Town Board has passed in ${year}`,
   description:
-    `A live dashboard of every resolution the Riverhead Town Board has adopted in ${year} that changes a Town budget: ${dollars(budgetChanges.added)} added by vote so far, by where the money came from — savings, borrowing, grants and aid, fees — with each vote linked to its meeting record. It updates on its own as new meeting records are published.`,
+    `A live dashboard of every resolution the Riverhead Town Board has adopted in ${year} that changes a Town budget: ${dollars(budgetChanges.added)} added by vote so far, by where the money came from (savings, borrowing, grants and aid, fees) with each vote linked to its meeting record. It updates on its own as new meeting records are published.`,
 }
 
 export default function BudgetChangesPage() {

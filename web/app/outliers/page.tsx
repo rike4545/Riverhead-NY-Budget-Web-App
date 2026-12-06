@@ -48,7 +48,7 @@ const labelOf = (c: FundYoyChange) => c.transition.split('→')[1]
 const range = `${adoptedYears.first} to ${last}`
 
 export const metadata = {
-  title: 'Outlier Watch — unusual year-over-year fund swings',
+  title: 'Outlier Watch: unusual year-over-year fund swings',
   description: `Every one of Riverhead's ${fundCount} funds, checked against its own budget the year before, ${range}. Flags appropriation swings large enough in both percentage and dollar terms to be worth a resident's attention.`,
 }
 
@@ -78,7 +78,7 @@ export default function OutlierWatchPage() {
                   : `it is the Tentative with the Board's changes, the version the public hearing is held on. The Board adopts the ${proposal.to.year} budget by November 20.`,
               }]
             : []),
-          { label: 'What it does not mean', text: 'a flag is not an accusation. Big swings often have ordinary explanations — a bond payoff, a new contract, a one-time grant. Treat this as a starting point for a question at a Town Board meeting, not a conclusion.' },
+          { label: 'What it does not mean', text: 'a flag is not an accusation. Big swings often have ordinary explanations: a bond payoff, a new contract, a one-time grant. Treat this as a starting point for a question at a Town Board meeting, not a conclusion.' },
         ]}
       >
         Across {allYoyChanges.length} fund-year comparisons from {range}, <strong>{outliers.length}</strong> clear the bar for a flag

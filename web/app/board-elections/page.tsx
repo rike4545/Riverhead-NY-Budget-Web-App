@@ -66,7 +66,7 @@ export default function BoardElectionsPage() {
       <PlainCallout title="How to read this">
         Each card leads with the raw votes that won the seat, then measures them two ways: against the{' '}
         <strong>registered voters</strong> (people who could have voted) and against the <strong>whole population</strong>{' '}
-        (which also counts kids and others who can&apos;t vote). Neither is a turnout rate — together they just show how
+        (which also counts kids and others who can&apos;t vote). Neither is a turnout rate: together they just show how
         small a slice of the town actually chose the people who now control its budget. Low shares are normal for off-year
         local elections.
       </PlainCallout>
@@ -89,7 +89,7 @@ export default function BoardElectionsPage() {
               </div>
               <p style={{ color: 'var(--rbl-text-strong)', fontSize: 14.5, lineHeight: 1.5, margin: '6px 0 10px' }}>
                 That&apos;s <strong style={{ color: 'var(--rbl-accent)' }}>{pct(m.votes, registeredVoters)}</strong> of the town&apos;s{' '}
-                {registeredVoters.toLocaleString()} registered voters — and <strong>{pct(m.votes, population)}</strong> of
+                {registeredVoters.toLocaleString()} registered voters, and <strong>{pct(m.votes, population)}</strong> of
                 its {population.toLocaleString()} residents.
               </p>
               {/* Bar: votes as a share of registered voters (the meaningful yardstick). */}
@@ -206,7 +206,7 @@ export default function BoardElectionsPage() {
       {/* ---- What the job legally requires ---- */}
       <h2 style={{ color: 'var(--rbl-title)', fontSize: 25, margin: '30px 0 4px' }}>What the job legally requires</h2>
       <p style={{ color: 'var(--rbl-text-muted)', fontSize: 14.5, lineHeight: 1.6, margin: '0 0 14px', maxWidth: 880 }}>
-        The votes above put these people in office. This is what the law asked of them before they could stand for it —
+        The votes above put these people in office. This is what the law asked of them before they could stand for it,
         for the Supervisor and every Council member alike, since the qualifications are identical.
       </p>
 

@@ -84,7 +84,7 @@ export default function AuthorizedSalary({ link }: { link?: PayrollLink }) {
       </section>
 
       {!fetched && !loadError && <LoadingCard label={`Loading the ${year} salary schedule…`} />}
-      {loadError && <LoadingCard label="Could not load the salary data — check your connection and reload." />}
+      {loadError && <LoadingCard label="Could not load the salary data: check your connection and reload." />}
 
       <section style={{ ...card, display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(160px,1fr))', gap: 12 }}>
         <Stat label={`Positions (${year})`} value={data.count.toLocaleString()} />

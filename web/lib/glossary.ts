@@ -35,13 +35,13 @@ export const glossary: Record<string, GlossaryEntry> = {
   'estimated-revenues': {
     term: 'Estimated Revenues',
     category: 'Budget and process',
-    plain: 'Money the Town expects to take in from things other than property taxes — fees, permits, state aid, interest, and so on.',
+    plain: 'Money the Town expects to take in from things other than property taxes: fees, permits, state aid, interest, and so on.',
     see: { label: 'Revenue', href: '/revenue/' },
   },
   'adopted-budget': {
     term: 'Adopted Budget',
     category: 'Budget and process',
-    plain: 'The budget the Town Board adopts by resolution, no later than November 20 (Town Law §109). It is the only version that appropriates money — the legal authority to spend. The Town sometimes titles it the Final Budget.',
+    plain: 'The budget the Town Board adopts by resolution, no later than November 20 (Town Law §109). It is the only version that appropriates money: the legal authority to spend. The Town sometimes titles it the Final Budget.',
     see: { label: 'How the budget is adopted', href: '/budget-adoption/' },
   },
   'tentative-budget': {
@@ -183,7 +183,7 @@ export const glossary: Record<string, GlossaryEntry> = {
   fund: {
     term: 'Fund',
     category: 'Funds and savings',
-    plain: 'A separate pot of money set aside for a specific purpose — like Highway, Water, or Sewer. Each fund has its own budget and its own savings, and money cannot move between funds without Board action.',
+    plain: 'A separate pot of money set aside for a specific purpose, like Highway, Water, or Sewer. Each fund has its own budget and its own savings, and money cannot move between funds without Board action.',
     see: { label: 'Budget by fund', href: '/funds/' },
   },
   'general-fund': {
@@ -261,12 +261,12 @@ export const glossary: Record<string, GlossaryEntry> = {
   department: {
     term: 'Department',
     category: 'Spending',
-    plain: 'A unit of town government within a fund — for example Police or Town Clerk inside the General Fund.',
+    plain: 'A unit of town government within a fund, for example Police or Town Clerk inside the General Fund.',
   },
   'line-item': {
     term: 'Account / Line item',
     category: 'Spending',
-    plain: 'The smallest level of budget detail — a single spending line, such as "Police – Overtime." Each has an account code that says its fund, purpose and type.',
+    plain: 'The smallest level of budget detail: a single spending line, such as "Police – Overtime." Each has an account code that says its fund, purpose and type.',
     see: { label: 'Budget by fund', href: '/funds/' },
   },
   'personal-services': {
@@ -283,7 +283,7 @@ export const glossary: Record<string, GlossaryEntry> = {
   contractual: {
     term: 'Contractual',
     category: 'Spending',
-    plain: 'Day-to-day operating costs paid to outside vendors — supplies, utilities, repairs, and professional services.',
+    plain: 'Day-to-day operating costs paid to outside vendors: supplies, utilities, repairs, and professional services.',
   },
   'equipment-capital': {
     term: 'Equipment & Capital Outlay',
@@ -359,7 +359,7 @@ export const glossary: Record<string, GlossaryEntry> = {
   'debt-service': {
     term: 'Debt Service',
     category: 'Borrowing and debt',
-    plain: 'Payments on money the Town has borrowed — similar to making mortgage payments.',
+    plain: 'Payments on money the Town has borrowed: similar to making mortgage payments.',
     see: { label: 'Projects and borrowing', href: '/capital-debt/' },
   },
   bond: {
@@ -504,7 +504,7 @@ export const glossary: Record<string, GlossaryEntry> = {
   'leave-buyback': {
     term: 'Sick / vacation buy-back',
     category: 'Pay and benefits',
-    plain: 'Employees earn sick and vacation days each year, and unused days often carry over. A buy-back is the Town paying cash for some of those banked days instead of letting the person take the time off — either periodically during a career, or as one payment when they leave. The days were already earned, so this is settling a debt, not a bonus.',
+    plain: 'Employees earn sick and vacation days each year, and unused days often carry over. A buy-back is the Town paying cash for some of those banked days instead of letting the person take the time off, either periodically during a career, or as one payment when they leave. The days were already earned, so this is settling a debt, not a bonus.',
   },
   'compensated-absences': {
     term: 'Compensated absences',
@@ -514,22 +514,22 @@ export const glossary: Record<string, GlossaryEntry> = {
   'health-insurance-buyback': {
     term: 'Health insurance buy-back',
     category: 'Pay and benefits',
-    plain: 'A payment to an employee who declines the Town’s health coverage — usually because they are covered by a spouse’s plan. The Town pays them part of what the premium would have cost. Despite the similar name, this has nothing to do with sick or vacation time.',
+    plain: 'A payment to an employee who declines the Town’s health coverage, usually because they are covered by a spouse’s plan. The Town pays them part of what the premium would have cost. Despite the similar name, this has nothing to do with sick or vacation time.',
   },
   severance: {
     term: 'Severance',
     category: 'Pay and benefits',
-    plain: 'A payment made because employment is ending, set by contract or agreement. Unlike a leave buy-back it is not time the employee banked and earned — which is why the two should not be read as the same thing even though they land in the same payroll column.',
+    plain: 'A payment made because employment is ending, set by contract or agreement. Unlike a leave buy-back it is not time the employee banked and earned, which is why the two should not be read as the same thing even though they land in the same payroll column.',
   },
   ers: {
     term: 'ERS',
     category: 'Pay and benefits',
-    plain: 'The New York State & Local Employees’ Retirement System — the state pension system most non-police town workers belong to.',
+    plain: 'The New York State & Local Employees’ Retirement System: the state pension system most non-police town workers belong to.',
   },
   pfrs: {
     term: 'PFRS',
     category: 'Pay and benefits',
-    plain: 'The New York State Police and Fire Retirement System — the state pension system for police officers and firefighters.',
+    plain: 'The New York State Police and Fire Retirement System: the state pension system for police officers and firefighters.',
   },
   overtime: {
     term: 'Overtime',
@@ -540,7 +540,7 @@ export const glossary: Record<string, GlossaryEntry> = {
   'gross-pay': {
     term: 'Gross Pay',
     category: 'Pay and benefits',
-    plain: 'The total an employee was paid in a year before deductions — including base pay, overtime, and extras.',
+    plain: 'The total an employee was paid in a year before deductions, including base pay, overtime, and extras.',
     see: { label: 'Employee pay and overtime', href: '/payroll/' },
   },
   'base-pay': {
@@ -551,14 +551,14 @@ export const glossary: Record<string, GlossaryEntry> = {
   union: {
     term: 'Union / Bargaining Group',
     category: 'Pay and benefits',
-    plain: 'The labor group an employee belongs to — for example PBA for police officers or CSEA for many town workers. Its contract with the Town sets pay and benefits for its members.',
+    plain: 'The labor group an employee belongs to, for example PBA for police officers or CSEA for many town workers. Its contract with the Town sets pay and benefits for its members.',
   },
 
   // ── Town Board ──
   resolution: {
     term: 'Resolution',
     category: 'Town Board',
-    plain: 'A formal item the Town Board votes on — approving a contract, setting a fee, authorizing spending, or making an appointment.',
+    plain: 'A formal item the Town Board votes on: approving a contract, setting a fee, authorizing spending, or making an appointment.',
     see: { label: 'Board votes', href: '/meetings/' },
   },
   'local-law': {
@@ -574,7 +574,7 @@ export const glossary: Record<string, GlossaryEntry> = {
   abstain: {
     term: 'Abstain',
     category: 'Town Board',
-    plain: 'To formally decline to vote yes or no — often because a member has a conflict of interest on that item.',
+    plain: 'To formally decline to vote yes or no, often because a member has a conflict of interest on that item.',
   },
   'permissive-referendum': {
     term: 'Permissive referendum',

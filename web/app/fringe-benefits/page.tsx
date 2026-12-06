@@ -26,7 +26,7 @@ const managers = RECIPIENTS_2025.filter((r) => r.group === 'manager')
 const salaryRise = LATEST.elected / FIRST.elected - 1
 
 export const metadata = {
-  title: 'Fringe benefits: the Town-paid deferred comp, annuity and life insurance allowance — Riverhead',
+  title: 'Fringe benefits: the Town-paid deferred comp, annuity and life insurance allowance in Riverhead',
   description:
     `Every Riverhead elected official, and a few appointed managers, gets a yearly allowance on top of salary for a Roth or regular deferred comp account, a life insurance policy or an annuity: ${usd(LATEST.elected)} each in ${LATEST.year}, ${usd(LATEST.supervisor)} for the Supervisor. It rises with New York-area inflation and has no budget line of its own.`,
 }
@@ -210,14 +210,14 @@ export default function FringeBenefitsPage() {
           A distinction matters here: standard contract clauses permitting participation in the New York State Deferred Compensation Plan or providing life insurance through the State retirement system are not the same as the separate Town-funded allowance described on this page. According to Jeanette DiPaola, those clauses are standard in all non-union contracts and are not funded by the Town.
         </p>
         <div style={{ ...card, padding: 14, marginBottom: 14, background: 'var(--rbl-info-bg)', borderColor: 'var(--rbl-info-border)' }}>
-          <strong style={{ color: 'var(--rbl-title)' }}>Town practice since July 2022 — attributed statement</strong>
+          <strong style={{ color: 'var(--rbl-title)' }}>Town practice since July 2022: attributed statement</strong>
           <p style={{ ...body, margin: '5px 0 0' }}>
             Jeanette DiPaola states that, since she joined the Town in July 2022, neither the Deputy Supervisor nor the Chief of Staff has received the separate fringe benefit paid to elected officials. This is an attributed account of actual practice; it should not be confused with the wording of an employment agreement or a resolution authorizing a benefit.
           </p>
         </div>
         <div style={{ display: 'grid', gap: 14 }}>
           <div>
-            <strong style={{ color: 'var(--rbl-title)' }}>Deputy Supervisor — Jill Lewis, 2010</strong>
+            <strong style={{ color: 'var(--rbl-title)' }}>Deputy Supervisor: Jill Lewis, 2010</strong>
             <p style={{ ...body, margin: '4px 0 0' }}>
               Resolution 2010-15, setting Jill Lewis&apos;s terms effective January 1, 2010, refers to universal life insurance, disability insurance and/or participation in the New York State deferred compensation program. It records the Town&apos;s 2009 cost as <strong>$4,692.59</strong> and provides for annual CPI adjustment. Because the clause predates the period Jeanette DiPaola can speak to, and its wording alone does not establish whether Lewis actually received the same allowance paid to elected officials, her receipt of that benefit remains unconfirmed.
             </p>
@@ -226,13 +226,13 @@ export default function FringeBenefitsPage() {
             </div>
           </div>
           <div>
-            <strong style={{ color: 'var(--rbl-title)' }}>Deputy Supervisor — Devon Higgins and later terms</strong>
+            <strong style={{ color: 'var(--rbl-title)' }}>Deputy Supervisor: Devon Higgins and later terms</strong>
             <p style={{ ...body, margin: '4px 0 0' }}>
               The clauses in Devon Higgins&apos;s contract concerning life insurance through the State retirement system and permission to participate in deferred compensation should be read as standard non-union contract provisions, not evidence that the Town paid the separate elected-official allowance. The appointment resolutions reference earlier terms and amendments, but the attributed statement above says the Deputy Supervisor has not received that separate benefit since July 2022.
             </p>
           </div>
           <div>
-            <strong style={{ color: 'var(--rbl-title)' }}>Chief of Staff — Resolution 2019-37 and Debi Burkowsky</strong>
+            <strong style={{ color: 'var(--rbl-title)' }}>Chief of Staff: Resolution 2019-37 and Debi Burkowsky</strong>
             <p style={{ ...body, margin: '4px 0 0' }}>
               Resolution 2019-37 expressly refers to extending a “deferred comp., annuity, life insurance benefit” to the Chief of Staff, and its fiscal-impact statement indicates a fiscal impact. That is evidence of historical position-level authorization, but it does not establish that the benefit was actually paid to each later incumbent. Debi Burkowsky&apos;s contract clauses permitting life insurance and deferred compensation are not, by themselves, proof of Town funding. According to Jeanette DiPaola, the Chief of Staff has not received the separate elected-official fringe benefit since July 2022.
             </p>
@@ -241,7 +241,7 @@ export default function FringeBenefitsPage() {
             </div>
           </div>
           <div>
-            <strong style={{ color: 'var(--rbl-title)' }}>John Marafino — Executive Assistant to the Supervisor</strong>
+            <strong style={{ color: 'var(--rbl-title)' }}>John Marafino: Executive Assistant to the Supervisor</strong>
             <p style={{ ...body, margin: '4px 0 0' }}>
               The supplied 2018 agreement permits life insurance and deferred compensation but does not expressly state the separate Town-funded allowance. Those standard provisions should not be treated as evidence that the allowance was paid.
             </p>

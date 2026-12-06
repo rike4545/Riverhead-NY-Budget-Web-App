@@ -19,7 +19,7 @@ const card = { background: 'var(--rbl-surface)', border: '1px solid var(--rbl-bo
 const usd = (n: number) => new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(n)
 
 export const metadata = {
-  title: '2026 Early Retirement Buyout — final terms',
+  title: '2026 Early Retirement Buyout: final terms',
   description:
     'The Town of Riverhead’s 2026 Voluntary Retirement Incentive Program: the final CSEA, PBA, and SOA buyout terms, eligibility, deadlines, and what each retiree receives.',
 }
@@ -28,7 +28,7 @@ export default function BuyoutPage() {
   return (
     <PageShell
       title="2026 Early Retirement Buyout"
-      subtitle="The Town’s 2026 Voluntary Retirement Incentive Program — the final, executed terms offered to eligible CSEA, police (PBA), and superior-officer (SOA) employees who retire this year."
+      subtitle="The Town’s 2026 Voluntary Retirement Incentive Program: the final, executed terms offered to eligible CSEA, police (PBA), and superior-officer (SOA) employees who retire this year."
     >
       <PlainCallout
         tips={[
@@ -76,7 +76,7 @@ export default function BuyoutPage() {
           <Stat label="Town's savings estimate" value={`${usd(b.estimatedSavings.low)}–${usd(b.estimatedSavings.high)}`} sub="depends on uptake" />
         </div>
         <p style={{ color: 'var(--rbl-text-body)', fontSize: 14, lineHeight: 1.55, margin: 0 }}>
-          The Town has now confirmed the actual eligible headcount and its own savings estimate — see the cost-and-savings
+          The Town has now confirmed the actual eligible headcount and its own savings estimate: see the cost-and-savings
           analysis further down this page for how that compares to the payroll-derived upper-bound model. The Town
           declined to give a gross cost estimate until it knew which of the 53 eligible employees opted in. The
           September 1, 2026 election deadline has since passed, so that set is now fixed, and the section below reads
@@ -93,16 +93,16 @@ export default function BuyoutPage() {
           The September 1, 2026 election deadline has passed, so nobody new can opt in.{' '}
           {windowSettled
             ? `The last effective retirement date was October 1, and the Board has since met past the October 20 cutoff this page uses for late acceptances, so the count below is as final as the published record can make it.`
-            : `Retirements could still take effect through October 1, and the Board can accept one after it takes effect, so this count is current rather than final — acceptances are counted through the October 20 meeting.`}{' '}
+            : `Retirements could still take effect through October 1, and the Board can accept one after it takes effect, so this count is current rather than final: acceptances are counted through the October 20 meeting.`}{' '}
           The Board accepts every retirement by its own
-          numbered resolution. Since ratification on July 7 it has accepted <strong>{uptake.windowRetirements}</strong> — against{' '}
+          numbered resolution. Since ratification on July 7 it has accepted <strong>{uptake.windowRetirements}</strong>: against{' '}
           <strong>{uptake.beforeProgram}</strong> in the six months before it. That is <strong>{Math.round(uptake.shareOfEligibleCeiling * 100)}%</strong>{' '}
           of the {uptake.townEligibleTotal} employees the Town said were eligible, and it is a <strong>ceiling</strong>, not a
           participation rate: accepting a retirement is not proof the retiree elected the incentive.
         </p>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(170px,1fr))', gap: 12, marginBottom: 12 }}>
           <Stat label="Confirmed since ratification" value={String(uptake.windowRetirements)} sub={`${uptake.sworn} sworn police · ${uptake.civilian} civilian${uptake.awaitingVoteRecord > 0 ? ` · ${uptake.awaitingVoteRecord} more filed, vote record pending` : ''}`} accent />
-          <Stat label="Incentive cost if all elected" value={usd(incentiveCostIfAllElected.total)} sub="a scenario — the true floor is $0" />
+          <Stat label="Incentive cost if all elected" value={usd(incentiveCostIfAllElected.total)} sub="a scenario: the true floor is $0" />
           <Stat label="Annual payroll saving" value={usd(savingEstimate.annualFromSworn)} sub={`${savingEstimate.swornCount} sworn × ${usd(savingEstimate.perSwornRetirement)} chain-corrected`} />
           <Stat label="First full year of it" value={String(savingEstimate.firstFullYear)} sub="effective dates run July–October 2026" />
         </div>
@@ -132,10 +132,10 @@ export default function BuyoutPage() {
             <p style={{ color: 'var(--rbl-text-strong)', fontSize: 13.6, lineHeight: 1.55, margin: '4px 0 0' }}>
               The Financial Administrator put savings at {usd(savingEstimate.townEstimate.low)}–{usd(savingEstimate.townEstimate.high)} depending on
               uptake. Pricing the sworn retirements the Board has actually accepted, at the promotion-chain figure this page
-              derives elsewhere — a top-step officer ({usd(savingEstimate.officerTopStep)}) replaced at the entry step
-              ({usd(savingEstimate.officerEntryStep)}) — gives {usd(savingEstimate.annualFromSworn)} a year. Two independent
+              derives elsewhere: a top-step officer ({usd(savingEstimate.officerTopStep)}) replaced at the entry step
+              ({usd(savingEstimate.officerEntryStep)}): gives {usd(savingEstimate.annualFromSworn)} a year. Two independent
               routes to the same range. Note what it is not: 2026 catches only part of it, because the effective dates run
-              July to October. <strong>2027 is the first budget that carries the whole saving</strong> — and the first that
+              July to October. <strong>2027 is the first budget that carries the whole saving</strong>, and the first that
               carries a full year of whatever replaces these seats.
             </p>
           </div>
@@ -251,7 +251,7 @@ export default function BuyoutPage() {
         <h3 style={{ marginTop: 0, color: 'var(--rbl-title)' }}>Why this matters for the budget</h3>
         <p style={{ color: 'var(--rbl-info-text)', fontSize: 15, lineHeight: 1.6, margin: 0 }}>
           Personnel is the Town’s largest controllable cost. A buyout trades a one-time payment now for the chance to
-          hold positions vacant, consolidate roles, or refill at lower cost — turning recurring payroll pressure into a
+          hold positions vacant, consolidate roles, or refill at lower cost: turning recurring payroll pressure into a
           near-term expense. Used well it can support tax stabilization and reserve health; used poorly it spends money
           without proving lasting savings. You can see the workforce it applies to in the{' '}
           <a href={`${base}/payroll/`} style={{ color: 'var(--rbl-accent)', fontWeight: 800 }}>Payroll Explorer</a>, and the
@@ -261,9 +261,9 @@ export default function BuyoutPage() {
       </section>
 
       {/* Cost & savings analysis */}
-      <h2 id="cost" style={{ color: 'var(--rbl-title)' }}>What it costs — and will the Town save money?</h2>
+      <h2 id="cost" style={{ color: 'var(--rbl-title)' }}>What it costs, and will the Town save money?</h2>
       <PlainCallout title="The short answer">
-        <strong>It depends on what the Town does with the vacated jobs — but the math favors savings.</strong> The
+        <strong>It depends on what the Town does with the vacated jobs, but the math favors savings.</strong> The
         payment is small next to the salaries: about {usd(analysis.perRetiree.cseaIncentive)} per CSEA retiree and
         roughly {usd(analysis.perRetiree.policeAvgIncentive)} per police retiree, against average base salaries of
         {' '}{usd(analysis.perRetiree.cseaAvgBase)} (CSEA) and {usd(analysis.perRetiree.policeAvgBase)} (police). If jobs
@@ -274,14 +274,14 @@ export default function BuyoutPage() {
       </PlainCallout>
 
       <section style={{ ...card, display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(170px,1fr))', gap: 12, marginBottom: 14 }}>
-        <Stat label="Modeled eligible (upper bound)" value={String(analysis.eligibility.totalCount)} sub={`${analysis.eligibility.csea.count} CSEA · ${analysis.eligibility.police.count} police — actual is ${b.actualEligible.total}`} />
+        <Stat label="Modeled eligible (upper bound)" value={String(analysis.eligibility.totalCount)} sub={`${analysis.eligibility.csea.count} CSEA · ${analysis.eligibility.police.count} police: actual is ${b.actualEligible.total}`} />
         <Stat label="Their annual base salary" value={usd(analysis.eligibility.totalAnnualBase)} sub="reshapeable payroll" accent />
         <Stat label="Max one-time cost" value={usd(analysis.oneTimeCostMax)} sub="if everyone eligible takes it" />
         <Stat label="Break-even (refill at lower step)" value={`~${analysis.breakEvenYears_refill80.csea}–${analysis.breakEvenYears_refill80.police} yrs`} />
       </section>
 
       <h2 style={{ margin: '26px 0 4px', color: 'var(--rbl-title)', fontSize: 18 }}>Go deeper: the full cost-and-savings analysis</h2>
-      <p style={{ color: 'var(--rbl-text-muted)', fontSize: 13.5, margin: '0 0 8px' }}>The detail behind the short answer — open only what you want.</p>
+      <p style={{ color: 'var(--rbl-text-muted)', fontSize: 13.5, margin: '0 0 8px' }}>The detail behind the short answer: open only what you want.</p>
 
       <Detail title="Cost & yearly savings by how many take the buyout">
       <section style={{ ...card, marginBottom: 14 }}>
@@ -329,18 +329,18 @@ export default function BuyoutPage() {
         <section style={{ ...card, marginBottom: 18, borderColor: 'var(--rbl-success-border)' }}>
           <h3 style={{ marginTop: 0 }}>A more realistic backfill (using the actual salary steps)</h3>
           <p style={{ color: 'var(--rbl-text-body)', fontSize: 14.5, lineHeight: 1.55, marginTop: 0 }}>
-            The 20% figure above is a round number. Using the Town&apos;s actual salary schedule — where each job has a
-            full ladder of steps from entry to top — the gap between a long-tenured retiree and a new hire is usually
+            The 20% figure above is a round number. Using the Town&apos;s actual salary schedule, where each job has a
+            full ladder of steps from entry to top: the gap between a long-tenured retiree and a new hire is usually
             much larger. For the {analysis.realisticBackfill.matched} eligible positions where the schedule shows an
             entry step, refilling each at the bottom of the scale would cut their combined salary from
             {' '}<strong>{usd(analysis.realisticBackfill.currentBase)}</strong> to
-            {' '}<strong>{usd(analysis.realisticBackfill.replacementAtEntryStep)}</strong> — an annual salary saving of
+            {' '}<strong>{usd(analysis.realisticBackfill.replacementAtEntryStep)}</strong>: an annual salary saving of
             {' '}<strong style={{ color: 'var(--rbl-success)' }}>{usd(analysis.realisticBackfill.annualSavings)}/yr</strong>
             {' '}(about {analysis.realisticBackfill.savedShare}% of their pay, not 20%).
           </p>
           <p style={{ color: 'var(--rbl-text-body)', fontSize: 14.5, lineHeight: 1.55, margin: '0 0 12px' }}>
             The effect is largest for police: a top-step officer earns well over $110,000, while a new officer starts
-            near <strong>{usd(analysis.realisticBackfill.policeOfficerEntryStep ?? 0)}</strong> — so replacing one with
+            near <strong>{usd(analysis.realisticBackfill.policeOfficerEntryStep ?? 0)}</strong>, so replacing one with
             a rookie saves roughly <strong>$60,000 a year</strong>, every year. (This is a salary figure only;
             an academy-trained replacement also carries training costs, and the Town may choose to hold the post open
             instead.)
@@ -348,11 +348,11 @@ export default function BuyoutPage() {
           <div style={{ background: 'var(--rbl-warn-bg)', border: '1px solid var(--rbl-warn-border)', borderRadius: 10, padding: '12px 14px' }}>
             <strong style={{ color: 'var(--rbl-warn)' }}>Important: a retirement isn&apos;t always &quot;replace with a rookie.&quot;</strong>
             <p style={{ color: 'var(--rbl-warn-strong)', fontSize: 13.5, lineHeight: 1.55, margin: '6px 0 0' }}>
-              A vacancy can also be filled by <strong>promoting</strong> a current employee — who then gets a raise, so
+              A vacancy can also be filled by <strong>promoting</strong> a current employee, who then gets a raise, so
               the savings shrink and the vacancy just shifts down to <em>their</em> old role. It can be filled by a
               <strong> transfer</strong> from another department (moving the gap elsewhere), or the position can be
               <strong> eliminated or restructured</strong> (which saves more). For ranked jobs like police, that&apos;s
-              exactly what happens — a retiring sergeant triggers a promotion chain, and the rookie is hired at the
+              exactly what happens: a retiring sergeant triggers a promotion chain, and the rookie is hired at the
               bottom, so the real saving lands there, not in the sergeant&apos;s slot (<a href="#police-chain" style={{ color: 'var(--rbl-warn)', fontWeight: 800 }}>modeled below</a>).
               Treat the figures above as one illustrative path (direct replacement), not a guaranteed result.
             </p>
@@ -366,11 +366,11 @@ export default function BuyoutPage() {
         <section id="police-chain" style={{ ...card, marginBottom: 18 }}>
           <h3 style={{ marginTop: 0 }}>Police: where the saving really lands (the promotion chain)</h3>
           <p style={{ color: 'var(--rbl-text-strong)', fontSize: 14.5, lineHeight: 1.6, marginTop: 0 }}>
-            A ranked officer can&apos;t be replaced by a rookie of the same rank — the Town still needs a sergeant, a
+            A ranked officer can&apos;t be replaced by a rookie of the same rank: the Town still needs a sergeant, a
             lieutenant, a captain. So a ranked retirement doesn&apos;t erase that salary; it sets off a
             {' '}<strong>chain of promotions</strong> that keeps every rank filled and ends with one rookie hired at the
-            bottom. The recurring saving is therefore <strong>a top-step officer swapped for a rookie</strong> — the same
-            for every ranked retirement, no matter how senior — <em>not</em> the retiree&apos;s own rank salary swapped
+            bottom. The recurring saving is therefore <strong>a top-step officer swapped for a rookie</strong>: the same
+            for every ranked retirement, no matter how senior: <em>not</em> the retiree&apos;s own rank salary swapped
             for a rookie.
           </p>
 
@@ -450,7 +450,7 @@ export default function BuyoutPage() {
           <p style={{ color: 'var(--rbl-text-muted)', fontSize: 12.5, marginTop: 12, marginBottom: 0, lineHeight: 1.55 }}>
             Ranks and step salaries come from the Town&apos;s <a href={`${base}/downloads/`} style={{ color: 'var(--rbl-accent)', fontWeight: 700 }}>authorized 2025 salary schedule</a>.
             The chain model treats each ranked retirement as a top-step officer (about {usd(analysis.policeChain.officerTopStep)}) replaced by a
-            rookie ({usd(analysis.policeChain.officerEntryStep)}) — trimming the ranked group&apos;s claimed saving by
+            rookie ({usd(analysis.policeChain.officerEntryStep)}): trimming the ranked group&apos;s claimed saving by
             about {usd(analysis.policeChain.ranked.correction)}/yr versus assuming each rank&apos;s whole salary disappears.
             It is deliberately conservative: if newly promoted people start at lower steps of their higher ranks, the Town saves somewhat more.
           </p>
@@ -459,17 +459,17 @@ export default function BuyoutPage() {
 
       </Detail>
 
-      <Detail title="Retiree healthcare — the recurring cost the salary numbers miss">
+      <Detail title="Retiree healthcare: the recurring cost the salary numbers miss">
       {analysis.retireeHealthcare && (
         <section style={{ ...card, marginBottom: 18, borderColor: 'var(--rbl-warn-border)' }}>
           <h3 style={{ marginTop: 0 }}>What about retiree healthcare?</h3>
           <p style={{ color: 'var(--rbl-text-strong)', fontSize: 14.5, lineHeight: 1.6, marginTop: 0 }}>
-            The savings figures above count <strong>salary only</strong> — they do <strong>not</strong> subtract
+            The savings figures above count <strong>salary only</strong>: they do <strong>not</strong> subtract
             retiree healthcare, which is the biggest recurring cost of a retirement. Riverhead retirees keep
             Town-subsidized health coverage for life. As of the 2023 audit the Town already carried a
             {' '}<strong>{usd(analysis.retireeHealthcare.opebLiability2023)}</strong> retiree-health liability and paid
             {' '}<strong>{usd(analysis.retireeHealthcare.annualBenefitPayments2023)}</strong> that year for
-            {' '}{analysis.retireeHealthcare.retireesReceivingBenefits} retirees — about
+            {' '}{analysis.retireeHealthcare.retireesReceivingBenefits} retirees, about
             {' '}<strong>{usd(analysis.retireeHealthcare.perRetireeAnnualEstimate)} per retiree per year</strong>.
           </p>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(160px,1fr))', gap: 12, margin: '4px 0 14px' }}>
@@ -481,12 +481,12 @@ export default function BuyoutPage() {
           <p style={{ color: 'var(--rbl-text-strong)', fontSize: 14.5, lineHeight: 1.6, margin: 0 }}>
             Two things cut into the salary savings: <strong>(1)</strong> the buyout pulls each retiree&apos;s ~$17k/year
             health cost <em>forward</em>, and <strong>(2)</strong> if the job is refilled, the Town then pays health for
-            <strong> both</strong> the retiree <strong>and</strong> the new active employee — so healthcare spending for
+            <strong> both</strong> the retiree <strong>and</strong> the new active employee, so healthcare spending for
             that position can nearly double even as salary falls. So the true net saving is smaller than the salary
             numbers: for a police officer, roughly $60k/yr in salary savings minus ~$17k/yr of added retiree health is
             closer to <strong>~$43k/yr net</strong>; for a lower-paid CSEA role the health cost can offset most or all of
-            the salary saving. (Tellingly, the <strong>2019</strong> incentive <em>was</em> retiree healthcare — 48
-            months of paid premiums — which is exactly why it&apos;s such a large factor.)
+            the salary saving. (Tellingly, the <strong>2019</strong> incentive <em>was</em> retiree healthcare: 48
+            months of paid premiums, which is exactly why it&apos;s such a large factor.)
           </p>
           <p style={{ color: 'var(--rbl-text-muted)', fontSize: 12.5, marginTop: 10, marginBottom: 0 }}>
             Source: {analysis.retireeHealthcare.source} A precise net figure needs the Town&apos;s per-employee
@@ -562,7 +562,7 @@ export default function BuyoutPage() {
           <li style={{ color: 'var(--rbl-warn)', fontWeight: 600 }}>
             Superseded in part: the assumption above that participation is unknown until the September 1, 2026 election
             deadline was written before that deadline passed. The Board has since confirmed {uptake.windowRetirements}{' '}
-            retirements — {uptake.sworn} sworn, {uptake.civilian} civilian — read off the resolution record rather than
+            retirements: {uptake.sworn} sworn, {uptake.civilian} civilian, read off the resolution record rather than
             modeled.{' '}
             {windowSettled
               ? `The Board has since met past the October 20, 2026 cutoff this page uses for late acceptances, so no further resolution can join that count.`
@@ -578,7 +578,7 @@ export default function BuyoutPage() {
       <Detail title="Which employees appear eligible (estimate, not a decision)">
       <PlainCallout title="Read this first">
         These are current employees whose <strong>hire date and union</strong> match the program&apos;s service
-        requirements — an <strong>estimate, not a decision</strong>. Actual eligibility also depends on age and pension
+        requirements: an <strong>estimate, not a decision</strong>. Actual eligibility also depends on age and pension
         tier, which payroll doesn&apos;t show, and taking the buyout is entirely voluntary. Listing someone here does
         not mean they are retiring. Names and hire dates are already public payroll records.
       </PlainCallout>

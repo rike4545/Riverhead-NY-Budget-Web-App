@@ -7,7 +7,7 @@ const card = { background: 'var(--rbl-surface)', border: '1px solid var(--rbl-bo
 export const metadata = {
   title: 'Elected officials who also collect a public pension',
   description:
-    'A transparent, sourced review of Town of Riverhead elected officials and whether they also collect a New York State public pension while in office — legal, common, and public money either way.',
+    'A transparent, sourced review of Town of Riverhead elected officials and whether they also collect a New York State public pension while in office: legal, common, and public money either way.',
 }
 
 const STYLE: Record<string, { bg: string; fg: string; border: string }> = {
@@ -27,7 +27,7 @@ export default function OfficialsPage() {
   return (
     <PageShell title={data.title} subtitle={data.intro}>
       <div style={{ background: 'var(--rbl-info-bg)', border: '1px solid var(--rbl-info-border)', borderRadius: 12, padding: '14px 16px', marginBottom: 16, color: 'var(--rbl-info-text)', fontSize: 14.5, lineHeight: 1.6 }}>
-        <strong>It’s legal — this is disclosure, not an accusation.</strong> {data.legalNote}
+        <strong>It’s legal: this is disclosure, not an accusation.</strong> {data.legalNote}
       </div>
 
       <section style={{ ...card, display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(180px,1fr))', gap: 12, marginBottom: 16 }}>
@@ -37,7 +37,7 @@ export default function OfficialsPage() {
       </section>
 
       <PlainCallout title="What counts here">
-        We flag officials <strong>collecting</strong> a New York pension while in office — retirees from a government
+        We flag officials <strong>collecting</strong> a New York pension while in office: retirees from a government
         career. People still working a public job (even a long one) are <em>building</em> a pension, not drawing one, so
         they’re listed separately. Private-sector business owners have no public pension at all.
       </PlainCallout>

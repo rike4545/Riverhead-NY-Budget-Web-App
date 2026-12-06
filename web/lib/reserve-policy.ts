@@ -90,7 +90,7 @@ export type FundBalanceTier = {
 
 const TIER_MEANING: Record<FundBalanceClass, { what: string; spendable: FundBalanceTier['spendable'] }> = {
   Nonspendable: {
-    what: 'Cannot be spent — either not in spendable form, like inventory or prepaid items, or legally required to stay intact, like the principal of an endowment.',
+    what: 'Cannot be spent, either not in spendable form, like inventory or prepaid items, or legally required to stay intact, like the principal of an endowment.',
     spendable: 'no',
   },
   Restricted: {
@@ -106,7 +106,7 @@ const TIER_MEANING: Record<FundBalanceClass, { what: string; spendable: FundBala
     spendable: 'constrained',
   },
   Unassigned: {
-    what: 'The residual in the General Fund — spendable on any lawful purpose. This is the tier every reserve percentage on this page is measured against.',
+    what: 'The residual in the General Fund: spendable on any lawful purpose. This is the tier every reserve percentage on this page is measured against.',
     spendable: 'yes',
   },
 }
@@ -150,7 +150,7 @@ export const fundBalanceTrend = fundBalanceTiers.map((t) => {
 
 export const fundBalanceReading =
   `Of ${totalFundBalance.toLocaleString('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 })} in total General Fund balance at the close of ${latestFundBalanceYear}, ` +
-  `${unassignedFundBalance.toLocaleString('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 })} is Unassigned — spendable on anything lawful — and ` +
+  `${unassignedFundBalance.toLocaleString('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 })} is Unassigned, spendable on anything lawful, and ` +
   `${constrainedFundBalance.toLocaleString('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 })} sits in the four constrained tiers. ` +
   'Every percentage on this page measures the Unassigned tier, the only money free for any use. The Town’s own policy measures the total, including reserves, so this page’s test is the stricter one.'
 
@@ -261,14 +261,14 @@ export const deploymentOptions: DeploymentOption[] = [
     title: 'Start funding the accrued-leave reserve',
     amount: 1834915,
     detail:
-      "Accrued leave owed to employees grew from $9,773,700 to $11,608,615 during 2025 — $1,834,915 in one year, none of it set aside. General Municipal Law § 6-p lets the Board create an Employee Benefit Accrued Liability Reserve by resolution and put one-time money into it. Funding one year's growth will not retire the liability, which is larger than the whole deployable surplus, but it stops the unfunded gap widening while the 2026 retirement incentive converts part of it to cash. Because this transfer is not already in the adopted budget, the Comptroller’s guidance is that it takes a board resolution stating the amount and naming the reserve being credited.",
+      "Accrued leave owed to employees grew from $9,773,700 to $11,608,615 during 2025: $1,834,915 in one year, none of it set aside. General Municipal Law § 6-p lets the Board create an Employee Benefit Accrued Liability Reserve by resolution and put one-time money into it. Funding one year's growth will not retire the liability, which is larger than the whole deployable surplus, but it stops the unfunded gap widening while the 2026 retirement incentive converts part of it to cash. Because this transfer is not already in the adopted budget, the Comptroller’s guidance is that it takes a board resolution stating the amount and naming the reserve being credited.",
   },
   {
     number: 5,
-    title: 'CPF debt paydown — already done, and mostly not from this money',
+    title: 'CPF debt paydown: already done, and mostly not from this money',
     amount: 92000,
     detail:
-      "This one is history rather than a proposal. On July 7, 2026 the Board adopted Resolution 2026-642 unanimously, retiring the remaining Community Preservation Fund land-preservation debt five years ahead of its 2030 maturity and saving about $660,000 in future interest. The money came almost entirely from the CPF’s own fund balance — about $7.2M on top of the $2.75M already budgeted for the year’s debt service — which is a separate fund and never part of the General Fund surplus shown above. Only about $92,000 of General Fund balance was needed, because a small slice of the same 2018 bond series is tied to the General Fund. The CPF was left holding roughly $20.1M.,",
+      "This one is history rather than a proposal. On July 7, 2026 the Board adopted Resolution 2026-642 unanimously, retiring the remaining Community Preservation Fund land-preservation debt five years ahead of its 2030 maturity and saving about $660,000 in future interest. The money came almost entirely from the CPF’s own fund balance, about $7.2M on top of the $2.75M already budgeted for the year’s debt service, which is a separate fund and never part of the General Fund surplus shown above. Only about $92,000 of General Fund balance was needed, because a small slice of the same 2018 bond series is tied to the General Fund. The CPF was left holding roughly $20.1M.,",
   },
   {
     number: 6,
@@ -373,7 +373,7 @@ export const authorizedReserves: AuthorizedReserve[] = [
     exposure: 'Net pension liability at Dec. 31, 2025',
     exposureAmount: 27_346_801,
     detail:
-      "Absorbs swings in the Town's NYSLRS and PFRS bills. Riverhead's share moved from $21.4M to $27.3M in a single year on investment returns alone — movement the Town does not control and cannot budget away.",
+      "Absorbs swings in the Town's NYSLRS and PFRS bills. Riverhead's share moved from $21.4M to $27.3M in a single year on investment returns alone, a change the Town does not control and cannot budget away.",
   },
   {
     citation: 'GML § 6-e',
@@ -381,7 +381,7 @@ export const authorizedReserves: AuthorizedReserve[] = [
     exposure: planned2027 ? `Ceiling for Riverhead (10% of general + highway, 2027 ${planned2027.stage})` : 'Ceiling for Riverhead (10% of general + highway)',
     exposureAmount: planned2027 ? Math.round(planned2027.generalAndHighway / 10) : 7_703_241,
     detail:
-      `The one written for the problem the Town actually has. It may be used to lessen or prevent a projected levy increase above 2½%, and to absorb unanticipated revenue losses. For a town the ceiling is 10% of the town-wide general and highway funds${planned2027 ? `: ${usd0(planned2027.generalAndHighway)} in the 2027 ${planned2027.stage}, against about $77.0M in the 2026 budget, when the ceiling was $7,703,241` : ' — about $77.0M for 2026'}. Establishing it takes a board resolution subject to permissive referendum, and spending from it needs the chief executive officer’s recommendation plus a two-thirds board vote. If the balance ever exceeds the 10% ceiling, the excess must go to reducing the next year’s levy.`,
+      `The one written for the problem the Town actually has. It may be used to lessen or prevent a projected levy increase above 2½%, and to absorb unanticipated revenue losses. For a town the ceiling is 10% of the town-wide general and highway funds${planned2027 ? `: ${usd0(planned2027.generalAndHighway)} in the 2027 ${planned2027.stage}, against about $77.0M in the 2026 budget, when the ceiling was $7,703,241` : ', about $77.0M for 2026'}. Establishing it takes a board resolution subject to permissive referendum, and spending from it needs the chief executive officer’s recommendation plus a two-thirds board vote. If the balance ever exceeds the 10% ceiling, the excess must go to reducing the next year’s levy.`,
   },
 ]
 

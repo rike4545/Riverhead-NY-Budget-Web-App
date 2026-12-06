@@ -169,7 +169,7 @@ export default function FiscalImpactMeetings({ meetings }: { meetings: FiscalMee
           <h3 style={{ marginTop: 0, color: 'var(--rbl-title)' }}>What the Town’s own accounting says</h3>
           <p style={{ color: 'var(--rbl-text-body)', fontSize: 14.5, lineHeight: 1.6, margin: 0 }}>
             On <strong>{s.withAccounts}</strong> of this meeting’s <strong>{s.total}</strong> statements the preparer filled in
-            section G with actual chart-of-accounts codes — the appropriation account to be charged, the revenue source, or
+            section G with actual chart-of-accounts codes: the appropriation account to be charged, the revenue source, or
             an appropriation transfer. Those codes are matched below against the line items of the{' '}
             <a href={`${base}/funds/`} style={{ color: 'var(--rbl-accent)', fontWeight: 800 }}>2026 Adopted Budget</a>, so the
             question stops being “does this cost money?” and becomes “which budget line, and how much of it?”
@@ -182,7 +182,7 @@ export default function FiscalImpactMeetings({ meetings }: { meetings: FiscalMee
 
       {!lu && sc?.number && scRes && <section style={{ ...card, borderColor: 'var(--rbl-warn-border)' }}><h3 style={{ marginTop: 0 }}>Stated in the resolution, answered “No”</h3><p style={{ color: 'var(--rbl-text-strong)', fontSize: 15, lineHeight: 1.6, margin: 0 }}>Resolution <strong>{sc.number}</strong> — “{scRes.title}” — answers <strong>“No”</strong> on its fiscal-impact statement, but its own text states a cost of <strong style={{ color: 'var(--rbl-danger)' }}>{usd(sc.amount)}</strong>{scQuote ? <>: <q>{scQuote}</q></> : '.'}</p><a href={`${meetingHref}&q=${encodeURIComponent(sc.number)}`} style={{ display: 'inline-block', marginTop: 10, color: 'var(--rbl-link)', fontWeight: 900, fontSize: 13, textDecoration: 'none' }}>Open resolution {sc.number} in the meeting record →</a></section>}
 
-      {corrections.length > 0 && <p style={{ color: 'var(--rbl-text-body)', fontSize: 14.5, lineHeight: 1.55, margin: 0 }}>Of the <strong>{s.total}</strong> resolutions, <strong>{corrections.length}</strong> get a different answer here than the Town gave. <strong>{understatedNo.length}</strong> were marked <strong>no fiscal impact</strong> yet commit or change real money. Another <strong>{reserveDraw.length}</strong> the Town did flag as having an impact, but called <strong>absorbed by the existing budget</strong> — on a realistic read those draw on reserves, fund balance or borrowing, which is not the same as costing nothing.</p>}
+      {corrections.length > 0 && <p style={{ color: 'var(--rbl-text-body)', fontSize: 14.5, lineHeight: 1.55, margin: 0 }}>Of the <strong>{s.total}</strong> resolutions, <strong>{corrections.length}</strong> get a different answer here than the Town gave. <strong>{understatedNo.length}</strong> were marked <strong>no fiscal impact</strong> yet commit or change real money. Another <strong>{reserveDraw.length}</strong> the Town did flag as having an impact, but called <strong>absorbed by the existing budget</strong>, on a realistic read those draw on reserves, fund balance or borrowing, which is not the same as costing nothing.</p>}
 
       <FiscalImpactTable resolutions={m.resolutions} meetingRecord={meetingRecord} voteDetailState={evidence.kind} />
 

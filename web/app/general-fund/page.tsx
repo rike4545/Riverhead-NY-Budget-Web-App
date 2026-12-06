@@ -51,7 +51,7 @@ export default function GeneralFundPage() {
           { label: 'Adopted figures', text: 'these are the budgeted plans approved each year, not the final year-end actuals.' },
         ]}
       >
-        This page shows <strong>the General Fund from {g.firstYear} to {g.lastYear}</strong> — the main town budget — so you can see how spending
+        This page shows <strong>the General Fund from {g.firstYear} to {g.lastYear}</strong>, the main town budget, so you can see how spending
         and the property-tax bill have changed over time.
       </PlainCallout>
 
@@ -82,7 +82,7 @@ export default function GeneralFundPage() {
           series={series}
           format={(n) => `$${(n / 1e6).toFixed(0)}M`}
           height={340}
-          source={`Adopted budget figures for each year — the plan approved, not the year-end actual${tentativeYears.length ? `. ${tentativeYears.join(', ')} ${tentativeYears.length === 1 ? 'is' : 'are'} the Tentative budget, the only version the Town posted` : ''}.`}
+          source={`Adopted budget figures for each year: the plan approved, not the year-end actual${tentativeYears.length ? `. ${tentativeYears.join(', ')} ${tentativeYears.length === 1 ? 'is' : 'are'} the Tentative budget, the only version the Town posted` : ''}.`}
         />
       </section>
 

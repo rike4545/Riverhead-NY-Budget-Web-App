@@ -44,12 +44,12 @@ function consequence(a: ResolvedAccount): { text: string; tone: 'warn' | 'plain'
   }
   if (match.status === 'new-account') {
     return {
-      text: `Opened by this resolution under project ${match.project} — it is not in the adopted budget because it did not exist when the budget was adopted.`,
+      text: `Opened by this resolution under project ${match.project}: it is not in the adopted budget because it did not exist when the budget was adopted.`,
       tone: 'warn',
     }
   }
   if (match.status === 'non-operating') {
-    return { text: `${match.fundName} — outside the operating budget, so not a draw on an operating fund's surplus.`, tone: 'plain' }
+    return { text: `${match.fundName}: outside the operating budget, so not a draw on an operating fund's surplus.`, tone: 'plain' }
   }
   if (match.status === 'not-in-adopted-budget') {
     // Which side of the ledger decides whether this is remarkable. Revenue the
@@ -58,12 +58,12 @@ function consequence(a: ResolvedAccount): { text: string; tone: 'warn' | 'plain'
     // Town spending on a line it never voted money for, which is the finding.
     if (a.kind === 'revenue') {
       return {
-        text: `${match.fundName} — money coming in on a line the adopted budget does not carry, which is usual for a donation or an unbudgeted grant.`,
+        text: `${match.fundName}: money coming in on a line the adopted budget does not carry, which is usual for a donation or an unbudgeted grant.`,
         tone: 'plain',
       }
     }
     return {
-      text: `${match.fundName} — spending charged to a line the 2026 adopted budget does not carry. The Town did not appropriate this account.`,
+      text: `${match.fundName}: spending charged to a line the 2026 adopted budget does not carry. The Town did not appropriate this account.`,
       tone: 'warn',
     }
   }
@@ -78,7 +78,7 @@ function consequence(a: ResolvedAccount): { text: string; tone: 'warn' | 'plain'
   if (match.normalizedFrom) {
     const pct = share != null ? `${Math.round(share * 100)}% of ` : ''
     return {
-      text: `Statement writes ${match.normalizedFrom}; the budget spells the same line ${match.code} — ${pct}its ${usd(match.adopted2026)}.`,
+      text: `Statement writes ${match.normalizedFrom}; the budget spells the same line ${match.code}: ${pct}its ${usd(match.adopted2026)}.`,
       tone: share != null && share >= 0.25 ? 'warn' : 'plain',
     }
   }
@@ -112,7 +112,7 @@ export default function StatementAccounts({ funding }: { funding?: ResolutionFun
           One action, <strong>{split.lines.length}</strong> budget lines
           {split.departments.length > 1 && <> across <strong>{split.departments.length}</strong> departments</>}
           {split.largest && split.largest.share < 0.9 && (
-            <> — largest share {Math.round(split.largest.share * 100)}%</>
+            <>: largest share {Math.round(split.largest.share * 100)}%</>
           )}
           .
         </div>

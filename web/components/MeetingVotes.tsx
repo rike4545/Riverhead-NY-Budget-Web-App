@@ -81,8 +81,8 @@ export default function MeetingVotes() {
           style={{ padding: '10px 12px', border: '1px solid var(--rbl-border-strong)', borderRadius: 9, fontSize: 15, fontWeight: 700, maxWidth: '100%', minWidth: 0 }}>
           {meetings.map((m) => (
             <option key={m.slug} value={m.slug}>
-              {m.date} — {m.type} {m.preliminary
-                ? `(preliminary — ${m.docketCount ?? 0} resolutions, votes pending)`
+              {m.date}: {m.type} {m.preliminary
+                ? `(preliminary: ${m.docketCount ?? 0} resolutions, votes pending)`
                 : `(${m.total} votes${m.contested ? `, ${m.contested} contested` : ''})`}
             </option>
           ))}
@@ -93,7 +93,7 @@ export default function MeetingVotes() {
       </section>
 
       {!meeting && !error && <LoadingCard label="Loading the meeting record…" />}
-      {error && <LoadingCard label="Could not load this meeting — check your connection and reload." />}
+      {error && <LoadingCard label="Could not load this meeting: check your connection and reload." />}
 
       {meeting && meeting.preliminary && <PreliminaryPanel meeting={meeting} />}
 
@@ -170,7 +170,7 @@ export default function MeetingVotes() {
           </section>
 
           <p style={{ color: 'var(--rbl-text-muted)', fontSize: 13, lineHeight: 1.5 }}>
-            Source: {meetingsIndex.source.title} — {meeting.date}. Extracted from the official meeting minutes; the full text of each resolution is in the Town&apos;s minutes. &quot;Tabled&quot; items were postponed, not defeated. New meetings are added as the Town publishes their minutes.
+            Source: {meetingsIndex.source.title}: {meeting.date}. Extracted from the official meeting minutes; the full text of each resolution is in the Town&apos;s minutes. &quot;Tabled&quot; items were postponed, not defeated. New meetings are added as the Town publishes their minutes.
           </p>
         </>
       )}
@@ -180,7 +180,7 @@ export default function MeetingVotes() {
 
 function PreliminaryPanel({ meeting }: { meeting: Meeting }) {
   const docket = meeting.docket ?? []
-  return <><section style={card}><div style={{ color: 'var(--rbl-link)', fontWeight: 700, fontSize: 13.5 }}>{meeting.type}</div><h2 style={{ margin: '4px 0' }}>{meeting.date}</h2><div style={{ color: 'var(--rbl-text-muted)' }}>{meeting.calledToOrder ? `Called to order at ${meeting.calledToOrder}.` : ''}</div></section><section style={{ ...card, background: 'var(--rbl-warn-bg)', border: '1px solid var(--rbl-warn-border)', borderColor: 'var(--rbl-warn-border)' }}><div style={{ color: 'var(--rbl-warn-strong)', fontWeight: 900, fontSize: 15, marginBottom: 6 }}>Vote results not posted yet</div><p style={{ color: 'var(--rbl-warn-strong)', fontSize: 14, lineHeight: 1.6, margin: 0 }}>The Town Clerk has published this meeting&apos;s preliminary minutes — the {docket.length} resolutions on the docket are listed below — but the roll-call vote results are usually posted a few days later in a revised set of minutes. This page will fill in each member&apos;s vote automatically once the Town posts them.</p></section><section style={card}><h3 style={{ marginTop: 0 }}>Resolutions on the docket ({docket.length})</h3><div style={{ display: 'grid', gap: 8 }}>{docket.map((d) => <div key={d.number + d.seq} style={{ background: 'var(--rbl-surface-2)', border: '1px solid var(--rbl-border-subtle)', borderRadius: 10, padding: '10px 13px' }}><span style={{ color: 'var(--rbl-link)', fontWeight: 900, fontSize: 12 }}>{d.number}</span><div style={{ fontWeight: 600, color: 'var(--rbl-title)', marginTop: 2, lineHeight: 1.4, fontSize: 14 }}>{d.title}</div></div>)}{docket.length === 0 && <p style={{ color: 'var(--rbl-text-muted)' }}>No resolutions were listed in the preliminary minutes.</p>}</div><p style={{ color: 'var(--rbl-text-muted)', fontSize: 13, lineHeight: 1.5, marginTop: 14 }}>Source: {meetingsIndex.source.title} — {meeting.date} (preliminary minutes). Resolution numbers and titles are the Town&apos;s own; vote outcomes are pending the revised minutes.</p></section></>
+  return <><section style={card}><div style={{ color: 'var(--rbl-link)', fontWeight: 700, fontSize: 13.5 }}>{meeting.type}</div><h2 style={{ margin: '4px 0' }}>{meeting.date}</h2><div style={{ color: 'var(--rbl-text-muted)' }}>{meeting.calledToOrder ? `Called to order at ${meeting.calledToOrder}.` : ''}</div></section><section style={{ ...card, background: 'var(--rbl-warn-bg)', border: '1px solid var(--rbl-warn-border)', borderColor: 'var(--rbl-warn-border)' }}><div style={{ color: 'var(--rbl-warn-strong)', fontWeight: 900, fontSize: 15, marginBottom: 6 }}>Vote results not posted yet</div><p style={{ color: 'var(--rbl-warn-strong)', fontSize: 14, lineHeight: 1.6, margin: 0 }}>The Town Clerk has published this meeting&apos;s preliminary minutes: the {docket.length} resolutions on the docket are listed below, but the roll-call vote results are usually posted a few days later in a revised set of minutes. This page will fill in each member&apos;s vote automatically once the Town posts them.</p></section><section style={card}><h3 style={{ marginTop: 0 }}>Resolutions on the docket ({docket.length})</h3><div style={{ display: 'grid', gap: 8 }}>{docket.map((d) => <div key={d.number + d.seq} style={{ background: 'var(--rbl-surface-2)', border: '1px solid var(--rbl-border-subtle)', borderRadius: 10, padding: '10px 13px' }}><span style={{ color: 'var(--rbl-link)', fontWeight: 900, fontSize: 12 }}>{d.number}</span><div style={{ fontWeight: 600, color: 'var(--rbl-title)', marginTop: 2, lineHeight: 1.4, fontSize: 14 }}>{d.title}</div></div>)}{docket.length === 0 && <p style={{ color: 'var(--rbl-text-muted)' }}>No resolutions were listed in the preliminary minutes.</p>}</div><p style={{ color: 'var(--rbl-text-muted)', fontSize: 13, lineHeight: 1.5, marginTop: 14 }}>Source: {meetingsIndex.source.title}: {meeting.date} (preliminary minutes). Resolution numbers and titles are the Town&apos;s own; vote outcomes are pending the revised minutes.</p></section></>
 }
 
 function ResolutionRow({ r, shortName, rosterOrder }: { r: Resolution; shortName: (l: string) => string; rosterOrder: string[] }) {
@@ -197,8 +197,8 @@ function ViewToggle({ view, setView }: { view: 'meetings' | 'members'; setView: 
 function MembersPanel({ openMeeting }: { openMeeting: (slug: string) => void }) {
   const { data, error } = useFetchJson<MembersData>(MEMBERS_URL)
   if (!data && !error) return <LoadingCard label="Loading member records…" />
-  if (error || !data) return <LoadingCard label="Could not load member records — check your connection and reload." />
-  return <div style={{ display: 'grid', gap: 14 }}>{data.members.map((m) => <MemberCard key={m.key} m={m} current={m.years.includes(data.latestYear)} openMeeting={openMeeting} />)}<p style={{ color: 'var(--rbl-text-muted)', fontSize: 13, lineHeight: 1.5 }}>Source: {data.source.title}. {data.note} {data.partySource} A high &quot;voted for&quot; share is normal — most municipal resolutions are routine and pass unanimously; the dissents and abstentions are where members distinguish themselves.</p></div>
+  if (error || !data) return <LoadingCard label="Could not load member records: check your connection and reload." />
+  return <div style={{ display: 'grid', gap: 14 }}>{data.members.map((m) => <MemberCard key={m.key} m={m} current={m.years.includes(data.latestYear)} openMeeting={openMeeting} />)}<p style={{ color: 'var(--rbl-text-muted)', fontSize: 13, lineHeight: 1.5 }}>Source: {data.source.title}. {data.note} {data.partySource} A high &quot;voted for&quot; share is normal: most municipal resolutions are routine and pass unanimously; the dissents and abstentions are where members distinguish themselves.</p></div>
 }
 
 function MemberCard({ m, current, openMeeting }: { m: MemberRecord; current: boolean; openMeeting: (slug: string) => void }) {

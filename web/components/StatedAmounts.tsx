@@ -49,7 +49,7 @@ export default function StatedAmounts({ amounts }: { amounts?: StatedAmount[] | 
       <ul style={{ margin: '6px 0 0', paddingLeft: 18, color: 'var(--rbl-text-muted)', lineHeight: 1.45 }}>
         {sorted.map((a, i) => (
           <li key={i} style={{ marginBottom: 4 }}>
-            <strong style={{ color: 'var(--rbl-text-strong)' }}>{usd(a.amount)}</strong> — {ROLE_LABEL[a.role]}
+            <strong style={{ color: 'var(--rbl-text-strong)' }}>{usd(a.amount)}</strong>: {ROLE_LABEL[a.role]}
             {a.clause === 'resolved' ? ', in what the Board resolves' : a.clause === 'table' ? ', in the budget table' : ''}:{' '}
             <q>{a.quote}</q>
           </li>

@@ -19,7 +19,7 @@ const usd = (n: number) => new Intl.NumberFormat('en-US', { style: 'currency', c
 
 export const metadata = {
   title: 'The tax cap & Riverhead’s overrides',
-  description: 'How New York’s local-government property-tax levy limit is actually calculated, what an override does, and what Riverhead’s audited record shows.',
+  description: 'How New York’s local-government property-tax levy limit is calculated, what an override does, and what Riverhead’s audited record shows.',
 }
 
 const STATUS_STYLE: Record<string, { bg: string; fg: string; dot: string }> = {
@@ -61,12 +61,12 @@ export default function TaxCapPage() {
 
   return (
     <PageShell
-      title="The tax cap — the formula, the override, and Riverhead’s record"
+      title="The tax cap: the formula, the override, and Riverhead’s record"
       subtitle="The familiar 2% figure is only one input. This page separates New York’s actual levy-limit formula from Riverhead’s historical compliance record and from simple levy-growth comparisons."
     >
       <PlainCallout
         tips={[
-          { label: 'Levy, not tax rate', text: 'the law limits the covered property-tax levy — not the percentage change on an individual tax bill.' },
+          { label: 'Levy, not tax rate', text: 'the law limits the covered property-tax levy, not the percentage change on an individual tax bill.' },
           { label: '2% is one factor', text: 'the allowable levy growth factor is the lesser of inflation or 2%; it is not, by itself, Riverhead’s final legal levy limit.' },
           { label: 'Override means authority', text: 'a 60% local-law vote lets the Board adopt above the calculated limit, but does not require it to do so.' },
         ]}
@@ -106,7 +106,7 @@ export default function TaxCapPage() {
       </section>
 
       <section style={{ ...card, marginBottom: 16 }}>
-        <h2 style={{ marginTop: 0, color: 'var(--rbl-title)', fontSize: 20 }}>What an override does — and does not do</h2>
+        <h2 style={{ marginTop: 0, color: 'var(--rbl-title)', fontSize: 20 }}>What an override does, and does not do</h2>
         <p style={{ color: 'var(--rbl-text-strong)', fontSize: 14.5, lineHeight: 1.6, marginTop: 0 }}>{d.capBasics.override}</p>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(230px,100%),1fr))', gap: 10 }}>
           <Fact title="Required vote" text="At least 60% of the governing body’s voting power. On a five-member Town Board, that is three votes." />
@@ -197,7 +197,7 @@ export default function TaxCapPage() {
           </p>
         )}
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}><a href={`${base}/tax-cap-letter/`} style={pillLink}>The supervisors’ October letter, checked →</a><a href={`${base}/predict-2027/`} style={pillLink}>Open 2027 scenarios →</a><a href={OSC_2027} target="_blank" rel="noreferrer" style={pillLink}>OSC 2027 announcement ↗</a><a href={`${base}/sources/#osc-guidance`} style={pillLink}>Authority sources →</a></div>
-        <ProvenanceLine claimId="2027-growth-factor" status="official" source="NYS OSC — 2027 allowable levy growth factor" sourceHref={OSC_2027} asOf="July 15, 2026" evidenceHref="/sources/#osc-guidance" />
+        <ProvenanceLine claimId="2027-growth-factor" status="official" source="NYS OSC: 2027 allowable levy growth factor" sourceHref={OSC_2027} asOf="July 15, 2026" evidenceHref="/sources/#osc-guidance" />
       </section>
     </PageShell>
   )

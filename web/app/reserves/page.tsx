@@ -127,7 +127,7 @@ const districtReserves = savings
 const signedDollars = (n: number) => `${n < 0 ? '−' : '+'}${dollars(Math.abs(n))}`
 
 export const metadata = {
-  title: 'Reserves & fund balance policy — how much cushion is enough?',
+  title: 'Reserves & fund balance policy: how much cushion is enough?',
   description:
     "The five GASB classifications of Riverhead's General Fund balance, how its savings stack up against its own reserve rules after netting what 2026 has already committed, a one-time deployment plan for the ceiling on what is left, and how the Town's written rule and savings compare with neighboring towns'.",
 }
@@ -141,7 +141,7 @@ const spendableTone: Record<string, { label: string; color: string; bg: string; 
 }
 
 const healthNote: Record<string, string> = {
-  healthy: "The savings cushion is above the 15% floor in the Town's policy — a good sign.",
+  healthy: "The savings cushion is above the 15% floor in the Town's policy: a good sign.",
   watch: 'Reserves are near the policy minimum. Watch for further draw-downs.',
   atRisk: 'Reserves are below the policy minimum. Ask the Town about its plan to replenish.',
 }
@@ -171,17 +171,17 @@ export default function ReservesPage() {
       <PlainCallout
         tips={[
           { label: 'Unassigned fund balance', text: reserveYearAudited
-            ? 'the "rainy-day" savings with no strings attached — the FY2025 year-end figure from the independent audit the Town Board accepted on September 1, 2026, not a mid-year estimate. It is one of five classifications; the other four are shown below.'
-            : 'the "rainy-day" savings with no strings attached — the FY2025 year-end figure from the Town\u2019s Annual Financial Report, not a mid-year estimate. It is one of five classifications; the other four are shown below.' },
+            ? 'the "rainy-day" savings with no strings attached: the FY2025 year-end figure from the independent audit the Town Board accepted on September 1, 2026, not a mid-year estimate. It is one of five classifications; the other four are shown below.'
+            : 'the "rainy-day" savings with no strings attached: the FY2025 year-end figure from the Town\u2019s Annual Financial Report, not a mid-year estimate. It is one of five classifications; the other four are shown below.' },
           { label: 'Policy floor', text: `Riverhead's policy, Resolution 918 of 2011, sets a 15% floor and no ceiling. It says money above the floor may be used to cut the next year's property taxes, for one-time capital costs, or for natural emergencies.` },
-          { label: 'One-time vs. recurring', text: 'money above the floor is one-time money — good for debt paydown, capital or one year of tax relief, not for permanent new spending.' },
+          { label: 'One-time vs. recurring', text: 'money above the floor is one-time money: good for debt paydown, capital or one year of tax relief, not for permanent new spending.' },
           { label: 'Opening vs. available', text: `the ${reserveYearAudited ? 'audited' : 'reported'} figure for December 31, 2025. The Board has voted against it all year, so what is left is the smaller number, and it is the one every plan here is priced against.` },
         ]}
       >
         The General Fund ended FY2025 with <strong>{dollars(unassignedFundBalance)}</strong> in unassigned reserves —{' '}
         <strong>{pct(openingPercentOfAppropriations)}</strong> of the {dollars(appropriations)} 2026 General Fund
         budget. The Board has since committed <strong>{dollars(committedThisYear)}</strong> of it by resolution, which puts
-        a ceiling of <strong>{dollars(unassignedCeiling)}</strong> on what is left — <strong>{pct(pctOfApprop)}</strong>,
+        a ceiling of <strong>{dollars(unassignedCeiling)}</strong> on what is left: <strong>{pct(pctOfApprop)}</strong>,
         still well above the Town&apos;s 15% policy floor. A ceiling, not a balance: there is no 2026 financial report.
         Every plan below is priced against that second figure rather than the opening one.
       </PlainCallout>
@@ -344,7 +344,7 @@ export default function ReservesPage() {
         <h3 style={{ marginTop: 0, color: 'var(--rbl-title)' }}>The five classifications of fund balance</h3>
         <p style={{ color: 'var(--rbl-text-body)', fontSize: 14.5, marginTop: 0 }}>
           Every percentage above measures one tier. GASB Statement 54 splits a fund&apos;s balance into five, ordered by
-          how hard the money is to spend — and the Town&apos;s audit reports all five. {fundBalanceReading}
+          how hard the money is to spend, and the Town&apos;s audit reports all five. {fundBalanceReading}
         </p>
 
         <div style={{ display: 'grid', gap: 16 }}>
@@ -494,7 +494,7 @@ export default function ReservesPage() {
           </p>
         )}
         <p style={{ color: 'var(--rbl-text-muted)', fontSize: 12.8, lineHeight: 1.55, marginTop: 12 }}>
-          Why a ceiling rather than a balance. These are authorizations, not cash out the door — a budget adjustment
+          Why a ceiling rather than a balance. These are authorizations, not cash out the door: a budget adjustment
           permits spending, and what was consumed appears in the next financial report. Several adopted draws state no
           amount at all, so the committed side is itself a floor and the remainder could be lower. And fund balance
           moves for reasons no resolution records: revenue beating budget and departments underspending together swung
@@ -578,7 +578,7 @@ export default function ReservesPage() {
                 <div style={{ fontSize: 12.3, marginTop: 3, color: option.coveredInFull ? 'var(--rbl-text-faint)' : 'var(--rbl-warn-strong)', fontWeight: option.coveredInFull ? 500 : 700 }}>
                   {option.coveredInFull
                     ? `${dollars(option.remainingAfter)} left after this one`
-                    : `Runs out here — ${dollars(Math.abs(option.remainingAfter))} short of funding this in full`}
+                    : `Runs out here: ${dollars(Math.abs(option.remainingAfter))} short of funding this in full`}
                 </div>
               </div>
             </div>
@@ -610,7 +610,7 @@ export default function ReservesPage() {
                 {option.fundsRecurringCost && (
                   <p style={{ color: 'var(--rbl-warn-strong)', fontSize: 12.8, margin: '4px 0 0', lineHeight: 1.5 }}>
                     This one funds <em>posts</em>, which recur. The rule at the top of this page is that one-time money
-                    suits debt paydown and capital rather than permanent new spending — so on the page&apos;s own
+                    suits debt paydown and capital rather than permanent new spending, so on the page&apos;s own
                     reading it sits awkwardly here whether or not the money were there.
                   </p>
                 )}
@@ -764,11 +764,11 @@ export default function ReservesPage() {
       )}
 
       <h2 style={{ margin: '26px 0 4px', color: 'var(--rbl-title)', fontSize: 18 }}>Go deeper</h2>
-      <p style={{ color: 'var(--rbl-text-muted)', fontSize: 13.5, margin: '0 0 8px' }}>The breakdown, peer comparisons, and a draw-down tool — open only what you want.</p>
+      <p style={{ color: 'var(--rbl-text-muted)', fontSize: 13.5, margin: '0 0 8px' }}>The breakdown, peer comparisons, and a draw-down tool: open only what you want.</p>
 
-      <Detail title="Community block grants — who would get funded">
+      <Detail title="Community block grants, who would get funded">
       <section style={{ ...card, marginBottom: 16 }}>
-        <h3 style={{ marginTop: 0, color: 'var(--rbl-title)' }}>Community block grants — who would get funded</h3>
+        <h3 style={{ marginTop: 0, color: 'var(--rbl-title)' }}>Community block grants, who would get funded</h3>
         <p style={{ color: 'var(--rbl-text-body)', fontSize: 14.5, marginTop: 0 }}>
           The breakdown behind deployment option #6 above: four nonprofits serving Riverhead and the East End. These
           amounts are this site&apos;s own illustrative sizing, not an official Town budget line or commitment.

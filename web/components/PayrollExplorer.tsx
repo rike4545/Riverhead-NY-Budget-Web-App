@@ -192,24 +192,24 @@ export default function PayrollExplorer({ link }: { link?: PayrollLink }) {
       {/* Table */}
       <section style={card}>
         <ColumnGuide items={[
-          { term: 'Regular', plain: 'Base salary or wages — the normal pay, not counting overtime.' },
+          { term: 'Regular', plain: 'Base salary or wages: the normal pay, not counting overtime.' },
           { term: 'Overtime', plain: 'Extra pay for hours worked beyond the normal schedule.' },
-          { term: 'Other pay', plain: 'Everything on top of base and overtime: longevity, holiday and shift differentials, stipends, retroactive pay, and leave/termination buy-outs. That last group mixes sick and vacation buy-backs with severance and health-insurance opt-out buy-backs — only the buy-backs are accrued leave. Hover the column heading, or click a row, for the breakdown.' },
-          { term: 'Gross Pay', plain: 'Base pay + overtime + other pay, all added together — the total actually paid for the year.' },
+          { term: 'Other pay', plain: 'Everything on top of base and overtime: longevity, holiday and shift differentials, stipends, retroactive pay, and leave/termination buy-outs. That last group mixes sick and vacation buy-backs with severance and health-insurance opt-out buy-backs: only the buy-backs are accrued leave. Hover the column heading, or click a row, for the breakdown.' },
+          { term: 'Gross Pay', plain: 'Base pay + overtime + other pay, all added together: the total actually paid for the year.' },
           { term: 'Group', plain: 'The union or bargaining group the employee belongs to (for example PBA for police, CSEA for many town workers). Elected, appointed, management and part-time staff are not union-covered.' },
           { term: 'Titles marked “·Jan. schedule”', plain: 'The Town’s payroll export only includes job titles and departments from 2022 onward. For 2018 to 2021, a title marked this way comes from the Town Board’s January salary resolution for that year, which names every employee on a salary schedule with a title and pay group; the department is filled only where the pay group is a department (Police, Highway, Water, Sewer, Street Lighting). Seasonal and part-time workers are not on those schedules, so many of them stay blank.' },
           { term: 'Hired', plain: 'When the Town’s payroll report says the person was hired. The 2024 and 2025 reports on file give only the year, so for those years the full date comes from the person’s earlier report and is marked “·carried”. People hired in 2024 or 2025 show just the year. Someone who left and came back may show their first hire date.' },
           { term: 'Titles marked “·carried”', plain: 'Where someone was not on that year’s salary schedule but held one unchanging title in every later year on record, it is carried back and marked: an inference, not something the Town reported for that year. Anyone whose title ever changed is left blank instead, so a later promotion is never written into an earlier year.' },
         ]} />
         <div style={{ color: 'var(--rbl-text-body)', fontSize: 13, marginBottom: 8, lineHeight: 1.5 }}>
-          <strong>Tip:</strong> click any employee row to expand a full breakdown of how their gross pay is built —
+          <strong>Tip:</strong> click any employee row to expand a full breakdown of how their gross pay is built:
           base + overtime + each addition (longevity, holiday, stipends, buy-outs, retro) adds up to the total.
         </div>
         <div style={{ color: 'var(--rbl-text-body)', fontWeight: 700, marginBottom: 10, fontSize: 14 }}>
           {loading
             ? 'Loading employee records…'
             : loadError
-              ? 'Could not load the employee records — check your connection and reload.'
+              ? 'Could not load the employee records: check your connection and reload.'
               : `Showing ${Math.min(limit, filtered.length).toLocaleString()} of ${filtered.length.toLocaleString()} employees`}
         </div>
         <div style={{ overflowX: 'auto' }}>
@@ -223,7 +223,7 @@ export default function PayrollExplorer({ link }: { link?: PayrollLink }) {
                 <SortHeader label="Group" column="union" sort={sort} onSort={sortBy} text />
                 <SortHeader
                   label="Regular" column="regular" sort={sort} onSort={sortBy} align="right"
-                  tip={{ heading: 'Regular (base pay)', body: 'Base salary or wages for normal scheduled hours — before overtime and before any of the additions in “Other pay.”' }}
+                  tip={{ heading: 'Regular (base pay)', body: 'Base salary or wages for normal scheduled hours: before overtime and before any of the additions in “Other pay.”' }}
                 />
                 <SortHeader
                   label="Overtime" column="overtime" sort={sort} onSort={sortBy} align="right"
@@ -231,11 +231,11 @@ export default function PayrollExplorer({ link }: { link?: PayrollLink }) {
                 />
                 <SortHeader
                   label="Other pay" column="other" sort={sort} onSort={sortBy} align="right"
-                  tip={{ heading: 'Other pay — what’s in it', body: <OtherPayTip rows={filtered} /> }}
+                  tip={{ heading: 'Other pay: what’s in it', body: <OtherPayTip rows={filtered} /> }}
                 />
                 <SortHeader
                   label="Gross Pay" column="gross" sort={sort} onSort={sortBy} align="right"
-                  tip={{ heading: 'Gross Pay', body: 'Base pay + overtime + other pay — the total actually paid out for the year, before taxes and deductions. This is what the Town spent on that person, not their take-home.' }}
+                  tip={{ heading: 'Gross Pay', body: 'Base pay + overtime + other pay: the total actually paid out for the year, before taxes and deductions. This is what the Town spent on that person, not their take-home.' }}
                 />
                 <th style={th} aria-label="expand" />
               </tr>
@@ -306,7 +306,7 @@ export default function PayrollExplorer({ link }: { link?: PayrollLink }) {
       <p style={{ color: 'var(--rbl-text-muted)', fontSize: 13, lineHeight: 1.5 }}>
         Source: {payrollSource.title}. {payrollNote} Overtime is summed from the detailed overtime pay codes, and each
         gross is broken into base pay, overtime, and the additions on top (longevity, holiday &amp; shift differentials,
-        stipends, buy-outs, retroactive pay, and smaller adjustments) — click any row to see the parts add up to the
+        stipends, buy-outs, retroactive pay, and smaller adjustments): click any row to see the parts add up to the
         total. The export reports department, title, and pay class from 2022 onward; earlier titles are marked with where they came from. Verify against the official records before relying on them.
       </p>
     </div>
@@ -432,7 +432,7 @@ function OtherPayTip({ rows }: { rows: PayrollRecord[] }) {
       )}
       <span style={{ display: 'block', marginTop: 8, paddingTop: 7, borderTop: '1px solid rgba(255,255,255,.16)', color: '#cbd9e6' }}>
         <strong style={{ color: 'var(--rbl-surface)' }}>“Leave &amp; termination buy-outs” is mixed.</strong> It holds sick and
-        vacation buy-backs — the accrued leave the Town owes — together with severance and health-insurance opt-out
+        vacation buy-backs, the accrued leave the Town owes, together with severance and health-insurance opt-out
         buy-backs, which are not leave at all. In 2023 sick and vacation buy-backs were about 44% of that line.
       </span>
       <span style={{ display: 'block', marginTop: 6, color: '#9fb6ca' }}>
@@ -454,8 +454,8 @@ function Inferred({ value, inferred }: { value: string; inferred: false | 'carri
   return (
     <span
       title={schedule
-        ? 'Not in this year’s payroll export — from the Town Board’s January salary resolution for this year, as the schedule words it. For a department, the schedule’s pay group.'
-        : 'Not reported for this year — carried back from another year in which this person held this same value, unchanged.'}
+        ? 'Not in this year’s payroll export, from the Town Board’s January salary resolution for this year, as the schedule words it. For a department, the schedule’s pay group.'
+        : 'Not reported for this year: carried back from another year in which this person held this same value, unchanged.'}
       style={{ fontStyle: 'italic', color: 'var(--rbl-text-muted)', borderBottom: '1px dotted var(--rbl-border-strong)', cursor: 'help' }}
     >
       {value}

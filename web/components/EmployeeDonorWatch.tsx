@@ -49,7 +49,7 @@ export default function EmployeeDonorWatch({ officials, startYear, endYear }: { 
           <h3 style={{ margin: 0, color: 'var(--rbl-title)' }}>Town employee donors</h3>
           <p style={{ margin: '4px 0 0', color: 'var(--rbl-text-muted)', fontSize: 13, maxWidth: 560, lineHeight: 1.5 }}>
             Cross-references Town payroll employees against individual campaign donors to the committees above. Matched by
-            name only — this is disclosure context, not an accusation. Modest personal donations from Town employees to
+            name only: this is disclosure context, not an accusation. Modest personal donations from Town employees to
             sitting or former officials are common and legal.
           </p>
         </div>

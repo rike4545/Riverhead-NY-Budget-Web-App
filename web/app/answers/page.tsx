@@ -7,19 +7,19 @@ const card = { background: 'var(--rbl-surface)', border: '1px solid var(--rbl-bo
 export const metadata = {
   title: 'What do you want to know about Riverhead’s money?',
   description:
-    'Plain answers to the questions residents actually ask — why taxes went up, what the Town spends, who earns what, how much it owes, what happens next year — each with the real figure and a link to the page that proves it.',
+    'Plain answers to the questions residents ask (why taxes went up, what the Town spends, who earns what, how much it owes, what happens next year) each with the real figure and a link to the page that proves it.',
 }
 
 export default function AnswersPage() {
   return (
     <PageShell
       title="What do you want to know?"
-      subtitle={`${answerCount} questions residents actually ask, each answered with a real number and a link to the page that shows the work. Nothing here is new analysis — it is the same figures the rest of the site publishes, arranged the way you would ask for them.`}
+      subtitle={`${answerCount} questions residents ask, each answered with a real number and a link to the page that shows the work. Nothing here is new analysis: it is the same figures the rest of the site publishes, arranged the way you would ask for them.`}
     >
       <section style={{ background: 'var(--rbl-fill-brand)', color: 'white', borderRadius: 16, padding: '20px 22px', marginBottom: 18 }}>
         <h2 style={{ fontSize: 23, margin: '4px 0 6px' }}>Start with the question, not the spreadsheet.</h2>
         <p style={{ margin: '0 0 14px', color: '#cbdcec', lineHeight: 1.5, maxWidth: 760 }}>
-          If your question is already answered below, jump straight to it. If you need a specific record, use Search Everything — it searches the underlying budget, payroll, votes, funds, and financial documents.
+          If your question is already answered below, jump straight to it. If you need a specific record, use Search Everything: it searches the underlying budget, payroll, votes, funds, and financial documents.
         </p>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 9 }}>
           {[
@@ -61,7 +61,7 @@ export default function AnswersPage() {
 
       <section id="limits" style={{ ...card, marginBottom: 20, scrollMarginTop: 16, borderColor: 'var(--rbl-warn-border)' }}>
         <h2 style={{ margin: '0 0 4px', color: 'var(--rbl-title)', fontSize: 20 }}>What this site can’t answer</h2>
-        <p style={{ color: 'var(--rbl-text-body)', fontSize: 14.2, lineHeight: 1.6, margin: '0 0 14px', maxWidth: 760 }}>Just as useful as knowing what is here. These are the questions people arrive with that this site genuinely does not answer — with a pointer to who does, where one exists.</p>
+        <p style={{ color: 'var(--rbl-text-body)', fontSize: 14.2, lineHeight: 1.6, margin: '0 0 14px', maxWidth: 760 }}>Just as useful as knowing what is here. These are the questions people arrive with that this site does not answer, with a pointer to who does, where one exists.</p>
         <div style={{ display: 'grid', gap: 10 }}>
           {limits.map((l) => (
             <div key={l.q} style={{ background: 'var(--rbl-surface-2)', border: '1px solid var(--rbl-border-subtle)', borderRadius: 12, padding: '14px 16px' }}>

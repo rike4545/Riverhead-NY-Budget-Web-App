@@ -55,7 +55,7 @@ const NON_UNION_LABELS: Record<string, string> = {
   // its own bucket (unlike the elected/appointed-board inferences, which are
   // folded into ELE/APT directly in separation-pay.ts since those already have
   // a real code).
-  '~appointed': 'Department head / appointed — group inferred',
+  '~appointed': 'Department head / appointed: group inferred',
   '~unknown': 'Group not recorded',
 }
 const groupLabel = (code: string, unionLabels: Record<string, string>) =>
@@ -69,10 +69,10 @@ export default function SeparationPay(p: SeparationPayProps) {
     <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0,1fr)', gap: 16 }}>
       {/* Frame: the thing people suspect, and where the money actually is */}
       <section style={{ background: 'var(--rbl-info-bg)', border: '1px solid var(--rbl-info-border)', borderRadius: 14, padding: '16px 18px' }}>
-        <strong style={{ color: 'var(--rbl-title)', fontSize: 16 }}>Where end-of-career money actually shows up</strong>
+        <strong style={{ color: 'var(--rbl-title)', fontSize: 16 }}>Where end-of-career money shows up</strong>
         <p style={{ color: 'var(--rbl-info-text)', fontSize: 14.5, lineHeight: 1.65, margin: '6px 0 0' }}>
           A common suspicion about municipal payroll is that people run up overtime late in a career to lift a pension.
-          In Riverhead&apos;s records that is <strong>not</strong> what happens — median final-year overtime is about{' '}
+          In Riverhead&apos;s records that is <strong>not</strong> what happens: median final-year overtime is about{' '}
           <strong>{p.overtimeFinalYearRatio.toFixed(2)}×</strong> the same person&apos;s own prior average, meaning
           overtime <em>falls</em> at the end of a career. The end-of-career money is in a different column entirely:
           the residual left when you subtract base pay and overtime from gross pay. That is where accrued-leave payouts
@@ -111,7 +111,7 @@ export default function SeparationPay(p: SeparationPayProps) {
         </div>
 
         <p style={{ color: 'var(--rbl-text-muted)', fontSize: 13, lineHeight: 1.6, margin: '12px 0 0' }}>
-          Source: {p.liability.source.title} — {p.liability.source.detail}.
+          Source: {p.liability.source.title}: {p.liability.source.detail}.
         </p>
       </section>
 
@@ -144,10 +144,10 @@ export default function SeparationPay(p: SeparationPayProps) {
         <div style={{ background: 'var(--rbl-surface-2)', border: '1px solid var(--rbl-border-subtle)', borderRadius: 10, padding: '11px 13px', marginBottom: 12, color: 'var(--rbl-text-body)', fontSize: 13.5, lineHeight: 1.6 }}>
           <strong style={{ color: 'var(--rbl-title)' }}>Not all of these are unions.</strong> CSEA, the PBA and the SOA are
           bargaining units, and their leave and buy-back terms are set in a negotiated contract. Elected, appointed,
-          management and non-represented staff are not union-covered — their leave benefits come from Board policy or
+          management and non-represented staff are not union-covered: their leave benefits come from Board policy or
           an individual agreement, which is a different accountability path for the same kind of cost. Where the Town
           reported no group at all, the pay class and job title are used to say at least whether the person was
-          union-covered; the rows that remain genuinely unidentifiable are mostly people who left before 2022, when the
+          union-covered; the rows that remain unidentifiable are mostly people who left before 2022, when the
           Town began reporting titles and departments at all.
         </div>
         <div style={{ overflowX: 'auto' }}>
@@ -184,7 +184,7 @@ export default function SeparationPay(p: SeparationPayProps) {
       <section style={{ ...card }}>
         <h3 style={{ margin: '0 0 8px', color: 'var(--rbl-title)', fontSize: 17 }}>What would settle this</h3>
         <p style={{ color: 'var(--rbl-text-strong)', fontSize: 14.5, lineHeight: 1.65, margin: '0 0 8px' }}>
-          <strong>The document:</strong> {p.whatWouldSettleIt.document} — {p.whatWouldSettleIt.line}.
+          <strong>The document:</strong> {p.whatWouldSettleIt.document}: {p.whatWouldSettleIt.line}.
         </p>
         <p style={{ color: 'var(--rbl-text-strong)', fontSize: 14.5, lineHeight: 1.65, margin: 0 }}>
           <strong>What&apos;s missing:</strong> {p.whatWouldSettleIt.ask}

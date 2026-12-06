@@ -111,7 +111,7 @@ export default function WorkforceByDepartment() {
         </div>
 
         {/* The list spans every department staffed in any year, so it runs one
-            longer than the latest-year count in the stat above — P/T Police was
+            longer than the latest-year count in the stat above: P/T Police was
             staffed through 2024 and not in 2025. Saying the span here is
             cheaper than leaving a reader to reconcile 66 against 65. */}
         <div style={{ color: 'var(--rbl-text-body)', fontWeight: 700, marginBottom: 8, fontSize: 14 }}>
@@ -146,7 +146,7 @@ export default function WorkforceByDepartment() {
 
         <p style={{ color: 'var(--rbl-text-muted)', fontSize: 12, marginTop: 12, marginBottom: 0, lineHeight: 1.5 }}>
           {data.departmentNote} {data.churnNote} Counts are distinct employees paid in that department that year, so they add up to
-          the Town&apos;s payroll headcount — {totalLatest.toLocaleString()} in {latestYear}. The titles listed under
+          the Town&apos;s payroll headcount: {totalLatest.toLocaleString()} in {latestYear}. The titles listed under
           a department do not, for two reasons: the same title can sit in several departments, and a few people each
           year carry a department but no title at all. Where that happens the shortfall is shown on its own{' '}
           <em>no title recorded</em> line rather than left to look like an arithmetic error. Source:{' '}

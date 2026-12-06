@@ -58,7 +58,7 @@ export function CasualNote({ casual, total, year }: { casual: Record<string, num
   const regular = total - n
   return (
     <div style={{ color: 'var(--rbl-text-muted)', fontSize: 11.5, marginTop: 2, lineHeight: 1.45 }}>
-      <span title="The Town's NON-TIME, Part Time and Seasonal pay classes — seasonal recreation staff, and appointed board members paid a stipend">
+      <span title="The Town's NON-TIME, Part Time and Seasonal pay classes: seasonal recreation staff, and appointed board members paid a stipend">
         {year}: {regular.toLocaleString()} regular · <strong style={{ fontWeight: 700 }}>{n.toLocaleString()} seasonal or part-time</strong>
       </span>
     </div>

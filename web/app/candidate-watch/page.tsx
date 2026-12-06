@@ -40,14 +40,14 @@ export default function CandidateWatchPage() {
   return (
     <PageShell
       title="2026 Candidate Watch"
-      subtitle="Who was on the November 3 ballot for Riverhead Town office — with each candidate's campaign links and, in their own words, what they're running on."
+      subtitle="Who was on the November 3 ballot for Riverhead Town office, with each candidate's campaign links and, in their own words, what they're running on."
     >
       <UnofficialElectionResult />
       <div style={{ ...card, marginBottom: 18, background: 'var(--rbl-teal-bg)' }}>
         <strong style={{ color: 'var(--rbl-teal)' }}>Want the numbers behind the promises?</strong>{' '}
         <span style={{ color: 'var(--rbl-teal-strong)', fontSize: 14.5, lineHeight: 1.6 }}>
-          This page is each candidate in their own words. For an even-handed cost–benefit look at every plank — plus a
-          non-partisan fiscal view of the Town&apos;s repeated tax increases — see{' '}
+          This page is each candidate in their own words. For an even-handed cost–benefit look at every plank, plus a
+          non-partisan fiscal view of the Town&apos;s repeated tax increases: see{' '}
           <a href={`${base}/candidate-cost-benefit/`} style={{ color: 'var(--rbl-teal)', fontWeight: 800 }}>Candidate Proposals: Cost &amp; Benefit</a>.
         </span>
       </div>
@@ -113,9 +113,9 @@ export default function CandidateWatchPage() {
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(150px,1fr))', gap: 12 }}>
           <DateItem label="Primary (held)" value={cal.primary} />
           <DateItem label="General election" value={cal.generalElection} highlight />
-          <DateItem label="Filing — major parties" value={cal.filingDeadlineMajorParties} />
-          <DateItem label="Filing — independents" value={cal.filingDeadlineIndependents} />
-          <DateItem label="Filing — other parties" value={cal.filingDeadlineOtherParties} />
+          <DateItem label="Filing: major parties" value={cal.filingDeadlineMajorParties} />
+          <DateItem label="Filing: independents" value={cal.filingDeadlineIndependents} />
+          <DateItem label="Filing: other parties" value={cal.filingDeadlineOtherParties} />
         </div>
       </section>
 

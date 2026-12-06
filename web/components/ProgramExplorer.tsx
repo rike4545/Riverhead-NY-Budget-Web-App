@@ -379,7 +379,7 @@ function PerPerson({ series, year, compare, people, base }: { series: ProgramSer
         </span>
       </div>
       <p style={{ color: 'var(--rbl-text-muted)', fontSize: 12, lineHeight: 1.5, margin: '10px 0 0' }}>
-        Sources: residents, {people.populationSource}; households and income, {people.censusTitle} — {people.censusDataset}. Household count carries a margin of error, so treat
+        Sources: residents, {people.populationSource}; households and income, {people.censusTitle}: {people.censusDataset}. Household count carries a margin of error, so treat
         per-household figures as approximate. “All in” adds debt service and money set aside to the services&apos; net cost.
       </p>
     </section>

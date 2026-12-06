@@ -14,16 +14,16 @@ const STATUS: Record<TownResponse['status'], { label: string; bg: string; fg: st
 }
 
 export const metadata = {
-  title: 'Know Your Rights — ICE, and the 2026 New York protections',
+  title: 'Know Your Rights: ICE, and the 2026 New York protections',
   description:
-    'What your rights are if immigration agents come to your home, your workplace, or stop you in public, the six protections New York enacted in the FY27 budget, and the Long Island phone numbers that actually answer — corrected for Riverhead, not New York City.',
+    'What your rights are if immigration agents come to your home, your workplace, or stop you in public, the six protections New York enacted in the FY27 budget, and the Long Island phone numbers that answer: corrected for Riverhead, not New York City.',
 }
 
 export default function KnowYourRightsPage() {
   return (
     <PageShell
       title="Know Your Rights"
-      subtitle="Your rights when immigration agents come to your door, your job, or stop you on the road — plus the six protections New York wrote into the FY27 budget in May 2026, and the numbers to call from Riverhead."
+      subtitle="Your rights when immigration agents come to your door, your job, or stop you on the road, plus the six protections New York wrote into the FY27 budget in May 2026, and the numbers to call from Riverhead."
     >
       <PlainCallout
         title="Why this is on a budget site"
@@ -63,7 +63,7 @@ export default function KnowYourRightsPage() {
         <h2 style={{ marginTop: 0, marginBottom: 4, color: 'var(--rbl-title)', fontSize: 24 }}>What New York changed in 2026</h2>
         <p style={{ color: 'var(--rbl-text-strong)', fontSize: 15, lineHeight: 1.6, marginTop: 0 }}>
           Signed <strong>{stateLaw.signed}</strong> as part of the <strong>{stateLaw.vehicle}</strong>. These are
-          state protections, so they cover Riverhead — unlike the New York City local laws that most know-your-rights
+          state protections, so they cover Riverhead: unlike the New York City local laws that most know-your-rights
           material describes.
         </p>
         <div style={{ display: 'grid', gap: 10 }}>
@@ -79,12 +79,12 @@ export default function KnowYourRightsPage() {
         </div>
       </section>
 
-      {/* What the neighbouring towns actually did about it. */}
+      {/* What the neighbouring towns did about it. */}
       <section style={{ ...card, marginBottom: 18 }}>
         <h2 style={{ marginTop: 0, marginBottom: 4, color: 'var(--rbl-title)', fontSize: 24 }}>What the towns around here decided</h2>
         <p style={{ color: 'var(--rbl-text-strong)', fontSize: 15, lineHeight: 1.6, marginTop: 0 }}>
           The state law sets a floor. It does not tell a town how its own police should behave when federal agents
-          arrive — each town answers that for itself, and three neighbours answered it three different ways.
+          arrive: each town answers that for itself, and three neighbours answered it three different ways.
         </p>
 
         <div style={{ display: 'grid', gap: 12 }}>

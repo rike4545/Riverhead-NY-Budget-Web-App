@@ -32,7 +32,7 @@ const usd = (n: number) => new Intl.NumberFormat('en-US', { style: 'currency', c
 const millions = (n: number) => `$${(n / 1e6).toFixed(2)}M`
 
 export const metadata = {
-  title: 'Riverhead’s Community Housing Plan — the law, the choices and the revenue',
+  title: 'Riverhead’s Community Housing Plan: the law, the choices and the revenue',
   description:
     "New York Town Law § 64-k allows the five Peconic Bay towns to establish a 0.5% community-housing transfer tax, subject to a local law and mandatory referendum. Four towns adopted the measure; Riverhead did not put it to voters. Here is the legal process, the regional record and an illustrative estimate based on Riverhead’s audited transfer-tax revenue.",
 }
@@ -64,14 +64,14 @@ export default function HousingPlanPage() {
     >
       <PlainCallout
         tips={[
-          { label: 'What the law offers', text: `a ${(HOUSING_FUND_RATE * 100).toFixed(1)}% real-estate transfer tax on top of the CPF's 2%, dedicated to community housing — but a town may not spend a dollar of it until it adopts a community housing plan by local law.` },
-          { label: 'Where Riverhead stands', text: 'it is the only one of the five Peconic Bay towns with no plan and no fund. The Town Board declined to put the question on the 2022 ballot, so Riverhead residents never voted on it — the other four towns’ residents did, and all four said yes.' },
-          { label: 'What this page is', text: 'a gap analysis, not an accusation. The board made a policy choice it was entitled to make and gave its reasons — they are laid out here alongside the case for revisiting it, and the dollar estimate is shown with the assumptions that would move it.' },
+          { label: 'What the law offers', text: `a ${(HOUSING_FUND_RATE * 100).toFixed(1)}% real-estate transfer tax on top of the CPF's 2%, dedicated to community housing, but a town may not spend a dollar of it until it adopts a community housing plan by local law.` },
+          { label: 'Where Riverhead stands', text: 'it is the only one of the five Peconic Bay towns with no plan and no fund. The Town Board declined to put the question on the 2022 ballot, so Riverhead residents never voted on it: the other four towns’ residents did, and all four said yes.' },
+          { label: 'What this page is', text: 'a gap analysis, not an accusation. The board made a policy choice it was entitled to make and gave its reasons: they are laid out here alongside the case for revisiting it, and the dollar estimate is shown with the assumptions that would move it.' },
         ]}
       >
         Since collections began {statute.collectionsBegan}, the four participating towns have raised about{' '}
         <strong>{millions(fourTownTotal.amount)}</strong> for housing. Riverhead has raised{' '}
-        <strong>$0</strong> — and on the Town&apos;s own audited transfer-tax revenue, the same tax here would have
+        <strong>$0</strong>, and on the Town&apos;s own audited transfer-tax revenue, the same tax here would have
         produced an illustrative gross amount of <strong>{millions(forgoneLow)}–{millions(forgoneHigh)}</strong> through {forgoneThroughYear}, before the higher exemptions and any change in sales behavior. This is not money owed to the Town or a guaranteed revenue forecast.
       </PlainCallout>
 
@@ -89,10 +89,10 @@ export default function HousingPlanPage() {
 
       {/* ------------------------------------------------------------------ */}
       <section style={{ ...card, marginBottom: 16 }}>
-        <h3 style={{ marginTop: 0, color: 'var(--rbl-title)' }}>What the law actually requires</h3>
+        <h3 style={{ marginTop: 0, color: 'var(--rbl-title)' }}>What the law requires</h3>
         <p style={{ color: 'var(--rbl-text-body)', fontSize: 14.5, marginTop: 0, lineHeight: 1.6 }}>
           The {statute.name} ({statute.citation}, enacted {statute.enactedYear} and amended {statute.amendedYear})
-          names {statute.towns.join(', ')} — all five Peconic Bay towns, Riverhead included. It is not a Hamptons-only
+          names {statute.towns.join(', ')}, all five Peconic Bay towns, Riverhead included. It is not a Hamptons-only
           statute. Six steps stand between a town and a spendable housing fund, and only one of them belongs to the
           voters:
         </p>
@@ -129,7 +129,7 @@ export default function HousingPlanPage() {
         <div style={{ marginTop: 14, borderTop: '1px solid var(--rbl-border-subtle)', paddingTop: 12 }}>
           <strong style={{ color: 'var(--rbl-title)', fontSize: 14 }}>Who sits on the advisory board that reviews the plan</strong>
           <p style={{ color: 'var(--rbl-text-muted)', fontSize: 13, margin: '4px 0 8px' }}>
-            The statute specifies the seats — a town cannot staff it with insiders alone:
+            The statute specifies the seats, so a town cannot staff it with insiders alone:
           </p>
           <ul style={{ margin: 0, paddingLeft: 18, color: 'var(--rbl-text-body)', fontSize: 14, lineHeight: 1.7 }}>
             {advisoryBoardSeats.map((seat) => <li key={seat}>{seat}</li>)}
@@ -139,15 +139,15 @@ export default function HousingPlanPage() {
 
       {/* ------------------------------------------------------------------ */}
       <section style={{ ...card, marginBottom: 16 }}>
-        <h3 style={{ marginTop: 0, color: 'var(--rbl-title)' }}>What the other four towns did — and Shelter Island in particular</h3>
+        <h3 style={{ marginTop: 0, color: 'var(--rbl-title)' }}>What the other four towns did, and Shelter Island in particular</h3>
         <p style={{ color: 'var(--rbl-text-body)', fontSize: 14.5, marginTop: 0, lineHeight: 1.6 }}>
-          Every figure in this table is <strong>reported</strong> — from coverage of the annual East End transfer-tax
-          tallies and the towns&apos; own housing pages — not from audited statements this site parses. Riverhead&apos;s
+          Every figure in this table is <strong>reported</strong>, from coverage of the annual East End transfer-tax
+          tallies and the towns&apos; own housing pages, not from audited statements this site parses. Riverhead&apos;s
           row is the exception: there is no fund, so there is nothing to report.
         </p>
         <BarRows
           title="Collected for housing since the tax took effect"
-          lede="Four towns levy the same half-percent. Riverhead's bar is empty because there is no fund to collect into — not because collections were poor."
+          lede="Four towns levy the same half-percent. Riverhead's bar is empty because there is no fund to collect into, not because collections were poor."
           rows={peerTowns
             .filter((t) => t.collected != null)
             .sort((a, b) => (b.collected ?? 0) - (a.collected ?? 0))
@@ -204,7 +204,7 @@ export default function HousingPlanPage() {
       <section style={{ ...card, marginBottom: 16, background: 'var(--rbl-sky-bg)', border: '1px solid var(--rbl-sky-border)' }}>
         <h3 style={{ marginTop: 0, color: 'var(--rbl-info-text)' }}>The Shelter Island model, step by step</h3>
         <p style={{ color: 'var(--rbl-info-text)', fontSize: 14.5, lineHeight: 1.65, marginTop: 0 }}>
-          Shelter Island is the smallest of the five towns by population, and it still ran the full sequence — a
+          Shelter Island is the smallest of the five towns by population, and it still ran the full sequence: a
           reminder that the work scales down. Its fund law came first ({shelterIsland.fundLocalLaw}), the voters approved it
           ({shelterIsland.referendum}), the town widened the board that would write the plan
           ({shelterIsland.boardExpanded}), and the plan followed in {shelterIsland.planYear}.
@@ -267,7 +267,7 @@ export default function HousingPlanPage() {
                 <tr key={y.year} style={{ borderTop: '1px solid var(--rbl-border-subtle)' }}>
                   <td style={{ ...td, fontWeight: 800, color: 'var(--rbl-title)' }}>
                     {y.year}
-                    {y.partialYear && <span style={{ color: 'var(--rbl-warn)', fontWeight: 600, fontSize: 12, display: 'block' }}>tax began April 1 — {statute.firstYearMonths} months, not 12</span>}
+                    {y.partialYear && <span style={{ color: 'var(--rbl-warn)', fontWeight: 600, fontSize: 12, display: 'block' }}>tax began April 1: {statute.firstYearMonths} months, not 12</span>}
                   </td>
                   <td style={{ ...td, textAlign: 'right' }}>{usd(y.cpfRevenue)}</td>
                   <td style={{ ...td, textAlign: 'right', fontWeight: 800, color: 'var(--rbl-warn)' }}>{usd(y.quarterShare)}</td>
@@ -302,7 +302,7 @@ export default function HousingPlanPage() {
         <h3 style={{ marginTop: 0, color: 'var(--rbl-title)' }}>The argument, both directions</h3>
         <p style={{ color: 'var(--rbl-text-body)', fontSize: 14.5, marginTop: 0, lineHeight: 1.6 }}>
           The 2022 decision had reasons behind it, and they are not frivolous. Here they are next to the case for
-          taking the question back up — so a resident can weigh both rather than be handed one.
+          taking the question back up, so a resident can weigh both rather than be handed one.
         </p>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(300px,100%),1fr))', gap: 14 }}>
           <div>
@@ -338,7 +338,7 @@ export default function HousingPlanPage() {
 
       {/* ------------------------------------------------------------------ */}
       <section style={{ ...card, marginBottom: 16, background: 'var(--rbl-surface-2)' }}>
-        <h3 style={{ marginTop: 0, color: 'var(--rbl-title)' }}>Questions a resident can actually ask</h3>
+        <h3 style={{ marginTop: 0, color: 'var(--rbl-title)' }}>Questions a resident can ask</h3>
         <p style={{ color: 'var(--rbl-text-body)', fontSize: 14.5, marginTop: 0, lineHeight: 1.6 }}>
           The Town Board takes public comment at every meeting, and the{' '}
           <a href={`${base}/meetings/`} style={{ color: 'var(--rbl-accent)', fontWeight: 800 }}>vote record</a> shows who votes
@@ -361,7 +361,7 @@ export default function HousingPlanPage() {
           {confidenceBadge('STATUTE')} statutory substance,{' '}
           {confidenceBadge('REPORTED')} news coverage or a town&apos;s own pages,{' '}
           {confidenceBadge('VERIFIED')} traceable to a document this site parses. Riverhead&apos;s transfer-tax
-          revenue — the basis of the dollar estimate — comes from the Town&apos;s audited CPF financial statements via
+          revenue, the basis of the dollar estimate, comes from the Town&apos;s audited CPF financial statements via
           this site&apos;s own{' '}
           <a href={`${base}/community-preservation-fund/`} style={{ color: 'var(--rbl-accent)', fontWeight: 800 }}>
             Community Preservation Fund
@@ -382,7 +382,7 @@ export default function HousingPlanPage() {
 
       <p style={{ color: 'var(--rbl-text-muted)', fontSize: 13, lineHeight: 1.55 }}>
         Riverhead&apos;s row in every table above reads the same way: {riverhead.planStatus.toLowerCase()}, and{' '}
-        {riverhead.referendum.toLowerCase()}. That is a description of the statute and the Town&apos;s record — not a
+        {riverhead.referendum.toLowerCase()}. That is a description of the statute and the Town&apos;s record, not a
         claim about anyone&apos;s motives.
       </p>
     </PageShell>

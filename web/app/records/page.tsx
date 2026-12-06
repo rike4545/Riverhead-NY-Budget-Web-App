@@ -9,7 +9,7 @@ const p = { margin: '0 0 12px', color: 'var(--rbl-text-strong)', fontSize: 15.5,
 const h2 = { margin: '0 0 10px', fontSize: 20, color: 'var(--rbl-title)' } as const
 
 export const metadata = {
-  title: 'Records to request — Freedom of Information Law requests to the Town of Riverhead',
+  title: 'Records to request: Freedom of Information Law requests to the Town of Riverhead',
   description:
     'Records this site looked for and did not find published, each with a ready Freedom of Information Law request to the Town of Riverhead, how to send it, and a calculator for the legal deadlines.',
 }

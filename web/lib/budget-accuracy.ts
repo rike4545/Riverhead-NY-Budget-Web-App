@@ -97,7 +97,7 @@ const specs: FlagSpec[] = [
     action: () => 'Confirm how the purchases are authorized and paid for, whether by transfers within the Highway fund or from its reserves, and budget the equipment line at what it costs.',
   },
   {
-    title: 'Town Attorney — Outside Legal Services',
+    title: 'Town Attorney: Outside Legal Services',
     accounts: ['A01-1-1420-433-000-00000'],
     plainEnglish: 'Fees for outside lawyers the Town Attorney’s office hires, separate from the office’s own staff.',
     issue: (f) => `Budgeted at ${usd(b(f, ADOPTED_YEAR))} every year since ${unchangedSince(f)}, it cost ${usd(a(f, 2023))} in 2023, ${usd(a(f, 2024))} in 2024 and ${usd(a(f, 2025))} in 2025. By June 30, ${ADOPTED_YEAR} it had cost ${usd(f.ytd(ADOPTED_YEAR) ?? 0)}, ${(f.ytd(ADOPTED_YEAR) ?? 0) > b(f, ADOPTED_YEAR) ? 'more than the whole year’s budget' : 'most of the year’s budget'}. The ${budgetYear} ${proposalLabel} budgets ${usd(f.proposed ?? 0)} again.`,
@@ -107,7 +107,7 @@ const specs: FlagSpec[] = [
     title: 'Police Sick Buy-Back',
     accounts: ['A01-3-3120-152-000-00000'],
     plainEnglish: 'This is payment for unused sick leave under police contract or work rules. It can come from retirement or separation payouts, annual sick-leave sellbacks if permitted, or accumulated sick banks converting into cash.',
-    issue: (f) => `Over budget in ${Y1} (${usd(a(f, Y1))} against ${usd(b(f, Y1))}) and in ${Y2} (${usd(a(f, Y2))} against ${usd(b(f, Y2))}). The ${ADOPTED_YEAR} budget cut the line to ${usd(b(f, ADOPTED_YEAR))}, and ${usd(f.ytd(ADOPTED_YEAR) ?? 0)} of it was spent by June 30 — before the seven PBA retirements under this year’s incentive, which let each retiree cash out up to 30 accrued sick days. The ${budgetYear} ${proposalLabel} budgets ${usd(f.proposed ?? 0)}.`,
+    issue: (f) => `Over budget in ${Y1} (${usd(a(f, Y1))} against ${usd(b(f, Y1))}) and in ${Y2} (${usd(a(f, Y2))} against ${usd(b(f, Y2))}). The ${ADOPTED_YEAR} budget cut the line to ${usd(b(f, ADOPTED_YEAR))}, and ${usd(f.ytd(ADOPTED_YEAR) ?? 0)} of it was spent by June 30: before the seven PBA retirements under this year’s incentive, which let each retiree cash out up to 30 accrued sick days. The ${budgetYear} ${proposalLabel} budgets ${usd(f.proposed ?? 0)}.`,
     action: () => 'Budget sick-leave payouts at what they have cost, including the incentive retirements, and say which contract terms drive them.',
   },
   {
