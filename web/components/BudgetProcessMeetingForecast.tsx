@@ -26,6 +26,8 @@ type Forecast = {
   why: string
   statute: string
   lawUrl: string
+  /** What the meeting record shows, once the budget is adopted (minutes, agenda packets, lib/budget-amendments-2027.ts). */
+  outcome: string
 }
 
 const schedule = scheduleJson as TimelineData
@@ -39,6 +41,7 @@ const forecasts: Forecast[] = [
     confidence: 'High',
     why: 'The tentative budget must be presented to the Board at a regular or special meeting by October 5. Riverhead’s next published regular meeting is October 6, so the initial presentation must occur earlier; October 6 is the first regular meeting positioned for formal review, revisions, or conversion to the preliminary budget.',
     statute: 'Town Law §106(3)–(4)',
+    outcome: 'The Board adopted Resolution 2026-923 unanimously, directing the Town Clerk to publish and post notice of the public hearing on the 2027 Preliminary Budget.',
     lawUrl: 'https://www.nysenate.gov/legislation/laws/TWN/106',
   },
   {
@@ -47,6 +50,7 @@ const forecasts: Forecast[] = [
     confidence: 'Medium',
     why: 'This is the last published regular meeting before the November 5 hearing deadline. It is a natural window for final preliminary-budget revisions, hearing procedure, and—only if needed—tax-cap override steps. None of those are treated as actual agenda items until the Town publishes them.',
     statute: 'Town Law §§106, 108',
+    outcome: 'The Board adopted six amendments to the 2027 Preliminary Budget, Resolutions 2026-935 to 2026-940: five by 4–0 and one unanimously.',
     lawUrl: 'https://www.nysenate.gov/legislation/laws/TWN/108',
   },
   {
@@ -55,6 +59,7 @@ const forecasts: Forecast[] = [
     confidence: 'Very high',
     why: 'Town Law requires the preliminary-budget hearing on or before the Thursday immediately following the general election. In 2026 that deadline is Thursday, November 5—and Riverhead has a regular Town Board meeting scheduled that exact day.',
     statute: 'Town Law §108',
+    outcome: 'The hearing was held. The minutes record it opening at 2:32 p.m. with “No public comment,” and held open for written comment for 10 days, to November 15.',
     lawUrl: 'https://www.nysenate.gov/legislation/laws/TWN/108',
   },
   {
@@ -63,6 +68,7 @@ const forecasts: Forecast[] = [
     confidence: 'Very high',
     why: 'The annual budget must be adopted by November 20. November 17 was Riverhead’s last regular Town Board meeting before that deadline, and the Board adopted the 2027 budget that night, Resolution 2026-995, 5–0.',
     statute: 'Town Law §109(2)',
+    outcome: 'The Board adopted the 2027 budget, Resolution 2026-995, 5–0: the Preliminary unchanged, $120,854,219 across all funds.',
     lawUrl: 'https://www.nysenate.gov/legislation/laws/TWN/109',
   },
 ]
@@ -80,14 +86,17 @@ function formatDate(date: string) {
 }
 
 export default function BudgetProcessMeetingForecast() {
+  const adopted = Boolean(stageDoc(2027, 'adopted'))
   return (
     <section aria-label="2027 budget process meeting forecast" style={{ margin: '22px 0 28px' }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap', alignItems: 'end', marginBottom: 10 }}>
         <div>
-          <div style={{ color: 'var(--rbl-badge)', fontSize: 13, fontWeight: 700 }}>2027 budget process · forecast</div>
-          <h2 style={{ margin: '3px 0 4px', color: 'var(--rbl-title)', fontSize: 23 }}>Which Town Board meetings are likely to carry the budget?</h2>
+          <div style={{ color: 'var(--rbl-badge)', fontSize: 13, fontWeight: 700 }}>{adopted ? '2027 budget process · the record' : '2027 budget process · forecast'}</div>
+          <h2 style={{ margin: '3px 0 4px', color: 'var(--rbl-title)', fontSize: 23 }}>{adopted ? 'Which Town Board meetings carried the budget' : 'Which Town Board meetings are likely to carry the budget?'}</h2>
           <p style={{ margin: 0, color: 'var(--rbl-text-muted)', maxWidth: 850, fontSize: 13.5, lineHeight: 1.5 }}>
-            These are predictions derived from New York Town Law deadlines and Riverhead&apos;s published meeting dates. They are intentionally separate from the official agenda-item list above. A prediction becomes an actual item only when the Town publishes it.
+            {adopted
+              ? 'Before the budget was adopted these cards were predictions from New York Town Law deadlines and Riverhead’s published meeting dates. Each now shows what the meeting record shows.'
+              : <>These are predictions derived from New York Town Law deadlines and Riverhead&apos;s published meeting dates. They are intentionally separate from the official agenda-item list above. A prediction becomes an actual item only when the Town publishes it.</>}
           </p>
         </div>
       </div>
@@ -116,17 +125,17 @@ export default function BudgetProcessMeetingForecast() {
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(260px,100%),1fr))', gap: 10 }}>
         {forecasts.map((f) => {
           const meeting = byDate.get(f.date)
-          const actual = publishedBudgetItem(meeting)
+          const actual = adopted || publishedBudgetItem(meeting)
           return (
             <article key={f.date} data-budget-forecast-date={f.date} style={{ background: 'var(--rbl-surface)', border: '1px solid var(--rbl-border-subtle)', borderRadius: 14, padding: 14 }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8, flexWrap: 'wrap' }}>
                 <span style={{ color: 'var(--rbl-title)', fontWeight: 900, fontSize: 13 }}>{formatDate(f.date)}</span>
                 <span style={{ background: actual ? 'var(--rbl-success-bg)' : 'var(--rbl-surface-2)', color: actual ? 'var(--rbl-success-strong)' : 'var(--rbl-text-muted)', borderRadius: 999, padding: '2px 8px', fontSize: 10.5, fontWeight: 900 }}>
-                  {actual ? 'PUBLISHED BUDGET ITEM' : `${f.confidence.toUpperCase()} FORECAST`}
+                  {adopted ? 'WHAT HAPPENED' : actual ? 'PUBLISHED BUDGET ITEM' : `${f.confidence.toUpperCase()} FORECAST`}
                 </span>
               </div>
               <h3 style={{ color: 'var(--rbl-title)', fontSize: 16, margin: '7px 0 5px' }}>{f.phase}</h3>
-              <p style={{ color: 'var(--rbl-text-body)', fontSize: 12.8, lineHeight: 1.5, margin: 0 }}>{f.why}</p>
+              <p style={{ color: 'var(--rbl-text-body)', fontSize: 12.8, lineHeight: 1.5, margin: 0 }}>{adopted ? f.outcome : f.why}</p>
               <div style={{ marginTop: 8, fontSize: 11.5 }}>
                 <a href={f.lawUrl} target="_blank" rel="noreferrer" style={link}>{f.statute} ↗</a>
               </div>

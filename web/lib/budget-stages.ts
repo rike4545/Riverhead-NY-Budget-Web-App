@@ -135,3 +135,19 @@ export function fundTentativeToAdopted(fund: string) {
     })
     .filter((x): x is { year: number; from: number; to: number; delta: number; pct: number } => x !== null)
 }
+
+/** The newest year whose Adopted budget is parsed. */
+export function newestAdoptedYear(): number {
+  return Math.max(...Object.keys(budgetStages.years).map(Number).filter((y) => stageDoc(y, 'adopted')))
+}
+
+/** Each fund's tax levy in the newest Adopted budget, largest first, funds with no levy left out. */
+export function adoptedLevyByFund(): { year: number; source: StageDoc['source']; total: number; funds: { code: string; name: string; levy: number }[] } {
+  const year = newestAdoptedYear()
+  const doc = stageDoc(year, 'adopted') as StageDoc
+  const funds = Object.entries(doc.funds)
+    .map(([code, f]) => ({ code, name: f.name, levy: f.levy ?? 0 }))
+    .filter((f) => f.levy > 0)
+    .sort((a, b) => b.levy - a.levy)
+  return { year, source: doc.source, total: funds.reduce((s, f) => s + f.levy, 0), funds }
+}

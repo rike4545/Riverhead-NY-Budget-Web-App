@@ -451,7 +451,7 @@ export const preposession = {
 // this project with the longest tail for ordinary taxpayers.
 export const idaAssistance = {
   headline: 'A tax-abatement application is pending, and nothing has been decided',
-  status: 'Application accepted for review, August 3, 2026. No assistance approved.',
+  status: 'Application accepted August 3, 2026. Public hearing opened September 28 and continued October 5; another is noticed for December 7, 2026. No assistance approved in the agency’s posted agendas through November 2.',
   timeline:
     'J. Petrocelli Riverhead Town Square LLC applied to the Riverhead Industrial Development Agency for financial assistance in November 2025 and amended the application on June 12, 2026 to reflect the hotel-only plan. The IDA accepted the amended application on August 3, 2026: one day before the Town Board granted site plan and special permit approval.',
   whatWasAsked:
@@ -459,9 +459,9 @@ export const idaAssistance = {
   notPublic:
     'The application itself is not public. Newsday reported in June 2026 that it had filed a Freedom of Information Law request to obtain it. So the twenty-year figure above rests on what the developer’s attorney said in a public meeting rather than on a document anyone outside the agency has read.',
   whatWasDecided:
-    'Nothing yet. The IDA resolution accepts the amended application for review and authorizes Chairman James Farley to engage Camoin Associates to prepare an absorption and impact study at the applicant’s expense. A public hearing must be held before the agency decides, and none has been noticed: the agency’s own public hearing notices page carried nothing for this project when this page was written, its most recent posting of any kind dating to February 2024.',
+    'Nothing yet, as far as the agency’s posted agendas show. On August 3 the IDA accepted the amended application for review and authorized Chairman James Farley to engage Camoin Associates to prepare an absorption and impact study at the applicant’s expense. Its notice dated September 17 set a public hearing for September 28 under Article 18-A of the General Municipal Law, naming mortgage recording tax and sales tax exemptions and an “abatement of real property taxes consistent with the uniform tax exemption policies (‘UTEP’) of the Agency.” The October 5 agenda lists a “Continuation of Public Hearing” on the application, the November 2 agenda an “Acknowledgment of correspondence with regard to application of J Petrocelli,” and the agency has noticed a further public hearing on the application for December 7, 2026 at 5:00 p.m., published in the Riverhead News-Review on November 26.',
   whatToWatchFor:
-    'When the hearing is noticed it will appear on the Riverhead IDA’s public hearing notices page, linked in the sources below. Judging by what the agency posted for comparable applications, the notice is usually accompanied by the application itself, a Camoin Associates report, a cost-benefit calculator and the authorizing resolution, which together are the documents that would let a resident work out what the abatement is worth and who bears it. That hearing is the point at which the public can be heard on this, and it is the only one.',
+    'The December 7 hearing, at 5:00 p.m. at Town Hall, 4 West Second Street, is where the public can be heard; the notices are on the Riverhead IDA’s public hearing notices page, linked in the sources below. For comparable applications the agency has also posted the application, a Camoin Associates report, a cost-benefit calculator and the authorizing resolution, which together would let a resident work out what the abatement is worth and who bears it. Watch the agency’s agendas for a resolution approving or denying assistance.',
   projectCost:
     'The amended application estimates total project cost at about $35.1 million: a branded 94-room hotel with roughly 8,800 square feet of first-floor specialty retail, restaurant and food-hall space. That is a later and larger figure than the $32.67 million in the July 2025 development budget shown above.',
   alreadyPromised:
@@ -856,7 +856,7 @@ export const legalQuestions = {
       document:
         'The recitals state that obtaining a PILOT agreement “is a material requirement of this Agreement,” that its payment, escalation and term must be “acceptable to Master Developer in its sole, but reasonable, discretion,” and that failing to obtain one “shall have a material adverse impact on the economics of the transactions contemplated in this Agreement.”',
       record:
-        'The Town signed that in August 2025. The agency accepted the application for review on August 3, 2026, has approved nothing, and has scheduled no hearing.',
+        'The Town signed that in August 2025. The agency accepted the application for review on August 3, 2026, opened a public hearing on September 28 and has noticed another for December 7; its posted agendas show no approval.',
       resolves:
         'Nothing documentary. It is a question about whether the commitment was appropriate to make, which is for residents and the Board.',
       weight: 'lighter' as const,

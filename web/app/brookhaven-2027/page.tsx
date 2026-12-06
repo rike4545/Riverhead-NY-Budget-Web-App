@@ -69,7 +69,7 @@ export default function BrookhavenComparisonPage() {
       <ProposalLineStageNotice basis="tentative" />
       <PlainCallout
         tips={[
-          { label: 'Two proposals', text: 'both are Tentative budgets, each Supervisor’s proposal. Each Town Board can change its own before it adopts a budget by November 20.' },
+          { label: 'Two Tentatives', text: 'both are the Supervisors’ September proposals. Riverhead’s Town Board amended its Tentative and adopted the 2027 budget on November 17, 2026 (Resolution 2026-995, 5–0); this site has not read Brookhaven’s adopted budget.' },
           { label: 'Savings', text: '“appropriated fund balance”: money left from earlier years that a budget counts as income. The Funds Explorer shows how Riverhead’s funds use it.' },
           { label: 'Read from a scan', text: 'Brookhaven’s copy has no text layer, so its figures were read from the page images and checked by adding up its own tables.' },
         ]}
@@ -332,7 +332,8 @@ export default function BrookhavenComparisonPage() {
                 time, so this page uses the fund-balance table’s {usd(bh.spending)}.
               </Li>
               <Li>
-                <strong>Stage.</strong> Both are proposals. Either Town Board may change its budget before it adopts one.
+                <strong>Stage.</strong> Both figures are the Tentatives. Riverhead adopted its 2027 budget on November 17, 2026 with the Board’s amendments; see{' '}
+                <a href={`${base}/what-changed/`} style={{ color: 'var(--rbl-link)', fontWeight: 700 }}>what changed</a>. Brookhaven’s adopted budget is not in this site’s records.
               </Li>
             </ul>
           </Section>

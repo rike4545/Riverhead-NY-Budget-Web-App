@@ -123,6 +123,13 @@ def build():
     latest_afr = latest_numeric_json_year("afr")
     budget_years = sub.get("historyYears", []) or []
     latest_budget = max(budget_years) if budget_years else None
+    # The newest Adopted budget on file (history/budget-stages.json). Town Law
+    # sets November 20 as the adoption deadline, so from November 21 the next
+    # year's budget is the current one.
+    stages = load("history/budget-stages.json") or {}
+    adopted_years = [int(y) for y, d in (stages.get("years") or {}).items() if isinstance(d, dict) and d.get("adopted")]
+    latest_adopted = max(adopted_years) if adopted_years else latest_budget
+    expected_budget_year = now.year + 1 if (now.month, now.day) >= (11, 21) else now.year
 
     search_entries = search_manifest.get("total")
     if search_entries is None:
@@ -131,7 +138,9 @@ def build():
     generated_iso = now.strftime("%Y-%m-%dT%H:%M:%SZ")
     generated_display = now.strftime("%B %-d, %Y")
 
-    budget_fresh, budget_note = freshness_from_year(now, latest_budget, 0, 1)
+    budget_fresh, budget_note = freshness_from_year(now, latest_adopted, now.year - expected_budget_year, now.year - expected_budget_year + 1)
+    if latest_budget is not None and latest_adopted is not None and latest_budget < latest_adopted:
+        budget_note += f" The line-item count is the {latest_budget} account history."
     meetings_fresh, meetings_note = freshness_from_date(now, latest_meeting, 28, 56)
     payroll_fresh, payroll_note = freshness_from_year(now, latest_payroll, 1, 2)
     afr_fresh, afr_note = freshness_from_year(now, latest_afr, 1, 2)
@@ -151,14 +160,14 @@ def build():
         },
         "datasetDetails": {
             "budget": detail(
-                label=f"{latest_budget or 'Current'} Adopted Budget",
-                as_of=str(latest_budget) if latest_budget is not None else None,
+                label=f"{latest_adopted or 'Current'} Adopted Budget",
+                as_of=str(latest_adopted) if latest_adopted is not None else None,
                 status="official",
                 cadence="Adopted annually; amendments may occur during the year",
                 records=sub.get("totalLineItems", 0),
                 freshness=budget_fresh,
                 note=budget_note,
-                policy={"mode": "year", "expectedLagYears": 0, "staleAfterLagYears": 1},
+                policy={"mode": "year", "expectedLagYears": now.year - expected_budget_year, "staleAfterLagYears": now.year - expected_budget_year + 1},
             ),
             "meetings": detail(
                 label="Town Board minutes and votes",

@@ -2,7 +2,7 @@ import PageShell from '../../components/PageShell'
 import RecordTrail from '../../components/RecordTrail'
 import ProvenanceLine from '../../components/ProvenanceLine'
 import { analyticsModules, automatedKpis } from '../../lib/analytics-modules'
-import { allOperatingFunds2026, fundBalanceUseSummary } from '../../lib/all-funds'
+import { newestAdoptedYear, stageDoc } from '../../lib/budget-stages'
 import { dollars } from '../../lib/financial-data'
 
 const card = { background: 'var(--rbl-surface)', border: '1px solid var(--rbl-border-subtle)', borderRadius: 18, padding: 20 } as const
@@ -68,9 +68,10 @@ export const metadata = {
 }
 
 export default function AnalyticsPage() {
-  const levyTotal = allOperatingFunds2026.reduce((sum, fund) => sum + fund.taxLevy2026, 0)
-  const appropriationTotal = allOperatingFunds2026.reduce((sum, fund) => sum + fund.appropriations2026, 0)
-  const reserveUse = fundBalanceUseSummary.totalAppropriatedFundBalanceInSummary
+  // The newest Adopted budget's Summary page totals (budget-stages).
+  const adoptedYear = newestAdoptedYear()
+  const adopted = stageDoc(adoptedYear, 'adopted')!
+  const source = `${adoptedYear} Adopted Budget`
 
   return (
     <PageShell title="Riverhead Financial Health" subtitle="One place to understand where the Town is now, what changed, what could happen next, and the choices the Town Board actually controls.">
@@ -80,10 +81,10 @@ export default function AnalyticsPage() {
       </section>
 
       <section style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(220px,1fr))', gap: 14, marginBottom: 18 }}>
-        <Metric label="Operating funds" value={String(allOperatingFunds2026.length)} href="/funds/" source="2026 Adopted Budget" />
-        <Metric label="Appropriations" value={dollars(appropriationTotal)} href="/what-changed/#adopted-2025-2026" source="2026 Adopted Budget" />
-        <Metric label="Tax levy" value={dollars(levyTotal)} href="/taxpayer-impact/" source="2026 Adopted Budget" />
-        <Metric label="Fund balance used" value={dollars(reserveUse)} href="/what-changed/#adopted-2025-2026" source="2026 Adopted Budget" />
+        <Metric label="Funds" value={String(adopted.totals.funds)} href="/funds/" source={source} />
+        <Metric label="Appropriations" value={dollars(adopted.totals.appropriations)} href="/what-changed/" source={source} />
+        <Metric label="Tax levy" value={dollars(adopted.totals.levy)} href="/taxpayer-impact/" source={source} />
+        <Metric label="Fund balance used" value={dollars(adopted.totals.fundBalance)} href="/what-changed/" source={source} />
       </section>
 
       <section style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(280px,100%),1fr))', gap: 14, marginBottom: 18 }}>

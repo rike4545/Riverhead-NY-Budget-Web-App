@@ -7,59 +7,63 @@ import DataStatus from '../../components/DataStatus'
 import ProvenanceLine from '../../components/ProvenanceLine'
 import TaxpayerLevyCalculator from '../../components/TaxpayerLevyCalculator'
 import { allOperatingFunds2026 } from '../../lib/all-funds'
+import { adoptedLevyByFund } from '../../lib/budget-stages'
 import { dollars } from '../../lib/financial-data'
 
 const base = process.env.NEXT_PUBLIC_BASE_PATH || ''
 
 export const metadata = {
   title: 'Where your Town levy goes',
-  description: 'The 2026 Town operating tax levy, fund by fund, with what each fund pays for.',
+  description: 'The Town tax levy in the newest adopted budget, fund by fund, with what each fund pays for.',
 }
 
 export default function TaxpayerImpactPage() {
-  const levyFunds = allOperatingFunds2026
-    .filter((fund) => fund.taxLevy2026 > 0)
-    .sort((a, b) => b.taxLevy2026 - a.taxLevy2026)
+  // The newest Adopted budget's Summary page (budget-stages, budget-stages.json);
+  // each fund's description comes from all-funds.
+  const adopted = adoptedLevyByFund()
+  const year = adopted.year
+  const descriptions = new Map(allOperatingFunds2026.map((fund) => [fund.code, fund.description]))
+  const levyFunds = adopted.funds.map((fund) => ({ ...fund, description: descriptions.get(fund.code) ?? '' }))
 
-  const levyTotal = levyFunds.reduce((sum, fund) => sum + fund.taxLevy2026, 0)
+  const levyTotal = adopted.total
   const calculatorFunds = levyFunds.map((fund) => ({
     code: fund.code,
     name: fund.name,
-    share: levyTotal ? fund.taxLevy2026 / levyTotal : 0,
+    share: levyTotal ? fund.levy / levyTotal : 0,
     description: fund.description,
   }))
 
   return (
     <PageShell
       title="Where your Town levy goes"
-      subtitle="A resident-facing view of the 2026 operating tax levy, by fund. This shows allocation of the Town levy—not the full property-tax bill or the share of every dollar the Town spends."
+      subtitle={`The Town’s ${year} tax levy, by fund, from the ${year} Adopted Budget. This is how the Town levy is divided, not your whole property-tax bill or every dollar the Town spends.`}
     >
       <div style={{ display: 'grid', gap: 16 }}>
         <section style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(190px,1fr))', gap: 12 }}>
-          <Stat label="2026 Town levy" value={dollars(levyTotal)} sub="operating funds shown below" />
+          <Stat label={`${year} Town levy`} value={dollars(levyTotal)} sub="the funds shown below" />
           <Stat label="Levy-funded accounts" value={String(levyFunds.length)} sub="funds with a positive levy" />
-          <Stat label="Largest share" value={levyFunds[0] ? `${((levyFunds[0].taxLevy2026 / levyTotal) * 100).toFixed(1)}%` : '—'} sub={levyFunds[0]?.name ?? 'No levy data'} />
+          <Stat label="Largest share" value={levyFunds[0] ? `${((levyFunds[0].levy / levyTotal) * 100).toFixed(1)}%` : '—'} sub={levyFunds[0]?.name ?? 'No levy data'} />
         </section>
 
         <section style={card}>
           <div style={{ display: 'flex', justifyContent: 'space-between', gap: 12, alignItems: 'center', flexWrap: 'wrap' }}>
             <div>
-              <h2 style={{ margin: 0 }}>2026 levy by fund</h2>
+              <h2 style={{ margin: 0 }}>{year} levy by fund</h2>
               <p style={{ color: 'var(--rbl-text-muted)', lineHeight: 1.55, marginBottom: 0 }}>
                 The percentage below answers: “What share of the Town’s operating levy is assigned to this fund?”
                 It is not a claim that the same percentage of every taxpayer’s total property-tax bill goes to that fund.
               </p>
             </div>
-            <DataStatus status="official" text="Based on the adopted 2026 budget fund schedule" />
+            <DataStatus status="official" text={`From the ${year} Adopted Budget’s Summary page`} />
           </div>
         </section>
 
         <ProvenanceLine
           claimId="taxpayer-impact-levy-allocation"
           status="calculated"
-          source="Town of Riverhead 2026 Adopted Budget, fund-level tax levy schedule"
-          sourceHref="https://www.townofriverheadny.gov/DocumentCenter/View/2967/2026-Adopted-Budget"
-          asOf="2026 adopted budget"
+          source={`Town of Riverhead ${adopted.source.title}, Summary page, tax levy by fund`}
+          sourceHref={adopted.source.url}
+          asOf={`${year} adopted budget`}
           calculation="Each fund's published levy divided by the sum of positive operating-fund levies displayed on this page. This is not a full property-tax bill allocation."
           evidenceHref="/sources/"
           evidenceLabel="Review source records"
@@ -73,7 +77,7 @@ export default function TaxpayerImpactPage() {
 
         <section style={{ display: 'grid', gap: 10 }}>
           {levyFunds.map((fund) => {
-            const share = levyTotal ? fund.taxLevy2026 / levyTotal : 0
+            const share = levyTotal ? fund.levy / levyTotal : 0
             const detailHref = `/funds/${fund.code}/`
             return (
               <article key={fund.code} style={card}>
@@ -84,7 +88,7 @@ export default function TaxpayerImpactPage() {
                     <p style={{ color: 'var(--rbl-text-body)', lineHeight: 1.5, margin: 0 }}>{fund.description}</p>
                   </div>
                   <div style={{ minWidth: 165, textAlign: 'right' }}>
-                    <strong style={{ display: 'block', fontSize: 24, color: 'var(--rbl-title)' }}>{dollars(fund.taxLevy2026)}</strong>
+                    <strong style={{ display: 'block', fontSize: 24, color: 'var(--rbl-title)' }}>{dollars(fund.levy)}</strong>
                     <span style={{ color: 'var(--rbl-text-muted)', fontSize: 13 }}>{(share * 100).toFixed(1)}% of Town levy</span>
                   </div>
                 </div>
