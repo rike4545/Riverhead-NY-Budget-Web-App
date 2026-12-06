@@ -1276,6 +1276,260 @@ def signoff(block_text: str) -> dict | None:
     return {"preparerDated": bool(preparer), "accountingDated": bool(accounting)}
 
 
+# ── Personnel terms ──────────────────────────────────────────────────────────
+#
+# What a personnel resolution itself says, beside its Fiscal Impact Statement.
+# The statement names the account a hire is charged to and never the pay; the
+# RESOLVED clause usually says both what the job pays and when it starts:
+# "sets his salary at Group 6, Step 4A of the CSEA Operational and Technical
+# Salary Schedule which is $57,912.70 per annum" (2026-1003), "at an hourly
+# rate of $28.00, effective December 2, 2026". Board and committee appointments
+# state a term instead: "for a three (3) year term ... commenced on January 1,
+# 2026 and set to expire on December 31, 2028". This reads those words and
+# nothing else; where a resolution does not state a figure or a date it is left
+# out, never inferred. Terminations and discipline name only a payroll file
+# number and are left to etl/build_personnel_actions.py, which gates names.
+
+PERSONNEL_CATEGORIES = ("personnel", "personnel-out", "appointment-volunteer")
+
+PT_MONTH = r"(?:January|February|March|April|May|June|July|August|September|October|November|December)"
+PT_DATE = rf"{PT_MONTH}\.?\s+\d{{1,2}}(?:st|nd|rd|th)?,?\s+20\d\d(?!\d)"
+PT_MONTHS = {m: i for i, m in enumerate(
+    ["january", "february", "march", "april", "may", "june", "july", "august",
+     "september", "october", "november", "december"], 1)}
+
+BOARD_WORDS = re.compile(
+    r"\b(Board|Committee|Commission|Task\s*Force|Council|Advisory|Authority|Agency)\b(?!\s+of\s+(?:Elections|Assessors))", re.I)
+NOT_A_BOARD = re.compile(r"\bTown Board\b(?! Coordinator)", re.I)
+# Professionals retained by resolution (counsel, advisers, hearing officers) are
+# contracts, not jobs; /contracts/ covers them.
+PROFESSIONAL = re.compile(r"Counsel|Financial Advis|Legal Representation|Hearing Officer|Professional Services|Marriage Officer|\bAgreement\b|\bFirm\b", re.I)
+PT_SEPARATION = (
+    ("retirement", re.compile(r"\bretire", re.I)),
+    ("resignation", re.compile(r"\bresign", re.I)),
+    ("termination", re.compile(r"\bterminat", re.I)),
+    ("separation", re.compile(r"\bseparat", re.I)),
+)
+PT_HIRE = (
+    ("salary-adjustment", re.compile(r"\badjusts?\s+the\s+(?:hourly\s+)?rate|salary (?:adjustment|increase)|sets salaries", re.I)),
+    ("status-change", re.compile(r"provisional status|permanent (?:title|status)|changes the status", re.I)),
+    ("promotion", re.compile(r"\bpromot", re.I)),
+    ("reclassification", re.compile(r"\breclassif", re.I)),
+    ("rehire", re.compile(r"\brehire", re.I)),
+    ("reappointment", re.compile(r"\breappoint", re.I)),
+    ("appointment", re.compile(r"\bappoint|\bhire[sd]?\b|approves an?\s+(?:temporary|part-?\s?time|seasonal)", re.I)),
+)
+
+
+def pt_iso(text: str | None) -> str | None:
+    if not text:
+        return None
+    m = re.match(rf"({PT_MONTH})\.?\s+(\d{{1,2}})(?:st|nd|rd|th)?,?\s+(20\d\d)", text.strip())
+    if not m:
+        return None
+    return f"{m.group(3)}-{PT_MONTHS[m.group(1).lower()]:02d}-{int(m.group(2)):02d}"
+
+
+def _flat(body: str) -> str:
+    return re.sub(r"\s+", " ", PACKET_NOISE.sub("", body)).strip()
+
+
+def _operative(flat: str) -> str:
+    """The RESOLVED clauses, without the filing boilerplate that follows them."""
+    start = flat.find("RESOLVED")
+    text = flat[start:] if start >= 0 else flat
+    return re.split(r"(?:RESOLVED,?\s*(?:that\s+)?)?(?:all\s+)?Town Hall Departments may|Town Clerk (?:is|be) (?:hereby )?directed", text, maxsplit=1, flags=re.I)[0]
+
+
+def _pay(text: str) -> dict | None:
+    """The rate the resolution sets, as it states it."""
+    if re.search(r"\bunpaid\b|without compensation|no compensation", text, re.I):
+        return {"basis": "unpaid", "amount": 0}
+    if re.search(r"no change to (?:his|her|their|the)?\s*(?:current )?salar", text, re.I):
+        return {"basis": "no-change", "amount": None}
+    # A change "from $20.00 per hour to $28.00 per hour" sets the second rate.
+    to = re.search(r"from\s+\$\s?[\d,.]+[^$]{0,40}?\bto\s+\$\s?([\d,]+(?:\.\d\d)?)\s*(per\s+hour|an\s+hour|per\s+annum|per\s+year)?", text, re.I)
+    if to:
+        return {"basis": "annual" if to.group(2) and re.search(r"annum|year", to.group(2), re.I) else "hourly",
+                "amount": float(to.group(1).replace(",", ""))}
+    m = re.search(r"\$\s?([\d,]+(?:\.\d\d)?)\s*(?:per\s+annum|per\s+year|annually|a\s+year)", text, re.I) \
+        or re.search(r"annual\s+salary\s+of\s+\$\s?([\d,]+(?:\.\d\d)?)", text, re.I)
+    if m:
+        out = {"basis": "annual", "amount": float(m.group(1).replace(",", ""))}
+    else:
+        m = re.search(r"\$\s?([\d,]+(?:\.\d\d)?)\s*(?:per\s+hour|an\s+hour|/\s*hour|hourly)", text, re.I) \
+            or re.search(r"(?:hourly\s+rate|rate\s+of\s+pay|rate)\s+(?:of\s+(?:pay\s+of\s+)?)?\$\s?([\d,]+(?:\.\d\d)?)", text, re.I)
+        if m:
+            out = {"basis": "hourly", "amount": float(m.group(1).replace(",", ""))}
+        elif re.search(r"labor contract|collective bargaining|as provided in the current|set forth in the current", text, re.I):
+            return {"basis": "contract", "amount": None}
+        elif re.search(r"as determined by the Town Board", text, re.I):
+            return {"basis": "set-elsewhere", "amount": None}
+        else:
+            return None
+    step = re.search(r"Group\s+(\w+),?\s+Step\s+([\w-]+)\s+of\s+the\s+(.{3,80}?Schedule)", text, re.I)
+    if step:
+        out.update({"group": step.group(1), "step": step.group(2), "schedule": re.sub(r"^the\s+", "", step.group(3))})
+    hours = re.search(r"no more than\s+(\d+)\s+hours\s+per\s+week", text, re.I)
+    if hours:
+        out["maxHoursPerWeek"] = int(hours.group(1))
+    return out
+
+
+def _effective(text: str) -> tuple[str | None, str | None]:
+    period = re.search(rf"(?:for the period of|from)\s+({PT_DATE})\s+(?:through|to|until)\s+({PT_DATE})", text, re.I)
+    if period:
+        return pt_iso(period.group(1)), pt_iso(period.group(2))
+    start = re.search(rf"effective\s+(?:date\s+of\s+|on\s+|as of\s+|today,?\s+|close of business,?\s+)?({PT_DATE})", text, re.I) \
+        or re.search(rf"(?:commenc\w*|deemed to have commenced)\s+(?:on\s+)?({PT_DATE})", text, re.I) \
+        or re.search(rf"\bas of\s+({PT_DATE})", text, re.I)
+    end = re.search(rf"(?:through|expir\w*\s+(?:on\s+)?|set to expire\s+(?:on\s+)?|until)\s*({PT_DATE})", text, re.I)
+    return (pt_iso(start.group(1)) if start else None), (pt_iso(end.group(1)) if end else None)
+
+
+def _position(text: str) -> str | None:
+    m = re.search(r"(?:position|positions|title|rank)\s+of\s+(?:a\s+|an\s+)?(.{3,80}?)(?=\s*(?:,|;|\.\s|\beffective\b|\bat\b|\band\b|\bfrom\b|\bto be paid\b|\bwith\b|\bin the\b|\bfor the\b|\bplacing\b|\bpending\b|$))", text, re.I)
+    if not m:
+        return None
+    title = re.sub(r"\s*-\s*", "-", m.group(1)).strip(" ,;")
+    return title[:1].upper() + title[1:] if title else None
+
+
+def _people(text: str, title: str) -> int | None:
+    """How many people the clause appoints, from the names it lists."""
+    word = re.search(r"\b(?:Appoints|Hires|Rehires)\s+(Two|Three|Four|Five|Six|Seven|Eight|Nine|Ten)\b", title, re.I)
+    if word:
+        return ["two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"].index(word.group(1).lower()) + 2
+    NAME = r"[A-Z][a-z'’.-]+(?:\s+[A-Z]\.?)?\s+[A-Z][a-z'’-]+(?:-[A-Z][a-z'’-]+)?(?:\s+(?:Jr|Sr|II|III|IV)\.?)?"
+    listed = re.findall(rf"({NAME})\s+effective\s+{PT_DATE}", text)
+    if len(listed) > 1:
+        return len(listed)
+    passive = re.search(rf"((?:{NAME},?\s+(?:and\s+)?)+)(?:are|is)\s+hereby\s+appointed", text)
+    if passive:
+        return max(1, len(re.findall(NAME, passive.group(1))))
+    m = re.search(r"(?:hereby\s+)?(?:appoints?|appointment of|rehires?|promotion of)\s*:?\s+(.{3,260}?)(?=\s+(?:to the (?:position|title|rank)|as\b|effective\b|and sets\b|to the\b)|;)", text, re.I)
+    if not m:
+        return 1
+    names = re.findall(r"\b[A-Z][a-z'’.-]+(?:\s+[A-Z]\.?)?\s+(?:[A-Z][a-z'’-]+(?:-[A-Z][a-z'’-]+)?)(?:\s+(?:Jr|Sr|II|III)\.?)?", m.group(1))
+    return max(1, len(names))
+
+
+BOARD_NAME = re.compile(
+    r"((?:[A-Z][\w’'&.-]*,?\s+(?:and\s+|of\s+|for\s+|on\s+)?){0,7}?"
+    r"(?:Board|Committee|Commission|Task\s*Force|Council|Authority|Agency)"
+    r"(?:\s+(?:of|for|on)\s+(?:Appeals|Ethics|Assessment Review|the\s+[A-Z]\w+(?:\s+[A-Z]\w+){0,3}))?)",
+    re.I)
+
+
+def board_name(text: str) -> str | None:
+    """The board a resolution names, from its own words, without "Town of
+    Riverhead" in front; never the Town Board itself."""
+    for m in BOARD_NAME.finditer(text):
+        name = re.sub(r"\s+", " ", m.group(1)).strip(" ,")
+        name = re.sub(r"^(?:.*?\b(?:to|of|on|as)\s+(?:serve\s+as\s+)?(?:a\s+)?(?:member|chair\w*|vice-?chair\w*)?\s*(?:to|of|on)?\s*)?(?:the\s+)?(?:Town\s+(?:of|or)\s+Riv\w*\s+)?(?:Riverhead\s+)?", "", name, flags=re.I)
+        name = re.sub(r"^(?:Appoints|Reappoints|Ratifies|Reappointment|Appointment|Member|of|to|the)\s+", "", name, flags=re.I).strip()
+        name = re.sub(r"\s+of\s+the\s+Town\s+of\s+Riverhead$", "", name, flags=re.I)
+        if not name or re.search(r"Town Board|RESOLVED|^Establish", name, re.I) or re.fullmatch(r"Board(?:\s+Coordinator)?", name, re.I):
+            continue
+        return " ".join(w if w.isupper() and len(w) > 1 else (w[:1].upper() + w[1:].lower() if w.lower() not in ("of", "for", "on", "and", "the") else w.lower()) for w in name.split())
+    return None
+
+
+def personnel_terms(title: str, body: str) -> dict | None:
+    """The personnel action a resolution's own words take, or None."""
+    if re.match(r"(?:Establishes|Ratifies Name Change|Increases|Changes the Name)\b", title, re.I):
+        return None
+    flat = _flat(body)
+    text = _operative(flat)
+    if not text:
+        return None
+    head = f"{title} {text[:400]}"
+    start, end = _effective(text)
+    is_board = bool(BOARD_WORDS.search(title)) and not NOT_A_BOARD.search(title) and re.search(r"\bterm\b|\bmember\b|\bChair", text, re.I)
+    if is_board and re.search(r"appoint|reappoint", head, re.I):
+        board = board_name(title) or board_name(text)
+        years = re.search(r"\b(?:a|an)?\s*(\w+)\s*\(\s*(\d+)\s*\)\s*year\s+term", text, re.I)
+        # A term end the Town misprinted ("expires on September 1, 2007" for a
+        # term that began in 2025; "March 31, 20127") is left blank, with the
+        # words as printed, rather than corrected by guess.
+        printed = re.search(rf"expir\w*\s+(?:on\s+)?({PT_MONTH}\.?\s+\d{{1,2}},?\s+\d{{4,5}})", text, re.I)
+        end_as_printed = None
+        if printed and (end is None or (start and end < start)):
+            end, end_as_printed = None, printed.group(1)
+        return {
+            "kind": "board-reappointment" if re.search(r"reappoint", head, re.I) else "board-appointment",
+            "board": board,
+            "chair": bool(re.search(r"\bChair(?:man|woman|person)?\b", head)),
+            "termYears": int(years.group(2)) if years else None,
+            "termStart": start,
+            "termEnd": end,
+            **({"termEndAsPrinted": end_as_printed} if end_as_printed else {}),
+            "pay": _pay(text),
+            "people": _people(text, title),
+            "quote": text[:420],
+        }
+    for kind, pat in PT_SEPARATION:
+        if pat.search(title) and not re.search(r"\bLOA\b|Leave of Absence", title, re.I):
+            if kind in ("termination",) or re.search(r"GFZ\s*#?\s*\d", text):
+                # Named by payroll file number only; build_personnel_actions.py
+                # handles these and decides whether a name may be shown.
+                return {"kind": kind, "effective": start, "position": None, "people": 1, "quote": None}
+            pos = re.search(r"(?:Retirement|Resignation|Separation)\s+of\s+(?:(?:an|a|the)\s+)?(?:Part-?\s?time\s+)?(.{3,70}?)(?:\s*\(|$)", title, re.I)
+            position = pos.group(1).strip() if pos else None
+            if position:
+                # Some titles add the retiree's surname ("Police Officer Brogan",
+                # "Police Detective_Schmidt"); the event keeps the title only.
+                rank = re.match(r"(Police\s+(?:Officer|Detective|Sergeant|Lieutenant|Captain))\b", position, re.I)
+                position = rank.group(1) if rank else re.split(r"\s*[-_]\s*[A-Z][a-z]+$", position)[0]
+            return {
+                "kind": kind,
+                "effective": start,
+                "position": position,
+                "partTime": bool(re.search(r"part-?\s?time", title, re.I)),
+                "people": 1,
+                "quote": text[:320],
+            }
+    if PROFESSIONAL.search(title):
+        return None
+    if re.search(r"\bSets Salaries\b", title, re.I):
+        return {"kind": "salary-schedule", "effective": start, "partTime": bool(re.search(r"call-?\s?in|seasonal|part-?\s?time", title, re.I)), "quote": text[:320]}
+    amends = re.search(r"\b(?:Amends|Corrects|Amendment\s+(?:of|to))\b.*?(?:Resolution|Res\.?)\s*#?\s*(\d{2,4}-\d+)", title, re.I)
+    if amends and re.search(r"Appoint|Hire|Salar|Position|Intern|Employ|Promot|Reclassif", title, re.I):
+        number = amends.group(1)
+        if re.match(r"\d{2}-", number):
+            number = "20" + number
+        changed = re.search(rf"effective\s+date\s+of\s+({PT_DATE})", text, re.I)
+        return {
+            "kind": "amendment",
+            "amends": number,
+            "effective": pt_iso(changed.group(1)) if changed else start,
+            "through": end if end and end != start else None,
+            "pay": _pay(text),
+            "position": _position(text),
+            "quote": text[:420],
+        }
+    for kind, pat in PT_HIRE:
+        if pat.search(title) or (kind == "appointment" and pat.search(text[:200])):
+            if kind == "appointment" and not re.search(r"appoint|hire", head, re.I):
+                continue
+            pay = _pay(text)
+            position = _position(text)
+            heading = re.search(r"\b(?:Appoints|Hires|Promotes|Reclassifies)\s+(?:(?:an|a|two|three|four)\s+)?(.{3,70}?)\s+(?:to\s+the\b|$)", title, re.I)
+            if heading and (not position or (heading.group(1).lower().startswith(position.lower()) and len(heading.group(1)) > len(position))):
+                position = heading.group(1).strip()
+            return {
+                "kind": kind,
+                "position": position,
+                "effective": start,
+                "through": end if end and end != start else None,
+                "pay": pay,
+                "partTime": bool(re.search(r"part-?\s?time|call-?\s?in|seasonal|temporary|intern", f"{title} {text}", re.I)),
+                "people": _people(text, title) if kind not in ("salary-adjustment",) else None,
+                "quote": text[:420],
+            }
+    return None
+
+
 def parse_packet(text: str) -> list[dict]:
     marker = "FISCAL IMPACT STATEMENT"
     starts = [m.start() for m in re.finditer(marker, text)]
@@ -1318,6 +1572,7 @@ def parse_packet(text: str) -> list[dict]:
             "closesProject": closes_project(body),
             "tableFundBalance": table_fund_balance(body),
             "signoff": signoff(b),
+            "personnel": personnel_terms(title, body),
         })
     return out
 
@@ -1474,6 +1729,9 @@ def build_meeting(date: str, packet_text: str) -> dict | None:
             "statementBelowTable": statement_below_table(funding, p.get("statedAmounts") or []),
             # The 9999 rows of that table, kept only where there are any.
             **({"tableFundBalance": table_fb} if table_fb else {}),
+            # What a personnel resolution's own words set: the job, its pay and
+            # start date, or a board seat and its term (personnel_terms).
+            **({"personnel": p["personnel"]} if p.get("personnel") and category in PERSONNEL_CATEGORIES else {}),
             "realistic": realistic,
             # Whether the preparer and the Accounting Office dated the form.
             "signoff": p.get("signoff"),
@@ -1556,6 +1814,10 @@ def merge_hand_curated(date: str, parsed: dict) -> dict:
                 merged["funding"] = p["funding"]
             for key in ("numberSource", "statedAmounts", "statedCost", "statementBelowTable", "signoff"):
                 merged[key] = p.get(key)
+            if p.get("personnel"):
+                merged["personnel"] = p["personnel"]
+            else:
+                merged.pop("personnel", None)
             if p.get("tableFundBalance"):
                 merged["tableFundBalance"] = p["tableFundBalance"]
             else:

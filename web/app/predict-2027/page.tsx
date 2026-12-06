@@ -16,7 +16,7 @@ import {
   otherTierGeneralFundDraws,
 } from '../../lib/fiscal-commitments-2027'
 import {
-  whatTheFormOmits, appointmentTiming, retirementAnnualisation, linesWithRepeatedActions,
+  whatTheFormOmits, appointmentTiming, retirementAnnualisation, linesWithRepeatedActions, hireAnnualisation,
   bothDirections, limits as annualisationLimits,
 } from '../../lib/annualization-2027'
 import {
@@ -678,10 +678,17 @@ export default function Predict2027Page() {
               </div>
             </div>
             <div style={{ background: 'var(--rbl-surface)', border: '1px solid var(--rbl-border-subtle)', borderRadius: 9, padding: '10px 12px' }}>
-              <div style={{ color: 'var(--rbl-text-muted)', fontSize: 13, fontWeight: 700 }}>Appointments made in the second half of 2026</div>
+              <div style={{ color: 'var(--rbl-text-muted)', fontSize: 13, fontWeight: 700 }}>Hire cost 2027 carries and 2026 does not</div>
+              <strong style={{ fontSize: 19, color: 'var(--rbl-title)' }}>{usd(hireAnnualisation.carriedInto2027)}</strong>
+              <div style={{ color: 'var(--rbl-text-muted)', fontSize: 12.3, marginTop: 2 }}>
+                of {usd(hireAnnualisation.fullYear)} a year for {hireAnnualisation.people} people hired at an annual salary in 2026
+              </div>
+            </div>
+            <div style={{ background: 'var(--rbl-surface)', border: '1px solid var(--rbl-border-subtle)', borderRadius: 9, padding: '10px 12px' }}>
+              <div style={{ color: 'var(--rbl-text-muted)', fontSize: 13, fontWeight: 700 }}>Staff hired to start in the second half of 2026</div>
               <strong style={{ fontSize: 19, color: 'var(--rbl-title)' }}>{appointmentTiming.secondHalf}</strong>
               <div style={{ color: 'var(--rbl-text-muted)', fontSize: 12.3, marginTop: 2 }}>
-                of {appointmentTiming.total}: {Math.round(appointmentTiming.firstHalfShare * 100)}% of the year&apos;s hiring was done by June
+                of {appointmentTiming.total} hired in 2026, counting hourly and seasonal staff: {Math.round(appointmentTiming.firstHalfShare * 100)}% started by June
               </div>
             </div>
           </div>
@@ -690,18 +697,22 @@ export default function Predict2027Page() {
             {appointmentTiming.reading} {retirementAnnualisation.counterweight}
           </p>
 
-          <div style={{ background: 'var(--rbl-warn-bg)', border: '1px solid var(--rbl-warn-border)', borderRadius: 9, padding: '10px 12px', marginBottom: 10 }}>
-            <strong style={{ color: 'var(--rbl-warn-strong)', fontSize: 13.4 }}>
-              The form names the budget line and never the salary
+          <div style={{ background: 'var(--rbl-surface)', border: '1px solid var(--rbl-border-subtle)', borderRadius: 9, padding: '10px 12px', marginBottom: 10 }}>
+            <strong style={{ color: 'var(--rbl-title)', fontSize: 13.4 }}>
+              The form names the budget line; the resolution names the pay
             </strong>
-            <p style={{ color: 'var(--rbl-text-strong)', fontSize: 13.3, lineHeight: 1.55, margin: '4px 0 0' }}>
+            <p style={{ color: 'var(--rbl-text-strong)', fontSize: 13.3, lineHeight: 1.55, margin: '4px 0 6px' }}>
               Of <strong>{whatTheFormOmits.personnelResolutions}</strong> personnel resolutions in the 2026 record,{' '}
-              <strong>{whatTheFormOmits.namingAnAccount}</strong> name the appropriation account to be charged and{' '}
-              <strong>{whatTheFormOmits.namingAnAmount}</strong> carry a dollar figure of any kind: <strong>{whatTheFormOmits.namingBoth}</strong>{' '}
-              state an amount against the account they name. A resident can see which line a new hire lands on and not what
-              the line now owes, which is precisely the number that carries into next year. That is why the hire side here
-              is counted in people rather than dollars: pricing it would mean inventing a figure.
+              <strong>{whatTheFormOmits.namingAnAccount}</strong> name the appropriation account to be charged on the Fiscal
+              Impact Statement and <strong>{whatTheFormOmits.namingBoth}</strong> state an amount against it. The salary is in the
+              resolution&apos;s own words instead, and the figure above reads it from there. Priced:{' '}
+              <strong>{hireAnnualisation.rows.length}</strong> appointments at an annual salary with a 2026 start date.
+              Counted but not priced: <strong>{hireAnnualisation.unpriced.total}</strong> more ({hireAnnualisation.unpriced.hourly} hourly,{' '}
+              {hireAnnualisation.unpriced.temporary} temporary or part-time at an annual rate, {hireAnnualisation.unpriced.contract} at a
+              rate set by contract or elsewhere, {hireAnnualisation.unpriced.noChange} at no change in pay or unpaid, and{' '}
+              {hireAnnualisation.unpriced.noRateOrDate} with no stated rate or 2026 start).
             </p>
+            <p style={{ color: 'var(--rbl-text-muted)', fontSize: 12.4, lineHeight: 1.5, margin: 0 }}>{hireAnnualisation.note}</p>
           </div>
 
           <div style={{ color: 'var(--rbl-text-body)', fontSize: 13.3, lineHeight: 1.6 }}>
