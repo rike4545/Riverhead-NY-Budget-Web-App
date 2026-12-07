@@ -316,6 +316,7 @@ export default function TownSquarePage() {
             <Field term="What happened" value={idaAssistance.timeline} />
             <Field term="The application, now posted, and what is still missing" value={idaAssistance.notPublic} />
             <Field term="The project cost in that filing" value={idaAssistance.projectCost} />
+            <Field term="What the building gives the public" value={idaAssistance.publicSpace} />
             <Field term="Who decides" value={idaAssistance.whoDecides} />
             <Field term="What to watch for" value={idaAssistance.whatToWatchFor} />
           </dl>
