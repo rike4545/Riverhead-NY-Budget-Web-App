@@ -139,13 +139,6 @@ const LIGHT_TOKENS = `
   color-scheme:light;
 `
 
-const THEME_CSS = `
-:root{${LIGHT_TOKENS}}
-:root[data-theme="dark"]{${DARK_TOKENS}}
-@media(prefers-color-scheme:dark){:root:not([data-theme]){${DARK_TOKENS}}}
-html,body{background:var(--rbl-page);color:var(--rbl-text)}
-`
-
 const DARK_TOKENS = `
   --rbl-bg:#101923;--rbl-page:#0c141d;--rbl-surface:#172331;--rbl-surface-2:#1c2a39;--rbl-surface-3:#243446;
   --rbl-border:#35485b;--rbl-border-subtle:#2b3b4b;--rbl-border-strong:#496075;--rbl-track:#35485b;--rbl-track-strong:#52677b;
@@ -169,6 +162,13 @@ const DARK_TOKENS = `
   --rbl-cta-bg:#38bdf8;--rbl-cta-fg:#08263c;--rbl-on-series:#ffffff;--rbl-focus:#8abaff;--rbl-focus-on-dark:#b8ddf7;
   --rbl-selection:#294c69;--rbl-selection-text:#eff8ff;--rbl-mark:#66521f;--rbl-scrollbar:#53677b;--tc-red:#fb8585;--tc-green:#6ee7a0;
   color-scheme:dark;
+`
+
+const THEME_CSS = `
+:root{${LIGHT_TOKENS}}
+:root[data-theme="dark"]{${DARK_TOKENS}}
+@media(prefers-color-scheme:dark){:root:not([data-theme]){${DARK_TOKENS}}}
+html,body{background:var(--rbl-page);color:var(--rbl-text)}
 `
 
 const ZOOM_CSS = `
