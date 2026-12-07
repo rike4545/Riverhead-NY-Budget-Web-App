@@ -122,7 +122,7 @@ export default function FiscalHistoryPage() {
           </table>
         </div>
         <p style={{ color: 'var(--rbl-text-muted)', fontSize: 13, lineHeight: 1.5 }}>
-          Source: {debtProfile.source.title}, {debtProfile.source.detail}. The 2025 balance includes debt activity after December 31 only where a later Town resolution is separately described on the Projects and Borrowing page.
+          Source: {debtProfile.source.title}, {debtProfile.source.detail}. This balance is fixed at December 31, 2025. Later 2026 paydowns and note retirements are not folded into it; they are discussed separately on the Projects and Borrowing page.
         </p>
       </section>
 
