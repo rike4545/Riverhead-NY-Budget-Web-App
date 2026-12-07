@@ -314,7 +314,7 @@ export default function TownSquarePage() {
         <Collapse summary={`Show how the application got here, who decides it, and what to watch for`}>
           <dl style={{ display: 'grid', gap: 9, margin: 0 }}>
             <Field term="What happened" value={idaAssistance.timeline} />
-            <Field term="The application is not public" value={idaAssistance.notPublic} />
+            <Field term="The application, now posted, and what is still missing" value={idaAssistance.notPublic} />
             <Field term="The project cost in that filing" value={idaAssistance.projectCost} />
             <Field term="Who decides" value={idaAssistance.whoDecides} />
             <Field term="What to watch for" value={idaAssistance.whatToWatchFor} />
