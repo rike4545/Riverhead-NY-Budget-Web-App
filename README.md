@@ -33,7 +33,7 @@ number and see where it came from.
 | See who funds Town campaigns | [Campaign finance](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/campaign-finance/) |
 | Read the original documents | [Source library](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/sources/) |
 
-The site menu lists 90 pages: quick links to property taxes, Board votes and
+The site menu lists 91 pages: quick links to property taxes, Board votes and
 search, and seven menus, **2027 budget**, **Finances**, **Pay and staff**,
 **Spending checks**, **Land use**, **Elections** and **Help**. Every fund also
 has a page of its own. [Every page](#every-page) below says what each covers.
@@ -89,6 +89,7 @@ one on phones, and first under **Pay and staff** on desktop):
 - **Program Budget** (`/programs`): every budget from 2023 to the 2027 proposal regrouped into the seven services the State's account system says the Town performs, with pension and health costs included, fees earned back, and the change between any two years. Earlier Supplements do not add up to their budgets' Summary pages, so 2019–2022 are left out, and the page says so.
 - **Budget Compare** (`/compare`): adopted appropriations for every fund, 2020–2026, sortable by the biggest movers.
 - **General Fund** (`/general-fund`): appropriations, tax levy and revenues year by year since 2005, from the adopted budgets.
+- **Fiscal History** (`/fiscal-history`): the General Fund budget plan from 2007 onward, recent actual General Fund results, and the latest itemized debt balance, with explicit coverage limits for the longer actual series.
 - **Annual Report** (`/annual-report`): actual 2025 year-end results against the plan, for all 14 funds.
 - **Where Revenue Comes From** (`/revenue`): every revenue stream, 2018 to the 2027 budget, estimate against what came in, in every fund.
 - **Tax Cap** (`/tax-cap`): how the State's levy limit is calculated, what an override does, and Riverhead's audited record.

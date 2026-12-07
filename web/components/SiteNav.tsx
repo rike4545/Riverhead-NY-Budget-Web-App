@@ -25,7 +25,7 @@ const GROUPS: Group[] = [
     ['A 0% or 1% levy for 2027', `${base}/zero-percent-2027/`], ['Try your own budget', `${base}/scenarios/`], ['Brookhaven’s 2027 budget', `${base}/brookhaven-2027/`], ['Southold’s 2027 budget', `${base}/southold-2027/`],
   ] },
   { label: 'Finances', links: [
-    ['Financial health', `${base}/analytics/`], ['Where your Town levy goes', `${base}/taxpayer-impact/`], ['Budget by fund', `${base}/funds/`], ['Spending by service', `${base}/programs/`],
+    ['Financial health', `${base}/analytics/`], ['Fiscal history, 2007 onward', `${base}/fiscal-history/`], ['Where your Town levy goes', `${base}/taxpayer-impact/`], ['Budget by fund', `${base}/funds/`], ['Spending by service', `${base}/programs/`],
     ['Compare budgets', `${base}/compare/`], ['General Fund', `${base}/general-fund/`], ['Revenue', `${base}/revenue/`], ['Grants', `${base}/grants/`],
     ['Savings and reserves', `${base}/reserves/`], ['How savings were used', `${base}/fund-balance-draws/`], ['Projects and borrowing', `${base}/capital-debt/`], ['Credit rating', `${base}/credit-rating/`],
     ['Annual financial report', `${base}/annual-report/`], ['Population and tax base', `${base}/community/`],
