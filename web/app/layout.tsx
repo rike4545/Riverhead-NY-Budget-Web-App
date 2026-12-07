@@ -141,7 +141,34 @@ const LIGHT_TOKENS = `
 
 const THEME_CSS = `
 :root{${LIGHT_TOKENS}}
+:root[data-theme="dark"]{${DARK_TOKENS}}
+@media(prefers-color-scheme:dark){:root:not([data-theme]){${DARK_TOKENS}}}
 html,body{background:var(--rbl-page);color:var(--rbl-text)}
+`
+
+const DARK_TOKENS = `
+  --rbl-bg:#101923;--rbl-page:#0c141d;--rbl-surface:#172331;--rbl-surface-2:#1c2a39;--rbl-surface-3:#243446;
+  --rbl-border:#35485b;--rbl-border-subtle:#2b3b4b;--rbl-border-strong:#496075;--rbl-track:#35485b;--rbl-track-strong:#52677b;
+  --rbl-text:#e6edf4;--rbl-text-strong:#d8e3ed;--rbl-text-body:#c2cfdb;--rbl-text-sub:#b4c3d1;--rbl-text-muted:#9aabba;--rbl-text-faint:#8799aa;
+  --rbl-title:#d8e9f6;--rbl-accent:#8db6d6;--rbl-accent-border:#709cbe;--rbl-link:#8abaff;--rbl-badge:#f0c978;--rbl-gold:#d7ad54;--rbl-gold-border:#c69b43;
+  --rbl-header-a:#102b42;--rbl-header-b:#1b405d;--rbl-page-accent:#83acd0;--rbl-shadow:rgba(0,0,0,.28);
+  --rbl-fill-brand:#102b42;--rbl-fill-accent:#47799f;--rbl-fill-gold:#9a742d;--rbl-fill-danger:#f87171;--rbl-fill-success:#4ade80;--rbl-fill-warn:#fbbf24;
+  --rbl-danger:#fca5a5;--rbl-danger-strong:#fecaca;--rbl-danger-bg:#3a2025;--rbl-danger-border:#71343d;
+  --rbl-success:#86efac;--rbl-success-strong:#bbf7d0;--rbl-success-bg:#18352b;--rbl-success-border:#2f684d;
+  --rbl-warn:#fcd34d;--rbl-warn-strong:#fde68a;--rbl-warn-bg:#382f1b;--rbl-warn-border:#80652d;
+  --rbl-info-text:#c7e2f7;--rbl-info-bg:#1d3448;--rbl-info-border:#355d7d;--rbl-sky-bg:#172f42;--rbl-sky-border:#315c78;
+  --rbl-violet:#c4a5ff;--rbl-violet-strong:#ddcaff;--rbl-violet-bg:#2b2440;--rbl-violet-border:#554477;
+  --rbl-teal:#5eead4;--rbl-teal-strong:#99f6e4;--rbl-teal-bg:#173a38;--rbl-teal-border:#28635d;
+  --rbl-note-bg:#382f1b;--rbl-note-border:#80652d;--rbl-note-text:#f5dfaa;--rbl-note-sub:#d9bd78;
+  --rbl-series-blue:#76b7f2;--rbl-series-indigo:#b5a0f5;--rbl-series-gold:#e4bd68;--rbl-series-teal:#5bd3c4;--rbl-series-violet:#ed8fc0;--rbl-series-slate:#a9b8c8;
+  --rbl-map-dem-1:#263f5c;--rbl-map-dem-2:#315f8b;--rbl-map-dem-3:#4f8fc8;--rbl-map-dem-4:#9bc8f0;
+  --rbl-map-rep-1:#542f35;--rbl-map-rep-2:#85434a;--rbl-map-rep-3:#bd5d5a;--rbl-map-rep-4:#f0a09a;
+  --rbl-map-other-1:#4c4028;--rbl-map-other-2:#80652e;--rbl-map-other-3:#b18b3e;--rbl-map-other-4:#e2c477;
+  --rbl-map-seq-1:#1d403d;--rbl-map-seq-2:#28665e;--rbl-map-seq-3:#39988a;--rbl-map-seq-4:#5bc5b3;--rbl-map-seq-5:#a1e3d8;
+  --rbl-map-neutral:#344252;--rbl-map-edge:#182534;--rbl-logo-bg:#ffffff;--rbl-logo-fg:#1d405d;--rbl-on-gold:#211a0b;
+  --rbl-cta-bg:#38bdf8;--rbl-cta-fg:#08263c;--rbl-on-series:#ffffff;--rbl-focus:#8abaff;--rbl-focus-on-dark:#b8ddf7;
+  --rbl-selection:#294c69;--rbl-selection-text:#eff8ff;--rbl-mark:#66521f;--rbl-scrollbar:#53677b;--tc-red:#fb8585;--tc-green:#6ee7a0;
+  color-scheme:dark;
 `
 
 const ZOOM_CSS = `
@@ -154,7 +181,7 @@ const TREND_CSS = `
 :root[data-tc="green-up"]{--inc:var(--tc-green);--dec:var(--tc-red)}
 `
 
-const PREFS_INIT = `try{var d=document.documentElement;var t=localStorage.getItem('tc');if(t)d.setAttribute('data-tc',t);var z=localStorage.getItem('rbl-zoom');if(z==='115'||z==='130')d.setAttribute('data-zoom',z)}catch(e){}`
+const PREFS_INIT = `try{var d=document.documentElement;var p=localStorage.getItem('rbl-theme');if(p!=='light'&&p!=='dark')p='system';var m=window.matchMedia('(prefers-color-scheme: dark)');d.setAttribute('data-theme-preference',p);d.setAttribute('data-theme',p==='system'?(m.matches?'dark':'light'):p);var t=localStorage.getItem('tc');if(t)d.setAttribute('data-tc',t);var z=localStorage.getItem('rbl-zoom');if(z==='115'||z==='130')d.setAttribute('data-zoom',z)}catch(e){}`
 
 // Google Analytics remains enabled for aggregate site-usage measurement.
 const GA_MEASUREMENT_ID = 'G-756F97BXEG'
@@ -167,6 +194,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" className={sourceSans.variable}>
       <head>
+        <meta name="color-scheme" content="light dark" />
         <style dangerouslySetInnerHTML={{ __html: THEME_CSS }} />
         <style dangerouslySetInnerHTML={{ __html: TREND_CSS }} />
         <style dangerouslySetInnerHTML={{ __html: ZOOM_CSS }} />
