@@ -451,19 +451,19 @@ export const preposession = {
 // this project with the longest tail for ordinary taxpayers.
 export const idaAssistance = {
   headline: 'A tax-abatement application is pending, and nothing has been decided',
-  status: 'Application accepted August 3, 2026. Public hearing opened September 28 and continued October 5; another is noticed for December 7, 2026. No assistance approved in the agency’s posted agendas through November 2.',
+  status: 'Application accepted August 3, 2026, and posted on the agency’s website. Public hearing opened September 28 and continued October 5; another is noticed for December 7, 2026, with the proposed payment schedule and the economic impact study still unpublished. No assistance approved in the agency’s posted agendas through November 2.',
   timeline:
     'J. Petrocelli Riverhead Town Square LLC applied to the Riverhead Industrial Development Agency for financial assistance in November 2025 and amended the application on June 12, 2026 to reflect the hotel-only plan. The IDA accepted the amended application on August 3, 2026: one day before the Town Board granted site plan and special permit approval.',
   whatWasAsked:
-    'Sales and use tax exemptions, mortgage recording tax exemptions, and real property tax abatement through a payment-in-lieu-of-taxes agreement. At the June 2026 hearing the developer’s attorney, Eric Russo, put a term on it: a twenty-year PILOT. Against that he set the project’s jobs case: an estimated 210 construction jobs, 26 full-time and 14 part-time hotel staff, and about 50 more across the ground-floor retail. Those are the applicant’s figures, given at a hearing; no independent verification of them has been published.',
+    'Sales and use tax exemptions, mortgage recording tax exemptions, and real property tax abatement through a payment-in-lieu-of-taxes agreement (PILOT). The application, signed June 9, 2026, puts figures on the first two: a sales tax exemption of $1,361,116.47 ($1,189,343.57 for the hotel and $171,772.90 for retail tenants) and a mortgage recording tax exemption of $147,028.00 on a $19,603,733.86 mortgage, about $1.51 million together. On property tax it asks for more than the agency’s standard. It checks the box for an abatement that “deviates from the standard,” gives the reason that “the level of investment required and the timing of returns make it insufficient to ensure the project’s long-term viability,” and writes in “Term of PILOT requested: 20 Years.” The agency’s standard, set out on the same page, is 10 years, starting at 50% of the increase in assessed value and falling 5 points a year. The jobs case in the application: 64 new jobs and 9 retained, a projected payroll of $2,462,720 at an average of $38,480, and 210 construction jobs. Fifty of the 64 are in retail tenants not yet identified, at an average of $30,558. These are the applicant’s own estimates; the study that would test them has not been published.',
   notPublic:
-    'The application itself is not public. Newsday reported in June 2026 that it had filed a Freedom of Information Law request to obtain it. So the twenty-year figure above rests on what the developer’s attorney said in a public meeting rather than on a document anyone outside the agency has read.',
+    'The agency has now posted the application on its projects page: an 81-page scan with the June 12, 2026 cover letter from the developer’s attorney, the June 9 application, the environmental assessment form and the cost workbook. Newsday had filed a Freedom of Information Law request for it in June. The cover letter asks for “the standard benefits package,” but the form itself requests the twenty-year term described above. What is still missing is the number that matters most. Exhibit A, where the year-by-year PILOT schedule and the estimated net exemptions go, is blank, and the application says it “will not be deemed complete and final until Exhibit A hereto has been completed.” The agency lists the economic impact analysis as “in process.” The application gives the current assessed value as $72,600, current taxes as $3,564.76, a projected increase in assessed value of $1,600,000, and the projected increase in taxes as “TBD.”',
   whatWasDecided:
-    'Nothing yet, as far as the agency’s posted agendas show. On August 3 the IDA accepted the amended application for review and authorized Chairman James Farley to engage Camoin Associates to prepare an absorption and impact study at the applicant’s expense. Its notice dated September 17 set a public hearing for September 28 under Article 18-A of the General Municipal Law, naming mortgage recording tax and sales tax exemptions and an “abatement of real property taxes consistent with the uniform tax exemption policies (‘UTEP’) of the Agency.” The October 5 agenda lists a “Continuation of Public Hearing” on the application, the November 2 agenda an “Acknowledgment of correspondence with regard to application of J Petrocelli,” and the agency has noticed a further public hearing on the application for December 7, 2026 at 5:00 p.m., published in the Riverhead News-Review on November 26.',
+    'Nothing yet, as far as the agency’s posted agendas show. On August 3 the IDA adopted resolution #18-26, accepting the amended application for review and authorizing the Chairman to engage Camoin Associates to prepare an absorption and impact study at the applicant’s expense. Section 3 of that resolution says the agency is not committed to hold a public hearing until, among other things, the study “has been prepared and finalized.” Its notice dated September 17 set a public hearing for September 28 under Article 18-A of the General Municipal Law, naming mortgage recording tax and sales tax exemptions and an “abatement of real property taxes consistent with the uniform tax exemption policies (‘UTEP’) of the Agency.” The October 5 agenda lists a “Continuation of Public Hearing,” at which, RiverheadLOCAL reported, Chairman Farley said: “There’s going to be a second hearing when the PILOT’s done for everyone to look at, and then we will issue our resolution.” The November 2 agenda lists an “Acknowledgment of correspondence with regard to application of J Petrocelli,” and the agency noticed a further hearing for December 7, 2026 at 5:00 p.m. As of that morning no PILOT schedule, draft resolution or impact study had been posted.',
   whatToWatchFor:
-    'The December 7 hearing, at 5:00 p.m. at Town Hall, 4 West Second Street, is where the public can be heard; the notices are on the Riverhead IDA’s public hearing notices page, linked in the sources below. For comparable applications the agency has also posted the application, a Camoin Associates report, a cost-benefit calculator and the authorizing resolution, which together would let a resident work out what the abatement is worth and who bears it. Watch the agency’s agendas for a resolution approving or denying assistance.',
+    'The December 7 hearing, at 5:00 p.m. at Town Hall, 4 West Second Street, is where the public can be heard. For comparable applications the agency has posted the application, a Camoin Associates report, a cost-benefit calculator and the authorizing resolution, which together let a resident work out what an abatement is worth and who bears it. For this one only the application and the resolution accepting it are up. Watch for the PILOT schedule in Exhibit A, the impact study, and a resolution approving or denying assistance.',
   projectCost:
-    'The amended application estimates total project cost at about $35.1 million: a branded 94-room hotel with roughly 8,800 square feet of first-floor specialty retail, restaurant and food-hall space. That is a later and larger figure than the $32.67 million in the July 2025 development budget shown above.',
+    'The application puts total project cost at $35,148,039.65: $5,229,100 to acquire the land and close (the $2,625,000 purchase price, $481,600 of closing and bank fees, $442,500 of legal fees and $1,680,000 of reserves) and $29,918,940 to build. The building is a five-storey, 69,738 square foot hotel with 94 rooms on four floors over a ground floor of a 5,121 square foot restaurant, an 818 square foot coffee shop and 2,861 square feet of retail. That is a later and larger figure than the $32.67 million in the July 2025 development budget shown above.',
   alreadyPromised:
     'The Master Developer Agreement does not treat the abatement as an open question. Its recitals state that obtaining a PILOT agreement “is a material requirement of this Agreement,” that the PILOT payment, escalation and term must be “acceptable to Master Developer in its sole, but reasonable, discretion,” and that failing to obtain one on those terms “shall have a material adverse impact on the economics of the transactions contemplated in this Agreement.” The Town signed that in August 2025. The agency that must decide is legally separate from the Town Board and is not bound by it, and no PILOT has been granted, but the Board committed the Town to a deal built on the expectation of one, and wrote in that the developer, not the agency, judges whether the terms are acceptable.',
   whyItMatters:
@@ -471,7 +471,7 @@ export const idaAssistance = {
   whoDecides:
     'The Riverhead Industrial Development Agency is a public benefit corporation created in 1980, separate from the Town Board and not elected. Its members are James Farley as chair, Lee Mendelsen as vice-chair, Lori Ann Pipczynski as secretary and Douglas Williams as treasurer, with Council Member Joann Waski as Town Board liaison. It has the authority to issue industrial development bonds and to grant real property tax abatements, sales and compensating use tax exemptions and mortgage recording tax exemptions: the three things sought here. It meets at 5pm on the first Monday of each month at Town Hall, and the meetings are open.',
   caution:
-    'This page takes no position on whether the abatement should be granted. It notes that a fourth pot of public support is in play, that its size is unknown, and that the decision belongs to a body residents do not elect.',
+    'This page takes no position on whether the abatement should be granted. It notes that a fourth pot of public support is in play, that the property tax part of it, the largest and longest, has no published size, and that the decision belongs to a body residents do not elect.',
 }
 
 // WHAT THE AGENCY HAS ACTUALLY GRANTED. Nobody can say what the hotel's
@@ -681,7 +681,7 @@ export const scopeEvolution = {
     { when: 'July 22, 2025', what: '76 hotel rooms and 12 condominium units', extra: '88 keys, which is what the developer’s cost-per-key of $371,283 is calculated on.', source: 'Town of Riverhead, Town Square QE Documents' },
     { when: 'August 4, 2026', what: 'Five storeys, 94 rooms: approved', extra: 'A 69,738 sq ft building on roughly 0.42 acres at 117–127 East Main Street, with retail, a restaurant, a café and nine staff parking spaces on the lower level. Branded as a Tapestry by Hilton. This is the version that holds site plan and special permit approval, granted unanimously by resolution 2026-746.', source: 'RiverheadLOCAL, August 5, 2026; Town Board resolution 2026-746' },
     { when: 'June 11, 2026', what: 'Five storeys, 94 rooms: condominiums gone', extra: '80 guest rooms and 14 suites, a Tapestry by Hilton, with a roughly 5,100 sq ft, 116-seat restaurant and bar with terrace seating, a coffee shop and retail, and nine staff parking spaces on the lower level. The fifth-floor condominiums of the earlier scheme are not in it.', source: 'RiverheadLOCAL and Newsday, June 11–12, 2026' },
-    { when: 'June 12, 2026', what: 'About $35.1 million, per the amended IDA filing', extra: 'The developer’s amended application to the Industrial Development Agency puts total project cost near $35.1 million with about 8,800 sq ft of first-floor retail, restaurant and food-hall space: a later and larger figure than the $32.67 million filed with the Town in July 2025.', source: 'RiverheadLOCAL, August 5, 2026' },
+    { when: 'June 12, 2026', what: 'About $35.1 million, per the amended IDA filing', extra: 'The developer’s amended application to the Industrial Development Agency puts total project cost near $35.1 million with about 8,800 sq ft of first-floor retail, restaurant and food-hall space: a later and larger figure than the $32.67 million filed with the Town in July 2025.', source: 'Riverhead IDA: J. Petrocelli Riverhead Town Square LLC application, June 9, 2026' },
     { when: 'September 2, 2026', what: 'Described as 92 rooms', extra: 'Later reporting gives a slightly different count than the approved plan. The approved figure is the one to rely on.', source: 'RiverheadLOCAL, September 2, 2026' },
   ],
 }
@@ -874,7 +874,7 @@ export const openQuestions = [
   'What is the 7% construction management fee worth in dollars? The agreement fixes the rate and caps nothing. It is charged on the total construction cost of the public plaza, playground, amphitheatre and East End Arts relocation, and that cost has not been published.',
   'What does the Town actually get for $150,000 a year? The duties are Exhibit J to the Master Developer Agreement, and Exhibit J is not attached to the copy the Town publishes. The fee is settled; the obligations bought with it are not public, and the agreement setting them out has still to be negotiated.',
   'What will the hotel pay for its roughly 100 interim parking spaces, and what will pay-to-park in the garage cost it? Both agreements were still unnegotiated when the site plan was approved.',
-  'What will the Industrial Development Agency grant, and what is it worth? A twenty-year PILOT has been requested, along with sales tax and mortgage recording tax relief. Nobody outside the agency has read the application, no hearing has been scheduled, and the school district, which stands to forgo the largest share, has no vote in it.',
+  'What will the Industrial Development Agency grant, and what is it worth? The posted application asks for a twenty-year PILOT and about $1.51 million of sales tax and mortgage recording tax relief. The PILOT schedule that would size the property tax break is still blank, the impact study is “in process,” and the school district, which stands to forgo the largest share, has no vote in it.',
   'What will the developer pay for the roughly 100 public parking spaces it is negotiating to use, and for how long? The agreement did not exist when the site plan was approved.',
   'What did dropping the twelve condominiums cost the tax base? Owner-occupied units would have been taxable residential property; the question was asked of the Board in June 2026 and has not been answered publicly.',
   'What has the Town itself spent in total (land, demolition, site work, flood mitigation, outside counsel for the condemnations) as opposed to what the developer is spending? The developer’s budget is published; no equivalent consolidated figure for the Town’s own outlay is. This is the cost-benefit statement residents asked for in June 2026 and did not receive.',
@@ -980,7 +980,7 @@ export const sources = [
   {
     title: 'Newsday: Riverhead hearing on downtown hotel raises questions about parking plan, by Tara Smith (June 12, 2026)',
     url: 'https://www.newsday.com/long-island/towns/riverhead-hotel-parking-downtown-revitalization-slsr2lnl',
-    covers: 'The twenty-year PILOT term stated by the developer’s attorney, the jobs estimates, the negotiation to pay for roughly 100 public parking spaces, and that the IDA application is not public: Newsday filed a records request for it.',
+    covers: 'The twenty-year PILOT term stated by the developer’s attorney, the jobs estimates, the negotiation to pay for roughly 100 public parking spaces, and that the IDA application was not public at the time: Newsday filed a records request for it. The agency has since posted it.',
   },
   {
     title: 'RiverheadLOCAL: Eminent domain hearing on science center property turns contentious (May 21, 2026)',
@@ -1005,7 +1005,22 @@ export const sources = [
   {
     title: 'Riverhead Industrial Development Agency: Projects',
     url: 'https://www.riverheadida.org/ida-projects',
-    covers: 'The agency’s own list of active and past agreements, with the term of each. The source for the comparison table, and confirmation that the Town Square hotel is not yet among them.',
+    covers: 'The agency’s own list of active and past agreements, with the term of each. The source for the comparison table. The Town Square hotel is listed with its application and resolution #18-26 only; its economic impact analysis is marked “in process.”',
+  },
+  {
+    title: 'Riverhead IDA: J. Petrocelli Riverhead Town Square LLC application for financial assistance (June 2026)',
+    url: 'https://www.riverheadida.org/sitehold/PDFs/IDA/Projects/Riverhead%20Town%20Square%20LLC%20-%20Application%202.pdf',
+    covers: 'The amended application as the agency posted it, a scanned 81 pages: the twenty-year PILOT request, the sales and mortgage recording tax exemption figures, jobs and payroll, the cost workbook, and the blank Exhibit A where the PILOT schedule will go.',
+  },
+  {
+    title: 'Riverhead IDA resolution #18-26, accepting the amended application (August 3, 2026)',
+    url: 'https://www.riverheadida.org/sitehold/images/fileman/Documents/IDA/Resolutions/resolution_18_26_IDA.pdf',
+    covers: 'Acceptance for review, the Camoin Associates study at the applicant’s expense, and the Section 3 conditions before a hearing. The scanned copy’s roll-call lines are blank, its certification is dated December 16, 2025 and hand-signed 8/7/26, and it calls the building “four-story” where the application says five.',
+  },
+  {
+    title: 'RiverheadLOCAL: Riverhead IDA to hold hearing Monday on Town Square hotel tax breaks (December 7, 2026)',
+    url: 'https://riverheadlocal.com/2026/12/07/riverhead-ida-to-hold-hearing-monday-on-town-square-hotel-tax-breaks/',
+    covers: 'The December 7 hearing, Chairman Farley’s October 5 promise of a hearing once the PILOT was drafted, and that no PILOT schedule or draft resolution had been posted that morning.',
   },
   {
     title: 'New York General Municipal Law §507: Disposition of property (Urban Renewal)',
@@ -1035,7 +1050,7 @@ export const sources = [
   {
     title: 'Riverhead Industrial Development Agency: Public Hearing Notices',
     url: 'https://www.riverheadida.org/ida-public-hearing-notices',
-    covers: 'Where an IDA hearing on the hotel abatement would be noticed. Checked directly: it carried no notice for this project, and its most recent posting of any kind was February 2024.',
+    covers: 'Where the agency notices its hearings, including the September 28 and December 7, 2026 hearings on the hotel application.',
   },
   {
     title: 'Riverhead Budget Live: Town Board Votes',
