@@ -167,6 +167,8 @@ session can pick up) and `unslop-anything` (erkamyaman/unslop-anything at
 commit 476314f: `/unslop-anything review` finds generic, AI-looking UI;
 `DESIGN.md` wins where they disagree). Check resident-facing copy against
 `.claude/references/copy-tells.md` and `ux-writing.md`.
+`app-security-review` is the owner's own defensive checklist for this site's
+web, Python and Actions code, shared in tailored form across the owner's repos.
 Where each came from, its commit and its licence are in
 `.claude/references/provenance.md`; read it before adding, updating or
 removing one. Where a skill conflicts with this file, this file wins: never

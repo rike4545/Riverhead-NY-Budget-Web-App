@@ -61,6 +61,11 @@ They are general practice. Where a skill conflicts with this file, this file
 wins: never merge, auto-merge, push to `main` or deploy; open draft pull
 requests; and keep every figure traced to an official record.
 
+`app-security-review` is not copied from anywhere: it was written for the
+owner's repos on 2026-12-07 as a defensive checklist, one tailored copy per
+repo, in place of the offensive SnailSploit/claude-red collection, which was
+reviewed and not adopted.
+
 ## Learned skills (autoharness)
 
 `.claude/plugins/autoharness/` is tigerless-labs/autoharness copied unchanged
