@@ -23,7 +23,7 @@ const requiredFiles = [
 ]
 
 const requiredOutputs = [
-  'out/index.html', 'out/guide/index.html', 'out/what-changed/index.html',
+  'out/index.html', 'out/guide/index.html', 'out/fiscal-history/index.html', 'out/what-changed/index.html',
   'out/data-quality/index.html', 'out/payroll/index.html', 'out/funds/index.html',
   'out/funds/A01/index.html', 'out/compare/index.html', 'out/general-fund/index.html',
   'out/annual-report/index.html', 'out/meetings/index.html', 'out/search/index.html',
