@@ -8,9 +8,14 @@ copy.
 
 ## Apps
 
-- Change the web data, the iOS app and the Android app together: when a
-  dataset or view changes, sync it to both apps in the same piece of work.
-  (2026-11-21: the 2027 budget update reached iOS before Android.)
+- Every website change gets its iOS and Android counterpart in the same piece
+  of work: a draft PR in each app repo, opened with the web PR and merged after
+  it. A page the apps show only in a web view needs no native change, but
+  search both apps for native copies of the same figures and copy (`grep` for
+  the topic, e.g. Petrocelli, PILOT) and update them. (2026-11-21: the 2027
+  budget update reached iOS before Android. 2026-12-07: the Town Square IDA
+  update reached the website only, while iOS's hotel section and Android's
+  PILOT row went stale.)
 - Write Swift that compiles in Swift 6 language mode, as the owner's Xcode
   does: a file-level function uses a `FormatStyle`
   (`value.formatted(.currency(code: "USD"))`), never a `static` formatter on a

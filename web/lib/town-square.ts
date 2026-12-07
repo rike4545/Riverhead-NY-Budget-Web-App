@@ -60,7 +60,7 @@ export const timeline: Milestone[] = [
     kind: 'property',
     what: 'The Town buys three buildings east of the science center',
     detail:
-      'Two were demolished, creating the green space that became the public plaza. The third, 127 East Main Street, was left standing and cost the Town $2,650,000: a two-storey building with two ground-floor storefronts and offices above, partly tenanted. One storefront was leased to the bar Craft’d; the other now houses the Riverhead Chamber of Commerce and the Business Improvement District.',
+      'Two were demolished, creating the green space that became the public plaza. The third, 127 East Main Street, was left standing and cost the Town $2,650,000: a two-storey building with two ground-floor storefronts and offices above, partly tenanted. One storefront was leased to the bar Craft’d; the other housed the Riverhead Chamber of Commerce and the Business Improvement District. Demolition began on December 11, 2025.',
     source: 'RiverheadLOCAL, April 1, 2025',
   },
   {
@@ -345,7 +345,7 @@ export const landAssembly = {
   parcels: [
     { address: '117 East Main Street', amount: 1_250_000, when: 'Authorized August 2020, title May 2021', fate: 'Demolished, to become the square.' },
     { address: '121 East Main Street', amount: 950_000, when: 'Authorized August 2020, title May 2021', fate: 'Demolished, to become the square.' },
-    { address: '127 East Main Street', amount: 2_650_000, when: 'Option August 2020, title May 2021', fate: 'Kept and standing. Houses the Chamber of Commerce and the Business Improvement District, and formerly the Craft’d bar. Part of the hotel site.' },
+    { address: '127 East Main Street', amount: 2_650_000, when: 'Option August 2020, title May 2021', fate: 'Kept standing until the hotel deal: it housed the Chamber of Commerce, the Business Improvement District and the Craft’d bar. Demolition began on December 11, 2025. Part of the hotel site.' },
     { address: 'Six-month purchase option on 127', amount: 50_000, when: 'August 2020', fate: 'Paid to hold the third parcel while appraisals and environmental work were done.' },
     { address: 'Craft’d leasehold at 127 East Main Street', amount: 170_000, when: 'Court order August 27, 2025; settled September 3, 2025', fate: 'Bought out from SNR Bar 25 Corp so the building could be demolished. The bar closed on September 20, 2025.' },
     { address: '111 East Main Street', amount: 1_950_000, when: 'Authorized September 2026', fate: 'Taken by eminent domain from The Place for Learning. The offer is a floor, not a ceiling.' },
@@ -468,6 +468,10 @@ export const idaAssistance = {
     'The Master Developer Agreement does not treat the abatement as an open question. Its recitals state that obtaining a PILOT agreement “is a material requirement of this Agreement,” that the PILOT payment, escalation and term must be “acceptable to Master Developer in its sole, but reasonable, discretion,” and that failing to obtain one on those terms “shall have a material adverse impact on the economics of the transactions contemplated in this Agreement.” The Town signed that in August 2025. The agency that must decide is legally separate from the Town Board and is not bound by it, and no PILOT has been granted, but the Board committed the Town to a deal built on the expectation of one, and wrote in that the developer, not the agency, judges whether the terms are acceptable.',
   whyItMatters:
     'A PILOT does not spend money; it forgoes it. Property tax abated on the hotel is revenue the Town, the county, the fire district and, the largest share by far, the school district do not collect, which means the cost of running them is spread across everybody else’s assessment for the life of the agreement. None of that appears in the grant table or the developer’s budget, and none of it can be quantified until the IDA acts. What is on the record is that the master developer agreement treats IDA approval of financial assistance as integral to the project.',
+  publicSpace:
+    'Beyond its lobby, nothing in the building is public space. The ground floor is a restaurant and bar, a coffee shop, two retail units, the lobby and a guest gym; the terraces on the fourth and fifth floors belong to rooms and suites; the restaurant terrace overhangs Town land under an easement. The developer’s environmental form calls the restaurant, coffee shop and shops “all open to the public from the Town Square to the west,” which means open to customers. '
+    + 'Nothing requires more. The Master Developer Agreement lists “Public Uses” among the uses the building may contain but never defines or requires one, and resolution 2026-746 approving the site plan attaches no public-access condition, as RiverheadLOCAL reported its conditions. The public amenities the application cites as benefits, “open plazas, riverfront access, and family-friendly attractions,” are in the Town Square, on Town land, which the Town pays this developer $150,000 a year to run. The public restroom planned since the 2022 State downtown plan is a separate Town “Bathroom and Service Building” on the square, budgeted at $962,000, not a room in the hotel. '
+    + 'For comparison, Port Jefferson’s Village Center is a village-owned building, opened in 2005, with a free gallery, a public lounge and restrooms, and four rooms it rents out. That is a public building, not a condition on a private one; no Long Island case was found of a town or IDA requiring a private hotel to include indoor public space. The question for the IDA is whether any public use should be written into an agreement that abates the building’s taxes for twenty years.',
   whoDecides:
     'The Riverhead Industrial Development Agency is a public benefit corporation created in 1980, separate from the Town Board and not elected. Its members are James Farley as chair, Lee Mendelsen as vice-chair, Lori Ann Pipczynski as secretary and Douglas Williams as treasurer, with Council Member Joann Waski as Town Board liaison. It has the authority to issue industrial development bonds and to grant real property tax abatements, sales and compensating use tax exemptions and mortgage recording tax exemptions: the three things sought here. It meets at 5pm on the first Monday of each month at Town Hall, and the meetings are open.',
   caution:
@@ -528,7 +532,7 @@ export const opposition = {
   notRelied:
     'His case also includes a claim about the developer’s political donations. This page has not checked it against campaign filings, does not repeat it as fact, and relies on it for nothing. Some of the illustrative material on the blog and the petitions is generated by ChatGPT: the author says so himself, and notes in one case that the image “contains errors.” Every figure on this page comes from the Town’s own filings, the agency’s own records, the lease agreement, or named reporting.',
   why:
-    'This belongs beside the abatement because that is the one decision on this project still open, and because the agency must hold a public hearing before it decides. That hearing has not been scheduled. Whatever a reader makes of these petitions, it is the moment when support and objection both formally count.',
+    'This belongs beside the abatement because that is the one decision on this project still open, and because the agency must hold a public hearing before it decides. Hearings were held on September 28 and October 5, 2026, and another on December 7. Whatever a reader makes of these petitions, it is the moment when support and objection both formally count.',
 }
 
 // The parking question keeps coming back, and it has a fiscal edge the argument
@@ -677,7 +681,7 @@ export const threeLedgers = {
 export const scopeEvolution = {
   headline: 'The hotel has been four different buildings on paper',
   rows: [
-    { when: 'April 19, 2022', what: 'Four storeys, 84 rooms', extra: 'Plus a two-storey building west of the square, a boat house on the river, and a four-storey riverfront condominium building, all since dropped from the plan.', source: 'RiverheadLOCAL, April 17, 2024' },
+    { when: 'April 2022', what: 'Four storeys, 84 rooms, with museum space and a rooftop pool', extra: 'RiverheadLOCAL reported the April 14, 2022 presentation as an 84-room, 21,800-square-foot boutique hotel with 6,500 square feet of ground-floor shops, 3,600 square feet of museum space, a restaurant, and a rooftop bar and pool. The Master Developer Agreement’s own account of the same presentation says a four-storey, 76-room hotel with shops, a restaurant and “museum space on the ground floor.” The plan also had a two-storey building west of the square with a small firehouse museum, a boat house on the river, and a four-storey riverfront condominium building. The museum space, the rooftop bar and pool and the other buildings have all since been dropped.', source: 'RiverheadLOCAL, April 14, 2022; Master Developer Agreement recitals' },
     { when: 'July 22, 2025', what: '76 hotel rooms and 12 condominium units', extra: '88 keys, which is what the developer’s cost-per-key of $371,283 is calculated on.', source: 'Town of Riverhead, Town Square QE Documents' },
     { when: 'August 4, 2026', what: 'Five storeys, 94 rooms: approved', extra: 'A 69,738 sq ft building on roughly 0.42 acres at 117–127 East Main Street, with retail, a restaurant, a café and nine staff parking spaces on the lower level. Branded as a Tapestry by Hilton. This is the version that holds site plan and special permit approval, granted unanimously by resolution 2026-746.', source: 'RiverheadLOCAL, August 5, 2026; Town Board resolution 2026-746' },
     { when: 'June 11, 2026', what: 'Five storeys, 94 rooms: condominiums gone', extra: '80 guest rooms and 14 suites, a Tapestry by Hilton, with a roughly 5,100 sq ft, 116-seat restaurant and bar with terrace seating, a coffee shop and retail, and nine staff parking spaces on the lower level. The fifth-floor condominiums of the earlier scheme are not in it.', source: 'RiverheadLOCAL and Newsday, June 11–12, 2026' },
@@ -876,6 +880,8 @@ export const openQuestions = [
   'What will the hotel pay for its roughly 100 interim parking spaces, and what will pay-to-park in the garage cost it? Both agreements were still unnegotiated when the site plan was approved.',
   'What will the Industrial Development Agency grant, and what is it worth? The posted application asks for a twenty-year PILOT and about $1.51 million of sales tax and mortgage recording tax relief. The PILOT schedule that would size the property tax break is still blank, the impact study is “in process,” and the school district, which stands to forgo the largest share, has no vote in it.',
   'What will the developer pay for the roughly 100 public parking spaces it is negotiating to use, and for how long? The agreement did not exist when the site plan was approved.',
+  'What does the hotel building itself give the public in return for a twenty-year abatement? Nothing in the agreement or the approval requires a community room, public restrooms or space for the Chamber of Commerce and Business Improvement District, which lost their offices at 127 East Main Street, and the museum space and rooftop of the 2022 plan were dropped.',
+  'How would the IDA treat the ground-floor restaurant, café and shops? RiverheadLOCAL reports that the agency’s policy excludes the retail portion of a tourist destination project from property tax exemption, and the application seeks sales tax exemption for the retail tenants too.',
   'What did dropping the twelve condominiums cost the tax base? Owner-occupied units would have been taxable residential property; the question was asked of the Board in June 2026 and has not been answered publicly.',
   'What has the Town itself spent in total (land, demolition, site work, flood mitigation, outside counsel for the condemnations) as opposed to what the developer is spending? The developer’s budget is published; no equivalent consolidated figure for the Town’s own outlay is. This is the cost-benefit statement residents asked for in June 2026 and did not receive.',
 ]
@@ -1016,6 +1022,26 @@ export const sources = [
     title: 'Riverhead IDA resolution #18-26, accepting the amended application (August 3, 2026)',
     url: 'https://www.riverheadida.org/sitehold/images/fileman/Documents/IDA/Resolutions/resolution_18_26_IDA.pdf',
     covers: 'Acceptance for review, the Camoin Associates study at the applicant’s expense, and the Section 3 conditions before a hearing. The scanned copy’s roll-call lines are blank, its certification is dated December 16, 2025 and hand-signed 8/7/26, and it calls the building “four-story” where the application says five.',
+  },
+  {
+    title: 'New York State: Riverhead Downtown Revitalization Initiative Strategic Investment Plan (2022)',
+    url: 'https://www.ny.gov/sites/default/files/2022-12/Riverhead_DRI_5_Strategic_Investment_Plan.pdf',
+    covers: 'Project 1, Create a New Town Square: a 30,000 square foot public plaza “surrounded by buildings planned to accommodate residential, hospitality, retail, and museum functions,” and a public restroom funded as a separate Town “Bathroom and Service Building” at $962,000.',
+  },
+  {
+    title: 'RiverheadLOCAL: Riverhead poised to name Petrocelli its master developer for town square project (April 14, 2022)',
+    url: 'https://riverheadlocal.com/2022/04/14/riverhead-poised-to-name-petrocelli-its-master-developer-for-town-square-project/',
+    covers: 'The original hotel plan: 84 rooms, 3,600 square feet of museum space and a rooftop bar and pool, with public restrooms in the square.',
+  },
+  {
+    title: 'RiverheadLOCAL: Demolition begins at 127 East Main Street as town square project moves forward (December 12, 2025)',
+    url: 'https://riverheadlocal.com/2025/12/12/demolition-begins-at-127-east-main-street-as-town-square-project-moves-forward/',
+    covers: 'Demolition of the building that housed the Chamber of Commerce, the Business Improvement District and Craft’d began on December 11, 2025.',
+  },
+  {
+    title: 'Village of Port Jefferson: Village Center',
+    url: 'https://www.portjeffny.gov/227/Village-Center',
+    covers: 'The comparison: a village-owned community building with a free gallery and lounge and rentable rooms. See also the village’s brochure and gallery pages.',
   },
   {
     title: 'RiverheadLOCAL: Riverhead IDA to hold hearing Monday on Town Square hotel tax breaks (December 7, 2026)',
