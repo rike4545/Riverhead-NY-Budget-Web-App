@@ -190,3 +190,19 @@ that reads a redacted slice of the conversation and proposes skills into
 ## Lessons
 
 @.claude/references/corrections.md
+
+## Working state and handoff
+
+Read `CONTEXT.md` before starting: current focus, locked decisions, verify commands, open questions.
+
+Standing rules:
+- Every figure or claim traces to a primary/official source; separate evidence from conclusions; no unsupported claims about people or organizations.
+- Do not request or trigger Codex reviews (e.g. "@codex review") on pull requests.
+- Nothing is done until the checks in `CONTEXT.md` pass. Report plainly when UI tests, device-only or network-dependent checks could not run.
+
+## Session handoff
+When asked to "wrap up" / "session handoff", or before clearing a long session:
+- Update `CONTEXT.md` (focus, decisions, open questions, "Pick up here", date). Keep it short — this repo is public.
+- Then reply in chat with a handoff summary: where it started; what shipped (PRs/commits); key files;
+  running state (simulators, servers) with how to stop them; verification commands and results;
+  deferred items; one-line "pick up here".
