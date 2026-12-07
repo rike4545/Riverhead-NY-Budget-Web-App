@@ -3,7 +3,7 @@
   "label": "New York State Board of Elections, Campaign Finance Disclosure Reports Data (data.ny.gov)",
   "url": "https://data.ny.gov/Transparency/Campaign-Finance-Disclosure-Reports-Data-Beginning/e9ss-239a"
  },
- "fetchedOn": "2026-11-30",
+ "fetchedOn": "2026-12-07",
  "window": [
   2005,
   2026
@@ -31,18 +31,18 @@
     "154927",
     "154926"
    ],
-   "raised": 189663.61,
-   "directContributions": 189513.61,
+   "raised": 197682.61,
+   "directContributions": 197532.61,
    "transfersIn": 150.0,
    "internalTransfers": 0,
    "inKind": 0,
    "refunds": 1145.0,
-   "lastContribution": "2026-09-28",
+   "lastContribution": "2026-11-04",
    "loansReceived": 5000.0,
    "owed": 5000.0,
-   "owedReport": "2026 11-Day Pre-General",
-   "cycleRaised": 43089.68,
-   "cycleItems": 217
+   "owedReport": "2026 27-Day Post-General",
+   "cycleRaised": 51158.68,
+   "cycleItems": 232
   },
   "Robert \"Bob\" Kern": {
    "filerIDs": [
@@ -100,18 +100,18 @@
    "filerIDs": [
     "13181"
    ],
-   "raised": 460462.58,
-   "directContributions": 460462.58,
+   "raised": 467726.75,
+   "directContributions": 467726.75,
    "transfersIn": 0.0,
    "internalTransfers": 19794.76,
    "inKind": 0,
    "refunds": 1000.0,
-   "lastContribution": "2026-10-15",
+   "lastContribution": "2026-11-23",
    "loansReceived": 0,
    "owed": 0,
-   "owedReport": "2026 11-Day Pre-General",
-   "cycleRaised": 17063.34,
-   "cycleItems": 178
+   "owedReport": "2026 27-Day Post-General",
+   "cycleRaised": 24327.51,
+   "cycleItems": 199
   },
   "Riverhead Republican Committee": {
    "filerIDs": [
@@ -126,7 +126,7 @@
    "lastContribution": "2026-07-07",
    "loansReceived": 12000.0,
    "owed": 0,
-   "owedReport": "2026 11-Day Pre-General",
+   "owedReport": "2026 27-Day Post-General",
    "cycleRaised": 9888.09,
    "cycleItems": 13
   },
