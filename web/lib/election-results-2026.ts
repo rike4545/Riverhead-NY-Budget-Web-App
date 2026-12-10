@@ -9,7 +9,7 @@ export const supervisorResult2026 = {
   status: 'Unofficial',
   asOf: 'November 4, 2026, 12:24 AM',
   districtsReporting: { reported: 22, of: 22 },
-  countyStatus: 'The County labels all 22 election districts “Partially Reported”. Its status panel shows early voting and absentee/EVBM ballots as “Election Night Complete” and affidavit ballots as “Not Reported”.',
+  countyStatus: 'The County labels all 22 election districts “Partially Reported”. Its status panel shows early voting and absentee/EVBM ballots as “Election Night Complete” and affidavit ballots as “Not Reported”. Checked again on December 10, 2026: the County’s results data, re-published December 8, still marks the count unofficial, with no change since election night.',
   candidates: [
     { name: 'Jerry Halpin', lines: 'Democratic 6,587 + Taxpayers First 192', votes: 6779, percent: '52.40%' },
     { name: 'Ken Rothwell', lines: 'Republican 5,264 + Conservative 888', votes: 6152, percent: '47.55%' },
