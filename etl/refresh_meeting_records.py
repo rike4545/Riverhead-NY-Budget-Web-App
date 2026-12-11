@@ -19,7 +19,9 @@ CivicClerk sources in a fixed order:
                                   terms: hires and pay, departures, board seats
 9. build_personnel_actions.py     list personnel actions taken by payroll file
                                   number, with the roster's name for each
-10. build_meeting_media.py         link each meeting to the Town's video and to
+10. build_budget_ledger.py        apply each adopted budget resolution to the
+                                  adopted budget, line by line, with its sign
+11. build_meeting_media.py         link each meeting to the Town's video and to
                                   its transcripts (skipped with --offline)
 
 Stopping after step 4 publishes every packet-sourced meeting as a bare agenda.
@@ -49,6 +51,7 @@ BUILD_STEPS = (
     "parse_fiscal_impact.py",
     "build_resolution_events.py",
     "build_personnel_actions.py",
+    "build_budget_ledger.py",
 )
 # Links, not records: the video and transcript links can be rebuilt on their own
 # (the transcription workflow does), so they sit outside BUILD_STEPS.

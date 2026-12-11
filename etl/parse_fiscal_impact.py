@@ -317,6 +317,96 @@ def table_rows(body: str) -> list[str]:
     return rows
 
 
+# A budget-adjustment table as the resolution prints it: the rows in order, each
+# with its account code (where it names one), label and amount. The Town lists
+# the FROM rows before the TO rows they pay for, so a table reads as one or more
+# blocks in a row, each a run of FROM rows followed by a run of TO rows that add
+# up to the same amount:
+#   2026-934  FB $100,000 | Drainage $100,000                      one block
+#   2026-642  $92,059 | $92,059 | $7,212,941 | $7,212,941          two pairs
+#   2026-1027 two ambulance revenues | three ambulance lines,
+#             then a sewer revenue | its sewer lines                two funds
+# The shortest block that balances is taken each time. A table whose rows
+# cannot all be covered that way gets no sides: its direction is then left to
+# section G, or to a person.
+ROW_AMOUNT = re.compile(r"\$\s*(\d[\d,]*(?:\.\d+)?)(?![\d,])")
+FROM_TO = re.compile(r"\bFROM\s+TO\b")
+
+
+def _block_split(amounts: list[float]) -> int | None:
+    """Where the FROM rows end within one block: the one index at which the rows
+    above add up to the rows below, or None when there is none or several."""
+    total = sum(amounts)
+    hits, run = [], 0.0
+    for k, a in enumerate(amounts[:-1], start=1):
+        run += a
+        if abs(run * 2 - total) < 0.5:
+            hits.append(k)
+    return hits[0] if len(hits) == 1 else None
+
+
+def table_sides(amounts: list[float]) -> list[str] | None:
+    """"from" or "to" for each row, reading the table as consecutive balanced
+    blocks: the shortest block that balances and leaves the rest readable
+    (2026-156: $20,000 + $30,000 + $50,000 FROM, $100,000 TO, not a $20,000 +
+    $30,000 | $50,000 block that strands the $100,000). None when the rows
+    cannot all be read that way."""
+    def read(i: int) -> list[str] | None:
+        if i == len(amounts):
+            return []
+        for j in range(i + 2, len(amounts) + 1):
+            k = _block_split(amounts[i:j])
+            if k is None:
+                continue
+            rest = read(j)
+            if rest is not None:
+                return ["from"] * k + ["to"] * (j - i - k) + rest
+        return None
+    return read(0) if len(amounts) <= 40 else None
+
+
+def budget_tables(body: str) -> list[dict]:
+    """Each budget-adjustment table in the resolution's own text, row by row."""
+    body = PACKET_NOISE.sub("", body)
+    out: list[dict] = []
+    taken_to = -1
+    for head in TABLE_HEAD.finditer(body):
+        if head.start() < taken_to:
+            continue
+        # "the following budget adjustments; FROM TO": one table, one head.
+        start = head.end()
+        nxt = FROM_TO.search(body, head.start(), head.end() + 200)
+        if nxt and nxt.start() >= head.start():
+            start = max(start, nxt.end())
+        segment = body[start:]
+        end = TABLE_END.search(segment)
+        segment = segment[: end.start() if end else len(segment)]
+        taken_to = start + len(segment)
+        rows = []
+        for m in TABLE_ROW.finditer(segment):
+            text = " ".join(m.group(0).split())
+            amount = ROW_AMOUNT.search(text)
+            if not amount:
+                continue
+            code = FULL_ACCOUNT_RE.search(text)
+            label = text[: amount.start()]
+            if code:
+                label = label.replace(code.group(1), "")
+            rows.append({
+                "code": re.sub(r"\s+", "", code.group(1)) if code else None,
+                "label": " ".join(label.strip(" :;-").split()) or None,
+                "amount": float(amount.group(1).replace(",", "")),
+            })
+        if not rows:
+            continue
+        from_to = bool(nxt) or bool(FROM_TO.search(head.group(0)))
+        sides = table_sides([r["amount"] for r in rows]) if len(rows) >= 2 else None
+        for r, side in zip(rows, sides or [None] * len(rows)):
+            r["side"] = side
+        out.append({"headed": "FROM TO" if from_to else "list", "rows": rows, "read": sides is not None})
+    return out
+
+
 def closes_project(body: str) -> bool:
     """True when the Board resolves to close a capital project and nothing in
     the resolution puts money into it or moves its balance to another project.
@@ -1589,6 +1679,7 @@ def parse_packet(text: str) -> list[dict]:
             "statedCost": stated_cost(amounts),
             "closesProject": closes_project(body),
             "tableFundBalance": table_fund_balance(body),
+            "budgetTables": budget_tables(body),
             "signoff": signoff(b),
             "personnel": personnel_terms(title, body),
         })
@@ -1747,6 +1838,9 @@ def build_meeting(date: str, packet_text: str) -> dict | None:
             "statementBelowTable": statement_below_table(funding, p.get("statedAmounts") or []),
             # The 9999 rows of that table, kept only where there are any.
             **({"tableFundBalance": table_fb} if table_fb else {}),
+            # The resolution's own budget-adjustment tables, row by row, with
+            # where the FROM rows end when the rows split cleanly (budget_tables).
+            **({"budgetTables": p["budgetTables"]} if p.get("budgetTables") else {}),
             # What a personnel resolution's own words set: the job, its pay and
             # start date, or a board seat and its term (personnel_terms).
             **({"personnel": p["personnel"]} if p.get("personnel") and category in PERSONNEL_CATEGORIES else {}),
@@ -1840,6 +1934,10 @@ def merge_hand_curated(date: str, parsed: dict) -> dict:
                 merged["tableFundBalance"] = p["tableFundBalance"]
             else:
                 merged.pop("tableFundBalance", None)
+            if p.get("budgetTables"):
+                merged["budgetTables"] = p["budgetTables"]
+            else:
+                merged.pop("budgetTables", None)
             if merged.get("amount") is None and p.get("amount") is not None:
                 merged["amount"] = p["amount"]
                 filled_amounts += 1
