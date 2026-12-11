@@ -1,0 +1,17 @@
+# Town of Riverhead, Downtown Revitalization Initiative application to the Long Island Regional Economic Development Council, 2018 (due June 1, 2018).
+# Source: https://www.ny.gov/sites/default/files/atoms/files/Riverhead_DRITHREE_app.pdf
+# Text extracted with pdftotext; kept so web/scripts/verify-arts-district.mjs can check the page's quotes.
+
+3. Support continued partnerships with arts, cultural and community organizations for community events at
+   the waterfront. This will help to build a new brand and create a strong sense of place. Partnerships with the East
+   End Arts Council, Business Improvement District Management Association, Suffolk Theater, and Vail Leavitt
+   Music Hall will be leveraged. Existing events such as the summer Alive on 25 Street Festival (which drew 7,000
+   visitors four times for the previous three summers) offering live performances and other family oriented
+   activities, cardboard boat and crew races at the waterfront, the annual Snapper Derby that has been held on the
+   riverfront for more than 20 years, public art installations, such as the annual Community Mosaic Street Painting
+   Festival and the new “Reflexions: Festival of Light” will serve as models for future programs and partnerships.
+
+Projects under construction in Downtown Riverhead:
+
+       Peconic Crossing: 45 workforce and affordable apartment units, focused on attracting artists Georgica
+        Green Ventures –118 workforce and affordable apartments, 5,000 SF retail, and 6,000 SF restaurant

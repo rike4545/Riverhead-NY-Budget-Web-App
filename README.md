@@ -29,11 +29,11 @@ number and see where it came from.
 | See what each Board member voted for, and what it cost | [Board votes](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/meetings/) · [Cost of Board decisions](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/fiscal-impact/) |
 | Look up what Town employees were paid, 2018–2025 | [Payroll](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/payroll/) |
 | Check the Town's savings, debt and credit rating | [Savings and reserves](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/reserves/) · [Projects and borrowing](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/capital-debt/) |
-| Follow land use: EPCAL, downtown, tax breaks | [EPCAL](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/epcal/) · [Pattern Book](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/pattern-book/) · [IDA tax breaks](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/ida/) |
+| Follow land use: EPCAL, downtown, tax breaks | [EPCAL](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/epcal/) · [Pattern Book](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/pattern-book/) · [Arts District](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/arts-district/) · [IDA tax breaks](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/ida/) |
 | See who funds Town campaigns | [Campaign finance](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/campaign-finance/) |
 | Read the original documents | [Source library](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/sources/) |
 
-The site menu lists 91 pages: quick links to property taxes, Board votes and
+The site menu lists 92 pages: quick links to property taxes, Board votes and
 search, and seven menus, **2027 budget**, **Finances**, **Pay and staff**,
 **Spending checks**, **Land use**, **Elections** and **Help**. Every fund also
 has a page of its own. [Every page](#every-page) below says what each covers.
@@ -102,6 +102,7 @@ one on phones, and first under **Pay and staff** on desktop):
 - **Road Spending** (`/road-spending`): highway spending per maintained mile, Riverhead against every Suffolk town.
 - **Community Preservation Fund** (`/community-preservation-fund`): the 2% transfer-tax revenue history and what its swings mean.
 - **Community Housing Plan** (`/housing-plan`): the one Peconic Bay requirement Riverhead has not met.
+- **Downtown Arts District** (`/arts-district`): the arts overlay district the Town Board adopted in 1997 (Town Code Article XXXVI): what it allows, the 2003 plan's unadopted proposals to widen it, options for doing so, places that tried it, and research on the arts and community life. Plan quotes are checked against kept excerpts in `etl/data/arts-district/` by `scripts/verify-arts-district.mjs`.
 - **Community** (`/community`): population, the tax base, the largest taxpayers and assessment disputes.
 
 ## Government
@@ -177,7 +178,7 @@ the numbers are labeled and sourced (`/evidence`).
 
 ## Search
 
-The search covers about 17,400 records: the site's own 86 pages, 848 budget
+The search covers about 17,400 records: the site's own 91 pages, 848 budget
 lines, 1,228 employee pay records, 347 authorized salaries, about 2,180 Town
 Board votes, 19 funds and about 12,650 pages from 133 financial documents.
 The counts grow as the pipeline adds records.

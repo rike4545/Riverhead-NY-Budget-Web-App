@@ -1,0 +1,26 @@
+# Town of Riverhead, Draft East Main Street Urban Renewal Plan Update, Community Development Agency with AKRF, May 2008.
+# Source: https://www.townofriverheadny.gov/DocumentCenter/View/1056/East-Main-Street-Urban-Renewal-Plan---Updated-2008-PDF
+# Text extracted with pdftotext; kept so web/scripts/verify-arts-district.mjs can check the page's quotes.
+
+## The 1993 plan, as the update summarizes it
+consistent with the Business D District regulations.
+In addition to the uses listed above, the 1993 Plan stated that residential use of second- and third-
+story building space be provided by special permit. The plan also recommended the concurrent
+use of studio and artist residences in accordance with the following criteria: 1) artists be certified
+by an independent board, 2) the studio be the principal use with an accessory residential use
+occupying an area no less than 900 square feet, and 3) the studio may include a gallery.
+The 1993 Plan identified several buildings that were used as multi-family residences, then a
+
+## The 2000 Revitalization Strategy, as the update summarizes it
+REVITALIZATION STRATEGY FOR DOWNTOWN RIVERHEAD
+The Town of Riverhead adopted the Revitalization Strategy for Downtown Riverhead in August
+2000. This downtown strategy was developed to be incorporated into the 2003 Comprehensive
+Plan and relied upon public focus groups and surveys conducted for the 2003 Comprehensive
+Plan. The strategy set forth the following goals and policies relative to the downtown area,
+including the EMSURA:
+•   Develop tourist and specialty shopping niches and a variety of tourist attractions;
+•   Expand and improve the waterfront park;
+•   Establish a land use framework, while preserving and promoting an appropriate and
+    improved mix of uses;
+•   Promote housing revitalization and artist housing;
+•   Preserve and enhance historic character;
