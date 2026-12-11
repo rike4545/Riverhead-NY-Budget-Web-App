@@ -1,0 +1,14 @@
+# Peconic River/Route 25 Corridor Brownfield Opportunity Area (BOA) Step II Nomination Study, Creative Placemaking Supplement, WaterFire International, March 2016.
+# Source: https://townofriverheadny.gov/DocumentCenter/View/477/Riverhead-BOA-Creative-Placemaking-Study-PDF
+# Text extracted with pdftotext; kept so web/scripts/verify-arts-district.mjs can check the page's quotes.
+
+To mitigate the lack of permanent tenants, attract pop-up galleries or studios:
+
+Demand: Typically, artists and craftsmen are the first to experiment with venues if the entry
+barriers are low. Incentives can include low or no rent, short-term leases, window exhibition
+galleries (no occupancy), leasehold improvements, forward buyout policies, sweat equity,
+coordinated permitting, sales tax on art sale exemptions via “Cultural Tax Districts”, and potential
+for a group of artists to settle and work together in shared, sub-divided or adjacent spaces. Artists
+and creative cultural small businesses bring many benefits, use local suppliers, eat in area
+restaurants, attract visitors. Their presence makes the streets safer, and tenancy increases property
+safety. This is a virtuous circle that can yield great returns.

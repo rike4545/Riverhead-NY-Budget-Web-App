@@ -1,0 +1,21 @@
+# Town of Riverhead Comprehensive Plan Update, adopted September 4, 2024 (Resolution 2024-760), page 26.
+# Source: https://www.townofriverheadny.gov/DocumentCenter/View/1327/Comprehensive-Plan-Update-Draft-9-4-2024-PDF
+# Text extracted with pdftotext; kept so web/scripts/verify-arts-district.mjs can check the page's quotes.
+
+Town of Riverhead Comprehensive Plan Update                                                                 26
+  2     Development Patterns: Land Use and Zoning
+
+
+
+district permits a higher-intensity mix of uses, with
+ground-floor offices and retail and residential on upper
+floors for larger sites. Site plans in the Urban Renewal
+Area are reviewed by the Town Board.
+
+Arts District: This overlay district is mapped in the
+central business district to help with the revitalization
+of the downtown area. It allows for unused floor
+space on upper floors to be used for art and cultural
+resources, together with living accommodations for
+artists.
+

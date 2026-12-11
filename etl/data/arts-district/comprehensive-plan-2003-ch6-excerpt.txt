@@ -1,0 +1,82 @@
+# Town of Riverhead Comprehensive Plan, November 2003, Chapter 6 (Business Districts Element), page 6-18 and pages 6-23 to 6-24.
+# Source: https://townofriverheadny.gov/DocumentCenter/View/972/Chapter-6-Business-Districts-Element-PDF
+# Text extracted with pdftotext; kept so web/scripts/verify-arts-district.mjs can check the page's quotes.
+
+## Page 6-18
+Development of the arts ought to be a focus of Town efforts, because of the widespread
+interest and patronage of the arts on the East End. With the presence of the East End Arts
+Council, the success of the Blues Festival and the summertime concert series, and the
+contemplated reopening of the Suffolk Theater, downtown already has the elements of an
+artistic center. In addition, the Town has authorized the commitment of resources to the
+Riverhead Incubator for the Arts (RIFTA), a performing arts and fine arts center that has
+helped to sustain the redevelopment of Downtown Riverhead as an arts district. To build on
+this strong basis, the Town could undertake the following tasks:
+   •   Provide technical and financial assistance for artists who are seeking housing,
+       studios, and gallery space;
+   •   Pursue shops that cater to artists (such as music stores, art supply shops, film stores,
+       etc.);
+   •   Commission public art installations, providing work for local artists and making
+       Riverhead identifiable as an artistic center to the occasional visitor;
+   •   In conjunction with the BID, the East End Arts Council, RIFTA, the Suffolk Theater,
+       and the Vail-Levitt Music Hall, sponsor additional art festivals, music performances,
+       and craft shows to showcase local artists and draw tourists;
+   •   Encourage local restaurants, shops, and cafes to display the art of local artists; and
+   •   Encourage the East End Arts Council to remain open on summer weekends and
+       sponsor weekend programs, particularly for young children.
+
+
+## Pages 6-23 and 6-24
+Goal 6.9: Promote housing revitalization and artist housing.
+
+Policy 6.9A: Work with the Business Improvement District to make housing available to
+visual and performance artists in the downtown area, and provide incentives for landlords
+to lease space to artists.
+
+Consistent with efforts to promote the arts in downtown, the Town should work with the BID
+to develop a marketing scheme that aims to attract artists to downtown Riverhead. The
+strategy should take into account the needs of artists and their families and should provide
+technical assistance to artists who are looking for housing. Because artists may have minimal
+or inconsistent sources of income, they may require assistance in renting and buying homes.
+
+Similarly, the Town should provide incentives for landlords to lease space to artists. For
+landlords with artist tenants, real estate taxes could be frozen for the first five years and then
+undergo a five-year graduated return to the proper level, thereby adding immunity to the
+affects of inflation. Another option is encourage landlords and artists to develop renovation
+agreements, where artists would pay a lower rent in exchange for renovations on their living
+space. Many artists seek flexible space that they can improve and upgrade to suit their own
+needs and artistic expression.
+
+Policy 6.9B: Expand the boundaries of the downtown Arts District, to include the entire
+downtown area and allow greater flexibility in artist housing, studios, and galleries.
+
+In 1997, the Town passed the "Riverhead Arts District Law," which permitted studios,
+galleries, and ancillary artist housing in a portion of the downtown area. Based on experience
+in other cities, artists generally choose their place of residence first, and the presence of a
+studio space is a secondary factor. Therefore, in addition to permitting studios, galleries, and
+ancillary artist housing, the regulations should be amended to allow ancillary studios or
+galleries and retail sales of art in appropriately sized housing units. Performance standards
+could limit the hours of heavy studio work (i.e., welding), require buffering or screening, or
+impose other regulations to minimize impacts on adjacent uses.
+
+
+
+
+                                                6 - 23
+TOWN OF RIVERHEAD COMPREHENSIVE PLAN, November 2003
+
+
+
+
+Policy 6.9C: Expand the definition of an "artist" to include persons practicing any of the
+applied arts, and eliminate Town Board approval of artist certification.
+
+Currently, the "Riverhead Arts District Law" defines an artist as "a person who is regularly
+engaged in the fine arts… or in the performing or creative arts… or in the composition of
+music on a professional basis." This definition excludes any person involved in the applied
+arts, such as pottery-making, jewelry-making, or graphic design. The applied arts would be
+equally appropriate in the Arts District and should be added to the definition.
+
+Town Board approval of artist certification creates an unnecessary level of bureaucracy to the
+artist certification process and potentially discourages artists from coming into Town. Town
+staff can more quickly and easily certify artists. The zoning ordinance should be revised to
+provide a more workable definition of "artist" to be applied by staff.
