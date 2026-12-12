@@ -32,7 +32,7 @@ export { FUND_BALANCE_OBJECT }
 // Funds that appear in section G but not in the operating-budget extract,
 // because they are not operating funds. Money moving through them is real, but
 // it is not a draw on any operating fund's accumulated surplus.
-const NON_OPERATING_FUNDS: Record<string, string> = {
+export const NON_OPERATING_FUNDS: Record<string, string> = {
   H01: 'Capital Projects Fund',
   EW3: 'Water District: developer fees',
   ES2: 'Sewer: developer fees',

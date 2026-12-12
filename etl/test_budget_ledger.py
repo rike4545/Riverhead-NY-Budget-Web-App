@@ -101,6 +101,16 @@ class LedgerTest(unittest.TestCase):
             start = BASELINE[a["code"]]["adopted"] if a["code"] in BASELINE else 0.0
             self.assertAlmostEqual(a["amended"], start + sum(c["delta"] for c in a["changes"]), delta=0.01, msg=a["code"])
 
+    def test_a_replacing_resolution_is_counted_once(self):
+        # 2026-63 (January 21, 2026) replaces 2026-17's table with the right project number.
+        applied = {r["number"] for r in LEDGER["resolutions"]}
+        self.assertIn("2026-63", applied)
+        self.assertNotIn("2026-17", applied)
+        self.assertEqual([(s["number"], s["replacedBy"]) for s in LEDGER["superseded"]], [("2026-17", "2026-63")])
+        self.assertFalse(any(a["code"].endswith("82520") or "-82520-" in a["code"] for a in LEDGER["accounts"]))
+        name = [l["name"] for r in LEDGER["resolutions"] if r["number"] == "2026-63" for l in r["lines"]][0]
+        self.assertEqual(name, "Developer Fees")
+
     def test_counts_add_up(self):
         c = LEDGER["counts"]
         self.assertEqual(c["applied"], len(LEDGER["resolutions"]))

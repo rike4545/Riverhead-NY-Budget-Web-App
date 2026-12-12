@@ -1,0 +1,55 @@
+# Town of Riverhead Comprehensive Plan, November 2003 (the plan, PDF pages 1 to 353; the appendices that follow are not quoted).
+# Source: https://www.townofriverheadny.gov/DocumentCenter/View/2982
+# Text extracted page by page with pdftotext; each passage is the text around one quote on the page named.
+# Kept so web/scripts/verify-comprehensive-plans.mjs can check the page's quotes.
+
+## PDF page 1 (statute)
+Town of Riverhead Comprehensive Plan November 2003 Pursuant to section 272-a of the town law
+
+## PDF page 32 (buildout)
+ Town-wide future build-out and saturation population estimates and compares them to a baseline residential build-out scenario that would be anticipated under the Town's existing zoning. As shown in Table 2-14, adoption of the Proposed Land Use Plan would reduce the anticipated buildout by roughly 4,000 housing units and would lower the saturation population of the Town by over 8,000 year-round residents. As such, the "No TDR" scenario of the Proposed Land Use Plan would reduce the baseline residential build-out by 16 percent. The primary factor respon
+
+## PDF page 33 (pop2000)
+ coverage, and height increases along Route 58 and in Enterprise Park with transferred development rights. According to the U.S. Census, Riverhead's total year-round population grew 20.3 percent or 2.03 percent per year over the course of the 1990s, from 23,011 in 1990 to 27,680 in 2000. Based on a population of 27,860 in 2000 and at an annualized growth rate of 2 percent, the Town would reach its saturation population by no later th
+
+## PDF page 37 (compact)
+TOWN OF RIVERHEAD COMPREHENSIVE PLAN, November 2003 sprawl. Goals and policies stated throughout the plan have been devised to protect open space and farmland, while concentrating development into compact nodes. Policy 2.1A: Adopt Figure 2-1 as the basis and implementing authority for the Town's new zoning map, and update the Town's zoning ordinance to includ
+
+## PDF page 37 (greenbelt)
+ordinance to include the new zoning districts shown on Figure 2-1 and described in this Element. The Proposed Land Use Plan in Figure 2-1 embodies a number of key principals, as discussed throughout the various chapters of the Comprehensive Plan: 1. The Town's agricultural greenbelt should be preserved to the greatest extent possible, through the use of cluster subdivisions, transfer of development rights, purchase of development rights, and other preservation mechanisms. 2. The zoning for business districts should be amended to better address various types of commercial demand and downtown revitalization efforts. Down
+
+## PDF page 37 (density)
+, light industrial and open space uses should continue to be permitted in Enterprise Park at Calverton. 6. A mix of light industrial and recreational uses should be permitted between Enterprise Park and the terminus of the Long Island Expressway. 7. Higher-density housing should be concentrated around the downtown areas, hamlet centers, and upon appropriate parcels in the vicinity of the proposed Destination Retail District. Under the TDR program, low- to moderate-density housing should also be permitted north of Sound Avenue to take advantage of the unique housing demand
+
+## PDF page 45 (apz)
+ overall number of people, traffic, and other non-agricultural activity in predominantly agricultural areas. The Proposed Land Use Plan sets forth a new set of agriculture and residential districts that replace several existing zoning use districts. All parcels in the Agricultural Protection Zone (APZ), Residence A-80 (RA-80), Residence B-80 (RB-80), and Residence AB-80 (RAB-80) districts shall have an as-of-right density of 80,000 square feet. The remaining parcels located in and around Downtown Riverhead are proposed to be Residence A40 (RA-40) and Residence B-40 (RB-40), with minimum lot 
+
+## PDF page 50 (tdr)
+tly removed from the available pool of farmable land. This would further reduce the ability of the agricultural industry to remain and prosper in Riverhead, a major goal of both this Element and Chapter 7, the Economic Development Element. Goal 3.7: Implement a Transfer of Development Rights ("TDR") program to reduce development pressure on Riverhead's APZ and certain parcels zoned RAB-80, north of Sound Avenue. TDR is based on the premise that land ownership confers upon the owner a bundle of specific development rights, as shaped by municipal zoning regulat
+
+## PDF page 55 (preserved)
+and or development rights. The Town has developed a strong framework for the Purchase of Development Rights (PDR) program and uses County criteria to assess potential parcels for PDR. The partnership between the Town and Suffolk County is strong, as the two programs have led to the preservation of over 100 parcels amounting to 5,000 acres. Continued local funding for the Town PDR program is of critical importance to the long-term success of the program in Riverhead. Currently, the PDR p
+
+## PDF page 90 (flooding)
+ and fertilizers involved. Turf should absorb and filter fertilizers, pesticides, herbicides, and other pollutants to minimize contamination of streams and groundwater. • New plantings should be native, non-invasive species, when possible. Goal 4.3: Limit risk of personal injury or property damage by addressing flooding concerns throughout the Town, but particularly along the Peconic River. Recognizing that portions of downtown Riverhead have historically suffered from flooding of the Peconic River, it is essential that steps be taken to
+
+## PDF page 98 (wildfire)
+TOWN OF RIVERHEAD COMPREHENSIVE PLAN, November 2003 Goal 4.12: Protect properties from risk of damage and persons from risk of injury as a result of wildfires. Policy 4.12A: Tap into the expertise of the Central Pine Barrens Wildfire Task Force to protect properties, residents, employees, and visitors from w
+
+## PDF page 127 (downtown)
+ new zoning framework would be applied, as well as the how other planning strategies might be implemented. These maps are consistent with the Proposed Land Use Plan and the new zoning framework presented in Chapter 2, the Land Use Element. Goal 6.1: Emphasize downtown as the civic, cultural, specialty shopping and historic center of Riverhead. Downtown should be bolstered as a regional tourism center. A mix of cultural, retail, civic, park, tourism, office, entertainment, and residential us
+
+## PDF page 127 (route58)
+ce, entertainment, and residential uses should be promoted, in order to create a dynamic, 7-day a week, 4-seasons destination. Design standards in downtown should promote an historic, compact, pedestrian-oriented, high-amenity environment. Goal 6.2: Emphasize destination retail in the Route 58/Tanger Mall area, as a way to absorb future retail demand, to provide needed services, and bolster the Town's tax base. The Route 58/Tanger Mall area should (like downtown) continue to serve local residents as well as a regional clientele. Achieving high-quality and hi
+
+## PDF page 215 (epcal)
+Chapter 7: ECONOMIC DEVELOPMENT ELEMENT OFFICE AND INDUSTRY: GOALS AND POLICIES Goal 7.9: Concentrate major office and industrial development in Enterprise Park. Enterprise Park is uniquely suited for office and industrial development, because of its central location and convenient access from the LIE. Also, t
+
+## PDF page 216 (industrial)
+industrial zoning outside the Enterprise Park to be more responsive to market demands and surrounding uses. Policy 7.10A: Allow commercial recreation uses in some of the industrial area located between Enterprise Park and the Long Island Expressway. The industrially zoned areas located between the LIE and the Enterprise Park should continue to allow moderate-size industrial and warehouse development. This provides an ideal location for businesses that would not necessarily want to be located in Enterprise Park, such as contractor's offices and oth
+
+## PDF page 223 (sprawl)
+mlet centers ensures that everyday products and services are made available to residents in central locations. Destination retail is well-suited to the western end of Route 58, where the proximity to the LIE can draw a regional clientele. Goal 7.16: Limit commercial sprawl and improve the aesthetic quality of the Town's business districts. Policy 7.16A: Reduce commercial zoning in areas with underdeveloped commercial zoning, particularly in Roanoke, Laurel, Calverton West, Calverton Eas
+
+## PDF page 235 (housing)
+TOWN OF RIVERHEAD COMPREHENSIVE PLAN, November 2003 8.4 GOALS & POLICIES Goal 8.1: Continue to provide a variety of housing opportunities for low- and moderate-income households in Riverhead. Policy 8.1A: Continue to support the Community Development Department's initiatives to develop work force housing units and to work with non-profit o

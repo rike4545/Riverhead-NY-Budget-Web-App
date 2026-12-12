@@ -33,7 +33,7 @@ number and see where it came from.
 | See who funds Town campaigns | [Campaign finance](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/campaign-finance/) |
 | Read the original documents | [Source library](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/sources/) |
 
-The site menu lists 92 pages: quick links to property taxes, Board votes and
+The site menu lists 94 pages: quick links to property taxes, Board votes and
 search, and seven menus, **2027 budget**, **Finances**, **Pay and staff**,
 **Spending checks**, **Land use**, **Elections** and **Help**. Every fund also
 has a page of its own. [Every page](#every-page) below says what each covers.
@@ -97,6 +97,7 @@ one on phones, and first under **Pay and staff** on desktop):
 - **Where the Surplus Went** (`/fund-balance-draws`): every 2026 resolution that spent fund balance.
 - **Ambulance Funding** (`/rvac-funding`): the Ambulance District's tax revenue, medical billing, RVAC contract and budget adjustments, and how ambulance fees are expected to repay the new building's bond.
 - **Budget Changes, Live** (`/budget-changes`): every resolution the Town Board has adopted in 2026, the year of the adopted budget it compares against, that changes a budget, totalled by where the money came from: savings, borrowing, grants and aid, or fees. It re-reads the data while open and updates itself when a meeting's records arrive.
+- **Budget Reconciliation** (`/budget-reconciliation`): the 2026 adopted budget beside the same budget with every adopted budget resolution applied (`public/data/budget-ledger-2026.json`, built by `etl/build_budget_ledger.py`), fund by fund and line by line, with a review queue of resolutions that could not be applied, disagree with their own fiscal impact statement, misprint an account, amend or replace another, or change another year's budget. `scripts/verify-budget-reconciliation.mjs` checks each operating fund's adopted total against the Adopted Budget Summary and that every line and fund adds up.
 - **Capital & Debt** (`/capital-debt`): every bond and Bond Anticipation Note outstanding at the close of 2025, with the repayment schedule, plus a calculator comparing a bond now with a BAN first.
 - **Town Square** (`/town-square`): what the Town is building downtown and what it is spending.
 - **Road Spending** (`/road-spending`): highway spending per maintained mile, Riverhead against every Suffolk town.
@@ -178,7 +179,7 @@ the numbers are labeled and sourced (`/evidence`).
 
 ## Search
 
-The search covers about 17,400 records: the site's own 91 pages, 848 budget
+The search covers about 17,400 records: the site's own 93 pages, 848 budget
 lines, 1,228 employee pay records, 347 authorized salaries, about 2,180 Town
 Board votes, 19 funds and about 12,650 pages from 133 financial documents.
 The counts grow as the pipeline adds records.
@@ -700,6 +701,14 @@ zoning package), which are under way, and which show no action. Each item
 quotes the plan with its page and cites the resolution. Data: hand-curated
 `web/public/data/comprehensive-plan.json`; checked by
 `web/scripts/verify-comprehensive-plan.mjs`.
+
+#### Comprehensive Plans Compared — `/comprehensive-plans`
+The 2003 Comprehensive Plan beside the 2024 update, subject by subject
+(growth, farmland, housing, downtown, Route 58, EPCAL, climate), with each
+plan's own words and page and this site's reading of what changed, plus how
+often each plan uses some telling terms. Quotes are checked against excerpts
+kept in `etl/data/comprehensive-plans/` by
+`web/scripts/verify-comprehensive-plans.mjs`.
 
 #### 🎤 State of the Town and inaugural addresses — `/state-of-the-town`
 Why a Supervisor's State of the Town and inaugural addresses matter, what
