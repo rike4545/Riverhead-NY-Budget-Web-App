@@ -65,6 +65,11 @@ BUDGET_TITLE = re.compile(
 STAGE = re.compile(r"\b(20\d\d)\s+(Preliminary|Tentative)\s+Budget\b", re.I)
 PRIOR_YEAR = re.compile(r"\b(20\d\d)\s+(?:Budget|Ambulance District Budget|[A-Z][\w ]{0,30}Budget)\s+(?:Adjustment|Transfer|Amendment)s?\b", re.I)
 AMENDS = re.compile(r"\bAmends?\s+(?:Town\s+Board\s+)?Resolution\s*(?:#|No\.?)?\s*(\d{2,4}-\d{1,4})", re.I)
+# "replacing the budget adjustments from 2026-17": the later resolution's table
+# takes the place of the earlier one's, which then must not be counted too.
+REPLACES = re.compile(r"\breplac\w*\s+the\s+budget\s+adjustments?\s+(?:from|in|of|made\s+(?:in|by))\s+(?:Resolution\s*(?:#|No\.?)?\s*)?(\d{2,4}-\d{1,4})", re.I)
+# A table's first label can carry the resolution's prose up to "FROM TO".
+FROM_TO_LEAD = re.compile(r"^.*\bFROM\s+TO\s+", re.I | re.S)
 
 
 def zero_key(code: str) -> str:
@@ -113,6 +118,17 @@ def target_year(res: dict, meeting_year: int) -> tuple[int, str]:
     return meeting_year, "adopted"
 
 
+def replaces(res: dict) -> str | None:
+    """The number of an earlier resolution whose budget adjustments this one replaces."""
+    texts = [r.get("label") or "" for t in res.get("budgetTables") or [] for r in t.get("rows") or []]
+    texts += [q.get("quote") or q.get("text") or "" for q in res.get("statedAmounts") or [] if isinstance(q, dict)]
+    for t in texts:
+        m = REPLACES.search(t)
+        if m:
+            return m.group(1)
+    return None
+
+
 def is_budget_change(res: dict) -> bool:
     accounts = (res.get("funding") or {}).get("accounts") or []
     return bool(
@@ -151,7 +167,8 @@ def lines_from_tables(res: dict, kinds: dict[str, str]) -> tuple[list[dict] | No
                 why.append(f"Account {code} is not in a shape this reader knows.")
                 continue
             what, sign = effect(row["side"], kind)
-            out.append({"code": code, "name": row.get("label"), "kind": kind, "side": row["side"],
+            label = FROM_TO_LEAD.sub("", row.get("label") or "").strip().lstrip("\u2013- ").strip() or None
+            out.append({"code": code, "name": label, "kind": kind, "side": row["side"],
                         "changes": what, "delta": round(sign * row["amount"], 2),
                         **({"source": source_of(code)} if kind == "revenue" and row["side"] == "from" else {})})
     return (out if out and not why else None), why
@@ -280,15 +297,24 @@ def build() -> dict:
             if len(funds_touched) > 1:
                 notes.append(f"It moves money between funds ({', '.join(sorted(funds_touched))}), so each fund's own change need not balance.")
             amends = AMENDS.search(res.get("title") or "")
-            if amends:
+            replaced = replaces(res)
+            if amends and amends.group(1) != replaced:
                 notes.append(f"It amends resolution {amends.group(1)}: check that the two are not counted twice.")
+            if replaced:
+                notes.append(f"It replaces the budget adjustments of resolution {replaced}, which are therefore not counted.")
             year, stage = target_year(res, meeting_year)
             entry = {**head, "method": method, "lines": lines, "impact": impacts(lines),
+                     **({"replaces": replaced} if replaced else {}),
                      **({"notes": notes} if notes else {})}
             if (year, stage) != (YEAR, "adopted"):
                 elsewhere.append({**entry, "changesBudget": f"{year} {stage}"})
             else:
                 entries.append(entry)
+
+    # A resolution whose table replaces an earlier one's: drop the earlier one.
+    replaced_by = {e["replaces"]: e["number"] for e in entries if e.get("replaces")}
+    superseded = [{**e, "replacedBy": replaced_by[e["number"]]} for e in entries if e["number"] in replaced_by]
+    entries = [e for e in entries if e["number"] not in replaced_by]
 
     # Apply to the baseline.
     accounts: dict[str, dict] = {}
@@ -344,13 +370,14 @@ def build() -> dict:
                      "column": "adopted", "year": baseline_doc["columns"]["adopted"], "lines": len(baseline)},
         "through": sorted(index)[-1] if index else None,
         "counts": {
-            "applied": len(entries), "byMethod": dict(by_method), "otherBudgets": len(elsewhere),
+            "applied": len(entries), "byMethod": dict(by_method), "superseded": len(superseded), "otherBudgets": len(elsewhere),
             "needsReview": len(review), "notAdopted": len(not_adopted), "accountsChanged": len(accounts),
             "issues": len(issues),
         },
         "funds": sorted(funds.values(), key=lambda f: (not f["operating"], f["fund"])),
         "accounts": sorted(accounts.values(), key=lambda a: a["code"]),
         "resolutions": entries,
+        "superseded": superseded,
         "otherBudgets": elsewhere,
         "needsReview": review,
         "notAdopted": not_adopted,
