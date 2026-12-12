@@ -33,7 +33,7 @@ number and see where it came from.
 | See who funds Town campaigns | [Campaign finance](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/campaign-finance/) |
 | Read the original documents | [Source library](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/sources/) |
 
-The site menu lists 94 pages: quick links to property taxes, Board votes and
+The site menu lists 95 pages: quick links to property taxes, Board votes and
 search, and seven menus, **2027 budget**, **Finances**, **Pay and staff**,
 **Spending checks**, **Land use**, **Elections** and **Help**. Every fund also
 has a page of its own. [Every page](#every-page) below says what each covers.
@@ -104,6 +104,7 @@ one on phones, and first under **Pay and staff** on desktop):
 - **Community Preservation Fund** (`/community-preservation-fund`): the 2% transfer-tax revenue history and what its swings mean.
 - **Community Housing Plan** (`/housing-plan`): the one Peconic Bay requirement Riverhead has not met.
 - **Downtown Arts District** (`/arts-district`): the arts overlay district the Town Board adopted in 1997 (Town Code Article XXXVI): what it allows, the 2003 plan's unadopted proposals to widen it, options for doing so, places that tried it, and research on the arts and community life. Plan quotes are checked against kept excerpts in `etl/data/arts-district/` by `scripts/verify-arts-district.mjs`.
+- **Energy Bills** (`/energy-bills`): what the State Comptroller's December 2026 report *Shock to the System* found about utility bills, the Long Island figures for LIPA and National Grid, the measures the State has already taken, this site's suggestions for the Assembly (each tied to the report), who represents Riverhead, and help paying a bill. Quotes are checked against passages kept in `etl/data/energy-bills/` by `scripts/verify-energy-bills.mjs`.
 - **Community** (`/community`): population, the tax base, the largest taxpayers and assessment disputes.
 
 ## Government
@@ -179,7 +180,7 @@ the numbers are labeled and sourced (`/evidence`).
 
 ## Search
 
-The search covers about 17,400 records: the site's own 93 pages, 848 budget
+The search covers about 17,400 records: the site's own 94 pages, 848 budget
 lines, 1,228 employee pay records, 347 authorized salaries, about 2,180 Town
 Board votes, 19 funds and about 12,650 pages from 133 financial documents.
 The counts grow as the pipeline adds records.

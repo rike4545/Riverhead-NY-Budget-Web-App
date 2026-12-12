@@ -1,0 +1,118 @@
+# Office of the New York State Comptroller, "Shock to the System: An Investigative Report on the Steep Trajectory of Utility Costs in New York State", December 2026.
+# Source: https://www.osc.ny.gov/files/reports/pdf/increasing-utility-costs.pdf
+# Text extracted page by page with pdftotext; each passage is the text around one quote on the PDF page named.
+# Kept so web/scripts/verify-energy-bills.mjs can check the page's quotes. The figure10 passage is pdftotext -layout output of the table.
+
+## PDF page 4 (rank)
+tive disadvantage to businesses, and adding to affordability challenges. This report finds: • Prices are high and have grown more quickly in the last five years in New York than they have nationally. As of December 2025, New York's electric prices were 6th highest in the nation for residential consumers and 11th highest for commercial consumers. Between December 2020 and December 2025, New York had the 6th highest price hike among states - an increase of 50 perce
+
+## PDF page 4 (lessMore)
+mercial consumers. Similarly, natural gas prices were 14 percent higher than the national average over the same period. • New Yorkers are using less energy and yet paying more on their monthly bills. Between 2015 and 2024, New York residents used 5 percent less electricity but paid 25 percent more on their average monthly bills. They used 15 percent less natural gas but paid 15 percent more on their average monthly bills. • Growth in bills has be
+
+## PDF page 4 (delivery)
+y bills. They used 15 percent less natural gas but paid 15 percent more on their average monthly bills. • Growth in bills has been driven largely by rising costs of delivering energy to the consumer. Delivery costs are typically the largest share of a consumer's average monthly utility bill, and grew 71 percent for electricity and 77 percent for natural gas between 2015 and 2025. • Utility costs have grown faster than other household expenses, resulting in increased energy insecurity. An energy-bu
+
+## PDF page 4 (arrears)
+hold income on utilities; data available through 2022 indicate that the lowest-income New Yorkers are paying 9 percent of income toward utility costs, although the shares are higher in many counties. At the end of 2025, 1 in 8 residential customers in New York was in arrears longer than 60 days, and the share has increased at nearly every major utility across the state. As a result, account terminations increased by 86 percent from 2024 to 2025. Factors Driving Price Increases Consumer b
+
+## PDF page 4 (terminations)
+any counties. At the end of 2025, 1 in 8 residential customers in New York was in arrears longer than 60 days, and the share has increased at nearly every major utility across the state. As a result, account terminations increased by 86 percent from 2024 to 2025. Factors Driving Price Increases Consumer bills have three parts: commodities (or supply) costs; costs of transmission a
+
+## PDF page 5 (opaque)
+d to implementation of the Climate Leadership and Community Protection Act represented as much as 9.9 percent of monthly average electric bills and 2.0 percent of monthly average gas bills in 2025. • The rate-setting process that directly determines the largest portions of consumer bills is opaque, complex, and may not be adequately considering consumer interests. The Public Service Commission (PSC) has a dual mandate to ensure safe and adequate access to utility services at just a
+
+## PDF page 16 (lipaBill)
+ugh 2025. Growth in Electricity Bills. In 2025, average monthly electric bills for residential consumers were highest for the downstate utility companies serving New York City, the Hudson Valley, and Long Island: ConEd ($218.55), Central Hudson ($168.53), LIPA 11 ($165.01), and O&R ($156.82). In 2025, the average monthly ConEd residential electric bill was nearly 60 percent hig
+
+## PDF page 17 (understate)
+Note: The average monthly bill is based on a typical residential household using 600kWh of electricity per month. LIPA estimates were extrapolated from 750kWh (2015-2024) and 725kWh (2025) to 600kWh. This extrapolation will slightly understate the typical LIPA bill due to a base delivery charge of $16.20 per bill. Source: ConEd, Central Hudson, O&R, RG&E, NYSEG, Grid Upstate, LIPA data from PSC Figure 9 Average Monthly Bills for Na
+
+## PDF page 19 (lipaShare)
+and • Surcharges that include various taxes and fees. While average monthly residential consumer bills vary by utility provider, delivery charges consistently have been the highest portion of bills - ranging from 48 percent at LIPA to 64 percent for Central Hudson in 2025 (for a household using 600kWh). 13 In dollar terms, delivery costs were highest for ConEd, almost double those for Nati
+
+## PDF page 24 (gridLiArrears)
+early half of the dollar amount owed. Central Hudson had the greatest share of residential customers in arrears - about one in six - a significant increase from roughly one in eight in December 2019. The share was virtually unchanged, and lowest, for residential customers of National Grid on Long Island. Figure 17 New York Residential Utility Arrears Over 60 Days, December 2025 $2,000 $1,800 O&R 1,200 Dollars in Arrears (
+
+## PDF page 40 (nese)
+acity concerns in New York City and Long Island. 89 However, in September 2026, the U.S. Third Circuit Court of Appeals reversed the granting of a permit by New Jersey. 90 According to National Grid, the NESE project is expected to add $7.44 and $7.61 to Grid LI and Grid NY natural gas monthly bills, respectively, until 2042. 91 Resiliency One measurement used to assess the resiliency of the grid is the System Average Interruption Duration Ind
+
+## PDF page 42 (pilot)
+rporate income taxes, sales and use taxes, and property taxes on directly owned property. 98 Instead, LIPA makes statutory "payments in lieu of taxes" (PILOTS) to municipalities and school districts. LIPA's PILOT mechanism is capped at an annual growth of 2 percent beginning in 2015 under the 2013 LIPA Reform Act. 99 In a report from 2021, LIPA reported that the 2 percent growth cap was less than the 6.6 percent growth in property-
+
+## PDF page 43 (clcpa)
+ke up more than $12 of a combined natural gas and electric bills, on average across all utilities, in 2025. 104 As shown in Figure 32, CLCPArelated costs are most significant for electric service and range from $9.90 on the average ConEd bill to $13.12 for LIPA consumers. These costs represented 4.7 to 9.9 percent of an average monthly electric bill for consumers. For natural gas, the CLCP
+
+## PDF page 59 (relief)
+nly high levels of residential consumers in arrears and an increase in terminated accounts. The policymakers have responded. The SFY 2027 Budget includes an extensive series of measures, including: • Direct consumer relief through tax credits of $100 to $200 for New Yorkers earning less than $300,000 in New York Adjusted Gross Income; and by requiring utilities to return, as a bill credit, any funds in excess of approved rate of return; • Requiring clearer reporting by utilities, including explanations of how proposed capital investments meet policy obje
+
+## PDF page 59 (lobbying)
+ be installed in utilities where ratepayers are experiencing rising energy burdens; • Amending the parameters of the rate-setting process through changes to the standards and timelines of rate cases; banning recovery of lobbying, advertising, and other similar expenses through rate-setting; requiring development of performance metrics that tie executive compensation to energy affordability, and considering a
+
+## PDF page 60 (index)
+teps to address it through the requirement to create an affordability index and its consideration in rate case decisions. Utilities will be required to report on this index beginning January 1, 2027. As the PSC engages in rulemaking to promulgate regulations on this index, it should consider including benchmarking of prices, average consumer bills, energy cost burdens relative to income, consumer arrears, and households experiencing energy insecurity, including account terminations, as measures to be included. In addition, policymakers can consider other approaches, including: • Policymakers should make sure that the UIU is pro
+
+## PDF page 60 (uiu)
+ome, consumer arrears, and households experiencing energy insecurity, including account terminations, as measures to be included. In addition, policymakers can consider other approaches, including: • Policymakers should make sure that the UIU is properly resourced and sufficiently independent, and the PSC should treat recommendations from the UIU with an enhanced level of seriousness and regulatory weight. Spe
+
+## PDF page 61 (comment45)
+ges of linked online materials. When the PSC seeks comments on petitions and proposals, deadlines are typically case-specific and can be shorter than 45 days. To ensure a more meaningful due process, the PSC should set at least a 45-day public comment period under SAPA following the release of a draft Joint Proposal or an Administrative Law Judge's Recommended Decision—overriding current case-by-case scheduling. Consideration should also be given to broadening who can be considered an a
+
+## PDF page 62 (billInsert)
+ation of communications from utilities and the PSC regarding rate hike proposals and rate case decisions. A first step should be requiring utilities to proactively provide a concise, consumerfriendly explanation of rate cases directly to consumers, for example, through a bill insert or direct electronic communications. These explanations should inform consumers that a rate case is being initiated; explain what the utility is asking for 
+
+## PDF page 63 (dataClass)
+• Authorize the PSC to establish a distinct high-density load service class to accurately reflect the true cost of continuous delivery. This would charge data centers a higher delivery rate than other industrial customers which provide more employment and
+
+## PDF page 63 (dataIda)
+ontinuous delivery. This would charge data centers a higher delivery rate than other industrial customers which provide more employment and whose presence may also have positive multiplier effects. • Review data center tax incentives, including sales tax exemptions and local IDA packages, to ensure they reflect net economic benefits, do not shift costs to ratepayers, and are aligned with statewide energy and climate goals. In June, the Legislature passed the "Responsible Data Center Development Act," which defines and regulates data centers
+
+## PDF page 64 (energyBudget)
+To do so, it is necessary to compile a comprehensive consumer energy budget that would explain the various taxes, surcharges, and fees; present aggregated and disaggregated information about total collections; report on which entity manages those funds a
+
+## PDF page 64 (rggi)
+g a portion of excess RGGI proceeds for targeted rate relief; New Jersey's Governor has taken steps to shift some RGGI funding away from electrification programs and toward immediate rate relief. 168 The utility rate crisis in New York merits a similar conversation about whether more aggressive action is needed on rate relief with RGGI funds but also with the myriad other sources of funding collected. Policymakers should also consider whether it is appropriate to continue to enable the PSC to levy charges that go to an
+
+## PDF page 64 (offBudget)
+tility rate crisis in New York merits a similar conversation about whether more aggressive action is needed on rate relief with RGGI funds but also with the myriad other sources of funding collected. Policymakers should also consider whether it is appropriate to continue to enable the PSC to levy charges that go to an off-budget public authority, or whether appropriating the funds in the State Budget, for example via the Climate Action Fund, would create an enhanced level of accountability and oversight. Accelerate Infrastructure Development to Relieve Bottlenecks, Improve Reliability, and Meet Growing Demand New York has
+
+## PDF page 64 (taskforce)
+nergy to the grid. While permitting reform included in the SFY 2027 Enacted Budget may be a helpful start, more needs to be done to accelerate the ability of new sources of production to come online. An interagency infrastructure acceleration taskforce, including ORES, NYISO, NYSERDA, and the PSC, should work to identify and address permitting bottlenecks, reduce project timelines, coordinate approvals, and make other recommendations. Long lead times not only lengthen the time that it takes for the state to increase its energy output, but also has the 
+
+## PDF page 67 (eap)
+es or are subject to utility termination of service due to financial hardship. For more information, county district contact information is available at: https://otda.ny.gov/programs/heap/contacts. • The Energy Affordability Program requires utilities to limit energy burden to no more than 6 percent of income for eligible low-income customers. A newly enhanced version of the program, launched in January 2026, offers bill discounts to residential consumers who a
+
+## PDF page 73 (notPsc)
+ of Consolidated Edison. 10 Since 2014 LIPA contracts PSEG to run operations and maintenance under the PSEG Long Island company. LIPA determines the financial and policy setting in this relationship. The Public Service Commission does not regulate LIPA or PSEG Long Island. 11 Unlike the other utility companies which provide estimates based on 600kWh usage by residential customers every mont
+
+## PDF page 73 (lipaRun)
+e price, and the number of residential customers. 9 O&R is a subsidiary of Consolidated Edison. 10 Since 2014 LIPA contracts PSEG to run operations and maintenance under the PSEG Long Island company. LIPA determines the financial and policy setting in this relationship. The Public Service Commission does not regulate LIPA or PSEG Long Island. 11 Unlike the other utility companies which p
+
+## PDF page 18 (figure10)
+Figure 10
+Increases in Residential Average Monthly Bills by Utility, as Reported by Utilities,
+2015 – 2025
+
+                             Change in Average Monthly Bill,
+                                         2015-2025                                           Annualized
+ Electric                   Percent Increase    Dollar Increase                                Amount
+ Central Hudson                         56%              $60.47                                 $725.64
+ ConEd                                  44%              $66.91                                 $802.92
+ Grid Upstate                           56%              $46.00                                 $552.00
+ LIPA                                   39%              $46.66                                 $559.92
+ NYSEG                                 107%              $76.00                                 $912.00
+ O&R                                    23%              $29.10                                 $349.20
+ RG&E                                   72%              $58.00                                 $696.00
+
+
+                             Change in Average Monthly Bill,
+                                         2015-2025                                           Annualized
+ Gas                        Percent Increase    Dollar Increase                                Amount
+ Central Hudson                         68%              $79.99                                 $959.88
+ ConEd                                 114%             $126.38                               $1,516.56
+ Grid LI                                64%              $71.33                                 $856.00
+ Grid NY                               102%              $98.49                               $1,181.88
+ Grid Upstate                           42%              $28.58                                 $343.00
+ NFG                                    25%              $17.03                                 $204.36
+ NYSEG                                  25%              $20.00                                 $240.00
+ O&R                                    78%              $69.94                                 $839.28
+ RG&E                                   28%              $19.00                                 $228.00
