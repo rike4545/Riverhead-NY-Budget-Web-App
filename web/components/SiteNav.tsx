@@ -35,14 +35,14 @@ const GROUPS: Group[] = [
     ['Elected officials and pensions', `${base}/officials/`], ['Management pay and benefits', `${base}/management-compensation/`], ['Supervisor’s office pay compared', `${base}/supervisor-office-pay/`], ['Fringe benefits', `${base}/fringe-benefits/`], ['2026 retirement buyout', `${base}/buyout/`],
   ] },
   { label: 'Spending checks', links: [
-    ['Budget vs. actual spending', `${base}/budget-accuracy/`], ['Budget changes the Board approved', `${base}/budget-changes/`], ['Cost of Board decisions', `${base}/fiscal-impact/`],
+    ['Budget vs. actual spending', `${base}/budget-accuracy/`], ['Budget changes the Board approved', `${base}/budget-changes/`], ['Budget reconciliation', `${base}/budget-reconciliation/`], ['Cost of Board decisions', `${base}/fiscal-impact/`],
     ['Unusual spending patterns', `${base}/outliers/`], ['Department efficiency', `${base}/department-efficiency/`], ['Contracts and bids', `${base}/contracts/`], ['Optimum cable franchise and Verizon', `${base}/cable-franchise/`], ['Legal costs', `${base}/legal-costs/`], ['Regional CPF counsel', `${base}/regional-cpf-counsel/`],
     ['Town Square project', `${base}/town-square/`], ['IDA tax breaks', `${base}/ida/`], ['New Justice Court at 200 Howell', `${base}/justice-court/`], ['Road spending', `${base}/road-spending/`], ['Ambulance funding', `${base}/rvac-funding/`],
     ['Police spending and crime', `${base}/police-crime/`], ['School resource officers', `${base}/school-resource-officers/`],
   ] },
   { label: 'Land use', links: [
     ['Community Preservation Fund', `${base}/community-preservation-fund/`], ['Preserved land', `${base}/preserved-land/`], ['Transfer of development rights', `${base}/tdr/`],
-    ['Comprehensive Plan tracker', `${base}/comprehensive-plan/`], ['EPCAL at Calverton', `${base}/epcal/`], ['Downtown Pattern Book', `${base}/pattern-book/`], ['Downtown Arts District', `${base}/arts-district/`], ['Community Housing Plan', `${base}/housing-plan/`], ['The former armory and the YMCA', `${base}/armory/`], ['Assessment roll', `${base}/assessment/`],
+    ['Comprehensive Plan tracker', `${base}/comprehensive-plan/`], ['2003 and 2024 plans compared', `${base}/comprehensive-plans/`], ['EPCAL at Calverton', `${base}/epcal/`], ['Downtown Pattern Book', `${base}/pattern-book/`], ['Downtown Arts District', `${base}/arts-district/`], ['Community Housing Plan', `${base}/housing-plan/`], ['The former armory and the YMCA', `${base}/armory/`], ['Assessment roll', `${base}/assessment/`],
   ] },
   { label: 'Elections', links: [
     ['How each member votes', `${base}/board-votes/`], ['Supervisors and Council history', `${base}/town-history/`], ['State of the Town addresses', `${base}/state-of-the-town/`],

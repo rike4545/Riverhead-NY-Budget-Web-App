@@ -1,0 +1,70 @@
+# Town of Riverhead Comprehensive Plan Update, adopted September 4, 2024 (Resolution 2024-760).
+# Source: https://www.townofriverheadny.gov/DocumentCenter/View/3243
+# Text extracted page by page with pdftotext; each passage is the text around one quote on the page named.
+# Kept so web/scripts/verify-comprehensive-plans.mjs can check the page's quotes.
+
+## PDF page 8 (firstUpdate)
+1 Introduction, Vision, and Goals INTRODUCTION The comprehensive plan represents a significant initiative, marking the first update since the adoption of the previous plan in 2003. Although New York State doesn't mandate a specific frequency for plan updates, the widely accepted best practice is to revisit and revise the documen
+
+## PDF page 8 (snapshot)
+ted to land use and zoning. This structured approach Town of Riverhead Comprehensive Plan Update facilitates the Town's ability to review and report on the progress of the plan's action items, providing a tangible guide for effective implementation. This document is intended to capture the existing conditions and priorities as of the adoption date in 2024. It is recognized that this plan should be re-examined as needed as conditions change. Furthermore, it is recommended that the Plan be reevaluated eve
+
+## PDF page 11 (vision)
+nts, businesses, and stakeholders aim to achieve collaboratively. The following vision statement strives to inspire a sense of purpose and guide strategic decisions and actions toward the creation of a sustainable, inclusive, and thriving community. Our vision for the Town of Riverhead is a vibrant and sustainable community that balances economic growth, environmental stewardship, and quality of life for all residents. We envision a future where our downtown area is thriving with local businesses, cultural attractions, public art, and recreational opportunities that
+
+## PDF page 12 (tdrMarket)
+ation plan. 4. Foster increased use of public transportation. 5. Encourage safe and accessible pedestrian and bicycle transportation. 6. Coordinate transportation improvements with adjacent towns and other agencies. Agricultural Lands (Chapter 6) 1. Improve the marketplace for the Transfer of Development Rights (TDR) program. 2. Increase the use of TDR through administrative improvements and access to new funding mechanisms. 3. Safeguard agricultural land through diverse a
+
+## PDF page 12 (agResilience)
+ the marketplace for the Transfer of Development Rights (TDR) program. 2. Increase the use of TDR through administrative improvements and access to new funding mechanisms. 3. Safeguard agricultural land through diverse approaches to preservation. 4. Cultivate agricultural resilience and innovation for a sustainable future. 5. Support agritourism as a sustainable income source, balancing economic growth and community well-being. 6. Promote Riverhead's agricultural indust
+
+## PDF page 12 (agritourism)
+ease the use of TDR through administrative improvements and access to new funding mechanisms. 3. Safeguard agricultural land through diverse approaches to preservation. 4. Cultivate agricultural resilience and innovation for a sustainable future. 5. Support agritourism as a sustainable income source, balancing economic growth and community well-being. 6. Promote Riverhead's agricultural industry and products. 12
+
+## PDF page 12 (downtown)
+ (EPCAL) area, while creating a framework to assure potential negative impacts are addressed. 2. Encourage appropriately scaled and designed development in industrial areas that better aligns with the character and needs of the surrounding areas. 3. Emphasize Downtown as the civic, cultural, specialty shopping, and historic center of Riverhead. 4. Enhance the Route 58 corridor to create a more attractive destination, improve accessibility, and cultivate a hospitable environment for regional 
+
+## PDF page 12 (route58)
+ourage appropriately scaled and designed development in industrial areas that better aligns with the character and needs of the surrounding areas. 3. Emphasize Downtown as the civic, cultural, specialty shopping, and historic center of Riverhead. 4. Enhance the Route 58 corridor to create a more attractive destination, improve accessibility, and cultivate a hospitable environment for regional and local traffic. 5. Guide responsible land use planning in hamlet centers. 6. Balance fiscal and community benefits when considering new development and zoning decisi
+
+## PDF page 12 (epcal)
+n and protection of homeownership for workforce households. 4. Promote inclusive housing policies and accessible design standards to ensure that housing is available to people of all ages and abilities. Town of Riverhead Comprehensive Plan Update 1. Continue to promote economic development opportunities in the Enterprise Park (EPCAL) area, while creating a framework to assure potential negative impacts are addressed. 2. Encourage appropriately scaled and designed development in industrial areas that better aligns with the character and needs of the surrounding are
+
+## PDF page 12 (industrial)
+e of all ages and abilities. Town of Riverhead Comprehensive Plan Update 1. Continue to promote economic development opportunities in the Enterprise Park (EPCAL) area, while creating a framework to assure potential negative impacts are addressed. 2. Encourage appropriately scaled and designed development in industrial areas that better aligns with the character and needs of the surrounding areas. 3. Emphasize Downtown as the civic, cultural, specialty shopping, and historic center of Riverhead. 4. Enhance the Route 58 corridor to create a more
+
+## PDF page 12 (housing)
+ring a comprehensive overview of recommendations regarding potential changes in land use and zoning, thus providing a roadmap for the town's sustainable development and growth. Economic Development (Chapter 4) Demographics and Housing (Chapter 3) 1. Continue to promote housing affordability and the availability of quality affordable and workforce housing in Riverhead and throughout the region. 2. Encourage more diverse housing types to accommodate a wide range of income levels and to address evolving housing needs. 3. Support creation and p
+
+## PDF page 12 (ownership)
+ing affordability and the availability of quality affordable and workforce housing in Riverhead and throughout the region. 2. Encourage more diverse housing types to accommodate a wide range of income levels and to address evolving housing needs. 3. Support creation and protection of homeownership for workforce households. 4. Promote inclusive housing policies and accessible design standards to ensure that housing is available to people of all ages and abilities. Town o
+
+## PDF page 12 (fiscal)
+center of Riverhead. 4. Enhance the Route 58 corridor to create a more attractive destination, improve accessibility, and cultivate a hospitable environment for regional and local traffic. 5. Guide responsible land use planning in hamlet centers. 6. Balance fiscal and community benefits when considering new development and zoning decisions. 7. Continue to work with local partners on economic development initiatives. 8. Promote sustainable economic growth and development and foster the cr
+
+## PDF page 13 (renewables)
+d internet service providers to ensure quality and availability of service. 5. Address localized roadway flooding issues. Sustainability and Resilience (Chapter 12) 3. Support expansion of school district facilities to accommodate growing demand. 1. Embrace renewable energy sources to achieve the State's targets of 70% renewable sources by 2030 and 100% zero-emission electricity by 2040. 4. Increase options for affordable, accessible childcare. 2. Promote sustainable building practices, landscaping, and design. 5. Strengthen the Town'
+
+## PDF page 13 (flooding)
+ood stewardship. 3. Encourage open space preservation and public access opportunities in new development. 4. Reduce waste and promote circular economy waste management practices. 5. Promote a green economy and green finance, technology, and jobs. 6. Mitigate the effects of flooding, sea level rise, and storm surge. 7. Ensure the safety of residents, employees, and visitors in the event of an emergency and strengthen the Town's emergency preparedness. Town of Riv
+
+## PDF page 32 (pop2020)
+3 Demographics and Housing DEMOGRAPHIC TRENDS In 2020, Riverhead's population was 35,902 people. This represents growth of 30% between 2000-2020, much greater rate than Suffolk County (8%) (see Chart 1). However, the rate of growth for both geogr
+
+## PDF page 61 (downtownClimate)
+ In addition, stronger connections between key anchors can bring more people downtown and induce them to linger among different destinations 3.6. Implement flood mitigation strategies integrated with the Downtown plan and new projects (DRI Goal #6). Climate change and the prospect of higher sea levels and stronger storms presents a significant threat to the future of Downtown Riverhead. Major improvements are needed to ensure that it can adapt to the risks of a changing climate. This topic is further discussed in Chapter 12. 3.7. Cod
+
+## PDF page 91 (townPdr)
+ enable the Town to preserve key properties; the bond is expected to be paid off by 2030. The Town's opportunity to purchase development rights, acquire land, or invest in other eligible projects is limited by the repayment of the bond indebtedness. As of 2021, the Town has invested $52 million in the purchase of development rights for properties in active agricultural production, preserving over 1,500 acres of farmland. The Community Preservation Plan identifies priority farmland for protection and recommends the use of the Town's TDR program, PDR programs, and clust
+
+## PDF page 91 (countyPdr)
+the Town's PDR Program, development rights are not transferred elsewhere, as they are in the TDR program. The majority of the Town's CPF funds have been used to purchase development rights. Suffolk County Purchase of Development Rights (PDR) Program About 6,000 acres of farmland in Riverhead have been preserved by the Suffolk County PDR Program (see Table 11). This represents 57% of the County's total PDR program, which is the oldest of its kind in the nation. 4 Sometimes the County holds th
+
+## PDF page 93 (tdrResult)
+ceiving areas in Riverhead. Properties that have sold development rights are marked with blue dots, and properties that have redeemed TDR credits are marked with red dots. S o u n d Southold N The Riverhead TDR Program has been in effect since 2003. Over 300 acres have been preserved through the program, and about 265 TDR credits have been redeemed, including 171 credits for residential development and 94 credits for commercial development. About 43 credits have not yet been redeemed.5 I s l a n d Edwards Ave 6 Cluster Development Cluster development has preserved approximately 365 acres
+
+## PDF page 98 (tdrNeed)
+6 Agricultural Lands GOALS AND RECOMMENDATIONS 1. Improve the marketplace for the Transfer of Development Rights (TDR) program. This goal addresses the need to bolster the effectiveness of Riverhead's TDR program, focusing on creating a more robust marketplace to encourage TDR participation. To achieve this, the Town should designate additional receiving areas where responsible and sustainable development can be accommodated. Another key 
+
+## PDF page 196 (patternBook)
+13 Future Land Use Pattern Book The Town has developed a pattern book for the downtown area, which has proven to be a useful tool helping to guide the development of recent projects. It is recommended that the Pattern Book be formally included in the zoning code, so it is required to be considered during the site plan approval process by developers, land use boards, the Town Board, and Town staff. It is recog
