@@ -48,7 +48,8 @@ export default function Term({ id, children, plain }: { id: string; children?: R
       </button>
       {open && (
         <>
-          <span onClick={() => setOpen(false)} style={{ position: 'fixed', inset: 0, zIndex: 40 }} />
+          {/* Pointer-only backdrop: keyboard users close the popover with Escape or the term button. */}
+          <span aria-hidden="true" onClick={() => setOpen(false)} style={{ position: 'fixed', inset: 0, zIndex: 40 }} />
           <span
             role="tooltip"
             style={{
