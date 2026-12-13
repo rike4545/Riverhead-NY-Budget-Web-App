@@ -1,7 +1,7 @@
 {
  "$comment": "Hand-curated for /justice-court/. Every quote is copied from the record it cites. Town resolutions are quoted from their agenda packets or minutes; State programs from the agencies' own pages and the Judiciary Law. News items are labelled as news. web/scripts/verify-justice-court.mjs checks the quotes the repository's own minutes and packets can confirm.",
  "asOf": "2026-11-10",
- "recordsThrough": "2026-11-05",
+ "recordsThrough": "2026-12-01",
  "bond": {
   "resolution": "2025-856",
   "date": "2025-10-07",
@@ -18,8 +18,8 @@
   { "step": "Town Hall moves out of 200 Howell Avenue", "date": "2023-10", "done": true, "note": "Town offices moved to 4 West Second Street in October 2023 (news reports); a June 2025 resolution calls 200 Howell Avenue the “former Town Hall”." },
   { "step": "The Board names the building for the court", "date": "2025-05-21", "done": true, "note": "Resolution 2025-458 says the Town “has committed to renovate” it into a new Justice Court." },
   { "step": "Borrowing authorized", "date": "2025-10-07", "done": true, "note": "Resolution 2025-856: up to $6,500,000 in bonds." },
-  { "step": "Architect hired and plans drawn", "date": null, "done": false, "note": "No Town Board resolution hiring an architect for the court was found in the records through November 5, 2026." },
-  { "step": "Construction contract awarded", "date": null, "done": false, "note": "No bid award for the court was found in the records through November 5, 2026." },
+  { "step": "Architect hired and plans drawn", "date": null, "done": false, "note": "No Town Board resolution hiring an architect for the court was found in the records through December 1, 2026." },
+  { "step": "Construction contract awarded", "date": null, "done": false, "note": "No bid award for the court was found in the records through December 1, 2026." },
   { "step": "The court moves in", "date": null, "done": false, "note": "The Justice Court still shares 210 Howell Avenue with the Police Department." }
  ],
  "quotes": [
