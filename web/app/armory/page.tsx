@@ -108,7 +108,7 @@ export default function ArmoryPage() {
         <p style={prose}>
           On {longDate(loi.date)} the Board adopted Resolution {loi.resolution}, authorizing the Supervisor to sign a letter of intent toward a
           lease. The letter is in the <a href={loi.url} style={link}>agenda packet</a>, {loi.pages}. {loi.signedNote} It is not a lease, and
-          no lease had come before the Board in the meeting records through November 5, 2026. Its main terms, in its own words:
+          no lease had come before the Board in the meeting records through December 1, 2026. Its main terms, in its own words:
         </p>
         <dl style={{ margin: 0 }}>
           {loi.terms.map((t) => (

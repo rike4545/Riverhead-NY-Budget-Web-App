@@ -10,6 +10,10 @@
    "title": "Town Board agenda packet, October 20, 2026 (Golf Course zoning Draft Generic Environmental Impact Statement, with § 301-208 in Appendix 1.2.C)",
    "url": "https://riverheadny.portal.civicclerk.com/event/6456/files/agenda/12495"
   },
+  "tb20261201": {
+   "title": "Town Board agenda packet, December 1, 2026",
+   "url": "https://riverheadny.portal.civicclerk.com/event/6445/files/agenda/12648"
+  },
   "pb20261015": {
    "title": "Planning Board agenda packet, October 15, 2026 (Walmart Riverhead Expansion staff report and site plan)",
    "url": "https://riverheadny.portal.civicclerk.com/event/6534/files/agenda/12465"
@@ -125,7 +129,10 @@
   "squareFeetPerCredit": 1200,
   "history": "The 2024 Comprehensive Plan Update recommended one TDR per golf cottage of up to 600 square feet. At the Town Board's request the draft was changed to 1,200 square feet per credit, which the DGEIS says is \"effectively cutting the TDR redemption rate recommended by the 2024 CPU in half.\"",
   "source": "tb20261020",
-  "where": "pages 178 and 179"
+  "where": "pages 178 and 179",
+  "hearing": "The Town Board's December 1, 2026 agenda lists the public hearing on the golf-cottage DGEIS as cancelled.",
+  "hearingSource": "tb20261201",
+  "hearingWhere": "agenda, page 1"
  },
  "rateChange": {
   "before": {
@@ -196,7 +203,7 @@
   "creditsConveyed": 0.1,
   "creditsHeld": 44.9,
   "creditsAdditional": 1.312,
-  "status": "The Planning Board's October 15, 2026 agenda carried two Walmart resolutions: No. 2026-067, taking the lead in the environmental review and issuing a negative declaration (no significant adverse environmental impact expected), and No. 2026-068, scheduling a public hearing on the site plan for Thursday, November 19, 2026 at 3:00 p.m. at Town Hall. The Board's minutes are not yet posted; RiverheadLOCAL reported that both were adopted.",
+  "status": "The Planning Board's October 15, 2026 agenda carried two Walmart resolutions: No. 2026-067, taking the lead in the environmental review and issuing a negative declaration (no significant adverse environmental impact expected), and No. 2026-068, scheduling a public hearing on the site plan for Thursday, November 19, 2026 at 3:00 p.m. at Town Hall. RiverheadLOCAL reported that both were adopted. This site has not found the Planning Board's minutes or a report of what happened at the November 19 hearing.",
   "staffQuote": "approval of the application will require the redemption of an additional 1.312 TDR’s, in addition to the re-allocation of the previously approved liquor store expansion",
   "source": "pb20261015",
   "where": "agenda items 2, 5 and 6; staff report of October 9, 2026, pages 28 and 29; site plan site analysis table",

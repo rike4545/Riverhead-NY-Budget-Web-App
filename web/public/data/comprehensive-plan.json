@@ -1,6 +1,6 @@
 {
  "note": "Hand-curated from the adopted plan and Town Board resolutions. A 'none' status means no Town Board action was found in the records this site searched; it does not mean the Town did nothing. Checked by web/scripts/verify-comprehensive-plan.mjs.",
- "asOf": "2026-11-07",
+ "asOf": "2026-12-01",
  "plan": {
   "title": "Town of Riverhead 2024 Comprehensive Plan Update",
   "pages": 210,
@@ -15,7 +15,7 @@
    "replaces": "the 2003 Comprehensive Plan"
   }
  },
- "coverage": "Town Board resolutions from September 4, 2024 to November 5, 2026: agendas and minutes from CivicClerk for 2024, and this site's meeting records and agenda packets for 2025 and 2026. Planning Board actions, building permits and capital projects were not searched.",
+ "coverage": "Town Board resolutions from September 4, 2024 to December 1, 2026: agendas and minutes from CivicClerk for 2024, and this site's meeting records and agenda packets for 2025 and 2026. Planning Board actions, building permits and capital projects were not searched.",
  "statuses": {
   "done": "Law adopted",
   "partial": "Partly adopted",
@@ -256,7 +256,8 @@
      "citesPlan": false,
      "url": "/meetings/?meeting=2026-10-20&q=2026-968"
     }
-   ]
+   ],
+  "note": "The hearing set for December 1, 2026 is marked cancelled on that day's agenda; no new date had been set in the records through December 1, 2026."
   },
   {
    "id": "dc1-cap",

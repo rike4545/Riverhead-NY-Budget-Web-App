@@ -97,6 +97,13 @@ class VendorTest(unittest.TestCase):
         self.assertEqual(got[1]["role"], "Items #2, 3, 4, 5 & 7")
         self.assertNotIn("@", json.dumps(got))
 
+    def test_introduction_wrapping_onto_a_pricing_line(self):
+        # 2026-1060, December 1, 2026: the sentence wraps before "pricing attached herewith:".
+        body = ("NOW THEREFORE BE IT RESOLVED that the Town of Riverhead accepts the bid for a Used Outboard Motor "
+                "from the bidder indicated below for the \npricing attached herewith: \n  \nDAVE ZEBROWSKI \n"
+                "67 NADEL DR \nRIVERHEAD, NY 11901 \nperson@example.com \n  \nand be it further\nRESOLVED, that")
+        self.assertEqual([v["name"] for v in ca.vendor_block(body)], ["Dave Zebrowski"])
+
     def test_contracts_across_a_page_break(self):
         got = ca.vendor_block(CONTRACTS)
         self.assertEqual([(v["name"], v["role"]) for v in got], [

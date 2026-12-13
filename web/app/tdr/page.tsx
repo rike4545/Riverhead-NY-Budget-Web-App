@@ -43,8 +43,8 @@ export default function TdrPage() {
         A credit sells for <strong>about {usd(price)}</strong>, the Town&apos;s planners say. On Route 58 one credit lets a store build{' '}
         {n(drc.perCredit)} more square feet, about {usd2(drc.costPerSquareFoot)} a square foot. The Walmart at {w.address} has bought{' '}
         {n(bought)} credits since 2007. Its proposed {n(w.expansionSquareFeet)} sq. ft. expansion needs {n(w.creditsAdditional, 3)} more,
-        about {usd(walmartAdditionalCost)} at that price. The Planning Board&apos;s public hearing on it is{' '}
-        <strong>{longDate(w.hearing)}</strong>.
+        about {usd(walmartAdditionalCost)} at that price. The Planning Board scheduled its public hearing on it for{' '}
+        <strong>{longDate(w.hearing)}</strong>; this site has not found a record of the outcome.
       </PlainCallout>
 
       <section id="how" aria-labelledby="how-heading" style={card}>
@@ -135,7 +135,8 @@ export default function TdrPage() {
           Until December 2024 a credit bought {n(tdr.rateChange.before.squareFeetPerCredit)} square feet of commercial floor area; since then it
           buys {n(tdr.rateChange.after.squareFeetPerCredit)}. That halves the number of credits a store needs for the same building, so each
           addition preserves half as much farmland. A draft rule for golf cottages was also cut in half, from one credit per cottage to one per
-          1,200 square feet, after the Town Board worried the cost would deter golf courses{cite(tdr.proposed.source, tdr.proposed.where)}.
+          1,200 square feet, after the Town Board worried the cost would deter golf courses{cite(tdr.proposed.source, tdr.proposed.where)}.{' '}
+          {tdr.proposed.hearing}{cite(tdr.proposed.hearingSource, tdr.proposed.hearingWhere)}
         </p>
       </section>
 

@@ -77,5 +77,9 @@ const tdrPage = page('tdr')
 if (tdrPage && !tdrPage.includes(w.creditsAdditional.toFixed(3))) fail('/tdr/ does not state the additional credits')
 if (tdrPage && !tdrPage.includes('November 19, 2026')) fail('/tdr/ does not state the hearing date')
 if (tdrPage && !tdrPage.includes(`about ${p.creditsNotRedeemed}`)) fail('/tdr/ does not state the credits not yet redeemed')
+// The golf-cottage hearing the page calls cancelled is marked so on the December 1, 2026 agenda.
+const dec1 = readFileSync(resolve(root, '../etl/data/meetings/2026-12-01-vote-packet.txt'), 'utf8').replace(/\s+/g, ' ')
+if (!/\*\*\*CANCELLED\*\*\* 2:00 PM Public Hearing - DGEIS Amending 301-3 - Golf Cottages/.test(dec1)) fail('the December 1 agenda does not list the golf-cottage hearing as cancelled')
+if (tdrPage && !tdrPage.includes('this site has not found a record of the outcome')) fail('/tdr/ still describes the November 19 hearing as ahead')
 
 if (!process.exitCode) console.log(`Assessment and TDR verified: ${fmt(roll.final.grandTotals.parcels)} parcels, $${fmt(roll.final.grandTotals.assessedTotal)} assessed; Walmart needs ${w.creditsAdditional} more credits of ${w.creditsRequired}.`)

@@ -180,7 +180,7 @@ export const timeline: Milestone[] = [
     kind: 'build',
     what: 'The Town seeks proposals for a destination attraction at 111 East Main Street',
     detail:
-      'A unanimous vote authorizing the Town Clerk to publish a Request for Proposals, in the October 15 News-Review, for “Redevelopment and Operation of a Destination Attraction at 111 East Main Street.” The Town “seeks proposals from qualified developers, attraction operators, entertainment companies, destination retailers, hospitality groups, and public-private partnership teams.” The fiscal impact statement marks no cost to the Town. No developer had been chosen in the Board records through November 5, 2026.',
+      'A unanimous vote authorizing the Town Clerk to publish a Request for Proposals, in the October 15 News-Review, for “Redevelopment and Operation of a Destination Attraction at 111 East Main Street.” The Town “seeks proposals from qualified developers, attraction operators, entertainment companies, destination retailers, hospitality groups, and public-private partnership teams.” The fiscal impact statement marks no cost to the Town. No developer had been chosen in the Board records through December 1, 2026.',
     source: 'Town Board resolution 2026-922, agenda packet, October 6, 2026',
   },
 ]
