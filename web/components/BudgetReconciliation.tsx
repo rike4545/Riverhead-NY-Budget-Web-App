@@ -62,7 +62,8 @@ export function LineTable({ lines, funds, base }: { lines: LineRow[]; funds: { c
   const filtered = useMemo(() => {
     const t = q.trim().toLowerCase()
     return lines
-      .filter((l) => (scope === 'all' || l.operating) && (fund === 'all' || l.fund === fund))
+      // A fund picked by name is shown whole, whichever scope button is on.
+      .filter((l) => (fund === 'all' ? scope === 'all' || l.operating : l.fund === fund))
       .filter((l) => !t || l.code.toLowerCase().includes(t) || l.name.toLowerCase().includes(t) || l.changes.some((c) => c.number.includes(t)))
       .sort((a, b) => Math.abs(b.netChange) - Math.abs(a.netChange))
   }, [lines, q, fund, scope])

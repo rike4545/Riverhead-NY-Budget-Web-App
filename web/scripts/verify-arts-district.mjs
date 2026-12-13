@@ -40,8 +40,10 @@ if (/\b0600-\d{3}|\b\d{3}\.\d{2}-\d{2}\.\d{2}-\d{3}\.\d{3}/.test(lib)) fail('the
 
 const meetings = join(root, '../etl/data/meetings')
 const minutes = readdirSync(meetings).filter((f) => f.endsWith('-minutes.txt'))
-const certified = minutes.filter((f) => /arts district|artist dwelling|certif\w* as an artist/i.test(readFileSync(join(meetings, f), 'utf8')))
-if (certified.length) fail(`the page says no certification was found, but these minutes mention the district: ${certified.join(', ')}`)
+// Only a numbered resolution counts: a public comment that mentions the district must not fail the build.
+const RESOLUTION = /^\s*(?:\d+\.\s+)?\d{4}-\d{1,4}\s+[^\n]*(?:\bartists?\b|arts district)/im
+const certified = minutes.filter((f) => RESOLUTION.test(readFileSync(join(meetings, f), 'utf8')))
+if (certified.length) fail(`the page says no certification was found, but these minutes list a resolution about artists or the district: ${certified.join(', ')}`)
 
 const out = join(root, 'out/arts-district/index.html')
 if (!existsSync(out)) fail('out/arts-district/index.html was not built')
