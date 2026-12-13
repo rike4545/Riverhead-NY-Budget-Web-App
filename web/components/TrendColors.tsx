@@ -20,6 +20,8 @@ export default function TrendColors() {
     try { localStorage.setItem('tc', next) } catch { /* ignore */ }
   }
 
+  // A pressed swatch takes --rbl-on-fill for its text: white in light mode, navy in dark,
+  // where the red and green fills are light enough that white text fails contrast.
   const swatch = (m: 'red-up' | 'green-up', color: string) => {
     const active = mode === m
     return (
@@ -30,7 +32,7 @@ export default function TrendColors() {
         style={{
           display: 'inline-flex', alignItems: 'center', gap: 6, cursor: 'pointer',
           border: `1.5px solid ${active ? color : 'var(--rbl-text-faint)'}`, background: active ? color : 'var(--rbl-surface)',
-          color: active ? 'white' : 'var(--rbl-text-body)', fontWeight: 600, fontSize: 14,
+          color: active ? 'var(--rbl-on-fill)' : 'var(--rbl-text-body)', fontWeight: 600, fontSize: 14,
           padding: '5px 10px', borderRadius: 8,
         }}
       >

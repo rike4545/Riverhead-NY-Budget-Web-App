@@ -83,6 +83,7 @@ export default function WorkforceByTitle() {
           <input
             value={q}
             onChange={(e) => setQ(e.target.value)}
+            aria-label="Search titles"
             placeholder="Search a title (e.g. Police Officer, Lifeguard)…"
             style={{ flex: 1, minWidth: 220, padding: '10px 13px', border: '1px solid var(--rbl-border-strong)', borderRadius: 9, fontSize: 15 }}
           />

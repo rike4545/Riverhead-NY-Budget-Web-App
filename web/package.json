@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build && node scripts/add-csp.mjs",
+    "build": "next build && node scripts/add-csp.mjs && node scripts/add-canonical.mjs",
     "start": "next start",
     "lint": "next lint",
     "verify": "npm run build && npm run verify:output",

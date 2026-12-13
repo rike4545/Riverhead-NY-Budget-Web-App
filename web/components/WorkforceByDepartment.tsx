@@ -98,6 +98,7 @@ export default function WorkforceByDepartment() {
           <input
             value={q}
             onChange={(e) => setQ(e.target.value)}
+            aria-label="Search departments and titles"
             placeholder="Search a department or a title inside one (e.g. Water, Lifeguard)…"
             style={{ flex: 1, minWidth: 220, padding: '10px 13px', border: '1px solid var(--rbl-border-strong)', borderRadius: 9, fontSize: 15 }}
           />
