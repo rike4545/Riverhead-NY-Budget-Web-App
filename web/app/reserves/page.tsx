@@ -2,6 +2,7 @@ import ChartCard from '../../components/infographics/ChartCard'
 import ReserveCushion from '../../components/infographics/ReserveCushion'
 import PageShell from '../../components/PageShell'
 import { stageDoc } from '../../lib/budget-stages'
+import { budgetChanges } from '../../lib/budget-changes'
 import ProvenanceLine from '../../components/ProvenanceLine'
 import PlainCallout from '../../components/PlainCallout'
 import ReserveDrawdownSlider from '../../components/ReserveDrawdownSlider'
@@ -126,6 +127,10 @@ const districtReserves = savings
   : null
 const signedDollars = (n: number) => `${n < 0 ? '−' : '+'}${dollars(Math.abs(n))}`
 
+const commitmentsThrough = budgetChanges.latestMeeting
+  ? new Date(`${budgetChanges.latestMeeting}T12:00:00Z`).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' })
+  : 'the latest meeting on record'
+
 export const metadata = {
   title: 'Reserves & fund balance policy: how much cushion is enough?',
   description:
@@ -190,7 +195,7 @@ export default function ReservesPage() {
         claimId="reserves-balance"
         status="calculated"
         source="2025 Audited Basic Financial Statements and adopted 2026 Town Board resolutions"
-        asOf="December 31, 2025; commitments through October 20, 2026"
+        asOf={`December 31, 2025; commitments through ${commitmentsThrough}`}
         calculation="Audited unassigned balance less documented 2026 General Fund commitments; reserve percentage uses 2026 appropriations."
         sourceHref={AUDIT_2025.source.url}
         evidenceHref="/sources/"

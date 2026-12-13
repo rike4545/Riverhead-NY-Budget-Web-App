@@ -1,7 +1,7 @@
 {
  "$comment": "Hand-curated for /cable-franchise/. Town actions are quoted from the CivicClerk minutes of April 5 and April 19, 2016; federal law from 47 U.S.C. 541, 542 and 546; revenue from the Budget Supplement data this site already publishes (budget-supplement/revenue-history.json, account A01-1170) and the 2027 Preliminary Budget. News items are labelled. web/scripts/verify-cable-franchise.mjs checks the figures against the site's own budget data.",
  "asOf": "2026-11-10",
- "recordsSearched": "the Town Board's 2025 and 2026 meeting records, through November 5, 2026",
+ "recordsSearched": "the Town Board's 2025 and 2026 meeting records, through December 1, 2026",
  "franchise": {
   "operator": "CSC Acquisition-NY, Inc. (Cablevision), now Optimum, owned by Altice USA",
   "resolution": "#279",

@@ -15,7 +15,7 @@ type Data = {
   receiving: Receiving[]
   receivingSource: string
   receivingWhere: string
-  proposed: { code: string; name: string; squareFeetPerCredit: number; history: string; source: string; where: string }
+  proposed: { code: string; name: string; squareFeetPerCredit: number; history: string; source: string; where: string; hearing: string; hearingSource: string; hearingWhere: string }
   rateChange: { before: { date: string; squareFeetPerCredit: number }; after: { date: string; squareFeetPerCredit: number }; quote: string; source: string; where: string }
   walmart: {
     address: string; zoning: string; acres: number; lotSquareFeet: number; expansionSquareFeet: number; baseCoverageShare: number

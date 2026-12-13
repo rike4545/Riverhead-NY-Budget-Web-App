@@ -177,7 +177,7 @@ def vendor_block(body: str) -> list[dict]:
     # ("... for prices on the / attached pages;").
     rest = rest[rest.find("\n") + 1:] if not re.match(r"[^\n]*[;:]\s*\n", rest) else rest[re.match(r"[^\n]*[;:]\s*\n", rest).end():]
     lines = [l.strip() for l in rest.splitlines()]
-    if lines and re.match(r"^(?:for )?(?:prices|items|attached|the attached)\b[^;:]*[;:]\s*$", lines[0], re.I):
+    if lines and re.match(r"^(?:for )?(?:(?:the )?pricing|prices|items|attached|the attached)\b[^;:]*[;:]\s*$", lines[0], re.I):
         lines = lines[1:]
     for line in lines:
         if not line or PAGE.match(line):

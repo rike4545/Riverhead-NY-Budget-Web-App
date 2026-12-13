@@ -1,6 +1,6 @@
 {
  "$comment": "Hand-curated for /armory/. Every quote is copied from the record it cites. Town resolutions are quoted from their agenda packets or minutes; the 2011 and 2025-26 bills from the Assembly's bill record. News items are labelled as news. web/scripts/verify-armory.mjs checks the quotes the repository's own minutes text can confirm.",
- "asOf": "2026-11-10",
+ "asOf": "2026-12-13",
  "property": {
   "name": "Former New York State Armory",
   "address": "1405 Old Country Road (Route 58), Riverhead",
@@ -28,8 +28,8 @@
    { "step": "Introduced", "date": "2025-06-06", "done": true, "note": "Senate bill introduced June 6, 2025; the Assembly bill June 9, 2025." },
    { "step": "Passed the Senate", "date": "2026-05-14", "done": true, "note": "With the Town's home rule request on file." },
    { "step": "Passed the Assembly", "date": "2026-06-05", "done": true, "note": "The Assembly substituted the Senate bill for its own and passed it." },
-   { "step": "Delivered to the Governor", "date": null, "done": false, "note": "The Assembly’s record shows no delivery to the Governor through November 10, 2026." },
-   { "step": "Signed into law", "date": null, "done": false, "note": "Until it is signed, the 2011 limits on the property stay in force." }
+   { "step": "Delivered to the Governor", "date": "2026-12-08", "done": true, "note": "The Senate and Assembly records both list delivery to the Governor on December 8, 2026." },
+   { "step": "Signed into law", "date": null, "done": false, "note": "It was delivered to the Governor on December 8, 2026, and neither house’s record shows a signature or a veto through December 13, 2026. Until it is signed, the 2011 limits on the property stay in force." }
   ],
   "earlierTry": "The Assembly first passed the bill on June 17, 2025. The Senate did not act on it, and on January 7, 2026 the Assembly record reads “died in senate.” A separate Senate bill, S.8327, would have allowed the Town to sell the property to the YMCA as well as lease it; it has stayed in committee."
  },
@@ -73,7 +73,8 @@
   { "date": "2026-06-05", "what": "The Assembly passes the Senate bill. Both houses have now passed it.", "source": { "kind": "law", "title": "Assembly record for A.8809 / S.8378", "url": "https://nyassembly.gov/leg/?default_fld=&leg_video=&bn=A08809&term=2025&Summary=Y&Actions=Y&Text=Y&Memo=Y" } },
   { "date": "2026-08-18", "what": "Resolution 2026-797, adopted unanimously, ratifies a temporary, revocable license letting the Riverhead Volunteer Ambulance Corps use the armory's vehicle bays while its new headquarters is built. It says the site is otherwise expected to hold only police storage for the next year.", "source": { "kind": "town", "title": "Agenda packet, August 18, 2026, pages 112–113", "url": "https://riverheadny.portal.civicclerk.com/event/6454/files/agenda/12255" } },
   { "date": "2026-09-15", "what": "Resolution 2026-842, adopted unanimously, moves $45,000 from Ambulance District fund balance to repair the armory for the ambulance corps' temporary use.", "source": { "kind": "town", "title": "Agenda packet, September 15, 2026, pages 19–20", "url": "https://riverheadny.portal.civicclerk.com/event/6455/files/agenda/12366" } },
-  { "date": "2026-10-06", "what": "The minutes record a Board member's report that the ambulance corps is “officially in armory during construction of the new facility.”", "source": { "kind": "town", "title": "Minutes, October 6, 2026", "url": "/meetings/?meeting=2026-10-06" } }
+  { "date": "2026-10-06", "what": "The minutes record a Board member's report that the ambulance corps is “officially in armory during construction of the new facility.”", "source": { "kind": "town", "title": "Minutes, October 6, 2026", "url": "/meetings/?meeting=2026-10-06" } },
+  { "date": "2026-12-08", "what": "The bill is delivered to the Governor, who can now sign or veto it.", "source": { "kind": "law", "title": "Senate record for S.8378-B", "url": "https://www.nysenate.gov/legislation/bills/2025/S8378" } }
  ],
  "quotes": [
   { "id": "ages", "text": "a variety of uses all centered and focused on well-being, including but not limited to, fitness and health, education, designed for and spanning ages from pre-school/early childhood, children, pre-teen and teen programs, adults and older adults for local and county residents", "resolution": "2025-458", "file": "2025-05-21-minutes.txt" },
