@@ -95,8 +95,12 @@ sidecar files beside each skill mark them as its own, so commit them too.
 
 `.github/workflows/draft-board-followups.yml` runs
 anthropics/claude-code-action (MIT License, Anthropic) pinned to commit
-f3b070c88125d33dbae5653df5f143101d4ea9dc, release v1.0.276 of November 13,
-2026, reviewed November 16, 2026. It is used in automation mode only (a fixed
+4411a9e9b0283becf4b924f7bce360fd7756c78c, release v1.0.290 of November 25,
+2026, reviewed December 13, 2026 (Dependabot's bump from v1.0.276, PR #219).
+The changes since v1.0.276 tighten security: pull requests and `workflow_run`
+events from forks are skipped unless `allow_fork_prs` is set, and the run step
+uses `exec` so a session cannot add to the running script. No new hosts are
+contacted. This repository's automation runs on its own workflow, not forks. It is used in automation mode only (a fixed
 prompt, no @claude mentions), with the tool list in the workflow's
 `claude_args`. Its docs/security.md describes the write-access check on
 `workflow_run` triggers. To update it, read the newer release's action.yml and

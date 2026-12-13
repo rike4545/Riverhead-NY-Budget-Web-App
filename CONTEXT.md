@@ -23,7 +23,6 @@ Tap targets: `node scripts/audit-targets.mjs --width 390`, then `--width 1280` (
 CI's browser check (`scripts/verify-browser.mjs`) runs light mode only. Dark mode has no CI check yet.
 
 ## Open questions / deferred
-- Open dependency PRs #219, #220: check they pass the quality gate; merging is the owner's call.
 - Add a dark-mode axe pass to `scripts/verify-browser.mjs`.
 - Figures the UNSLOP detector flagged as `invented-stat` (11 hits in `web/app` and `web/components`) need source checks.
 - No page has an `og:image` (needs an image asset). 62 pages have titles over 70 characters.
