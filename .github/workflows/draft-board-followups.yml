@@ -119,7 +119,7 @@ jobs:
 
       - name: Draft the changes
         if: steps.key.outputs.ok == 'true'
-        # anthropics/claude-code-action v1.0.276, reviewed November 16, 2026
+        # anthropics/claude-code-action v1.0.290, reviewed December 13, 2026
         # (see .claude/references/provenance.md). Update by reviewing a newer
         # release and changing this commit, never by following a moving tag.
         uses: anthropics/claude-code-action@4411a9e9b0283becf4b924f7bce360fd7756c78c
