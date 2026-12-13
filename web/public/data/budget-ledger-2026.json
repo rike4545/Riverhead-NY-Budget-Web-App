@@ -1180,7 +1180,7 @@
    ],
    "netChange": 20000.0,
    "amended": 20000.0,
-   "note": "Outside the operating budget (a capital project or other fund). Its budget was set before 2026, so only the 2026 change is shown."
+   "note": "Outside the operating budget (a capital project or other fund), so only what 2026 resolutions changed is shown, not the whole budget."
   },
   {
    "code": "CM2-7-7230-230-000-00000",
@@ -1236,7 +1236,7 @@
    ],
    "netChange": 34530.0,
    "amended": 34530.0,
-   "note": "Outside the operating budget (a capital project or other fund). Its budget was set before 2026, so only the 2026 change is shown."
+   "note": "Outside the operating budget (a capital project or other fund), so only what 2026 resolutions changed is shown, not the whole budget."
   },
   {
    "code": "CM4-9-9901-900-V01-00000",
@@ -1469,7 +1469,7 @@
    ],
    "netChange": 9800.0,
    "amended": 9800.0,
-   "note": "Outside the operating budget (a capital project or other fund). Its budget was set before 2026, so only the 2026 change is shown."
+   "note": "Outside the operating budget (a capital project or other fund), so only what 2026 resolutions changed is shown, not the whole budget."
   },
   {
    "code": "ES2-2130-000-82609-8",
@@ -1488,7 +1488,7 @@
    ],
    "netChange": 15000.0,
    "amended": 15000.0,
-   "note": "Outside the operating budget (a capital project or other fund). Its budget was set before 2026, so only the 2026 change is shown."
+   "note": "Outside the operating budget (a capital project or other fund), so only what 2026 resolutions changed is shown, not the whole budget."
   },
   {
    "code": "ES2-2130-000-82611-8",
@@ -1507,7 +1507,7 @@
    ],
    "netChange": 14000.0,
    "amended": 14000.0,
-   "note": "Outside the operating budget (a capital project or other fund). Its budget was set before 2026, so only the 2026 change is shown."
+   "note": "Outside the operating budget (a capital project or other fund), so only what 2026 resolutions changed is shown, not the whole budget."
   },
   {
    "code": "ES2-2130-000-82613-8",
@@ -1526,7 +1526,7 @@
    ],
    "netChange": 8800.0,
    "amended": 8800.0,
-   "note": "Outside the operating budget (a capital project or other fund). Its budget was set before 2026, so only the 2026 change is shown."
+   "note": "Outside the operating budget (a capital project or other fund), so only what 2026 resolutions changed is shown, not the whole budget."
   },
   {
    "code": "ES2-2705-000-82624-7",
@@ -1545,7 +1545,7 @@
    ],
    "netChange": 481624.0,
    "amended": 481624.0,
-   "note": "Outside the operating budget (a capital project or other fund). Its budget was set before 2026, so only the 2026 change is shown."
+   "note": "Outside the operating budget (a capital project or other fund), so only what 2026 resolutions changed is shown, not the whole budget."
   },
   {
    "code": "ES2-3901-000-82619-8",
@@ -1564,7 +1564,7 @@
    ],
    "netChange": 278285.0,
    "amended": 278285.0,
-   "note": "Outside the operating budget (a capital project or other fund). Its budget was set before 2026, so only the 2026 change is shown."
+   "note": "Outside the operating budget (a capital project or other fund), so only what 2026 resolutions changed is shown, not the whole budget."
   },
   {
    "code": "ES2-4989-000-82210-H",
@@ -1583,7 +1583,7 @@
    ],
    "netChange": -1000000.0,
    "amended": -1000000.0,
-   "note": "Outside the operating budget (a capital project or other fund). Its budget was set before 2026, so only the 2026 change is shown."
+   "note": "Outside the operating budget (a capital project or other fund), so only what 2026 resolutions changed is shown, not the whole budget."
   },
   {
    "code": "ES2-5031-ES1-82227-K",
@@ -1602,7 +1602,7 @@
    ],
    "netChange": -2470.0,
    "amended": -2470.0,
-   "note": "Outside the operating budget (a capital project or other fund). Its budget was set before 2026, so only the 2026 change is shown."
+   "note": "Outside the operating budget (a capital project or other fund), so only what 2026 resolutions changed is shown, not the whole budget."
   },
   {
    "code": "ES2-5031-ES7-82210-K",
@@ -1621,7 +1621,7 @@
    ],
    "netChange": -400000.0,
    "amended": -400000.0,
-   "note": "Outside the operating budget (a capital project or other fund). Its budget was set before 2026, so only the 2026 change is shown."
+   "note": "Outside the operating budget (a capital project or other fund), so only what 2026 resolutions changed is shown, not the whole budget."
   },
   {
    "code": "ES2-5710-000-82210-8",
@@ -1650,7 +1650,7 @@
    ],
    "netChange": 2630420.0,
    "amended": 2630420.0,
-   "note": "Outside the operating budget (a capital project or other fund). Its budget was set before 2026, so only the 2026 change is shown."
+   "note": "Outside the operating budget (a capital project or other fund), so only what 2026 resolutions changed is shown, not the whole budget."
   },
   {
    "code": "ES2-8-8130-230-000-82210",
@@ -1669,7 +1669,7 @@
    ],
    "netChange": 537403.5,
    "amended": 537403.5,
-   "note": "Outside the operating budget (a capital project or other fund). Its budget was set before 2026, so only the 2026 change is shown."
+   "note": "Outside the operating budget (a capital project or other fund), so only what 2026 resolutions changed is shown, not the whole budget."
   },
   {
    "code": "ES2-8-8130-230-000-82227",
@@ -1688,7 +1688,7 @@
    ],
    "netChange": -2470.0,
    "amended": -2470.0,
-   "note": "Outside the operating budget (a capital project or other fund). Its budget was set before 2026, so only the 2026 change is shown."
+   "note": "Outside the operating budget (a capital project or other fund), so only what 2026 resolutions changed is shown, not the whole budget."
   },
   {
    "code": "ES2-8-8130-250-000-82619",
@@ -1707,7 +1707,7 @@
    ],
    "netChange": 229775.0,
    "amended": 229775.0,
-   "note": "Outside the operating budget (a capital project or other fund). Its budget was set before 2026, so only the 2026 change is shown."
+   "note": "Outside the operating budget (a capital project or other fund), so only what 2026 resolutions changed is shown, not the whole budget."
   },
   {
    "code": "ES2-8-8130-250-000-82624",
@@ -1726,7 +1726,7 @@
    ],
    "netChange": 440000.0,
    "amended": 440000.0,
-   "note": "Outside the operating budget (a capital project or other fund). Its budget was set before 2026, so only the 2026 change is shown."
+   "note": "Outside the operating budget (a capital project or other fund), so only what 2026 resolutions changed is shown, not the whole budget."
   },
   {
    "code": "ES2-8-8130-435-000-82603",
@@ -1745,7 +1745,7 @@
    ],
    "netChange": 9800.0,
    "amended": 9800.0,
-   "note": "Outside the operating budget (a capital project or other fund). Its budget was set before 2026, so only the 2026 change is shown."
+   "note": "Outside the operating budget (a capital project or other fund), so only what 2026 resolutions changed is shown, not the whole budget."
   },
   {
    "code": "ES2-8-8130-435-000-82609",
@@ -1764,7 +1764,7 @@
    ],
    "netChange": 15000.0,
    "amended": 15000.0,
-   "note": "Outside the operating budget (a capital project or other fund). Its budget was set before 2026, so only the 2026 change is shown."
+   "note": "Outside the operating budget (a capital project or other fund), so only what 2026 resolutions changed is shown, not the whole budget."
   },
   {
    "code": "ES2-8-8130-435-000-82611",
@@ -1783,7 +1783,7 @@
    ],
    "netChange": 14000.0,
    "amended": 14000.0,
-   "note": "Outside the operating budget (a capital project or other fund). Its budget was set before 2026, so only the 2026 change is shown."
+   "note": "Outside the operating budget (a capital project or other fund), so only what 2026 resolutions changed is shown, not the whole budget."
   },
   {
    "code": "ES2-8-8130-435-000-82613",
@@ -1802,7 +1802,7 @@
    ],
    "netChange": 8800.0,
    "amended": 8800.0,
-   "note": "Outside the operating budget (a capital project or other fund). Its budget was set before 2026, so only the 2026 change is shown."
+   "note": "Outside the operating budget (a capital project or other fund), so only what 2026 resolutions changed is shown, not the whole budget."
   },
   {
    "code": "ES2-8-8130-435-000-82619",
@@ -1821,7 +1821,7 @@
    ],
    "netChange": 48510.0,
    "amended": 48510.0,
-   "note": "Outside the operating budget (a capital project or other fund). Its budget was set before 2026, so only the 2026 change is shown."
+   "note": "Outside the operating budget (a capital project or other fund), so only what 2026 resolutions changed is shown, not the whole budget."
   },
   {
    "code": "ES2-8-8130-435-000-82624",
@@ -1840,7 +1840,7 @@
    ],
    "netChange": 41624.0,
    "amended": 41624.0,
-   "note": "Outside the operating budget (a capital project or other fund). Its budget was set before 2026, so only the 2026 change is shown."
+   "note": "Outside the operating budget (a capital project or other fund), so only what 2026 resolutions changed is shown, not the whole budget."
   },
   {
    "code": "ES2-8-8130-484-000-82210",
@@ -1864,7 +1864,7 @@
    ],
    "netChange": 693016.5,
    "amended": 693016.5,
-   "note": "Outside the operating budget (a capital project or other fund). Its budget was set before 2026, so only the 2026 change is shown."
+   "note": "Outside the operating budget (a capital project or other fund), so only what 2026 resolutions changed is shown, not the whole budget."
   },
   {
    "code": "ES3-8-8130-240-000-00000",
@@ -1920,7 +1920,7 @@
    ],
    "netChange": -1000000.0,
    "amended": -1000000.0,
-   "note": "Outside the operating budget (a capital project or other fund). Its budget was set before 2026, so only the 2026 change is shown."
+   "note": "Outside the operating budget (a capital project or other fund), so only what 2026 resolutions changed is shown, not the whole budget."
   },
   {
    "code": "ES6-5031-ES5-82231-K",
@@ -1939,7 +1939,7 @@
    ],
    "netChange": -18814.69,
    "amended": -18814.69,
-   "note": "Outside the operating budget (a capital project or other fund). Its budget was set before 2026, so only the 2026 change is shown."
+   "note": "Outside the operating budget (a capital project or other fund), so only what 2026 resolutions changed is shown, not the whole budget."
   },
   {
    "code": "ES6-5031-ES7-82210-K",
@@ -1958,7 +1958,7 @@
    ],
    "netChange": -400000.0,
    "amended": -400000.0,
-   "note": "Outside the operating budget (a capital project or other fund). Its budget was set before 2026, so only the 2026 change is shown."
+   "note": "Outside the operating budget (a capital project or other fund), so only what 2026 resolutions changed is shown, not the whole budget."
   },
   {
    "code": "ES6-5710-000-82210-8",
@@ -1987,7 +1987,7 @@
    ],
    "netChange": 2630420.0,
    "amended": 2630420.0,
-   "note": "Outside the operating budget (a capital project or other fund). Its budget was set before 2026, so only the 2026 change is shown."
+   "note": "Outside the operating budget (a capital project or other fund), so only what 2026 resolutions changed is shown, not the whole budget."
   },
   {
    "code": "ES6-8-8130-230-000-82210",
@@ -2006,7 +2006,7 @@
    ],
    "netChange": 537403.5,
    "amended": 537403.5,
-   "note": "Outside the operating budget (a capital project or other fund). Its budget was set before 2026, so only the 2026 change is shown."
+   "note": "Outside the operating budget (a capital project or other fund), so only what 2026 resolutions changed is shown, not the whole budget."
   },
   {
    "code": "ES6-8-8130-230-000-82231",
@@ -2025,7 +2025,7 @@
    ],
    "netChange": -15000.0,
    "amended": -15000.0,
-   "note": "Outside the operating budget (a capital project or other fund). Its budget was set before 2026, so only the 2026 change is shown."
+   "note": "Outside the operating budget (a capital project or other fund), so only what 2026 resolutions changed is shown, not the whole budget."
   },
   {
    "code": "ES6-8-8130-435-000-82231",
@@ -2044,7 +2044,7 @@
    ],
    "netChange": -3814.69,
    "amended": -3814.69,
-   "note": "Outside the operating budget (a capital project or other fund). Its budget was set before 2026, so only the 2026 change is shown."
+   "note": "Outside the operating budget (a capital project or other fund), so only what 2026 resolutions changed is shown, not the whole budget."
   },
   {
    "code": "ES6-8-8130-484-000-82210",
@@ -2068,7 +2068,7 @@
    ],
    "netChange": 693016.5,
    "amended": 693016.5,
-   "note": "Outside the operating budget (a capital project or other fund). Its budget was set before 2026, so only the 2026 change is shown."
+   "note": "Outside the operating budget (a capital project or other fund), so only what 2026 resolutions changed is shown, not the whole budget."
   },
   {
    "code": "ES7-9-9901-900-ES2-00000",
@@ -2087,7 +2087,7 @@
    ],
    "netChange": 400000.0,
    "amended": 400000.0,
-   "note": "Outside the operating budget (a capital project or other fund). Its budget was set before 2026, so only the 2026 change is shown."
+   "note": "Outside the operating budget (a capital project or other fund), so only what 2026 resolutions changed is shown, not the whole budget."
   },
   {
    "code": "ES7-9-9901-900-ES6-00000",
@@ -2106,7 +2106,7 @@
    ],
    "netChange": 400000.0,
    "amended": 400000.0,
-   "note": "Outside the operating budget (a capital project or other fund). Its budget was set before 2026, so only the 2026 change is shown."
+   "note": "Outside the operating budget (a capital project or other fund), so only what 2026 resolutions changed is shown, not the whole budget."
   },
   {
    "code": "ES7-9999-000-00000-0",
@@ -2130,7 +2130,7 @@
    ],
    "netChange": 1450000.0,
    "amended": 1450000.0,
-   "note": "Outside the operating budget (a capital project or other fund). Its budget was set before 2026, so only the 2026 change is shown."
+   "note": "Outside the operating budget (a capital project or other fund), so only what 2026 resolutions changed is shown, not the whole budget."
   },
   {
    "code": "EW1-8-8320-230-000-00000",
@@ -2254,7 +2254,7 @@
    ],
    "netChange": 3000.0,
    "amended": 3000.0,
-   "note": "Outside the operating budget (a capital project or other fund). Its budget was set before 2026, so only the 2026 change is shown."
+   "note": "Outside the operating budget (a capital project or other fund), so only what 2026 resolutions changed is shown, not the whole budget."
   },
   {
    "code": "EW3-2130-000-82303-8",
@@ -2278,7 +2278,7 @@
    ],
    "netChange": 641865.38,
    "amended": 641865.38,
-   "note": "Outside the operating budget (a capital project or other fund). Its budget was set before 2026, so only the 2026 change is shown."
+   "note": "Outside the operating budget (a capital project or other fund), so only what 2026 resolutions changed is shown, not the whole budget."
   },
   {
    "code": "EW3-2130-000-82330-8",
@@ -2297,7 +2297,7 @@
    ],
    "netChange": -6829.6,
    "amended": -6829.6,
-   "note": "Outside the operating budget (a capital project or other fund). Its budget was set before 2026, so only the 2026 change is shown."
+   "note": "Outside the operating budget (a capital project or other fund), so only what 2026 resolutions changed is shown, not the whole budget."
   },
   {
    "code": "EW3-2130-000-82332-8",
@@ -2316,7 +2316,7 @@
    ],
    "netChange": -2979.34,
    "amended": -2979.34,
-   "note": "Outside the operating budget (a capital project or other fund). Its budget was set before 2026, so only the 2026 change is shown."
+   "note": "Outside the operating budget (a capital project or other fund), so only what 2026 resolutions changed is shown, not the whole budget."
   },
   {
    "code": "EW3-2130-000-82335-8",
@@ -2335,7 +2335,7 @@
    ],
    "netChange": -38534.8,
    "amended": -38534.8,
-   "note": "Outside the operating budget (a capital project or other fund). Its budget was set before 2026, so only the 2026 change is shown."
+   "note": "Outside the operating budget (a capital project or other fund), so only what 2026 resolutions changed is shown, not the whole budget."
   },
   {
    "code": "EW3-2130-000-82504-8",
@@ -2354,7 +2354,7 @@
    ],
    "netChange": -133.55,
    "amended": -133.55,
-   "note": "Outside the operating budget (a capital project or other fund). Its budget was set before 2026, so only the 2026 change is shown."
+   "note": "Outside the operating budget (a capital project or other fund), so only what 2026 resolutions changed is shown, not the whole budget."
   },
   {
    "code": "EW3-2130-000-82508-8",
@@ -2373,7 +2373,7 @@
    ],
    "netChange": -212.67,
    "amended": -212.67,
-   "note": "Outside the operating budget (a capital project or other fund). Its budget was set before 2026, so only the 2026 change is shown."
+   "note": "Outside the operating budget (a capital project or other fund), so only what 2026 resolutions changed is shown, not the whole budget."
   },
   {
    "code": "EW3-2130-000-82516-8",
@@ -2392,7 +2392,7 @@
    ],
    "netChange": -1699.74,
    "amended": -1699.74,
-   "note": "Outside the operating budget (a capital project or other fund). Its budget was set before 2026, so only the 2026 change is shown."
+   "note": "Outside the operating budget (a capital project or other fund), so only what 2026 resolutions changed is shown, not the whole budget."
   },
   {
    "code": "EW3-2130-000-82517-8",
@@ -2411,7 +2411,7 @@
    ],
    "netChange": 144400.0,
    "amended": 144400.0,
-   "note": "Outside the operating budget (a capital project or other fund). Its budget was set before 2026, so only the 2026 change is shown."
+   "note": "Outside the operating budget (a capital project or other fund), so only what 2026 resolutions changed is shown, not the whole budget."
   },
   {
    "code": "EW3-2130-000-82518-8",
@@ -2430,7 +2430,7 @@
    ],
    "netChange": 21533.5,
    "amended": 21533.5,
-   "note": "Outside the operating budget (a capital project or other fund). Its budget was set before 2026, so only the 2026 change is shown."
+   "note": "Outside the operating budget (a capital project or other fund), so only what 2026 resolutions changed is shown, not the whole budget."
   },
   {
    "code": "EW3-2130-000-82601-8",
@@ -2449,7 +2449,7 @@
    ],
    "netChange": 14931.72,
    "amended": 14931.72,
-   "note": "Outside the operating budget (a capital project or other fund). Its budget was set before 2026, so only the 2026 change is shown."
+   "note": "Outside the operating budget (a capital project or other fund), so only what 2026 resolutions changed is shown, not the whole budget."
   },
   {
    "code": "EW3-2130-000-82602-8",
@@ -2468,7 +2468,7 @@
    ],
    "netChange": 51972.98,
    "amended": 51972.98,
-   "note": "Outside the operating budget (a capital project or other fund). Its budget was set before 2026, so only the 2026 change is shown."
+   "note": "Outside the operating budget (a capital project or other fund), so only what 2026 resolutions changed is shown, not the whole budget."
   },
   {
    "code": "EW3-2130-000-82604-8",
@@ -2487,7 +2487,7 @@
    ],
    "netChange": 137631.61,
    "amended": 137631.61,
-   "note": "Outside the operating budget (a capital project or other fund). Its budget was set before 2026, so only the 2026 change is shown."
+   "note": "Outside the operating budget (a capital project or other fund), so only what 2026 resolutions changed is shown, not the whole budget."
   },
   {
    "code": "EW3-2130-000-82605-8",
@@ -2511,7 +2511,7 @@
    ],
    "netChange": 105466.26,
    "amended": 105466.26,
-   "note": "Outside the operating budget (a capital project or other fund). Its budget was set before 2026, so only the 2026 change is shown."
+   "note": "Outside the operating budget (a capital project or other fund), so only what 2026 resolutions changed is shown, not the whole budget."
   },
   {
    "code": "EW3-2130-000-82608-8",
@@ -2530,7 +2530,7 @@
    ],
    "netChange": 9500.0,
    "amended": 9500.0,
-   "note": "Outside the operating budget (a capital project or other fund). Its budget was set before 2026, so only the 2026 change is shown."
+   "note": "Outside the operating budget (a capital project or other fund), so only what 2026 resolutions changed is shown, not the whole budget."
   },
   {
    "code": "EW3-2130-000-82610-8",
@@ -2549,7 +2549,7 @@
    ],
    "netChange": 19427.44,
    "amended": 19427.44,
-   "note": "Outside the operating budget (a capital project or other fund). Its budget was set before 2026, so only the 2026 change is shown."
+   "note": "Outside the operating budget (a capital project or other fund), so only what 2026 resolutions changed is shown, not the whole budget."
   },
   {
    "code": "EW3-2130-000-82612-8",
@@ -2568,7 +2568,7 @@
    ],
    "netChange": 7500.0,
    "amended": 7500.0,
-   "note": "Outside the operating budget (a capital project or other fund). Its budget was set before 2026, so only the 2026 change is shown."
+   "note": "Outside the operating budget (a capital project or other fund), so only what 2026 resolutions changed is shown, not the whole budget."
   },
   {
    "code": "EW3-2130-000-82618-8",
@@ -2587,7 +2587,7 @@
    ],
    "netChange": 3000.0,
    "amended": 3000.0,
-   "note": "Outside the operating budget (a capital project or other fund). Its budget was set before 2026, so only the 2026 change is shown."
+   "note": "Outside the operating budget (a capital project or other fund), so only what 2026 resolutions changed is shown, not the whole budget."
   },
   {
    "code": "EW3-2130-000-82625-8",
@@ -2606,7 +2606,7 @@
    ],
    "netChange": 74489.41,
    "amended": 74489.41,
-   "note": "Outside the operating budget (a capital project or other fund). Its budget was set before 2026, so only the 2026 change is shown."
+   "note": "Outside the operating budget (a capital project or other fund), so only what 2026 resolutions changed is shown, not the whole budget."
   },
   {
    "code": "EW3-4889-000-82308-5",
@@ -2630,7 +2630,7 @@
    ],
    "netChange": 2327800.0,
    "amended": 2327800.0,
-   "note": "Outside the operating budget (a capital project or other fund). Its budget was set before 2026, so only the 2026 change is shown."
+   "note": "Outside the operating budget (a capital project or other fund), so only what 2026 resolutions changed is shown, not the whole budget."
   },
   {
    "code": "EW3-5710-000-81851-8",
@@ -2649,7 +2649,7 @@
    ],
    "netChange": -227683.0,
    "amended": -227683.0,
-   "note": "Outside the operating budget (a capital project or other fund). Its budget was set before 2026, so only the 2026 change is shown."
+   "note": "Outside the operating budget (a capital project or other fund), so only what 2026 resolutions changed is shown, not the whole budget."
   },
   {
    "code": "EW3-5710-000-82424-8",
@@ -2668,7 +2668,7 @@
    ],
    "netChange": 1894900.0,
    "amended": 1894900.0,
-   "note": "Outside the operating budget (a capital project or other fund). Its budget was set before 2026, so only the 2026 change is shown."
+   "note": "Outside the operating budget (a capital project or other fund), so only what 2026 resolutions changed is shown, not the whole budget."
   },
   {
    "code": "EW3-8-8230-290-000-82303",
@@ -2687,7 +2687,7 @@
    ],
    "netChange": 3400.0,
    "amended": 3400.0,
-   "note": "Outside the operating budget (a capital project or other fund). Its budget was set before 2026, so only the 2026 change is shown."
+   "note": "Outside the operating budget (a capital project or other fund), so only what 2026 resolutions changed is shown, not the whole budget."
   },
   {
    "code": "EW3-8-8320-230-000-81851",
@@ -2706,7 +2706,7 @@
    ],
    "netChange": -5975.0,
    "amended": -5975.0,
-   "note": "Outside the operating budget (a capital project or other fund). Its budget was set before 2026, so only the 2026 change is shown."
+   "note": "Outside the operating budget (a capital project or other fund), so only what 2026 resolutions changed is shown, not the whole budget."
   },
   {
    "code": "EW3-8-8320-230-100-81851",
@@ -2725,7 +2725,7 @@
    ],
    "netChange": -163700.0,
    "amended": -163700.0,
-   "note": "Outside the operating budget (a capital project or other fund). Its budget was set before 2026, so only the 2026 change is shown."
+   "note": "Outside the operating budget (a capital project or other fund), so only what 2026 resolutions changed is shown, not the whole budget."
   },
   {
    "code": "EW3-8-8320-250-000-81855",
@@ -2744,7 +2744,7 @@
    ],
    "netChange": 420310.0,
    "amended": 420310.0,
-   "note": "Outside the operating budget (a capital project or other fund). Its budget was set before 2026, so only the 2026 change is shown."
+   "note": "Outside the operating budget (a capital project or other fund), so only what 2026 resolutions changed is shown, not the whole budget."
   },
   {
    "code": "EW3-8-8320-250-000-82301",
@@ -2763,7 +2763,7 @@
    ],
    "netChange": 35000.0,
    "amended": 35000.0,
-   "note": "Outside the operating budget (a capital project or other fund). Its budget was set before 2026, so only the 2026 change is shown."
+   "note": "Outside the operating budget (a capital project or other fund), so only what 2026 resolutions changed is shown, not the whole budget."
   },
   {
    "code": "EW3-8-8320-250-000-82303",
@@ -2782,7 +2782,7 @@
    ],
    "netChange": 549423.17,
    "amended": 549423.17,
-   "note": "Outside the operating budget (a capital project or other fund). Its budget was set before 2026, so only the 2026 change is shown."
+   "note": "Outside the operating budget (a capital project or other fund), so only what 2026 resolutions changed is shown, not the whole budget."
   },
   {
    "code": "EW3-8-8320-250-000-82308",
@@ -2801,7 +2801,7 @@
    ],
    "netChange": 1940838.0,
    "amended": 1940838.0,
-   "note": "Outside the operating budget (a capital project or other fund). Its budget was set before 2026, so only the 2026 change is shown."
+   "note": "Outside the operating budget (a capital project or other fund), so only what 2026 resolutions changed is shown, not the whole budget."
   },
   {
    "code": "EW3-8-8320-250-000-82330",
@@ -2820,7 +2820,7 @@
    ],
    "netChange": -6829.6,
    "amended": -6829.6,
-   "note": "Outside the operating budget (a capital project or other fund). Its budget was set before 2026, so only the 2026 change is shown."
+   "note": "Outside the operating budget (a capital project or other fund), so only what 2026 resolutions changed is shown, not the whole budget."
   },
   {
    "code": "EW3-8-8320-250-000-82332",
@@ -2839,7 +2839,7 @@
    ],
    "netChange": -2979.34,
    "amended": -2979.34,
-   "note": "Outside the operating budget (a capital project or other fund). Its budget was set before 2026, so only the 2026 change is shown."
+   "note": "Outside the operating budget (a capital project or other fund), so only what 2026 resolutions changed is shown, not the whole budget."
   },
   {
    "code": "EW3-8-8320-250-000-82335",
@@ -2858,7 +2858,7 @@
    ],
    "netChange": -24205.0,
    "amended": -24205.0,
-   "note": "Outside the operating budget (a capital project or other fund). Its budget was set before 2026, so only the 2026 change is shown."
+   "note": "Outside the operating budget (a capital project or other fund), so only what 2026 resolutions changed is shown, not the whole budget."
   },
   {
    "code": "EW3-8-8320-250-000-82424",
@@ -2877,7 +2877,7 @@
    ],
    "netChange": 1459900.0,
    "amended": 1459900.0,
-   "note": "Outside the operating budget (a capital project or other fund). Its budget was set before 2026, so only the 2026 change is shown."
+   "note": "Outside the operating budget (a capital project or other fund), so only what 2026 resolutions changed is shown, not the whole budget."
   },
   {
    "code": "EW3-8-8320-250-000-82504",
@@ -2896,7 +2896,7 @@
    ],
    "netChange": -133.55,
    "amended": -133.55,
-   "note": "Outside the operating budget (a capital project or other fund). Its budget was set before 2026, so only the 2026 change is shown."
+   "note": "Outside the operating budget (a capital project or other fund), so only what 2026 resolutions changed is shown, not the whole budget."
   },
   {
    "code": "EW3-8-8320-250-000-82508",
@@ -2915,7 +2915,7 @@
    ],
    "netChange": -212.67,
    "amended": -212.67,
-   "note": "Outside the operating budget (a capital project or other fund). Its budget was set before 2026, so only the 2026 change is shown."
+   "note": "Outside the operating budget (a capital project or other fund), so only what 2026 resolutions changed is shown, not the whole budget."
   },
   {
    "code": "EW3-8-8320-250-000-82516",
@@ -2934,7 +2934,7 @@
    ],
    "netChange": -1699.74,
    "amended": -1699.74,
-   "note": "Outside the operating budget (a capital project or other fund). Its budget was set before 2026, so only the 2026 change is shown."
+   "note": "Outside the operating budget (a capital project or other fund), so only what 2026 resolutions changed is shown, not the whole budget."
   },
   {
    "code": "EW3-8-8320-250-000-82517",
@@ -2953,7 +2953,7 @@
    ],
    "netChange": 74400.0,
    "amended": 74400.0,
-   "note": "Outside the operating budget (a capital project or other fund). Its budget was set before 2026, so only the 2026 change is shown."
+   "note": "Outside the operating budget (a capital project or other fund), so only what 2026 resolutions changed is shown, not the whole budget."
   },
   {
    "code": "EW3-8-8320-250-000-82518",
@@ -2972,7 +2972,7 @@
    ],
    "netChange": 21533.5,
    "amended": 21533.5,
-   "note": "Outside the operating budget (a capital project or other fund). Its budget was set before 2026, so only the 2026 change is shown."
+   "note": "Outside the operating budget (a capital project or other fund), so only what 2026 resolutions changed is shown, not the whole budget."
   },
   {
    "code": "EW3-8-8320-250-000-82601",
@@ -2991,7 +2991,7 @@
    ],
    "netChange": 14931.72,
    "amended": 14931.72,
-   "note": "Outside the operating budget (a capital project or other fund). Its budget was set before 2026, so only the 2026 change is shown."
+   "note": "Outside the operating budget (a capital project or other fund), so only what 2026 resolutions changed is shown, not the whole budget."
   },
   {
    "code": "EW3-8-8320-250-000-82602",
@@ -3010,7 +3010,7 @@
    ],
    "netChange": 51972.98,
    "amended": 51972.98,
-   "note": "Outside the operating budget (a capital project or other fund). Its budget was set before 2026, so only the 2026 change is shown."
+   "note": "Outside the operating budget (a capital project or other fund), so only what 2026 resolutions changed is shown, not the whole budget."
   },
   {
    "code": "EW3-8-8320-250-000-82604",
@@ -3029,7 +3029,7 @@
    ],
    "netChange": 137631.61,
    "amended": 137631.61,
-   "note": "Outside the operating budget (a capital project or other fund). Its budget was set before 2026, so only the 2026 change is shown."
+   "note": "Outside the operating budget (a capital project or other fund), so only what 2026 resolutions changed is shown, not the whole budget."
   },
   {
    "code": "EW3-8-8320-250-000-82605",
@@ -3053,7 +3053,7 @@
    ],
    "netChange": 105466.26,
    "amended": 105466.26,
-   "note": "Outside the operating budget (a capital project or other fund). Its budget was set before 2026, so only the 2026 change is shown."
+   "note": "Outside the operating budget (a capital project or other fund), so only what 2026 resolutions changed is shown, not the whole budget."
   },
   {
    "code": "EW3-8-8320-250-000-82610",
@@ -3072,7 +3072,7 @@
    ],
    "netChange": 19427.44,
    "amended": 19427.44,
-   "note": "Outside the operating budget (a capital project or other fund). Its budget was set before 2026, so only the 2026 change is shown."
+   "note": "Outside the operating budget (a capital project or other fund), so only what 2026 resolutions changed is shown, not the whole budget."
   },
   {
    "code": "EW3-8-8320-250-000-82625",
@@ -3091,7 +3091,7 @@
    ],
    "netChange": 74489.41,
    "amended": 74489.41,
-   "note": "Outside the operating budget (a capital project or other fund). Its budget was set before 2026, so only the 2026 change is shown."
+   "note": "Outside the operating budget (a capital project or other fund), so only what 2026 resolutions changed is shown, not the whole budget."
   },
   {
    "code": "EW3-8-8320-435-000-81851",
@@ -3110,7 +3110,7 @@
    ],
    "netChange": -19700.0,
    "amended": -19700.0,
-   "note": "Outside the operating budget (a capital project or other fund). Its budget was set before 2026, so only the 2026 change is shown."
+   "note": "Outside the operating budget (a capital project or other fund), so only what 2026 resolutions changed is shown, not the whole budget."
   },
   {
    "code": "EW3-8-8320-435-000-82219",
@@ -3129,7 +3129,7 @@
    ],
    "netChange": 3000.0,
    "amended": 3000.0,
-   "note": "Outside the operating budget (a capital project or other fund). Its budget was set before 2026, so only the 2026 change is shown."
+   "note": "Outside the operating budget (a capital project or other fund), so only what 2026 resolutions changed is shown, not the whole budget."
   },
   {
    "code": "EW3-8-8320-435-000-82301",
@@ -3148,7 +3148,7 @@
    ],
    "netChange": 14368.0,
    "amended": 14368.0,
-   "note": "Outside the operating budget (a capital project or other fund). Its budget was set before 2026, so only the 2026 change is shown."
+   "note": "Outside the operating budget (a capital project or other fund), so only what 2026 resolutions changed is shown, not the whole budget."
   },
   {
    "code": "EW3-8-8320-435-000-82303",
@@ -3172,7 +3172,7 @@
    ],
    "netChange": 34100.0,
    "amended": 34100.0,
-   "note": "Outside the operating budget (a capital project or other fund). Its budget was set before 2026, so only the 2026 change is shown."
+   "note": "Outside the operating budget (a capital project or other fund), so only what 2026 resolutions changed is shown, not the whole budget."
   },
   {
    "code": "EW3-8-8320-435-000-82308",
@@ -3196,7 +3196,7 @@
    ],
    "netChange": 200862.0,
    "amended": 200862.0,
-   "note": "Outside the operating budget (a capital project or other fund). Its budget was set before 2026, so only the 2026 change is shown."
+   "note": "Outside the operating budget (a capital project or other fund), so only what 2026 resolutions changed is shown, not the whole budget."
   },
   {
    "code": "EW3-8-8320-435-000-82335",
@@ -3215,7 +3215,7 @@
    ],
    "netChange": -824.8,
    "amended": -824.8,
-   "note": "Outside the operating budget (a capital project or other fund). Its budget was set before 2026, so only the 2026 change is shown."
+   "note": "Outside the operating budget (a capital project or other fund), so only what 2026 resolutions changed is shown, not the whole budget."
   },
   {
    "code": "EW3-8-8320-435-000-82424",
@@ -3234,7 +3234,7 @@
    ],
    "netChange": 85000.0,
    "amended": 85000.0,
-   "note": "Outside the operating budget (a capital project or other fund). Its budget was set before 2026, so only the 2026 change is shown."
+   "note": "Outside the operating budget (a capital project or other fund), so only what 2026 resolutions changed is shown, not the whole budget."
   },
   {
    "code": "EW3-8-8320-435-000-82517",
@@ -3253,7 +3253,7 @@
    ],
    "netChange": 70000.0,
    "amended": 70000.0,
-   "note": "Outside the operating budget (a capital project or other fund). Its budget was set before 2026, so only the 2026 change is shown."
+   "note": "Outside the operating budget (a capital project or other fund), so only what 2026 resolutions changed is shown, not the whole budget."
   },
   {
    "code": "EW3-8-8320-435-000-82608",
@@ -3272,7 +3272,7 @@
    ],
    "netChange": 9500.0,
    "amended": 9500.0,
-   "note": "Outside the operating budget (a capital project or other fund). Its budget was set before 2026, so only the 2026 change is shown."
+   "note": "Outside the operating budget (a capital project or other fund), so only what 2026 resolutions changed is shown, not the whole budget."
   },
   {
    "code": "EW3-8-8320-435-000-82612",
@@ -3291,7 +3291,7 @@
    ],
    "netChange": 7500.0,
    "amended": 7500.0,
-   "note": "Outside the operating budget (a capital project or other fund). Its budget was set before 2026, so only the 2026 change is shown."
+   "note": "Outside the operating budget (a capital project or other fund), so only what 2026 resolutions changed is shown, not the whole budget."
   },
   {
    "code": "EW3-8-8320-435-000-82618",
@@ -3310,7 +3310,7 @@
    ],
    "netChange": 3000.0,
    "amended": 3000.0,
-   "note": "Outside the operating budget (a capital project or other fund). Its budget was set before 2026, so only the 2026 change is shown."
+   "note": "Outside the operating budget (a capital project or other fund), so only what 2026 resolutions changed is shown, not the whole budget."
   },
   {
    "code": "EW3-8-8320-484-000-81851",
@@ -3329,7 +3329,7 @@
    ],
    "netChange": -38308.0,
    "amended": -38308.0,
-   "note": "Outside the operating budget (a capital project or other fund). Its budget was set before 2026, so only the 2026 change is shown."
+   "note": "Outside the operating budget (a capital project or other fund), so only what 2026 resolutions changed is shown, not the whole budget."
   },
   {
    "code": "EW3-8-8320-484-000-82303",
@@ -3348,7 +3348,7 @@
    ],
    "netChange": 54942.21,
    "amended": 54942.21,
-   "note": "Outside the operating budget (a capital project or other fund). Its budget was set before 2026, so only the 2026 change is shown."
+   "note": "Outside the operating budget (a capital project or other fund), so only what 2026 resolutions changed is shown, not the whole budget."
   },
   {
    "code": "EW3-8-8320-484-000-82308",
@@ -3372,7 +3372,7 @@
    ],
    "netChange": 321100.0,
    "amended": 321100.0,
-   "note": "Outside the operating budget (a capital project or other fund). Its budget was set before 2026, so only the 2026 change is shown."
+   "note": "Outside the operating budget (a capital project or other fund), so only what 2026 resolutions changed is shown, not the whole budget."
   },
   {
    "code": "EW3-8-8320-484-000-82335",
@@ -3391,7 +3391,7 @@
    ],
    "netChange": -13505.0,
    "amended": -13505.0,
-   "note": "Outside the operating budget (a capital project or other fund). Its budget was set before 2026, so only the 2026 change is shown."
+   "note": "Outside the operating budget (a capital project or other fund), so only what 2026 resolutions changed is shown, not the whole budget."
   },
   {
    "code": "EW3-8-8320-484-000-82424",
@@ -3410,7 +3410,7 @@
    ],
    "netChange": 350000.0,
    "amended": 350000.0,
-   "note": "Outside the operating budget (a capital project or other fund). Its budget was set before 2026, so only the 2026 change is shown."
+   "note": "Outside the operating budget (a capital project or other fund), so only what 2026 resolutions changed is shown, not the whole budget."
   },
   {
    "code": "H01-1-1940-210-000-12101",
@@ -3429,7 +3429,7 @@
    ],
    "netChange": -2115.43,
    "amended": -2115.43,
-   "note": "Outside the operating budget (a capital project or other fund). Its budget was set before 2026, so only the 2026 change is shown."
+   "note": "Outside the operating budget (a capital project or other fund), so only what 2026 resolutions changed is shown, not the whole budget."
   },
   {
    "code": "H01-1-1940-220-000-12506",
@@ -3448,7 +3448,7 @@
    ],
    "netChange": 11297075.0,
    "amended": 11297075.0,
-   "note": "Outside the operating budget (a capital project or other fund). Its budget was set before 2026, so only the 2026 change is shown."
+   "note": "Outside the operating budget (a capital project or other fund), so only what 2026 resolutions changed is shown, not the whole budget."
   },
   {
    "code": "H01-1-1940-230-000-12503",
@@ -3467,7 +3467,7 @@
    ],
    "netChange": 1708000.0,
    "amended": 1708000.0,
-   "note": "Outside the operating budget (a capital project or other fund). Its budget was set before 2026, so only the 2026 change is shown."
+   "note": "Outside the operating budget (a capital project or other fund), so only what 2026 resolutions changed is shown, not the whole budget."
   },
   {
    "code": "H01-1-1940-230-000-12607",
@@ -3486,7 +3486,7 @@
    ],
    "netChange": 113613.0,
    "amended": 113613.0,
-   "note": "Outside the operating budget (a capital project or other fund). Its budget was set before 2026, so only the 2026 change is shown."
+   "note": "Outside the operating budget (a capital project or other fund), so only what 2026 resolutions changed is shown, not the whole budget."
   },
   {
    "code": "H01-1-1940-230-000-12622",
@@ -3505,7 +3505,7 @@
    ],
    "netChange": 39665.0,
    "amended": 39665.0,
-   "note": "Outside the operating budget (a capital project or other fund). Its budget was set before 2026, so only the 2026 change is shown."
+   "note": "Outside the operating budget (a capital project or other fund), so only what 2026 resolutions changed is shown, not the whole budget."
   },
   {
    "code": "H01-1-1940-230-000-12623",
@@ -3524,7 +3524,7 @@
    ],
    "netChange": 530050.0,
    "amended": 530050.0,
-   "note": "Outside the operating budget (a capital project or other fund). Its budget was set before 2026, so only the 2026 change is shown."
+   "note": "Outside the operating budget (a capital project or other fund), so only what 2026 resolutions changed is shown, not the whole budget."
   },
   {
    "code": "H01-1-1940-435-000-12503",
@@ -3548,7 +3548,7 @@
    ],
    "netChange": 60000.0,
    "amended": 60000.0,
-   "note": "Outside the operating budget (a capital project or other fund). Its budget was set before 2026, so only the 2026 change is shown."
+   "note": "Outside the operating budget (a capital project or other fund), so only what 2026 resolutions changed is shown, not the whole budget."
   },
   {
    "code": "H01-1-1940-435-000-12506",
@@ -3567,7 +3567,7 @@
    ],
    "netChange": 1374609.0,
    "amended": 1374609.0,
-   "note": "Outside the operating budget (a capital project or other fund). Its budget was set before 2026, so only the 2026 change is shown."
+   "note": "Outside the operating budget (a capital project or other fund), so only what 2026 resolutions changed is shown, not the whole budget."
   },
   {
    "code": "H01-1-1940-435-000-12620",
@@ -3586,7 +3586,7 @@
    ],
    "netChange": 40000.0,
    "amended": 40000.0,
-   "note": "Outside the operating budget (a capital project or other fund). Its budget was set before 2026, so only the 2026 change is shown."
+   "note": "Outside the operating budget (a capital project or other fund), so only what 2026 resolutions changed is shown, not the whole budget."
   },
   {
    "code": "H01-1-1940-436-000-12101",
@@ -3605,7 +3605,7 @@
    ],
    "netChange": -29.0,
    "amended": -29.0,
-   "note": "Outside the operating budget (a capital project or other fund). Its budget was set before 2026, so only the 2026 change is shown."
+   "note": "Outside the operating budget (a capital project or other fund), so only what 2026 resolutions changed is shown, not the whole budget."
   },
   {
    "code": "H01-1-1940-484-000-12503",
@@ -3629,7 +3629,7 @@
    ],
    "netChange": 112000.0,
    "amended": 112000.0,
-   "note": "Outside the operating budget (a capital project or other fund). Its budget was set before 2026, so only the 2026 change is shown."
+   "note": "Outside the operating budget (a capital project or other fund), so only what 2026 resolutions changed is shown, not the whole budget."
   },
   {
    "code": "H01-1-1940-484-000-12506",
@@ -3648,7 +3648,7 @@
    ],
    "netChange": 946692.0,
    "amended": 946692.0,
-   "note": "Outside the operating budget (a capital project or other fund). Its budget was set before 2026, so only the 2026 change is shown."
+   "note": "Outside the operating budget (a capital project or other fund), so only what 2026 resolutions changed is shown, not the whole budget."
   },
   {
    "code": "H01-2130-000-52621-5",
@@ -3667,7 +3667,7 @@
    ],
    "netChange": 329459.28,
    "amended": 329459.28,
-   "note": "Outside the operating budget (a capital project or other fund). Its budget was set before 2026, so only the 2026 change is shown."
+   "note": "Outside the operating budget (a capital project or other fund), so only what 2026 resolutions changed is shown, not the whole budget."
   },
   {
    "code": "H01-2705-000-12506-7",
@@ -3686,7 +3686,7 @@
    ],
    "netChange": 5518376.0,
    "amended": 5518376.0,
-   "note": "Outside the operating budget (a capital project or other fund). Its budget was set before 2026, so only the 2026 change is shown."
+   "note": "Outside the operating budget (a capital project or other fund), so only what 2026 resolutions changed is shown, not the whole budget."
   },
   {
    "code": "H01-2705-100-44037-6",
@@ -3705,7 +3705,7 @@
    ],
    "netChange": -2250.0,
    "amended": -2250.0,
-   "note": "Outside the operating budget (a capital project or other fund). Its budget was set before 2026, so only the 2026 change is shown."
+   "note": "Outside the operating budget (a capital project or other fund), so only what 2026 resolutions changed is shown, not the whole budget."
   },
   {
    "code": "H01-2705-100-72606-7",
@@ -3724,7 +3724,7 @@
    ],
    "netChange": 37500.0,
    "amended": 37500.0,
-   "note": "Outside the operating budget (a capital project or other fund). Its budget was set before 2026, so only the 2026 change is shown."
+   "note": "Outside the operating budget (a capital project or other fund), so only what 2026 resolutions changed is shown, not the whole budget."
   },
   {
    "code": "H01-2706-000-12622-H",
@@ -3743,7 +3743,7 @@
    ],
    "netChange": 19665.0,
    "amended": 19665.0,
-   "note": "Outside the operating budget (a capital project or other fund). Its budget was set before 2026, so only the 2026 change is shown."
+   "note": "Outside the operating budget (a capital project or other fund), so only what 2026 resolutions changed is shown, not the whole budget."
   },
   {
    "code": "H01-2706-000-72404-8",
@@ -3762,7 +3762,7 @@
    ],
    "netChange": 20000.0,
    "amended": 20000.0,
-   "note": "Outside the operating budget (a capital project or other fund). Its budget was set before 2026, so only the 2026 change is shown."
+   "note": "Outside the operating budget (a capital project or other fund), so only what 2026 resolutions changed is shown, not the whole budget."
   },
   {
    "code": "H01-2706-000-72606-7",
@@ -3781,7 +3781,7 @@
    ],
    "netChange": 37500.0,
    "amended": 37500.0,
-   "note": "Outside the operating budget (a capital project or other fund). Its budget was set before 2026, so only the 2026 change is shown."
+   "note": "Outside the operating budget (a capital project or other fund), so only what 2026 resolutions changed is shown, not the whole budget."
   },
   {
    "code": "H01-2706-533-44038-6",
@@ -3800,7 +3800,7 @@
    ],
    "netChange": -25000.0,
    "amended": -25000.0,
-   "note": "Outside the operating budget (a capital project or other fund). Its budget was set before 2026, so only the 2026 change is shown."
+   "note": "Outside the operating budget (a capital project or other fund), so only what 2026 resolutions changed is shown, not the whole budget."
   },
   {
    "code": "H01-2706-533-62204-6",
@@ -3819,7 +3819,7 @@
    ],
    "netChange": -25000.0,
    "amended": -25000.0,
-   "note": "Outside the operating budget (a capital project or other fund). Its budget was set before 2026, so only the 2026 change is shown."
+   "note": "Outside the operating budget (a capital project or other fund), so only what 2026 resolutions changed is shown, not the whole budget."
   },
   {
    "code": "H01-3789-616-12503-5",
@@ -3838,7 +3838,7 @@
    ],
    "netChange": -645797.71,
    "amended": -645797.71,
-   "note": "Outside the operating budget (a capital project or other fund). Its budget was set before 2026, so only the 2026 change is shown."
+   "note": "Outside the operating budget (a capital project or other fund), so only what 2026 resolutions changed is shown, not the whole budget."
   },
   {
    "code": "H01-3789-616-52616-5",
@@ -3857,7 +3857,7 @@
    ],
    "netChange": 127962.78,
    "amended": 127962.78,
-   "note": "Outside the operating budget (a capital project or other fund). Its budget was set before 2026, so only the 2026 change is shown."
+   "note": "Outside the operating budget (a capital project or other fund), so only what 2026 resolutions changed is shown, not the whole budget."
   },
   {
    "code": "H01-3789-616-52617-5",
@@ -3876,7 +3876,7 @@
    ],
    "netChange": 85308.52,
    "amended": 85308.52,
-   "note": "Outside the operating budget (a capital project or other fund). Its budget was set before 2026, so only the 2026 change is shown."
+   "note": "Outside the operating budget (a capital project or other fund), so only what 2026 resolutions changed is shown, not the whole budget."
   },
   {
    "code": "H01-3789-617-12503-5",
@@ -3895,7 +3895,7 @@
    ],
    "netChange": -104639.86,
    "amended": -104639.86,
-   "note": "Outside the operating budget (a capital project or other fund). Its budget was set before 2026, so only the 2026 change is shown."
+   "note": "Outside the operating budget (a capital project or other fund), so only what 2026 resolutions changed is shown, not the whole budget."
   },
   {
    "code": "H01-5-5110-240-000-52513",
@@ -3914,7 +3914,7 @@
    ],
    "netChange": -45322.29,
    "amended": -45322.29,
-   "note": "Outside the operating budget (a capital project or other fund). Its budget was set before 2026, so only the 2026 change is shown."
+   "note": "Outside the operating budget (a capital project or other fund), so only what 2026 resolutions changed is shown, not the whole budget."
   },
   {
    "code": "H01-5-5110-250-000-52513",
@@ -3933,7 +3933,7 @@
    ],
    "netChange": 45322.29,
    "amended": 45322.29,
-   "note": "Outside the operating budget (a capital project or other fund). Its budget was set before 2026, so only the 2026 change is shown."
+   "note": "Outside the operating budget (a capital project or other fund), so only what 2026 resolutions changed is shown, not the whole budget."
   },
   {
    "code": "H01-5-5110-250-000-52616",
@@ -3952,7 +3952,7 @@
    ],
    "netChange": 127962.78,
    "amended": 127962.78,
-   "note": "Outside the operating budget (a capital project or other fund). Its budget was set before 2026, so only the 2026 change is shown."
+   "note": "Outside the operating budget (a capital project or other fund), so only what 2026 resolutions changed is shown, not the whole budget."
   },
   {
    "code": "H01-5-5110-250-000-52617",
@@ -3971,7 +3971,7 @@
    ],
    "netChange": 85308.52,
    "amended": 85308.52,
-   "note": "Outside the operating budget (a capital project or other fund). Its budget was set before 2026, so only the 2026 change is shown."
+   "note": "Outside the operating budget (a capital project or other fund), so only what 2026 resolutions changed is shown, not the whole budget."
   },
   {
    "code": "H01-5-5110-250-000-52621",
@@ -3990,7 +3990,7 @@
    ],
    "netChange": 467188.02,
    "amended": 467188.02,
-   "note": "Outside the operating budget (a capital project or other fund). Its budget was set before 2026, so only the 2026 change is shown."
+   "note": "Outside the operating budget (a capital project or other fund), so only what 2026 resolutions changed is shown, not the whole budget."
   },
   {
    "code": "H01-5-5110-250-CBF-52311",
@@ -4009,7 +4009,7 @@
    ],
    "netChange": -17972.55,
    "amended": -17972.55,
-   "note": "Outside the operating budget (a capital project or other fund). Its budget was set before 2026, so only the 2026 change is shown."
+   "note": "Outside the operating budget (a capital project or other fund), so only what 2026 resolutions changed is shown, not the whole budget."
   },
   {
    "code": "H01-5031-A01-12101-K",
@@ -4028,7 +4028,7 @@
    ],
    "netChange": -2144.43,
    "amended": -2144.43,
-   "note": "Outside the operating budget (a capital project or other fund). Its budget was set before 2026, so only the 2026 change is shown."
+   "note": "Outside the operating budget (a capital project or other fund), so only what 2026 resolutions changed is shown, not the whole budget."
   },
   {
    "code": "H01-5031-A01-72406-K",
@@ -4047,7 +4047,7 @@
    ],
    "netChange": -182.61,
    "amended": -182.61,
-   "note": "Outside the operating budget (a capital project or other fund). Its budget was set before 2026, so only the 2026 change is shown."
+   "note": "Outside the operating budget (a capital project or other fund), so only what 2026 resolutions changed is shown, not the whole budget."
   },
   {
    "code": "H01-5031-A01-72509-K",
@@ -4066,7 +4066,7 @@
    ],
    "netChange": -8780.0,
    "amended": -8780.0,
-   "note": "Outside the operating budget (a capital project or other fund). Its budget was set before 2026, so only the 2026 change is shown."
+   "note": "Outside the operating budget (a capital project or other fund), so only what 2026 resolutions changed is shown, not the whole budget."
   },
   {
    "code": "H01-5031-A01-72519-K",
@@ -4085,7 +4085,7 @@
    ],
    "netChange": -29132.05,
    "amended": -29132.05,
-   "note": "Outside the operating budget (a capital project or other fund). Its budget was set before 2026, so only the 2026 change is shown."
+   "note": "Outside the operating budget (a capital project or other fund), so only what 2026 resolutions changed is shown, not the whole budget."
   },
   {
    "code": "H01-5031-CM3-72519-K",
@@ -4104,7 +4104,7 @@
    ],
    "netChange": -67000.0,
    "amended": -67000.0,
-   "note": "Outside the operating budget (a capital project or other fund). Its budget was set before 2026, so only the 2026 change is shown."
+   "note": "Outside the operating budget (a capital project or other fund), so only what 2026 resolutions changed is shown, not the whole budget."
   },
   {
    "code": "H01-5710-000-12503-5",
@@ -4128,7 +4128,7 @@
    ],
    "netChange": 2630437.57,
    "amended": 2630437.57,
-   "note": "Outside the operating budget (a capital project or other fund). Its budget was set before 2026, so only the 2026 change is shown."
+   "note": "Outside the operating budget (a capital project or other fund), so only what 2026 resolutions changed is shown, not the whole budget."
   },
   {
    "code": "H01-5710-000-12506-5",
@@ -4147,7 +4147,7 @@
    ],
    "netChange": 8100000.0,
    "amended": 8100000.0,
-   "note": "Outside the operating budget (a capital project or other fund). Its budget was set before 2026, so only the 2026 change is shown."
+   "note": "Outside the operating budget (a capital project or other fund), so only what 2026 resolutions changed is shown, not the whole budget."
   },
   {
    "code": "H01-6-6497-230-000-44038",
@@ -4166,7 +4166,7 @@
    ],
    "netChange": -25000.0,
    "amended": -25000.0,
-   "note": "Outside the operating budget (a capital project or other fund). Its budget was set before 2026, so only the 2026 change is shown."
+   "note": "Outside the operating budget (a capital project or other fund), so only what 2026 resolutions changed is shown, not the whole budget."
   },
   {
    "code": "H01-6-6497-230-000-62204",
@@ -4185,7 +4185,7 @@
    ],
    "netChange": -25000.0,
    "amended": -25000.0,
-   "note": "Outside the operating budget (a capital project or other fund). Its budget was set before 2026, so only the 2026 change is shown."
+   "note": "Outside the operating budget (a capital project or other fund), so only what 2026 resolutions changed is shown, not the whole budget."
   },
   {
    "code": "H01-7-7110-230-000-44037",
@@ -4204,7 +4204,7 @@
    ],
    "netChange": -2250.0,
    "amended": -2250.0,
-   "note": "Outside the operating budget (a capital project or other fund). Its budget was set before 2026, so only the 2026 change is shown."
+   "note": "Outside the operating budget (a capital project or other fund), so only what 2026 resolutions changed is shown, not the whole budget."
   },
   {
    "code": "H01-7-7110-230-000-72406",
@@ -4223,7 +4223,7 @@
    ],
    "netChange": -182.61,
    "amended": -182.61,
-   "note": "Outside the operating budget (a capital project or other fund). Its budget was set before 2026, so only the 2026 change is shown."
+   "note": "Outside the operating budget (a capital project or other fund), so only what 2026 resolutions changed is shown, not the whole budget."
   },
   {
    "code": "H01-7-7110-230-000-72509",
@@ -4242,7 +4242,7 @@
    ],
    "netChange": -8780.0,
    "amended": -8780.0,
-   "note": "Outside the operating budget (a capital project or other fund). Its budget was set before 2026, so only the 2026 change is shown."
+   "note": "Outside the operating budget (a capital project or other fund), so only what 2026 resolutions changed is shown, not the whole budget."
   },
   {
    "code": "H01-7-7110-230-000-72515",
@@ -4261,7 +4261,7 @@
    ],
    "netChange": 34530.0,
    "amended": 34530.0,
-   "note": "Outside the operating budget (a capital project or other fund). Its budget was set before 2026, so only the 2026 change is shown."
+   "note": "Outside the operating budget (a capital project or other fund), so only what 2026 resolutions changed is shown, not the whole budget."
   },
   {
    "code": "H01-7-7110-230-000-72519",
@@ -4280,7 +4280,7 @@
    ],
    "netChange": -38132.05,
    "amended": -38132.05,
-   "note": "Outside the operating budget (a capital project or other fund). Its budget was set before 2026, so only the 2026 change is shown."
+   "note": "Outside the operating budget (a capital project or other fund), so only what 2026 resolutions changed is shown, not the whole budget."
   },
   {
    "code": "H01-7-7110-230-000-72606",
@@ -4299,7 +4299,7 @@
    ],
    "netChange": 75000.0,
    "amended": 75000.0,
-   "note": "Outside the operating budget (a capital project or other fund). Its budget was set before 2026, so only the 2026 change is shown."
+   "note": "Outside the operating budget (a capital project or other fund), so only what 2026 resolutions changed is shown, not the whole budget."
   },
   {
    "code": "H01-7-7110-230-CBF-72323",
@@ -4318,7 +4318,7 @@
    ],
    "netChange": -1500.0,
    "amended": -1500.0,
-   "note": "Outside the operating budget (a capital project or other fund). Its budget was set before 2026, so only the 2026 change is shown."
+   "note": "Outside the operating budget (a capital project or other fund), so only what 2026 resolutions changed is shown, not the whole budget."
   },
   {
    "code": "H01-7-7110-435-000-72404",
@@ -4337,7 +4337,7 @@
    ],
    "netChange": 20000.0,
    "amended": 20000.0,
-   "note": "Outside the operating budget (a capital project or other fund). Its budget was set before 2026, so only the 2026 change is shown."
+   "note": "Outside the operating budget (a capital project or other fund), so only what 2026 resolutions changed is shown, not the whole budget."
   },
   {
    "code": "H01-7-7110-484-000-72519",
@@ -4356,7 +4356,7 @@
    ],
    "netChange": -58000.0,
    "amended": -58000.0,
-   "note": "Outside the operating budget (a capital project or other fund). Its budget was set before 2026, so only the 2026 change is shown."
+   "note": "Outside the operating budget (a capital project or other fund), so only what 2026 resolutions changed is shown, not the whole budget."
   },
   {
    "code": "SL1-5-5182-240-000-00000",
@@ -4780,7 +4780,7 @@
    },
    "replaces": "2026-17",
    "notes": [
-    "It replaces the budget adjustments of resolution 2026-17, which are therefore not counted."
+    "It replaces the budget adjustments of resolution 2026-17. Its adjustments are not counted here."
    ]
   },
   {

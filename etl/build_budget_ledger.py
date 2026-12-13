@@ -301,7 +301,7 @@ def build() -> dict:
             if amends and amends.group(1) != replaced:
                 notes.append(f"It amends resolution {amends.group(1)}: check that the two are not counted twice.")
             if replaced:
-                notes.append(f"It replaces the budget adjustments of resolution {replaced}, which are therefore not counted.")
+                notes.append(f"It replaces the budget adjustments of resolution {replaced}.")
             year, stage = target_year(res, meeting_year)
             entry = {**head, "method": method, "lines": lines, "impact": impacts(lines),
                      **({"replaces": replaced} if replaced else {}),
@@ -315,6 +315,10 @@ def build() -> dict:
     replaced_by = {e["replaces"]: e["number"] for e in entries if e.get("replaces")}
     superseded = [{**e, "replacedBy": replaced_by[e["number"]]} for e in entries if e["number"] in replaced_by]
     entries = [e for e in entries if e["number"] not in replaced_by]
+    dropped = {e["number"] for e in superseded}
+    for e in entries:
+        if e.get("replaces") in dropped:
+            e["notes"] = [n + (" Its adjustments are not counted here." if n.startswith("It replaces") else "") for n in e["notes"]]
 
     # Apply to the baseline.
     accounts: dict[str, dict] = {}
@@ -335,7 +339,7 @@ def build() -> dict:
         start = a["adopted"] if a["adopted"] is not None else 0.0
         a["amended"] = round(start + a["netChange"], 2)
         if not a["operatingFund"]:
-            a["note"] = "Outside the operating budget (a capital project or other fund). Its budget was set before 2026, so only the 2026 change is shown."
+            a["note"] = "Outside the operating budget (a capital project or other fund), so only what 2026 resolutions changed is shown, not the whole budget."
         elif a["kind"] == "appropriation" and a["amended"] < -0.5:
             issues.append({"code": a["code"], "issue": f"Its amended figure is below zero (${a['amended']:,.0f}): more was moved out than the adopted budget held."})
         elif not a["inAdoptedBudget"]:

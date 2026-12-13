@@ -23,6 +23,17 @@
 // exactly as they do in the city. Every phone number below was read off the
 // publishing organization's own website rather than a search result.
 
+import meetingIndex from '../public/data/meetings/index.json'
+
+/** The Town Board meetings on record since January 2025, counted from the meeting index so the figure never goes stale. */
+const slugs2025 = meetingIndex.meetings.map((m) => m.slug).filter((slug) => slug >= '2025-01-01').sort()
+const recordSince2025 = {
+  count: slugs2025.length,
+  through: slugs2025.length
+    ? new Date(`${slugs2025[slugs2025.length - 1]}T12:00:00Z`).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' })
+    : 'the latest meeting',
+}
+
 export type RightsSection = {
   setting: string
   lede: string
@@ -189,7 +200,7 @@ export const sources = [
 // useful part for a Riverhead resident.
 //
 // Riverhead's own entry needed the most care. Searching every Town Board
-// resolution this site has parsed, 51 meetings from January 2025 through December 1, 2026, turns up
+// resolution this site has parsed since January 2025 (the count and end date below come from the meeting index) turns up
 // nothing on immigration enforcement. That is a statement about the resolution
 // record, not proof no policy exists: a police department can hold a general
 // order that never reaches a Town Board vote. The entry says that and no more.
@@ -264,7 +275,7 @@ export const regionalResponses: TownResponse[] = [
     town: 'Riverhead',
     status: 'no-action-on-record',
     headline: 'No resolution on immigration enforcement appears in the Town Board record',
-    asOf: 'Across 51 meetings on record, January 2025 through December 1, 2026',
+    asOf: `Across ${recordSince2025.count} meetings on record, January 2025 through ${recordSince2025.through}`,
     detail:
       'This site parses every Riverhead Town Board resolution it can obtain. Searching all of them for immigration enforcement (ICE, federal agents, a public-safety-and-accountability law, 287(g)) returns nothing. Southold spent months of work sessions on the question and voted. Southampton’s supervisor answered it at a public meeting. Riverhead’s Board has not taken it up in any resolution we can find, although residents raised immigration enforcement in public comment and letters to the Board at seven meetings from August 4 through November 17, 2026.',
     what: [

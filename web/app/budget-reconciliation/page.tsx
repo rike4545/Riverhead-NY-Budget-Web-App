@@ -19,7 +19,15 @@ const dollars = (n: number) => `${n < 0 ? '−' : ''}$${Math.abs(Math.round(n)).
 const signed = (n: number) => (Math.round(n) === 0 ? '$0' : `${n > 0 ? '+' : '−'}$${Math.abs(Math.round(n)).toLocaleString('en-US')}`)
 const millions = (n: number) => `$${(n / 1e6).toFixed(1)} million`
 const pct = (part: number, whole: number) => `${part >= 0 ? '+' : '−'}${Math.abs((part / whole) * 100).toFixed(1)}%`
-const n = (count: number, one: string, many: string) => `${count} ${count === 1 ? one : many}`
+const toCheckParts = [
+  ['unread', 'resolution could not be applied', 'resolutions could not be applied'],
+  ['mismatch', 'disagrees with its own fiscal impact statement', 'disagree with their own fiscal impact statement'],
+  ['misprint', 'prints an account number differently from the budget', 'print an account number differently from the budget'],
+  ['amends', 'amends an earlier resolution', 'amend an earlier resolution'],
+  ['below-zero', 'budget line is below zero', 'budget lines are below zero'],
+] as const
+const listWords = (xs: string[]) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`)
+const checkList = listWords(toCheckParts.filter(([k]) => queueCount(k) > 0).map(([k, one, many]) => `${queueCount(k)} ${queueCount(k) === 1 ? one : many}`))
 const longDate = (iso: string) => new Date(`${iso}T12:00:00Z`).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' })
 
 const c = LEDGER.counts
@@ -116,9 +124,11 @@ export default function BudgetReconciliationPage() {
           </table>
         </div>
         <p style={{ ...help, margin: '10px 0 0' }}>
-          Funds not shown had no change. Capital and other funds outside the operating budget ({OTHER_FUNDS.map((f) => f.fund).join(', ')}) had their
-          budgets set before {LEDGER.year}, so only this year’s change is known: {signed(TOTALS.otherFundsChange)} in spending, the
-          largest part in the {fundName(biggestOther.fund)} ({signed(biggestOther.appropriationChange)}). They appear in the line table below with “include capital funds”.
+          Funds not shown had no change. Capital and other funds outside the operating budget ({OTHER_FUNDS.map((f) => f.fund).join(', ')}) are not in the
+          adopted budget, so this page shows only what {LEDGER.year} resolutions added to them: {signed(TOTALS.otherFundsChange)} in spending, the
+          largest part in the {fundName(biggestOther.fund)} ({signed(biggestOther.appropriationChange)}). Some of those projects were
+          created this year, so their whole budget is in that figure. They appear in the line table below with “include capital funds”, or by
+          picking the fund.
         </p>
       </section>
 
@@ -126,10 +136,7 @@ export default function BudgetReconciliationPage() {
         <h2 id="queue" style={h2}>Resolutions to check</h2>
         <p style={prose}>
           These are the places where the record does not reconcile on its own. {TO_CHECK} items may need a correction or a closer
-          reading: {n(queueCount('unread'), 'resolution could not be applied', 'resolutions could not be applied')},{' '}
-          {n(queueCount('mismatch'), 'disagrees with its own fiscal impact statement', 'disagree with their own fiscal impact statement')},{' '}
-          {n(queueCount('misprint'), 'prints an account number differently from the budget', 'print an account number differently from the budget')}, and{' '}
-          {n(queueCount('amends'), 'amends an earlier resolution', 'amend an earlier resolution')}. The rest are listed so you can see how the ledger handled them. A listing here is not a finding that anything
+          reading: {checkList}. The rest are listed so you can see how the ledger handled them. A listing here is not a finding that anything
           is wrong.
         </p>
         <ReviewQueue items={QUEUE} kinds={QUEUE_KINDS} base={base} />
