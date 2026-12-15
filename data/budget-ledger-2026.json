@@ -8,7 +8,7 @@
   "year": 2026,
   "lines": 1159
  },
- "through": "2026-12-01",
+ "through": "2026-12-15",
  "counts": {
   "applied": 104,
   "byMethod": {
@@ -18,7 +18,7 @@
   "superseded": 1,
   "otherBudgets": 7,
   "needsReview": 7,
-  "notAdopted": 0,
+  "notAdopted": 4,
   "accountsChanged": 210,
   "issues": 0
  },
@@ -9643,6 +9643,35 @@
    ]
   }
  ],
- "notAdopted": [],
+ "notAdopted": [
+  {
+   "number": "2026-1067",
+   "date": "2026-12-15",
+   "title": "Water District Capital Project 82517 Summerwind Farm Subdivision Budget Adjustment",
+   "category": "capital",
+   "vote": "not recorded"
+  },
+  {
+   "number": "2026-1068",
+   "date": "2026-12-15",
+   "title": "Water District Capital Project #82626 Maple Tree BBQ 812 & 820 W Main St. Water Service Installation Budget Adoption",
+   "category": "capital",
+   "vote": "not recorded"
+  },
+  {
+   "number": "2026-1071",
+   "date": "2026-12-15",
+   "title": "Ratifies Highway Department Budget Transfer for Drainage Repairs At Intersection Of North Wading River Road & North Country Road",
+   "category": "capital",
+   "vote": "not recorded"
+  },
+  {
+   "number": "2026-1073",
+   "date": "2026-12-15",
+   "title": "Ratifies Budget Transfer for 2026 Legal Fees",
+   "category": "capital",
+   "vote": "not recorded"
+  }
+ ],
  "issues": []
 }
