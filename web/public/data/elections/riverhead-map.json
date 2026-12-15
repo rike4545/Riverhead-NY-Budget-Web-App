@@ -17,7 +17,7 @@
    "label": "2026 General Election",
    "date": "2026-11-03",
    "official": false,
-   "asOf": "2026-11-04T05:24:42.4777318Z",
+   "asOf": "2026-12-08T17:26:25.3564034Z",
    "url": "https://app.enhancedvoting.com/results/public/suffolk-county-ny/elections/GE2026_20261028145605",
    "contests": [
     {
@@ -283,7 +283,7 @@
      "voteFor": 1,
      "candidates": [
       {
-       "name": "Kathy C Hochul AND Adrienne E Adams",
+       "name": "Kathy C. Hochul/Adrienne E. Adams",
        "party": "DEM",
        "lines": {
         "DEM": 5765,
@@ -292,7 +292,7 @@
        "votes": 6074
       },
       {
-       "name": "Bruce A Blakeman AND Todd Hood",
+       "name": "Bruce A. Blakeman/Todd Hood",
        "party": "REP",
        "lines": {
         "REP": 6039,
@@ -317,8 +317,8 @@
        "total": 765,
        "reporting": 2,
        "votes": {
-        "Bruce A Blakeman AND Todd Hood": 402,
-        "Kathy C Hochul AND Adrienne E Adams": 359,
+        "Bruce A. Blakeman/Todd Hood": 402,
+        "Kathy C. Hochul/Adrienne E. Adams": 359,
         "Write-in": 4
        }
       },
@@ -327,8 +327,8 @@
        "total": 259,
        "reporting": 2,
        "votes": {
-        "Kathy C Hochul AND Adrienne E Adams": 158,
-        "Bruce A Blakeman AND Todd Hood": 101,
+        "Kathy C. Hochul/Adrienne E. Adams": 158,
+        "Bruce A. Blakeman/Todd Hood": 101,
         "Write-in": 0
        }
       },
@@ -337,8 +337,8 @@
        "total": 96,
        "reporting": 2,
        "votes": {
-        "Kathy C Hochul AND Adrienne E Adams": 60,
-        "Bruce A Blakeman AND Todd Hood": 36,
+        "Kathy C. Hochul/Adrienne E. Adams": 60,
+        "Bruce A. Blakeman/Todd Hood": 36,
         "Write-in": 0
        }
       },
@@ -347,8 +347,8 @@
        "total": 665,
        "reporting": 2,
        "votes": {
-        "Bruce A Blakeman AND Todd Hood": 336,
-        "Kathy C Hochul AND Adrienne E Adams": 329,
+        "Bruce A. Blakeman/Todd Hood": 336,
+        "Kathy C. Hochul/Adrienne E. Adams": 329,
         "Write-in": 0
        }
       },
@@ -357,8 +357,8 @@
        "total": 201,
        "reporting": 2,
        "votes": {
-        "Kathy C Hochul AND Adrienne E Adams": 113,
-        "Bruce A Blakeman AND Todd Hood": 88,
+        "Kathy C. Hochul/Adrienne E. Adams": 113,
+        "Bruce A. Blakeman/Todd Hood": 88,
         "Write-in": 0
        }
       },
@@ -367,8 +367,8 @@
        "total": 193,
        "reporting": 2,
        "votes": {
-        "Kathy C Hochul AND Adrienne E Adams": 116,
-        "Bruce A Blakeman AND Todd Hood": 77,
+        "Kathy C. Hochul/Adrienne E. Adams": 116,
+        "Bruce A. Blakeman/Todd Hood": 77,
         "Write-in": 0
        }
       },
@@ -377,8 +377,8 @@
        "total": 889,
        "reporting": 2,
        "votes": {
-        "Bruce A Blakeman AND Todd Hood": 491,
-        "Kathy C Hochul AND Adrienne E Adams": 396,
+        "Bruce A. Blakeman/Todd Hood": 491,
+        "Kathy C. Hochul/Adrienne E. Adams": 396,
         "Write-in": 2
        }
       },
@@ -387,8 +387,8 @@
        "total": 488,
        "reporting": 2,
        "votes": {
-        "Bruce A Blakeman AND Todd Hood": 250,
-        "Kathy C Hochul AND Adrienne E Adams": 238,
+        "Bruce A. Blakeman/Todd Hood": 250,
+        "Kathy C. Hochul/Adrienne E. Adams": 238,
         "Write-in": 0
        }
       },
@@ -397,8 +397,8 @@
        "total": 406,
        "reporting": 2,
        "votes": {
-        "Kathy C Hochul AND Adrienne E Adams": 219,
-        "Bruce A Blakeman AND Todd Hood": 186,
+        "Kathy C. Hochul/Adrienne E. Adams": 219,
+        "Bruce A. Blakeman/Todd Hood": 186,
         "Write-in": 1
        }
       },
@@ -407,8 +407,8 @@
        "total": 265,
        "reporting": 2,
        "votes": {
-        "Kathy C Hochul AND Adrienne E Adams": 133,
-        "Bruce A Blakeman AND Todd Hood": 132,
+        "Kathy C. Hochul/Adrienne E. Adams": 133,
+        "Bruce A. Blakeman/Todd Hood": 132,
         "Write-in": 0
        }
       },
@@ -417,8 +417,8 @@
        "total": 815,
        "reporting": 2,
        "votes": {
-        "Bruce A Blakeman AND Todd Hood": 438,
-        "Kathy C Hochul AND Adrienne E Adams": 377,
+        "Bruce A. Blakeman/Todd Hood": 438,
+        "Kathy C. Hochul/Adrienne E. Adams": 377,
         "Write-in": 0
        }
       },
@@ -427,8 +427,8 @@
        "total": 1116,
        "reporting": 2,
        "votes": {
-        "Kathy C Hochul AND Adrienne E Adams": 575,
-        "Bruce A Blakeman AND Todd Hood": 540,
+        "Kathy C. Hochul/Adrienne E. Adams": 575,
+        "Bruce A. Blakeman/Todd Hood": 540,
         "Write-in": 1
        }
       },
@@ -437,8 +437,8 @@
        "total": 667,
        "reporting": 2,
        "votes": {
-        "Bruce A Blakeman AND Todd Hood": 335,
-        "Kathy C Hochul AND Adrienne E Adams": 331,
+        "Bruce A. Blakeman/Todd Hood": 335,
+        "Kathy C. Hochul/Adrienne E. Adams": 331,
         "Write-in": 1
        }
       },
@@ -447,8 +447,8 @@
        "total": 882,
        "reporting": 2,
        "votes": {
-        "Bruce A Blakeman AND Todd Hood": 516,
-        "Kathy C Hochul AND Adrienne E Adams": 364,
+        "Bruce A. Blakeman/Todd Hood": 516,
+        "Kathy C. Hochul/Adrienne E. Adams": 364,
         "Write-in": 2
        }
       },
@@ -457,8 +457,8 @@
        "total": 103,
        "reporting": 2,
        "votes": {
-        "Bruce A Blakeman AND Todd Hood": 59,
-        "Kathy C Hochul AND Adrienne E Adams": 44,
+        "Bruce A. Blakeman/Todd Hood": 59,
+        "Kathy C. Hochul/Adrienne E. Adams": 44,
         "Write-in": 0
        }
       },
@@ -467,8 +467,8 @@
        "total": 464,
        "reporting": 2,
        "votes": {
-        "Bruce A Blakeman AND Todd Hood": 251,
-        "Kathy C Hochul AND Adrienne E Adams": 213,
+        "Bruce A. Blakeman/Todd Hood": 251,
+        "Kathy C. Hochul/Adrienne E. Adams": 213,
         "Write-in": 0
        }
       },
@@ -477,8 +477,8 @@
        "total": 1215,
        "reporting": 2,
        "votes": {
-        "Bruce A Blakeman AND Todd Hood": 689,
-        "Kathy C Hochul AND Adrienne E Adams": 526,
+        "Bruce A. Blakeman/Todd Hood": 689,
+        "Kathy C. Hochul/Adrienne E. Adams": 526,
         "Write-in": 0
        }
       },
@@ -487,8 +487,8 @@
        "total": 332,
        "reporting": 2,
        "votes": {
-        "Bruce A Blakeman AND Todd Hood": 187,
-        "Kathy C Hochul AND Adrienne E Adams": 145,
+        "Bruce A. Blakeman/Todd Hood": 187,
+        "Kathy C. Hochul/Adrienne E. Adams": 145,
         "Write-in": 0
        }
       },
@@ -497,8 +497,8 @@
        "total": 939,
        "reporting": 2,
        "votes": {
-        "Bruce A Blakeman AND Todd Hood": 579,
-        "Kathy C Hochul AND Adrienne E Adams": 360,
+        "Bruce A. Blakeman/Todd Hood": 579,
+        "Kathy C. Hochul/Adrienne E. Adams": 360,
         "Write-in": 0
        }
       },
@@ -507,8 +507,8 @@
        "total": 1235,
        "reporting": 2,
        "votes": {
-        "Bruce A Blakeman AND Todd Hood": 772,
-        "Kathy C Hochul AND Adrienne E Adams": 461,
+        "Bruce A. Blakeman/Todd Hood": 772,
+        "Kathy C. Hochul/Adrienne E. Adams": 461,
         "Write-in": 2
        }
       },
@@ -517,8 +517,8 @@
        "total": 442,
        "reporting": 2,
        "votes": {
-        "Bruce A Blakeman AND Todd Hood": 232,
-        "Kathy C Hochul AND Adrienne E Adams": 207,
+        "Bruce A. Blakeman/Todd Hood": 232,
+        "Kathy C. Hochul/Adrienne E. Adams": 207,
         "Write-in": 3
        }
       },
@@ -527,8 +527,8 @@
        "total": 671,
        "reporting": 2,
        "votes": {
-        "Kathy C Hochul AND Adrienne E Adams": 350,
-        "Bruce A Blakeman AND Todd Hood": 321,
+        "Kathy C. Hochul/Adrienne E. Adams": 350,
+        "Bruce A. Blakeman/Todd Hood": 321,
         "Write-in": 0
        }
       }
@@ -4249,5 +4249,5 @@
    "registered": 24429
   }
  ],
- "fetchedOn": "2026-11-07"
+ "fetchedOn": "2026-12-15"
 }
