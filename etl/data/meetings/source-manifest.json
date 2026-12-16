@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T10:18:31Z",
+  "generatedAt": "2026-12-16T21:22:48Z",
   "meetings": {
     "2025-01-07": {
       "eventId": 1314,
@@ -1986,8 +1986,21 @@
     "2026-12-15": {
       "eventId": 6458,
       "eventName": "Town Board Meeting",
-      "minutesPending": true,
-      "sourceVersionAt": "2026-12-15T10:18:31Z",
+      "minutes": {
+        "bytes": 461765,
+        "changedAt": "2026-12-16T21:22:48Z",
+        "fileId": 12700,
+        "hasVoteSummary": true,
+        "name": "Minutes",
+        "pages": 14,
+        "revisionCount": 0,
+        "revisions": [],
+        "sha256": "fcb084d53d60ad674037de3863347702176857680aa0c403a3421b8fd1b5224b",
+        "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=12700,plainText=false)",
+        "textPath": "etl/data/meetings/2026-12-15-minutes.txt",
+        "type": "Minutes"
+      },
+      "sourceVersionAt": "2026-12-16T21:22:48Z",
       "startDateTime": "2026-12-15T14:00:00Z",
       "votePacket": {
         "bytes": 77561272,
