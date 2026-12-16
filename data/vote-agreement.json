@@ -1,8 +1,8 @@
 {
  "from": "2025-01-07",
- "to": "2026-12-01",
- "meetings": 51,
- "resolutions": 2101,
+ "to": "2026-12-15",
+ "meetings": 52,
+ "resolutions": 2159,
  "members": [
   {
    "last": "Hubbard",
@@ -20,9 +20,9 @@
    "last": "Kern",
    "name": "Robert Kern",
    "first": "2025-01-07",
-   "last_meeting": "2026-12-01",
+   "last_meeting": "2026-12-15",
    "votes": {
-    "aye": 2058,
+    "aye": 2116,
     "nay": 12,
     "abstain": 2,
     "absent": 1
@@ -32,9 +32,9 @@
    "last": "Merrifield",
    "name": "Denise Merrifield",
    "first": "2025-01-07",
-   "last_meeting": "2026-12-01",
+   "last_meeting": "2026-12-15",
    "votes": {
-    "aye": 2088,
+    "aye": 2146,
     "nay": 9,
     "abstain": 4,
     "absent": 0
@@ -44,9 +44,9 @@
    "last": "Rothwell",
    "name": "Kenneth Rothwell",
    "first": "2025-01-07",
-   "last_meeting": "2026-12-01",
+   "last_meeting": "2026-12-15",
    "votes": {
-    "aye": 2056,
+    "aye": 2114,
     "nay": 4,
     "abstain": 4,
     "absent": 2
@@ -56,9 +56,9 @@
    "last": "Waski",
    "name": "Joann Waski",
    "first": "2025-01-07",
-   "last_meeting": "2026-12-01",
+   "last_meeting": "2026-12-15",
    "votes": {
-    "aye": 2099,
+    "aye": 2157,
     "nay": 2,
     "abstain": 0,
     "absent": 0
@@ -68,12 +68,12 @@
    "last": "Halpin",
    "name": "Jerry Halpin",
    "first": "2026-01-06",
-   "last_meeting": "2026-12-01",
+   "last_meeting": "2026-12-15",
    "votes": {
-    "aye": 1053,
+    "aye": 1056,
     "nay": 5,
     "abstain": 7,
-    "absent": 0
+    "absent": 55
    }
   }
  ],

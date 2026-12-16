@@ -1,11 +1,11 @@
 {
- "generatedAt": "2026-12-16T06:17:54Z",
+ "generatedAt": "2026-12-16T21:33:56Z",
  "generatedAtDisplay": "December 16, 2026",
- "dataVersion": "253343e38c83a260",
+ "dataVersion": "947eac4105736cf1",
  "datasets": {
-  "meetings": 54,
-  "votes": 2273,
-  "latestMeeting": "December 1, 2026",
+  "meetings": 55,
+  "votes": 2331,
+  "latestMeeting": "December 15, 2026",
   "budgetLineItems": 1009,
   "payrollYears": [
    2018,
@@ -17,7 +17,7 @@
    2024,
    2025
   ],
-  "searchEntries": 17631
+  "searchEntries": 17689
  },
  "datasetDetails": {
   "budget": {
@@ -36,18 +36,18 @@
   },
   "meetings": {
    "label": "Town Board minutes and votes",
-   "asOf": "December 1, 2026",
+   "asOf": "December 15, 2026",
    "status": "official",
    "cadence": "Checked weekly as the Town publishes minutes; meetings are not held every week",
-   "records": 2273,
+   "records": 2331,
    "freshness": "current",
-   "freshnessNote": "Source date is 15 days old, inside the expected window.",
+   "freshnessNote": "Source date is 1 days old, inside the expected window.",
    "freshnessPolicy": {
     "mode": "date",
     "currentDays": 28,
     "staleDays": 56
    },
-   "sourceDate": "2026-12-01"
+   "sourceDate": "2026-12-15"
   },
   "payroll": {
    "label": "Actual payroll",
@@ -97,7 +97,7 @@
    "asOf": "December 16, 2026",
    "status": "calculated",
    "cadence": "Regenerated with source datasets",
-   "records": 17631,
+   "records": 17689,
    "freshness": "current",
    "freshnessNote": "Source date is 0 days old, inside the expected window.",
    "freshnessPolicy": {
@@ -107,7 +107,7 @@
    },
    "sourceDate": "2026-12-16",
    "format": "sharded",
-   "bytes": 6006388
+   "bytes": 6019548
   }
  }
 }
