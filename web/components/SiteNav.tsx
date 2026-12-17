@@ -46,7 +46,7 @@ const GROUPS: Group[] = [
   ] },
   { label: 'Elections', links: [
     ['How each member votes', `${base}/board-votes/`], ['Supervisors and Council history', `${base}/town-history/`], ['State of the Town addresses', `${base}/state-of-the-town/`],
-    ['Supervisor’s promises', `${base}/supervisor-promises/`], ['Board election results', `${base}/board-elections/`], ['Election map', `${base}/election-map/`],
+    ['Supervisor’s promises', `${base}/supervisor-promises/`], ['Board election results', `${base}/board-elections/`], ['Running for Town office', `${base}/run-for-office/`], ['Election map', `${base}/election-map/`],
     ['Campaign finance', `${base}/campaign-finance/`], ['Donation map', `${base}/donation-map/`], ['2026 candidates', `${base}/candidate-watch/`], ['Candidates’ proposals, costed', `${base}/candidate-cost-benefit/`],
     ['Officials on social media', `${base}/official-social-media/`], ['Election law case', `${base}/election-law-case/`],
   ] },
