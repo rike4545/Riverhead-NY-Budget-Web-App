@@ -33,7 +33,7 @@ number and see where it came from.
 | See who funds Town campaigns | [Campaign finance](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/campaign-finance/) |
 | Read the original documents | [Source library](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/sources/) |
 
-The site menu lists 95 pages: quick links to property taxes, Board votes and
+The site menu lists 96 pages: quick links to property taxes, Board votes and
 search, and seven menus, **2027 budget**, **Finances**, **Pay and staff**,
 **Spending checks**, **Land use**, **Elections** and **Help**. Every fund also
 has a page of its own. [Every page](#every-page) below says what each covers.
@@ -118,6 +118,7 @@ one on phones, and first under **Pay and staff** on desktop):
 - **School Resource Officers** (`/school-resource-officers`): who pays for them, and every funding route proposed.
 - **Supervisors & Council History** (`/town-history`): who has held each seat since 2004.
 - **Board Elections** (`/board-elections`): the vote counts that elected each current member.
+- **Running for Town Office** (`/run-for-office`): who may run, the seven Town seats on the November 2027 ballot, how many petition signatures each route needs, the 2027 dates worked out from the Election Law, and the steps from petition to Election Day. `scripts/verify-run-for-office.mjs` checks the dates against the statutes' rules and the counts against the election data.
 - **Campaign Finance** (`/campaign-finance`): every current and recent member's committee and both town party committees, from New York State's campaign-finance data. It covers:
   - the unofficial November 3 Supervisor result;
   - a summary table comparing what each committee raised, refunded, borrowed and still owed;
@@ -180,7 +181,7 @@ the numbers are labeled and sourced (`/evidence`).
 
 ## Search
 
-The search covers about 17,400 records: the site's own 94 pages, 848 budget
+The search covers about 17,400 records: the site's own 95 pages, 848 budget
 lines, 1,228 employee pay records, 347 authorized salaries, about 2,180 Town
 Board votes, 19 funds and about 12,650 pages from 133 financial documents.
 The counts grow as the pipeline adds records.
