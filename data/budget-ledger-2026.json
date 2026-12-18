@@ -10,16 +10,16 @@
  },
  "through": "2026-12-15",
  "counts": {
-  "applied": 104,
+  "applied": 108,
   "byMethod": {
-   "resolution table": 103,
+   "resolution table": 107,
    "section G": 1
   },
   "superseded": 1,
   "otherBudgets": 7,
   "needsReview": 7,
-  "notAdopted": 4,
-  "accountsChanged": 210,
+  "notAdopted": 0,
+  "accountsChanged": 213,
   "issues": 0
  },
  "funds": [
@@ -88,10 +88,10 @@
    "operating": true,
    "adoptedAppropriations": 7919250.0,
    "adoptedRevenues": 7919250.0,
-   "appropriationChange": 1237845.51,
-   "revenueChange": 1375574.25,
-   "amendedAppropriations": 9157095.51,
-   "amendedRevenues": 9294824.25
+   "appropriationChange": 1297845.51,
+   "revenueChange": 1435574.25,
+   "amendedAppropriations": 9217095.51,
+   "amendedRevenues": 9354824.25
   },
   {
    "fund": "ES1",
@@ -268,10 +268,10 @@
    "operating": false,
    "adoptedAppropriations": 0.0,
    "adoptedRevenues": 0.0,
-   "appropriationChange": 5784023.6,
-   "revenueChange": 5179345.6,
-   "amendedAppropriations": 5784023.6,
-   "amendedRevenues": 5179345.6
+   "appropriationChange": 6213573.47,
+   "revenueChange": 5608895.47,
+   "amendedAppropriations": 6213573.47,
+   "amendedRevenues": 5608895.47
   },
   {
    "fund": "H01",
@@ -380,10 +380,15 @@
      "number": "2026-765",
      "date": "2026-08-18",
      "delta": 280000.0
+    },
+    {
+     "number": "2026-1073",
+     "date": "2026-12-15",
+     "delta": 60000.0
     }
    ],
-   "netChange": 451000.0,
-   "amended": 851000.0
+   "netChange": 511000.0,
+   "amended": 911000.0
   },
   {
    "code": "A01-1-1620-402-000-00000",
@@ -832,10 +837,15 @@
      "number": "2026-223",
      "date": "2026-03-17",
      "delta": -66000.0
+    },
+    {
+     "number": "2026-1073",
+     "date": "2026-12-15",
+     "delta": -60000.0
     }
    ],
-   "netChange": -66000.0,
-   "amended": 2202352.0
+   "netChange": -126000.0,
+   "amended": 2142352.0
   },
   {
    "code": "A01-9-9030-805-NON-00000",
@@ -1344,10 +1354,15 @@
      "number": "2026-934",
      "date": "2026-10-20",
      "delta": 100000.0
+    },
+    {
+     "number": "2026-1071",
+     "date": "2026-12-15",
+     "delta": 60000.0
     }
    ],
-   "netChange": 170000.0,
-   "amended": 280000.0
+   "netChange": 230000.0,
+   "amended": 340000.0
   },
   {
    "code": "DA1-5-5140-483-000-00000",
@@ -1428,10 +1443,15 @@
      "number": "2026-934",
      "date": "2026-10-20",
      "delta": 100000.0
+    },
+    {
+     "number": "2026-1071",
+     "date": "2026-12-15",
+     "delta": 60000.0
     }
    ],
-   "netChange": 1375574.25,
-   "amended": 1375574.25,
+   "netChange": 1435574.25,
+   "amended": 1435574.25,
    "note": "Not a line in the 2026 adopted budget; starts at $0."
   },
   {
@@ -2407,10 +2427,15 @@
      "number": "2026-686",
      "date": "2026-07-21",
      "delta": 144400.0
+    },
+    {
+     "number": "2026-1067",
+     "date": "2026-12-15",
+     "delta": 401284.65
     }
    ],
-   "netChange": 144400.0,
-   "amended": 144400.0,
+   "netChange": 545684.65,
+   "amended": 545684.65,
    "note": "Outside the operating budget (a capital project or other fund), so only what 2026 resolutions changed is shown, not the whole budget."
   },
   {
@@ -2606,6 +2631,25 @@
    ],
    "netChange": 74489.41,
    "amended": 74489.41,
+   "note": "Outside the operating budget (a capital project or other fund), so only what 2026 resolutions changed is shown, not the whole budget."
+  },
+  {
+   "code": "EW3-2130-000-82626-8",
+   "fund": "EW3",
+   "kind": "revenue",
+   "name": "Developer Fees",
+   "adopted": null,
+   "inAdoptedBudget": false,
+   "operatingFund": false,
+   "changes": [
+    {
+     "number": "2026-1068",
+     "date": "2026-12-15",
+     "delta": 28265.22
+    }
+   ],
+   "netChange": 28265.22,
+   "amended": 28265.22,
    "note": "Outside the operating budget (a capital project or other fund), so only what 2026 resolutions changed is shown, not the whole budget."
   },
   {
@@ -2949,10 +2993,15 @@
      "number": "2026-686",
      "date": "2026-07-21",
      "delta": 74400.0
+    },
+    {
+     "number": "2026-1067",
+     "date": "2026-12-15",
+     "delta": 355925.0
     }
    ],
-   "netChange": 74400.0,
-   "amended": 74400.0,
+   "netChange": 430325.0,
+   "amended": 430325.0,
    "note": "Outside the operating budget (a capital project or other fund), so only what 2026 resolutions changed is shown, not the whole budget."
   },
   {
@@ -3091,6 +3140,25 @@
    ],
    "netChange": 74489.41,
    "amended": 74489.41,
+   "note": "Outside the operating budget (a capital project or other fund), so only what 2026 resolutions changed is shown, not the whole budget."
+  },
+  {
+   "code": "EW3-8-8320-250-000-82626",
+   "fund": "EW3",
+   "kind": "appropriation",
+   "name": "Water Main/Service Installation",
+   "adopted": null,
+   "inAdoptedBudget": false,
+   "operatingFund": false,
+   "changes": [
+    {
+     "number": "2026-1068",
+     "date": "2026-12-15",
+     "delta": 28265.22
+    }
+   ],
+   "netChange": 28265.22,
+   "amended": 28265.22,
    "note": "Outside the operating budget (a capital project or other fund), so only what 2026 resolutions changed is shown, not the whole budget."
   },
   {
@@ -3249,10 +3317,15 @@
      "number": "2026-686",
      "date": "2026-07-21",
      "delta": 70000.0
+    },
+    {
+     "number": "2026-1067",
+     "date": "2026-12-15",
+     "delta": 3000.0
     }
    ],
-   "netChange": 70000.0,
-   "amended": 70000.0,
+   "netChange": 73000.0,
+   "amended": 73000.0,
    "note": "Outside the operating budget (a capital project or other fund), so only what 2026 resolutions changed is shown, not the whole budget."
   },
   {
@@ -3410,6 +3483,25 @@
    ],
    "netChange": 350000.0,
    "amended": 350000.0,
+   "note": "Outside the operating budget (a capital project or other fund), so only what 2026 resolutions changed is shown, not the whole budget."
+  },
+  {
+   "code": "EW3-8-8320-484-000-82517",
+   "fund": "EW3",
+   "kind": "appropriation",
+   "name": "Water - Contingencies",
+   "adopted": null,
+   "inAdoptedBudget": false,
+   "operatingFund": false,
+   "changes": [
+    {
+     "number": "2026-1067",
+     "date": "2026-12-15",
+     "delta": 42359.65
+    }
+   ],
+   "netChange": 42359.65,
+   "amended": 42359.65,
    "note": "Outside the operating budget (a capital project or other fund), so only what 2026 resolutions changed is shown, not the whole budget."
   },
   {
@@ -9059,6 +9151,167 @@
    "notes": [
     "It amends resolution 25-254: check that the two are not counted twice."
    ]
+  },
+  {
+   "number": "2026-1067",
+   "date": "2026-12-15",
+   "title": "Water District Capital Project 82517 Summerwind Farm Subdivision Budget Adjustment",
+   "category": "capital",
+   "method": "resolution table",
+   "lines": [
+    {
+     "code": "EW3-2130-000-82517-8",
+     "name": "Developer Fees",
+     "kind": "revenue",
+     "side": "from",
+     "changes": "revenue",
+     "delta": 401284.65,
+     "source": "fees"
+    },
+    {
+     "code": "EW3-8-8320-250-000-82517",
+     "name": "Water - Infrastructure",
+     "kind": "appropriation",
+     "side": "to",
+     "changes": "appropriation",
+     "delta": 355925.0
+    },
+    {
+     "code": "EW3-8-8320-435-000-82517",
+     "name": "Water - Prof Svcs - Engineering",
+     "kind": "appropriation",
+     "side": "to",
+     "changes": "appropriation",
+     "delta": 3000.0
+    },
+    {
+     "code": "EW3-8-8320-484-000-82517",
+     "name": "Water - Contingencies",
+     "kind": "appropriation",
+     "side": "to",
+     "changes": "appropriation",
+     "delta": 42359.65
+    }
+   ],
+   "impact": {
+    "spendingAdded": 401284.65,
+    "movedFromOtherLines": 0,
+    "newMoney": {
+     "fees": 401284.65
+    },
+    "revenueReduced": 0,
+    "funds": [
+     "EW3"
+    ]
+   }
+  },
+  {
+   "number": "2026-1068",
+   "date": "2026-12-15",
+   "title": "Water District Capital Project #82626 Maple Tree BBQ 812 & 820 W Main St. Water Service Installation Budget Adoption",
+   "category": "capital",
+   "method": "resolution table",
+   "lines": [
+    {
+     "code": "EW3-2130-000-82626-8",
+     "name": "Developer Fees",
+     "kind": "revenue",
+     "side": "from",
+     "changes": "revenue",
+     "delta": 28265.22,
+     "source": "fees"
+    },
+    {
+     "code": "EW3-8-8320-250-000-82626",
+     "name": "Water Main/Service Installation",
+     "kind": "appropriation",
+     "side": "to",
+     "changes": "appropriation",
+     "delta": 28265.22
+    }
+   ],
+   "impact": {
+    "spendingAdded": 28265.22,
+    "movedFromOtherLines": 0,
+    "newMoney": {
+     "fees": 28265.22
+    },
+    "revenueReduced": 0,
+    "funds": [
+     "EW3"
+    ]
+   }
+  },
+  {
+   "number": "2026-1071",
+   "date": "2026-12-15",
+   "title": "Ratifies Highway Department Budget Transfer for Drainage Repairs At Intersection Of North Wading River Road & North Country Road",
+   "category": "capital",
+   "method": "resolution table",
+   "lines": [
+    {
+     "code": "DA1-9999-000-00000-0",
+     "name": "Appropriated Fund Balance",
+     "kind": "revenue",
+     "side": "from",
+     "changes": "revenue",
+     "delta": 60000.0,
+     "source": "savings"
+    },
+    {
+     "code": "DA1-5-5140-408-000-00000",
+     "name": "Misc –R&M – Drainage",
+     "kind": "appropriation",
+     "side": "to",
+     "changes": "appropriation",
+     "delta": 60000.0
+    }
+   ],
+   "impact": {
+    "spendingAdded": 60000.0,
+    "movedFromOtherLines": 0,
+    "newMoney": {
+     "savings": 60000.0
+    },
+    "revenueReduced": 0,
+    "funds": [
+     "DA1"
+    ]
+   }
+  },
+  {
+   "number": "2026-1073",
+   "date": "2026-12-15",
+   "title": "Ratifies Budget Transfer for 2026 Legal Fees",
+   "category": "capital",
+   "method": "resolution table",
+   "lines": [
+    {
+     "code": "A01-9-9010-801-NON-00000",
+     "name": "Ret-NYS Retirement Non-Uni Pers",
+     "kind": "appropriation",
+     "side": "from",
+     "changes": "appropriation",
+     "delta": -60000.0
+    },
+    {
+     "code": "A01-1-1420-433-000-00000",
+     "name": "Atty-Prof Svc-Legal",
+     "kind": "appropriation",
+     "side": "to",
+     "changes": "appropriation",
+     "delta": 60000.0
+    }
+   ],
+   "impact": {
+    "spendingAdded": 60000.0,
+    "movedFromOtherLines": 60000.0,
+    "newMoney": {},
+    "revenueReduced": 0,
+    "funds": [
+     "A01"
+    ]
+   }
   }
  ],
  "superseded": [
@@ -9643,35 +9896,6 @@
    ]
   }
  ],
- "notAdopted": [
-  {
-   "number": "2026-1067",
-   "date": "2026-12-15",
-   "title": "Water District Capital Project 82517 Summerwind Farm Subdivision Budget Adjustment",
-   "category": "capital",
-   "vote": "not recorded"
-  },
-  {
-   "number": "2026-1068",
-   "date": "2026-12-15",
-   "title": "Water District Capital Project #82626 Maple Tree BBQ 812 & 820 W Main St. Water Service Installation Budget Adoption",
-   "category": "capital",
-   "vote": "not recorded"
-  },
-  {
-   "number": "2026-1071",
-   "date": "2026-12-15",
-   "title": "Ratifies Highway Department Budget Transfer for Drainage Repairs At Intersection Of North Wading River Road & North Country Road",
-   "category": "capital",
-   "vote": "not recorded"
-  },
-  {
-   "number": "2026-1073",
-   "date": "2026-12-15",
-   "title": "Ratifies Budget Transfer for 2026 Legal Fees",
-   "category": "capital",
-   "vote": "not recorded"
-  }
- ],
+ "notAdopted": [],
  "issues": []
 }

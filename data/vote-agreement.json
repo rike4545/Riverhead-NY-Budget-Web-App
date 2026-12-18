@@ -2,7 +2,7 @@
  "from": "2025-01-07",
  "to": "2026-12-15",
  "meetings": 52,
- "resolutions": 2159,
+ "resolutions": 2160,
  "members": [
   {
    "last": "Hubbard",
@@ -10,7 +10,7 @@
    "first": "2025-01-07",
    "last_meeting": "2025-12-30",
    "votes": {
-    "aye": 1001,
+    "aye": 1002,
     "nay": 1,
     "abstain": 2,
     "absent": 32
@@ -22,8 +22,8 @@
    "first": "2025-01-07",
    "last_meeting": "2026-12-15",
    "votes": {
-    "aye": 2116,
-    "nay": 12,
+    "aye": 2117,
+    "nay": 14,
     "abstain": 2,
     "absent": 1
    }
@@ -34,7 +34,7 @@
    "first": "2025-01-07",
    "last_meeting": "2026-12-15",
    "votes": {
-    "aye": 2146,
+    "aye": 2147,
     "nay": 9,
     "abstain": 4,
     "absent": 0
@@ -46,7 +46,7 @@
    "first": "2025-01-07",
    "last_meeting": "2026-12-15",
    "votes": {
-    "aye": 2114,
+    "aye": 2115,
     "nay": 4,
     "abstain": 4,
     "absent": 2
@@ -58,7 +58,7 @@
    "first": "2025-01-07",
    "last_meeting": "2026-12-15",
    "votes": {
-    "aye": 2157,
+    "aye": 2158,
     "nay": 2,
     "abstain": 0,
     "absent": 0
@@ -70,10 +70,10 @@
    "first": "2026-01-06",
    "last_meeting": "2026-12-15",
    "votes": {
-    "aye": 1056,
-    "nay": 5,
+    "aye": 1052,
+    "nay": 6,
     "abstain": 7,
-    "absent": 55
+    "absent": 58
    }
   }
  ],
@@ -81,86 +81,86 @@
   {
    "a": "Halpin",
    "b": "Kern",
-   "both": 21,
-   "same": 8
+   "both": 22,
+   "same": 7
   },
   {
    "a": "Halpin",
    "b": "Merrifield",
-   "both": 21,
+   "both": 22,
    "same": 7
   },
   {
    "a": "Halpin",
    "b": "Rothwell",
-   "both": 21,
+   "both": 22,
    "same": 5
   },
   {
    "a": "Halpin",
    "b": "Waski",
-   "both": 21,
+   "both": 22,
    "same": 9
   },
   {
    "a": "Hubbard",
    "b": "Kern",
-   "both": 18,
+   "both": 20,
    "same": 11
   },
   {
    "a": "Hubbard",
    "b": "Merrifield",
-   "both": 18,
-   "same": 7
+   "both": 20,
+   "same": 9
   },
   {
    "a": "Hubbard",
    "b": "Rothwell",
-   "both": 18,
-   "same": 13
+   "both": 19,
+   "same": 14
   },
   {
    "a": "Hubbard",
    "b": "Waski",
-   "both": 18,
-   "same": 15
+   "both": 20,
+   "same": 17
   },
   {
    "a": "Kern",
    "b": "Merrifield",
-   "both": 41,
-   "same": 16
+   "both": 44,
+   "same": 17
   },
   {
    "a": "Kern",
    "b": "Rothwell",
-   "both": 41,
-   "same": 25
+   "both": 43,
+   "same": 26
   },
   {
    "a": "Kern",
    "b": "Waski",
-   "both": 41,
-   "same": 27
-  },
-  {
-   "a": "Merrifield",
-   "b": "Rothwell",
-   "both": 41,
-   "same": 22
-  },
-  {
-   "a": "Merrifield",
-   "b": "Waski",
-   "both": 41,
+   "both": 44,
    "same": 28
+  },
+  {
+   "a": "Merrifield",
+   "b": "Rothwell",
+   "both": 43,
+   "same": 24
+  },
+  {
+   "a": "Merrifield",
+   "b": "Waski",
+   "both": 44,
+   "same": 31
   },
   {
    "a": "Rothwell",
    "b": "Waski",
-   "both": 41,
-   "same": 35
+   "both": 43,
+   "same": 37
   }
  ],
  "contested": [
@@ -417,6 +417,20 @@
    }
   },
   {
+   "date": "2025-09-29",
+   "number": "2025-806",
+   "title": "Schedules a Public Hearing by the Town of Riverhead, as Legislative Body for the Town of Riverhead and Governing Body of the Community Development Agency to Consider the Designation of The Jazz Loft, Inc., as a Qualified and Eligible Sponsor for the Purchase and Redevelopment of Town-Owned Property Described as SCTM# 0600-128.00-6.00-080.00 Located at 18 Peconic Avenue, Riverhead, New York 11901",
+   "result": "ADOPTED [4 - 1]",
+   "adopted": true,
+   "votes": {
+    "Hubbard": "aye",
+    "Rothwell": "aye",
+    "Merrifield": "aye",
+    "Waski": "aye",
+    "Kern": "nay"
+   }
+  },
+  {
    "date": "2025-11-18",
    "number": "2025-939",
    "title": "A Resolution of the Town Board of the Town of Riverhead, Designating The Jazz Loft Inc., as a Qualified and Eligible Sponsor for the Purchase and Redevelopment of Town-Owned Property known as the Vail-Leavitt Music Hall and Described as SCTM# 0600-128.00-6.00-080.00 Located at 18 Peconic Avenue, Riverhead, New York 11901",
@@ -439,6 +453,19 @@
    "votes": {
     "Hubbard": "aye",
     "Rothwell": "aye",
+    "Kern": "nay",
+    "Merrifield": "aye",
+    "Waski": "aye"
+   }
+  },
+  {
+   "date": "2025-12-30",
+   "number": "2025-1036",
+   "title": "Approves Transfer of Funds for the Suffolk County Fiscal Year 2024 & 2025 Community Development Block Grant Funds",
+   "result": "ADOPTED [3 - 1]",
+   "adopted": true,
+   "votes": {
+    "Hubbard": "aye",
     "Kern": "nay",
     "Merrifield": "aye",
     "Waski": "aye"
@@ -490,6 +517,20 @@
    "date": "2026-02-03",
    "number": "2026-149",
    "title": "Authorizes Attendance at the 2026 Annual Meeting & Training School Held by the Associations of Towns (February 15-18, 2026)",
+   "result": "ADOPTED [4 - 0]",
+   "adopted": true,
+   "votes": {
+    "Halpin": "abstain",
+    "Rothwell": "aye",
+    "Kern": "aye",
+    "Merrifield": "aye",
+    "Waski": "aye"
+   }
+  },
+  {
+   "date": "2026-03-17",
+   "number": "2026-257",
+   "title": "Zenith Building Addition Site Plan Preliminary Approval 301 E. Main Street & 12 McDermott Ave, Riverhead, NY SCTM Nos. 600-129-4-1 & 600-129-4-5.2",
    "result": "ADOPTED [4 - 0]",
    "adopted": true,
    "votes": {
@@ -577,7 +618,7 @@
    "result": "[3 - 1]",
    "adopted": true,
    "votes": {
-    "Halpin": "abstain",
+    "Halpin": "nay",
     "Rothwell": "aye",
     "Kern": "abstain",
     "Merrifield": "aye",

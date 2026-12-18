@@ -1,7 +1,7 @@
 {
- "generatedAt": "2026-12-18T18:02:34Z",
+ "generatedAt": "2026-12-18T23:12:32Z",
  "generatedAtDisplay": "December 18, 2026",
- "dataVersion": "66d1ef7a99e5971d",
+ "dataVersion": "7176c7cb45cff3d7",
  "datasets": {
   "meetings": 55,
   "votes": 2331,
@@ -107,7 +107,7 @@
    },
    "sourceDate": "2026-12-18",
    "format": "sharded",
-   "bytes": 6019548
+   "bytes": 6019658
   }
  }
 }
