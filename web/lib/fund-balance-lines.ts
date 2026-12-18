@@ -13,6 +13,13 @@
 // $150,000, its table $280,000. etl/parse_fiscal_impact.py reads those rows
 // (tableFundBalance) and applies the same rule (adopted_draws).
 //
+// The table can also draw on a fund section G does not name at all. The ETL
+// reads which side of the table each 9999 row is on (table_row_reads), and a
+// row moved out of the balance into spending lines is a draw ("draw"): 2026-767
+// buys a $650,000 sewer truck from the ES7 fund while its section G is blank.
+// A row given back to the balance ("return") or moved to another revenue line
+// ("swap") is not a draw, in any fund.
+//
 // No imports, so scripts/verify-fund-balance-lines.mjs can load this file
 // directly and test it on cases the published data does not contain yet.
 
@@ -30,13 +37,26 @@ export type FundBalanceFunding = {
   fundBalanceClasses?: (string | null)[]
 } | null | undefined
 
+/** What a 9999 row of the adopted table does, read from the table's own sides. */
+export type TableReads = 'draw' | 'return' | 'swap' | null
+
 /**
  * A 9999 row of the budget table the resolution orders (tableFundBalance).
- * The table's columns do not survive text extraction, so a row does not say
- * whether it is FROM or TO. It counts only in a fund whose section G names a
- * fund-balance source, which settles the direction.
+ * `reads` is what the row does (null where the table could not be read): in a
+ * fund section G names, the row counts unless it is a return or a swap; in a
+ * fund section G does not name, only a draw counts.
  */
-export type TableLine = { code: string; fund: string; amount: number; row: string }
+export type TableLine = {
+  code: string
+  fund: string
+  amount: number
+  row: string
+  reads?: TableReads
+  /** The fund's name, as section G's draws name it. */
+  fundName?: string
+  /** The GASB 54 tier the row's label names; null where none. */
+  tier?: string | null
+}
 
 export type FundBalanceLine = Account & { fundName: string; tier: string | null }
 
@@ -63,19 +83,27 @@ export type FundDraw = {
   unpricedLines: number
   /** The tier each of this fund's lines names. */
   tiers: (string | null)[]
+  /** Whether section G names this fund as a fund-balance source; false for a draw only the adopted table records. */
+  named: boolean
 }
 
 const cents = (n: number) => Math.round(n * 100) / 100
 
-/** One entry per fund the statement draws on, each with only its own lines. */
+/** True for a table row that counts in a fund section G names: anything but a return or a swap. */
+const countsInNamedFund = (t: TableLine) => t.reads == null || t.reads === 'draw'
+
+/**
+ * One entry per fund the resolution draws on, each with only its own lines:
+ * the funds section G names, then any fund only the adopted table draws on.
+ */
 export function drawsByFund(funding: FundBalanceFunding, table: TableLine[] | null | undefined = []): FundDraw[] {
   const lines = fundBalanceLines(funding)
   const funds = Array.from(new Set(lines.map((l) => l.fundName)))
-  return funds.map((fund) => {
+  const named: FundDraw[] = funds.map((fund) => {
     const own = lines.filter((l) => l.fundName === fund)
     const priced = own.filter((l) => l.amount != null)
     const codes = new Set(own.map((l) => l.fund))
-    const voted = (table ?? []).filter((t) => codes.has(t.fund))
+    const voted = (table ?? []).filter((t) => codes.has(t.fund) && countsInNamedFund(t))
     const statement = priced.length ? cents(priced.reduce((s, l) => s + (l.amount as number), 0)) : null
     const tableSum = voted.length ? cents(voted.reduce((s, t) => s + t.amount, 0)) : null
     return {
@@ -86,9 +114,22 @@ export function drawsByFund(funding: FundBalanceFunding, table: TableLine[] | nu
       rows: voted.map((t) => t.row),
       unpricedLines: tableSum === null ? own.length - priced.length : 0,
       tiers: own.map((l) => l.tier),
+      named: true,
     }
   })
+  const namedCodes = new Set(lines.map((l) => l.fund))
+  const tableOnly = (table ?? []).filter((t) => t.reads === 'draw' && !namedCodes.has(t.fund))
+  const unnamed = Array.from(new Set(tableOnly.map((t) => t.fundName ?? t.fund))).map((fund): FundDraw => {
+    const own = tableOnly.filter((t) => (t.fundName ?? t.fund) === fund)
+    const sum = cents(own.reduce((s, t) => s + t.amount, 0))
+    return { fund, amount: sum, statement: null, table: sum, rows: own.map((t) => t.row), unpricedLines: 0, tiers: own.map((t) => t.tier ?? null), named: false }
+  })
+  return [...named, ...unnamed]
 }
+
+/** True when the resolution draws on any fund's balance: section G says so, or the adopted table moves a 9999 row into spending. */
+export const drawsFundBalance = (r: { funding?: { drawsFundBalance?: boolean } | null; tableFundBalance?: TableLine[] | null }) =>
+  r.funding?.drawsFundBalance === true || (r.tableFundBalance ?? []).some((t) => t.reads === 'draw')
 
 /** True when the adopted table puts a different figure on this fund's draw than section G. */
 export const tableCorrects = (d: FundDraw) => d.table !== null && d.table !== d.statement

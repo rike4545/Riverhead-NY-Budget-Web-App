@@ -23,6 +23,7 @@ from unittest import mock
 import parse_fiscal_impact
 from parse_fiscal_impact import (
     adopted_draws,
+    budget_tables,
     build_meeting,
     classify,
     closeout_read,
@@ -39,6 +40,7 @@ from parse_fiscal_impact import (
     stated_cost,
     statement_below_table,
     table_fund_balance,
+    table_row_reads,
 )
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -294,6 +296,42 @@ H. Typed Name & Title of Preparer
 """
 
 
+# 2026-767 as the packet prints it, shortened: the table moves $650,000 out of
+# the ES7 fund's balance into three sewer districts' equipment lines, while the
+# statement answers "No" and leaves section G blank.
+VACTOR_PACKET = """TB Resolution 2026-767
+AUTHORIZES BUDGET TRANSFER FOR SEWER DISTRICT VACTOR TRUCK
+WHEREAS, the Riverhead Sewer District Superintendent is seeking to purchase a 2026 or newer VACTOR truck. Now, therefore be it
+RESOLVED, that the Supervisor is hereby authorized to establish the following budget adjustments:
+                                FROM             TO
+ES7-9999-000-00000-0 Appropriated Fund Balance $650,000.00
+ES1-8-8130-240-000-00000 Equipment $216,667.00
+ES3-8-8130-240-000-00000 Equipment $216,667.00
+ES5-8-8189-240-000-00000 Equipment $216,666.00;
+And be it further,
+RESOLVED, that the Town Clerk is hereby authorized to forward a copy of this resolution
+THE VOTE
+RESULT: Adopted
+FISCAL IMPACT STATEMENT
+B.     Title of Proposed Legislation: Authorizes Budget Transfer For Sewer District VACTOR Truck
+C.     Purpose of Proposed Legislation: Authorizes Budget Transfer For Sewer District VACTOR Truck
+D.     Will the Proposed Legislation have a Fiscal Impact: No
+ (a)
+Detail/Initials:
+G.     Proposed Source of Funding:
+Appropriation Account to be Charged:
+Grant or other Revenue Source:
+Appropriation Transfer (list account(s) and amount):
+H. Typed Name & Title of Preparer
+"""
+
+
+def reads_of(body: str) -> list[tuple[str, float, str | None]]:
+    """Each 9999 row of a resolution's tables with what it reads as."""
+    rows = table_row_reads(table_fund_balance(body), budget_tables(body))
+    return [(r["fund"], r["amount"], r["reads"]) for r in rows]
+
+
 def g_lines(*lines: tuple[str, float | None], funds: list[str]) -> dict:
     """A section G naming these 9999 lines, drawn on the named funds."""
     return {"accounts": [{"code": c, "kind": "revenue", "fund": c.split("-")[0], "amount": a} for c, a in lines],
@@ -340,7 +378,7 @@ class AdoptedTable(unittest.TestCase):
         self.assertEqual(adopted_draws(g_lines(("A01-9999-000-00000-0", 150000.0), funds=["General Fund"]),
                                        t_rows(("A01-9999-000-00000-0", 280000.0))),
                          [{"fund": "General Fund", "statement": 150000.0, "table": 280000.0, "amount": 280000.0,
-                           "rows": ["A01-9999-000-00000-0 Appropriated Fund Balance $280,000.00"]}])
+                           "rows": ["A01-9999-000-00000-0 Appropriated Fund Balance $280,000.00"], "named": True}])
         # A table row in a fund section G does not draw on is not counted, and a
         # fund the table does not name keeps section G's figure.
         two = adopted_draws(g_lines(("A01-9999-000-00000-0", 100.0), ("DA1-9999-000-00000-0", 50.0),
@@ -348,7 +386,7 @@ class AdoptedTable(unittest.TestCase):
                             t_rows(("A01-9999-000-00000-0", 120.0), ("ES7-9999-000-00000-0", 650000.0)))
         self.assertEqual([(d["fund"], d["statement"], d["table"], d["amount"]) for d in two],
                          [("General Fund", 100.0, 120.0, 120.0), ("Highway Fund", 50.0, None, 50.0)])
-        # No section G draw, nothing counted, whatever the table names.
+        # No section G draw and no row the table reads as one: nothing counted.
         self.assertEqual(adopted_draws({}, t_rows(("A01-9999-000-00000-0", 17972.55))), [])
         # Section G names the account without a figure; the table prices it.
         self.assertEqual(adopted_draws(g_lines(("CM5-9999-000-00000-8", None), funds=["Community Preservation — capital"]),
@@ -404,6 +442,76 @@ class AdoptedTable(unittest.TestCase):
         self.assertTrue(r["realistic"]["reason"].startswith("Section G charges $150,000 to Appropriated Fund Balance in the General Fund."))
 
 
+class TableSides(unittest.TestCase):
+    """What each 9999 row of an adopted table does, read from the table itself
+    (table_row_reads), and how a draw section G does not name is counted."""
+
+    def test_a_row_into_spending_lines_is_a_draw(self):
+        # 2026-284: the Town printed the sides itself.
+        self.assertEqual(reads_of(
+            "RESOLVED that the Supervisor be authorized to establish the following budget adjustments;\n"
+            "From \nDA1-9999-000-00000-0 - Appropriated Fund Balance    $ 399,625.00 \n \nTo \n"
+            "  DA1-5-5130-240-000-00000 – Machinery-Equipment   $ 399,625.00;"),
+            [("DA1", 399625.0, "draw")])
+        # 2026-767: one FROM row balancing three TO rows in other funds.
+        self.assertEqual(reads_of(VACTOR_PACKET.split("THE VOTE")[0]), [("ES7", 650000.0, "draw")])
+
+    def test_a_row_into_a_revenue_line_is_a_swap(self):
+        # 2026-471: the cleanup's cost moves from fund balance to the property-tax
+        # line that recovers it from the owner. Nothing new is spent.
+        self.assertEqual(reads_of(
+            "RESOLVED, that the Supervisor be authorized to establish the following budget adjustments;\n"
+            " FROM TO\nA01-9999-000-00000-0 Appropriated Fund Balance $7,677.64\n"
+            "A01-1001-002-00000-A Property Taxes-Chap 217/251 $7,677.64\nAnd be it further"),
+            [("A01", 7677.64, "swap")])
+
+    def test_a_row_on_the_to_side_is_a_return(self):
+        # 2026-569: a closed project gives Community Benefit Funds back.
+        self.assertEqual(reads_of(
+            "RESOLVED, that the Supervisor be authorized to establish the following budget adjustments;\n"
+            " FROM TO\nH01-5-5110-250-CBF-52311 General Repairs - Infrastructure $17,972.55\n"
+            "A01-9999-000-00000-0 Assigned Unappropriated Fund Balance – CBF - Nextera Easement $17,972.55\nAnd be it further"),
+            [("A01", 17972.55, "return")])
+
+    def test_a_table_that_does_not_balance_is_not_read(self):
+        self.assertEqual(reads_of(
+            "RESOLVED, that the Supervisor be authorized to establish the following budget adjustments;\n"
+            " FROM TO\nA01-9999-000-00000-0 Appropriated Fund Balance $5,000\n"
+            "A01-1-1420-433-000-00000 Atty-Prof Svc-Legal $7,000\nAnd be it further"),
+            [("A01", 5000.0, None)])
+
+    def test_only_a_draw_counts_where_section_g_names_no_fund_balance(self):
+        def rows(*r):
+            return [{**t, "reads": reads, "fundName": name}
+                    for t, (reads, name) in zip(t_rows(*[(c, a) for c, a, _, _ in r]), [(x, y) for _, _, x, y in r])]
+        got = adopted_draws({}, rows(("DA1-9999-000-00000-0", 399625.0, "draw", "Highway Fund"),
+                                     ("A01-9999-000-00000-0", 7677.64, "swap", "General Fund"),
+                                     ("A01-9999-000-00000-0", 17972.55, "return", "General Fund")))
+        self.assertEqual([(d["fund"], d["statement"], d["table"], d["amount"], d["named"]) for d in got],
+                         [("Highway Fund", None, 399625.0, 399625.0, False)])
+        # In a fund section G names, a row the table reads as a return is not
+        # counted against it; a row it could not read is, as before.
+        named = adopted_draws(g_lines(("A01-9999-000-00000-0", 100.0), funds=["General Fund"]),
+                              rows(("A01-9999-000-00000-0", 100.0, None, "General Fund"),
+                                   ("A01-9999-000-00000-0", 40.0, "return", "General Fund"),
+                                   ("ES7-9999-000-00000-0", 650000.0, "draw", "Sewer Denitrification Reserve (ES7)")))
+        self.assertEqual([(d["fund"], d["table"], d["named"]) for d in named],
+                         [("General Fund", 100.0, True), ("Sewer Denitrification Reserve (ES7)", 650000.0, False)])
+
+    def test_the_vactor_truck_is_counted_from_the_table(self):
+        meeting = build_meeting("2099-01-01", VACTOR_PACKET)
+        r = meeting["resolutions"][0]
+        self.assertEqual((r["number"], r["townFiscalImpact"], r["funding"]["drawsFundBalance"]), ("2026-767", "No", False))
+        self.assertEqual([(t["reads"], t["fundName"]) for t in r["tableFundBalance"]],
+                         [("draw", "Sewer Denitrification Reserve (ES7)")])
+        self.assertEqual(r["amount"], 650000.0)
+        self.assertEqual((r["realistic"]["flag"], r["realistic"]["evidence"]), ("reserve-draw", "adopted-table"))
+        self.assertTrue(r["realistic"]["reason"].startswith(
+            "The budget table the Board adopted moves $650,000 out of Appropriated Fund Balance in the "
+            "Sewer Denitrification Reserve (ES7) and into spending lines"))
+        self.assertEqual((meeting["summary"]["fundBalanceDraws"], meeting["summary"]["fundBalanceDrawTotal"]), (1, 650000.0))
+
+
 class Summaries(unittest.TestCase):
     def test_a_hand_curated_meeting_keeps_its_amounts_and_counts_the_parse(self):
         # 2026-07-07: the hand file's totals were computed from hand amounts,
@@ -446,6 +554,18 @@ class Summaries(unittest.TestCase):
               {"number": "2026-4", "title": "D", "amount": 205000.0, "townFiscalImpact": "No", "realistic": neutral}]
         self.assertEqual(largest_understated_marked_no(rs), [900.0, "2026-2", "B"])
         self.assertIsNone(largest_understated_marked_no(rs[2:]))
+        # A "No" whose fund-balance draw this read corrects is the clearer
+        # example still (2026-767: $650,000 from a sewer reserve, answered "No").
+        draw = {"flag": "reserve-draw"}
+        vactor = {"number": "2026-767", "title": "Vactor", "amount": 650000.0, "townFiscalImpact": "No", "realistic": draw}
+        self.assertEqual(largest_understated_marked_no(rs + [vactor]), [650000.0, "2026-767", "Vactor"])
+        yes = {**vactor, "townFiscalImpact": "Yes"}
+        self.assertEqual(largest_understated_marked_no(rs + [yes]), [900.0, "2026-2", "B"])
+
+    def test_a_no_that_draws_fund_balance_is_counted_with_the_corrected_nos(self):
+        r = lambda answer, flag: {"townFiscalImpact": answer, "realistic": {"flag": flag}}
+        s = count_summary([r("No", "understated"), r("No", "reserve-draw"), r("Yes", "reserve-draw"), r("No", "neutral")])
+        self.assertEqual((s["markedNo"], s["understated"], s["understatedMarkedNo"]), (3, 3, 2))
 
 
 class Index(unittest.TestCase):
@@ -535,13 +655,17 @@ class Datasets(unittest.TestCase):
         self.assertEqual((interim["drawsFundBalance"], interim["fundBalanceDraw"]), (True, 1874218.0))
 
     def test_every_draw_against_the_adopted_table(self):
-        corrected, table_only = {}, set()
+        corrected, table_only, unnamed, reads = {}, set(), {}, {}
         for path in sorted(MEETINGS.glob("2026-*-fiscal.json")):
             for r in json.loads(path.read_text())["resolutions"]:
                 draws = adopted_draws(r.get("funding"), r.get("tableFundBalance"))
                 for d in draws:
-                    if d["table"] is not None and d["table"] != d["statement"]:
+                    if not d["named"]:
+                        unnamed[r["number"]] = d["table"]
+                    elif d["table"] is not None and d["table"] != d["statement"]:
                         corrected[r["number"]] = (d["statement"], d["table"])
+                if r.get("tableFundBalance"):
+                    reads[r["number"]] = [t["reads"] for t in r["tableFundBalance"]]
                 drawn = {a["fund"] for a in (r.get("funding") or {}).get("accounts") or []
                          if a.get("kind") == "revenue" and a["code"].split("-")[1:2] == ["9999"]}
                 if any(t["fund"] not in drawn for t in r.get("tableFundBalance") or []):
@@ -549,10 +673,15 @@ class Datasets(unittest.TestCase):
         # A new disagreement between a statement and the vote is counted at the
         # table automatically, so read the packet before adding it here.
         self.assertEqual(corrected, {"2026-765": (150000.0, 280000.0)})
-        # Rows section G does not confirm as draws, kept but not counted
-        # (docs/agent-backlog.md): Highway truck purchases, the ES7 Vactor
-        # truck, a Chapter 251 cleanup and two closeouts returning Community
-        # Benefit Funds. Later meetings may add more.
+        # Draws section G does not name, counted from the table: three Highway
+        # truck purchases and the ES7 Vactor truck. Read each new one against
+        # its packet before adding it here.
+        self.assertEqual(unnamed, {"2026-284": 399625.0, "2026-285": 256395.0, "2026-286": 248270.0, "2026-767": 650000.0})
+        # Rows the table reads as something other than a draw, kept, not
+        # counted: a Chapter 251 cleanup whose cost moves to the property-tax
+        # line, and two closeouts returning Community Benefit Funds.
+        self.assertEqual({k: v for k, v in reads.items() if k in ("2026-471", "2026-569", "2026-577")},
+                         {"2026-471": ["swap"], "2026-569": ["return"], "2026-577": ["return"]})
         self.assertLessEqual({"2026-284", "2026-285", "2026-286", "2026-471", "2026-569", "2026-577", "2026-767"}, table_only)
 
     def test_june_16_closeouts_commit_nothing_new(self):

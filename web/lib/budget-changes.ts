@@ -23,6 +23,7 @@ import meta from '../public/data/meta.json'
 import budgetStages from '../public/data/history/budget-stages.json'
 import { documentedDraws, otherFundDraws, otherTierGeneralFundDraws } from './fund-balance-draws'
 import { COMMITMENT_YEAR } from './fiscal-commitments-2027'
+import { drawsFundBalance, type TableLine } from './fund-balance-lines'
 import {
   NEW_MONEY, SOURCE_LABELS, budgetChangeReason, readTable,
   type ChangeAccount, type Line, type Reason, type Source,
@@ -39,6 +40,7 @@ type FiscalRes = {
   amount: number | null
   vote?: { adopted?: boolean | null; tag?: string | null; ayes?: number | null; nays?: number | null } | null
   funding?: { accounts?: ChangeAccount[]; drawsFundBalance?: boolean } | null
+  tableFundBalance?: TableLine[] | null
 }
 type FiscalMeeting = { slug: string; meetingDate: string; resolutions: FiscalRes[] }
 
@@ -104,7 +106,7 @@ for (const m of meetings) {
   for (const r of m.resolutions) {
     if (r.vote?.adopted !== true) continue
     const accounts = r.funding?.accounts ?? []
-    const reason = budgetChangeReason(r.title, accounts, r.funding?.drawsFundBalance === true)
+    const reason = budgetChangeReason(r.title, accounts, drawsFundBalance(r))
     if (!reason) continue
     const table = readTable(accounts)
     const codes = Array.from(new Set(accounts.map((a) => a.fund)))

@@ -884,6 +884,29 @@ def apply_funding_evidence(realistic: dict, funding: dict, category: str, draws:
             "evidence": "statement-text",
         }
 
+    # A DRAW THE TABLE ALONE RECORDS. Section G names no fund-balance account,
+    # but the budget table the Board adopted moves money out of Appropriated
+    # Fund Balance into spending lines (table_row_reads): 2026-767 buys a
+    # $650,000 sewer truck from the Sewer Denitrification Reserve while its
+    # statement answers "No" and leaves section G blank. The vote is the
+    # appropriation, so the read says so and quotes the row.
+    unnamed = [d for d in draws or [] if not d.get("named", True)]
+    if unnamed and not funding.get("drawsFundBalance"):
+        where = " and ".join(d["fund"] for d in unnamed)
+        total = sum(d["table"] for d in unnamed)
+        rows = "; ".join(r for d in unnamed for r in d["rows"])
+        return {
+            "verdict": "Draws fund balance — on the budget table the Board adopted",
+            "reason": (
+                f"The budget table the Board adopted moves ${total:,.0f} out of Appropriated Fund Balance in the "
+                f"{where} and into spending lines (\u201c{rows}\u201d). Section G of the statement names no "
+                "fund-balance account, but the vote is the appropriation: every dollar of it is surplus that is "
+                "no longer available for anything else."
+            ),
+            "flag": "reserve-draw",
+            "evidence": "adopted-table",
+        }
+
     if not accounts:
         return {**realistic, "evidence": "category"}
 
@@ -901,12 +924,14 @@ def apply_funding_evidence(realistic: dict, funding: dict, category: str, draws:
         sized = f"{draw:,.0f} " if draw else ""
         also_debt = realistic.get("flag") == "future-debt"
         # Where the budget table the Board adopted puts a different figure on
-        # the account, the read leads with the vote and quotes section G.
-        corrected = table_corrections(draws or [])
+        # the account, the read leads with the vote and quotes section G. A
+        # fund the table alone draws on is said separately, after it.
+        named = [d for d in draws or [] if d.get("named", True)]
+        corrected = table_corrections(named)
         if corrected:
             voted = sum(d["table"] for d in corrected)
             stated = [d["statement"] for d in corrected]
-            total = sum(d["amount"] or 0 for d in draws)
+            total = sum(d["amount"] or 0 for d in named)
             priced = [s for s in stated if s is not None]
             g_says = (
                 "section G of the statement names that account without an amount" if not priced
@@ -919,6 +944,12 @@ def apply_funding_evidence(realistic: dict, funding: dict, category: str, draws:
             )
         else:
             lead = f"Section G charges ${sized}to Appropriated Fund Balance in the {where}. "
+        unnamed = [d for d in draws or [] if not d.get("named", True)]
+        if unnamed:
+            lead += (
+                f"The budget table the Board adopted also moves ${sum(d['table'] for d in unnamed):,.0f} out of "
+                f"Appropriated Fund Balance in the {' and '.join(d['fund'] for d in unnamed)}, which section G does not name. "
+            )
         return {
             "verdict": "Draws fund balance — stated on the Town's own form",
             "reason": (
@@ -1218,11 +1249,22 @@ def statement_below_table(funding: dict | None, amounts: list[dict]) -> dict | N
 # "A01-9999-000-00000-0 Appropriated Fund Balance $280,000" into the Town
 # Attorney's legal-fees line.
 #
-# The table's FROM and TO columns do not survive text extraction, so a row
-# cannot say which side it is on: 2026-569 returns $17,972.55 TO an A01-9999
-# account. A row is counted only in a fund whose section G names a
-# fund-balance source, which settles the direction. The others are kept so a
-# person can read them.
+# The table's FROM and TO columns do not survive text extraction, but the rows
+# keep their order, and budget_tables() reads which side each is on from the
+# amounts: FROM rows come first and balance the TO rows they pay for.
+# table_row_reads() then says what each 9999 row does:
+#   "draw"    FROM, against spending lines: fund balance spent by the vote
+#             (2026-284: "From - Appropriated Fund Balance" $399,625 "To -
+#             Machinery-Equipment" in the Highway Fund);
+#   "return"  TO: money given back to the balance (2026-569 returns $17,972.55
+#             of Community Benefit Funds from a closed project);
+#   "swap"    FROM, against revenue lines: the funding of something already
+#             spent moves from fund balance to another revenue (2026-471 moves
+#             $7,677.64 to the property-tax line that recovers a lot cleanup);
+#   None      a table the amounts could not read, or one against a mix.
+# In a fund section G names as a fund-balance source, a row counts unless it
+# reads "return" or "swap". In a fund section G does not name, only a "draw"
+# counts: the table is then the only record of it.
 
 
 def table_fund_balance(body: str) -> list[dict]:
@@ -1262,15 +1304,72 @@ def table_fund_balance(body: str) -> list[dict]:
     return out
 
 
+def _account_kind(code: str | None) -> str | None:
+    """"revenue" or "appropriation", by the rule accounts_from_field uses: a
+    revenue code's second segment is a four-digit object (A01-1001-002), an
+    appropriation's a one-digit function (DA1-5-5130-240). None without a code."""
+    parts = (code or "").split("-")
+    if len(parts) < 2:
+        return None
+    return "revenue" if len(parts[1]) == 4 else "appropriation"
+
+
+def table_row_reads(table_fb: list[dict], tables: list[dict]) -> list[dict]:
+    """Each 9999 row of the adopted table with what it does ("reads": see the
+    note above), the fund's name and the tier its label names.
+
+    A row is matched to its place in the resolution's budget tables by account
+    and amount, each table row used once. Within a table the rows run in
+    blocks, FROM rows then the TO rows they balance, so a FROM row is judged
+    against the TO rows of its own block.
+    """
+    placed: list[tuple[dict, str | None]] = []
+    for t in tables or []:
+        if not t.get("read"):
+            continue
+        block_to: list[dict] = []
+        blocks: list[tuple[list[dict], list[dict]]] = []
+        for row in t["rows"]:
+            if row.get("side") == "from":
+                if not blocks or blocks[-1][1]:
+                    blocks.append(([], []))
+                blocks[-1][0].append(row)
+            elif row.get("side") == "to" and blocks:
+                blocks[-1][1].append(row)
+        for froms, tos in blocks:
+            kinds = {_account_kind(r.get("code")) for r in tos}
+            into = "draw" if kinds == {"appropriation"} else "swap" if kinds == {"revenue"} else None
+            placed += [(r, into) for r in froms]
+            placed += [(r, "return") for r in tos]
+    used: set[int] = set()
+    out = []
+    for row in table_fb or []:
+        reads = None
+        for i, (r, into) in enumerate(placed):
+            if i not in used and r.get("code") == row["code"] and abs(r["amount"] - row["amount"]) < 0.005:
+                used.add(i)
+                reads = into
+                break
+        out.append({
+            **row,
+            "reads": reads,
+            "fundName": FUND_PREFIXES.get(row["fund"], row["fund"]),
+            "tier": fund_balance_class(row.get("name")),
+        })
+    return out
+
+
 def adopted_draws(funding: dict | None, table: list[dict] | None) -> list[dict]:
-    """Each fund section G draws on, with section G's figure and the table's.
+    """Each fund the resolution draws fund balance from, with section G's
+    figure and the table's.
 
     One entry per fund, as web/lib/fund-balance-lines.ts splits them:
     `statement` adds up section G's 9999 lines in the fund (None when none
     states an amount), `table` adds up the adopted table's 9999 rows in the
     same fund (None when it names none), and `amount` is the draw, the table's
-    figure where there is one and section G's otherwise. A table row in a fund
-    section G does not draw on is not counted (see above).
+    figure where there is one and section G's otherwise. `named` says whether
+    section G names the fund as a fund-balance source. A fund it does not name
+    is drawn on only where the table reads a "draw" (see above).
     """
     funding = funding or {}
     names = funding.get("fundBalanceFunds") or []
@@ -1280,10 +1379,12 @@ def adopted_draws(funding: dict | None, table: list[dict] | None) -> list[dict]:
     for i, a in enumerate(lines):
         groups.setdefault(names[i] if i < len(names) else a["fund"], []).append(a)
     out = []
+    named_codes: set[str] = set()
     for fund, own in groups.items():
         codes = {a["fund"] for a in own}
+        named_codes |= codes
         priced = [a["amount"] for a in own if a.get("amount") is not None]
-        rows = [t for t in table or [] if t["fund"] in codes]
+        rows = [t for t in table or [] if t["fund"] in codes and t.get("reads") in (None, "draw")]
         statement = round(sum(priced), 2) if priced else None
         voted = round(sum(t["amount"] for t in rows), 2) if rows else None
         out.append({
@@ -1292,7 +1393,16 @@ def adopted_draws(funding: dict | None, table: list[dict] | None) -> list[dict]:
             "table": voted,
             "amount": voted if voted is not None else statement,
             "rows": [t["row"] for t in rows],
+            "named": True,
         })
+    unnamed: dict[str, list[dict]] = {}
+    for t in table or []:
+        if t.get("reads") == "draw" and t["fund"] not in named_codes:
+            unnamed.setdefault(t.get("fundName") or FUND_PREFIXES.get(t["fund"], t["fund"]), []).append(t)
+    for fund, rows in unnamed.items():
+        voted = round(sum(t["amount"] for t in rows), 2)
+        out.append({"fund": fund, "statement": None, "table": voted, "amount": voted,
+                    "rows": [t["row"] for t in rows], "named": False})
     return out
 
 
@@ -1673,6 +1783,7 @@ def parse_packet(text: str) -> list[dict]:
         if GRANT_APPLICATION.search(title):
             amounts = [{**a, "role": "revenue"} if a["role"] == "cost" else a for a in amounts]
         amounts = mark_program_totals(amounts)
+        tables = budget_tables(body)
         out.append({
             "title": title,
             "purpose": purpose,
@@ -1683,8 +1794,8 @@ def parse_packet(text: str) -> list[dict]:
             "statedAmounts": amounts,
             "statedCost": stated_cost(amounts),
             "closesProject": closes_project(body),
-            "tableFundBalance": table_fund_balance(body),
-            "budgetTables": budget_tables(body),
+            "tableFundBalance": table_row_reads(table_fund_balance(body), tables),
+            "budgetTables": tables,
             "signoff": signoff(b),
             "personnel": personnel_terms(title, body),
         })
@@ -1717,17 +1828,22 @@ def count_summary(resolutions: list[dict]) -> dict:
         "markedNo": answer.count("No"),
         "markedYes": answer.count("Yes"),
         "understated": sum(f in ("understated", "reserve-draw") for f in flag),
-        "understatedMarkedNo": sum(a == "No" and f == "understated" for a, f in zip(answer, flag)),
+        # A "No" this read corrects, either kind: a cost the form leaves out
+        # ("understated") or a fund-balance draw ("reserve-draw": 2026-774's own
+        # section G charges a fund balance; 2026-767's adopted table moves
+        # $650,000 out of one).
+        "understatedMarkedNo": sum(a == "No" and f in ("understated", "reserve-draw") for a, f in zip(answer, flag)),
     }
 
 
 def largest_understated_marked_no(resolutions: list[dict]) -> list | None:
     """[amount, number, title] of the largest amount on a resolution the Town
-    answered "no fiscal impact" and this read calls understated: the shape the
-    hand-curated 2026-07-07 file uses and /fiscal-impact/ reads. A "No" on a
-    developer's security release is not understated, however large."""
+    answered "no fiscal impact" and this read corrects, as understated or as a
+    fund-balance draw: the shape the hand-curated 2026-07-07 file uses and
+    /fiscal-impact/ reads. A "No" on a developer's security release is not
+    understated, however large."""
     best = max((r for r in resolutions if r.get("amount") and r.get("townFiscalImpact") == "No"
-                and (r.get("realistic") or {}).get("flag") == "understated"),
+                and (r.get("realistic") or {}).get("flag") in ("understated", "reserve-draw")),
                key=lambda r: r["amount"], default=None)
     return [best["amount"], best.get("number"), best.get("title")] if best else None
 
@@ -1748,7 +1864,12 @@ def derived_summary(resolutions: list[dict]) -> dict:
         # resolution title.
         "withAccounts": sum(1 for f in funding if f.get("accounts")),
         "accountEvidence": sum(1 for r in resolutions if (r.get("realistic") or {}).get("evidence") == "account-code"),
-        "fundBalanceDraws": sum(1 for f in funding if f.get("drawsFundBalance")),
+        # A resolution whose section G names no fund-balance account but whose
+        # adopted table draws on one counts too (table_row_reads).
+        "fundBalanceDraws": sum(
+            1 for r in resolutions
+            if (r.get("funding") or {}).get("drawsFundBalance")
+            or any(not d["named"] for d in adopted_draws(r.get("funding"), r.get("tableFundBalance")))),
         # At the figure the Board adopted: section G's draws, moved to the
         # budget table's figure where it puts a different one on a fund's 9999
         # account (2026-765).

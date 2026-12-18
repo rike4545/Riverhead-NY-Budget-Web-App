@@ -372,7 +372,7 @@ try {
       if (r.vote?.adopted !== true) continue
       const draws = drawsByFund(r.funding, r.tableFundBalance)
       for (const d of draws.filter(tableCorrects)) {
-        corrected.push(`${r.number} (${d.fund}: ${usd(d.table)} adopted, ${d.statement === null ? 'no amount' : usd(d.statement)} in section G)`)
+        corrected.push(`${r.number} (${d.fund}: ${usd(d.table)} adopted, ${d.named === false ? 'fund not named' : d.statement === null ? 'no amount' : usd(d.statement)} in section G)`)
       }
       const gap = r.statementBelowTable
       if (r.funding?.drawsFundBalance && gap && draws.every((d) => d.table === null)) {
@@ -380,13 +380,14 @@ try {
           'but no 9999 row of the table was read, so the pages count section G. Read the packet, then fix table_fund_balance in etl/parse_fiscal_impact.py.')
       }
       const drawn = new Set(fundBalanceLines(r.funding).map((l) => l.fund))
-      const extra = (r.tableFundBalance ?? []).filter((t) => !drawn.has(t.fund))
-      if (extra.length) tableOnly.push(`${r.number} (${extra.map((t) => `${t.fund} ${usd(t.amount)}`).join(', ')})`)
+      // A row in a fund section G does not name counts only as a draw; the rest are kept, not counted.
+      const extra = (r.tableFundBalance ?? []).filter((t) => !drawn.has(t.fund) && t.reads !== 'draw')
+      if (extra.length) tableOnly.push(`${r.number} (${extra.map((t) => `${t.fund} ${usd(t.amount)}, ${t.reads ?? 'unread'}`).join(', ')})`)
     }
   }
   console.log(`Adopted-table check: ${corrected.length} adopted draw${corrected.length === 1 ? '' : 's'} counted at the adopted table over section G${corrected.length ? `: ${corrected.join('; ')}` : ''}.`)
   if (tableOnly.length) {
-    console.log(`Adopted-table check: ${tableOnly.length} adopted table${tableOnly.length === 1 ? ' names' : 's name'} a 9999 account in a fund section G does not draw on, not counted: ${tableOnly.join('; ')}.`)
+    console.log(`Adopted-table check: ${tableOnly.length} adopted table${tableOnly.length === 1 ? ' names' : 's name'} a 9999 account in a fund section G does not draw on, read as something other than a draw and not counted: ${tableOnly.join('; ')}.`)
   }
 } catch (error) {
   warn(`Adopted-table check could not run: ${error.message}`)
