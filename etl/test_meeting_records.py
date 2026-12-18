@@ -10,6 +10,13 @@ of the official sources stored in etl/data/meetings.
    disappeared from four meetings in September 2026.
 2. No workflow runs a meeting build step on its own: every workflow goes
    through etl/refresh_meeting_records.py.
+3. Each resolution's votes add up to the tally the minutes print with its
+   result, "[4 - 1]". The yes votes must match the first number. The second
+   counts the no votes and, in some minutes, the abstentions too (2026-1047 is
+   "[4 - 1]" with one abstention, 2026-553 "[3 - 1]" with one no and one
+   abstention), so it must fall between the two. Four of the six misreadings
+   of the minutes found in December 2026 broke this, so it would have caught
+   them.
 """
 
 import json
@@ -59,6 +66,22 @@ class PublishedMeetingRecordTests(unittest.TestCase):
                 if re.search(rf"etl/{re.escape(step)}\b", text):
                     partial.append(f"{workflow.name} runs {step}")
         self.assertEqual(partial, [], "run etl/refresh_meeting_records.py instead: " + "; ".join(partial))
+
+    def test_votes_add_up_to_the_printed_tally(self):
+        tally = re.compile(r"\[(\d+)\s*(?:-|TO)\s*(\d+)\]", re.I)
+        wrong = []
+        for path in sorted(PUBLISHED.glob("20??-??-??.json")):
+            meeting = json.loads(path.read_text(encoding="utf-8"))
+            for r in meeting.get("resolutions", []):
+                votes = list((r.get("votes") or {}).values())
+                m = tally.search(r.get("result") or "")
+                if not votes or not m:
+                    continue
+                yes, other = int(m.group(1)), int(m.group(2))
+                ayes, nays, abstains = votes.count("aye"), votes.count("nay"), votes.count("abstain")
+                if ayes != yes or not nays <= other <= nays + abstains:
+                    wrong.append(f"{path.stem} {r.get('number')} {r.get('result')}: {ayes} yes, {nays} no, {abstains} abstained")
+        self.assertEqual(wrong, [], "parsed votes differ from the printed tally:\n" + "\n".join(wrong))
 
 
 if __name__ == "__main__":

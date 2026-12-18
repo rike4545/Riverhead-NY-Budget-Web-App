@@ -31,6 +31,21 @@ copy.
 - When a figure counts people who qualify for a benefit, include every title
   that qualifies, department heads too. (2026-11-21: the police longevity count
   left out the Chief.)
+- Take a Town rule or policy from the latest resolution adopting it in the
+  meeting records (`etl/data/meetings`), never from a copy linked on the Town's
+  website, which can be a superseded version. The Board's rules are Resolution
+  2025-230 (March 4, 2025). When two pages state the same rule, make them
+  agree. (2026-12-18: /meetings/ gave speakers five minutes from the void 2019
+  rules; the 2025 rules give three, as /open-meetings/ already said.)
+
+## Design
+
+- Check every new or changed control in dark mode as well as light, and put
+  text on a fill only through the token made for it (`--rbl-on-fill`,
+  `--rbl-on-series`), never white: fills that are dark in light mode turn light
+  in dark mode. `web/scripts/verify-browser.mjs` measures every page's controls
+  in both modes. (2026-12-18: in dark mode the home page's "Search the records"
+  button read 1.24:1, white on near-white, and the map view buttons 1.99:1.)
 
 ## Merging
 

@@ -31,7 +31,7 @@ export const SOURCES = {
   extension: { label: 'Committee on Open Government: §103-a extended to July 15, 2028 (May 27, 2026)', url: 'https://opengovernment.ny.gov/system/files/documents/2026/05/extraordinary-circumstances-videoconferencing-extension-052726.pdf' },
   notice62: { label: 'Committee on Open Government, advisory opinion OML-AO-4737: special meetings and Town Law §62', url: 'https://docs.dos.ny.gov/coog/otext/o4737.html' },
   committee: { label: 'Committee on Open Government: advisory opinions, and how to ask for one', url: 'https://opengovernment.ny.gov/open-meetings-law' },
-  rules2025: { label: 'Rules of the Town Board, Resolution 2025-230 (Mar. 4, 2025), in that meeting’s minutes from packet p. 149', url: 'https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=3406,plainText=false)' },
+  rules2025: { label: 'Rules of the Town Board, Resolution 2025-230 (Mar. 4, 2025), in that meeting’s minutes, packet pages 148–161', url: 'https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=3406,plainText=false)' },
   rules2019: { label: 'The 2019 rules still linked from the Supervisor’s Office page', url: 'https://www.townofriverheadny.gov/DocumentCenter/View/202/Town-Board-Rules-PDF' },
   videoLaw: { label: 'Riverhead Town Code, Chapter 101, Article VI: Videoconferencing by Town Board (Local Law 2-2023)', url: 'https://ecode360.com/42304412' },
   specialNotice: { label: 'Town notice of the June 23, 2026 special meeting', url: 'https://www.townofriverheadny.gov/DocumentCenter/View/3646/6-23-26-Notice-of-Special-TB-Meeting' },

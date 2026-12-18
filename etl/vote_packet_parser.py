@@ -16,7 +16,7 @@ from collections import Counter, OrderedDict
 
 VOTE_HEADER = re.compile(r"^\s*THE\s+VOTE\s*$", re.I | re.M)
 FIELD_RE = re.compile(
-    r"^\s*(RESULT|MOVER|SECONDER|AYES|NAYS|ABSTAIN|ABSTAINED|ABSENT|RECUSED)\s*:\s*(.*)$",
+    r"^\s*(RESULT|MOVER|SECONDER|AYES|NAYS|ABSTAIN|ABSTAINED|ABSENTS?|RECUSED)\s*:\s*(.*)$",
     re.I | re.M,
 )
 RESOLUTION_NUMBER = re.compile(r"\b(20\d{2}-\d{1,4})\b")
@@ -159,7 +159,7 @@ def build_roster(raw: str, fields_list: list[dict], member_party: dict[str, str]
 def extract_fields(block: str) -> dict[str, str]:
     fields: dict[str, str] = {}
     for match in FIELD_RE.finditer(block):
-        key = match.group(1).upper()
+        key = match.group(1).upper().replace("ABSENTS", "ABSENT")  # misspelt in some minutes
         if key not in fields:
             fields[key] = clean(match.group(2))
     return fields

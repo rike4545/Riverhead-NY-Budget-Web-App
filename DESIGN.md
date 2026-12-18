@@ -52,7 +52,9 @@ The incumbent palette, kept: navy for titles and the masthead, steel blue for
 accents, a little gold, and tinted panels for status (info, warning, success,
 danger). Every colour is a `--rbl-*` token in `web/app/layout.tsx`. The focus
 ring, text selection, scrollbars and caret take their colours from those tokens
-too. Light only.
+too. Each token also has a dark value (`DARK_TOKENS` in the same file), used
+when a reader picks dark mode or their system is set to it, so check a new
+screen in both.
 
 The tokens a new screen needs most, with their values in `layout.tsx`:
 
@@ -72,9 +74,17 @@ The tokens a new screen needs most, with their values in `layout.tsx`:
 | Warning panel | `--rbl-warn-bg` / `--rbl-warn-border` / `--rbl-warn-strong` | `#fff8e6` / `#d8b45a` / `#78350f` |
 | Success panel | `--rbl-success-bg` / `--rbl-success-border` / `--rbl-success-strong` | `#f0fdf4` / `#bbf7d0` / `#166534` |
 | Danger panel | `--rbl-danger-bg` / `--rbl-danger-border` / `--rbl-danger-strong` | `#fef2f2` / `#fecaca` / `#991b1b` |
+| Filled button | `--rbl-primary` / `--rbl-primary-hover`, text `--rbl-on-fill` | `#1d405d` / `#163349`, text `#ffffff` |
 
 Use the token, never the hex, in code. Charts use their own validated series
 tokens (`--rbl-series-*`); a status colour never stands for a series.
+
+Put text on a fill only through the token made for it: `--rbl-on-fill` on
+`--rbl-primary` or `--rbl-link`, `--rbl-on-series` on a series colour. Never
+white: most fills turn light in dark mode, and white text on them can't be read.
+`--rbl-fill-brand` stays navy in both modes and is for the masthead and header
+bands, not buttons. `web/scripts/verify-browser.mjs`, run on every pull request,
+checks the contrast of every page's controls in both modes.
 
 ## Shapes and surfaces
 

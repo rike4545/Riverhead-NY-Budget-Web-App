@@ -6,7 +6,7 @@ import MeetingTimeline from '../../components/MeetingTimeline'
 import BudgetProcessMeetingForecast from '../../components/BudgetProcessMeetingForecast'
 import MeetingRecordExplorer from '../../components/MeetingRecordExplorer'
 import {
-  boardRulesSource, executiveSessionTopics, meetingSchedule, orderOfBusiness,
+  agendaNote, boardRulesSource, executiveSessionTopics, meetingSchedule, orderOfBusiness,
   speakingRules, specialMeetings, votingRules,
 } from '../../lib/board-rules'
 import { meetingsIndex } from '../../lib/meetings'
@@ -70,31 +70,39 @@ export default function MeetingsPage() {
       <section style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(300px,100%),1fr))', gap: 12, marginTop: 30 }}>
         <details style={panel}>
           <summary style={summaryStyle}>How to speak before the Board</summary>
-          <p style={body}>The Board&apos;s adopted rules determine when residents may speak, how the meeting is ordered, and when an executive session may exclude the public.</p>
+          <p style={body}>The Board&apos;s rules, as amended in March 2025, set when residents may speak, how a meeting runs and when the public may be excluded. Each turn to speak is three minutes, except at a public hearing. The Board can set these speaking rules aside only by a unanimous vote of all its members.</p>
 
           <h3 style={subhead}>When you can speak</h3>
           <div style={{ display: 'grid', gap: 8 }}>
-            {speakingRules.map((r) => <div key={r.rule} style={mini}><strong>{r.rule}</strong><div style={{ marginTop: 3, color: 'var(--rbl-text-body)', fontSize: 13, lineHeight: 1.45 }}>{r.detail}</div></div>)}
+            {speakingRules.map((r) => (
+              <div key={r.rule} data-speaking-rule style={mini}>
+                <strong>{r.rule}</strong>
+                <div style={{ marginTop: 3, color: 'var(--rbl-text-body)', fontSize: 13, lineHeight: 1.45 }}>{r.detail}</div>
+                <div style={{ marginTop: 5, color: 'var(--rbl-text-muted)', fontSize: 12, lineHeight: 1.4 }}>{r.cite}: “{r.quote}”</div>
+              </div>
+            ))}
           </div>
 
           <h3 style={subhead}>Where public comment falls</h3>
+          <p style={body}>{agendaNote}</p>
           <ol style={{ listStyle: 'none', padding: 0, margin: 0, display: 'grid', gap: 3 }}>
-            {orderOfBusiness.map((o) => <li key={o.n} style={{ padding: '6px 8px', borderRadius: 7, fontSize: 13, background: o.publicSpeaks ? 'var(--rbl-warn-bg)' : 'transparent', color: o.publicSpeaks ? 'var(--rbl-warn-strong)' : 'var(--rbl-text-body)', fontWeight: o.publicSpeaks ? 800 : 400 }}><span style={{ color: 'var(--rbl-text-muted)', marginRight: 8 }}>{o.n}</span>{o.item}{o.publicSpeaks ? ' · YOU CAN SPEAK' : ''}</li>)}
+            {orderOfBusiness.map((o) => <li key={o.n} style={{ padding: '6px 8px', borderRadius: 7, fontSize: 13, background: o.publicSpeaks ? 'var(--rbl-warn-bg)' : 'transparent', color: o.publicSpeaks ? 'var(--rbl-warn-strong)' : 'var(--rbl-text-body)', fontWeight: o.publicSpeaks ? 800 : 400 }}><span style={{ color: 'var(--rbl-text-muted)', marginRight: 8 }}>{o.n}</span>{o.item}{o.publicSpeaks ? ' · you can speak' : ''}</li>)}
           </ol>
 
           <h3 style={subhead}>Meeting schedule</h3>
           <p style={body}>{meetingSchedule.regular} {meetingSchedule.workSessions} {meetingSchedule.quorum}</p>
           <ul style={list}>{meetingSchedule.exceptions.map((e) => <li key={e}>{e}</li>)}</ul>
+          <p style={body}>{meetingSchedule.setBy}</p>
 
           <h3 style={subhead}>Executive sessions</h3>
-          <p style={body}>The public may be excluded only for permitted subjects:</p>
+          <p style={body}>The rules list seven subjects the Board may discuss with the public excluded. State law lists eight and controls where the two differ.</p>
           <ul style={list}>{executiveSessionTopics.map((topic) => <li key={topic}>{topic}</li>)}</ul>
 
           <h3 style={subhead}>Special meetings & voting</h3>
-          <p style={body}>Called by {specialMeetings.calledBy.toLowerCase()} {specialMeetings.notice} {specialMeetings.limit}</p>
+          <p style={body}>{specialMeetings.calledBy} {specialMeetings.notice} {specialMeetings.limit}</p>
           <ul style={list}>{votingRules.map((v) => <li key={v}>{v}</li>)}</ul>
 
-          <p style={{ ...body, fontSize: 12 }}>Source: {boardRulesSource.title}. {boardRulesSource.note} The adopted rules govern.</p>
+          <p data-board-rules-source style={{ ...body, fontSize: 12 }}>Source: {boardRulesSource.title} (<a href={boardRulesSource.url} style={{ color: 'var(--rbl-link)' }}>{boardRulesSource.linkLabel}</a>). {boardRulesSource.note} How the rules compare with state law: <a href={`${base}/open-meetings/`} style={{ color: 'var(--rbl-link)' }}>the Open Meetings Law in Riverhead</a>.</p>
         </details>
 
         <details style={panel}>

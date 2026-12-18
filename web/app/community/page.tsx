@@ -76,7 +76,7 @@ export default function CommunityPage() {
             <div key={i} style={{ display: 'flex', gap: 12, alignItems: 'baseline', padding: '9px 12px', background: i === 0 ? 'var(--rbl-info-bg)' : 'var(--rbl-surface-2)', border: `1px solid ${i === 0 ? 'var(--rbl-info-border)' : 'var(--rbl-border-subtle)'}`, borderRadius: 10 }}>
               <span style={{ fontWeight: 900, color: i === 0 ? 'var(--rbl-info-text)' : 'var(--rbl-text-muted)', minWidth: 20 }}>{i + 1}</span>
               <div>
-                <div style={{ fontWeight: 800, color: 'var(--rbl-title)' }}>{t.name}{i === 0 && <span style={{ marginLeft: 8, background: 'var(--rbl-fill-brand)', color: 'white', fontSize: 10.5, fontWeight: 900, padding: '2px 8px', borderRadius: 999 }}>largest</span>}</div>
+                <div style={{ fontWeight: 800, color: 'var(--rbl-title)' }}>{t.name}{i === 0 && <span style={{ marginLeft: 8, background: 'var(--rbl-primary)', color: 'var(--rbl-on-fill)', fontSize: 10.5, fontWeight: 900, padding: '2px 8px', borderRadius: 999 }}>largest</span>}</div>
                 <div style={{ color: 'var(--rbl-text-muted)', fontSize: 13, lineHeight: 1.45 }}>{t.note}</div>
               </div>
             </div>

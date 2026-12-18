@@ -134,7 +134,7 @@ export default function FiscalImpactMeetings({ meetings }: { meetings: FiscalMee
       <section style={{ ...card, display: 'flex', gap: 12, flexWrap: 'wrap', alignItems: 'center' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap', flex: 1 }}>
           <label htmlFor="meeting" style={{ fontWeight: 800, color: 'var(--rbl-title)' }}>Meeting:</label>
-          <select id="meeting" value={date} onChange={(e) => setDate(e.target.value)} style={{ flex: '1 1 220px', minWidth: 0, padding: '10px 13px', border: '1px solid var(--rbl-border-strong)', borderRadius: 9, fontSize: 15, fontWeight: 700, color: 'var(--rbl-title)' }}>
+          <select id="meeting" value={date} onChange={(e) => setDate(e.target.value)} style={{ flex: '1 1 220px', minWidth: 0, padding: '10px 13px', border: '1px solid var(--rbl-border-strong)', borderRadius: 9, fontSize: 15, fontWeight: 700, background: 'var(--rbl-surface)', color: 'var(--rbl-title)' }}>
             {meetings.map((x) => <option key={x.meetingDate} value={x.meetingDate}>{fmtDate(x.meetingDate)}</option>)}
           </select>
           <DataStatus status="calculated" text="Independent read from the Town's fiscal-impact statement" />

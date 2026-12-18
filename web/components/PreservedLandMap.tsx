@@ -33,7 +33,7 @@ export default function PreservedLandMap({ parcels, townPaths, holders, width, h
   const a = parcels.find((p) => p.id === active)
   const btn = (on: boolean) => ({
     minHeight: 36, padding: '6px 12px', borderRadius: 999, border: `1px solid ${on ? 'var(--rbl-link)' : 'var(--rbl-border)'}`,
-    background: on ? 'var(--rbl-link)' : 'var(--rbl-surface)', color: on ? 'var(--rbl-on-series)' : 'var(--rbl-text-strong)', fontWeight: 600, fontSize: 14.5, cursor: 'pointer',
+    background: on ? 'var(--rbl-link)' : 'var(--rbl-surface)', color: on ? 'var(--rbl-on-fill)' : 'var(--rbl-text-strong)', fontWeight: 600, fontSize: 14.5, cursor: 'pointer',
   }) as const
   const legend = view === 'holder'
     ? holders.map((h) => ({ color: HOLDER_COLOR[h], label: h === 'Other' ? 'Other (private and not-for-profit easements, subdivision reserves)' : h }))

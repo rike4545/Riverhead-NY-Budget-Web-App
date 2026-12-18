@@ -147,6 +147,9 @@ jobs:
       # the voting record rebuilt above.
       - name: Rebuild the Board vote comparison
         run: python etl/build_vote_agreement.py
+      # Who missed Board meetings and votes (/board-attendance/), from the same record.
+      - name: Rebuild Board attendance
+        run: python etl/build_board_attendance.py
       # Riverhead's 22 election districts and how each voted (/election-map/),
       # from the County GIS and the Board of Elections' results site. A failed
       # download keeps the last files and prints a warning.

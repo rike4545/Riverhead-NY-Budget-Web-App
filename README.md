@@ -33,7 +33,7 @@ number and see where it came from.
 | See who funds Town campaigns | [Campaign finance](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/campaign-finance/) |
 | Read the original documents | [Source library](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/sources/) |
 
-The site menu lists 96 pages: quick links to property taxes, Board votes and
+The site menu lists 97 pages: quick links to property taxes, Board votes and
 search, and seven menus, **2027 budget**, **Finances**, **Pay and staff**,
 **Spending checks**, **Land use**, **Elections** and **Help**. Every fund also
 has a page of its own. [Every page](#every-page) below says what each covers.
@@ -165,6 +165,7 @@ one on phones, and first under **Pay and staff** on desktop):
 - **Regional CPF Counsel** (`/regional-cpf-counsel`): the regional Community Preservation Fund attorney the 2024 state law requires, the contract the Board tabled, and the home rule question.
 - **Preserved Land** (`/preserved-land`): every preserved farm parcel, by who holds the rights and when.
 - **Board Votes** (`/board-votes`): how each member voted when the Board did not agree, and who votes with whom.
+- **Board Attendance** (`/board-attendance`): how many meetings and votes each member has missed since January 2025, and what an absence changes.
 - **Budget Flow** (`/budget-flow`): the 2027 Preliminary budget from revenue, through the funds, to spending.
 - **Grants** (`/grants`): grants and State and federal aid received since 2018, and each grant the Board accepted since 2025 with its award and cost share.
 - **Assessment Roll** (`/assessment`): market value by property class, exemptions, home values and what changed between the 2026 tentative and final rolls.
@@ -181,7 +182,7 @@ the numbers are labeled and sourced (`/evidence`).
 
 ## Search
 
-The search covers about 17,400 records: the site's own 95 pages, 848 budget
+The search covers about 17,400 records: the site's own 97 pages, 848 budget
 lines, 1,228 employee pay records, 347 authorized salaries, about 2,180 Town
 Board votes, 19 funds and about 12,650 pages from 133 financial documents.
 The counts grow as the pipeline adds records.
@@ -478,7 +479,7 @@ are left out.
 
 #### 🗳️ Board votes — `/board-votes`
 How each Town Board member voted when the Board did not agree. That happened
-on 39 of 2,029 resolutions since January 2025, the period for which the site
+on 44 of 2,160 resolutions since January 2025, the period for which the site
 holds every meeting. The page shows:
 - a grid of how often each pair voted alike;
 - each member's yes, no, abstain and absence counts;

@@ -454,14 +454,14 @@ export const claims: Claim[] = [
   },
   {
     claim: 'Voted against using eminent domain to acquire the Long Island Science Center property: a move that could cost taxpayers millions.',
-    status: 'partly',
-    summary: 'Partly. He voted no at the two early steps, but on the vote that decided it he abstained rather than voting no.',
+    status: 'supported',
+    summary: 'Supported. He voted no at all three steps toward taking the property, including the vote that decided it.',
     finding:
-      'He voted no at the first two steps and abstained on the decision to take the property, the vote that settled it. Councilman Kern did the same at all three steps, and the other three members voted yes each time. Once a town decides to take a property, state law requires it to offer at least its highest approved appraisal (Eminent Domain Procedure Law §303). He joined the unanimous vote making that $1,950,000 offer, paid from General Fund savings.',
+      'He voted no at all three steps: confirming the plan, scheduling the hearing, and the decision to take the property, the vote that settled it. The other three members voted yes each time. Councilman Kern voted no at the first two steps and abstained on the decision. Once a town decides to take a property, state law requires it to offer at least its highest approved appraisal (Eminent Domain Procedure Law §303). He joined the unanimous vote making that $1,950,000 offer, paid from General Fund savings.',
     votes: [
       { resolution: '2026-327', date: 'Apr. 7, 2026', action: 'Confirm the plan to acquire 111 East Main Street', result: 'Adopted 3–2', halpin: 'No', mover: 'Waski', ayes: 'Rothwell, Merrifield, Waski', nays: 'Halpin, Kern' },
       { resolution: '2026-404', date: 'Apr. 21, 2026', action: 'Schedule the public hearing on taking the property', result: 'Adopted 3–2', halpin: 'No', mover: 'Rothwell', ayes: 'Rothwell, Merrifield, Waski', nays: 'Halpin, Kern' },
-      { resolution: '2026-553', date: 'June 2, 2026', action: 'Decide to take the property by eminent domain', result: 'Adopted, 3 yes', halpin: 'Abstained', mover: 'Merrifield', ayes: 'Rothwell, Merrifield, Waski', abstain: 'Halpin, Kern' },
+      { resolution: '2026-553', date: 'June 2, 2026', action: 'Decide to take the property by eminent domain', result: 'Adopted 3–1', halpin: 'No', mover: 'Merrifield', ayes: 'Rothwell, Merrifield, Waski', nays: 'Halpin', abstain: 'Kern' },
       { resolution: '2026-832', date: 'Sept. 1, 2026', action: 'Approve the required $1,950,000 offer, paid from General Fund savings', result: 'Adopted, unanimous', halpin: 'Aye', mover: 'Merrifield' },
     ],
     records: ['Town Board minutes, Apr. 7, Apr. 21, June 2 and Sept. 1, 2026', 'Eminent Domain Procedure Law §303'],

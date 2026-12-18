@@ -107,7 +107,7 @@ export default function HousingPlanPage() {
               }}
             >
               <div style={{ display: 'flex', alignItems: 'baseline', gap: 8, flexWrap: 'wrap' }}>
-                <span style={{ background: 'var(--rbl-fill-brand)', color: 'white', width: 22, height: 22, borderRadius: 999, display: 'inline-grid', placeItems: 'center', fontSize: 12, fontWeight: 900, flexShrink: 0 }}>{s.step}</span>
+                <span style={{ background: 'var(--rbl-primary)', color: 'var(--rbl-on-fill)', width: 22, height: 22, borderRadius: 999, display: 'inline-grid', placeItems: 'center', fontSize: 12, fontWeight: 900, flexShrink: 0 }}>{s.step}</span>
                 <strong style={{ color: 'var(--rbl-title)', fontSize: 15 }}>{s.title}</strong>
                 {confidenceBadge(s.confidence)}
                 {s.votersDecide && (

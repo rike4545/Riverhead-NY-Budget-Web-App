@@ -68,6 +68,8 @@ const LIGHT_TOKENS = `
   --rbl-fill-danger:#b91c1c;
   --rbl-fill-success:#15803d;
   --rbl-on-fill:#ffffff;
+  --rbl-primary:#1d405d;
+  --rbl-primary-hover:#163349;
   --rbl-fill-warn:#b45309;
   --rbl-danger:#b91c1c;
   --rbl-danger-strong:#991b1b;
@@ -121,6 +123,7 @@ const LIGHT_TOKENS = `
   --rbl-map-seq-3:#5fbfb2;
   --rbl-map-seq-4:#187a6e;
   --rbl-map-seq-5:#0d5c53;
+  --rbl-on-map-seq-3:#334155;
   --rbl-map-neutral:#e5e7eb;
   --rbl-map-edge:#ffffff;
   --rbl-logo-bg:#ffffff;
@@ -147,6 +150,7 @@ const DARK_TOKENS = `
   --rbl-title:#d8e9f6;--rbl-accent:#8db6d6;--rbl-accent-border:#709cbe;--rbl-link:#8abaff;--rbl-badge:#f0c978;--rbl-gold:#d7ad54;--rbl-gold-border:#c69b43;
   --rbl-header-a:#102b42;--rbl-header-b:#1b405d;--rbl-page-accent:#83acd0;--rbl-shadow:rgba(0,0,0,.28);
   --rbl-fill-brand:#102b42;--rbl-fill-accent:#47799f;--rbl-fill-gold:#9a742d;--rbl-fill-danger:#f87171;--rbl-fill-success:#4ade80;--rbl-fill-warn:#fbbf24;--rbl-on-fill:#102b42;
+  --rbl-primary:#8db6d6;--rbl-primary-hover:#a9cbe5;
   --rbl-danger:#fca5a5;--rbl-danger-strong:#fecaca;--rbl-danger-bg:#3a2025;--rbl-danger-border:#71343d;
   --rbl-success:#86efac;--rbl-success-strong:#bbf7d0;--rbl-success-bg:#18352b;--rbl-success-border:#2f684d;
   --rbl-warn:#fcd34d;--rbl-warn-strong:#fde68a;--rbl-warn-bg:#382f1b;--rbl-warn-border:#80652d;
@@ -158,9 +162,9 @@ const DARK_TOKENS = `
   --rbl-map-dem-1:#263f5c;--rbl-map-dem-2:#315f8b;--rbl-map-dem-3:#4f8fc8;--rbl-map-dem-4:#9bc8f0;
   --rbl-map-rep-1:#542f35;--rbl-map-rep-2:#85434a;--rbl-map-rep-3:#bd5d5a;--rbl-map-rep-4:#f0a09a;
   --rbl-map-other-1:#4c4028;--rbl-map-other-2:#80652e;--rbl-map-other-3:#b18b3e;--rbl-map-other-4:#e2c477;
-  --rbl-map-seq-1:#1d403d;--rbl-map-seq-2:#28665e;--rbl-map-seq-3:#39988a;--rbl-map-seq-4:#5bc5b3;--rbl-map-seq-5:#a1e3d8;
+  --rbl-map-seq-1:#1d403d;--rbl-map-seq-2:#28665e;--rbl-map-seq-3:#39988a;--rbl-map-seq-4:#5bc5b3;--rbl-map-seq-5:#a1e3d8;--rbl-on-map-seq-3:#0b1a2a;
   --rbl-map-neutral:#344252;--rbl-map-edge:#182534;--rbl-logo-bg:#ffffff;--rbl-logo-fg:#1d405d;--rbl-on-gold:#211a0b;
-  --rbl-cta-bg:#38bdf8;--rbl-cta-fg:#08263c;--rbl-on-series:#ffffff;--rbl-focus:#8abaff;--rbl-focus-on-dark:#b8ddf7;
+  --rbl-cta-bg:#38bdf8;--rbl-cta-fg:#08263c;--rbl-on-series:#0b1a2a;--rbl-focus:#8abaff;--rbl-focus-on-dark:#b8ddf7;
   --rbl-selection:#294c69;--rbl-selection-text:#eff8ff;--rbl-mark:#66521f;--rbl-scrollbar:#53677b;--tc-red:#fb8585;--tc-green:#6ee7a0;
   color-scheme:dark;
 `
