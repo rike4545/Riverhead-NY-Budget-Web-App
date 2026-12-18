@@ -52,6 +52,21 @@ export default function TaxBillPage() {
 
   return (
     <PageShell title={data.title} subtitle={data.intro}>
+      <TaxBillEstimator rates2026={data.rates2026} rates2025={data.rates2025} rates2027Proposal={proposalRates} proposalLabel={proposalLabel} residentialAssessmentRatio={data.equalization.residentialAssessmentRatio} medianAssessed={medianAssessed} lookup={data.lookup} />
+
+      <PlainCallout
+        tips={[
+          { label: 'Assessed value, not market value', text: `Riverhead assesses property at a small fraction of market value, ${(uniformPercent * 100).toFixed(2)}% on the 2026 roll. The median one-family home is assessed at about ${formatDollars(medianAssessed)}, which stands for a market value of about ${formatDollars(homes.median)}.` },
+          { label: 'Town portion only', text: 'County, school, fire and library taxes are separate lines on your bill.' },
+          { label: 'STAR', text: 'STAR lowers school taxes only. It does not change the Town portion, so this calculator does not ask for it.' },
+        ]}
+      >
+        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+          <DataStatus status="official" text="Official published rate table" />
+          <span>The estimate above applies each year&apos;s rate to the assessed value from your tax bill. The 2025 and 2026 rates are the adopted ones ({data.rateSource.note}); the 2027 rate is {adopted2027 ? 'the adopted one' : 'the latest proposal'}.</span>
+        </span>
+      </PlainCallout>
+
       <section aria-labelledby="rates-heading" style={{ background: 'var(--rbl-info-bg)', border: '1px solid var(--rbl-border-subtle)', borderRadius: 16, padding: 18, marginBottom: 16 }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap' }}>
           <h2 id="rates-heading" style={{ margin: 0, fontSize: 20, color: 'var(--rbl-title)' }}>The Town-wide tax rate, per $1,000 of assessed value</h2>
@@ -91,20 +106,7 @@ export default function TaxBillPage() {
         </div>
       </section>
 
-      <PlainCallout
-        tips={[
-          { label: 'Assessed value, not market value', text: `Riverhead assesses property at a small fraction of market value, ${(uniformPercent * 100).toFixed(2)}% on the 2026 roll. The median one-family home is assessed at about ${formatDollars(medianAssessed)}, which stands for a market value of about ${formatDollars(homes.median)}.` },
-          { label: 'Town portion only', text: 'County, school, fire and library taxes are separate lines on your bill.' },
-          { label: 'STAR', text: 'STAR lowers school taxes only. It does not change the Town portion, so this calculator does not ask for it.' },
-        ]}
-      >
-        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
-          <DataStatus status="official" text="Official published rate table" />
-          <span>Enter the assessed value from your tax bill to see your Town taxes at each year&apos;s rate. The 2025 and 2026 rates are the adopted ones ({data.rateSource.note}); the 2027 rate is {adopted2027 ? 'the adopted one' : 'the latest proposal'}.</span>
-        </span>
-      </PlainCallout>
 
-      <TaxBillEstimator rates2026={data.rates2026} rates2025={data.rates2025} rates2027Proposal={proposalRates} proposalLabel={proposalLabel} residentialAssessmentRatio={data.equalization.residentialAssessmentRatio} medianAssessed={medianAssessed} lookup={data.lookup} />
 
       <ChartCard>
         <LevyDollarBar />
