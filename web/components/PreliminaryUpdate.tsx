@@ -63,7 +63,9 @@ function StageTable() {
   const pctOf = (v: number, base: number) => `${v - base >= 0 ? '+' : '−'}${Math.abs((v / base - 1) * 100).toFixed(2)}%`
   const sub = { color: 'var(--rbl-text-muted)', fontSize: 12.5, fontWeight: 400 } as const
   return (
-    <div style={{ overflowX: 'auto', margin: '12px 0 0' }}>
+    <details className="stage-details" style={{ margin: '12px 0 0' }}>
+      <summary style={{ cursor: 'pointer', color: 'var(--rbl-link)', fontWeight: 700, fontSize: 15, minHeight: 24 }}>The three stages side by side, with 2026</summary>
+    <div style={{ overflowX: 'auto', margin: '10px 0 0' }}>
       <table data-stage-table className="rbl-stack stage-table" style={{ borderCollapse: 'collapse', fontSize: 14, background: 'var(--rbl-surface)' }}>
         <caption style={{ textAlign: 'left', fontWeight: 700, color: 'var(--rbl-title)', padding: '0 0 6px', fontSize: 15 }}>
           The three stages of the 2027 budget, from each book’s Summary page
@@ -99,6 +101,7 @@ function StageTable() {
         </tbody>
       </table>
     </div>
+    </details>
   )
 }
 
