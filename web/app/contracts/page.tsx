@@ -24,7 +24,7 @@ export default function ContractsPage() {
   const byKind = Object.entries(awards.kinds).map(([k, label]) => [label, list.filter((a) => a.kind === k).length] as const)
 
   return (
-    <PageShell
+    <PageShell contents
       title="Contracts and bids"
       subtitle="Who the Town Board agreed to pay in 2026: bid awards, bid extensions, purchases, change orders and service agreements, each with the vendor and amount in the resolution’s own words."
     >

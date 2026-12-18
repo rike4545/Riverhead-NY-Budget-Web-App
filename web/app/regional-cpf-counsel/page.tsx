@@ -35,7 +35,7 @@ export default function RegionalCpfCounselPage() {
   ]
 
   return (
-    <PageShell
+    <PageShell contents
       title="Regional CPF counsel"
       subtitle="A 2024 state law requires the five East End towns to share a lawyer for their Community Preservation Funds. On November 5, 2026 Riverhead's Town Board tabled the contract. Here is what the law, the contract and the Town's own resolutions say."
     >

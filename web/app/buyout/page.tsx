@@ -26,7 +26,7 @@ export const metadata = {
 
 export default function BuyoutPage() {
   return (
-    <PageShell
+    <PageShell contents
       title="2026 Early Retirement Buyout"
       subtitle="The Town’s 2026 Voluntary Retirement Incentive Program: the final, executed terms offered to eligible CSEA, police (PBA), and superior-officer (SOA) employees who retire this year."
     >

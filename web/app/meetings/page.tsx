@@ -40,7 +40,7 @@ export default function MeetingsPage() {
     : 0
 
   return (
-    <PageShell
+    <PageShell contents
       title="Town Board Minutes & Votes"
       subtitle={`Read what the Board decided, who disagreed, and what the action may mean financially. The archive currently contains ${t.votes.toLocaleString()} recorded votes across ${t.meetings} meetings from ${oldest.date} through ${newest.date}; newly completed meetings appear while official vote-bearing minutes are still pending.`}
     >

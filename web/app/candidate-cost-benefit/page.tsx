@@ -21,7 +21,7 @@ export const metadata = {
 
 export default function CandidateCostBenefitPage() {
   return (
-    <PageShell
+    <PageShell contents
       title="Candidate proposals: cost & benefit"
       subtitle={`Every stated platform plank in the ${race.electionDate} ${race.office} race, weighed evenly, each with a benefit, a cost, and a tradeoff, tied to the Town's own numbers. Not an endorsement.`}
     >

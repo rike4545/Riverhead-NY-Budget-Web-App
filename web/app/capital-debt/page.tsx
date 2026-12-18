@@ -38,7 +38,7 @@ export default function CapitalDebtPage() {
   const nearTermAmort = debtProfile.amortization.filter((r) => r.year <= 2039)
 
   return (
-    <PageShell
+    <PageShell contents
       title="Capital & Debt"
       subtitle={`Every bond and note the Town owes, itemised: ${usd(debtIssueTotals.all)} outstanding across ${debtIssues.length} issues as of ${debtProfile.asOf}, plus the repayment schedule through 2053 and a calculator for the two ways a town finances a capital project.`}
     >

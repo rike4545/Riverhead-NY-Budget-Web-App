@@ -23,7 +23,7 @@ export default function BudgetChangesPage() {
   // A change passed this year that closes out the year before, named as the example.
   const priorYear = budgetChanges.changes.find((e) => e.title.startsWith(`${year - 1} Budget`) && e.number)
   return (
-    <PageShell
+    <PageShell contents
       title="Budget Changes, Live"
       subtitle={`Every resolution the Town Board has adopted in ${year} that adds money to a Town budget or moves it between lines, totalled by where the money came from. Through the ${budgetChanges.latestMeeting ? longDate(budgetChanges.latestMeeting) : 'latest'} meeting, and it keeps itself current while it is open.`}
     >

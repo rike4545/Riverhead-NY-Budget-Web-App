@@ -2,8 +2,9 @@ import SiteNav from './SiteNav'
 import DisplaySettings from './DisplaySettings'
 import DisclaimerBanner from './DisclaimerBanner'
 import ExperienceFooter from './ExperienceFooter'
+import OnThisPage from './OnThisPage'
 
-export default function PageShell({ title, subtitle, children, home = false }: { title: string; subtitle: string; children: React.ReactNode; home?: boolean }) {
+export default function PageShell({ title, subtitle, children, home = false, contents = false }: { title: string; subtitle: string; children: React.ReactNode; home?: boolean; /** Show an "On this page" list of the page's sections (for long pages). */ contents?: boolean }) {
   const base = process.env.NEXT_PUBLIC_BASE_PATH || ''
 
   return (
@@ -34,6 +35,7 @@ export default function PageShell({ title, subtitle, children, home = false }: {
               <DisclaimerBanner />
             </header>
           )}
+          {contents && <OnThisPage />}
           <div className="rbl-page-content">{children}</div>
         </main>
         <ExperienceFooter />

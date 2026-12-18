@@ -101,7 +101,7 @@ more than two boxes deep.
   and no section numbers unless the order itself matters.
 - Data that belongs with a heading, such as a fund code, a meeting's status or
   a date, goes after it or in it, not above it.
-- Long pages get an "On this page" list (see `/tax-cap-letter/`).
+- Long pages get an "On this page" list: pass `contents` to `PageShell` and it lists the page's section headings (`components/OnThisPage.tsx`). A page with its own layout can build one by hand, as `/tax-cap-letter/` does.
 - Unofficial material stays labelled, in words: "Tentative", "forecast",
   "calculated", "machine transcript".
 

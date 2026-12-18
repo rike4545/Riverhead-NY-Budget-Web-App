@@ -60,7 +60,7 @@ export default function TaxCapPage() {
   const statusRows = proposal ? [...d.capStatus, proposal] : d.capStatus
 
   return (
-    <PageShell
+    <PageShell contents
       title="The tax cap: the formula, the override, and Riverhead’s record"
       subtitle="The familiar 2% figure is only one input. This page separates New York’s actual levy-limit formula from Riverhead’s historical compliance record and from simple levy-growth comparisons."
     >

@@ -27,7 +27,7 @@ export const metadata = {
 
 export default function ArtsDistrictPage() {
   return (
-    <PageShell
+    <PageShell contents
       title="A downtown arts district"
       subtitle="Riverhead has had an arts overlay district for almost 30 years. What it allows, what the Town’s own plans asked of it, how it could be widened, and why it matters for community life."
     >

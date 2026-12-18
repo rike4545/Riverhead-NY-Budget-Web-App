@@ -16,6 +16,7 @@ export default function PlainCallout({
   const Heading = `h${headingLevel}` as 'h2' | 'h3' | 'h4'
   return (
     <section
+      data-plain-callout
       style={{
         background: 'var(--rbl-info-bg)', border: '1px solid var(--rbl-info-border)',
         borderRadius: 14, padding: '18px 22px 20px', marginBottom: 20, width: 'fit-content', maxWidth: '100%', boxSizing: 'border-box',

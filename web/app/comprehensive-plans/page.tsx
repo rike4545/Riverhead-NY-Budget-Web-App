@@ -26,7 +26,7 @@ export const metadata = {
 
 export default function ComprehensivePlansPage() {
   return (
-    <PageShell
+    <PageShell contents
       title="The 2003 and 2024 Comprehensive Plans compared"
       subtitle="What changed in the Town’s long-range plan in twenty years, subject by subject, in each plan’s own words."
     >

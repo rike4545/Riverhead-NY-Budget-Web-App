@@ -172,3 +172,12 @@ summary{min-height:24px}input[type=range]{min-height:24px}
   html.eff-quality-printing body, html.eff-quality-printing main { margin: 0 !important; padding: 0 !important; background: #fff !important; }
   html.eff-quality-printing #eff-quality-report { border: 0 !important; border-radius: 0 !important; padding: 0 !important; margin: 0 !important; }
 }
+
+.rbl-on-this-page{margin:0 0 22px}
+.rbl-on-this-page details{border:1px solid var(--rbl-border-subtle);border-radius:12px;background:var(--rbl-surface);padding:0 16px;width:fit-content;max-width:100%;box-sizing:border-box}
+.rbl-on-this-page summary{min-height:44px;display:flex;align-items:center;cursor:pointer;color:var(--rbl-title);font-weight:700;font-size:15.5px}
+.rbl-on-this-page details[open]{padding-bottom:12px}
+.rbl-on-this-page ol{margin:0;padding-left:20px;display:grid;gap:6px;max-width:72ch}
+.rbl-on-this-page li{font-size:15.5px;line-height:1.55}
+.rbl-on-this-page a{color:var(--rbl-link);text-decoration:none}
+.rbl-on-this-page a:hover{text-decoration:underline;text-underline-offset:3px}

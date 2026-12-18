@@ -3,7 +3,7 @@
 // Checks resident routes, generated data integrity, freshness, evidence contracts,
 // claim-level provenance, meeting status, and search payload guardrails before deployment.
 
-import { existsSync, readFileSync, statSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import { join } from 'node:path'
 import { realRaiseExamples } from '../lib/pba-step-schedule.ts'
 import { drawsByFund, fundBalanceLines, tableCorrects } from '../lib/fund-balance-lines.ts'
@@ -170,6 +170,17 @@ if (existsSync(path('out/data/meta.json'))) {
 
 const home = readFileSync(path('out/index.html'), 'utf8')
 for (const text of ['Payroll Explorer', 'What would you like to understand?', 'Latest available data snapshot', 'Search the records']) if (!home.includes(text)) fail(`Missing expected home-page content: ${text}`)
+
+// Long pages that opt into an "On this page" list (PageShell's `contents` prop) must still render it.
+{
+  const appDir = path('app')
+  for (const dir of readdirSync(appDir, { withFileTypes: true })) {
+    const src = join(appDir, dir.name, 'page.tsx')
+    if (!dir.isDirectory() || !existsSync(src) || !/<PageShell contents\b/.test(readFileSync(src, 'utf8'))) continue
+    const built = path('out', dir.name, 'index.html')
+    if (!existsSync(built) || !readFileSync(built, 'utf8').includes('aria-label="On this page"')) fail(`/${dir.name}/ opts into an On this page list but the built page has none`)
+  }
+}
 
 // Meeting UX contract: completed and upcoming states must remain distinct.
 const meetingsPage = readFileSync(path('out/meetings/index.html'), 'utf8')

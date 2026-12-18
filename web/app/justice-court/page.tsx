@@ -31,7 +31,7 @@ export default function JusticeCourtPage() {
   const through = longDate(recordsThrough)
   const pending = steps.find((s) => !s.done)
   return (
-    <PageShell
+    <PageShell contents
       title="200 Howell Avenue and the new Justice Court"
       subtitle={`The plan to turn the former Town Hall into the Town Justice Court: what the Board has decided, what it costs, what has not happened yet, and the grants that could help, as of ${longDate(courtAsOf)}.`}
     >

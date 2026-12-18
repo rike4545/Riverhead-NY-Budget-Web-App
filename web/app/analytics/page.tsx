@@ -74,7 +74,7 @@ export default function AnalyticsPage() {
   const source = `${adoptedYear} Adopted Budget`
 
   return (
-    <PageShell title="Riverhead Financial Health" subtitle="One place to understand where the Town is now, what changed, what could happen next, and the choices the Town Board actually controls.">
+    <PageShell contents title="Riverhead Financial Health" subtitle="One place to understand where the Town is now, what changed, what could happen next, and the choices the Town Board actually controls.">
       <section style={{ ...card, marginBottom: 18 }}>
         <h2 style={{ margin: '5px 0 7px', fontSize: 24 }}>Financial health is a chain of evidence, not one score.</h2>
         <p style={{ color: 'var(--rbl-text-body)', lineHeight: 1.65, margin: 0, maxWidth: 920 }}>Start with official current-year figures, then examine changes, then projections, then policy choices. That sequence keeps adopted numbers, calculations, and scenarios from being mistaken for one another.</p>

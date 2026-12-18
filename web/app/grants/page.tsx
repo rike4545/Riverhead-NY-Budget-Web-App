@@ -28,7 +28,7 @@ export default function GrantsPage() {
   const federalTotal = grantYears.reduce((s, y) => s + y.federal, 0)
   const generalTotal = grantYears.reduce((s, y) => s + y.generalAid, 0)
   return (
-    <PageShell
+    <PageShell contents
       title="Grants"
       subtitle={`What the Town received in grants and State and federal aid from ${firstYear.year} to ${lastYear.year}, and, for each grant the Town Board accepted since 2025, the award and the Town's share of the cost.`}
     >

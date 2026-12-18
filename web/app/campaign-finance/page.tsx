@@ -35,7 +35,7 @@ export default function CampaignFinancePage() {
   const deadline = nextFilingDeadline()
 
   return (
-    <PageShell title={campaignFacts.title} subtitle={campaignFacts.intro}>
+    <PageShell contents title={campaignFacts.title} subtitle={campaignFacts.intro}>
       {deadline && deadline.label !== 'General Election Day' && (
         <div style={{
           background: 'var(--rbl-warn-bg)', border: '1px solid var(--rbl-gold-border)',
