@@ -1,6 +1,7 @@
 import PageShell from '../../components/PageShell'
 import PlainCallout from '../../components/PlainCallout'
 import { debtProfile } from '../../lib/debt-profile'
+import { FSMS } from '../../lib/osc-findings'
 import { appropriations, percentOfAppropriations, unassignedFundBalance } from '../../lib/reserve-policy'
 import { brookhavenNarrowPercent } from '../../lib/fund-balance-policies'
 import {
@@ -110,6 +111,32 @@ export default function CreditRatingPage() {
         </div>
         <p style={{ color: 'var(--rbl-warn)', fontSize: 13, lineHeight: 1.55, marginTop: 14, marginBottom: 0, background: 'var(--rbl-warn-bg)', border: '1px solid var(--rbl-warn-border)', borderRadius: 10, padding: '10px 12px' }}>
           {riverheadRatingGap}
+        </p>
+      </section>
+
+      <h2 style={{ color: 'var(--rbl-title)' }}>The State Comptroller&apos;s fiscal stress score</h2>
+      <section style={{ ...card, marginBottom: 16 }}>
+        <p style={{ color: 'var(--rbl-text-strong)', fontSize: 14.5, lineHeight: 1.65, marginTop: 0 }}>
+          Each year the State Comptroller scores every town on its Fiscal Stress Monitoring System, from 0 to 100, using
+          the annual financial report the town files. For fiscal year {FSMS.fiscalYear} Riverhead scored{' '}
+          <strong>{FSMS.fiscalScores[0].score}</strong>, with the designation <strong>{FSMS.designation}</strong>. It also
+          scored {FSMS.fiscalScores.slice(1).map((s) => `${s.score} in ${s.year}`).join(' and ')}. Its separate
+          environmental score was {FSMS.environmentalScore}.
+        </p>
+        <p style={{ color: 'var(--rbl-text-strong)', fontSize: 14.5, lineHeight: 1.65 }}>
+          A higher score means more signs of stress. The Comptroller designates a town only at these scores:
+        </p>
+        <ul style={{ color: 'var(--rbl-text-strong)', fontSize: 14.5, lineHeight: 1.65, paddingLeft: 20 }}>
+          {FSMS.thresholds.map((t) => <li key={t.label}>{t.quote}.</li>)}
+        </ul>
+        <p style={{ color: 'var(--rbl-text-strong)', fontSize: 14.5, lineHeight: 1.65 }}>
+          A score of zero says the Town&apos;s filed results set off none of the Comptroller&apos;s warning signs. It does
+          not settle the questions on this page: the score looks at the Town&apos;s own finances, while a credit rating
+          also weighs the economy, management and debt.
+        </p>
+        <p style={{ color: 'var(--rbl-text-muted)', fontSize: 12.5, lineHeight: 1.55, marginBottom: 0 }}>
+          Source: the <a href={FSMS.url} style={{ color: 'var(--rbl-link)', fontWeight: 600 }}>Comptroller&apos;s fiscal stress scores</a>,
+          data file updated {FSMS.fileUpdated}, with data as of {FSMS.dataAsOf}. {FSMS.basis}
         </p>
       </section>
 

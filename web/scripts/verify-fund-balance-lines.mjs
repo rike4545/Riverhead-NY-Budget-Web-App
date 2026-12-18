@@ -66,8 +66,8 @@ const cases = [
   },
   {
     name: 'a district named without an amount beside a priced one',
-    funding: statement([line('ES7-9999-000-00000-0', 800000), line('CM5-9999-000-00000-8', null)], ['Sewer District (ES7)', 'Community Preservation — capital']),
-    want: [{ fund: 'Sewer District (ES7)', amount: 800000, unpricedLines: 0 }, { fund: 'Community Preservation — capital', amount: null, unpricedLines: 1 }],
+    funding: statement([line('ES7-9999-000-00000-0', 800000), line('CM5-9999-000-00000-8', null)], ['Sewer Denitrification Reserve (ES7)', 'Community Preservation — capital']),
+    want: [{ fund: 'Sewer Denitrification Reserve (ES7)', amount: 800000, unpricedLines: 0 }, { fund: 'Community Preservation — capital', amount: null, unpricedLines: 1 }],
   },
   {
     name: 'the General Fund beside a district',

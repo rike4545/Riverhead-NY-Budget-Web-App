@@ -42,7 +42,9 @@ export const NON_OPERATING_FUNDS: Record<string, string> = {
   // extract does not carry. Labeled from the Town's own account descriptions
   // on the statement rather than given an official title this site cannot cite.
   ES6: 'Sewer District (ES6)',
-  ES7: 'Sewer District (ES7)',
+  // ES7 in the Town's words: "the Riverhead Sewer Denitrification Reserve Fund
+  // Balance" (Resolution 2026-473), "the No-Net Nitrogen fund" (2026-767).
+  ES7: 'Sewer Denitrification Reserve (ES7)',
   // SW1, PK1 and BID were listed here and are removed. The adopted budget
   // carries Calverton Sewer District as ES3, Public Parking District as ST1 and
   // Business Improvement District as CM1 — all of them OPERATING funds in the

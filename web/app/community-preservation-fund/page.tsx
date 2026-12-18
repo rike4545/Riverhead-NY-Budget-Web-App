@@ -1,6 +1,7 @@
 import PageShell from '../../components/PageShell'
 import PlainCallout from '../../components/PlainCallout'
 import LineChart from '../../components/charts/LineChart'
+import { CPF_AUDIT } from '../../lib/osc-findings'
 import { cpfDebt, cpfDebtPayoffProposal, cpfHistory, cpfMechanics, cpfTotalRevenue, revenueSwing } from '../../lib/cpf'
 import { forgoneHigh, forgoneLow, forgoneThroughYear, fourTownTotal, HOUSING_FUND_RATE, statute } from '../../lib/community-housing'
 
@@ -138,6 +139,34 @@ export default function CommunityPreservationFundPage() {
           <a href={cpfDebtPayoffProposal.source.url} target="_blank" rel="noreferrer" style={{ color: 'var(--rbl-success-strong)', fontWeight: 800 }}>
             {cpfDebtPayoffProposal.source.title}
           </a>.
+        </p>
+      </section>
+
+      <section style={{ ...card, marginBottom: 16 }} aria-labelledby="osc-audit">
+        <h3 id="osc-audit" style={{ marginTop: 0, color: 'var(--rbl-title)' }}>What the State Comptroller&apos;s audit found</h3>
+        <p style={{ color: 'var(--rbl-text-strong)', fontSize: 14.5, lineHeight: 1.65 }}>
+          The State Comptroller audited the fund for {CPF_AUDIT.period} and reported in {CPF_AUDIT.released} (report{' '}
+          {CPF_AUDIT.number}). It looked at all {CPF_AUDIT.collections.count} transfer-tax payments the Town received,{' '}
+          {CPF_AUDIT.collections.total} in all, and at what the fund paid out. In the report&apos;s words:
+        </p>
+        <ul style={{ color: 'var(--rbl-text-strong)', fontSize: 14.5, lineHeight: 1.65, paddingLeft: 20, display: 'grid', gap: 6 }}>
+          {CPF_AUDIT.findings.map((f) => <li key={f.label}><strong>{f.label}.</strong> &ldquo;{f.quote}&rdquo; <span style={{ color: 'var(--rbl-text-muted)' }}>(page {f.page})</span></li>)}
+        </ul>
+        <p style={{ color: 'var(--rbl-text-strong)', fontSize: 14.5, lineHeight: 1.65 }}>
+          Town officials told the auditors the late checks had gone to the wrong office first: &ldquo;{CPF_AUDIT.cause}&rdquo;{' '}
+          (page {CPF_AUDIT.causePage}). The Comptroller recommended that the Supervisor:
+        </p>
+        <ul style={{ color: 'var(--rbl-text-strong)', fontSize: 14.5, lineHeight: 1.65, paddingLeft: 20 }}>
+          {CPF_AUDIT.recommendations.map((r) => <li key={r}>{r}</li>)}
+        </ul>
+        <p style={{ color: 'var(--rbl-text-strong)', fontSize: 14.5, lineHeight: 1.65 }}>
+          <strong>The Town&apos;s response</strong> ({CPF_AUDIT.response.signedBy}, {CPF_AUDIT.response.date}):{' '}
+          &ldquo;{CPF_AUDIT.response.quotes[0]}&rdquo; {CPF_AUDIT.response.summary} The Comptroller&apos;s summary:{' '}
+          &ldquo;{CPF_AUDIT.overall}&rdquo;
+        </p>
+        <p style={{ color: 'var(--rbl-text-muted)', fontSize: 12.5, lineHeight: 1.55, marginBottom: 0 }}>
+          The report asked the Board to send the Comptroller a written corrective action plan within 90 days and encouraged
+          it to make the plan available at the Town Clerk&apos;s office. This site has not found it; the Clerk can be asked for a copy. Source: <a href={CPF_AUDIT.url} style={{ color: 'var(--rbl-link)', fontWeight: 600 }}>{CPF_AUDIT.title} ({CPF_AUDIT.number})</a>.
         </p>
       </section>
 
