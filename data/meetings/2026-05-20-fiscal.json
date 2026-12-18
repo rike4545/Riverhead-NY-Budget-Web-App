@@ -370,7 +370,7 @@
     "funds": [
      "Sewer \u2014 developer fees",
      "Sewer District (ES6)",
-     "Sewer District (ES7)"
+     "Sewer Denitrification Reserve (ES7)"
     ],
     "amount": 1230420.0,
     "accounts": [
@@ -515,7 +515,7 @@
      "ES7-9999-000-00000-0"
     ],
     "fundBalanceFunds": [
-     "Sewer District (ES7)"
+     "Sewer Denitrification Reserve (ES7)"
     ],
     "fundBalanceDraw": 800000.0,
     "fundBalanceClasses": [
@@ -707,7 +707,7 @@
    ],
    "realistic": {
     "verdict": "Draws fund balance \u2014 stated on the Town's own form",
-    "reason": "Section G charges $800,000 to Appropriated Fund Balance in the Sewer District (ES7). This is not an inference from the title: it is the account the Town wrote down, and every dollar of it is surplus that is no longer available for anything else.",
+    "reason": "Section G charges $800,000 to Appropriated Fund Balance in the Sewer Denitrification Reserve (ES7). This is not an inference from the title: it is the account the Town wrote down, and every dollar of it is surplus that is no longer available for anything else.",
     "flag": "reserve-draw",
     "evidence": "account-code"
    },
