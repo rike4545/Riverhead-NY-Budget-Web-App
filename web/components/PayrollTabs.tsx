@@ -31,29 +31,13 @@ export default function PayrollTabs({
     setLink(null)
     setTab(next)
   }
-  const choose = (next: PayrollTab) => {
-    pick(next)
-    requestAnimationFrame(() => document.getElementById('payroll-data')?.scrollIntoView({ behavior: 'smooth', block: 'start' }))
-  }
   const linked = link?.tab === tab ? link : undefined
 
   return (
     <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0,1fr)', gap: 16 }}>
-      <section style={{
-        background: 'var(--rbl-fill-brand)', color: 'white', borderRadius: 18,
-        padding: '22px 24px', 
-      }} aria-labelledby="payroll-question-title">
-        <h2 id="payroll-question-title" style={{ margin: '5px 0 7px', fontSize: 25, lineHeight: 1.2 }}>What do you want to know about Town payroll?</h2>
-        <p style={{ margin: 0, color: '#d3e2ee', lineHeight: 1.55, maxWidth: 800 }}>
-          Keep two numbers separate: <strong>authorized salary</strong> is the Board-set base rate; <strong>actual pay</strong> is what an employee received, including overtime and other compensation.
-        </p>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(220px,1fr))', gap: 9, marginTop: 16 }}>
-          <QuestionButton active={tab === 'actual'} onClick={() => choose('actual')} title="What did employees actually earn?" text="Search 2018–2025 employee earnings." />
-          <QuestionButton active={tab === 'authorized'} onClick={() => choose('authorized')} title="What salaries were authorized?" text="See Board-set base salaries." />
-          <QuestionButton active={tab === 'raises'} onClick={() => choose('raises')} title="Who received a raise?" text="Compare 2025 and 2026 authorized pay." />
-          <QuestionButton active={tab === 'overtime'} onClick={() => choose('overtime')} title="Where is overtime concentrated?" text="Examine overtime and staffing pressure." />
-        </div>
-      </section>
+      <p style={{ margin: 0, color: 'var(--rbl-text-body)', lineHeight: 1.55, maxWidth: '72ch' }}>
+        Keep two numbers separate: <strong>authorized salary</strong> is the Board-set base rate; <strong>actual pay</strong> is what an employee received, including overtime and other compensation.
+      </p>
 
       <div id="payroll-data" style={{ scrollMarginTop: 18 }}>
         <div style={{ display: 'grid', gap: 8 }}>
@@ -74,6 +58,14 @@ export default function PayrollTabs({
         </div>
       </div>
 
+
+      {tab === 'actual' ? <PayrollExplorer link={linked} />
+        : tab === 'authorized' ? <AuthorizedSalary link={linked} />
+        : tab === 'raises' ? <SalaryRaises link={linked} />
+        : tab === 'overtime' ? <OvertimeStaffing {...overtime} />
+        : tab === 'separation' ? <SeparationPay {...separation} />
+        : <PoliceStepSchedule />}
+
       <RecordTrail
         title="Put payroll in context"
         intro="Actual pay is only one part of the public record. Check the budget, Board decisions, fiscal impact, and source documents alongside it."
@@ -85,37 +77,16 @@ export default function PayrollTabs({
           { href: '/sources/', label: 'Source Library', text: 'Inspect the official documents supporting the payroll datasets.' },
         ]}
       />
-
-      {tab === 'actual' ? <PayrollExplorer link={linked} />
-        : tab === 'authorized' ? <AuthorizedSalary link={linked} />
-        : tab === 'raises' ? <SalaryRaises link={linked} />
-        : tab === 'overtime' ? <OvertimeStaffing {...overtime} />
-        : tab === 'separation' ? <SeparationPay {...separation} />
-        : <PoliceStepSchedule />}
     </div>
-  )
-}
-
-function QuestionButton({ active, onClick, title, text }: { active: boolean; onClick: () => void; title: string; text: string }) {
-  return (
-    <button onClick={onClick} style={{
-      textAlign: 'left', cursor: 'pointer', border: '1px solid rgba(255,255,255,.24)', borderRadius: 12,
-      padding: '11px 13px', background: active ? 'rgba(255,255,255,.18)' : 'rgba(255,255,255,.09)', color: 'white',
-      boxShadow: active ? '0 8px 20px rgba(0,0,0,.12)' : 'none',
-    }}>
-      <span style={{ display: 'block', fontWeight: 900, fontSize: 14 }}>{title} →</span>
-      <span style={{ display: 'block', fontSize: 12.5, color: '#dbe7f1', marginTop: 4, lineHeight: 1.4 }}>{text}</span>
-    </button>
   )
 }
 
 function Tab({ active, onClick, title, sub }: { active: boolean; onClick: () => void; title: string; sub: string }) {
   return (
-    <button onClick={onClick} style={{
+    <button type="button" aria-pressed={active} onClick={onClick} style={{
       flex: '1 1 260px', textAlign: 'left', cursor: 'pointer', borderRadius: 12, padding: '12px 16px',
       border: '1px solid', borderColor: active ? 'var(--rbl-accent-border)' : 'var(--rbl-border-strong)',
       background: active ? 'var(--rbl-fill-accent)' : 'var(--rbl-surface)', color: active ? 'white' : 'var(--rbl-text-strong)',
-      boxShadow: active ? '0 10px 24px rgba(31,95,143,.22)' : 'none',
     }}>
       <span style={{ display: 'block', fontWeight: 900, fontSize: 16 }}>{title}</span>
       <span style={{ display: 'block', fontSize: 12.5, color: active ? 'white' : 'var(--rbl-text-body)' }}>{sub}</span>

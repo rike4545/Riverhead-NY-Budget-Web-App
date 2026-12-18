@@ -54,7 +54,6 @@ export default function MeetingsPage() {
       </PlainCallout>
 
       <MeetingTimeline />
-      <BudgetProcessMeetingForecast />
 
       <section style={{ margin: '30px 0 12px' }}>
         <h2 style={{ margin: '4px 0 6px', color: 'var(--rbl-title)', fontSize: 27 }}>What happened, who voted how, and what did it cost?</h2>
@@ -62,6 +61,7 @@ export default function MeetingsPage() {
       </section>
 
       <MeetingRecordExplorer />
+      <BudgetProcessMeetingForecast />
       <ChartCard>
         <MeetingImpact />
       </ChartCard>
