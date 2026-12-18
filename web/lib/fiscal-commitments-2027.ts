@@ -31,7 +31,7 @@ import { AUDIT_2025 } from './audits'
 import { fundBalanceImpact } from './town-square'
 import prediction from '../public/data/budget-2027-prediction-september.json'
 import type { ResolutionFunding } from './account-lookup'
-import { drawsByFund, tableCorrects, type FundDraw, type TableLine } from './fund-balance-lines'
+import { drawsByFund, drawsFundBalance, tableCorrects, type FundDraw, type TableLine } from './fund-balance-lines'
 
 type FiscalRes = {
   number: string
@@ -188,7 +188,8 @@ export type Commitment = {
    * a larger table but read no 9999 row for this fund. `statement` is null
    * when section G names the account without an amount.
    */
-  tableGap?: { statement: number | null; table: number; counted: 'table' | 'statement'; line?: string }
+  /** `named: false`: section G names no fund-balance account at all, and only the adopted table records the draw. */
+  tableGap?: { statement: number | null; table: number; counted: 'table' | 'statement'; line?: string; named?: boolean }
   /** What the resolution says about repaying the draw, quoted. */
   repayment?: string
 }
@@ -230,7 +231,7 @@ const fundDraws = (r: FiscalRes) => drawsByFund(r.funding, r.tableFundBalance)
  */
 const tableGap = (r: FiscalRes, d: FundDraw | undefined): Commitment['tableGap'] => {
   if (!d) return undefined
-  if (tableCorrects(d)) return { statement: d.statement, table: d.table as number, counted: 'table', line: d.rows.join('; ') }
+  if (tableCorrects(d)) return { statement: d.statement, table: d.table as number, counted: 'table', line: d.rows.join('; '), named: d.named }
   const flagged = r.statementBelowTable
   return flagged && d.table === null ? { statement: flagged.statement, table: flagged.table, counted: 'statement' } : undefined
 }
@@ -240,7 +241,7 @@ const generalFundDraw = (r: FiscalRes) => fundDraws(r).find((d) => d.fund === GE
 /** How a draw's section G and adopted table compare, in a sentence for its row. */
 export const gapNote = (gap: NonNullable<Commitment['tableGap']>) =>
   gap.counted === 'table'
-    ? `The budget table the Board adopted moves “${gap.line}”; section G of the fiscal impact statement ${gap.statement === null ? 'names the account without an amount' : `says ${usd0(gap.statement)}`}. The vote is the appropriation, so the table’s figure is counted.`
+    ? `The budget table the Board adopted moves “${gap.line}”; section G of the fiscal impact statement ${gap.named === false ? 'names no fund-balance account' : gap.statement === null ? 'names the account without an amount' : `says ${usd0(gap.statement)}`}. The vote is the appropriation, so the table’s figure is counted.`
     : `Section G says ${usd0(gap.statement ?? 0)}, less than the ${usd0(gap.table)} on the resolution’s own budget table. Counted at section G’s figure until the table is checked against the packet.`
 
 /**
@@ -268,7 +269,7 @@ const generalFundBalanceDraws = allRes.filter(
   (r) =>
     isAdopted(r) &&
     !amendsLaterBudget(r) &&
-    r.funding?.drawsFundBalance === true &&
+    drawsFundBalance(r) &&
     (generalFundDraw(r)?.amount ?? 0) > 0,
 )
 
@@ -313,7 +314,7 @@ export const otherTierDrawTotal = otherTierGeneralFundDraws.reduce((s, d) => s +
  * an amount stays unpriced even when the other fund's line has one.
  */
 export const otherFundDraws = allRes
-  .filter((r) => isAdopted(r) && !amendsLaterBudget(r) && r.funding?.drawsFundBalance === true)
+  .filter((r) => isAdopted(r) && !amendsLaterBudget(r) && drawsFundBalance(r))
   .flatMap((r) =>
     fundDraws(r)
       .filter((d) => d.fund !== GENERAL_FUND)

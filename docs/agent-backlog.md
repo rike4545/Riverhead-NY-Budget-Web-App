@@ -64,32 +64,13 @@ three practice agents and checking the fund-balance ledger. Each agent's file ho
     statement and page each figure comes from, and its basis
     (government-wide, measured under GASB 101). Label them so on the site,
     and check they aren't set against fund balance.
-12. **Fund-balance rows that section G leaves out.** The parser now reads
-    the 9999 rows of each adopted budget table (`tableFundBalance`). It counts
-    a row only in a fund whose section G names a fund-balance source, because
-    the table's FROM and TO columns don't survive text extraction. Seven
-    adopted tables name a 9999 account that section G doesn't, so none of
-    them is counted:
-    - 2026-284, 2026-285 and 2026-286 (April 7): two Highway Department dump
-      trucks and a chassis with a sander, each with a row "DA1-9999-000-00000-0
-      - Appropriated Fund Balance": $399,625.00, $256,395.00 and $248,270.00.
-      Section G names only the equipment line, DA1-5-5130-240-000-00000.
-    - 2026-767 (August 18): "ES7-9999-000-00000-0 Appropriated Fund Balance
-      $650,000.00" into equipment lines in ES1, ES3 and ES5. The statement
-      answers "No" and leaves section G blank. The table also moves one fund's
-      balance straight into three other funds' lines with no transfer
-      accounts.
-    - 2026-471 (May 20): A01-9999 $7,677.64 into "A01-1001-002-00000-A
-      Property Taxes-Chap 217/251", a revenue line, not an appropriation.
-    - 2026-569 and 2026-577 (June 16): closeouts returning $17,972.55 and
-      $1,500.00 to the Community Benefit Funds balance. These are TO rows, not
-      draws.
-
-    Decide the direction of each row from its own table: the row order, the
-    explicit "From" and "To" lines on 2026-284, and FROM totals that must equal
-    TO totals. Then count the draws, with tests. Counting 2026-284, 2026-285,
-    2026-286 and 2026-767 would add $1,554,290 to the other-funds total on
-    `/fund-balance-draws/`.
+12. **A "No" statement whose adopted table draws fund balance.** 2026-767
+    answers "No" fiscal impact and leaves section G blank, while its adopted
+    table moves $650,000 out of ES7's fund balance (now counted on
+    `/fund-balance-draws/`). `web/lib/statement-contradictions.ts` reads only
+    section G, so it does not list it. Decide whether a table-only draw belongs
+    among the statements that contradict themselves, and say so on
+    `/fiscal-impact/` if it does.
 13. **Then sweep the site with `accounting-expert`**, one library a run,
     starting with the consumers of `web/lib/audits.ts`.
 
@@ -152,6 +133,21 @@ three practice agents and checking the fund-balance ledger. Each agent's file ho
 
 ## Done
 
+- 2026-12-18: Fund-balance rows section G leaves out are read from the adopted
+  table (Ready item 12). `table_row_reads` in `etl/parse_fiscal_impact.py`
+  says what each 9999 row does, from the balanced FROM and TO blocks
+  `budget_tables` reads: a "draw" into spending lines, a "return" to the
+  balance, or a "swap" into another revenue line. Rows the table cannot read
+  are left to section G. A draw in a fund section G does not name now counts:
+  2026-284, 2026-285 and 2026-286 (three Highway trucks, $904,290) and 2026-767
+  (the $650,000 Vactor truck from ES7). That adds $1,554,290 to the other-funds
+  total on `/fund-balance-draws/`, lists the three truck purchases on
+  `/budget-changes/`, and gives each a read from the adopted table instead of a
+  guess from its title. 2026-471 reads as a swap (a lot cleanup's cost moved to
+  the property-tax line that recovers it), and 2026-569 and 2026-577 as
+  returns: none of the three is counted. Where section G does name the fund,
+  the table reads a draw on every row (31 rows in 29 resolutions), so the rule
+  agrees with the Town's own forms. Tests on both sides.
 - 2026-12-18: The Town's fiscal stress result and OSC's CPF audit are on the
   site (Ready items 6 and 8). `/credit-rating/` gives the Fiscal Stress
   Monitoring System result: a fiscal score of 0 for 2023, 2024 and 2025, with

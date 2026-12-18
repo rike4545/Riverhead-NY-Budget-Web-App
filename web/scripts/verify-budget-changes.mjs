@@ -51,7 +51,10 @@ for (const m of inYear) {
   for (const r of m.resolutions) {
     if (r.vote?.adopted !== true) continue
     const accounts = r.funding?.accounts ?? []
-    const reason = budgetChangeReason(r.title, accounts, r.funding?.drawsFundBalance === true)
+    // A draw section G names, or one only the adopted table records (a 9999 row
+    // the ETL reads as moved into spending lines: 2026-284, 2026-767).
+    const draws = r.funding?.drawsFundBalance === true || (r.tableFundBalance ?? []).some((t) => t.reads === 'draw')
+    const reason = budgetChangeReason(r.title, accounts, draws)
     if (reason) expected.set(`${m.slug}:${r.number ?? r.title}`, { reason, table: readTable(accounts) })
   }
 }

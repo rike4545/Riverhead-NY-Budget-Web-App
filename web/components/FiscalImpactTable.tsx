@@ -36,7 +36,7 @@ export type FiscalResolution = {
   // Whether the preparer (section J) and the Accounting Office (section M)
   // dated the statement. Absent on meetings parsed before it was read.
   signoff?: { preparerDated: boolean; accountingDated: boolean } | null
-  realistic: { verdict: string; reason: string; flag: string; evidence?: 'account-code' | 'category' | 'statement-text' | 'resolution-text' }
+  realistic: { verdict: string; reason: string; flag: string; evidence?: 'account-code' | 'category' | 'statement-text' | 'resolution-text' | 'adopted-table' }
   vote: { adopted: boolean | null; tag: string | null; ayes: number | null; nays: number | null } | null
 }
 
@@ -67,6 +67,7 @@ const FLAG_STYLE: Record<string, { bg: string; fg: string; label: string }> = {
 const EVIDENCE_BADGE: Record<string, { label: string; title: string }> = {
   'account-code': { label: 'from the account code', title: "Read from the account code the Town wrote in section G, not inferred from the resolution's title." },
   'resolution-text': { label: 'from the resolution', title: 'Read from what the resolution itself orders, closing a finished capital project, not inferred from its title.' },
+  'adopted-table': { label: 'from the adopted budget table', title: 'Read from the budget table the Board adopted in the resolution, which moves money out of fund balance; section G of the statement names no fund-balance account.' },
 }
 
 /** Either kind of correction to the Town's own fiscal-impact answer. */
