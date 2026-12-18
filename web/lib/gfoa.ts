@@ -309,7 +309,7 @@ export const gfoaCategories: GfoaCategory[] = [
       'When can the public participate?',
     ],
     howWeAddress:
-      'The statutory calendar, the tax-cap override mechanics, every Board vote on record with who voted how, fiscal-impact reads on resolutions, and a plain-English guide to the vocabulary. The Board’s own rules of procedure are laid out too: the two public-comment windows, the five-minute limit on resolutions, and the fact that a public hearing carries no time limit at all.',
+      'The statutory calendar, the tax-cap override mechanics, every Board vote on record with who voted how, fiscal-impact reads on resolutions, and a plain-English guide to the vocabulary. The Board’s own rules of procedure, as amended in March 2025, are laid out too: the two public-comment windows of three minutes per speaker, and public hearings, which have no set time limit unless the chair holds every speaker to the same one.',
     status: 'strong', selfScore: 10,
     link: `${base}/meetings/`, linkLabel: 'Board votes',
   },
