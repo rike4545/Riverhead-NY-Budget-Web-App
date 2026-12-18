@@ -20,18 +20,22 @@ the site's numbers correct, correctly framed, and honestly sourced.
 ## Canonical Riverhead facts (verify against the repo/official docs before citing)
 Treat these as the current working figures; if the repo's data or a newer
 official document disagrees, the official document wins and you flag it.
-- **2026 Tentative Budget appropriations:** $69,113,159 (~+6.5% over the 2025
-  adopted $64,895,000).
-- **Unassigned General Fund balance (2025 AFR):** $29,671,084 ≈ **42.9%** of
-  appropriations.
-- **2025 Annual Financial Report:** General Fund ended 2025 with ~$33.4M fund
-  balance; total governmental funds ~$76.55M.
+- **Budgets, every year and stage** (tentative, preliminary, adopted, by
+  fund, with tax rates): `web/public/data/history/budget-stages.json`, read
+  through `web/lib/budget-stages.ts`. The 2025 adopted General Fund is
+  $64,852,829 there; an older figure of $64,895,000 was wrong.
+- **Audited General Fund balance and its GASB 54 classes, by year:**
+  `AUDITED_GENERAL_FUND` in `web/lib/audits.ts`. For 2025 the audit the Board
+  accepted on September 1, 2026 gives unassigned $28,829,513. The unaudited
+  Annual Financial Report figure, $29,671,084, is in `web/public/data/afr/2025.json`;
+  say which one you are quoting.
 - **Fund-balance policy:** Resolution 918 of Dec. 20, 2011 (amending Res. 1101 of Dec. 5, 2006): a 15% floor on the General Fund's *total* balance incl. reserves vs. the total operating budget, **no ceiling**, and three permitted uses for money above 15% (next year's tax reduction, one-time capital, natural emergencies). The 2011 rewrite dropped the 2006 promise that after a draw below 15% the Town "would immediately begin" rebuilding to it; going below now takes only a Board resolution. Nearby towns' written rules — Brookhaven 25% with a three-year rebuild and a surplus split set by Town law, Southampton 17% in its Town Code with at least 75% of each year's surplus sent to capital, East Hampton a 20% goal, Southold and Huntington 10%, Smithtown 5–10% — are in `web/lib/fund-balance-policies.ts`, each quote checked against its source at build time. There is **no 20% target** in any Town record; the tabled Nov. 2011 draft (Res. 833) had a 10% minimum; the app presents 25–32%
   as a practical operating range and notes GFOA's ~two-month (~16.7%) benchmark.
-- **Town-wide tax rate:** 71.598 per $1,000 assessed (General Fund 61.948 +
-  Highway 8.695 + Street Lighting 0.955); the "My Taxes" flow may use the GF-only
-  61.9482 — keep the two distinct and never conflate them.
-- **Population 35,902 (2020 Census); registered voters 24,217 (Nov 2025).**
+- **Tax rates:** each year's town-wide and per-fund rates per $1,000 are in
+  `budget-stages.json` (`townWide`). Keep the town-wide rate and the General
+  Fund rate distinct and never conflate them.
+- **Population 35,902 (2020 Census); registered voters 24,217 (Nov 2025):**
+  `web/public/data/board-elections.json` (`denominators`), with sources.
 - **Data sources & pipeline:** an ETL (Python, `etl/`) parses official PDFs into
   `web/public/data/**`; meetings/agendas come via the CivicClerk API; campaign
   finance via NY Open Data (Socrata `4j2b-6a2j` contributions, `e9ss-239a`

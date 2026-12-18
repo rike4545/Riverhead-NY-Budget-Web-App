@@ -41,37 +41,15 @@ three practice agents and checking the fund-balance ledger. Each agent's file ho
 
 **`osc-expert`**
 
-6. **The Town's fiscal stress result isn't on the site.**
-   `lib/budget-concepts.ts` tells residents to ask for "the Town's current OSC
-   fiscal-stress score". OSC's *Fiscal Stress Monitoring System –
-   Municipalities: Fiscal Year 2025 Results* (September 2026) scored 1,354
-   municipalities and designated 22. Riverhead is named neither among them nor
-   among the late filers in its appendix. Confirm the Town's designation and
-   scores, for 2025 and earlier years, in OSC's data. Then show them where the
-   site discusses fiscal health, such as `/analytics/` and `/credit-rating/`.
 7. **The "reasonable amount" rule.** The Comptroller's manual (p. 24) says
    towns may carry over a "reasonable amount" of fund balance (Chapter 528 of
    the Laws of 2000), measured on unrestricted fund balance since GASB 54.
    Check whether `/reserves/` explains it beside the balance above the floor.
    Do it with item 2.
-8. **OSC's audits of the Town aren't cited anywhere.**
-   - *Peconic Bay Community Preservation Funds* (P7-23-25, February 23,
-     2024). It found nine collections totaling $5.3 million "not deposited
-     within 10 days, as required by Town Law Section 29". The Town disagreed
-     with parts but "initiated corrective action".
-   - *Adequacy of 2021 Budgets* (S9-21-13, June 4, 2021).
-   - *Allocation of Administrative Costs* (2012M-247, March 1, 2013).
-
-   Read each. Cite P7-23-25 on `/community-preservation-fund/`, with the
-   Town's response, and decide where the other two belong. Add each to
-   `web/lib/osc-guidance.ts` and to the registry in
-   `web/lib/authority-audit.ts`.
-9. **Name the ES7 fund in the Town's words.** Resolution 2026-473 says "the
-   Riverhead Sewer Denitrification Reserve Fund Balance be used for $800,000".
-   `/fund-balance-draws/` shows the fund as "Sewer District (ES7)", a
-   placeholder in `web/lib/account-lookup.ts`. Use the resolution's name, and
-   say it is a reserve, which is restricted fund balance.
-
+8. **OSC's other two audits of the Town aren't cited.** *Adequacy of 2021
+   Budgets* (S9-21-13, June 4, 2021) and *Allocation of Administrative Costs*
+   (2012M-247, March 1, 2013): find their PDFs on OSC's audits page (guessed
+   URLs return 404), read each, and decide where it belongs.
 **`accounting-expert`**
 
 10. **Get ready for GASB 103's budget variances.** From its 2026 statements
@@ -127,16 +105,6 @@ three practice agents and checking the fund-balance ledger. Each agent's file ho
 17. **2026-486's stated amount.** "S-Power agreed to pay the sum of
     $150,000.00, of which $91,165.00 remains" is labelled a cost. Check the
     packet: it may be money coming in or background.
-18. **`riverhead-domain-expert`'s "canonical facts" are out of date.**
-    - Its unassigned balance is the unaudited $29,671,084 (42.9%). The audit
-      the Board accepted on September 1, 2026 gives $28,829,513
-      (`web/lib/audits.ts`).
-    - It gives the 2025 adopted General Fund as $64,895,000; the budget data
-      has $64,852,829.
-    - Its "~$33.4M" General Fund balance predates the audit.
-
-    Update the facts from the data files, or replace the list with the files
-    that hold them.
 19. **Recheck GFOA's award criteria when its online application opens.** GFOA
     expects it in January 2027. On 2026-10-03 its criteria page and its draft
     application form (dated October 1, 2026) disagreed: the page gives
@@ -184,6 +152,22 @@ three practice agents and checking the fund-balance ledger. Each agent's file ho
 
 ## Done
 
+- 2026-12-18: The Town's fiscal stress result and OSC's CPF audit are on the
+  site (Ready items 6 and 8). `/credit-rating/` gives the Fiscal Stress
+  Monitoring System result: a fiscal score of 0 for 2023, 2024 and 2025, with
+  no designation (data as of August 31, 2026). `/community-preservation-fund/`
+  gives audit P7-23-25: nine collections totaling $5.3 million deposited late,
+  seven totaling $5.3 million with no date received, disbursements proper. It
+  also gives the Town's December 19, 2023 response. The records are kept in
+  `etl/data/osc/`, and `verify-osc-findings.mjs` checks every quote against
+  them. Both are in `osc-guidance.ts` and `authority-audit.ts`. The other two
+  audits stay in Ready.
+- 2026-12-18: ES7 is named in the Town's words, "Sewer Denitrification Reserve
+  (ES7)": 2026-473 calls it "the Riverhead Sewer Denitrification Reserve Fund
+  Balance" and 2026-767 "the No-Net Nitrogen fund" (Ready item 9). Neither
+  names a GASB 54 tier, so none is assumed. `riverhead-domain-expert` now
+  points to the data files for budgets, audited balances, tax rates and
+  voters, instead of figures that had gone stale (Ready item 18).
 - 2026-10-05: Adopted the 25 skills from addyosmani/agent-skills (commit
   1401c8b, MIT License) into `.claude/skills/`, with the checklists they link
   to in `.claude/references/`. They are unchanged copies. `CLAUDE.md` says

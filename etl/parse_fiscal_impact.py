@@ -492,7 +492,12 @@ FUND_PREFIXES: dict[str, str] = {
     # moves money through both: ES7 holds the fund balance and transfers out to
     # ES2 and ES6.
     "ES6": "Sewer District (ES6)",
-    "ES7": "Sewer District (ES7)",
+    # ES7 is named by the Town's own resolutions: 2026-473 draws $800,000 from
+    # ES7-9999 and says "the Riverhead Sewer Denitrification Reserve Fund
+    # Balance be used for $800,000"; 2026-767 draws $650,000 from ES7-9999 and
+    # calls it "the No-Net Nitrogen fund". Neither names a GASB 54 tier, so none
+    # is assumed (fund_balance_class below).
+    "ES7": "Sewer Denitrification Reserve (ES7)",
     "Z14": "Calverton Parks Community Development Agency",
     "A04": "Police Athletic League", "A06": "Recreation Program Fund",
     "CM1": "Business Improvement District", "CM2": "East Creek Docking Facility",
