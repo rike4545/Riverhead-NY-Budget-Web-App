@@ -123,7 +123,10 @@
      "fund": "SM1",
      "name": "Appropriated Fund Balance",
      "amount": 80000.0,
-     "row": "SM1-9999-000-00000-0 Appropriated Fund Balance $80,000"
+     "row": "SM1-9999-000-00000-0 Appropriated Fund Balance $80,000",
+     "reads": "draw",
+     "fundName": "Ambulance District",
+     "tier": null
     }
    ],
    "budgetTables": [
@@ -231,7 +234,10 @@
      "fund": "A01",
      "name": "Appropriated Fund Balance",
      "amount": 7677.64,
-     "row": "A01-9999-000-00000-0 Appropriated Fund Balance $7,677.64"
+     "row": "A01-9999-000-00000-0 Appropriated Fund Balance $7,677.64",
+     "reads": "swap",
+     "fundName": "General Fund",
+     "tier": null
     }
    ],
    "budgetTables": [
@@ -604,7 +610,10 @@
      "fund": "ES7",
      "name": "Appropriated Fund Balance",
      "amount": 800000.0,
-     "row": "ES7-9999-000-00000-0 Appropriated Fund Balance $800,000"
+     "row": "ES7-9999-000-00000-0 Appropriated Fund Balance $800,000",
+     "reads": "draw",
+     "fundName": "Sewer Denitrification Reserve (ES7)",
+     "tier": null
     }
    ],
    "budgetTables": [
@@ -3762,7 +3771,10 @@
      "fund": "A01",
      "name": "Fund Balance",
      "amount": 72400.0,
-     "row": "A01-9999-000-00000-0 Fund Balance $72,400"
+     "row": "A01-9999-000-00000-0 Fund Balance $72,400",
+     "reads": "draw",
+     "fundName": "General Fund",
+     "tier": null
     }
    ],
    "budgetTables": [
