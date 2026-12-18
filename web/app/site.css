@@ -68,8 +68,8 @@ summary{min-height:24px}input[type=range]{min-height:24px}
 .home-intro{margin:0;color:var(--rbl-text-body);font-size:clamp(16.5px,1.6vw,18.5px);line-height:1.6}
 .home-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;margin-top:22px}
 .home-primary-action,.home-secondary-action{min-height:44px;display:inline-flex;align-items:center;gap:9px;text-decoration:none;font-size:16px;font-weight:700}
-.home-primary-action{padding:0 18px;border:1px solid var(--rbl-title);border-radius:10px;background:var(--rbl-title);color:#fff}
-.home-primary-action:hover{background:#163349}
+.home-primary-action{padding:0 18px;border:1px solid var(--rbl-primary);border-radius:10px;background:var(--rbl-primary);color:var(--rbl-on-fill)}
+.home-primary-action:hover{background:var(--rbl-primary-hover);border-color:var(--rbl-primary-hover)}
 .home-secondary-action{color:var(--rbl-link)}
 .home-secondary-action:hover{text-decoration:underline;text-underline-offset:4px}
 .home-places{margin:clamp(36px,5vw,56px) 0 0}

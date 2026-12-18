@@ -157,7 +157,7 @@ export default function ElectionMap({
   const groups = contests.map((c) => c.election).filter((x, i, a) => a.indexOf(x) === i)
   const btn = (on: boolean) => ({
     minHeight: 36, padding: '6px 12px', borderRadius: 999, border: `1px solid ${on ? 'var(--rbl-link)' : 'var(--rbl-border)'}`,
-    background: on ? 'var(--rbl-link)' : 'var(--rbl-surface)', color: on ? 'var(--rbl-on-series)' : 'var(--rbl-text-strong)', fontWeight: 600, fontSize: 14.5, cursor: 'pointer',
+    background: on ? 'var(--rbl-link)' : 'var(--rbl-surface)', color: on ? 'var(--rbl-on-fill)' : 'var(--rbl-text-strong)', fontWeight: 600, fontSize: 14.5, cursor: 'pointer',
   }) as const
   const label = { display: 'block', fontSize: 13.5, fontWeight: 700, color: 'var(--rbl-text-muted)', marginBottom: 4 } as const
   const select = { minHeight: 40, padding: '6px 10px', borderRadius: 8, border: '1px solid var(--rbl-border)', background: 'var(--rbl-surface)', color: 'var(--rbl-text-strong)', fontSize: 15, width: '100%' } as const

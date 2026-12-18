@@ -69,7 +69,7 @@ export default function CandidateWatchPage() {
                   <div style={{ padding: '18px 20px 14px' }}>
                     <div style={{ fontSize: 21, fontWeight: 900, color: 'var(--rbl-title)', lineHeight: 1.2 }}>{c.name}</div>
                     <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 8 }}>
-                      <span style={{ background: c.incumbent ? 'var(--rbl-fill-brand)' : 'var(--rbl-surface-2)', color: c.incumbent ? 'white' : 'var(--rbl-title)', border: '1px solid var(--rbl-fill-brand)', fontWeight: 800, fontSize: 12, padding: '3px 11px', borderRadius: 999 }}>
+                      <span style={{ background: c.incumbent ? 'var(--rbl-primary)' : 'var(--rbl-surface-2)', color: c.incumbent ? 'var(--rbl-on-fill)' : 'var(--rbl-title)', border: '1px solid var(--rbl-primary)', fontWeight: 800, fontSize: 12, padding: '3px 11px', borderRadius: 999 }}>
                         {c.incumbent ? 'Incumbent' : 'Challenger'}
                       </span>
                       <span style={{ background: p.tint, color: p.color, fontWeight: 800, fontSize: 12, padding: '3px 11px', borderRadius: 999 }}>
@@ -77,7 +77,7 @@ export default function CandidateWatchPage() {
                       </span>
                     </div>
                     <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 12 }}>
-                      <a href={c.website} target="_blank" rel="noreferrer" style={{ background: 'var(--rbl-fill-brand)', color: 'white', padding: '8px 14px', borderRadius: 9, fontSize: 13, fontWeight: 800, textDecoration: 'none' }}>
+                      <a href={c.website} target="_blank" rel="noreferrer" style={{ background: 'var(--rbl-primary)', color: 'var(--rbl-on-fill)', padding: '8px 14px', borderRadius: 9, fontSize: 13, fontWeight: 800, textDecoration: 'none' }}>
                         Campaign site ↗
                       </a>
                       {c.socialMedia.map((s) => (

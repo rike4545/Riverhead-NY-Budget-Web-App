@@ -117,8 +117,9 @@ export default function CampaignFinance({
           onClick={refresh}
           disabled={status === 'loading'}
           style={{
-            background: status === 'loading' ? '#93c5fd' : 'var(--rbl-fill-accent)',
+            background: 'var(--rbl-fill-accent)',
             color: 'white',
+            opacity: status === 'loading' ? 0.6 : 1,
             border: 'none',
             borderRadius: 10,
             padding: '10px 16px',

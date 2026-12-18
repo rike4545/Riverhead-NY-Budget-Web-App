@@ -22,6 +22,10 @@ const longDate = (iso: string) => new Date(`${iso}T12:00:00`).toLocaleDateString
 const shortDate = (iso: string) => new Date(`${iso}T12:00:00`).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
 const SEQ = ['var(--rbl-map-seq-1)', 'var(--rbl-map-seq-2)', 'var(--rbl-map-seq-3)', 'var(--rbl-map-seq-4)', 'var(--rbl-map-seq-5)']
 const shade = (v: number) => SEQ[Math.min(4, Math.floor(v * 5))]
+// Text on each shade. The middle shade is mid-teal in dark mode, where only
+// dark text reads, so it has its own token.
+const INK = ['var(--rbl-text-strong)', 'var(--rbl-text-strong)', 'var(--rbl-on-map-seq-3)', 'var(--rbl-on-series)', 'var(--rbl-on-series)']
+const ink = (v: number) => INK[Math.min(4, Math.floor(v * 5))]
 const VOTE_STYLE: Record<string, { label: string; bg: string; fg: string }> = {
   aye: { label: 'Yes', bg: 'var(--rbl-surface-2)', fg: 'var(--rbl-text-body)' },
   nay: { label: 'No', bg: 'var(--rbl-map-other-4)', fg: 'var(--rbl-on-series)' },
@@ -81,7 +85,7 @@ export default function BoardVotesPage() {
                     if (!p || !p.both) return <td key={c.last} style={{ ...cell, color: 'var(--rbl-text-muted)', fontSize: 12.5 }}>did not serve together</td>
                     const v = p.same / p.both
                     return (
-                      <td key={c.last} style={{ ...cell, background: shade(v), color: v >= 0.6 ? 'var(--rbl-on-series)' : 'var(--rbl-text-strong)', borderRadius: 6 }}>
+                      <td key={c.last} style={{ ...cell, background: shade(v), color: ink(v), borderRadius: 6 }}>
                         <strong>{pct(v)}</strong>
                         <span style={{ display: 'block', fontSize: 12.5 }}>{p.same} of {p.both}</span>
                       </td>

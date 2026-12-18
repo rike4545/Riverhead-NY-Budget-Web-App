@@ -2,7 +2,7 @@
 // The W3C checker validates markup; this pass checks the rendered experience at
 // phone and desktop widths and runs axe against representative resident workflows.
 import { createServer } from 'node:http'
-import { createReadStream, existsSync, mkdirSync, statSync, writeFileSync } from 'node:fs'
+import { createReadStream, existsSync, mkdirSync, readdirSync, statSync, writeFileSync } from 'node:fs'
 import { extname, join, resolve, sep } from 'node:path'
 import { createRequire } from 'node:module'
 
@@ -22,6 +22,8 @@ const screenshotRoutes = new Set(['/', '/what-changed/', '/reserves/', '/budget-
 const failures = []
 const layoutIssues = []
 const accessibility = []
+const controlIssues = []
+let controlPagesChecked = 0
 const mime = {
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8',
   '.css': 'text/css; charset=utf-8', '.json': 'application/json; charset=utf-8',
@@ -132,9 +134,97 @@ try {
       layoutIssues.push({ route, issue: String(error).slice(0, 500) })
     }
   }
+
+  // Controls in both colour schemes, on every page. axe above runs in light
+  // mode only and reports contrast as a warning, so a button whose text fades
+  // into its fill in dark mode (white on a fill that turns light there) went
+  // unnoticed. This measures each button, picker and button-styled link against
+  // the colour behind it and fails below WCAG AA (4.5:1, or 3:1 for large text).
+  const pages = []
+  const walk = (dir, rel) => {
+    for (const name of readdirSync(dir)) {
+      const full = join(dir, name)
+      if (statSync(full).isDirectory()) { if (!['_next', 'data', 'downloads', 'browser-snapshots'].includes(name)) walk(full, `${rel}${name}/`) }
+      else if (name === 'index.html') pages.push(`/${rel}`)
+    }
+  }
+  walk(out, '')
+  const themed = await browser.newContext({ viewport: { width: 1280, height: 900 }, deviceScaleFactor: 1, colorScheme: 'dark', reducedMotion: 'reduce' })
+  const queue = [...pages.sort()]
+  const checkRoute = async (route) => {
+    const tab = await themed.newPage()
+    tab.setDefaultTimeout(15000)
+    try {
+      await tab.goto(`${origin}${basePath}${route}`, { waitUntil: 'networkidle', timeout: 30000 }).catch(() => tab.waitForLoadState('load'))
+      for (const scheme of ['dark', 'light']) {
+        if (scheme === 'light') {
+          await tab.emulateMedia({ colorScheme: 'light' })
+          const switched = await tab.waitForFunction(() => document.documentElement.getAttribute('data-theme') === 'light', null, { timeout: 3000 }).then(() => true, () => false)
+          if (!switched) { controlIssues.push({ route, scheme, issue: 'the page did not switch to light mode' }); continue }
+        }
+        for (const c of await tab.evaluate(measureControls)) controlIssues.push({ route, scheme, ...c })
+      }
+    } catch (error) {
+      controlIssues.push({ route, issue: String(error).slice(0, 300) })
+    } finally {
+      await tab.close()
+    }
+  }
+  await Promise.all(Array.from({ length: 4 }, async () => { while (queue.length) await checkRoute(queue.shift()) }))
+  controlPagesChecked = pages.length
+  await themed.close()
 } finally {
   await browser.close()
   await new Promise((resolveClose) => server.close(resolveClose))
+}
+
+// Runs in the page. Returns the controls whose text is below WCAG AA contrast.
+function measureControls() {
+  document.querySelectorAll('details').forEach((d) => { d.open = true })
+  const parse = (s) => {
+    let m = s && s.match(/^rgba?\(([\d.]+),\s*([\d.]+),\s*([\d.]+)(?:,\s*([\d.]+))?\)$/)
+    if (m) return { r: +m[1], g: +m[2], b: +m[3], a: m[4] === undefined ? 1 : +m[4] }
+    m = s && s.match(/^color\(srgb ([\d.]+) ([\d.]+) ([\d.]+)(?: \/ ([\d.]+))?\)$/)
+    if (m) return { r: m[1] * 255, g: m[2] * 255, b: m[3] * 255, a: m[4] === undefined ? 1 : +m[4] }
+    return null
+  }
+  const over = (top, bottom) => ({ r: top.r * top.a + bottom.r * (1 - top.a), g: top.g * top.a + bottom.g * (1 - top.a), b: top.b * top.a + bottom.b * (1 - top.a), a: 1 })
+  const luminance = (c) => { const f = (v) => { v /= 255; return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4 }; return 0.2126 * f(c.r) + 0.7152 * f(c.g) + 0.0722 * f(c.b) }
+  const contrast = (a, b) => { const x = luminance(a), y = luminance(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05) }
+  const behind = (el) => {
+    const layers = []
+    for (let e = el; e; e = e.parentElement) {
+      const cs = getComputedStyle(e)
+      let c = parse(cs.backgroundColor)
+      if (cs.backgroundImage.includes('gradient')) { const stop = cs.backgroundImage.match(/rgba?\([^)]*\)/); if (stop) c = parse(stop[0]) }
+      if (c && c.a > 0) { layers.push(c); if (c.a >= 1) break }
+    }
+    let base = layers.length && layers[layers.length - 1].a >= 1 ? layers.pop() : { r: 255, g: 255, b: 255, a: 1 }
+    for (let i = layers.length - 1; i >= 0; i--) base = over(layers[i], base)
+    return base
+  }
+  const hex = (c) => '#' + [c.r, c.g, c.b].map((v) => Math.round(v).toString(16).padStart(2, '0')).join('')
+  const found = []
+  for (const el of document.querySelectorAll('button, [role="button"], input[type="button"], input[type="submit"], input[type="reset"], select, a, summary')) {
+    const box = el.getBoundingClientRect()
+    const cs = getComputedStyle(el)
+    if (box.width < 2 || box.height < 2 || cs.visibility === 'hidden' || el.disabled || el.getAttribute('aria-disabled') === 'true') continue
+    const tag = el.tagName.toLowerCase()
+    const own = parse(cs.backgroundColor)
+    const styled = (own && own.a > 0) || cs.backgroundImage.includes('gradient') || (parseFloat(cs.borderTopWidth) >= 1 && cs.borderTopStyle !== 'none' && parseFloat(cs.borderTopLeftRadius) > 0)
+    if ((tag === 'a' || tag === 'summary') && !styled) continue
+    const text = (el.innerText || el.value || '').trim().replace(/\s+/g, ' ')
+    if (!text) continue
+    const bg = behind(el)
+    let fg = parse(cs.color)
+    if (!fg) continue
+    if (fg.a < 1) fg = over(fg, bg)
+    const size = parseFloat(cs.fontSize), weight = parseInt(cs.fontWeight, 10)
+    const need = size >= 24 || (size >= 18.66 && weight >= 700) ? 3 : 4.5
+    const ratio = contrast(fg, bg)
+    if (ratio < need) found.push({ control: `${tag} “${text.slice(0, 50)}”`, ratio: +ratio.toFixed(2), need, colors: `${hex(fg)} on ${hex(bg)}` })
+  }
+  return found
 }
 
 const counts = { critical: 0, serious: 0, moderate: 0, minor: 0 }
@@ -143,17 +233,21 @@ const report = {
   generatedAt: new Date().toISOString(),
   standard: 'axe-core WCAG 2.0/2.1/2.2 A and AA tags',
   routes,
-  summary: { routesAudited: accessibility.length, violationsByImpact: counts, layoutIssues: layoutIssues.length, failures: failures.length },
+  summary: { routesAudited: accessibility.length, violationsByImpact: counts, layoutIssues: layoutIssues.length, failures: failures.length, controlPagesChecked, controlIssues: controlIssues.length },
   failures,
   layoutIssues,
+  controlIssues,
   accessibility,
 }
 writeFileSync(reportPath, JSON.stringify(report, null, 2) + '\n')
 console.log(`Browser audit: ${accessibility.length}/${routes.length} routes; axe violations ${JSON.stringify(counts)}; 320px layout issues ${layoutIssues.length}; route failures ${failures.length}.`)
+console.log(`Control contrast: ${controlPagesChecked} pages in dark and light mode; ${controlIssues.length} control(s) below WCAG AA.`)
 console.log(`Visual QA screenshots and full accessibility report: ${reportPath}`)
-if (failures.length || layoutIssues.length || counts.critical > 0) {
+if (failures.length || layoutIssues.length || counts.critical > 0 || controlIssues.length || controlPagesChecked === 0) {
   for (const issue of failures) console.error(`BROWSER VERIFY FAILED: ${issue.route}: ${issue.issue}`)
   for (const issue of layoutIssues) console.error(`MOBILE LAYOUT ISSUE: ${issue.route}: ${JSON.stringify(issue)}`)
+  for (const c of controlIssues) console.error(`CONTROL CONTRAST: ${c.route} (${c.scheme ?? 'load'}): ${c.issue ?? `${c.control} is ${c.ratio}:1, needs ${c.need}:1 (${c.colors})`}`)
+  if (controlPagesChecked === 0) console.error('CONTROL CONTRAST: no pages were checked')
   if (counts.critical > 0) console.error(`ACCESSIBILITY: ${counts.critical} critical axe violation group(s); see ${reportPath}`)
   process.exitCode = 1
 } else if (counts.serious > 0) {
