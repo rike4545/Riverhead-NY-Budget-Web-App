@@ -1828,17 +1828,22 @@ def count_summary(resolutions: list[dict]) -> dict:
         "markedNo": answer.count("No"),
         "markedYes": answer.count("Yes"),
         "understated": sum(f in ("understated", "reserve-draw") for f in flag),
-        "understatedMarkedNo": sum(a == "No" and f == "understated" for a, f in zip(answer, flag)),
+        # A "No" this read corrects, either kind: a cost the form leaves out
+        # ("understated") or a fund-balance draw ("reserve-draw": 2026-774's own
+        # section G charges a fund balance; 2026-767's adopted table moves
+        # $650,000 out of one).
+        "understatedMarkedNo": sum(a == "No" and f in ("understated", "reserve-draw") for a, f in zip(answer, flag)),
     }
 
 
 def largest_understated_marked_no(resolutions: list[dict]) -> list | None:
     """[amount, number, title] of the largest amount on a resolution the Town
-    answered "no fiscal impact" and this read calls understated: the shape the
-    hand-curated 2026-07-07 file uses and /fiscal-impact/ reads. A "No" on a
-    developer's security release is not understated, however large."""
+    answered "no fiscal impact" and this read corrects, as understated or as a
+    fund-balance draw: the shape the hand-curated 2026-07-07 file uses and
+    /fiscal-impact/ reads. A "No" on a developer's security release is not
+    understated, however large."""
     best = max((r for r in resolutions if r.get("amount") and r.get("townFiscalImpact") == "No"
-                and (r.get("realistic") or {}).get("flag") == "understated"),
+                and (r.get("realistic") or {}).get("flag") in ("understated", "reserve-draw")),
                key=lambda r: r["amount"], default=None)
     return [best["amount"], best.get("number"), best.get("title")] if best else None
 

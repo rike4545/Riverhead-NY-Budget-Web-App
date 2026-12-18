@@ -554,6 +554,18 @@ class Summaries(unittest.TestCase):
               {"number": "2026-4", "title": "D", "amount": 205000.0, "townFiscalImpact": "No", "realistic": neutral}]
         self.assertEqual(largest_understated_marked_no(rs), [900.0, "2026-2", "B"])
         self.assertIsNone(largest_understated_marked_no(rs[2:]))
+        # A "No" whose fund-balance draw this read corrects is the clearer
+        # example still (2026-767: $650,000 from a sewer reserve, answered "No").
+        draw = {"flag": "reserve-draw"}
+        vactor = {"number": "2026-767", "title": "Vactor", "amount": 650000.0, "townFiscalImpact": "No", "realistic": draw}
+        self.assertEqual(largest_understated_marked_no(rs + [vactor]), [650000.0, "2026-767", "Vactor"])
+        yes = {**vactor, "townFiscalImpact": "Yes"}
+        self.assertEqual(largest_understated_marked_no(rs + [yes]), [900.0, "2026-2", "B"])
+
+    def test_a_no_that_draws_fund_balance_is_counted_with_the_corrected_nos(self):
+        r = lambda answer, flag: {"townFiscalImpact": answer, "realistic": {"flag": flag}}
+        s = count_summary([r("No", "understated"), r("No", "reserve-draw"), r("Yes", "reserve-draw"), r("No", "neutral")])
+        self.assertEqual((s["markedNo"], s["understated"], s["understatedMarkedNo"]), (3, 3, 2))
 
 
 class Index(unittest.TestCase):

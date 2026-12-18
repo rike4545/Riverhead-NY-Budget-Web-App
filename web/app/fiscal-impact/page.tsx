@@ -44,7 +44,9 @@ export default function FiscalImpactPage() {
   const year = Number((meetings[0]?.meetingDate ?? '2026').slice(0, 4))
   const contra = statementContradictions(meetings as unknown as StatementMeeting[], year)
   const totalReserveDraw = meetings.reduce(
-    (n, m) => n + m.resolutions.filter((r) => r.realistic.flag === 'reserve-draw').length,
+    // The ones the Town marked as having an impact: a "No" that draws fund
+    // balance is counted with the "No" answers above (understatedMarkedNo).
+    (n, m) => n + m.resolutions.filter((r) => r.realistic.flag === 'reserve-draw' && r.townFiscalImpact !== 'No').length,
     0
   )
 

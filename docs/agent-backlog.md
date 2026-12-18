@@ -148,6 +148,11 @@ three practice agents and checking the fund-balance ledger. Each agent's file ho
   returns: none of the three is counted. Where section G does name the fund,
   the table reads a draw on every row (31 rows in 29 resolutions), so the rule
   agrees with the Town's own forms. Tests on both sides.
+  A "No" answer whose fund-balance draw this read corrects now counts among
+  the "No" answers that commit money (`understatedMarkedNo`) and can be a
+  meeting's "clearest example", instead of among those the Town "did mark as
+  having an impact": 2026-774, whose own section G draws a fund balance, had
+  been counted there, and 2026-767 would have joined it.
 - 2026-12-18: The Town's fiscal stress result and OSC's CPF audit are on the
   site (Ready items 6 and 8). `/credit-rating/` gives the Fiscal Stress
   Monitoring System result: a fiscal score of 0 for 2023, 2024 and 2025, with
