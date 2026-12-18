@@ -90,7 +90,7 @@ function Timeline() {
 
 export default function StateOfTheTownPage() {
   return (
-    <PageShell
+    <PageShell contents
       title="State of the Town and inaugural addresses"
       subtitle={`Why these speeches matter, what the law asks of a Supervisor, and what each Riverhead Supervisor did from ${firstYear} to ${asOfLong}.`}
     >

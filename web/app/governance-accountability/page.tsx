@@ -30,7 +30,7 @@ export const metadata = {
 
 export default function GovernancePage() {
   return (
-    <PageShell title="Riverhead Governance & Accountability" subtitle="A practical framework for following how Riverhead is governed: the decisions, public costs, services and results residents can verify.">
+    <PageShell contents title="Riverhead Governance & Accountability" subtitle="A practical framework for following how Riverhead is governed: the decisions, public costs, services and results residents can verify.">
       <section style={{ ...card, marginBottom: 16, background: 'var(--rbl-info-bg)', borderColor: 'var(--rbl-info-border)' }}>
         <h2 style={{ color: 'var(--rbl-title)', marginTop: 0 }}>What this dashboard is—and is not</h2>
         <p style={{ ...textStyle, color: 'var(--rbl-info-text)', marginBottom: 8 }}>This is an independent civic-accountability framework, not a Town publication, campaign document or endorsement. It does not grade an officeholder or assume that a promise has been fulfilled. It identifies public questions, measurable indicators, available records and information that still needs to be published.</p>

@@ -54,7 +54,7 @@ const confidenceBadge = (c: 'VERIFIED' | 'REPORTED') => (
 
 export default function CreditRatingPage() {
   return (
-    <PageShell
+    <PageShell contents
       title="Credit rating: Aa2 vs. Brookhaven's AAA"
       subtitle="Riverhead borrows at Moody's Aa2. Brookhaven borrows at Moody's Aaa and S&P's AAA: the top of both scales. Here's what the rating agencies said about each town, how Riverhead stacks up against its other Suffolk neighbors, and concrete steps that map to the agencies' own published criteria."
     >

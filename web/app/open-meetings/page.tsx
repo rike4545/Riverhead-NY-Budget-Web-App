@@ -85,7 +85,7 @@ export default function OpenMeetingsPage() {
     : null
 
   return (
-    <PageShell
+    <PageShell contents
       title="The Open Meetings Law in Riverhead"
       subtitle="What New York’s Open Meetings Law requires of the Town Board and the Town’s other boards, how the Board’s own rules compare, and what you can do."
     >

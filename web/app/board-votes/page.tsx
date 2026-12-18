@@ -43,7 +43,7 @@ export default function BoardVotesPage() {
   const cell = { padding: 6, textAlign: 'center', fontSize: 14, minWidth: 70 } as const
 
   return (
-    <PageShell
+    <PageShell contents
       title="Board votes"
       subtitle="How each Town Board member voted when the Board did not agree, and how often each pair voted alike."
     >

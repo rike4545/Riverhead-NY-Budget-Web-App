@@ -25,7 +25,7 @@ const currentYear = Math.max(...adoptedYears)
 
 export default function DepartmentEfficiencyPage() {
   return (
-    <PageShell
+    <PageShell contents
       title="Department efficiency"
       subtitle={`How each department and cost center has spent, against its budget, from ${Math.min(...actualYears)} to ${lastYear}, with the lines and questions a review would start with, and survey kits to hear from residents and staff.`}
     >

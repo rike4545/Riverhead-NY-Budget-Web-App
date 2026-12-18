@@ -37,7 +37,7 @@ export const metadata = {
 
 export default function RunForOfficePage() {
   return (
-    <PageShell
+    <PageShell contents
       title="Running for Town office in 2027"
       subtitle="Who can run, which seats are on the ballot, how many signatures a petition needs, and the steps from the first signature to Election Day."
     >

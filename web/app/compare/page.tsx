@@ -31,7 +31,7 @@ export default function ComparePage() {
   const matchesLetter = to.year === LETTER_2027.year && to.stage === 'tentative' && opTo === LETTER_2027.operating.total && opChange === LETTER_2027.operating.growth
 
   return (
-    <PageShell
+    <PageShell contents
       title="What Changed in Riverhead’s Budget?"
       subtitle={`Start with the big picture, then see which funds changed the most. Compare adopted appropriations from ${years[0]} through ${years[years.length - 1]}${proposalColumn ? `, and the ${proposalColumn.label} as proposed,` : ''} and follow the evidence into the underlying records.`}
     >

@@ -52,7 +52,7 @@ function Tile({ value, label, note }: { value: string; label: string; note: stri
 
 export default function BudgetReconciliationPage() {
   return (
-    <PageShell
+    <PageShell contents
       title="Budget reconciliation"
       subtitle={`The ${LEDGER.year} adopted budget beside the same budget with every budget resolution the Town Board adopted in ${LEDGER.year} applied, through the ${longDate(LEDGER.through!)} meeting.`}
     >

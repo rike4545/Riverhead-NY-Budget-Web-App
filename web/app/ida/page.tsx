@@ -44,7 +44,7 @@ export const metadata = {
 
 export default function IdaPage() {
   return (
-    <PageShell
+    <PageShell contents
       title="Industrial Development Agency tax breaks"
       subtitle={`What the Riverhead IDA’s projects were spared in taxes, what they paid back, and the jobs they reported, ${t.firstYear} to ${t.lastYear}.`}
     >

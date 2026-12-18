@@ -26,7 +26,7 @@ export const metadata = {
 
 export default function EnergyBillsPage() {
   return (
-    <PageShell
+    <PageShell contents
       title="Energy bills and what Albany could do"
       subtitle="What the State Comptroller found about rising utility bills, what it means for Riverhead households, and steps the Legislature could take."
     >

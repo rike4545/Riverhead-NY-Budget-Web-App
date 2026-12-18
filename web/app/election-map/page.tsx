@@ -71,7 +71,7 @@ export default function ElectionMapPage() {
   const past = elections.filter((e) => ['GE2013', 'GE2015', 'GE2017'].includes(e.id))
 
   return (
-    <PageShell
+    <PageShell contents
       title="Election map"
       subtitle="How each of Riverhead's 22 election districts voted, from the 2013 Supervisor race to 2026, with any two candidates compared district by district."
     >

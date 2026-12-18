@@ -44,7 +44,7 @@ export const metadata = {
 
 export default function RvacFundingPage() {
   return (
-    <PageShell
+    <PageShell contents
       title="Riverhead Volunteer Ambulance Corps: where the funding comes from"
       subtitle="A line-by-line look at the Town’s Ambulance District budget, the contract with RVAC, and the 2026 adjustments that corrected the original appropriation."
     >

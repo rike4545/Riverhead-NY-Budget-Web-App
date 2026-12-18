@@ -29,7 +29,7 @@ export default function TdrPage() {
   const total = w.maxWithCreditsSquareFeet
   const bought = w.creditsBought.reduce((s, c) => s + c.credits, 0)
   return (
-    <PageShell
+    <PageShell contents
       title="Transfer of development rights"
       subtitle="How Riverhead lets a builder buy extra building room by paying a farmer not to build: which land can sell credits, where they can be used, what one costs, and how the Walmart expansion on Route 58 uses them."
     >

@@ -65,7 +65,7 @@ export default function SupervisorOfficePayPage() {
   const budgetPeers = peers.filter((p) => sal(p, 'budget') !== null)
   const smithtown = peers.find((p) => p.town === 'Smithtown')
   return (
-    <PageShell
+    <PageShell contents
       title="Supervisor’s office pay compared"
       subtitle={`The 2026 salaries of the five roles in the Riverhead Supervisor’s office, beside the same roles in ${townNames}, from each town’s own records.`}
     >

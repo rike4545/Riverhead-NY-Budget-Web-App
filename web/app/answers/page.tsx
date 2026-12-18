@@ -12,7 +12,7 @@ export const metadata = {
 
 export default function AnswersPage() {
   return (
-    <PageShell
+    <PageShell contents
       title="What do you want to know?"
       subtitle={`${answerCount} questions residents ask, each answered with a real number and a link to the page that shows the work. Nothing here is new analysis: it is the same figures the rest of the site publishes, arranged the way you would ask for them.`}
     >

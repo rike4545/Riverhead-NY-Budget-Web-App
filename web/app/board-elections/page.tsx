@@ -57,7 +57,7 @@ export default function BoardElectionsPage() {
   const latestRace = supervisorComparisons[supervisorComparisons.length - 1]
 
   return (
-    <PageShell title={data.title} subtitle={data.intro}>
+    <PageShell contents title={data.title} subtitle={data.intro}>
       <section style={{ ...card, display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(200px,1fr))', gap: 12, marginBottom: 16 }}>
         <Stat label="Town population (2020 Census)" value={population.toLocaleString()} />
         <Stat label="Registered voters (Nov 2025)" value={registeredVoters.toLocaleString()} accent />

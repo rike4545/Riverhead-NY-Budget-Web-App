@@ -75,7 +75,7 @@ export default function ComprehensivePlanPage() {
   const biggest = [...days].sort((a, b) => b.count - a.count)[0]
   const groups = Array.from(new Set(planItems.map((i) => i.group)))
   return (
-    <PageShell
+    <PageShell contents
       title="Comprehensive Plan tracker"
       subtitle={`What the Town Board has and has not adopted from the ${plan.title}, recommendation by recommendation, as of ${longDate(planAsOf)}.`}
     >

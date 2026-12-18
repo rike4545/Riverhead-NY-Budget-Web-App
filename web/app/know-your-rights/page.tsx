@@ -21,7 +21,7 @@ export const metadata = {
 
 export default function KnowYourRightsPage() {
   return (
-    <PageShell
+    <PageShell contents
       title="Know Your Rights"
       subtitle="Your rights when immigration agents come to your door, your job, or stop you on the road, plus the six protections New York wrote into the FY27 budget in May 2026, and the numbers to call from Riverhead."
     >

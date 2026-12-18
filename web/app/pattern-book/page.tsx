@@ -22,7 +22,7 @@ export const metadata = {
 
 export default function PatternBookPage() {
   return (
-    <PageShell
+    <PageShell contents
       title="The downtown Pattern Book"
       subtitle="What the 2021 design guide asks for, why it was never written into the zoning code, and why doing that now may be a hard sell."
     >

@@ -27,7 +27,7 @@ export default function ArmoryPage() {
   const ages = quote('ages')
   const pending = bill.steps.find((s) => !s.done)
   return (
-    <PageShell
+    <PageShell contents
       title="The former armory and the YMCA"
       subtitle={`What State law allows at ${property.address}, what the Legislature has passed to change it, and what the Town has agreed with the YMCA so far, as of ${longDate(armoryAsOf)}.`}
     >

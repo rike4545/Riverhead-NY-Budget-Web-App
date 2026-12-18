@@ -27,7 +27,7 @@ export default function CableFranchisePage() {
   const max = Math.max(...revenueRows.map((r) => r.value))
   const change = (lastActual.value - first.value) / first.value
   return (
-    <PageShell
+    <PageShell contents
       title="The Optimum cable franchise and Verizon"
       subtitle={`What Riverhead’s cable franchise with Optimum provides, what it brings the Town, when it is due for renewal, and whether Verizon or another provider could compete, as of ${longDate(cableAsOf)}.`}
     >

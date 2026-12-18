@@ -47,7 +47,7 @@ export default function BudgetAccuracyPage() {
   const critical = curatedFlags.filter((f) => f.severity === 'critical').length
 
   return (
-    <PageShell
+    <PageShell contents
       title="Budget accuracy"
       subtitle={`A budget is a spending plan. This page lists budget lines where the amount approved and the amount actually spent differ enough to deserve a closer look. It includes ${curatedFlags.length} lines reviewed individually, ${detectedCount} additional lines flagged automatically in the ${historyBudgetYear} Budget Supplement, and comparisons across ${supplementCount} years of budget supplements.`}
     >

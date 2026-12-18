@@ -38,7 +38,7 @@ export default function LegalCostsPage() {
   const firstBudgetYear = outsideByYear[0]?.year
 
   return (
-    <PageShell
+    <PageShell contents
       title="Legal costs"
       subtitle={`What the Town spends on lawyers, inside and outside the Town Attorney's office, and what it pays on claims against it, ${firstYear} to the ${budgetYear} ${proposalLabel} budget.`}
     >
