@@ -1,0 +1,17 @@
+# Office of the State Comptroller, Fiscal Stress Monitoring System, fiscal years ending 2025
+# Scores page: https://www.osc.ny.gov/local-government/fiscal-monitoring/local-government-and-school-fsms-scores
+# Data file 'updated in September 2026' (All Data worksheet), the Town of Riverhead's row, columns as headed in the file:
+Fiscal Year Ending In | Class | Local Government / School District Name | County | Stress Designation | Region | Current Year Fiscal Scores | 1 Year Prior Fiscal Scores | 2 Years Prior Fiscal Scores | Environmental Score | Snapshot Date
+2025 | Town | Riverhead | Suffolk | No Designation | Long Island | 0 | 0 | 0 | 0 | 2026-08-31
+
+# 'Municipalities in Stress – Fiscal Years Ending 2025' (PDF linked from the scores page), its own words:
+ Fiscal Stress Monitoring System©
+ Municipalities in Stress – Fiscal Years Ending 2025
+The Fiscal Stress Monitoring System and resulting fiscal stress designations rely on data (as of 8/31/2026)
+from annual financial reports submitted by local governments to the Office of the State Comptroller.
+This list (sorted in order of fiscal stress score) includes the municipalities designated in fiscal stress for the
+2025 fiscal year, updated to reflect municipalities with a December 31, 2025 fiscal year end (in bold).
+Significant Stress - Greater than or equal to a fiscal score of 65 points
+                                                                                Fiscal             Fiscal       Environmental
+Moderate Stress - Greater than or equal to a fiscal score of 55 points
+Susceptible to Fiscal Stress - Greater than or equal to a fiscal score of 45 points

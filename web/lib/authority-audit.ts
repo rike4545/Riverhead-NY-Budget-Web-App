@@ -116,6 +116,21 @@ export const authorityAudit: AuthorityAuditRecord[] = [
     mode: 'status',
     note: 'Dynamic nongovernmental GAAP reference; availability only. GASB/OSC remain the governmental authority tier for Riverhead.',
   },
+  {
+    id: 'fiscal-stress-scores',
+    url: 'https://www.osc.ny.gov/local-government/fiscal-monitoring/local-government-and-school-fsms-scores',
+    checkedAt: '2026-12-18',
+    mode: 'status',
+    note: 'OSC portal listing the yearly score files; the Town of Riverhead row used on /credit-rating/ is kept in etl/data/osc/fsms-2025-riverhead.txt.',
+  },
+  {
+    id: 'cpf-audit-2024',
+    url: 'https://www.osc.ny.gov/files/local-government/audits/2024/pdf/riverhead-town-P7-23-25.pdf',
+    checkedAt: '2026-12-18',
+    mode: 'sha256',
+    expectedSha256: '826e03d655a9c4e9d1d0fa05ffe606728c78617fa75f1b9b0755a05a423027f2',
+    note: 'OSC audit of the Town CPF quoted on /community-preservation-fund/; its text is kept in etl/data/osc/riverhead-cpf-audit-P7-23-25.txt.',
+  },
 ]
 
 export const authorityAuditById = Object.fromEntries(authorityAudit.map((item) => [item.id, item])) as Record<string, AuthorityAuditRecord>

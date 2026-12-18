@@ -139,6 +139,34 @@ export const oscGuidanceSources: OscGuidanceSource[] = [
       { label: 'Capital & Debt', href: `${base}/capital-debt/` },
     ],
   },
+  {
+    id: 'fiscal-stress-scores',
+    topic: 'Fiscal stress',
+    title: 'Fiscal Stress Monitoring System scores',
+    kind: 'web',
+    published: 'September 2026 (fiscal years ending 2025)',
+    url: 'https://www.osc.ny.gov/local-government/fiscal-monitoring/local-government-and-school-fsms-scores',
+    authority: 'NYS Office of the State Comptroller: Fiscal Stress Monitoring System',
+    summary:
+      'OSC scores every local government each year from its filed annual financial report and designates those at 45 points or more as susceptible to, or in moderate or significant, fiscal stress. Riverhead scored 0 for fiscal years 2023, 2024 and 2025, with no designation.',
+    usedBy: [
+      { label: 'Credit rating', href: `${base}/credit-rating/` },
+    ],
+  },
+  {
+    id: 'cpf-audit-2024',
+    topic: 'Audits of the Town',
+    title: 'Town of Riverhead – Peconic Bay Community Preservation Fund (P7-23-25)',
+    kind: 'pdf',
+    published: 'February 2024',
+    url: 'https://www.osc.ny.gov/files/local-government/audits/2024/pdf/riverhead-town-P7-23-25.pdf',
+    authority: 'NYS Office of the State Comptroller: Division of Local Government and School Accountability',
+    summary:
+      'Audit of 2021–2022 CPF collections and disbursements. Nine collections totaling $5.3 million were deposited later than Town Law Section 29’s 10 days, and seven totaling $5.3 million had no recorded date of receipt; disbursements were proper and supported. Includes the Town’s response.',
+    usedBy: [
+      { label: 'Community Preservation Fund', href: `${base}/community-preservation-fund/` },
+    ],
+  },
 ]
 
 export const relatedAccountingReferences: RelatedAccountingReference[] = [
