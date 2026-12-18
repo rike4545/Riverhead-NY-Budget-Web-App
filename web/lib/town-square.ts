@@ -116,7 +116,7 @@ export const timeline: Milestone[] = [
     kind: 'legal',
     what: 'The Board votes to take the property: over the Supervisor’s objection',
     detail:
-      'Three votes, none unanimous. The acquisition was affirmed 3-2 on April 7 and the condemnation hearing set 3-2 on April 21, with Supervisor Halpin and Councilman Kern against both. The findings under the Eminent Domain Procedure Law passed 3-1 on June 2 with the same two abstaining.',
+      'Three votes, none unanimous. The acquisition was affirmed 3-2 on April 7 and the condemnation hearing set 3-2 on April 21, with Supervisor Halpin and Councilman Kern against both. The findings under the Eminent Domain Procedure Law passed 3-1 on June 2, with Supervisor Halpin voting no and Councilman Kern abstaining.',
     source: 'Town Board resolutions 2026-327, 2026-404 and 2026-553',
   },
   {
@@ -285,7 +285,7 @@ export const boardRecord: BoardVote[] = [
   {
     date: 'June 2, 2026', number: '2026-553',
     title: 'Findings and determination under the Eminent Domain Procedure Law: fee title to 111 East Main Street',
-    result: 'Adopted 3–1', contested: true, dissent: 'Halpin and Kern abstained rather than voting no.',
+    result: 'Adopted 3–1', contested: true, dissent: 'Halpin voted no and Kern abstained.',
   },
   {
     date: 'June 16, 2026', number: '2026-566',

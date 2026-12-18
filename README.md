@@ -478,7 +478,7 @@ are left out.
 
 #### 🗳️ Board votes — `/board-votes`
 How each Town Board member voted when the Board did not agree. That happened
-on 39 of 2,029 resolutions since January 2025, the period for which the site
+on 44 of 2,160 resolutions since January 2025, the period for which the site
 holds every meeting. The page shows:
 - a grid of how often each pair voted alike;
 - each member's yes, no, abstain and absence counts;

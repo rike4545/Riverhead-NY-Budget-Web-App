@@ -65,12 +65,21 @@ KNOWN_OFFICE = {
 }
 
 FOOTER = re.compile(r"For more information visit our website|www\.townofriverheadn?y?\.gov|Page \d+ of \d+")
-FIELD_RE = re.compile(r"^\s*(RESULT|MOVER|SECONDER|AYES|NAYS|ABSTAIN|ABSTAINED|ABSENT|RECUSED)\s*:\s*(.*)$", re.M)
+# "ABSENTS" is a misspelling in the December 15, 2026 minutes, and March 17, 2026
+# wrote "ABSTAIN Jerry Halpin" with no colon. Unmatched, each was read as part of
+# the AYES line before it and counted the member as a yes. So a label may also be
+# followed by a space and a capitalised name instead of its colon.
+FIELD_RE = re.compile(r"^\s*(RESULT|MOVER|SECONDER|AYES|NAYS|ABSTAIN|ABSTAINED|ABSENTS?|RECUSED)(?:\s*:|\s+(?=[A-Z]))\s*(.*)$", re.M)
+# "Beyrodt Jr." is filed under Beyrodt, not under "Jr.".
+NAME_SUFFIXES = {"Jr.", "Jr", "Sr.", "Sr", "II", "III", "IV"}
 ITEM_MARK = r"^[ \t]*\d{1,3}\.[ \t]+\S"
 ITEM = re.compile(r"^[ \t]*(\d{1,3})\.[ \t]+(.*)")
 RESNUM = re.compile(r"^(\d{4}-\d+)\s+(.*)")
 # Section heading like "IX. RESOLUTIONS" / "VIII.  Resolutions" (not "Comments on Resolutions")
 RES_HEADING = re.compile(r"^\s*(?:[IVXL]+\.)?\s*Resolutions?\s*$", re.I | re.M)
+# A section heading of the minutes ("VI.  Open Comments from the Public"), which
+# can be cut to its numeral where the voting segment ends.
+SECTION_HEAD = re.compile(r"^\s*[IVXL]+\.(?:\s|$)")
 TITLE_MENTION = re.compile(r"\b(Supervisor|Councilman|Councilwoman|Council member)\s+([A-Z][a-z'’-]+(?:\s+[A-Z][a-z'’-]+)?)")
 
 
@@ -138,7 +147,7 @@ def build_roster(raw, resolutions_fields):
         for key in ("AYES", "NAYS", "ABSTAIN", "ABSTAINED", "ABSENT", "RECUSED"):
             for tok in name_tokens(fields.get(key, "")):
                 words = tok.split()
-                last = words[-1]
+                last = words[-2] if len(words) >= 2 and words[-1] in NAME_SUFFIXES else words[-1]
                 counts[last] += 1
                 if len(words) >= 2:
                     full_by_last.setdefault(last, tok)
@@ -147,7 +156,10 @@ def build_roster(raw, resolutions_fields):
 
     if not counts:
         return OrderedDict()
-    threshold = max(2, int(len(resolutions_fields) * 0.2))
+    # A name must recur to count, which keeps stray capitalised words out. A
+    # meeting with a single resolution can't repeat anyone, so there one
+    # mention is enough (the 4-1 vote of September 29, 2025 was lost this way).
+    threshold = min(len(resolutions_fields), max(2, int(len(resolutions_fields) * 0.2)))
     lasts = [l for l in order if counts[l] >= threshold]
 
     titles = {}
@@ -219,12 +231,26 @@ def parse_meeting(path):
 
         fields = {}
         cur = None
+        # Labels whose values haven't come yet. Where the PDF set the names in a
+        # column beside the labels, the text can list "NAYS:" and "ABSTAIN:"
+        # first and the names after; each name line then belongs to the next
+        # label still waiting, in order (2026-553, June 2, 2026).
+        waiting = []
         for ln in block.split("\n"):
             fm2 = FIELD_RE.match(ln)
             if fm2:
-                cur = fm2.group(1).upper()
+                cur = fm2.group(1).upper().replace("ABSENTS", "ABSENT")
                 fields[cur] = fm2.group(2).strip()
+                waiting = waiting + [cur] if not fields[cur] else []
+            elif SECTION_HEAD.match(ln):
+                # The next section ("VI.  Open Comments") ends the last vote line;
+                # joined to it, "Robert Kern VI." stopped reading as a name.
+                cur = None
             elif cur and ln.strip() and not ITEM.match(ln):
+                if len(waiting) > 1:
+                    fields[waiting.pop(0)] = ln.strip()
+                    continue
+                waiting = []
                 fields[cur] += " " + ln.strip()
         fields = {k: clean(v) for k, v in fields.items()}
         if "RESULT" not in fields:
