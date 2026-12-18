@@ -129,43 +129,19 @@ export default function PayrollExplorer({ link }: { link?: PayrollLink }) {
 
   return (
     <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0,1fr)', gap: 16 }}>
-      {/* Summary cards */}
-      <section style={{ ...card, display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(160px,1fr))', gap: 12 }}>
-        <Stat
-          label={year === 'all' ? `Current Employees (${latest})` : `Employees ${year}`}
-          value={totals.headcount.toLocaleString()}
-          sub={year === 'all' ? `of ${totals.allTimeCount.toLocaleString()} people paid since ${payrollYears[0]}` : 'actually paid that year'}
-        />
-        {year === 'all' && (
-          <Stat
-            label={`Former Employees (before ${latest})`}
-            value={totals.formerCount.toLocaleString()}
-            sub={`left, retired, or otherwise stopped appearing before ${latest} · ${totals.recordCount.toLocaleString()} employee-year records total`}
-          />
-        )}
-        <Stat label="Total Gross Pay" value={usd(totals.gross)} accent />
-        <Stat label="Total Overtime" value={usd(totals.overtime)} />
-        {summary && <Stat label="Average Salary" value={usd(summary.avgGross)} />}
-        {summary && <Stat label="Median Salary" value={usd(summary.medianGross)} />}
-        {summary?.avgTenureYears != null && <Stat label="Average Tenure" value={`${summary.avgTenureYears} yrs`} />}
-        {summary?.turnover && (
-          <Stat
-            label={`Turnover vs ${year !== 'all' ? year - 1 : ''}`}
-            value={summary.turnover.ratePct != null ? `${summary.turnover.ratePct}%` : '—'}
-            sub={`${summary.turnover.separations} left · ${summary.turnover.newHires} hired`}
-            amber
-          />
-        )}
-      </section>
-
-      {/* Multi-year trend */}
-      <section style={{ ...card, display: 'flex', gap: 22, flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between' }}>
-        <TrendBlock label={`Total gross pay ${payrollYears[0]}–${payrollYears[payrollYears.length - 1]}`} values={grossTrend} years={payrollYears} stroke="var(--rbl-series-blue)" />
-        <TrendBlock label="Total overtime" values={otTrend} years={payrollYears} stroke="var(--rbl-series-gold)" />
-      </section>
-
       {/* Controls */}
       <section ref={controls} style={{ ...card, display: 'flex', gap: 10, flexWrap: 'wrap', alignItems: 'center', scrollMarginTop: 18 }}>
+        <label style={{ flex: '1 1 100%', display: 'grid', gap: 5, fontWeight: 700, fontSize: 15, color: 'var(--rbl-text-strong)' }}>
+          Find an employee
+          <input
+            type="search"
+            value={q}
+            onChange={(e) => { setQ(e.target.value); setLimit(100) }}
+            placeholder="Name, title, department or file number"
+            autoComplete="off"
+            style={{ minWidth: 0, padding: '10px 13px', border: '1px solid var(--rbl-border-strong)', borderRadius: 9, fontSize: 16, fontWeight: 400 }}
+          />
+        </label>
         <select aria-label="Year" value={String(year)} onChange={(e) => { setYear(e.target.value === 'all' ? 'all' : Number(e.target.value)); setLimit(100) }} style={sel}>
           <option value="all">All years</option>
           {[...payrollYears].reverse().map((y) => <option key={y} value={y}>{y}</option>)}
@@ -181,12 +157,6 @@ export default function PayrollExplorer({ link }: { link?: PayrollLink }) {
           </select>
         )}
         <SortSelect sort={sort} presets={SORT_PRESETS} labels={SORT_LABELS} textKeys={TEXT_KEYS} onChange={setSort} style={sel} />
-        <input
-          value={q}
-          onChange={(e) => { setQ(e.target.value); setLimit(100) }}
-          aria-label="Search payroll" placeholder="Search name, title, department, or file #…"
-          style={{ flex: 1, minWidth: 220, padding: '10px 13px', border: '1px solid var(--rbl-border-strong)', borderRadius: 9, fontSize: 15 }}
-        />
       </section>
 
       {/* Table */}
@@ -293,6 +263,41 @@ export default function PayrollExplorer({ link }: { link?: PayrollLink }) {
             </button>
           </div>
         )}
+      </section>
+
+      {/* Summary cards */}
+      <section style={{ ...card, display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(160px,1fr))', gap: 12 }}>
+        <Stat
+          label={year === 'all' ? `Current Employees (${latest})` : `Employees ${year}`}
+          value={totals.headcount.toLocaleString()}
+          sub={year === 'all' ? `of ${totals.allTimeCount.toLocaleString()} people paid since ${payrollYears[0]}` : 'actually paid that year'}
+        />
+        {year === 'all' && (
+          <Stat
+            label={`Former Employees (before ${latest})`}
+            value={totals.formerCount.toLocaleString()}
+            sub={`left, retired, or otherwise stopped appearing before ${latest} · ${totals.recordCount.toLocaleString()} employee-year records total`}
+          />
+        )}
+        <Stat label="Total Gross Pay" value={usd(totals.gross)} accent />
+        <Stat label="Total Overtime" value={usd(totals.overtime)} />
+        {summary && <Stat label="Average Salary" value={usd(summary.avgGross)} />}
+        {summary && <Stat label="Median Salary" value={usd(summary.medianGross)} />}
+        {summary?.avgTenureYears != null && <Stat label="Average Tenure" value={`${summary.avgTenureYears} yrs`} />}
+        {summary?.turnover && (
+          <Stat
+            label={`Turnover vs ${year !== 'all' ? year - 1 : ''}`}
+            value={summary.turnover.ratePct != null ? `${summary.turnover.ratePct}%` : '—'}
+            sub={`${summary.turnover.separations} left · ${summary.turnover.newHires} hired`}
+            amber
+          />
+        )}
+      </section>
+
+      {/* Multi-year trend */}
+      <section style={{ ...card, display: 'flex', gap: 22, flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between' }}>
+        <TrendBlock label={`Total gross pay ${payrollYears[0]}–${payrollYears[payrollYears.length - 1]}`} values={grossTrend} years={payrollYears} stroke="var(--rbl-series-blue)" />
+        <TrendBlock label="Total overtime" values={otTrend} years={payrollYears} stroke="var(--rbl-series-gold)" />
       </section>
 
       {/* Leaders for a specific year */}

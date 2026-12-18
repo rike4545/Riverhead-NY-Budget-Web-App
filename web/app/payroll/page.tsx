@@ -50,10 +50,6 @@ export default function PayrollPage() {
       >
         <strong>Start with the public record.</strong> This page lets you search what Riverhead employees were actually paid, then move into salary, overtime, separation-pay, and police-step analysis. The analytical views are built on the underlying payroll data rather than replacing it.
       </PlainCallout>
-      <Raises2027 />
-      <FileNumbers />
-      <PersonnelActions />
-      <UnionAgreements />
       <PayrollTabs
         overtime={{
           budgetLine: policeOvertimeBudget((lineHistory.accounts as HistoryLine[]).find((l) => l.account === UNIFORM_OT.account)!),
@@ -86,6 +82,10 @@ export default function PayrollPage() {
           overtimeFinalYearRatio: finalYearOvertimeCheck.medianRatio,
         }}
       />
+      <Raises2027 />
+      <FileNumbers />
+      <PersonnelActions />
+      <UnionAgreements />
     </PageShell>
   )
 }
