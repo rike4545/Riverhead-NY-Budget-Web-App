@@ -88,6 +88,7 @@ jobs:
       - name: Rebuild search and freshness metadata
         run: |
           python etl/build_search_index.py
+          python etl/build_board_attendance.py
           python etl/write_meta.py
           python etl/build_research_packets.py
 

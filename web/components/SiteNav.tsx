@@ -45,7 +45,7 @@ const GROUPS: Group[] = [
     ['Comprehensive Plan tracker', `${base}/comprehensive-plan/`], ['2003 and 2024 plans compared', `${base}/comprehensive-plans/`], ['EPCAL at Calverton', `${base}/epcal/`], ['Downtown Pattern Book', `${base}/pattern-book/`], ['Downtown Arts District', `${base}/arts-district/`], ['Energy bills and Albany', `${base}/energy-bills/`], ['Community Housing Plan', `${base}/housing-plan/`], ['The former armory and the YMCA', `${base}/armory/`], ['Assessment roll', `${base}/assessment/`],
   ] },
   { label: 'Elections', links: [
-    ['How each member votes', `${base}/board-votes/`], ['Supervisors and Council history', `${base}/town-history/`], ['State of the Town addresses', `${base}/state-of-the-town/`],
+    ['How each member votes', `${base}/board-votes/`], ['Board attendance', `${base}/board-attendance/`], ['Supervisors and Council history', `${base}/town-history/`], ['State of the Town addresses', `${base}/state-of-the-town/`],
     ['Supervisor’s promises', `${base}/supervisor-promises/`], ['Board election results', `${base}/board-elections/`], ['Running for Town office', `${base}/run-for-office/`], ['Election map', `${base}/election-map/`],
     ['Campaign finance', `${base}/campaign-finance/`], ['Donation map', `${base}/donation-map/`], ['2026 candidates', `${base}/candidate-watch/`], ['Candidates’ proposals, costed', `${base}/candidate-cost-benefit/`],
     ['Officials on social media', `${base}/official-social-media/`], ['Election law case', `${base}/election-law-case/`],

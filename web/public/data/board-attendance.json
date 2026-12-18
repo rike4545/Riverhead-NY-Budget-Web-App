@@ -1,0 +1,333 @@
+{
+ "from": "2025-01-07",
+ "to": "2026-12-15",
+ "meetings": 51,
+ "resolutions": 2160,
+ "years": {
+  "2025": {
+   "members": [
+    "Hubbard",
+    "Rothwell",
+    "Kern",
+    "Merrifield",
+    "Waski"
+   ],
+   "meetings": 27,
+   "resolutions": 1037
+  },
+  "2026": {
+   "members": [
+    "Halpin",
+    "Rothwell",
+    "Kern",
+    "Merrifield",
+    "Waski"
+   ],
+   "meetings": 24,
+   "resolutions": 1123
+  }
+ },
+ "members": [
+  {
+   "last": "Hubbard",
+   "name": "Tim Hubbard",
+   "title": "Supervisor",
+   "byYear": {
+    "2025": {
+     "meetings": 27,
+     "missed": 1,
+     "partly": 0,
+     "votes": 1037,
+     "votesMissed": 32
+    }
+   },
+   "meetings": 27,
+   "missed": 1,
+   "partly": 0,
+   "votes": 1037,
+   "votesMissed": 32
+  },
+  {
+   "last": "Rothwell",
+   "name": "Kenneth Rothwell",
+   "title": "Councilman",
+   "byYear": {
+    "2025": {
+     "meetings": 27,
+     "missed": 2,
+     "partly": 1,
+     "votes": 1037,
+     "votesMissed": 36
+    },
+    "2026": {
+     "meetings": 24,
+     "missed": 0,
+     "partly": 1,
+     "votes": 1123,
+     "votesMissed": 1
+    }
+   },
+   "meetings": 51,
+   "missed": 2,
+   "partly": 2,
+   "votes": 2160,
+   "votesMissed": 37
+  },
+  {
+   "last": "Kern",
+   "name": "Robert Kern",
+   "title": "Councilman",
+   "byYear": {
+    "2025": {
+     "meetings": 27,
+     "missed": 1,
+     "partly": 0,
+     "votes": 1037,
+     "votesMissed": 26
+    },
+    "2026": {
+     "meetings": 24,
+     "missed": 0,
+     "partly": 1,
+     "votes": 1123,
+     "votesMissed": 1
+    }
+   },
+   "meetings": 51,
+   "missed": 1,
+   "partly": 1,
+   "votes": 2160,
+   "votesMissed": 27
+  },
+  {
+   "last": "Merrifield",
+   "name": "Denise Merrifield",
+   "title": "Councilwoman",
+   "byYear": {
+    "2025": {
+     "meetings": 27,
+     "missed": 0,
+     "partly": 0,
+     "votes": 1037,
+     "votesMissed": 0
+    },
+    "2026": {
+     "meetings": 24,
+     "missed": 0,
+     "partly": 0,
+     "votes": 1123,
+     "votesMissed": 0
+    }
+   },
+   "meetings": 51,
+   "missed": 0,
+   "partly": 0,
+   "votes": 2160,
+   "votesMissed": 0
+  },
+  {
+   "last": "Waski",
+   "name": "Joann Waski",
+   "title": "Councilwoman",
+   "byYear": {
+    "2025": {
+     "meetings": 27,
+     "missed": 0,
+     "partly": 0,
+     "votes": 1037,
+     "votesMissed": 0
+    },
+    "2026": {
+     "meetings": 24,
+     "missed": 0,
+     "partly": 0,
+     "votes": 1123,
+     "votesMissed": 0
+    }
+   },
+   "meetings": 51,
+   "missed": 0,
+   "partly": 0,
+   "votes": 2160,
+   "votesMissed": 0
+  },
+  {
+   "last": "Halpin",
+   "name": "Jerry Halpin",
+   "title": "Supervisor",
+   "byYear": {
+    "2026": {
+     "meetings": 24,
+     "missed": 1,
+     "partly": 0,
+     "votes": 1123,
+     "votesMissed": 58
+    }
+   },
+   "meetings": 24,
+   "missed": 1,
+   "partly": 0,
+   "votes": 1123,
+   "votesMissed": 58
+  }
+ ],
+ "absences": [
+  {
+   "date": "2025-03-04",
+   "type": "Regular Meeting",
+   "resolutions": 32,
+   "missedAll": [
+    "Hubbard"
+   ],
+   "missedSome": [],
+   "rollCall": {
+    "Hubbard": "Absent",
+    "Rothwell": "Present",
+    "Kern": "Present",
+    "Merrifield": "Present",
+    "Waski": "Present"
+   }
+  },
+  {
+   "date": "2025-07-15",
+   "type": "Regular Meeting",
+   "resolutions": 33,
+   "missedAll": [
+    "Rothwell"
+   ],
+   "missedSome": []
+  },
+  {
+   "date": "2025-08-05",
+   "type": "Regular Meeting",
+   "resolutions": 55,
+   "missedAll": [],
+   "missedSome": [
+    {
+     "last": "Rothwell",
+     "missed": 1,
+     "numbers": [
+      "2025-669"
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2025-11-06",
+   "type": "Regular Meeting",
+   "resolutions": 26,
+   "missedAll": [
+    "Kern"
+   ],
+   "missedSome": []
+  },
+  {
+   "date": "2025-12-30",
+   "type": "Special Meeting",
+   "resolutions": 2,
+   "missedAll": [
+    "Rothwell"
+   ],
+   "missedSome": []
+  },
+  {
+   "date": "2026-05-05",
+   "type": "Regular Meeting",
+   "resolutions": 58,
+   "missedAll": [],
+   "missedSome": [
+    {
+     "last": "Rothwell",
+     "missed": 1,
+     "numbers": [
+      "2026-419"
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-05-20",
+   "type": "Regular Meeting",
+   "resolutions": 56,
+   "missedAll": [],
+   "missedSome": [
+    {
+     "last": "Kern",
+     "missed": 1,
+     "numbers": [
+      "2026-470"
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-12-15",
+   "type": "Regular Meeting",
+   "resolutions": 58,
+   "missedAll": [
+    "Halpin"
+   ],
+   "missedSome": []
+  }
+ ],
+ "withoutVotes": [
+  {
+   "date": "2025-07-24",
+   "type": "Special Meeting",
+   "status": "minutes-published-vote-detail-omitted"
+  }
+ ],
+ "supervisorAbsent": [
+  "2025-03-04",
+  "2026-12-15"
+ ],
+ "implications": {
+  "resolutions": 2160,
+  "withEmptySeat": 154,
+  "threeVoting": 0,
+  "bareMinimum": [
+   {
+    "date": "2025-03-04",
+    "number": "2025-220",
+    "title": "Ratifies the Transfer of an Employee into a Provisional Appointment of a Community Development Program Analyst",
+    "result": "ADOPTED [3 TO 1]",
+    "missing": [
+     "Hubbard"
+    ],
+    "ayes": 3
+   },
+   {
+    "date": "2025-03-04",
+    "number": "2025-234",
+    "title": "Assumes Lead Agency, Issues Conditional Negative Declaration for the Site Plan Application of Island Water Park (D/B/A Scott's Pointe) 5835 Middle Country Road, Calverton, NY SCTM No. 600- 135-1-7.34",
+    "result": "ADOPTED [3 TO 1]",
+    "missing": [
+     "Hubbard"
+    ],
+    "ayes": 3
+   },
+   {
+    "date": "2025-12-30",
+    "number": "2025-1036",
+    "title": "Approves Transfer of Funds for the Suffolk County Fiscal Year 2024 & 2025 Community Development Block Grant Funds",
+    "result": "ADOPTED [3 - 1]",
+    "missing": [
+     "Rothwell"
+    ],
+    "ayes": 3
+   }
+  ],
+  "couldHaveChanged": [],
+  "failed": [
+   {
+    "date": "2025-01-07",
+    "number": "2024-925",
+    "title": "Awards Re-Bid for Meetinghouse Creek Stormwater Wetland and Habitat Restoration Project",
+    "result": "NOT ADOPTED [0 TO 5]",
+    "missing": [],
+    "ayes": 0
+   }
+  ]
+ },
+ "notes": []
+}

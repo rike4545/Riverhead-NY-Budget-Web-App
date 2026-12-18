@@ -91,6 +91,11 @@ jobs:
       - name: Build sharded search index
         run: python etl/build_search_index.py
 
+      # /board-attendance/ recounts from the voting record committed with this
+      # build, so the page and its check always agree with it.
+      - name: Rebuild Board attendance
+        run: python etl/build_board_attendance.py
+
       - name: Stamp dataset freshness metadata
         run: python etl/write_meta.py
 
