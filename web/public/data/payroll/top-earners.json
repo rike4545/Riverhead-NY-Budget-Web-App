@@ -1,0 +1,619 @@
+{
+ "source": {
+  "title": "Town of Riverhead Gross Earnings reports",
+  "url": "https://www.townofriverheadny.gov/206/Financial-Reports"
+ },
+ "latest": 2025,
+ "years": [
+  {
+   "year": 2018,
+   "paid": 564,
+   "gross": 29207004.16,
+   "regular": 19366486.76,
+   "overtime": 1156239.61,
+   "buyouts": 1427284.19,
+   "over": {
+    "100000": 96,
+    "200000": 8,
+    "300000": 0
+   },
+   "police": null
+  },
+  {
+   "year": 2019,
+   "paid": 570,
+   "gross": 30057705.47,
+   "regular": 19706544.37,
+   "overtime": 1366911.36,
+   "buyouts": 1554868.68,
+   "over": {
+    "100000": 97,
+    "200000": 15,
+    "300000": 1
+   },
+   "police": null
+  },
+  {
+   "year": 2020,
+   "paid": 541,
+   "gross": 31055657.56,
+   "regular": 20143452.53,
+   "overtime": 1378082.98,
+   "buyouts": 1786343.26,
+   "over": {
+    "100000": 105,
+    "200000": 19,
+    "300000": 1
+   },
+   "police": null
+  },
+  {
+   "year": 2021,
+   "paid": 528,
+   "gross": 30781983.46,
+   "regular": 20027897.1,
+   "overtime": 1506212.61,
+   "buyouts": 1805395.63,
+   "over": {
+    "100000": 102,
+    "200000": 18,
+    "300000": 0
+   },
+   "police": null
+  },
+  {
+   "year": 2022,
+   "paid": 533,
+   "gross": 31706515.86,
+   "regular": 20493100.43,
+   "overtime": 1431690.56,
+   "buyouts": 2273113.21,
+   "over": {
+    "100000": 93,
+    "200000": 24,
+    "300000": 0
+   },
+   "police": {
+    "paid": 118,
+    "over": {
+     "100000": 70,
+     "200000": 21,
+     "300000": 0
+    },
+    "overtime": 1198152.49,
+    "gross": 14882111.73
+   }
+  },
+  {
+   "year": 2023,
+   "paid": 566,
+   "gross": 33844961.79,
+   "regular": 22027233.66,
+   "overtime": 1307580.77,
+   "buyouts": 1757378.3,
+   "over": {
+    "100000": 102,
+    "200000": 26,
+    "300000": 2
+   },
+   "police": {
+    "paid": 123,
+    "over": {
+     "100000": 76,
+     "200000": 24,
+     "300000": 2
+    },
+    "overtime": 1057748.7,
+    "gross": 15759476.34
+   }
+  },
+  {
+   "year": 2024,
+   "paid": 568,
+   "gross": 36929953.94,
+   "regular": 24097163.84,
+   "overtime": 1705261.27,
+   "buyouts": 1512966.46,
+   "over": {
+    "100000": 123,
+    "200000": 34,
+    "300000": 4
+   },
+   "police": {
+    "paid": 123,
+    "over": {
+     "100000": 86,
+     "200000": 32,
+     "300000": 3
+    },
+    "overtime": 1418791.6,
+    "gross": 17462420.35
+   }
+  },
+  {
+   "year": 2025,
+   "paid": 574,
+   "gross": 37982278.16,
+   "regular": 25841384.38,
+   "overtime": 1409969.38,
+   "buyouts": 1278740.61,
+   "over": {
+    "100000": 137,
+    "200000": 31,
+    "300000": 1
+   },
+   "police": {
+    "paid": 111,
+    "over": {
+     "100000": 90,
+     "200000": 28,
+     "300000": 1
+    },
+    "overtime": 1084759.7,
+    "gross": 17658423.0
+   }
+  }
+ ],
+ "top": [
+  {
+   "name": "McDermott, Patrick O",
+   "title": "Detective Sergeant",
+   "department": "Detectives",
+   "status": "Active",
+   "gross": 380613.36,
+   "regular": 149081.08,
+   "overtime": 28409.33,
+   "buyouts": 140862.21,
+   "other": 62260.74,
+   "police": true,
+   "left": false
+  },
+  {
+   "name": "Frost, Edward J",
+   "title": "Police Chief III",
+   "department": "Headquarters",
+   "status": "Active",
+   "gross": 298549.08,
+   "regular": 222718.63,
+   "overtime": 0.0,
+   "buyouts": 18129.49,
+   "other": 57700.96,
+   "police": true,
+   "left": false
+  },
+  {
+   "name": "Devereaux, Jonathan",
+   "title": "Lieutenant Police-Towns and Village",
+   "department": "Headquarters",
+   "status": "Active",
+   "gross": 269749.01,
+   "regular": 160387.89,
+   "overtime": 10684.03,
+   "buyouts": 24706.24,
+   "other": 73970.85,
+   "police": true,
+   "left": false
+  },
+  {
+   "name": "Isgro, Dino",
+   "title": "Lieutenant Police-Towns and Village",
+   "department": "Headquarters",
+   "status": "Active",
+   "gross": 268073.18,
+   "regular": 163025.16,
+   "overtime": 7249.39,
+   "buyouts": 25201.56,
+   "other": 72597.07,
+   "police": true,
+   "left": false
+  },
+  {
+   "name": "Willsey, Danielle E",
+   "title": "Captain Police-Towns and Village",
+   "department": "Headquarters",
+   "status": "Active",
+   "gross": 259091.66,
+   "regular": 201932.33,
+   "overtime": 0.0,
+   "buyouts": 10962.02,
+   "other": 46197.31,
+   "police": true,
+   "left": false
+  },
+  {
+   "name": "Montalbano, Anthony S",
+   "title": "Sergeant Police-Towns and Village",
+   "department": "Squad 4 - Police",
+   "status": "Active",
+   "gross": 258784.49,
+   "regular": 144189.01,
+   "overtime": 25244.4,
+   "buyouts": 27505.64,
+   "other": 61845.44,
+   "police": true,
+   "left": false
+  },
+  {
+   "name": "Clements, Brian T",
+   "title": "Lieutenant Police-Towns and Village",
+   "department": "Headquarters",
+   "status": "Active",
+   "gross": 257032.33,
+   "regular": 153297.24,
+   "overtime": 12853.99,
+   "buyouts": 6443.48,
+   "other": 84437.62,
+   "police": true,
+   "left": false
+  },
+  {
+   "name": "Hogan, Daniel J",
+   "title": "Detective",
+   "department": "Detectives",
+   "status": "Active",
+   "gross": 242917.33,
+   "regular": 114426.36,
+   "overtime": 33673.7,
+   "buyouts": 15458.2,
+   "other": 79359.07,
+   "police": true,
+   "left": false
+  },
+  {
+   "name": "Murphy, Timothy J",
+   "title": "Police Officer",
+   "department": "COPE Comm Oriented Police Enforce",
+   "status": "Active",
+   "gross": 239427.14,
+   "regular": 107934.58,
+   "overtime": 58399.89,
+   "buyouts": 6594.6,
+   "other": 66498.07,
+   "police": true,
+   "left": false
+  },
+  {
+   "name": "Mauceri, Charles F",
+   "title": "Detective",
+   "department": "Detectives",
+   "status": "Active",
+   "gross": 238033.41,
+   "regular": 113142.89,
+   "overtime": 16248.64,
+   "buyouts": 15134.87,
+   "other": 93507.01,
+   "police": true,
+   "left": false
+  },
+  {
+   "name": "Anderson, Richard",
+   "title": "Detective",
+   "department": "Detectives",
+   "status": "Active",
+   "gross": 237383.15,
+   "regular": 112297.56,
+   "overtime": 18755.28,
+   "buyouts": 15458.2,
+   "other": 90872.11,
+   "police": true,
+   "left": false
+  },
+  {
+   "name": "Reichel, Michael P",
+   "title": "Wastewater Dist Superintendent Type II",
+   "department": "Planning / Zoning / CAC/AARB",
+   "status": "Retired",
+   "gross": 235202.22,
+   "regular": 48595.32,
+   "overtime": 0.0,
+   "buyouts": 44821.62,
+   "other": 141785.28,
+   "police": false,
+   "left": true
+  },
+  {
+   "name": "Vail, John H",
+   "title": "Sergeant Police-Towns and Village",
+   "department": "Squad 1 - Police",
+   "status": "Active",
+   "gross": 234020.25,
+   "regular": 132142.01,
+   "overtime": 16937.15,
+   "buyouts": 7166.04,
+   "other": 77775.05,
+   "police": true,
+   "left": false
+  },
+  {
+   "name": "Schmidt, Michael J",
+   "title": "Detective",
+   "department": "Detectives",
+   "status": "Active",
+   "gross": 232998.5,
+   "regular": 106079.88,
+   "overtime": 25038.83,
+   "buyouts": 0.0,
+   "other": 101879.79,
+   "police": true,
+   "left": false
+  },
+  {
+   "name": "Welsh, James P",
+   "title": "Sergeant Police-Towns and Village",
+   "department": "COPE Comm Oriented Police Enforce",
+   "status": "Active",
+   "gross": 226480.34,
+   "regular": 132684.24,
+   "overtime": 13666.79,
+   "buyouts": 475.0,
+   "other": 79654.31,
+   "police": true,
+   "left": false
+  }
+ ],
+ "topOvertime": [
+  {
+   "name": "Murphy, Timothy J",
+   "title": "Police Officer",
+   "department": "COPE Comm Oriented Police Enforce",
+   "status": "Active",
+   "gross": 239427.14,
+   "regular": 107934.58,
+   "overtime": 58399.89,
+   "buyouts": 6594.6,
+   "other": 66498.07,
+   "police": true,
+   "left": false
+  },
+  {
+   "name": "Wooten, Travis P",
+   "title": "Police Officer",
+   "department": "COPE Comm Oriented Police Enforce",
+   "status": "Active",
+   "gross": 190619.85,
+   "regular": 89186.12,
+   "overtime": 43501.05,
+   "buyouts": 15458.2,
+   "other": 42474.48,
+   "police": true,
+   "left": false
+  },
+  {
+   "name": "Hogan, Daniel J",
+   "title": "Detective",
+   "department": "Detectives",
+   "status": "Active",
+   "gross": 242917.33,
+   "regular": 114426.36,
+   "overtime": 33673.7,
+   "buyouts": 15458.2,
+   "other": 79359.07,
+   "police": true,
+   "left": false
+  },
+  {
+   "name": "Nava, Eduardo M",
+   "title": "Police Officer",
+   "department": "Squad 1 - Police",
+   "status": "Active",
+   "gross": 217971.86,
+   "regular": 118321.63,
+   "overtime": 32991.93,
+   "buyouts": 15458.2,
+   "other": 51200.1,
+   "police": true,
+   "left": false
+  },
+  {
+   "name": "McDermott, Patrick O",
+   "title": "Detective Sergeant",
+   "department": "Detectives",
+   "status": "Active",
+   "gross": 380613.36,
+   "regular": 149081.08,
+   "overtime": 28409.33,
+   "buyouts": 140862.21,
+   "other": 62260.74,
+   "police": true,
+   "left": false
+  },
+  {
+   "name": "Suprina, Matthew T",
+   "title": "Police Officer",
+   "department": "COPE Comm Oriented Police Enforce",
+   "status": "Active",
+   "gross": 208415.26,
+   "regular": 118418.0,
+   "overtime": 27800.32,
+   "buyouts": 15458.2,
+   "other": 46738.74,
+   "police": true,
+   "left": false
+  },
+  {
+   "name": "Montalbano, Anthony S",
+   "title": "Sergeant Police-Towns and Village",
+   "department": "Squad 4 - Police",
+   "status": "Active",
+   "gross": 258784.49,
+   "regular": 144189.01,
+   "overtime": 25244.4,
+   "buyouts": 27505.64,
+   "other": 61845.44,
+   "police": true,
+   "left": false
+  },
+  {
+   "name": "Schmidt, Michael J",
+   "title": "Detective",
+   "department": "Detectives",
+   "status": "Active",
+   "gross": 232998.5,
+   "regular": 106079.88,
+   "overtime": 25038.83,
+   "buyouts": 0.0,
+   "other": 101879.79,
+   "police": true,
+   "left": false
+  },
+  {
+   "name": "Evans, Sean M",
+   "title": "Detective",
+   "department": "Detectives",
+   "status": "Active",
+   "gross": 213848.11,
+   "regular": 126285.44,
+   "overtime": 23802.74,
+   "buyouts": 0.0,
+   "other": 63759.93,
+   "police": true,
+   "left": false
+  },
+  {
+   "name": "Brogan, Raymond",
+   "title": "Police Officer",
+   "department": "Headquarters",
+   "status": "Active",
+   "gross": 225141.15,
+   "regular": 110635.04,
+   "overtime": 21786.73,
+   "buyouts": 32972.99,
+   "other": 59746.39,
+   "police": true,
+   "left": false
+  }
+ ],
+ "topBuyouts": [
+  {
+   "name": "McDermott, Patrick O",
+   "title": "Detective Sergeant",
+   "department": "Detectives",
+   "status": "Active",
+   "gross": 380613.36,
+   "regular": 149081.08,
+   "overtime": 28409.33,
+   "buyouts": 140862.21,
+   "other": 62260.74,
+   "police": true,
+   "left": false
+  },
+  {
+   "name": "Rothaar, William J",
+   "title": "Chief Accountant",
+   "department": "Accounting Management",
+   "status": "Retired",
+   "gross": 99352.04,
+   "regular": 0.0,
+   "overtime": 0.0,
+   "buyouts": 99352.04,
+   "other": 0.0,
+   "police": false,
+   "left": true
+  },
+  {
+   "name": "Reichel, Michael P",
+   "title": "Wastewater Dist Superintendent Type II",
+   "department": "Planning / Zoning / CAC/AARB",
+   "status": "Retired",
+   "gross": 235202.22,
+   "regular": 48595.32,
+   "overtime": 0.0,
+   "buyouts": 44821.62,
+   "other": 141785.28,
+   "police": false,
+   "left": true
+  },
+  {
+   "name": "Brogan, Raymond",
+   "title": "Police Officer",
+   "department": "Headquarters",
+   "status": "Active",
+   "gross": 225141.15,
+   "regular": 110635.04,
+   "overtime": 21786.73,
+   "buyouts": 32972.99,
+   "other": 59746.39,
+   "police": true,
+   "left": false
+  },
+  {
+   "name": "Allen, Timothy M",
+   "title": "Sr. Wastewater Trmnt Plant Op 4A",
+   "department": "Sewer / Scavenger Waste Management",
+   "status": "Active",
+   "gross": 206577.83,
+   "regular": 155575.35,
+   "overtime": 0.0,
+   "buyouts": 32774.37,
+   "other": 18228.11,
+   "police": false,
+   "left": false
+  },
+  {
+   "name": "Lombardo, Michael",
+   "title": "Police Officer",
+   "department": "Squad 5 - Police",
+   "status": "Retired",
+   "gross": 28965.74,
+   "regular": 0.0,
+   "overtime": 0.0,
+   "buyouts": 28965.74,
+   "other": 0.0,
+   "police": true,
+   "left": true
+  },
+  {
+   "name": "Stromski, Mark",
+   "title": "Detective",
+   "department": "Detectives",
+   "status": "Retired",
+   "gross": 27778.41,
+   "regular": 0.0,
+   "overtime": 0.0,
+   "buyouts": 27778.41,
+   "other": 0.0,
+   "police": true,
+   "left": true
+  },
+  {
+   "name": "Montalbano, Anthony S",
+   "title": "Sergeant Police-Towns and Village",
+   "department": "Squad 4 - Police",
+   "status": "Active",
+   "gross": 258784.49,
+   "regular": 144189.01,
+   "overtime": 25244.4,
+   "buyouts": 27505.64,
+   "other": 61845.44,
+   "police": true,
+   "left": false
+  },
+  {
+   "name": "Isgro, Dino",
+   "title": "Lieutenant Police-Towns and Village",
+   "department": "Headquarters",
+   "status": "Active",
+   "gross": 268073.18,
+   "regular": 163025.16,
+   "overtime": 7249.39,
+   "buyouts": 25201.56,
+   "other": 72597.07,
+   "police": true,
+   "left": false
+  },
+  {
+   "name": "Devereaux, Jonathan",
+   "title": "Lieutenant Police-Towns and Village",
+   "department": "Headquarters",
+   "status": "Active",
+   "gross": 269749.01,
+   "regular": 160387.89,
+   "overtime": 10684.03,
+   "buyouts": 24706.24,
+   "other": 73970.85,
+   "police": true,
+   "left": false
+  }
+ ],
+ "over200kLeft": 1
+}

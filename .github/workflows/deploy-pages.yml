@@ -96,6 +96,9 @@ jobs:
       - name: Rebuild Board attendance
         run: python etl/build_board_attendance.py
 
+      - name: Rebuild the top earners
+        run: python etl/build_top_earners.py
+
       - name: Stamp dataset freshness metadata
         run: python etl/write_meta.py
 
