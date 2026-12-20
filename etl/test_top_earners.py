@@ -18,8 +18,8 @@ def csv_file(lines):
     return p
 
 
-def row(name, title, regular, overtime, gross, buyout=0, status="Active", union=""):
-    return f'2025,"{name}",Dept,{title},Class,{union},{regular},{overtime},{gross},0,0,0,{buyout},0,2000,,{status}\n'
+def row(name, title, regular, overtime, gross, buyout=0, status="Active", union="", dept="Dept", pay_class="Class", holiday=0):
+    return f'2025,"{name}",{dept},{title},{pay_class},{union},{regular},{overtime},{gross},0,{holiday},0,{buyout},0,2000,,{status}\n'
 
 
 class TopEarners(unittest.TestCase):
@@ -65,11 +65,44 @@ class TopEarners(unittest.TestCase):
         self.assertEqual(d["over200kLeft"], 1)
         self.assertEqual([y["year"] for y in d["years"]], [2024, 2025])
 
+    def test_police_department_counts_its_civilians_and_part_timers(self):
+        rows = te.load(csv_file([
+            row("Chief, A", "Police Chief III", 200000, 0, 250000, dept="Headquarters", holiday=9000),
+            row("Officer, B", "Police Officer", 120000, 30000, 190000, dept="Squad 1 - Police", union="PBA", holiday=8000),
+            row("Dog, C", "Police Officer", 120000, 0, 140000, dept="K-9", union="PBA", status="Retired"),
+            row("Det, D", "Detective", 130000, 0, 150000, dept="Detectives", union="PBA"),
+            row("Cope, E", "Police Officer", 110000, 0, 120000, dept="COPE Comm Oriented Police Enforce", union="PBA"),
+            row("Clerk, F", "Account Clerk", 60000, 0, 62000, dept="Police Clerical", union="CSE"),
+            row("Summer, G", "Police Officer P/T Seasonal", 20000, 0, 20000, dept="P/T Police", pay_class="Police Part Time"),
+            row("Disp, H", "Public Safety Dispatcher I", 60000, 50000, 120000, dept="PSD - Public Safet Disp", union="CSE"),
+            row("Hwy, I", "Laborer", 50000, 5000, 55000, dept="General Repairs Highway", union="CSE"),
+        ]))
+        d = te.summarize(2025, rows)["policeDept"]
+        self.assertEqual((d["paid"], d["civilians"], d["partTime"], d["over200k"]), (7, 1, 1, 1))
+        self.assertEqual(d["gross"], 932000)
+        self.assertEqual((d["overtime"], d["holiday"]), (30000, 17000))
+        self.assertEqual(d["fullTime"], {"paid": 5, "gross": 850000, "left": 1})
+
+    def test_a_year_without_departments_has_no_police_department(self):
+        rows = te.load(csv_file([row("A, A", "", 100000, 0, 120000, dept="")]))
+        self.assertIsNone(te.summarize(2019, rows)["policeDept"])
+
+    def test_listed_people_keep_only_the_published_fields(self):
+        rows = te.load(csv_file([row("A, A", "Police Officer", 100000, 5000, 120000, holiday=4000)]))
+        listed = te.build({2025: rows})["top"][0]
+        self.assertEqual(set(listed), set(te.LISTED_FIELDS) | {"police", "left"})
+
     def test_reads_the_real_2025_report(self):
         rows = te.load(te.PAYROLL / "gross-earnings-2025.csv")
         s = te.summarize(2025, rows)
         self.assertEqual((s["paid"], s["over"]["100000"], s["over"]["200000"]), (574, 137, 31))
         self.assertEqual(s["police"]["over"]["200000"], 28)
+        # Newsday (December 16, 2026): "Average pay for members of town and city
+        # police departments was highest in Riverhead, reaching $152,158".
+        d = s["policeDept"]
+        self.assertEqual((d["paid"], d["civilians"], d["partTime"]), (120, 9, 5))
+        self.assertEqual(round(d["gross"] / d["paid"]), 152158)
+        self.assertEqual((d["fullTime"]["paid"], d["fullTime"]["left"]), (106, 6))
 
 
 if __name__ == "__main__":

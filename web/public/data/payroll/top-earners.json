@@ -17,7 +17,8 @@
     "200000": 8,
     "300000": 0
    },
-   "police": null
+   "police": null,
+   "policeDept": null
   },
   {
    "year": 2019,
@@ -31,7 +32,8 @@
     "200000": 15,
     "300000": 1
    },
-   "police": null
+   "police": null,
+   "policeDept": null
   },
   {
    "year": 2020,
@@ -45,7 +47,8 @@
     "200000": 19,
     "300000": 1
    },
-   "police": null
+   "police": null,
+   "policeDept": null
   },
   {
    "year": 2021,
@@ -59,7 +62,8 @@
     "200000": 18,
     "300000": 0
    },
-   "police": null
+   "police": null,
+   "policeDept": null
   },
   {
    "year": 2022,
@@ -82,6 +86,25 @@
     },
     "overtime": 1198152.49,
     "gross": 14882111.73
+   },
+   "policeDept": {
+    "paid": 126,
+    "civilians": 8,
+    "partTime": 0,
+    "gross": 15337561.55,
+    "regular": 8264128.29,
+    "overtime": 1204861.03,
+    "buyouts": 1433361.46,
+    "holiday": 1186254.83,
+    "longevity": 351152.73,
+    "stipend": 144659.29,
+    "retro": 117511.17,
+    "over200k": 21,
+    "fullTime": {
+     "paid": 118,
+     "gross": 14882111.73,
+     "left": 30
+    }
    }
   },
   {
@@ -105,6 +128,25 @@
     },
     "overtime": 1057748.7,
     "gross": 15759476.34
+   },
+   "policeDept": {
+    "paid": 131,
+    "civilians": 8,
+    "partTime": 4,
+    "gross": 16266703.96,
+    "regular": 8777627.96,
+    "overtime": 1067169.85,
+    "buyouts": 1238545.19,
+    "holiday": 1318125.76,
+    "longevity": 384846.8,
+    "stipend": 156053.18,
+    "retro": 483710.58,
+    "over200k": 24,
+    "fullTime": {
+     "paid": 119,
+     "gross": 15737304.12,
+     "left": 25
+    }
    }
   },
   {
@@ -128,6 +170,25 @@
     },
     "overtime": 1418791.6,
     "gross": 17462420.35
+   },
+   "policeDept": {
+    "paid": 131,
+    "civilians": 8,
+    "partTime": 4,
+    "gross": 17989865.39,
+    "regular": 9768763.84,
+    "overtime": 1431943.15,
+    "buyouts": 1161053.98,
+    "holiday": 1426784.05,
+    "longevity": 416067.98,
+    "stipend": 159561.81,
+    "retro": 31592.26,
+    "over200k": 32,
+    "fullTime": {
+     "paid": 119,
+     "gross": 17396779.39,
+     "left": 19
+    }
    }
   },
   {
@@ -151,6 +212,25 @@
     },
     "overtime": 1084759.7,
     "gross": 17658423.0
+   },
+   "policeDept": {
+    "paid": 120,
+    "civilians": 9,
+    "partTime": 5,
+    "gross": 18259007.85,
+    "regular": 10723937.39,
+    "overtime": 1092481.83,
+    "buyouts": 820992.76,
+    "holiday": 1549513.42,
+    "longevity": 435903.07,
+    "stipend": 168138.25,
+    "retro": 1003.63,
+    "over200k": 28,
+    "fullTime": {
+     "paid": 106,
+     "gross": 17549308.67,
+     "left": 6
+    }
    }
   }
  ],

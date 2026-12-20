@@ -165,7 +165,7 @@ one on phones, and first under **Pay and staff** on desktop):
 - **Regional CPF Counsel** (`/regional-cpf-counsel`): the regional Community Preservation Fund attorney the 2024 state law requires, the contract the Board tabled, and the home rule question.
 - **Preserved Land** (`/preserved-land`): every preserved farm parcel, by who holds the rights and when.
 - **Board Votes** (`/board-votes`): how each member voted when the Board did not agree, and who votes with whom.
-- **Top Earners and Overtime** (`/top-earners`): how many people the Town paid $100,000 and $200,000 or more, how much was overtime and buy-outs, and how it changed from 2018 to 2025.
+- **Top Earners and Overtime** (`/top-earners`): how many people the Town paid $100,000 and $200,000 or more, how much was overtime and buy-outs, how it changed from 2018 to 2025, and how Riverhead compares with Newsday's 2025 count of Long Island's towns and cities, including the police department's average pay, the region's highest.
 - **Board Attendance** (`/board-attendance`): how many meetings and votes each member has missed since January 2025, and what an absence changes.
 - **Budget Flow** (`/budget-flow`): the 2027 Preliminary budget from revenue, through the funds, to spending.
 - **Grants** (`/grants`): grants and State and federal aid received since 2018, and each grant the Board accepted since 2025 with its award and cost share.

@@ -15,6 +15,12 @@ parse_payroll.py).
 - Buy-outs: the report's leave and termination buy-out codes (sick and
   vacation buy-backs, severance, health-insurance opt-out buy-backs).
 - Other pay: everything that is not regular pay, overtime or a buy-out.
+- Police department: everyone paid in the Police Department's units as the
+  reports name them (the squads, COPE, Detectives, Headquarters, K-9 and the
+  rest), so part-time officers and the civilian staff assigned there count too.
+  Newsday's December 2026 story averages this group: its $152,158 for Riverhead
+  in 2025 is this group's gross pay divided by its headcount. Departments, like
+  titles, are on file only from 2022.
 
 Writes web/public/data/payroll/top-earners.json.
 """
@@ -33,6 +39,12 @@ SOURCE = {"title": "Town of Riverhead Gross Earnings reports", "url": "https://w
 THRESHOLDS = (100_000, 200_000, 300_000)
 POLICE = re.compile(r"\b(police|detective)\b", re.I)
 LEFT = {"Retired", "Terminated", "Deceased"}
+# The Police Department's units: "Squad 1 - Police" to "Squad 5 - Police", "COPE
+# Comm Oriented Police Enforce", "Detectives", "Headquarters", "K-9", "Juvenile
+# Aide Bureau / Police", "P/T Police", "Police Clerical", "MES - Medical Eval Squad".
+POLICE_UNITS = re.compile(r"\b(police|detectives?|squad)\b|^(headquarters|k-9)$", re.I)
+PART_TIME = "Police Part Time"  # the pay class of the seasonal part-time officers
+PARTS = ("holiday", "longevity", "stipend", "retro")  # the named codes within other pay
 TOP = 15
 LISTED = 10
 
@@ -58,17 +70,43 @@ def load(path: Path) -> list[dict]:
                 "title": " ".join((r.get("title") or "").split()),
                 "department": " ".join((r.get("department") or "").split()),
                 "status": (r.get("status") or "").strip(),
+                "pay_class": " ".join((r.get("pay_class") or "").split()),
                 "gross": round(gross, 2),
                 "regular": round(regular, 2),
                 "overtime": round(overtime, 2),
                 "buyouts": round(buyouts, 2),
                 "other": round(gross - regular - overtime - buyouts, 2),
+                **{part: round(money(r.get(part)), 2) for part in PARTS},
             })
     return rows
 
 
 def is_police(row: dict) -> bool:
     return bool(POLICE.search(row["title"]))
+
+
+def total(rows: list[dict], key: str) -> float:
+    return round(sum(r[key] for r in rows), 2)
+
+
+def police_department(rows: list[dict]) -> dict | None:
+    """Everyone paid in the Police Department's units, or None before 2022."""
+    if not any(r["department"] for r in rows):
+        return None
+    unit = [r for r in rows if POLICE_UNITS.search(r["department"])]
+    full_time = [r for r in unit if is_police(r) and r["pay_class"] != PART_TIME]
+    return {
+        "paid": len(unit),
+        "civilians": sum(1 for r in unit if not is_police(r)),
+        "partTime": sum(1 for r in unit if r["pay_class"] == PART_TIME),
+        **{key: total(unit, key) for key in ("gross", "regular", "overtime", "buyouts", *PARTS)},
+        "over200k": sum(1 for r in unit if r["gross"] >= 200_000),
+        "fullTime": {
+            "paid": len(full_time),
+            "gross": total(full_time, "gross"),
+            "left": sum(1 for r in full_time if r["status"] in LEFT),
+        },
+    }
 
 
 def summarize(year: int, rows: list[dict]) -> dict:
@@ -92,11 +130,15 @@ def summarize(year: int, rows: list[dict]) -> dict:
         "buyouts": round(sum(r["buyouts"] for r in rows), 2),
         "over": over,
         "police": police,
+        "policeDept": police_department(rows),
     }
 
 
+LISTED_FIELDS = ("name", "title", "department", "status", "gross", "regular", "overtime", "buyouts", "other")
+
+
 def person(row: dict) -> dict:
-    return {**row, "police": is_police(row), "left": row["status"] in LEFT}
+    return {**{k: row[k] for k in LISTED_FIELDS}, "police": is_police(row), "left": row["status"] in LEFT}
 
 
 def build(by_year: dict[int, list[dict]]) -> dict:
@@ -124,6 +166,9 @@ def main() -> int:
     last = data["years"][-1]
     print(f"top earners: {data['latest']}: {last['paid']} paid, {last['over']['100000']} at $100,000+, {last['over']['200000']} at $200,000+, "
           f"overtime ${last['overtime']:,.0f}, buy-outs ${last['buyouts']:,.0f}; {len(data['years'])} years")
+    dept = last["policeDept"]
+    if dept:
+        print(f"top earners: {data['latest']} police department: {dept['paid']} paid, average ${dept['gross'] / dept['paid']:,.0f}")
     return 0
 
 
