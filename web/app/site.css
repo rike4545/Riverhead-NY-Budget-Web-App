@@ -5,6 +5,9 @@ body{margin:0;min-width:320px;background:var(--rbl-page);color:var(--rbl-text);f
 button,input,select,textarea{font:inherit}
 a,button{-webkit-tap-highlight-color:transparent}
 input,textarea{caret-color:var(--rbl-focus)}
+/* Text fields take the page's colours in both modes. Under color-scheme: dark the browser paints a field with no colours of its own a neutral gray (#3b3b3b) that sits outside the palette, as the search and payroll boxes did. :where() keeps this rule at zero specificity, so a field that sets its own colours, inline or by class, keeps them. */
+:where(input:not([type=checkbox],[type=radio],[type=range],[type=color],[type=file],[type=button],[type=submit],[type=reset],[type=image]),select,textarea){background-color:var(--rbl-surface);color:var(--rbl-text)}
+:where(input,textarea)::placeholder{color:var(--rbl-text-muted);opacity:1}
 /* One focus ring for the whole site, in the link blue; controls on the navy masthead carry rbl-on-dark and get the light ring. */
 :focus-visible{outline:3px solid var(--rbl-focus);outline-offset:2px}
 .rbl-on-dark:focus-visible{outline-color:var(--rbl-focus-on-dark)}
