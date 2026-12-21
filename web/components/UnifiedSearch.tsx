@@ -18,19 +18,24 @@ import {
 import { rankForQuestion, searchEntries } from '../lib/search-rank'
 import { siteEntries } from '../lib/site-pages'
 import { readPayrollLink } from '../lib/payroll-link'
+import { SourceError } from '../lib/fetch-errors'
+import LoadError from './LoadError'
 
 const base = process.env.NEXT_PUBLIC_BASE_PATH || ''
 const card = { background: 'var(--rbl-surface)', border: '1px solid var(--rbl-border-subtle)', borderRadius: 16, padding: 18 } as const
-const TYPE_META: Record<EntryType, { label: string; bg: string; fg: string }> = {
-  answer: { label: 'Answer on this site', bg: 'var(--rbl-info-bg)', fg: 'var(--rbl-title)' },
-  site: { label: 'Page on this site', bg: 'var(--rbl-info-bg)', fg: 'var(--rbl-accent)' },
-  fund: { label: 'Fund', bg: 'var(--rbl-info-bg)', fg: 'var(--rbl-info-text)' },
-  'line-item': { label: 'Budget line', bg: 'var(--rbl-success-bg)', fg: 'var(--rbl-success-strong)' },
-  payroll: { label: 'Payroll', bg: 'var(--rbl-warn-bg)', fg: 'var(--rbl-warn)' },
-  salary: { label: 'Salary 2026', bg: 'var(--rbl-teal-bg)', fg: 'var(--rbl-teal-strong)' },
-  resolution: { label: 'Board vote', bg: 'var(--rbl-violet-bg)', fg: 'var(--rbl-violet-strong)' },
-  document: { label: 'Town document', bg: 'var(--rbl-surface-3)', fg: 'var(--rbl-text-strong)' },
-  page: { label: 'Document page', bg: 'var(--rbl-surface-3)', fg: 'var(--rbl-text-strong)' },
+// What kind of record a result is, in words. The words carry the kind: the
+// chips were once tinted in the status colours (payroll in the warning yellow,
+// budget lines in the success green), which DESIGN.md keeps for status.
+const TYPE_META: Record<EntryType, { label: string }> = {
+  answer: { label: 'Answer on this site' },
+  site: { label: 'Page on this site' },
+  fund: { label: 'Fund' },
+  'line-item': { label: 'Budget line' },
+  payroll: { label: 'Payroll' },
+  salary: { label: 'Salary 2026' },
+  resolution: { label: 'Board vote' },
+  document: { label: 'Town document' },
+  page: { label: 'Document page' },
 }
 const TYPE_ORDER: EntryType[] = ['fund', 'document', 'line-item', 'salary', 'payroll', 'resolution', 'page']
 const usd = (n: number) => new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(n)
@@ -45,8 +50,19 @@ const AI_RECORD_COUNT = 24
 // Fewer structured matches than this and the document pages load too.
 const FEW_RECORDS = 5
 
-const kindChip = (t: EntryType) => ({ background: TYPE_META[t].bg, color: TYPE_META[t].fg, fontWeight: 600, fontSize: 13, padding: '2px 9px', borderRadius: 999 }) as const
+const kindChip = { background: 'var(--rbl-surface-3)', color: 'var(--rbl-text-strong)', fontWeight: 600, fontSize: 13, padding: '2px 9px', borderRadius: 999 } as const
 const muted = { color: 'var(--rbl-text-muted)', fontSize: 14, lineHeight: 1.5, margin: 0 } as const
+const fieldLabel = { display: 'block', fontWeight: 600, fontSize: 15, color: 'var(--rbl-title)', margin: '0 0 6px' } as const
+const exampleChip = { padding: '6px 12px', borderRadius: 999, border: '1px solid var(--rbl-border-strong)', background: 'var(--rbl-surface)', color: 'var(--rbl-link)', fontWeight: 600, fontSize: 14, cursor: 'pointer' } as const
+// The index loader throws its own errors. LoadError explains a failure in the
+// words lib/fetch-errors.ts uses for this site's own files, so map onto those.
+function toSourceError(err: unknown): SourceError {
+  if (err instanceof SourceError) return err
+  if (err instanceof SyntaxError) return new SourceError('site', 'server')
+  const status = Number((err instanceof Error ? err.message : '').match(/HTTP (\d{3})/)?.[1])
+  if (status) return new SourceError('site', status === 429 ? 'busy' : status >= 500 ? 'server' : 'request', status)
+  return new SourceError('site', 'unreachable')
+}
 const linkButton = { background: 'none', border: 'none', padding: '6px 0', color: 'var(--rbl-link)', fontWeight: 600, fontSize: 14, cursor: 'pointer' } as const
 
 type SearchManifest = { version: number; shards: Partial<Record<EntryType, { url: string; count: number; bytes: number }>>; total: number }
@@ -152,7 +168,7 @@ function SourceCard({ e, n, terms }: { e: Entry; n: number; terms: string[] }) {
     <a id={`ai-src-${n}`} href={hrefOf(e)} target={external ? '_blank' : undefined} rel={external ? 'noreferrer' : undefined} style={{ ...card, padding: 14, textDecoration: 'none', color: 'inherit', display: 'flex', gap: 12, alignItems: 'start', scrollMarginTop: 16 }}>
       <span style={{ background: 'var(--rbl-violet-bg)', color: 'var(--rbl-violet-strong)', fontWeight: 600, fontSize: 13, minWidth: 26, height: 26, borderRadius: 8, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>{n}</span>
       <div style={{ minWidth: 0, flex: 1 }}>
-        <span style={kindChip(e.t)}>{TYPE_META[e.t].label}</span>
+        <span style={kindChip}>{TYPE_META[e.t].label}</span>
         <div style={{ fontWeight: 700, color: 'var(--rbl-title)', marginTop: 6, lineHeight: 1.35 }}>{e.n}</div>
         <div style={{ color: 'var(--rbl-text-muted)', fontSize: 14, marginTop: 3, lineHeight: 1.45 }}>{e.t === 'page' ? snippet(e.x, terms) : e.x}</div>
       </div>
@@ -170,6 +186,7 @@ export default function UnifiedSearch() {
   const [types, setTypes] = useState<Set<EntryType>>(new Set())
   const [entries, setEntries] = useState<Entry[] | null>(null)
   const [status, setStatus] = useState<'idle' | 'loading' | 'ready' | 'error'>('idle')
+  const [indexError, setIndexError] = useState<unknown>(null)
   const [limit, setLimit] = useState(50)
   const datasetPromise = useRef<Promise<SearchDataset> | null>(null)
   const shardPromises = useRef<Partial<Record<EntryType, Promise<Entry[]>>>>({})
@@ -212,7 +229,7 @@ export default function UnifiedSearch() {
 
   const loadDataset = useCallback(async (): Promise<SearchDataset> => {
     if (datasetPromise.current) return datasetPromise.current
-    setStatus('loading')
+    setStatus('loading'); setIndexError(null)
     const promise = (async () => {
       const manifestRes = await fetch(`${base}/data/search/manifest.json`)
       if (manifestRes.ok) {
@@ -228,7 +245,7 @@ export default function UnifiedSearch() {
       const legacy = await legacyRes.json(); const legacyEntries = (siteEntries() as Entry[]).concat((legacy.entries ?? []) as Entry[])
       const result: SearchDataset = { entries: legacyEntries, source: 'legacy', loadedTypes: new Set(TYPE_ORDER) }
       setEntries(legacyEntries); setStatus('ready'); return result
-    })().catch((err) => { setStatus('error'); datasetPromise.current = null; throw err })
+    })().catch((err) => { setStatus('error'); setIndexError(err); datasetPromise.current = null; throw err })
     datasetPromise.current = promise
     return promise
   }, [loadShard])
@@ -352,14 +369,19 @@ export default function UnifiedSearch() {
 
         {mode === 'find' ? (
           <>
-            <input value={q} onFocus={ensureIndex} onChange={(e) => { setQ(e.target.value); setLimit(50) }} placeholder="Try: police overtime · Hegermiller · sewer · Island Water Park" style={{ width: '100%', padding: 14, borderRadius: 10, border: '1px solid var(--rbl-border)', fontSize: 16, boxSizing: 'border-box' }} aria-label="Search all Riverhead budget data" />
-            {status === 'ready' && hasQuery && <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 12 }}>{TYPE_ORDER.filter((t) => t === 'page' ? true : typeCounts[t]).map((t) => { const on = types.has(t); const count = typeCounts[t] ?? 0; const meta = TYPE_META[t]; return <button key={t} type="button" aria-pressed={on} onClick={() => toggleType(t)} style={{ padding: '6px 12px', borderRadius: 999, fontWeight: 600, fontSize: 13.5, cursor: 'pointer', border: `1px solid ${on ? meta.fg : 'var(--rbl-border-strong)'}`, background: on ? meta.bg : 'var(--rbl-surface)', color: on ? meta.fg : 'var(--rbl-text-body)' }}>{meta.label} <span style={{ color: on ? meta.fg : 'var(--rbl-text-muted)', fontWeight: 400 }}>{count > 0 ? count.toLocaleString() : 'load'}</span></button> })}{types.size > 0 && <button type="button" onClick={() => setTypes(new Set())} style={{ ...linkButton, padding: '6px 4px', fontSize: 13.5 }}>Show all kinds</button>}</div>}
-            <p role="status" style={{ ...muted, marginTop: 12 }}>{status === 'loading' && 'Loading the search index…'}{status === 'error' && 'Could not load the search index. Check your connection and try again.'}{status === 'idle' && 'Searches budget lines, employee pay, authorized salaries, Town Board votes, funds and document pages.'}{status === 'ready' && !hasQuery && 'Type at least two letters.'}{status === 'ready' && hasQuery && (searching ? 'Searching…' : `${results.length.toLocaleString()} ${plural(results.length, 'record', 'records')}${types.size > 0 ? ` in ${Array.from(types).map((t) => TYPE_META[t].label).join(', ')}` : ''}${documentsLoaded ? '' : '. Document pages load when you ask for them.'}`)}</p>
+            <label htmlFor="site-search" style={fieldLabel}>Search for a name, a topic or a meeting date</label>
+            <input id="site-search" value={q} onFocus={ensureIndex} onChange={(e) => { setQ(e.target.value); setLimit(50) }} style={{ width: '100%', padding: 14, borderRadius: 10, border: '1px solid var(--rbl-border)', fontSize: 16, boxSizing: 'border-box' }} />
+            {/* Before anything is typed, the examples are one tap away; they used to appear only after a search found nothing. */}
+            {!hasQuery && status !== 'error' && <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center', marginTop: 12 }}><span style={muted}>Try</span>{EXAMPLES.map((ex) => <button key={ex} type="button" onClick={() => { setQ(ex); setLimit(50) }} style={exampleChip}>{ex}</button>)}</div>}
+            {status === 'error' && <LoadError what="The search couldn’t load its index." still="The menu still lists every page on the site." error={toSourceError(indexError)} onRetry={ensureIndex} />}
+            {status === 'ready' && hasQuery && <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 12 }}>{TYPE_ORDER.filter((t) => t === 'page' ? true : typeCounts[t]).map((t) => { const on = types.has(t); const count = typeCounts[t] ?? 0; const meta = TYPE_META[t]; return <button key={t} type="button" aria-pressed={on} onClick={() => toggleType(t)} style={{ padding: '6px 12px', borderRadius: 999, fontWeight: 600, fontSize: 13.5, cursor: 'pointer', border: `1px solid ${on ? 'var(--rbl-accent)' : 'var(--rbl-border-strong)'}`, background: on ? 'var(--rbl-info-bg)' : 'var(--rbl-surface)', color: on ? 'var(--rbl-title)' : 'var(--rbl-text-body)' }}>{meta.label} <span style={{ color: on ? 'var(--rbl-title)' : 'var(--rbl-text-muted)', fontWeight: 400 }}>{count > 0 ? count.toLocaleString() : 'load'}</span></button> })}{types.size > 0 && <button type="button" onClick={() => setTypes(new Set())} style={{ ...linkButton, padding: '6px 4px', fontSize: 13.5 }}>Show all kinds</button>}</div>}
+            <p role="status" style={{ ...muted, marginTop: 12 }}>{status === 'loading' && 'Loading the search index…'}{status === 'ready' && !hasQuery && 'Type at least two letters.'}{status === 'ready' && hasQuery && (searching ? 'Searching…' : `${results.length.toLocaleString()} ${plural(results.length, 'record', 'records')}${types.size > 0 ? ` in ${Array.from(types).map((t) => TYPE_META[t].label).join(', ')}` : ''}${documentsLoaded ? '' : '. Document pages load when you ask for them.'}`)}</p>
             {status === 'ready' && hasQuery && !searching && corrections.length > 0 && <p style={{ color: 'var(--rbl-text-strong)', fontSize: 14, margin: '6px 0 0' }}>Showing results for {corrections.map((c, i) => <span key={c.from}>{i > 0 ? ', ' : ''}<strong>{c.to}</strong></span>)} <span style={{ color: 'var(--rbl-text-muted)' }}>(nothing matched {corrections.map((c) => `“${c.from}”`).join(', ')})</span></p>}
           </>
         ) : (
           <>
-            <textarea value={q} onFocus={() => { ensureIndex(); loadAnswers() }} onChange={(e) => setQ(e.target.value)} onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); if (!busy) runAsk() } }} placeholder="Ask a question about Riverhead's budget, pay, debt or Town Board votes" rows={2} style={{ width: '100%', padding: 14, borderRadius: 10, border: '1px solid var(--rbl-border)', fontSize: 16, lineHeight: 1.5, boxSizing: 'border-box', resize: 'vertical', fontFamily: 'inherit' }} aria-label="Ask a question about the Town's finances" />
+            <label htmlFor="site-ask" style={fieldLabel}>Ask a question in a sentence</label>
+            <textarea id="site-ask" value={q} onFocus={() => { ensureIndex(); loadAnswers() }} onChange={(e) => setQ(e.target.value)} onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); if (!busy) runAsk() } }} rows={2} style={{ width: '100%', padding: 14, borderRadius: 10, border: '1px solid var(--rbl-border)', fontSize: 16, lineHeight: 1.5, boxSizing: 'border-box', resize: 'vertical', fontFamily: 'inherit' }} />
             <div style={{ display: 'flex', gap: '8px 16px', alignItems: 'center', flexWrap: 'wrap', marginTop: 12 }}>
               {busy
                 ? <button type="button" onClick={stopAsk} style={{ display: 'inline-flex', alignItems: 'center', gap: 6, padding: '10px 18px', borderRadius: 10, border: '1px solid var(--rbl-border-strong)', background: 'var(--rbl-surface)', color: 'var(--rbl-title)', fontWeight: 600, fontSize: 15, cursor: 'pointer' }}><Square size={14} strokeWidth={2.25} aria-hidden /> Stop</button>
@@ -465,9 +487,9 @@ export default function UnifiedSearch() {
       {mode === 'find' && status === 'ready' && hasQuery && !searching && allScored.length === 0 && !documentsLoaded && <section style={card}><h2 style={{ margin: '0 0 6px', fontSize: 16, fontWeight: 700, color: 'var(--rbl-title)' }}>Searching document pages…</h2><p style={muted}>No structured record matched yet, so the document archive is being searched.</p></section>}
       {mode === 'find' && status === 'ready' && hasQuery && !searching && sites.length > 0 && types.size === 0 && <section aria-label="Pages on this site" style={{ ...card, padding: 16 }}><h2 style={{ margin: 0, color: 'var(--rbl-accent)', fontWeight: 700, fontSize: 14 }}>{plural(sites.length, 'Page on this site', 'Pages on this site')}</h2><div style={{ display: 'grid', gap: 10, marginTop: 8 }}>{sites.map((e) => <a key={e.u} href={`${base}${e.u}`} style={{ textDecoration: 'none', color: 'inherit', display: 'block' }}><div style={{ fontWeight: 700, color: 'var(--rbl-link)', lineHeight: 1.35 }}>{highlight(e.n, marks)} →</div><div style={{ color: 'var(--rbl-text-muted)', fontSize: 14, marginTop: 2, lineHeight: 1.45 }}>{highlight(e.x, marks)}</div></a>)}</div></section>}
 
-      {mode === 'find' && status === 'ready' && hasQuery && !searching && allScored.length === 0 && documentsLoaded && sites.length === 0 && <section style={card}><h2 style={{ margin: '0 0 6px', fontSize: 16, fontWeight: 700, color: 'var(--rbl-title)' }}>No matches for “{debounced}”</h2><p style={{ ...muted, margin: '0 0 10px' }}>None of those words appear anywhere in the indexed records. Try a single last name, a department or a project name, for example:</p><div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>{EXAMPLES.map((ex) => <button key={ex} type="button" onClick={() => { setQ(ex); setLimit(50) }} style={{ padding: '6px 12px', borderRadius: 999, border: '1px solid var(--rbl-border-strong)', background: 'var(--rbl-surface)', color: 'var(--rbl-link)', fontWeight: 600, fontSize: 14, cursor: 'pointer' }}>{ex}</button>)}</div></section>}
+      {mode === 'find' && status === 'ready' && hasQuery && !searching && allScored.length === 0 && documentsLoaded && sites.length === 0 && <section style={card}><h2 style={{ margin: '0 0 6px', fontSize: 16, fontWeight: 700, color: 'var(--rbl-title)' }}>No matches for “{debounced}”</h2><p style={{ ...muted, margin: '0 0 10px' }}>None of those words appear anywhere in the indexed records. Try a single last name, a department or a project name, for example:</p><div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>{EXAMPLES.map((ex) => <button key={ex} type="button" onClick={() => { setQ(ex); setLimit(50) }} style={exampleChip}>{ex}</button>)}</div></section>}
 
-      {mode === 'find' && results.length > 0 && <section aria-label="Results" style={{ display: 'grid', gap: 10 }}>{results.slice(0, limit).map((e, i) => { const external = e.u.startsWith('http'); const ctx = e.t === 'page' ? snippet(e.x, marks) : e.x; const also = e.t === 'page' ? alsoOnPage(e, marks) : []; const opens = opensTo(e); return <a key={`${e.t}-${e.n}-${i}`} href={hrefOf(e)} target={external ? '_blank' : undefined} rel={external ? 'noreferrer' : undefined} style={{ ...card, padding: 14, textDecoration: 'none', color: 'inherit', display: 'block' }}><div style={{ display: 'flex', justifyContent: 'space-between', gap: 12, alignItems: 'start', flexWrap: 'wrap' }}><div style={{ minWidth: 0, flex: '1 1 320px' }}><span style={kindChip(e.t)}>{TYPE_META[e.t].label}</span><div style={{ fontWeight: 700, color: 'var(--rbl-title)', marginTop: 6, lineHeight: 1.35 }}>{highlight(e.n, marks)}</div><div style={{ color: 'var(--rbl-text-muted)', fontSize: 14, marginTop: 3, lineHeight: 1.45 }}>{highlight(ctx, marks)}</div>{also.length > 0 && <div style={{ color: 'var(--rbl-text-muted)', fontSize: 13.5, marginTop: 4 }}>Also on this page: {highlight(also.join(', '), marks)}</div>}{opens && <div style={{ color: 'var(--rbl-link)', fontSize: 13.5, fontWeight: 600, marginTop: 6 }}>{opens} →</div>}</div>{e.v != null && <strong style={{ color: 'var(--rbl-title)', whiteSpace: 'nowrap' }}>{usd(e.v)}</strong>}</div></a> })}{results.length > limit && <div style={{ textAlign: 'center' }}><button type="button" onClick={() => setLimit((l) => l + 100)} style={{ padding: '10px 18px', borderRadius: 10, border: '1px solid var(--rbl-border-strong)', background: 'var(--rbl-surface)', color: 'var(--rbl-title)', fontWeight: 600, fontSize: 15, cursor: 'pointer' }}>Show {Math.min(100, results.length - limit).toLocaleString()} more <span style={{ color: 'var(--rbl-text-muted)', fontWeight: 400 }}>of {(results.length - limit).toLocaleString()} left</span></button></div>}</section>}
+      {mode === 'find' && results.length > 0 && <section aria-label="Results" style={{ display: 'grid', gap: 10 }}>{results.slice(0, limit).map((e, i) => { const external = e.u.startsWith('http'); const ctx = e.t === 'page' ? snippet(e.x, marks) : e.x; const also = e.t === 'page' ? alsoOnPage(e, marks) : []; const opens = opensTo(e); return <a key={`${e.t}-${e.n}-${i}`} href={hrefOf(e)} target={external ? '_blank' : undefined} rel={external ? 'noreferrer' : undefined} style={{ ...card, padding: 14, textDecoration: 'none', color: 'inherit', display: 'block' }}><div style={{ display: 'flex', justifyContent: 'space-between', gap: 12, alignItems: 'start', flexWrap: 'wrap' }}><div style={{ minWidth: 0, flex: '1 1 320px' }}><span style={kindChip}>{TYPE_META[e.t].label}</span><div style={{ fontWeight: 700, color: 'var(--rbl-title)', marginTop: 6, lineHeight: 1.35 }}>{highlight(e.n, marks)}</div><div style={{ color: 'var(--rbl-text-muted)', fontSize: 14, marginTop: 3, lineHeight: 1.45 }}>{highlight(ctx, marks)}</div>{also.length > 0 && <div style={{ color: 'var(--rbl-text-muted)', fontSize: 13.5, marginTop: 4 }}>Also on this page: {highlight(also.join(', '), marks)}</div>}{opens && <div style={{ color: 'var(--rbl-link)', fontSize: 13.5, fontWeight: 600, marginTop: 6 }}>{opens} →</div>}</div>{e.v != null && <strong style={{ color: 'var(--rbl-title)', whiteSpace: 'nowrap' }}>{usd(e.v)}</strong>}</div></a> })}{results.length > limit && <div style={{ textAlign: 'center' }}><button type="button" onClick={() => setLimit((l) => l + 100)} style={{ padding: '10px 18px', borderRadius: 10, border: '1px solid var(--rbl-border-strong)', background: 'var(--rbl-surface)', color: 'var(--rbl-title)', fontWeight: 600, fontSize: 15, cursor: 'pointer' }}>Show {Math.min(100, results.length - limit).toLocaleString()} more <span style={{ color: 'var(--rbl-text-muted)', fontWeight: 400 }}>of {(results.length - limit).toLocaleString()} left</span></button></div>}</section>}
     </div>
   )
 }
