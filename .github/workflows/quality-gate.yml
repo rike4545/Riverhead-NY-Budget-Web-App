@@ -89,6 +89,7 @@ jobs:
         run: |
           python etl/build_search_index.py
           python etl/build_board_attendance.py
+          python etl/build_top_earners.py
           python etl/write_meta.py
           python etl/build_research_packets.py
 

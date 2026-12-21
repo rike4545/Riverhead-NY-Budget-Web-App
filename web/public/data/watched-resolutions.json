@@ -8,7 +8,8 @@
    "match": "Execute Stipulation with Riverhead Town Police Benevolent Association",
    "pages": [
     "/payroll/",
-    "/predict-2027/"
+    "/predict-2027/",
+    "/top-earners/"
    ],
    "followUps": [
     "If adopted: treat the PBA's 2027 rate as contractual (3.75% plus $500) in etl/predict_2027.py and lib/labor-contracts-2027.ts instead of the trailing-average placeholder.",
@@ -29,7 +30,8 @@
    "match": "Execute Stipulation with Riverhead Town Superior Officers Association",
    "pages": [
     "/payroll/",
-    "/predict-2027/"
+    "/predict-2027/",
+    "/top-earners/"
    ],
    "followUps": [
     "If adopted: treat the SOA's 2027 rate as contractual (3.75% plus $500) in etl/predict_2027.py and lib/labor-contracts-2027.ts.",
@@ -49,7 +51,8 @@
    "agendaItem": "IX.2",
    "match": "Budget Adjustment for Retirement Incentive Severance Payouts",
    "pages": [
-    "/buyout/"
+    "/buyout/",
+    "/top-earners/"
    ],
    "followUps": [
     "If adopted: add the $1,387,034 draw to the fund-balance draws page if that page does not pick it up from the meeting data."

@@ -31,7 +31,7 @@ const GROUPS: Group[] = [
     ['Annual financial report', `${base}/annual-report/`], ['Population and tax base', `${base}/community/`],
   ] },
   { label: 'Pay and staff', links: [
-    ['Employee pay and overtime', `${base}/payroll/`], ['Town jobs and staffing', `${base}/workforce-by-title/`], ['Organization chart', `${base}/workforce-by-title/#organization`],
+    ['Employee pay and overtime', `${base}/payroll/`], ['Top earners and overtime', `${base}/top-earners/`], ['Town jobs and staffing', `${base}/workforce-by-title/`], ['Organization chart', `${base}/workforce-by-title/#organization`],
     ['Elected officials and pensions', `${base}/officials/`], ['Management pay and benefits', `${base}/management-compensation/`], ['Supervisor’s office pay compared', `${base}/supervisor-office-pay/`], ['Fringe benefits', `${base}/fringe-benefits/`], ['2026 retirement buyout', `${base}/buyout/`],
   ] },
   { label: 'Spending checks', links: [

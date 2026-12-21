@@ -106,6 +106,9 @@ jobs:
         run: python etl/predict_2027.py
       - name: Rebuild retirement-buyout analysis
         run: python etl/analyze_buyout.py
+      # Who the Town paid the most (/top-earners/), from the payroll rebuilt above.
+      - name: Rebuild the top earners
+        run: python etl/build_top_earners.py
       - name: Refresh police spending and reported crime
         # Falls back to raw counts when CENSUS_API_KEY is absent; the page says so.
         # The State's Index crime figures are fetched from data.ny.gov at most once

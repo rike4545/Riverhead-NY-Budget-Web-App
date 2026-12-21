@@ -356,7 +356,8 @@ function PayBreakdown({ record }: { record: PayrollRecord }) {
         </div>
       </div>
       <div style={{ color: 'var(--rbl-text-muted)', fontSize: 12, lineHeight: 1.5 }}>
-        &quot;Other pay &amp; adjustments&quot; groups smaller additive codes (call-back, standby, comp time, night differential, etc.).
+        &quot;Other pay &amp; adjustments&quot; groups the report&apos;s remaining codes (call-back, standby, comp time, night differential and others).
+        It isn&apos;t always small: in a year someone retires it can be much of their pay.
         Figures are the actual amounts paid under each code in the Town&apos;s Gross Earnings export; the parts add up to gross pay.
       </div>
     </div>
