@@ -77,6 +77,8 @@ export default function PreservedLandPage() {
           lede="Acres whose development rights were sold or restricted in each decade."
           columns={decades.map((d) => ({ label: d.label.replace('No date recorded', 'No date'), value: d.acres, display: acres(d.acres) }))}
           format={(n) => acres(n)}
+          xLabel="Decade"
+          valueLabel="Farmland preserved"
           source={`${farmSource.title}.`}
         />
       </section>

@@ -52,6 +52,7 @@ export default function GrantsPage() {
           lede="Each year's State and federal aid tied to a purpose, as the Town reported it to the State Comptroller."
           columns={grantYears.map((y) => ({ label: String(y.year), value: y.total, display: `$${(y.total / 1e6).toFixed(1)}M` }))}
           format={big}
+          table={false}
           source={`${grantSources.osc.title}. Mortgage tax and State revenue sharing are left out.`}
           height={230}
         />

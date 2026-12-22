@@ -249,6 +249,7 @@ export default function HousingPlanPage() {
             display: usd(y.quarterShare),
             color: 'var(--rbl-series-teal)',
           }))}
+          valueLabel="Illustrative receipts"
           format={usd}
           source="Computed as one quarter of the Town's audited CPF transfer-tax revenue. Gross historical illustration, not a forecast or guaranteed receipts; see the caveats below."
         />

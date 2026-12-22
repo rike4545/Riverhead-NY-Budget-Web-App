@@ -1,6 +1,6 @@
 import PageShell from '../../components/PageShell'
 import PlainCallout from '../../components/PlainCallout'
-import PairedBars from '../../components/charts/PairedBars'
+import BudgetBars from '../../components/charts/BudgetBars'
 import ColumnChart from '../../components/charts/ColumnChart'
 import {
   actions, budgetYear, claims, CODE_SETTLEMENTS, currentYear, electionLawCase, firstYear, groups, kindLabel, lastActualYear,
@@ -69,15 +69,14 @@ export default function LegalCostsPage() {
           tax certiorari cases, appeals and litigation with other governments. All of it is paid from one account, {OUTSIDE_COUNSEL}.
           The budget has stayed at {usd(outsideCurrent.budget)} since 2022 while the cost has not.
         </p>
-        <PairedBars
+        <BudgetBars
           title={`Town Attorney, outside legal services, ${firstBudgetYear}–${currentYear}`}
-          lede={`Each year's adopted budget beside what the line cost. For ${currentYear}, the second bar is spending by June 30 only.`}
-          aLabel="Adopted budget"
-          bLabel="Actual cost"
+          lede={`What the line cost each year, with a tick at its adopted budget. For ${currentYear}, spending by June 30 only.`}
+          spentLabel="Spent"
           format={short}
           rows={[
-            ...outsideByYear.map((r) => ({ label: String(r.year), a: r.budget, b: r.actual })),
-            { label: `${currentYear}`, a: outsideCurrent.budget, b: outsideCurrent.spentByJune30, note: 'by June 30' },
+            ...outsideByYear.map((r) => ({ label: String(r.year), budget: r.budget, spent: r.actual })),
+            { label: `${currentYear}`, budget: outsideCurrent.budget, spent: outsideCurrent.spentByJune30, note: 'by June 30' },
           ]}
           source={`${supplementSource?.title ?? 'Town of Riverhead Budget Supplements'}, account ${OUTSIDE_COUNSEL}.`}
         />
@@ -98,6 +97,7 @@ export default function LegalCostsPage() {
           title={`Legal services, ${firstYear}–${last}`}
           lede="Actual spending each year, across the four groups in the table below."
           columns={legalCols.map((c, i) => ({ ...c, emphasis: i === legalCols.length - 1 }))}
+          table={false}
           format={(n) => `$${(n / 1e6).toFixed(1)}M`}
           source="Town of Riverhead Budget Supplements, 2020 to 2027 editions."
         />
@@ -153,15 +153,14 @@ export default function LegalCostsPage() {
           {money(selfIns.adopted(last))} budget, and {money(selfIns.ytd(currentYear))} of its {money(selfIns.adopted(currentYear))}{' '}
           {currentYear} budget by June 30.
         </p>
-        <PairedBars
+        <BudgetBars
           title={`Self-insurance payments on claims, ${firstBudgetYear}–${currentYear}`}
-          lede={`Each year's budget beside what the fund paid. For ${currentYear}, spending by June 30 only.`}
-          aLabel="Adopted budget"
-          bLabel="Paid"
+          lede={`What the fund paid each year, with a tick at its adopted budget. For ${currentYear}, spending by June 30 only.`}
+          spentLabel="Paid"
           format={short}
           rows={[
-            ...years.filter((y) => selfIns.adopted(y) != null).map((y) => ({ label: String(y), a: selfIns.adopted(y) as number, b: selfIns.actual(y) })),
-            { label: `${currentYear}`, a: selfIns.adopted(currentYear) ?? 0, b: selfIns.ytd(currentYear), note: 'by June 30' },
+            ...years.filter((y) => selfIns.adopted(y) != null).map((y) => ({ label: String(y), budget: selfIns.adopted(y) as number, spent: selfIns.actual(y) })),
+            { label: `${currentYear}`, budget: selfIns.adopted(currentYear) ?? 0, spent: selfIns.ytd(currentYear), note: 'by June 30' },
           ]}
           source={`Town of Riverhead Budget Supplements, account ${SELF_INSURANCE}.`}
         />
