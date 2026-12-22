@@ -158,8 +158,8 @@ function GrantTerms({ text, funding, inline }: { text: string; funding?: Resolut
   return (
     <div style={{
       marginTop: inline ? 0 : 8, marginBottom: inline ? 6 : 0,
-      borderLeft: inline ? undefined : '3px solid var(--rbl-border-strong)',
       paddingLeft: inline ? 0 : 9,
+      borderLeft: inline ? undefined : '3px solid var(--rbl-border-strong)',
       fontSize: 11.5, lineHeight: 1.45,
       color: costly ? 'var(--rbl-warn)' : 'var(--rbl-text-muted)',
       fontWeight: costly ? 700 : 500,

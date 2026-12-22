@@ -122,8 +122,8 @@ function PlankCard({ pl, n }: { pl: Plank; n: number }) {
       </div>
       <div style={{ display: 'grid', gap: 8, marginTop: 10 }}>
         <Line label="Benefit" color="var(--rbl-success-strong)" bg="var(--rbl-success-bg)" text={pl.benefit} />
-        <Line label="Cost" color="var(--rbl-danger)" bg="#fee2e2" text={pl.cost} />
-        <Line label="Tradeoff" color="#b45309" bg="#fef3c7" text={pl.tradeoff} />
+        <Line label="Cost" color="var(--rbl-danger-strong)" bg="var(--rbl-danger-bg)" text={pl.cost} />
+        <Line label="Tradeoff" color="var(--rbl-warn-strong)" bg="var(--rbl-warn-bg)" text={pl.tradeoff} />
       </div>
       {pl.anchor && (
         <a href={`${base}${pl.anchor.href}`} style={{ display: 'inline-block', marginTop: 10, color: 'var(--rbl-accent)', fontWeight: 700, fontSize: 13 }}>

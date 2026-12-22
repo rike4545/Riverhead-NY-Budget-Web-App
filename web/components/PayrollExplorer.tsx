@@ -229,7 +229,7 @@ export default function PayrollExplorer({ link }: { link?: PayrollLink }) {
                       <td style={{ ...td, color: 'var(--rbl-text-body)' }}>{r.union || '—'}</td>
                       <td style={{ ...td, textAlign: 'right', color: 'var(--rbl-text-muted)' }}>{usd(r.regular)}</td>
                       <td style={{ ...td, textAlign: 'right', color: r.overtime > 0 ? 'var(--rbl-warn)' : 'var(--rbl-text-muted)', fontWeight: r.overtime > 0 ? 700 : 400 }}>{usd(r.overtime)}</td>
-                      <td style={{ ...td, textAlign: 'right', color: r.other > 0 ? '#0369a1' : 'var(--rbl-text-muted)', fontWeight: r.other > 0 ? 700 : 400 }}>{usd(r.other)}</td>
+                      <td style={{ ...td, textAlign: 'right', color: r.other > 0 ? 'var(--rbl-link)' : 'var(--rbl-text-muted)', fontWeight: r.other > 0 ? 700 : 400 }}>{usd(r.other)}</td>
                       <td style={{ ...td, textAlign: 'right', fontWeight: 800 }}>{usd(r.gross)}</td>
                       <td style={{ ...td, textAlign: 'center' }}>
                         <button

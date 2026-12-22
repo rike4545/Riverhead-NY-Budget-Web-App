@@ -125,15 +125,18 @@ export default function LineChart({
           {ends.map((e) => (
             <span key={e.s.label} className="rbl-lines-end" style={{ bottom: `${e.at}%`, left: `${x(e.i)}%` }}><i style={{ background: e.s.color }} />{format(e.v)}</span>
           ))}
-          {/* One hover strip per category, wider than any point on it. The figures it shows are all in the table too. */}
-          {categories.map((c, i) => (
-            <div key={c} className={`rbl-lines-hit${x(i) > 55 ? ' is-right' : ''}`} style={{ left: `${x(i)}%`, width: `${100 / Math.max(1, n - 1)}%` }}>
+          {/* One hover strip per category, halfway to its neighbours and never past the plot, where it would widen the page. The figures it shows are all in the table too. */}
+          {categories.map((c, i) => {
+            const half = 50 / Math.max(1, n - 1), from = Math.max(0, x(i) - half), to = Math.min(100, x(i) + half)
+            return (
+            <div key={c} className={`rbl-lines-hit${x(i) > 55 ? ' is-right' : ''}`} style={{ left: `${from}%`, width: `${to - from}%`, '--at': `${((x(i) - from) / (to - from)) * 100}%` } as React.CSSProperties}>
               <div className="rbl-tip">
                 <strong>{c}</strong>
                 {series.map((s) => s.values[i] == null ? null : <span key={s.label}><i style={{ background: s.color }} /><b>{format(s.values[i] as number)}</b> {s.label}</span>)}
               </div>
             </div>
-          ))}
+            )
+          })}
         </div>
         <div className="rbl-lines-labels">
           {categories.map((c, i) => (narrowKeep.has(i) || wideKeep.has(i)) && (
