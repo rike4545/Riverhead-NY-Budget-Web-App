@@ -49,7 +49,7 @@ function Term({ record: r, current }: { record: TermRecord; current: boolean }) 
       </p>
       <p className="rbl-att-total">
         {ofMeetings(r.missed, r.meetings)}{current ? ' so far' : ''}
-        {r.missedSpecial > 0 && <span>, {r.missedSpecial === r.missed ? (r.missed === 1 ? 'a special meeting' : 'all special meetings') : `${r.missedSpecial} of them special meetings`}</span>}
+        {r.missedSpecial > 0 && <span>, {r.missedSpecial === r.missed ? (r.missed === 1 ? 'a special meeting' : 'all special meetings') : r.missedSpecial === 1 ? 'one of them a special meeting' : `${r.missedSpecial} of them special meetings`}</span>}
       </p>
       <ul className="rbl-att-years">
         {Object.entries(r.byYear).map(([year, y]) => (
