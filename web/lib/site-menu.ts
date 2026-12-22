@@ -76,7 +76,7 @@ export const GROUPS: Topic[] = [
       ['Board votes', `${base}/meetings/`], ['How each member votes', `${base}/board-votes/`], ['Board attendance', `${base}/board-attendance/`], ['Cost of Board decisions', `${base}/fiscal-impact/`], ['Open Meetings Law', `${base}/open-meetings/`],
     ] },
     { title: 'People in office', links: [
-      ['Supervisor’s promises', `${base}/supervisor-promises/`], ['State of the Town addresses', `${base}/state-of-the-town/`], ['Supervisors and Council history', `${base}/town-history/`], ['Officials on social media', `${base}/official-social-media/`], ['Following how the Town is governed', `${base}/governance-accountability/`],
+      ['Supervisor’s promises', `${base}/supervisor-promises/`], ['State of the Town addresses', `${base}/state-of-the-town/`], ['Elected officials and their terms', `${base}/town-history/`], ['Officials on social media', `${base}/official-social-media/`], ['Following how the Town is governed', `${base}/governance-accountability/`],
     ] },
   ] },
   { label: 'Land and projects', key: 'land', hint: 'Downtown, Calverton, housing, farmland', sections: [

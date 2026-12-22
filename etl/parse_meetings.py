@@ -70,13 +70,22 @@ FOOTER = re.compile(r"For more information visit our website|www\.townofriverhea
 # the AYES line before it and counted the member as a yes. So a label may also be
 # followed by a space and a capitalised name instead of its colon.
 FIELD_RE = re.compile(r"^\s*(RESULT|MOVER|SECONDER|AYES|NAYS|ABSTAIN|ABSTAINED|ABSENTS?|RECUSED)(?:\s*:|\s+(?=[A-Z]))\s*(.*)$", re.M)
+ROLL_FIELDS = {"AYES", "NAYS", "ABSTAIN", "ABSTAINED", "ABSENT", "RECUSED"}
+# The rest of a roll that wrapped onto the next line: names, commas and nothing else.
+NAMES_ONLY = re.compile(r"^\s*(?:(?:[A-Z][a-z'’-]+|[A-Z]\.|Jr\.?|Sr\.?|II|III|IV)[\s,]*)+$")
 # "Beyrodt Jr." is filed under Beyrodt, not under "Jr.".
 NAME_SUFFIXES = {"Jr.", "Jr", "Sr.", "Sr", "II", "III", "IV"}
 ITEM_MARK = r"^[ \t]*\d{1,3}\.[ \t]+\S"
 ITEM = re.compile(r"^[ \t]*(\d{1,3})\.[ \t]+(.*)")
 RESNUM = re.compile(r"^(\d{4}-\d+)\s+(.*)")
 # Section heading like "IX. RESOLUTIONS" / "VIII.  Resolutions" (not "Comments on Resolutions")
-RES_HEADING = re.compile(r"^\s*(?:[IVXL]+\.)?\s*Resolutions?\s*$", re.I | re.M)
+# On January 5, 2021 the numbers were part of it: "VII. RESOLUTIONS #1-4".
+RES_HEADING = re.compile(r"^\s*(?:[IVXL]+\.)?\s*Resolutions?\s*(?:#\s*\d{1,3}\s*-\s*\d{1,3})?\s*$", re.I | re.M)
+# Where the votes end. The meeting's notice and each resolution's full text follow
+# the adjournment, with the vote printed again: read on, a special meeting's one
+# vote counted twice, the second time as "3. Zoom Meeting, log in as follows".
+# The heading is spelled "OPENT COMMENTS" once and "Open Comment" twice.
+VOTES_END = re.compile(r"^\s*[IVXL]+\.\s*(?:Open\w? Comments?\b|Adjourn)", re.I | re.M)
 # A section heading of the minutes ("VI.  Open Comments from the Public"), which
 # can be cut to its numeral where the voting segment ends.
 SECTION_HEAD = re.compile(r"^\s*[IVXL]+\.(?:\s|$)")
@@ -194,23 +203,39 @@ def parse_meeting(path):
     # Summary voting section: the standalone "Resolutions" heading .. "Open Comments"
     hm = RES_HEADING.search(raw)
     start = hm.start() if hm else 0
-    end = raw.find("Open Comments", start)
-    segment = raw[start:end] if end > start else raw[start:]
+    ends = [i for i in (raw.find("Open Comments", start), *(m.start() for m in [VOTES_END.search(raw, start)] if m)) if i > start]
+    segment = raw[start:min(ends)] if ends else raw[start:]
     segment = "\n".join(ln for ln in segment.split("\n") if not FOOTER.search(ln))
 
     # Split into item blocks
-    idxs = [m.start() for m in re.finditer(ITEM_MARK, segment, re.M)]
+    # A new item carries a resolution number, or follows the last one in order. Any
+    # other numbered line is part of the item above it: a title that wraps to
+    # "3. Supplementary Regulations" (2022-783, 2024-234) is not item 3. Some
+    # minutes have two Resolutions sections (October 17, 2023), each numbered from 1.
+    heads = [m.start() for m in RES_HEADING.finditer(segment)]
+    section_of = lambda pos: sum(h <= pos for h in heads)  # noqa: E731
+    idxs, at, section = [], 0, None
+    for m in re.finditer(ITEM_MARK, segment, re.M):
+        if section_of(m.start()) != section:
+            section, at = section_of(m.start()), 0
+        line = ITEM.match(segment[m.start():].lstrip("\n").split("\n", 1)[0])
+        if line and (RESNUM.match(line.group(2)) or int(line.group(1)) == at + 1):
+            idxs.append(m.start())
+            at = int(line.group(1))
     idxs.append(len(segment))
     blocks = []
     for i in range(len(idxs) - 1):
         block = segment[idxs[i]:idxs[i + 1]]
         if "RESULT" in block:
-            blocks.append(block)
+            blocks.append((section_of(idxs[i]), block))
 
     # First pass: collect fields per block (with wrapped-line continuation)
     parsed_blocks = []
     last_seq = 0
-    for block in blocks:
+    last_section = None
+    for section, block in blocks:
+        if section != last_section:
+            last_section, last_seq = section, 0
         first = ITEM.match(block.lstrip("\n").split("\n", 1)[0])
         if not first:
             continue
@@ -251,6 +276,12 @@ def parse_meeting(path):
                     fields[waiting.pop(0)] = ln.strip()
                     continue
                 waiting = []
+                if cur in ROLL_FIELDS and fields[cur] and not NAMES_ONLY.match(ln):
+                    # The roll has ended. At a special meeting the resolution's own
+                    # text comes next with no heading between, and joined to it the
+                    # last name on the line ("Kern") stopped reading as a name.
+                    cur = None
+                    continue
                 fields[cur] += " " + ln.strip()
         fields = {k: clean(v) for k, v in fields.items()}
         if "RESULT" not in fields:
@@ -274,8 +305,8 @@ def parse_meeting(path):
             tag = "unanimous"
 
         votes = {}
-        if tag == "tabled" and not (ayes_m or nays_m):
-            pass  # tabled without a roll call — no per-member votes to record
+        if (tag == "tabled" and not (ayes_m or nays_m)) or (tag != "unanimous" and not (ayes_m or nays_m or abstain_m or absent_m)):
+            pass  # tabled, or "NO ACTION TAKEN", without a roll call: no per-member votes to record
         else:
             for last in roster:
                 if last in nays_m:

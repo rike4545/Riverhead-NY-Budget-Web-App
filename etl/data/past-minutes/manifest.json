@@ -1,0 +1,4086 @@
+{
+ "since": "2015-01-01",
+ "until": "2025-01-01",
+ "fetchedAt": "2026-12-22T20:52:06Z",
+ "meetings": {
+  "2015-01-06": {
+   "eventId": 1304,
+   "special": false,
+   "minutes": {
+    "fileId": 2694,
+    "label": "Minutes",
+    "name": "2015-01-06 Town Board - Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=2694,plainText=false)",
+    "pages": 26,
+    "bytes": 272924,
+    "sha256": "3110d290ef76400a99820484abf61da28feabee056ab0d043b6a90cf8ede1868",
+    "layout": "list"
+   }
+  },
+  "2015-01-21": {
+   "eventId": 1428,
+   "special": false,
+   "minutes": {
+    "fileId": 2893,
+    "label": "Minutes",
+    "name": "2015-01-21 Town Board - Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=2893,plainText=false)",
+    "pages": 20,
+    "bytes": 196838,
+    "sha256": "831006331b5d13830ea5555a0b64c421c0626144c1ffab42e1ecdc01d4f9b73c",
+    "layout": "list"
+   }
+  },
+  "2015-02-03": {
+   "eventId": 1508,
+   "special": false,
+   "minutes": {
+    "fileId": 3010,
+    "label": "Minutes",
+    "name": "2015-02-03 Town Board - Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=3010,plainText=false)",
+    "pages": 14,
+    "bytes": 166026,
+    "sha256": "b5c678fdac569cc5562b662f345046ac774e68c3a1b4ca0e47bdbc68430c0a02",
+    "layout": "list"
+   }
+  },
+  "2015-02-18": {
+   "eventId": 1630,
+   "special": false,
+   "minutes": {
+    "fileId": 3200,
+    "label": "Minutes",
+    "name": "2015-02-18 Town Board - Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=3200,plainText=false)",
+    "pages": 45,
+    "bytes": 331554,
+    "sha256": "4433480f52f6f6fc9bc26451a2a5825e3306696b5521196cf6bb8f23359dc030",
+    "layout": "list"
+   }
+  },
+  "2015-02-26": {
+   "eventId": 4526,
+   "special": true,
+   "minutes": null
+  },
+  "2015-03-03": {
+   "eventId": 1750,
+   "special": false,
+   "minutes": {
+    "fileId": 3384,
+    "label": "Minutes",
+    "name": "2015-03-03 Town Board - Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=3384,plainText=false)",
+    "pages": 48,
+    "bytes": 394653,
+    "sha256": "129682ed1c3b8bcc34439334a2781fbd18fa8bda5066087d1bc0089e89497c86",
+    "layout": "list"
+   }
+  },
+  "2015-03-18": {
+   "eventId": 1880,
+   "special": false,
+   "minutes": {
+    "fileId": 11727,
+    "label": "Minutes",
+    "name": "2015-03-18 Town Board - Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=11727,plainText=false)",
+    "pages": 206,
+    "bytes": 74550968,
+    "sha256": "3b71553f59f756b38341e5fb8ff09be63312c3012d7f3e6f5e844bebbd6075b8",
+    "layout": "list",
+    "scanned": true
+   }
+  },
+  "2015-04-07": {
+   "eventId": 2073,
+   "special": false,
+   "minutes": {
+    "fileId": 3886,
+    "label": "Minutes",
+    "name": "2015-04-07 Town Board - Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=3886,plainText=false)",
+    "pages": 34,
+    "bytes": 143988,
+    "sha256": "bc64e2acee4c6bf847d34bb66bce7a730046f9939d303bfff854ead520b48ccf",
+    "layout": "list"
+   }
+  },
+  "2015-04-21": {
+   "eventId": 2206,
+   "special": false,
+   "minutes": {
+    "fileId": 4089,
+    "label": "Minutes",
+    "name": "2015-04-21 Town Board - Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=4089,plainText=false)",
+    "pages": 29,
+    "bytes": 134285,
+    "sha256": "dcb5e782344c71313799108034914d7d52a6efddf51ff20cfd3ae9731eeeec62",
+    "layout": "list"
+   }
+  },
+  "2015-05-05": {
+   "eventId": 2315,
+   "special": false,
+   "minutes": {
+    "fileId": 4244,
+    "label": "Minutes",
+    "name": "2015-05-05 Town Board - Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=4244,plainText=false)",
+    "pages": 27,
+    "bytes": 123869,
+    "sha256": "f365a75813ae75000659f51b5a2c6498868ef0461e24ff78010e1da1ebc5dcda",
+    "layout": "list"
+   }
+  },
+  "2015-05-20": {
+   "eventId": 2446,
+   "special": false,
+   "minutes": {
+    "fileId": 4448,
+    "label": "Minutes",
+    "name": "2015-05-20 Town Board - Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=4448,plainText=false)",
+    "pages": 49,
+    "bytes": 223508,
+    "sha256": "c735fd2d215e6139149addeb37e776b0d7c1b5b3511eab463e6932d2b6cbfdc4",
+    "layout": "list"
+   }
+  },
+  "2015-06-02": {
+   "eventId": 2530,
+   "special": false,
+   "minutes": {
+    "fileId": 4569,
+    "label": "Minutes",
+    "name": "2015-06-02 Town Board - Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=4569,plainText=false)",
+    "pages": 18,
+    "bytes": 84733,
+    "sha256": "7362db4cf5a65dca261c574f0fea5f8e8a1ea7cb8c1ec253b6b67a17a3b08ade",
+    "layout": "list"
+   }
+  },
+  "2015-06-16": {
+   "eventId": 2656,
+   "special": false,
+   "minutes": {
+    "fileId": 4777,
+    "label": "Minutes",
+    "name": "2015-06-16 Town Board - Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=4777,plainText=false)",
+    "pages": 27,
+    "bytes": 118450,
+    "sha256": "44155bd1ee3954e75042eb5d036b1bf4d922118294c84e1ba830e8b846cd1cfe",
+    "layout": "list"
+   }
+  },
+  "2015-07-07": {
+   "eventId": 2858,
+   "special": false,
+   "minutes": {
+    "fileId": 5100,
+    "label": "Minutes",
+    "name": "2015-07-07 Town Board - Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=5100,plainText=false)",
+    "pages": 33,
+    "bytes": 151359,
+    "sha256": "d38b3f47784202d2ed83c99118a51365471eee0ebaf3c93b1d21e2f893460bca",
+    "layout": "list"
+   }
+  },
+  "2015-07-21": {
+   "eventId": 2976,
+   "special": false,
+   "minutes": {
+    "fileId": 5289,
+    "label": "Minutes",
+    "name": "2015-07-21 Town Board - Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=5289,plainText=false)",
+    "pages": 19,
+    "bytes": 92777,
+    "sha256": "2421cd66a5f4a3f46e0c76d230bf0a2b15f36404b507422d06cabf1c0ec1afa3",
+    "layout": "list"
+   }
+  },
+  "2015-08-04": {
+   "eventId": 3060,
+   "special": false,
+   "minutes": {
+    "fileId": 5415,
+    "label": "Minutes",
+    "name": "2015-08-04 Town Board - Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=5415,plainText=false)",
+    "pages": 23,
+    "bytes": 108365,
+    "sha256": "ba7b252a1bd5838853b2f80fecda8beaab2d05519e72e869bdf5746451ce14bd",
+    "layout": "list"
+   }
+  },
+  "2015-08-18": {
+   "eventId": 3174,
+   "special": false,
+   "minutes": {
+    "fileId": 5600,
+    "label": "Minutes",
+    "name": "2015-08-18 Town Board - Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=5600,plainText=false)",
+    "pages": 38,
+    "bytes": 186054,
+    "sha256": "52e6c0683482a88915f7f1d0ba2491fb34b04a7f1c50f8c4dd196554f5aa7af4",
+    "layout": "list"
+   }
+  },
+  "2015-09-01": {
+   "eventId": 3264,
+   "special": false,
+   "minutes": {
+    "fileId": 5730,
+    "label": "Minutes",
+    "name": "2015-09-01 Town Board - Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=5730,plainText=false)",
+    "pages": 37,
+    "bytes": 166123,
+    "sha256": "6eed58580d1587cef5fb908083ca59625c63987b222572190b041547572bd6a4",
+    "layout": "list"
+   }
+  },
+  "2015-09-16": {
+   "eventId": 3410,
+   "special": false,
+   "minutes": {
+    "fileId": 5956,
+    "label": "Minutes",
+    "name": "2015-09-16 Town Board - Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=5956,plainText=false)",
+    "pages": 46,
+    "bytes": 219874,
+    "sha256": "49234853f73c8a91145f7a7d07ad25ccc5f05c869bd4adbf011db211ffeba3dc",
+    "layout": "list"
+   }
+  },
+  "2015-10-01": {
+   "eventId": 4894,
+   "special": true,
+   "minutes": {
+    "fileId": 8186,
+    "label": "Minutes",
+    "name": "2015-10-01 Town Board (Special) - Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=8186,plainText=false)",
+    "pages": 2,
+    "bytes": 74065,
+    "sha256": "0093077fdfd089c7e45b738a57a0b97e041d37258cfee73ed3749d4872b14b47",
+    "layout": "list",
+    "scanned": true
+   }
+  },
+  "2015-10-06": {
+   "eventId": 3609,
+   "special": false,
+   "minutes": {
+    "fileId": 6279,
+    "label": "Minutes",
+    "name": "2015-10-06 Town Board - Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=6279,plainText=false)",
+    "pages": 35,
+    "bytes": 163880,
+    "sha256": "d193e088b29c7d2a3a2eb879205a92d9bebcfe0ae94031e3d42e437c3bd0044e",
+    "layout": "list"
+   }
+  },
+  "2015-10-20": {
+   "eventId": 3729,
+   "special": false,
+   "minutes": {
+    "fileId": 6472,
+    "label": "Minutes",
+    "name": "2015-10-20 Town Board - Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=6472,plainText=false)",
+    "pages": 12,
+    "bytes": 58522,
+    "sha256": "2569e5473a36532bbf5e051efb3a1302f7cdc355515526f3b9dd9a797f8f0a7a",
+    "layout": "list"
+   }
+  },
+  "2015-11-04": {
+   "eventId": 3819,
+   "special": false,
+   "minutes": {
+    "fileId": 6608,
+    "label": "Minutes",
+    "name": "2015-11-04 Town Board - Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=6608,plainText=false)",
+    "pages": 160,
+    "bytes": 2466295,
+    "sha256": "1c60cb73c5236132a896010bf802ae58a837d98bb040116e7a8d8d6159e85aea",
+    "layout": "list"
+   }
+  },
+  "2015-11-17": {
+   "eventId": 3985,
+   "special": false,
+   "minutes": {
+    "fileId": 6827,
+    "label": "Minutes",
+    "name": "2015-11-17 Town Board - Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=6827,plainText=false)",
+    "pages": 23,
+    "bytes": 105028,
+    "sha256": "f4e8d1c475f205c3188dee9c4ea27a0601ca5fe3d18f30f1d14a3d56ed1a019f",
+    "layout": "list"
+   }
+  },
+  "2015-12-01": {
+   "eventId": 4089,
+   "special": false,
+   "minutes": {
+    "fileId": 6976,
+    "label": "Minutes",
+    "name": "2015-12-01 Town Board - Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=6976,plainText=false)",
+    "pages": 15,
+    "bytes": 75960,
+    "sha256": "528ae70a15e1efaaa9d7787db8338fc85b25013167033b2acafc9d3fabdbac20",
+    "layout": "list"
+   }
+  },
+  "2015-12-15": {
+   "eventId": 4200,
+   "special": false,
+   "minutes": {
+    "fileId": 7155,
+    "label": "Minutes",
+    "name": "2015-12-15 Town Board - Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=7155,plainText=false)",
+    "pages": 115,
+    "bytes": 6202675,
+    "sha256": "8614eb024fdda51c7dc7fbceb42cf7513dc0ac0ef44ef1e2aaa33065ea3fed9a",
+    "layout": "list",
+    "scanned": true
+   }
+  },
+  "2015-12-31": {
+   "eventId": 4357,
+   "special": false,
+   "minutes": {
+    "fileId": 7393,
+    "label": "Minutes",
+    "name": "2015-12-31 Town Board - Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=7393,plainText=false)",
+    "pages": 7,
+    "bytes": 40745,
+    "sha256": "b5412226798f234191b344b95aed3e22653efb1e2f2f73795458f6ec2d685537",
+    "layout": "agenda"
+   }
+  },
+  "2016-01-05": {
+   "eventId": 1294,
+   "special": false,
+   "minutes": {
+    "fileId": 2666,
+    "label": "Minutes",
+    "name": "2016-01-05 Town Board - Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=2666,plainText=false)",
+    "pages": 17,
+    "bytes": 77935,
+    "sha256": "476fbfa32068a22dae1aee0732ef4dc4c2585a87710f6e3140d36c8b16529338",
+    "layout": "list"
+   }
+  },
+  "2016-01-14": {
+   "eventId": 4467,
+   "special": true,
+   "minutes": {
+    "fileId": 7515,
+    "label": "Minutes",
+    "name": "2016-01-14 Town Board (Special) - Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=7515,plainText=false)",
+    "pages": 218,
+    "bytes": 9429613,
+    "sha256": "e0269229f56ab3e7f4455feaa996cef7ec394319b965c4d9cd344b28108a9c4a",
+    "layout": "list",
+    "scanned": true
+   }
+  },
+  "2016-01-20": {
+   "eventId": 1416,
+   "special": false,
+   "minutes": {
+    "fileId": 2872,
+    "label": "Minutes",
+    "name": "2016-01-20 Town Board - Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=2872,plainText=false)",
+    "pages": 36,
+    "bytes": 162768,
+    "sha256": "2fcde68926a26f862efe0f5c1f82ebcadd935ae4139b01589b1652f81dd70bbb",
+    "layout": "list"
+   }
+  },
+  "2016-02-02": {
+   "eventId": 1494,
+   "special": false,
+   "minutes": {
+    "fileId": 2988,
+    "label": "Minutes",
+    "name": "2016-02-02 Town Board - Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=2988,plainText=false)",
+    "pages": 15,
+    "bytes": 67997,
+    "sha256": "950f8d887490cd8fd6f987ef84dd3854daf5f53aec55a121997b94e7a54e5e5d",
+    "layout": "list"
+   }
+  },
+  "2016-02-17": {
+   "eventId": 1617,
+   "special": false,
+   "minutes": {
+    "fileId": 3175,
+    "label": "Minutes",
+    "name": "2016-02-17 Town Board - Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=3175,plainText=false)",
+    "pages": 46,
+    "bytes": 217423,
+    "sha256": "6c065724a64cc89b637cf9aebcd7210d77f317d7c420d25ca76d4d614e252512",
+    "layout": "list"
+   }
+  },
+  "2016-02-25": {
+   "eventId": 4524,
+   "special": true,
+   "minutes": {
+    "fileId": 7595,
+    "label": "Minutes",
+    "name": "2016-02-25 Town Board (Special) - Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=7595,plainText=false)",
+    "pages": 3,
+    "bytes": 86621,
+    "sha256": "14f76eb34c66a31e79c32a71b88b4c1325f22e5651ba141bccef6a5822683918",
+    "layout": "list",
+    "scanned": true
+   }
+  },
+  "2016-03-01": {
+   "eventId": 1719,
+   "special": false,
+   "minutes": {
+    "fileId": 3334,
+    "label": "Minutes",
+    "name": "2016-03-01 Town Board - Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=3334,plainText=false)",
+    "pages": 19,
+    "bytes": 85079,
+    "sha256": "39721fa30c6ba010d7337569da9d5f2f7dc535367559dd82ec4aa12efcdb57ae",
+    "layout": "list"
+   }
+  },
+  "2016-03-03": {
+   "eventId": 4531,
+   "special": true,
+   "minutes": {
+    "fileId": 7608,
+    "label": "Minutes",
+    "name": "2016-03-03 Town Board (Special) - Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=7608,plainText=false)",
+    "pages": 2,
+    "bytes": 74362,
+    "sha256": "e7f862c3b1772248b540dd3f15b4bfa2cb5f6797c9dbff759ed44b333d242df8",
+    "layout": "list",
+    "scanned": true
+   }
+  },
+  "2016-03-15": {
+   "eventId": 1840,
+   "special": false,
+   "minutes": {
+    "fileId": 3525,
+    "label": "Minutes",
+    "name": "2016-03-15 Town Board - Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=3525,plainText=false)",
+    "pages": 120,
+    "bytes": 768827,
+    "sha256": "f228163a1af77b8bed79e1e42a05c42a9f33f14ed20349d52df6604b240a932b",
+    "layout": "list"
+   }
+  },
+  "2016-04-05": {
+   "eventId": 2047,
+   "special": false,
+   "minutes": {
+    "fileId": 3841,
+    "label": "Minutes",
+    "name": "2016-04-05 Town Board - Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=3841,plainText=false)",
+    "pages": 35,
+    "bytes": 147986,
+    "sha256": "c05b784ae2734e5f2fff7e99d02e7b76c4ebe9eac6453a8fec67550a1daf1c81",
+    "layout": "list"
+   }
+  },
+  "2016-04-19": {
+   "eventId": 2177,
+   "special": false,
+   "minutes": {
+    "fileId": 4039,
+    "label": "Minutes",
+    "name": "2016-04-19 Town Board - Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=4039,plainText=false)",
+    "pages": 22,
+    "bytes": 101040,
+    "sha256": "01970ae8b50935020e9e51f6d403dbe3626e6633eb262d7ab532ade822678f1c",
+    "layout": "list"
+   }
+  },
+  "2016-05-03": {
+   "eventId": 2287,
+   "special": false,
+   "minutes": {
+    "fileId": 4198,
+    "label": "Minutes",
+    "name": "2016-05-03 Town Board - Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=4198,plainText=false)",
+    "pages": 20,
+    "bytes": 87804,
+    "sha256": "a42774ea97186d74ce3d7ba44a9c8bad311ef883ff87208d7052600caefa08cc",
+    "layout": "list"
+   }
+  },
+  "2016-05-18": {
+   "eventId": 2422,
+   "special": false,
+   "minutes": {
+    "fileId": 4408,
+    "label": "Minutes",
+    "name": "2016-05-18 Town Board - Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=4408,plainText=false)",
+    "pages": 29,
+    "bytes": 125869,
+    "sha256": "8a9d705902147f5a27deb7bf52e73a87f1254cd8f482b3dc4ae9535675db3203",
+    "layout": "list"
+   }
+  },
+  "2016-05-26": {
+   "eventId": 4676,
+   "special": true,
+   "minutes": {
+    "fileId": 7842,
+    "label": "Minutes",
+    "name": "2016-05-26 Town Board (Special) - Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=7842,plainText=false)",
+    "pages": 3,
+    "bytes": 15804,
+    "sha256": "9773e25ba8838911e8ed7fc5e4a1e5ada0fd1cc8e4bb4bd731a326bd199b377d",
+    "layout": "list"
+   }
+  },
+  "2016-05-31": {
+   "eventId": 4684,
+   "special": true,
+   "minutes": {
+    "fileId": 7854,
+    "label": "Minutes",
+    "name": "2016-05-31 Town Board (Special) - Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=7854,plainText=false)",
+    "pages": 1,
+    "bytes": 12182,
+    "sha256": "033175fc8cebcffbdf02a36479a7862da34369b190b00496a032a12671640101",
+    "layout": "list"
+   }
+  },
+  "2016-06-07": {
+   "eventId": 2602,
+   "special": false,
+   "minutes": {
+    "fileId": 4694,
+    "label": "Minutes",
+    "name": "2016-06-07 Town Board - Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=4694,plainText=false)",
+    "pages": 26,
+    "bytes": 120177,
+    "sha256": "9decf4af9f4ecd1a2c311ed3369959a68f8b96131911b7df2de3cdf9a216d0e9",
+    "layout": "list"
+   }
+  },
+  "2016-06-21": {
+   "eventId": 2726,
+   "special": false,
+   "minutes": {
+    "fileId": 4894,
+    "label": "Minutes",
+    "name": "2016-06-21 Town Board - Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=4894,plainText=false)",
+    "pages": 13,
+    "bytes": 53542,
+    "sha256": "98b5ddb83ae53e59f53260343d301db79368acfe1a508f0f1b9fee46325e1496",
+    "layout": "list"
+   }
+  },
+  "2016-07-06": {
+   "eventId": 2841,
+   "special": false,
+   "minutes": {
+    "fileId": 5069,
+    "label": "Minutes",
+    "name": "2016-07-06 Town Board - Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=5069,plainText=false)",
+    "pages": 14,
+    "bytes": 64427,
+    "sha256": "13af2eb903ac252bddafd9d0e9a4119e1eb700e14332bcabedb0278523317830",
+    "layout": "list"
+   }
+  },
+  "2016-07-19": {
+   "eventId": 2952,
+   "special": false,
+   "minutes": {
+    "fileId": 5246,
+    "label": "Minutes",
+    "name": "2016-07-19 Town Board - Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=5246,plainText=false)",
+    "pages": 10,
+    "bytes": 42746,
+    "sha256": "16bd1b362d03e78ead36f7c5e43dc4c91ad54fe2d7f3f26f90a56f9fb6bb70f1",
+    "layout": "list"
+   }
+  },
+  "2016-07-28": {
+   "eventId": 4796,
+   "special": true,
+   "minutes": {
+    "fileId": 8028,
+    "label": "Minutes",
+    "name": "2016-07-28 Town Board (Special) - Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=8028,plainText=false)",
+    "pages": 2,
+    "bytes": 83581,
+    "sha256": "a14be9bc10856c329435ef2bfcdba98ec7eb625ea62f7a0ffcae19414e4c1312",
+    "layout": "list",
+    "scanned": true
+   }
+  },
+  "2016-08-02": {
+   "eventId": 3035,
+   "special": false,
+   "minutes": {
+    "fileId": 5372,
+    "label": "Minutes",
+    "name": "2016-08-02 Town Board - Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=5372,plainText=false)",
+    "pages": 20,
+    "bytes": 94534,
+    "sha256": "398d848c30b80f8d571154fd3c8763275b0c8ad070e36b1d09ba5971475a6a80",
+    "layout": "list"
+   }
+  },
+  "2016-08-16": {
+   "eventId": 3151,
+   "special": false,
+   "minutes": {
+    "fileId": 5558,
+    "label": "Minutes",
+    "name": "2016-08-16 Town Board - Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=5558,plainText=false)",
+    "pages": 65,
+    "bytes": 298975,
+    "sha256": "076bbb2768d50e9aff85df4bbfe74b0631b4362d9756bafaf1fc013e456ef8da",
+    "layout": "list"
+   }
+  },
+  "2016-09-07": {
+   "eventId": 3341,
+   "special": false,
+   "minutes": {
+    "fileId": 5858,
+    "label": "Minutes",
+    "name": "2016-09-07 Town Board - Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=5858,plainText=false)",
+    "pages": 40,
+    "bytes": 167507,
+    "sha256": "929201efd11e033e5f31f3aac2027884bd1f048fa7e07d2e8794f4b6eb68f0e3",
+    "layout": "list"
+   }
+  },
+  "2016-09-20": {
+   "eventId": 3461,
+   "special": false,
+   "minutes": {
+    "fileId": 6046,
+    "label": "Minutes",
+    "name": "2016-09-20 Town Board - Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=6046,plainText=false)",
+    "pages": 23,
+    "bytes": 1730455,
+    "sha256": "1207fe01e426f6d0bd8fcf9d03edc878246d225911f22b0e96ae462870ad7b4a",
+    "layout": "list",
+    "scanned": true
+   }
+  },
+  "2016-09-22": {
+   "eventId": 4874,
+   "special": true,
+   "minutes": {
+    "fileId": 8155,
+    "label": "Minutes",
+    "name": "2016-09-22 Town Board (Special) - Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=8155,plainText=false)",
+    "pages": 3,
+    "bytes": 124196,
+    "sha256": "2447c0a38b7f96b55908c77e2bf3b30454cf2a90483f50977543535542c49355",
+    "layout": "list",
+    "scanned": true
+   }
+  },
+  "2016-10-04": {
+   "eventId": 3579,
+   "special": false,
+   "minutes": {
+    "fileId": 6230,
+    "label": "Minutes",
+    "name": "2016-10-04 Town Board - Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=6230,plainText=false)",
+    "pages": 31,
+    "bytes": 140597,
+    "sha256": "dd1974a0da50d9d509c43c09b42bd72a0929ff2dd107b0c4530f583a09588858",
+    "layout": "list"
+   }
+  },
+  "2016-10-18": {
+   "eventId": 3704,
+   "special": false,
+   "minutes": {
+    "fileId": 6428,
+    "label": "Minutes",
+    "name": "2016-10-18 Town Board - Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=6428,plainText=false)",
+    "pages": 14,
+    "bytes": 70342,
+    "sha256": "19bdb88ac202d2c352b45a35d97a2d051496594acc48e1ef0a4c61204bb2b0ba",
+    "layout": "list"
+   }
+  },
+  "2016-11-01": {
+   "eventId": 3790,
+   "special": false,
+   "minutes": {
+    "fileId": 6557,
+    "label": "Minutes",
+    "name": "2016-11-01 Town Board - Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=6557,plainText=false)",
+    "pages": 34,
+    "bytes": 166301,
+    "sha256": "632500945e78c756c164bcf20d5acc754485c564ccd0e0c4ff37c7607422642b",
+    "layout": "list"
+   }
+  },
+  "2016-11-15": {
+   "eventId": 3957,
+   "special": false,
+   "minutes": {
+    "fileId": 6776,
+    "label": "Minutes",
+    "name": "2016-11-15 Town Board - Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=6776,plainText=false)",
+    "pages": 19,
+    "bytes": 89388,
+    "sha256": "c8e340a25b73e9e2adb545920b841c209e96898183976f7358f365c07aa7b3ee",
+    "layout": "list"
+   }
+  },
+  "2016-11-17": {
+   "eventId": 4982,
+   "special": true,
+   "minutes": {
+    "fileId": 8341,
+    "label": "Minutes",
+    "name": "2016-11-17 Town Board (Special) - Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=8341,plainText=false)",
+    "pages": 59,
+    "bytes": 2776821,
+    "sha256": "16345f3f239d19882b3bf68376b668b59d8a4540700f574e96547d4993e955d9",
+    "layout": "list"
+   }
+  },
+  "2016-12-06": {
+   "eventId": 4158,
+   "special": false,
+   "minutes": {
+    "fileId": 7093,
+    "label": "Minutes",
+    "name": "2016-12-06 Town Board - Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=7093,plainText=false)",
+    "pages": 38,
+    "bytes": 171394,
+    "sha256": "745d24ce8ea13dc681cff998fe3edac00f02e915e7956128366c23fa318666e9",
+    "layout": "list"
+   }
+  },
+  "2016-12-20": {
+   "eventId": 4271,
+   "special": false,
+   "minutes": null
+  },
+  "2017-01-04": {
+   "eventId": 1278,
+   "special": false,
+   "minutes": {
+    "fileId": 2629,
+    "label": "Minutes",
+    "name": "2017-01-04 Town Board - Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=2629,plainText=false)",
+    "pages": 17,
+    "bytes": 72645,
+    "sha256": "b12b2ec2df56205263b7594210307cf42487b5343f7636022eea391a27dccc29",
+    "layout": "list"
+   }
+  },
+  "2017-01-18": {
+   "eventId": 1388,
+   "special": false,
+   "minutes": {
+    "fileId": 2826,
+    "label": "Minutes",
+    "name": "2017-01-18 Town Board - Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=2826,plainText=false)",
+    "pages": 15,
+    "bytes": 63415,
+    "sha256": "8f4baf98334ec143fc08df460fe27a8992ec8a86fd6caa0997b936e8e4459fac",
+    "layout": "list"
+   }
+  },
+  "2017-02-07": {
+   "eventId": 1555,
+   "special": false,
+   "minutes": {
+    "fileId": 3096,
+    "label": "Minutes",
+    "name": "2017-02-07 Town Board - Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=3096,plainText=false)",
+    "pages": 30,
+    "bytes": 140477,
+    "sha256": "0b758e789a97e21fcac7c5f1b9611b10cc739aae8844e2352d8bbb1745c5a4b2",
+    "layout": "list"
+   }
+  },
+  "2017-02-22": {
+   "eventId": 1668,
+   "special": false,
+   "minutes": {
+    "fileId": 3271,
+    "label": "Minutes",
+    "name": "2017-02-22 Town Board - Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=3271,plainText=false)",
+    "pages": 13,
+    "bytes": 61310,
+    "sha256": "952e166175b6901825c7e19803b13a4bde32a4cb567badfcbc95488bd81a7a9d",
+    "layout": "list"
+   }
+  },
+  "2017-03-07": {
+   "eventId": 1798,
+   "special": false,
+   "minutes": {
+    "fileId": 3468,
+    "label": "Minutes",
+    "name": "2017-03-07 Town Board - Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=3468,plainText=false)",
+    "pages": 17,
+    "bytes": 79149,
+    "sha256": "20f395e785a536cc808eb084534ca9f72a58faca99d5a44e4959f3c23e9bb53c",
+    "layout": "list"
+   }
+  },
+  "2017-03-21": {
+   "eventId": 1922,
+   "special": false,
+   "minutes": {
+    "fileId": 3662,
+    "label": "Minutes",
+    "name": "2017-03-21 Town Board - Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=3662,plainText=false)",
+    "pages": 19,
+    "bytes": 89959,
+    "sha256": "4df0634c10cc8e63b1c01368f2b101274e43b81ae64105b3f21d9b9c862ab1ca",
+    "layout": "list"
+   }
+  },
+  "2017-04-04": {
+   "eventId": 2033,
+   "special": false,
+   "minutes": {
+    "fileId": 3817,
+    "label": "Minutes",
+    "name": "2017-04-04 Town Board - Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=3817,plainText=false)",
+    "pages": 27,
+    "bytes": 110407,
+    "sha256": "5744772d845a7aea87b44478fdc45bf7767ca987ba7ecefc9b91bd5d912dff23",
+    "layout": "list"
+   }
+  },
+  "2017-04-18": {
+   "eventId": 2163,
+   "special": false,
+   "minutes": {
+    "fileId": 4017,
+    "label": "Minutes",
+    "name": "2017-04-18 Town Board - Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=4017,plainText=false)",
+    "pages": 24,
+    "bytes": 108405,
+    "sha256": "4776264cb0c252e90825d08b66f4dc1f3f7034cadd08ebc8559874fbf7d73079",
+    "layout": "list"
+   }
+  },
+  "2017-05-02": {
+   "eventId": 2274,
+   "special": false,
+   "minutes": {
+    "fileId": 4176,
+    "label": "Minutes",
+    "name": "2017-05-02 Town Board - Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=4176,plainText=false)",
+    "pages": 33,
+    "bytes": 150041,
+    "sha256": "38d3e12e97aca22c64fde811297c717ffa329c569284cefcf0f6d04df74ee387",
+    "layout": "list"
+   }
+  },
+  "2017-05-17": {
+   "eventId": 2407,
+   "special": false,
+   "minutes": {
+    "fileId": 4379,
+    "label": "Minutes",
+    "name": "2017-05-17 Town Board - Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=4379,plainText=false)",
+    "pages": 43,
+    "bytes": 185487,
+    "sha256": "26b940941633b045b52581e1fe0a7b550b2b576173c9922b84175aaee5b1bd22",
+    "layout": "list"
+   }
+  },
+  "2017-06-06": {
+   "eventId": 2587,
+   "special": false,
+   "minutes": {
+    "fileId": 4670,
+    "label": "Minutes",
+    "name": "2017-06-06 Town Board - Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=4670,plainText=false)",
+    "pages": 27,
+    "bytes": 111134,
+    "sha256": "d16113c4073e2f758ef6d50e2100e976ee772020ef45f886237b9a8829a0b7e8",
+    "layout": "list"
+   }
+  },
+  "2017-06-20": {
+   "eventId": 2714,
+   "special": false,
+   "minutes": {
+    "fileId": 4876,
+    "label": "Minutes",
+    "name": "2017-06-20 Town Board - Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=4876,plainText=false)",
+    "pages": 25,
+    "bytes": 109622,
+    "sha256": "79390e8a09f51605065063395c49b1f77c99e62df9a8868e6addcc9ffed2ab86",
+    "layout": "list"
+   }
+  },
+  "2017-07-05": {
+   "eventId": 2827,
+   "special": false,
+   "minutes": {
+    "fileId": 5044,
+    "label": "Minutes",
+    "name": "2017-07-05 Town Board - Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=5044,plainText=false)",
+    "pages": 15,
+    "bytes": 63458,
+    "sha256": "65ea814661c61d6f4d9c90ed45226c61dc8010da75da69de9d5e2d2a28f2231e",
+    "layout": "list"
+   }
+  },
+  "2017-07-18": {
+   "eventId": 2936,
+   "special": false,
+   "minutes": {
+    "fileId": 5219,
+    "label": "Minutes",
+    "name": "2017-07-18 Town Board - Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=5219,plainText=false)",
+    "pages": 19,
+    "bytes": 87158,
+    "sha256": "3697be491a218c6dfcc7fdb69edcbb2cc1cfc8504a4bce9ccc86bbabf454ce77",
+    "layout": "list"
+   }
+  },
+  "2017-08-01": {
+   "eventId": 3022,
+   "special": false,
+   "minutes": {
+    "fileId": 5348,
+    "label": "Minutes",
+    "name": "2017-08-01 Town Board - Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=5348,plainText=false)",
+    "pages": 30,
+    "bytes": 139713,
+    "sha256": "01680dc329d216b0a8c7e130915e646061d726183e0ff5777594c135e50e8d3f",
+    "layout": "list"
+   }
+  },
+  "2017-08-15": {
+   "eventId": 3137,
+   "special": false,
+   "minutes": {
+    "fileId": 5533,
+    "label": "Minutes",
+    "name": "2017-08-15 Town Board - Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=5533,plainText=false)",
+    "pages": 23,
+    "bytes": 104724,
+    "sha256": "1a53ab7e746535d28cb2cad49c6308ded21c6377254abce0d1409320494e1f88",
+    "layout": "list"
+   }
+  },
+  "2017-09-06": {
+   "eventId": 3327,
+   "special": false,
+   "minutes": {
+    "fileId": 5831,
+    "label": "Minutes",
+    "name": "2017-09-06 Town Board - Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=5831,plainText=false)",
+    "pages": 215,
+    "bytes": 4114379,
+    "sha256": "8f135ec84c11995a0debc713b34acc01ccd7c5fabab7f3ad24dbb992580670ae",
+    "layout": "list"
+   }
+  },
+  "2017-09-14": {
+   "eventId": 4865,
+   "special": true,
+   "minutes": {
+    "fileId": 8138,
+    "label": "Minutes",
+    "name": "2017-09-14 Town Board (Special) - Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=8138,plainText=false)",
+    "pages": 2,
+    "bytes": 84571,
+    "sha256": "e9620c52be090cf834d0594799daa08644c480b968a3494941925052197bb7fc",
+    "layout": "list",
+    "scanned": true
+   }
+  },
+  "2017-09-19": {
+   "eventId": 3447,
+   "special": false,
+   "minutes": {
+    "fileId": 6023,
+    "label": "Minutes",
+    "name": "2017-09-19 Town Board - Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=6023,plainText=false)",
+    "pages": 16,
+    "bytes": 78433,
+    "sha256": "b2f3d124f56c0b5b4e5798d4ebf9b37a97e409ef97eff5305811e88f1bd289f9",
+    "layout": "list"
+   }
+  },
+  "2017-09-21": {
+   "eventId": 4870,
+   "special": true,
+   "minutes": {
+    "fileId": 8149,
+    "label": "Minutes",
+    "name": "2017-09-21 Town Board (Special) - Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=8149,plainText=false)",
+    "pages": 2,
+    "bytes": 101971,
+    "sha256": "39ce614be07278359229c8e6a2e93834f3d6e70bd633d60c2c1602d119b115bb",
+    "layout": "list",
+    "scanned": true
+   }
+  },
+  "2017-10-03": {
+   "eventId": 3564,
+   "special": false,
+   "minutes": {
+    "fileId": 6204,
+    "label": "Minutes",
+    "name": "2017-10-03 Town Board - Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=6204,plainText=false)",
+    "pages": 87,
+    "bytes": 4485237,
+    "sha256": "1d3f28afe6d1b86003d0619f4c7c2259aa6284d2114ed6163c2ce75c1e63790d",
+    "layout": "list",
+    "scanned": true
+   }
+  },
+  "2017-10-17": {
+   "eventId": 3689,
+   "special": false,
+   "minutes": {
+    "fileId": 6402,
+    "label": "Minutes",
+    "name": "2017-10-17 Town Board - Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=6402,plainText=false)",
+    "pages": 37,
+    "bytes": 178940,
+    "sha256": "d1f334bf638cb770c9b3fe63fca7d6125db8b746a692a10562c33165c9c419ad",
+    "layout": "list"
+   }
+  },
+  "2017-10-26": {
+   "eventId": 4948,
+   "special": true,
+   "minutes": {
+    "fileId": 8277,
+    "label": "Minutes",
+    "name": "2017-10-26 Town Board (Special) - Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=8277,plainText=false)",
+    "pages": 3,
+    "bytes": 109374,
+    "sha256": "09236b990e9b1f0b3b213786cf5839045a4242f72feaa4f1c84376516523a067",
+    "layout": "list",
+    "scanned": true
+   }
+  },
+  "2017-11-08": {
+   "eventId": 3906,
+   "special": false,
+   "minutes": {
+    "fileId": 6706,
+    "label": "Minutes",
+    "name": "2017-11-08 Town Board - Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=6706,plainText=false)",
+    "pages": 18,
+    "bytes": 71385,
+    "sha256": "c9570dac81cbd8fe889c3d312c33fb2f1ee20530188c1d0e06c7fb22dd234cd6",
+    "layout": "list"
+   }
+  },
+  "2017-11-20": {
+   "eventId": 4996,
+   "special": true,
+   "minutes": {
+    "fileId": 8371,
+    "label": "Minutes",
+    "name": "2017-11-20 Town Board (Special) - Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=8371,plainText=false)",
+    "pages": 3,
+    "bytes": 124096,
+    "sha256": "b43993589a495a2205f4077a228cdfa9fc805e81a998204037335701c1abc8f7",
+    "layout": "list",
+    "scanned": true
+   }
+  },
+  "2017-11-21": {
+   "eventId": 4044,
+   "special": false,
+   "minutes": {
+    "fileId": 6922,
+    "label": "Minutes",
+    "name": "2017-11-21 Town Board - Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=6922,plainText=false)",
+    "pages": 16,
+    "bytes": 74723,
+    "sha256": "36126291355053dc65d75b89c9a9a4ed9ea56d303f287fdc6c43956a9cac9d18",
+    "layout": "list"
+   }
+  },
+  "2017-12-05": {
+   "eventId": 4144,
+   "special": false,
+   "minutes": {
+    "fileId": 7068,
+    "label": "Minutes",
+    "name": "2017-12-05 Town Board - Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=7068,plainText=false)",
+    "pages": 12,
+    "bytes": 57439,
+    "sha256": "37e54a3e9700ce3eec1f4d8c56914a09e50ec396fcc20e6f39e116969eac5ac4",
+    "layout": "list"
+   }
+  },
+  "2017-12-19": {
+   "eventId": 4257,
+   "special": false,
+   "minutes": {
+    "fileId": 7249,
+    "label": "Minutes",
+    "name": "2017-12-19 Town Board - Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=7249,plainText=false)",
+    "pages": 31,
+    "bytes": 138804,
+    "sha256": "78c87208970361e2c77095fad6adec2f5b6a30c607ceb484b95d467aea0e1852",
+    "layout": "list"
+   }
+  },
+  "2018-01-03": {
+   "eventId": 1262,
+   "special": false,
+   "minutes": {
+    "fileId": 2587,
+    "label": "Minutes",
+    "name": "2018-01-03 Town Board - Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=2587,plainText=false)",
+    "pages": 24,
+    "bytes": 101721,
+    "sha256": "aee93191f77e7173998a6fc524bf9b494a2d2eada43f9b7201d829ded06ee5d6",
+    "layout": "list"
+   }
+  },
+  "2018-01-17": {
+   "eventId": 1377,
+   "special": false,
+   "minutes": {
+    "fileId": 2806,
+    "label": "Minutes",
+    "name": "2018-01-17 Town Board - Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=2806,plainText=false)",
+    "pages": 22,
+    "bytes": 101581,
+    "sha256": "cad88bdcb8ebd4408a8afffee0a1474115e46703c2bb517865723d90c97bc017",
+    "layout": "list"
+   }
+  },
+  "2018-02-06": {
+   "eventId": 1544,
+   "special": false,
+   "minutes": {
+    "fileId": 3074,
+    "label": "Minutes",
+    "name": "2018-02-06 Town Board - Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=3074,plainText=false)",
+    "pages": 26,
+    "bytes": 118046,
+    "sha256": "6f0a1bfc925e3a8006b3153eb7bc357e0ce583ee2d19f5d7e5d804023808e2a8",
+    "layout": "list"
+   }
+  },
+  "2018-02-21": {
+   "eventId": 1663,
+   "special": false,
+   "minutes": {
+    "fileId": 3257,
+    "label": "Minutes",
+    "name": "2018-02-21 Town Board - Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=3257,plainText=false)",
+    "pages": 24,
+    "bytes": 106123,
+    "sha256": "a755da59c625b835235a4c9e6a44e2cdcccc059e99b536afd5aac492ffd1f406",
+    "layout": "list"
+   }
+  },
+  "2018-02-27": {
+   "eventId": 4527,
+   "special": true,
+   "minutes": {
+    "fileId": 7600,
+    "label": "Minutes",
+    "name": "2018-02-27 Town Board (Special) - Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=7600,plainText=false)",
+    "pages": 7,
+    "bytes": 411234,
+    "sha256": "3a3dccac9f251b7b9b3cf3d808012f7a59c4945da13a5e42692c30d1127b1c65",
+    "layout": "list"
+   }
+  },
+  "2018-03-06": {
+   "eventId": 1788,
+   "special": false,
+   "minutes": {
+    "fileId": 3452,
+    "label": "Minutes",
+    "name": "2018-03-06 Town Board - Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=3452,plainText=false)",
+    "pages": 23,
+    "bytes": 107965,
+    "sha256": "25b00733247dfe1c539591bbca46ca4f4ec82b3f0652d393d516f19b7b95d368",
+    "layout": "list"
+   }
+  },
+  "2018-03-19": {
+   "eventId": 4559,
+   "special": true,
+   "minutes": {
+    "fileId": 7649,
+    "label": "Minutes",
+    "name": "2018-03-19 Town Board (Special) - Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=7649,plainText=false)",
+    "pages": 5,
+    "bytes": 198328,
+    "sha256": "bb9b8193d5ac8002a92dc5e991b3581bfcb36f0aa03c027535ef354406b6fe26",
+    "layout": "list",
+    "scanned": true
+   }
+  },
+  "2018-03-20": {
+   "eventId": 1910,
+   "special": false,
+   "minutes": {
+    "fileId": 3642,
+    "label": "Minutes",
+    "name": "2018-03-20 Town Board - Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=3642,plainText=false)",
+    "pages": 25,
+    "bytes": 118133,
+    "sha256": "b6a95233c967beaca96f245aecba9df97359530c8bfbbeccb7fc3127ea55119c",
+    "layout": "list"
+   }
+  },
+  "2018-04-03": {
+   "eventId": 2021,
+   "special": false,
+   "minutes": {
+    "fileId": 3796,
+    "label": "Minutes",
+    "name": "2018-04-03 Town Board - Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=3796,plainText=false)",
+    "pages": 29,
+    "bytes": 136119,
+    "sha256": "fdf5a93d9edda95838a614a51f756add99b14e284adbb08917a5eaf6137e6d34",
+    "layout": "list"
+   }
+  },
+  "2018-04-17": {
+   "eventId": 2148,
+   "special": false,
+   "minutes": {
+    "fileId": 3995,
+    "label": "Minutes",
+    "name": "2018-04-17 Town Board - Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=3995,plainText=false)",
+    "pages": 25,
+    "bytes": 112021,
+    "sha256": "a4784e44ac343c01f22b08b806be350c01f45c7a188acf6d953602afb5c52647",
+    "layout": "list"
+   }
+  },
+  "2018-05-01": {
+   "eventId": 2262,
+   "special": false,
+   "minutes": {
+    "fileId": 4157,
+    "label": "Minutes",
+    "name": "2018-05-01 Town Board - Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=4157,plainText=false)",
+    "pages": 15,
+    "bytes": 65038,
+    "sha256": "685728ea7eb013eb45e7e978fe47012bf9c746109b8b316cc112939a0632ea94",
+    "layout": "list"
+   }
+  },
+  "2018-05-16": {
+   "eventId": 2394,
+   "special": false,
+   "minutes": {
+    "fileId": 4361,
+    "label": "Minutes",
+    "name": "2018-05-16 Town Board - Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=4361,plainText=false)",
+    "pages": 19,
+    "bytes": 79321,
+    "sha256": "723dd38ebcb9424ab6b2fb4b3fc143121168555e3d3b6c3b7c4ca6b81c7dc441",
+    "layout": "list"
+   }
+  },
+  "2018-05-24": {
+   "eventId": 4670,
+   "special": true,
+   "minutes": {
+    "fileId": 7830,
+    "label": "Minutes",
+    "name": "2018-05-24 Town Board (Special) - Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=7830,plainText=false)",
+    "pages": 2,
+    "bytes": 77993,
+    "sha256": "93276ca9106f0fcc56007e3f42d160a314a8017346c1c3414ba2e88ef50ef4dc",
+    "layout": "list",
+    "scanned": true
+   }
+  },
+  "2018-06-05": {
+   "eventId": 2573,
+   "special": false,
+   "minutes": {
+    "fileId": 4646,
+    "label": "Minutes",
+    "name": "2018-06-05 Town Board - Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=4646,plainText=false)",
+    "pages": 42,
+    "bytes": 174427,
+    "sha256": "908c28492b84dbc465b0bd056f429a9eb6eb22154ca6d073f1ed71cd5db647a2",
+    "layout": "list"
+   }
+  },
+  "2018-06-19": {
+   "eventId": 2701,
+   "special": false,
+   "minutes": {
+    "fileId": 4856,
+    "label": "Minutes",
+    "name": "2018-06-19 Town Board - Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=4856,plainText=false)",
+    "pages": 52,
+    "bytes": 241865,
+    "sha256": "2d173aeada4a8f55dbbf7e0a9fe90dc9827e1886ef7ffaf96e503da99dafd150",
+    "layout": "list"
+   }
+  },
+  "2018-07-03": {
+   "eventId": 2809,
+   "special": false,
+   "minutes": {
+    "fileId": 5017,
+    "label": "Minutes",
+    "name": "2018-07-03 Town Board - Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=5017,plainText=false)",
+    "pages": 38,
+    "bytes": 178481,
+    "sha256": "3164c2e34497988cfa25752414b5610ec3eae782ff339e8642395e76c8e16564",
+    "layout": "list"
+   }
+  },
+  "2018-07-17": {
+   "eventId": 2925,
+   "special": false,
+   "minutes": {
+    "fileId": 5201,
+    "label": "Minutes",
+    "name": "2018-07-17 Town Board - Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=5201,plainText=false)",
+    "pages": 40,
+    "bytes": 182387,
+    "sha256": "6ce0a97accc925076a02b9b0ad5344c089c0c0c726e3c872b444290bb7b526f3",
+    "layout": "list"
+   }
+  },
+  "2018-08-07": {
+   "eventId": 3099,
+   "special": false,
+   "minutes": {
+    "fileId": 5482,
+    "label": "Minutes",
+    "name": "2018-08-07 Town Board - Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=5482,plainText=false)",
+    "pages": 146,
+    "bytes": 1111144,
+    "sha256": "34d19de0c4912365a150a8b185c3bcd96554b1571125326757b1380fc3d1ae84",
+    "layout": "list"
+   }
+  },
+  "2018-08-21": {
+   "eventId": 3213,
+   "special": false,
+   "minutes": {
+    "fileId": 5667,
+    "label": "Minutes",
+    "name": "2018-08-21 Town Board - Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=5667,plainText=false)",
+    "pages": 85,
+    "bytes": 757026,
+    "sha256": "c58a68690f97b9c2b0cf0e18d7903a94441e58acaba28c5e6b52d0a0d5d02984",
+    "layout": "list"
+   }
+  },
+  "2018-09-05": {
+   "eventId": 3315,
+   "special": false,
+   "minutes": {
+    "fileId": 5812,
+    "label": "Minutes",
+    "name": "2018-09-05 Town Board - Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=5812,plainText=false)",
+    "pages": 28,
+    "bytes": 133303,
+    "sha256": "3ce247abafe579e7fe0a48db6a18b50cffa0e1254b881c5f2c11e77e38e6f1eb",
+    "layout": "list"
+   }
+  },
+  "2018-09-13": {
+   "eventId": 3379,
+   "special": true,
+   "minutes": {
+    "fileId": 5906,
+    "label": "Minutes",
+    "name": "2018-09-13 Town Board - Full Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=5906,plainText=false)",
+    "pages": 4,
+    "bytes": 418731,
+    "sha256": "01a7ebd8668d51fc35f4da713e3b293f940fe689ffbbc8dbb52968b32fb0f12e",
+    "layout": "table"
+   }
+  },
+  "2018-09-18": {
+   "eventId": 3436,
+   "special": false,
+   "minutes": {
+    "fileId": 6004,
+    "label": "Minutes",
+    "name": "2018-09-18 Town Board - Full Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=6004,plainText=false)",
+    "pages": 95,
+    "bytes": 3790029,
+    "sha256": "36d5abc066883ee8ee8c4f026a155102a0d07eb93ea396f4f3cc3d98ab1e50c4",
+    "layout": "table"
+   }
+  },
+  "2018-10-02": {
+   "eventId": 3548,
+   "special": false,
+   "minutes": {
+    "fileId": 6177,
+    "label": "Minutes",
+    "name": "2018-10-02 Town Board - Full Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=6177,plainText=false)",
+    "pages": 107,
+    "bytes": 4472067,
+    "sha256": "77b990f5d372acd53e68ca90212018440353ee1c1f562cfffa69dcaab16b1eb0",
+    "layout": "table"
+   }
+  },
+  "2018-10-16": {
+   "eventId": 3675,
+   "special": false,
+   "minutes": {
+    "fileId": 6374,
+    "label": "Minutes",
+    "name": "2018-10-16 Town Board - Full Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=6374,plainText=false)",
+    "pages": 140,
+    "bytes": 7968983,
+    "sha256": "30675ce0067a16379dca337a3e1be5c562264199d0fd413eb15e983e63ef7e11",
+    "layout": "table"
+   }
+  },
+  "2018-10-23": {
+   "eventId": 3745,
+   "special": true,
+   "minutes": {
+    "fileId": 6501,
+    "label": "Minutes",
+    "name": "2018-10-23 Town Board - Full Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=6501,plainText=false)",
+    "pages": 11,
+    "bytes": 530908,
+    "sha256": "3ba7598cf50d3e176def23c97bdc8964263203a2245bdb4dc080a9fa2345dfbf",
+    "layout": "table"
+   }
+  },
+  "2018-11-01": {
+   "eventId": 3791,
+   "special": true,
+   "minutes": {
+    "fileId": 6560,
+    "label": "Minutes",
+    "name": "2018-11-01 Town Board - Full Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=6560,plainText=false)",
+    "pages": 10,
+    "bytes": 748815,
+    "sha256": "b016a692cb6a202e97cebd417b9dc1ef1d32ec06d2e64fdcac30a7f6fbc14013",
+    "layout": "table"
+   }
+  },
+  "2018-11-07": {
+   "eventId": 3866,
+   "special": false,
+   "minutes": {
+    "fileId": 6680,
+    "label": "Minutes",
+    "name": "2018-11-07 Town Board - Full Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=6680,plainText=false)",
+    "pages": 363,
+    "bytes": 40937911,
+    "sha256": "32381f105fafef9f79919cf4fde5bd3ba121898694c2725ed288203144518750",
+    "layout": "table"
+   }
+  },
+  "2018-11-07-2": {
+   "eventId": 4966,
+   "special": true,
+   "minutes": {
+    "fileId": 8308,
+    "label": "Minutes",
+    "name": "2018-11-07 Town Board (Special) - Full Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=8308,plainText=false)",
+    "pages": 5,
+    "bytes": 352037,
+    "sha256": "73666c57171e05b96982f154157ca391a3d770cffca7b42be8d7789e6330833f",
+    "layout": "table"
+   }
+  },
+  "2018-11-20": {
+   "eventId": 4032,
+   "special": false,
+   "minutes": {
+    "fileId": 6902,
+    "label": "Minutes",
+    "name": "2018-11-20 Town Board - Full Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=6902,plainText=false)",
+    "pages": 107,
+    "bytes": 4605404,
+    "sha256": "49b2c00ce82e429267a52973048d811adafb8156cea194719435541f343c5dba",
+    "layout": "table"
+   }
+  },
+  "2018-12-04": {
+   "eventId": 4131,
+   "special": false,
+   "minutes": {
+    "fileId": 7047,
+    "label": "Minutes",
+    "name": "2018-12-04 Town Board - Full Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=7047,plainText=false)",
+    "pages": 145,
+    "bytes": 11226921,
+    "sha256": "34b41a2812149120ebd3c4f05fd5cf04f2f61704f1960246a7a571bf21319e5c",
+    "layout": "table"
+   }
+  },
+  "2018-12-18": {
+   "eventId": 4242,
+   "special": false,
+   "minutes": {
+    "fileId": 7226,
+    "label": "Minutes",
+    "name": "2018-12-18 Town Board - Full Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=7226,plainText=false)",
+    "pages": 191,
+    "bytes": 9947523,
+    "sha256": "0f043916bb572446781485c078bb439a40006273babdb1e0abbde657051c8aaf",
+    "layout": "table"
+   }
+  },
+  "2019-01-03": {
+   "eventId": 1263,
+   "special": false,
+   "minutes": {
+    "fileId": 2591,
+    "label": "Minutes",
+    "name": "2019-01-03 Town Board - Full Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=2591,plainText=false)",
+    "pages": 173,
+    "bytes": 7927138,
+    "sha256": "ed0f850c72109f13841e7489eb9b82a65fd88ea0cefe89e229400a68e3be315d",
+    "layout": "table"
+   }
+  },
+  "2019-01-15": {
+   "eventId": 1351,
+   "special": false,
+   "minutes": {
+    "fileId": 2768,
+    "label": "Minutes",
+    "name": "2019-01-15 Town Board - Full Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=2768,plainText=false)",
+    "pages": 139,
+    "bytes": 8559239,
+    "sha256": "460e0becfd724fe56ea1f256103519d0a46aca57051b67956859d7e50f7599c0",
+    "layout": "table"
+   }
+  },
+  "2019-02-05": {
+   "eventId": 1533,
+   "special": false,
+   "minutes": {
+    "fileId": 3054,
+    "label": "Minutes",
+    "name": "2019-02-05 Town Board - Full Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=3054,plainText=false)",
+    "pages": 126,
+    "bytes": 6742593,
+    "sha256": "c7068808ac681f0e7a93682ce368acbf2fa79b060b7c0df5bdb9a68994c28271",
+    "layout": "table"
+   }
+  },
+  "2019-02-20": {
+   "eventId": 1654,
+   "special": false,
+   "minutes": null
+  },
+  "2019-03-05": {
+   "eventId": 1774,
+   "special": false,
+   "minutes": {
+    "fileId": 3426,
+    "label": "Minutes",
+    "name": "2019-03-05 Town Board - Full Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=3426,plainText=false)",
+    "pages": 112,
+    "bytes": 4688492,
+    "sha256": "7eab66377cb63d5caaf166388aa735236d1ea730f84b42b72cc69476e43ce85f",
+    "layout": "table"
+   }
+  },
+  "2019-03-14": {
+   "eventId": 1826,
+   "special": true,
+   "minutes": {
+    "fileId": 3503,
+    "label": "Minutes",
+    "name": "2019-03-14 Town Board - Full Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=3503,plainText=false)",
+    "pages": 28,
+    "bytes": 598785,
+    "sha256": "6f8419a3608ff8f7bc425c155dc4367df9d8be89a9ba7ce7189f2d3398ca1a22",
+    "layout": "table"
+   }
+  },
+  "2019-03-19": {
+   "eventId": 1895,
+   "special": false,
+   "minutes": {
+    "fileId": 3615,
+    "label": "Minutes",
+    "name": "2019-03-19 Town Board - Full Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=3615,plainText=false)",
+    "pages": 249,
+    "bytes": 23736234,
+    "sha256": "e706f64c684e90e3c352c20da6d1a2b77700d2b219c9c9ce0f4b4c49acf1df10",
+    "layout": "table"
+   }
+  },
+  "2019-04-02": {
+   "eventId": 2007,
+   "special": false,
+   "minutes": {
+    "fileId": 3772,
+    "label": "Minutes",
+    "name": "2019-04-02 Town Board - Full Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=3772,plainText=false)",
+    "pages": 224,
+    "bytes": 8765287,
+    "sha256": "1867280353d998fc3d5faa49c390fbb8523c287feeb9ccf65e742641284a9fcd",
+    "layout": "table"
+   }
+  },
+  "2019-04-11": {
+   "eventId": 2097,
+   "special": true,
+   "minutes": {
+    "fileId": 3915,
+    "label": "Minutes",
+    "name": "2019-04-11 Town Board - Full Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=3915,plainText=false)",
+    "pages": 15,
+    "bytes": 727812,
+    "sha256": "09a8a09061c050a6c7778a5e83f4388bb840550aaef622ac8c030a4fd40e829a",
+    "layout": "table"
+   }
+  },
+  "2019-04-16": {
+   "eventId": 2134,
+   "special": false,
+   "minutes": {
+    "fileId": 3969,
+    "label": "Minutes",
+    "name": "2019-04-16 Town Board - Full Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=3969,plainText=false)",
+    "pages": 191,
+    "bytes": 6786601,
+    "sha256": "15e0744f4d094cf3f083ca38f04ac69eb4abca6f664494cdf9594d98553187fb",
+    "layout": "table"
+   }
+  },
+  "2019-05-07": {
+   "eventId": 2342,
+   "special": false,
+   "minutes": {
+    "fileId": 4290,
+    "label": "Minutes",
+    "name": "2019-05-07 Town Board - Full Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=4290,plainText=false)",
+    "pages": 247,
+    "bytes": 11593876,
+    "sha256": "4c65eb27c31f90b3f94fea1dfc3fc49e4e5e0c47d1c9be0137c3708edc2f17dd",
+    "layout": "table"
+   }
+  },
+  "2019-05-22": {
+   "eventId": 2465,
+   "special": false,
+   "minutes": {
+    "fileId": 4483,
+    "label": "Minutes",
+    "name": "2019-05-22 Town Board - Full Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=4483,plainText=false)",
+    "pages": 243,
+    "bytes": 11889440,
+    "sha256": "ea893b02ac6e73c74897755316151bf0288adeebd9bc7199eb0228518f184480",
+    "layout": "table"
+   }
+  },
+  "2019-06-04": {
+   "eventId": 2560,
+   "special": false,
+   "minutes": {
+    "fileId": 4621,
+    "label": "Minutes",
+    "name": "2019-06-04 Town Board - Full Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=4621,plainText=false)",
+    "pages": 194,
+    "bytes": 7396718,
+    "sha256": "59274b35932a7e6616b187f557c5c94b70f3f62ff9b2a3ba9624f4ccc1318a0a",
+    "layout": "table"
+   }
+  },
+  "2019-06-18": {
+   "eventId": 2686,
+   "special": false,
+   "minutes": {
+    "fileId": 4829,
+    "label": "Minutes",
+    "name": "2019-06-18 Town Board - Full Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=4829,plainText=false)",
+    "pages": 120,
+    "bytes": 10463386,
+    "sha256": "8f440bfc2e9bfdbe6987644b3da91219e2bafb4727d2d5da6d59eff5d3865b74",
+    "layout": "table"
+   }
+  },
+  "2019-06-27": {
+   "eventId": 2753,
+   "special": true,
+   "minutes": {
+    "fileId": 4929,
+    "label": "Minutes",
+    "name": "2019-06-27 Town Board - Full Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=4929,plainText=false)",
+    "pages": 38,
+    "bytes": 3100683,
+    "sha256": "b13a409d198ae14b6e57eacd7e7fcd0654cbd58de295acf4057775452d21a905",
+    "layout": "table"
+   }
+  },
+  "2019-07-02": {
+   "eventId": 2795,
+   "special": false,
+   "minutes": {
+    "fileId": 4991,
+    "label": "Minutes",
+    "name": "2019-07-02 Town Board - Full Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=4991,plainText=false)",
+    "pages": 145,
+    "bytes": 9419054,
+    "sha256": "88c0085d999b99e8829b813a82e12f15933b14803cf98fc045e129e389cc9e54",
+    "layout": "table"
+   }
+  },
+  "2019-07-09": {
+   "eventId": 2870,
+   "special": true,
+   "minutes": {
+    "fileId": 5120,
+    "label": "Minutes",
+    "name": "2019-07-09 Town Board - Full Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=5120,plainText=false)",
+    "pages": 18,
+    "bytes": 1702554,
+    "sha256": "d739f28f0e88871a7360b6df9cd650173a26d6977b329e648cca212a39339281",
+    "layout": "table"
+   }
+  },
+  "2019-07-16": {
+   "eventId": 2910,
+   "special": false,
+   "minutes": {
+    "fileId": 5174,
+    "label": "Minutes",
+    "name": "2019-07-16 Town Board - Full Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=5174,plainText=false)",
+    "pages": 151,
+    "bytes": 13789913,
+    "sha256": "c931e03861e5891f802d0891cfe88d9dc2082ff7f290fe01592d34ea63e4a402",
+    "layout": "table"
+   }
+  },
+  "2019-08-06": {
+   "eventId": 3084,
+   "special": false,
+   "minutes": {
+    "fileId": 5455,
+    "label": "Minutes",
+    "name": "2019-08-06 Town Board - Full Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=5455,plainText=false)",
+    "pages": 237,
+    "bytes": 14186104,
+    "sha256": "0dee6103c2d2000733d4b21b0ad79c46717f232b38e35cec5645f9897e77a0d7",
+    "layout": "table"
+   }
+  },
+  "2019-08-08": {
+   "eventId": 3103,
+   "special": true,
+   "minutes": {
+    "fileId": 5488,
+    "label": "Minutes",
+    "name": "2019-08-08 Town Board - Full Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=5488,plainText=false)",
+    "pages": 10,
+    "bytes": 376894,
+    "sha256": "09ea95797624630c16c35c3224dcb89df282b2f15f2305dc46878715927e15a5",
+    "layout": "table"
+   }
+  },
+  "2019-08-20": {
+   "eventId": 3200,
+   "special": false,
+   "minutes": {
+    "fileId": 5642,
+    "label": "Minutes",
+    "name": "2019-08-20 Town Board - Full Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=5642,plainText=false)",
+    "pages": 117,
+    "bytes": 4722814,
+    "sha256": "bc5173d375ef6937eaa7e2b008a254332726eba21aa6957595d63aea0be1478b",
+    "layout": "table"
+   }
+  },
+  "2019-09-04": {
+   "eventId": 3300,
+   "special": false,
+   "minutes": {
+    "fileId": 5784,
+    "label": "Minutes",
+    "name": "2019-09-04 Town Board - Full Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=5784,plainText=false)",
+    "pages": 153,
+    "bytes": 6019729,
+    "sha256": "eb740636a8da0a202b55d9272629c2b311dc437909fe1ef9a86270bb3f23a0f9",
+    "layout": "table"
+   }
+  },
+  "2019-09-17": {
+   "eventId": 3423,
+   "special": false,
+   "minutes": {
+    "fileId": 5981,
+    "label": "Minutes",
+    "name": "2019-09-17 Town Board - Full Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=5981,plainText=false)",
+    "pages": 158,
+    "bytes": 11895459,
+    "sha256": "b7767e79731a981fbb15ed18eaa716c043b69b32e8e3dfda165f34bfcd95d05c",
+    "layout": "table"
+   }
+  },
+  "2019-09-26": {
+   "eventId": 3497,
+   "special": true,
+   "minutes": {
+    "fileId": 6097,
+    "label": "Minutes",
+    "name": "2019-09-26 Town Board - Full Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=6097,plainText=false)",
+    "pages": 9,
+    "bytes": 469997,
+    "sha256": "bcdac11883afdc6faf88e39a01c7b0a05131481bc93707cd2a76f83e577a4613",
+    "layout": "table"
+   }
+  },
+  "2019-10-02": {
+   "eventId": 3549,
+   "special": false,
+   "minutes": {
+    "fileId": 6181,
+    "label": "Minutes",
+    "name": "2019-10-02 Town Board - Full Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=6181,plainText=false)",
+    "pages": 193,
+    "bytes": 7354213,
+    "sha256": "4449cc3cb5a08aa43a7dde83152a292f187d86653913c0f242955ecfe4f589f1",
+    "layout": "table"
+   }
+  },
+  "2019-10-16": {
+   "eventId": 3676,
+   "special": false,
+   "minutes": {
+    "fileId": 6378,
+    "label": "Minutes",
+    "name": "2019-10-16 Town Board - Full Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=6378,plainText=false)",
+    "pages": 232,
+    "bytes": 6405329,
+    "sha256": "bdaacf88277f243727c19895f331ca2f2a89f1a617a0ce293f744f0d9f45c04c",
+    "layout": "table"
+   }
+  },
+  "2019-11-06": {
+   "eventId": 3850,
+   "special": false,
+   "minutes": {
+    "fileId": 6655,
+    "label": "Minutes",
+    "name": "2019-11-06 Town Board - Full Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=6655,plainText=false)",
+    "pages": 166,
+    "bytes": 9380663,
+    "sha256": "e25e2c10cf14b370e10f055e480f0c95fc6eaa6a8d4a64b3c6dd81014b9b2dc0",
+    "layout": "table"
+   }
+  },
+  "2019-11-13": {
+   "eventId": 3937,
+   "special": true,
+   "minutes": {
+    "fileId": 6747,
+    "label": "Minutes",
+    "name": "2019-11-13 Town Board - Full Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=6747,plainText=false)",
+    "pages": 5,
+    "bytes": 270951,
+    "sha256": "88088c217a04b42882ed2a2fdb54e76bd5e3e7c9e4d77fc7f1ff88845f024a7a",
+    "layout": "table"
+   }
+  },
+  "2019-11-19": {
+   "eventId": 4016,
+   "special": false,
+   "minutes": {
+    "fileId": 6874,
+    "label": "Minutes",
+    "name": "2019-11-19 Town Board - Full Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=6874,plainText=false)",
+    "pages": 130,
+    "bytes": 11782348,
+    "sha256": "ebdf4247784de5a743dcb68df57d9f47205e70cd93f5b1cadf09037ef44969db",
+    "layout": "table"
+   }
+  },
+  "2019-12-03": {
+   "eventId": 4116,
+   "special": false,
+   "minutes": {
+    "fileId": 7020,
+    "label": "Minutes",
+    "name": "2019-12-03 Town Board - Full Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=7020,plainText=false)",
+    "pages": 144,
+    "bytes": 10516438,
+    "sha256": "4c2f157bd456cca5115093ce7caf07fb734731a784f9d60811236ef8822f8199",
+    "layout": "table"
+   }
+  },
+  "2019-12-10": {
+   "eventId": 4176,
+   "special": true,
+   "minutes": {
+    "fileId": 7124,
+    "label": "Minutes",
+    "name": "2019-12-10 Town Board - Full Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=7124,plainText=false)",
+    "pages": 12,
+    "bytes": 468507,
+    "sha256": "599e1fc390facdac050ca54af6d9a50d8b3d8364209f0d4417467db264816d98",
+    "layout": "table"
+   }
+  },
+  "2019-12-17": {
+   "eventId": 4228,
+   "special": false,
+   "minutes": {
+    "fileId": 7200,
+    "label": "Minutes",
+    "name": "2019-12-17 Town Board - Full Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=7200,plainText=false)",
+    "pages": 249,
+    "bytes": 11219393,
+    "sha256": "ab2aab570bafcd77bc4e7c37ad5173c35db3a8331cfa138224e8b3d3e6ee01fb",
+    "layout": "table"
+   }
+  },
+  "2020-01-02": {
+   "eventId": 1246,
+   "special": true,
+   "minutes": {
+    "fileId": 2552,
+    "label": "Minutes",
+    "name": "2020-01-02 Town Board - Full Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=2552,plainText=false)",
+    "pages": 26,
+    "bytes": 804523,
+    "sha256": "b7ce2a8d4baba74738eb95b307e8504de6e8409162a75475d4c132f31dda94c4",
+    "layout": "table"
+   }
+  },
+  "2020-01-07": {
+   "eventId": 1313,
+   "special": false,
+   "minutes": {
+    "fileId": 2718,
+    "label": "Minutes",
+    "name": "2020-01-07 Town Board - Full Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=2718,plainText=false)",
+    "pages": 161,
+    "bytes": 12804831,
+    "sha256": "992cbe0c97dd4d5dfd59eb1eab0f5b752b9ee561544516a93ccce9cfd8abf9cb",
+    "layout": "table"
+   }
+  },
+  "2020-01-22": {
+   "eventId": 1433,
+   "special": false,
+   "minutes": {
+    "fileId": 2904,
+    "label": "Minutes",
+    "name": "2020-01-22 Town Board - Full Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=2904,plainText=false)",
+    "pages": 136,
+    "bytes": 7008561,
+    "sha256": "0415f3708dbebeceebbe1b2ba25b491782ab38de0c9316d64c2da9ef64b1f5c9",
+    "layout": "table"
+   }
+  },
+  "2020-02-04": {
+   "eventId": 1523,
+   "special": false,
+   "minutes": {
+    "fileId": 3034,
+    "label": "Minutes",
+    "name": "2020-02-04 Town Board - Full Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=3034,plainText=false)",
+    "pages": 151,
+    "bytes": 10327037,
+    "sha256": "efb669d99b26e69f74f68d178f79b9950e16bb492e251eac4dabbba3a95c9c1e",
+    "layout": "table"
+   }
+  },
+  "2020-02-19": {
+   "eventId": 1640,
+   "special": false,
+   "minutes": {
+    "fileId": 3216,
+    "label": "Minutes",
+    "name": "2020-02-19 Town Board - Full Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=3216,plainText=false)",
+    "pages": 204,
+    "bytes": 25249682,
+    "sha256": "ae54e17c0831888a6b7f8eab7e6a4549f3564c937ffd9729940b3c20e3a73aa8",
+    "layout": "table"
+   }
+  },
+  "2020-03-03": {
+   "eventId": 1751,
+   "special": false,
+   "minutes": {
+    "fileId": 3387,
+    "label": "Minutes",
+    "name": "2020-03-03 Town Board - Full Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=3387,plainText=false)",
+    "pages": 150,
+    "bytes": 6338101,
+    "sha256": "894cecea6d997afd31a3d273e8d45e04cc62f3062b52f9fc8a452916dcb739cb",
+    "layout": "table"
+   }
+  },
+  "2020-03-17": {
+   "eventId": 1866,
+   "special": false,
+   "minutes": null
+  },
+  "2020-04-07": {
+   "eventId": 2074,
+   "special": false,
+   "minutes": {
+    "fileId": 3889,
+    "label": "Minutes",
+    "name": "2020-04-07 Town Board - Full Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=3889,plainText=false)",
+    "pages": 38,
+    "bytes": 1153950,
+    "sha256": "9f65bb8293ec9482bb28d5e9fc23138328a0456ad614cbd67e6fda6eaa46627c",
+    "layout": "table"
+   }
+  },
+  "2020-04-21": {
+   "eventId": 2207,
+   "special": false,
+   "minutes": null
+  },
+  "2020-05-05": {
+   "eventId": 2316,
+   "special": false,
+   "minutes": {
+    "fileId": 4247,
+    "label": "Minutes",
+    "name": "2020-05-05 Town Board - Full Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=4247,plainText=false)",
+    "pages": 150,
+    "bytes": 6870701,
+    "sha256": "39f16089d9fe2990e894b9722cb87a92b7317a9ba41959790ef86a9f04f488c0",
+    "layout": "table"
+   }
+  },
+  "2020-05-20": {
+   "eventId": 2447,
+   "special": false,
+   "minutes": null
+  },
+  "2020-06-02": {
+   "eventId": 2531,
+   "special": false,
+   "minutes": {
+    "fileId": 4572,
+    "label": "Minutes",
+    "name": "2020-06-02 Town Board - Full Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=4572,plainText=false)",
+    "pages": 152,
+    "bytes": 8204512,
+    "sha256": "619f29a7107f6c644d5b7ab2144b93c5b8bd124614231d725068e279825a5020",
+    "layout": "table"
+   }
+  },
+  "2020-06-16": {
+   "eventId": 2657,
+   "special": false,
+   "minutes": {
+    "fileId": 4780,
+    "label": "Minutes",
+    "name": "2020-06-16 Town Board - Full Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=4780,plainText=false)",
+    "pages": 130,
+    "bytes": 4054267,
+    "sha256": "99c7026ddc1418ea5d1d65351a2553a7b9541fd3af3c377381c78ae0e947e7e6",
+    "layout": "table"
+   }
+  },
+  "2020-07-07": {
+   "eventId": 2859,
+   "special": false,
+   "minutes": {
+    "fileId": 5103,
+    "label": "Minutes",
+    "name": "2020-07-07 Town Board - Full Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=5103,plainText=false)",
+    "pages": 253,
+    "bytes": 16957054,
+    "sha256": "a0177e1fd04eceffc6695bb6d33efeef86c840a804de8172cbe79faaff124547",
+    "layout": "table"
+   }
+  },
+  "2020-07-21": {
+   "eventId": 2977,
+   "special": false,
+   "minutes": {
+    "fileId": 5292,
+    "label": "Minutes",
+    "name": "2020-07-21 Town Board - Full Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=5292,plainText=false)",
+    "pages": 153,
+    "bytes": 6013925,
+    "sha256": "a285c1408f018bf1c9f38cd404e426fc9821b0f9a260b98bfadbed323d7ab2ff",
+    "layout": "table"
+   }
+  },
+  "2020-08-04": {
+   "eventId": 3061,
+   "special": false,
+   "minutes": {
+    "fileId": 5418,
+    "label": "Minutes",
+    "name": "2020-08-04 Town Board - Full Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=5418,plainText=false)",
+    "pages": 274,
+    "bytes": 10438841,
+    "sha256": "4c9121339ae5cf2705a2657eaf55c9040ac35d27a7bf2667539ef74968852f74",
+    "layout": "table"
+   }
+  },
+  "2020-08-18": {
+   "eventId": 3175,
+   "special": false,
+   "minutes": {
+    "fileId": 5603,
+    "label": "Minutes",
+    "name": "2020-08-18 Town Board - Full Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=5603,plainText=false)",
+    "pages": 282,
+    "bytes": 14735325,
+    "sha256": "63ac7e1fd8d9928ca20640509e7db52d99930f3ad67447836d283096d199e5aa",
+    "layout": "table"
+   }
+  },
+  "2020-09-01": {
+   "eventId": 3265,
+   "special": false,
+   "minutes": {
+    "fileId": 5733,
+    "label": "Minutes",
+    "name": "2020-09-01 Town Board - Full Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=5733,plainText=false)",
+    "pages": 167,
+    "bytes": 10958839,
+    "sha256": "4748224098bf7715ae808b3399f0922f4b94c7d589f2408b116df56a73a7b58d",
+    "layout": "table"
+   }
+  },
+  "2020-09-15": {
+   "eventId": 3397,
+   "special": false,
+   "minutes": {
+    "fileId": 5933,
+    "label": "Minutes",
+    "name": "2020-09-15 Town Board - Full Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=5933,plainText=false)",
+    "pages": 240,
+    "bytes": 16093143,
+    "sha256": "51c95fae28a8f9804390c3bd4613ab875f6e7554cdb09d1250466dba32072aa5",
+    "layout": "table"
+   }
+  },
+  "2020-10-01": {
+   "eventId": 3533,
+   "special": true,
+   "minutes": {
+    "fileId": 6150,
+    "label": "Minutes",
+    "name": "2020-10-01 Town Board - Full Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=6150,plainText=false)",
+    "pages": 3,
+    "bytes": 433529,
+    "sha256": "dd7c247476261c32aa1dd14c164cf69391a424ad4b368653e8e38adfe44d2e84",
+    "layout": "table"
+   }
+  },
+  "2020-10-06": {
+   "eventId": 3610,
+   "special": false,
+   "minutes": {
+    "fileId": 6282,
+    "label": "Minutes",
+    "name": "2020-10-06 Town Board - Full Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=6282,plainText=false)",
+    "pages": 305,
+    "bytes": 31824826,
+    "sha256": "8b3b2024447b0c440750bdc66fbbbc0d2d092f16f22862ebdcfb9e43e493069c",
+    "layout": "table"
+   }
+  },
+  "2020-10-20": {
+   "eventId": 3730,
+   "special": false,
+   "minutes": {
+    "fileId": 6475,
+    "label": "Minutes",
+    "name": "2020-10-20 Town Board - Full Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=6475,plainText=false)",
+    "pages": 199,
+    "bytes": 12965403,
+    "sha256": "5c632bbb72247bb16bcbc97708e32ad7fb3f462125a453d1d14653546f29692b",
+    "layout": "table"
+   }
+  },
+  "2020-11-04": {
+   "eventId": 3820,
+   "special": false,
+   "minutes": {
+    "fileId": 6611,
+    "label": "Minutes",
+    "name": "2020-11-04 Town Board - Full Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=6611,plainText=false)",
+    "pages": 403,
+    "bytes": 63752419,
+    "sha256": "97a35f12a4a531537813a0cc2249b49ee52d039e173c7258e9b840942b699eaa",
+    "layout": "table"
+   }
+  },
+  "2020-11-17": {
+   "eventId": 3986,
+   "special": false,
+   "minutes": {
+    "fileId": 6830,
+    "label": "Minutes",
+    "name": "2020-11-17 Town Board - Full Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=6830,plainText=false)",
+    "pages": 97,
+    "bytes": 4951970,
+    "sha256": "ed526b7be53145daaf47de4e2d98ffc56c68c5727654c63c54b9870ba2d7c11b",
+    "layout": "table"
+   }
+  },
+  "2020-12-01": {
+   "eventId": 4090,
+   "special": false,
+   "minutes": {
+    "fileId": 6979,
+    "label": "Minutes",
+    "name": "2020-12-01 Town Board - Full Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=6979,plainText=false)",
+    "pages": 98,
+    "bytes": 4480305,
+    "sha256": "185ebb3b6848d175139a4f1d59bf4d4279a4509808253604b8fe3ce69b690549",
+    "layout": "table"
+   }
+  },
+  "2020-12-15": {
+   "eventId": 4201,
+   "special": false,
+   "minutes": {
+    "fileId": 7158,
+    "label": "Minutes",
+    "name": "2020-12-15 Town Board - Full Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=7158,plainText=false)",
+    "pages": 192,
+    "bytes": 12042616,
+    "sha256": "2fe6b466bc04d43e08cc32e49a8c2a5bb2cae62dff7c478ae7c2b163adccd741",
+    "layout": "table"
+   }
+  },
+  "2021-01-05": {
+   "eventId": 1295,
+   "special": false,
+   "minutes": {
+    "fileId": 2670,
+    "label": "Minutes",
+    "name": "2021-01-05 Town Board - Full Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=2670,plainText=false)",
+    "pages": 326,
+    "bytes": 17547532,
+    "sha256": "12b6c6e1f42d8218b196fdece346698616aab01bf396e7e0e8e944835c34cb1b",
+    "layout": "table"
+   }
+  },
+  "2021-01-20": {
+   "eventId": 1417,
+   "special": false,
+   "minutes": {
+    "fileId": 2875,
+    "label": "Minutes",
+    "name": "2021-01-20 Town Board - Full Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=2875,plainText=false)",
+    "pages": 195,
+    "bytes": 8434213,
+    "sha256": "36d521559dc144a29aacbf93a4049126dc2421021848ce2253d509782d42dc03",
+    "layout": "table"
+   }
+  },
+  "2021-02-02": {
+   "eventId": 1495,
+   "special": false,
+   "minutes": null
+  },
+  "2021-02-03": {
+   "eventId": 1509,
+   "special": false,
+   "minutes": {
+    "fileId": 3013,
+    "label": "Minutes",
+    "name": "2021-02-03 Town Board - Full Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=3013,plainText=false)",
+    "pages": 185,
+    "bytes": 24520327,
+    "sha256": "7eb813ea901d6a37cad1bf56c3c5e6003846c73ea3f52882f208fada291d977c",
+    "layout": "table"
+   }
+  },
+  "2021-02-17": {
+   "eventId": 1618,
+   "special": false,
+   "minutes": {
+    "fileId": 3178,
+    "label": "Minutes",
+    "name": "2021-02-17 Town Board - Full Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=3178,plainText=false)",
+    "pages": 81,
+    "bytes": 2904748,
+    "sha256": "1b81750b1bd07499f9e1eefb7d4847ec15de72b641100aac4f3d4d63e0a79c1a",
+    "layout": "table"
+   }
+  },
+  "2021-03-02": {
+   "eventId": 1734,
+   "special": false,
+   "minutes": {
+    "fileId": 3359,
+    "label": "Minutes",
+    "name": "2021-03-02 Town Board - Full Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=3359,plainText=false)",
+    "pages": 136,
+    "bytes": 4396499,
+    "sha256": "d9b6346b66f61c5514506ee19e664acfaed24d66a896884e608eedf01752e713",
+    "layout": "table"
+   }
+  },
+  "2021-03-16": {
+   "eventId": 1853,
+   "special": false,
+   "minutes": {
+    "fileId": 3547,
+    "label": "Minutes",
+    "name": "2021-03-16 Town Board - Full Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=3547,plainText=false)",
+    "pages": 200,
+    "bytes": 12648956,
+    "sha256": "904c4da0660f14df25b465d3e5339915120faa10fd3bf309cd77af6b1d99275a",
+    "layout": "table"
+   }
+  },
+  "2021-03-29": {
+   "eventId": 1966,
+   "special": true,
+   "minutes": {
+    "fileId": 3714,
+    "label": "Minutes",
+    "name": "2021-03-29 Town Board - Full Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=3714,plainText=false)",
+    "pages": 22,
+    "bytes": 506223,
+    "sha256": "f144004a1bb6502d16206a83c23f2f07808625c6a0ba5915d687e05bb64870e4",
+    "layout": "table"
+   }
+  },
+  "2021-04-06": {
+   "eventId": 2060,
+   "special": false,
+   "minutes": {
+    "fileId": 3866,
+    "label": "Minutes",
+    "name": "2021-04-06 Town Board - Full Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=3866,plainText=false)",
+    "pages": 292,
+    "bytes": 33294943,
+    "sha256": "736151fec35ef3ab0e885da0f74326c545caf89daf107ed5f59bf65f356ecefd",
+    "layout": "table"
+   }
+  },
+  "2021-04-20": {
+   "eventId": 2192,
+   "special": false,
+   "minutes": {
+    "fileId": 4068,
+    "label": "Minutes",
+    "name": "2021-04-20 Town Board - Full Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=4068,plainText=false)",
+    "pages": 297,
+    "bytes": 10198099,
+    "sha256": "de13830bef6edec2233ee07db126a27739b14fef1b069af7620661c36e5a4849",
+    "layout": "table"
+   }
+  },
+  "2021-05-04": {
+   "eventId": 2302,
+   "special": false,
+   "minutes": {
+    "fileId": 4224,
+    "label": "Minutes",
+    "name": "2021-05-04 Town Board - Full Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=4224,plainText=false)",
+    "pages": 184,
+    "bytes": 9336306,
+    "sha256": "f36ee1b39c2041fbd6b5e84f4f9af6255890f770a3efa5c1ecb66b40e680a958",
+    "layout": "table"
+   }
+  },
+  "2021-05-19": {
+   "eventId": 2436,
+   "special": false,
+   "minutes": {
+    "fileId": 4431,
+    "label": "Minutes",
+    "name": "2021-05-19 Town Board - Full Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=4431,plainText=false)",
+    "pages": 394,
+    "bytes": 130019876,
+    "sha256": "0e754f67ccf6f6a125e56e3e4b4e11e8ecee97198c35af84818ae7c4499f2887",
+    "layout": "table"
+   }
+  },
+  "2021-06-02": {
+   "eventId": 2532,
+   "special": false,
+   "minutes": {
+    "fileId": 4576,
+    "label": "Minutes",
+    "name": "2021-06-02 Town Board - Full Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=4576,plainText=false)",
+    "pages": 340,
+    "bytes": 51695684,
+    "sha256": "30f3d66ce16bf9f65eb9e1d9ecdfc6596dde7f7bc46a4df768ba6581363910e0",
+    "layout": "table"
+   }
+  },
+  "2021-06-15": {
+   "eventId": 2643,
+   "special": false,
+   "minutes": {
+    "fileId": 4754,
+    "label": "Minutes",
+    "name": "2021-06-15 Town Board - Full Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=4754,plainText=false)",
+    "pages": 265,
+    "bytes": 8455004,
+    "sha256": "29a7fd211cf35bb54273fb5e00e050268a793ca413c4fb5aa30658e0c5a9c6bd",
+    "layout": "table"
+   }
+  },
+  "2021-06-17": {
+   "eventId": 2670,
+   "special": true,
+   "minutes": {
+    "fileId": 4802,
+    "label": "Minutes",
+    "name": "2021-06-17 Town Board - Full Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=4802,plainText=false)",
+    "pages": 13,
+    "bytes": 1071669,
+    "sha256": "ea88ef54f7102cba5f49cda8e73af2f210502769d0b3f868ec66030995138466",
+    "layout": "table"
+   }
+  },
+  "2021-07-01": {
+   "eventId": 2780,
+   "special": true,
+   "minutes": {
+    "fileId": 4965,
+    "label": "Minutes",
+    "name": "2021-07-01 Town Board - Full Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=4965,plainText=false)",
+    "pages": 20,
+    "bytes": 827639,
+    "sha256": "9e2a6147926cc5c92b09568009216cb2affa7aaf43298e196d47adf2c40142a9",
+    "layout": "table"
+   }
+  },
+  "2021-07-07": {
+   "eventId": 2860,
+   "special": false,
+   "minutes": {
+    "fileId": 5107,
+    "label": "Minutes",
+    "name": "2021-07-07 Town Board - Full Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=5107,plainText=false)",
+    "pages": 282,
+    "bytes": 10358421,
+    "sha256": "2b0ee85424fb24ed4d75e64dbe80eaef52a0e1a182552566b484652e4538318c",
+    "layout": "table"
+   }
+  },
+  "2021-07-20": {
+   "eventId": 2963,
+   "special": false,
+   "minutes": {
+    "fileId": 5269,
+    "label": "Minutes",
+    "name": "2021-07-20 Town Board - Full Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=5269,plainText=false)",
+    "pages": 123,
+    "bytes": 8573532,
+    "sha256": "928f48c95fa688256993bdad4d89fdb76e2ac4ca1aea37b3496215426c6dcecf",
+    "layout": "table"
+   }
+  },
+  "2021-08-03": {
+   "eventId": 3048,
+   "special": false,
+   "minutes": {
+    "fileId": 5397,
+    "label": "Minutes",
+    "name": "2021-08-03 Town Board - Full Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=5397,plainText=false)",
+    "pages": 178,
+    "bytes": 5506217,
+    "sha256": "8d7d4bd08452fc277d6544fd60c2dc36beb05d9d63cb6d29273fa2db9fea5943",
+    "layout": "table"
+   }
+  },
+  "2021-08-17": {
+   "eventId": 3163,
+   "special": false,
+   "minutes": {
+    "fileId": 5582,
+    "label": "Minutes",
+    "name": "2021-08-17 Town Board - Full Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=5582,plainText=false)",
+    "pages": 159,
+    "bytes": 3505827,
+    "sha256": "caf1dcb012befa1f4cbe5f13f835fb7d21e4ccf1f4e5769f0b2c83834acd28c3",
+    "layout": "table"
+   }
+  },
+  "2021-08-26": {
+   "eventId": 3227,
+   "special": true,
+   "minutes": {
+    "fileId": 5686,
+    "label": "Minutes",
+    "name": "2021-08-26 Town Board - Full Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=5686,plainText=false)",
+    "pages": 7,
+    "bytes": 586329,
+    "sha256": "b7140061953948d01094800acbad832dd27e6ac7d29646a68b22a1d892ebe95a",
+    "layout": "table"
+   }
+  },
+  "2021-09-08": {
+   "eventId": 3345,
+   "special": false,
+   "minutes": {
+    "fileId": 5869,
+    "label": "Minutes",
+    "name": "2021-09-08 Town Board - Full Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=5869,plainText=false)",
+    "pages": 214,
+    "bytes": 7252735,
+    "sha256": "391f7be75fa2957625d4ea3e48602f773de49aa9efef951a36c3796d747ed188",
+    "layout": "table"
+   }
+  },
+  "2021-09-16": {
+   "eventId": 3411,
+   "special": true,
+   "minutes": {
+    "fileId": 5959,
+    "label": "Minutes",
+    "name": "2021-09-16 Town Board - Full Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=5959,plainText=false)",
+    "pages": 7,
+    "bytes": 554565,
+    "sha256": "8e1b56a6be120704d253054c7b3e3887d6d76ee4c27a4f4e5db75e02ff282e44",
+    "layout": "table"
+   }
+  },
+  "2021-09-21": {
+   "eventId": 3476,
+   "special": false,
+   "minutes": {
+    "fileId": 6073,
+    "label": "Minutes",
+    "name": "2021-09-21 Town Board - Full Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=6073,plainText=false)",
+    "pages": 249,
+    "bytes": 8522382,
+    "sha256": "2f96684ed1b82e42f526743d7b84f5b7f9518f2c3b4f37f85dc7c971ef8e9f57",
+    "layout": "table"
+   }
+  },
+  "2021-09-30": {
+   "eventId": 3518,
+   "special": true,
+   "minutes": {
+    "fileId": 6127,
+    "label": "Minutes",
+    "name": "2021-09-30 Town Board - Full Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=6127,plainText=false)",
+    "pages": 13,
+    "bytes": 1945605,
+    "sha256": "ffa99b81cea2e9695b22d0337f8605621caf997ac54363b7ccc6034189de3aef",
+    "layout": "table"
+   }
+  },
+  "2021-10-05": {
+   "eventId": 3594,
+   "special": false,
+   "minutes": {
+    "fileId": 6257,
+    "label": "Minutes",
+    "name": "2021-10-05 Town Board - Full Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=6257,plainText=false)",
+    "pages": 107,
+    "bytes": 4571541,
+    "sha256": "7e481dde26a4020d182d9229a69c2708714a6f9fd760eabed00d3dce8621dba3",
+    "layout": "table"
+   }
+  },
+  "2021-10-07": {
+   "eventId": 3622,
+   "special": true,
+   "minutes": {
+    "fileId": 6303,
+    "label": "Minutes",
+    "name": "2021-10-07 Town Board - Full Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=6303,plainText=false)",
+    "pages": 11,
+    "bytes": 904750,
+    "sha256": "f8674703d86830bed91a37865de8da226bd86cd819954112370dfe14cc22a5d1",
+    "layout": "table"
+   }
+  },
+  "2021-10-19": {
+   "eventId": 3716,
+   "special": false,
+   "minutes": {
+    "fileId": 6452,
+    "label": "Minutes",
+    "name": "2021-10-19 Town Board - Full Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=6452,plainText=false)",
+    "pages": 164,
+    "bytes": 4509558,
+    "sha256": "b4d7822185b38b59a0c770e515937074e87921a91b8b70ed64de1500c0c2926a",
+    "layout": "table"
+   }
+  },
+  "2021-11-03": {
+   "eventId": 3806,
+   "special": false,
+   "minutes": {
+    "fileId": 6589,
+    "label": "Minutes",
+    "name": "2021-11-03 Town Board - Full Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=6589,plainText=false)",
+    "pages": 220,
+    "bytes": 10722233,
+    "sha256": "617d71b6f351257dca851bbb3a05693f72d10703bdc197cc763e255499094a6a",
+    "layout": "table"
+   }
+  },
+  "2021-11-10": {
+   "eventId": 3924,
+   "special": true,
+   "minutes": {
+    "fileId": 6731,
+    "label": "Minutes",
+    "name": "2021-11-10 Town Board - Full Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=6731,plainText=false)",
+    "pages": 14,
+    "bytes": 391011,
+    "sha256": "5e2e0780cb593208009bfdda8611ee38cd2931c55e3eb48f5b7d3713438b59cb",
+    "layout": "table"
+   }
+  },
+  "2021-11-16": {
+   "eventId": 3971,
+   "special": false,
+   "minutes": {
+    "fileId": 6805,
+    "label": "Minutes",
+    "name": "2021-11-16 Town Board - Full Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=6805,plainText=false)",
+    "pages": 190,
+    "bytes": 10390528,
+    "sha256": "973773937e66809894cd031e4c8c1019fc58061184d7f6c19c32fc35bed81134",
+    "layout": "table"
+   }
+  },
+  "2021-12-07": {
+   "eventId": 4169,
+   "special": false,
+   "minutes": {
+    "fileId": 7114,
+    "label": "Minutes",
+    "name": "2021-12-07 Town Board - Full Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=7114,plainText=false)",
+    "pages": 166,
+    "bytes": 9006168,
+    "sha256": "983fd37fb643c2b1b3d3a41125be6a8894cf3003d653c7de74f5858c0bb765b8",
+    "layout": "table"
+   }
+  },
+  "2021-12-21": {
+   "eventId": 4284,
+   "special": false,
+   "minutes": {
+    "fileId": 7296,
+    "label": "Minutes",
+    "name": "2021-12-21 Town Board - Full Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=7296,plainText=false)",
+    "pages": 226,
+    "bytes": 11628163,
+    "sha256": "a1241ca9a8acb31542ac2002589902ceb22df65dda382ee23b9997f2627aee36",
+    "layout": "table"
+   }
+  },
+  "2022-01-04": {
+   "eventId": 1279,
+   "special": false,
+   "minutes": {
+    "fileId": 2633,
+    "label": "Minutes",
+    "name": "2022-01-04 Town Board - Full Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=2633,plainText=false)",
+    "pages": 196,
+    "bytes": 6581564,
+    "sha256": "3a62cde235564d98dd6a85706734f6eb7f1339ee5240046182f48a770905547e",
+    "layout": "table"
+   }
+  },
+  "2022-01-19": {
+   "eventId": 1403,
+   "special": false,
+   "minutes": {
+    "fileId": 2851,
+    "label": "Minutes",
+    "name": "2022-01-19 Town Board - Full Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=2851,plainText=false)",
+    "pages": 192,
+    "bytes": 11272480,
+    "sha256": "a99eed960c2732b1e4e19736557bd155cca37c017ecff1237d65d83a2a36c0ac",
+    "layout": "table"
+   }
+  },
+  "2022-02-01": {
+   "eventId": 1481,
+   "special": false,
+   "minutes": {
+    "fileId": 2965,
+    "label": "Minutes",
+    "name": "2022-02-01 Town Board - Full Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=2965,plainText=false)",
+    "pages": 252,
+    "bytes": 18073137,
+    "sha256": "27ed7eb34c666225d2157efda0d065abd2b44518532502a8220a7d2ec7bf085f",
+    "layout": "table"
+   }
+  },
+  "2022-02-15": {
+   "eventId": 1600,
+   "special": false,
+   "minutes": {
+    "fileId": 3151,
+    "label": "Minutes",
+    "name": "2022-02-15 Town Board - Full Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=3151,plainText=false)",
+    "pages": 196,
+    "bytes": 18500464,
+    "sha256": "a0fb6bf68094f6eef56de370bce4f0ebee6090f384373cd293e5a1832f3b147f",
+    "layout": "table"
+   }
+  },
+  "2022-03-01": {
+   "eventId": 1720,
+   "special": false,
+   "minutes": {
+    "fileId": 3337,
+    "label": "Minutes",
+    "name": "2022-03-01 Town Board - Full Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=3337,plainText=false)",
+    "pages": 293,
+    "bytes": 87634862,
+    "sha256": "649d055d6b72594509a74d02b81d9b8bf8460ef75a6fc56e9e86d15bcb0b80d2",
+    "layout": "table"
+   }
+  },
+  "2022-03-16": {
+   "eventId": 1854,
+   "special": false,
+   "minutes": {
+    "fileId": 3551,
+    "label": "Minutes",
+    "name": "2022-03-16 Town Board - Full Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=3551,plainText=false)",
+    "pages": 206,
+    "bytes": 27446453,
+    "sha256": "6523694785436c51acc3ea90e46732e9befd2ec74cbbc38aeea3500f6dae3294",
+    "layout": "table"
+   }
+  },
+  "2022-03-24": {
+   "eventId": 1934,
+   "special": true,
+   "minutes": {
+    "fileId": 3679,
+    "label": "Minutes",
+    "name": "2022-03-24 Town Board - Full Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=3679,plainText=false)",
+    "pages": 40,
+    "bytes": 2282025,
+    "sha256": "d10509920a4f0c682461ed82fc63a5288375fef72f54700478f5470f5b71a4de",
+    "layout": "table"
+   }
+  },
+  "2022-04-05": {
+   "eventId": 2048,
+   "special": false,
+   "minutes": {
+    "fileId": 3844,
+    "label": "Minutes",
+    "name": "2022-04-05 Town Board - Full Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=3844,plainText=false)",
+    "pages": 322,
+    "bytes": 17158901,
+    "sha256": "6a974b32f68d1dea34dd9e50d289ad430d5db940f417745a788f4fe9d898f164",
+    "layout": "table"
+   }
+  },
+  "2022-04-19": {
+   "eventId": 2178,
+   "special": false,
+   "minutes": {
+    "fileId": 4042,
+    "label": "Minutes",
+    "name": "2022-04-19 Town Board - Full Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=4042,plainText=false)",
+    "pages": 321,
+    "bytes": 57973805,
+    "sha256": "842994885aac3e8e453a6ba6ab0cf6201ff1c225626a9e858aff2bcc8b1b5a83",
+    "layout": "table"
+   }
+  },
+  "2022-05-03": {
+   "eventId": 2288,
+   "special": false,
+   "minutes": null
+  },
+  "2022-05-18": {
+   "eventId": 2423,
+   "special": false,
+   "minutes": {
+    "fileId": 4411,
+    "label": "Minutes",
+    "name": "2022-05-18 Town Board - Full Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=4411,plainText=false)",
+    "pages": 358,
+    "bytes": 31695517,
+    "sha256": "b3aaa2636e17ac921151c946505730fd0e1df0a615076b511bb5ce98e44be7f0",
+    "layout": "table"
+   }
+  },
+  "2022-06-07": {
+   "eventId": 2603,
+   "special": false,
+   "minutes": {
+    "fileId": 4697,
+    "label": "Minutes",
+    "name": "2022-06-07 Town Board - Full Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=4697,plainText=false)",
+    "pages": 421,
+    "bytes": 45192302,
+    "sha256": "43dc66ce03927ac2edafc09b8bad33c06c74a2000125462bf6e3b6f360602145",
+    "layout": "table"
+   }
+  },
+  "2022-06-21": {
+   "eventId": 2727,
+   "special": false,
+   "minutes": {
+    "fileId": 4897,
+    "label": "Minutes",
+    "name": "2022-06-21 Town Board - Full Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=4897,plainText=false)",
+    "pages": 387,
+    "bytes": 8370446,
+    "sha256": "e1b5766db080d685253bbb17f9d9c61974b0f458d744bf2a77f1d23ba7c2142d",
+    "layout": "table"
+   }
+  },
+  "2022-07-06": {
+   "eventId": 2842,
+   "special": false,
+   "minutes": {
+    "fileId": 5072,
+    "label": "Minutes",
+    "name": "2022-07-06 Town Board - Full Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=5072,plainText=false)",
+    "pages": 245,
+    "bytes": 49161417,
+    "sha256": "a7c9fbefb9b498619c51c9d0c67ac95eaa5bd5194f4df41086eb878e8893b0e5",
+    "layout": "table"
+   }
+  },
+  "2022-07-19": {
+   "eventId": 2953,
+   "special": false,
+   "minutes": {
+    "fileId": 5249,
+    "label": "Minutes",
+    "name": "2022-07-19 Town Board - Full Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=5249,plainText=false)",
+    "pages": 144,
+    "bytes": 7025915,
+    "sha256": "9ec6a72c709cc2c782c355c18d751d4fa2eff93ff09811d1b6166acc1956d10e",
+    "layout": "table"
+   }
+  },
+  "2022-08-02": {
+   "eventId": 3036,
+   "special": false,
+   "minutes": {
+    "fileId": 5375,
+    "label": "Minutes",
+    "name": "2022-08-02 Town Board - Full Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=5375,plainText=false)",
+    "pages": 296,
+    "bytes": 76476385,
+    "sha256": "031adee7e7845b8813dbada8218b61ee76c6f2a2af2dd82c7ed05cefbe6f6b22",
+    "layout": "table"
+   }
+  },
+  "2022-08-16": {
+   "eventId": 3152,
+   "special": false,
+   "minutes": {
+    "fileId": 5561,
+    "label": "Minutes",
+    "name": "2022-08-16 Town Board - Full Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=5561,plainText=false)",
+    "pages": 302,
+    "bytes": 15915218,
+    "sha256": "c7176b8efd56234541872bd736d879a20edd5ae4dea44642cfa4b9c3a6e76af8",
+    "layout": "table"
+   }
+  },
+  "2022-09-07": {
+   "eventId": 3342,
+   "special": false,
+   "minutes": {
+    "fileId": 5861,
+    "label": "Minutes",
+    "name": "2022-09-07 Town Board - Full Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=5861,plainText=false)",
+    "pages": 333,
+    "bytes": 27564665,
+    "sha256": "f5d63132945fbcfb9a2633028ee4fd245c8ba5700f94c248f47690f5f34b37ec",
+    "layout": "table"
+   }
+  },
+  "2022-09-13": {
+   "eventId": 3380,
+   "special": true,
+   "minutes": {
+    "fileId": 5910,
+    "label": "Minutes",
+    "name": "2022-09-13 Town Board - Full Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=5910,plainText=false)",
+    "pages": 15,
+    "bytes": 588918,
+    "sha256": "28554eecf0858966faf796986bd5b21600fae08294d7f1662adbab69efe78b5c",
+    "layout": "table"
+   }
+  },
+  "2022-09-20": {
+   "eventId": 3462,
+   "special": false,
+   "minutes": {
+    "fileId": 6049,
+    "label": "Minutes",
+    "name": "2022-09-20 Town Board - Full Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=6049,plainText=false)",
+    "pages": 228,
+    "bytes": 28933304,
+    "sha256": "b72cfb4e09e9fe73543c2df45be49e558cb9f8fb4b57ef8ff7619d2d53b8ff50",
+    "layout": "table"
+   }
+  },
+  "2022-09-27": {
+   "eventId": 3503,
+   "special": true,
+   "minutes": {
+    "fileId": 6109,
+    "label": "Minutes",
+    "name": "2022-09-27 Town Board - Full Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=6109,plainText=false)",
+    "pages": 131,
+    "bytes": 778422,
+    "sha256": "b4b906e8a0c4c50c44897f228eee64c7ec08eafc75c622b4fa530e546ae89f8e",
+    "layout": "table"
+   }
+  },
+  "2022-10-04": {
+   "eventId": 3580,
+   "special": false,
+   "minutes": {
+    "fileId": 6233,
+    "label": "Minutes",
+    "name": "2022-10-04 Town Board - Full Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=6233,plainText=false)",
+    "pages": 228,
+    "bytes": 9367065,
+    "sha256": "87036aa7fbe2cf20ec880ab10c3c6d20f27009cc8e76a9aab83a0bd5d026adcb",
+    "layout": "table"
+   }
+  },
+  "2022-10-18": {
+   "eventId": 3705,
+   "special": false,
+   "minutes": {
+    "fileId": 6431,
+    "label": "Minutes",
+    "name": "2022-10-18 Town Board - Full Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=6431,plainText=false)",
+    "pages": 140,
+    "bytes": 9860199,
+    "sha256": "ad4bb761d14ff122799667ce6d57b0851a4817f13a00e3412ee796a6b2c8edee",
+    "layout": "table"
+   }
+  },
+  "2022-11-01": {
+   "eventId": 3792,
+   "special": false,
+   "minutes": {
+    "fileId": 6564,
+    "label": "Minutes",
+    "name": "2022-11-01 Town Board - Full Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=6564,plainText=false)",
+    "pages": 179,
+    "bytes": 14190767,
+    "sha256": "37a2b26eb7fa578de3d4136452aacf46d6578dfa3b8591883797fb47e20405b5",
+    "layout": "table"
+   }
+  },
+  "2022-11-15": {
+   "eventId": 3958,
+   "special": false,
+   "minutes": {
+    "fileId": 6779,
+    "label": "Minutes",
+    "name": "2022-11-15 Town Board - Full Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=6779,plainText=false)",
+    "pages": 239,
+    "bytes": 30804600,
+    "sha256": "9a3b5de4b383935f79eadd65f6430f47c53451c57cdb20c31cd155cd2c3dcccf",
+    "layout": "table"
+   }
+  },
+  "2022-12-06": {
+   "eventId": 4159,
+   "special": false,
+   "minutes": {
+    "fileId": 7096,
+    "label": "Minutes",
+    "name": "2022-12-06 Town Board - Full Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=7096,plainText=false)",
+    "pages": 186,
+    "bytes": 8500462,
+    "sha256": "1e7ad7abcf6dcc92eebfc62039a4e0f43081e87d6099a501c5da9a48422c8800",
+    "layout": "table"
+   }
+  },
+  "2022-12-20": {
+   "eventId": 4272,
+   "special": false,
+   "minutes": {
+    "fileId": 7276,
+    "label": "Minutes",
+    "name": "2022-12-20 Town Board - Full Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=7276,plainText=false)",
+    "pages": 537,
+    "bytes": 30177371,
+    "sha256": "66b5fdaf920557918f712ee56302d1f62a501da591cadccc2f54e856a3e0ea5e",
+    "layout": "table"
+   }
+  },
+  "2023-01-04": {
+   "eventId": 1280,
+   "special": false,
+   "minutes": {
+    "fileId": 2637,
+    "label": "Minutes",
+    "name": "2023-01-04 Town Board - Full Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=2637,plainText=false)",
+    "pages": 217,
+    "bytes": 8929824,
+    "sha256": "675d314adb0c9ade287fcd7571a1e0e5acd8c31d6fa3f3720aae84e101a7dafc",
+    "layout": "table"
+   }
+  },
+  "2023-01-18": {
+   "eventId": 1389,
+   "special": false,
+   "minutes": {
+    "fileId": 2829,
+    "label": "Minutes",
+    "name": "2023-01-18 Town Board - Full Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=2829,plainText=false)",
+    "pages": 213,
+    "bytes": 24096248,
+    "sha256": "2dea318b7faeb1fb031c91c48cd367726670dc619805a2994e57cee6277d8e69",
+    "layout": "table"
+   }
+  },
+  "2023-02-01": {
+   "eventId": 1482,
+   "special": true,
+   "minutes": {
+    "fileId": 2969,
+    "label": "Minutes",
+    "name": "2023-02-01 Town Board - Full Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=2969,plainText=false)",
+    "pages": 9,
+    "bytes": 526794,
+    "sha256": "f25a6142e574ef65d5e9cb8b2973be41b19c2ae1f7dfc6771b12fd71160fed1a",
+    "layout": "table"
+   }
+  },
+  "2023-02-07": {
+   "eventId": 1556,
+   "special": false,
+   "minutes": {
+    "fileId": 3099,
+    "label": "Minutes",
+    "name": "2023-02-07 Town Board - Full Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=3099,plainText=false)",
+    "pages": 232,
+    "bytes": 9804083,
+    "sha256": "dafba1a83e30c2500bf5657cf1fae832c222e80f4a1b6816a937b7a6015dc674",
+    "layout": "table"
+   }
+  },
+  "2023-02-22": {
+   "eventId": 1669,
+   "special": false,
+   "minutes": {
+    "fileId": 3274,
+    "label": "Minutes",
+    "name": "2023-02-22 Town Board - Full Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=3274,plainText=false)",
+    "pages": 175,
+    "bytes": 7410118,
+    "sha256": "c0febf67aa994cbbe50a84805979e612bbc30316d3bfeb041ff4cd351750f7a3",
+    "layout": "table"
+   }
+  },
+  "2023-03-07": {
+   "eventId": 1799,
+   "special": false,
+   "minutes": {
+    "fileId": 3471,
+    "label": "Minutes",
+    "name": "2023-03-07 Town Board - Full Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=3471,plainText=false)",
+    "pages": 160,
+    "bytes": 8602192,
+    "sha256": "225a60c8ac5c5e7f05aa7d842a966b42e9c563d32da79ebfbfa863d264fbb76a",
+    "layout": "table"
+   }
+  },
+  "2023-03-22": {
+   "eventId": 1924,
+   "special": false,
+   "minutes": {
+    "fileId": 3666,
+    "label": "Minutes",
+    "name": "2023-03-22 Town Board - Full Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=3666,plainText=false)",
+    "pages": 234,
+    "bytes": 9232907,
+    "sha256": "a971af2b4350a7b9a40501957aaa09924d8d53d5b862b95f640c52348243146d",
+    "layout": "table"
+   }
+  },
+  "2023-04-04": {
+   "eventId": 2034,
+   "special": false,
+   "minutes": {
+    "fileId": 3820,
+    "label": "Minutes",
+    "name": "2023-04-04 Town Board - Full Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=3820,plainText=false)",
+    "pages": 315,
+    "bytes": 26738949,
+    "sha256": "e634624056613491945c6072dc67bb68c39ba6fb92c3be6259a92d2bb1df2ce2",
+    "layout": "table"
+   }
+  },
+  "2023-04-18": {
+   "eventId": 2164,
+   "special": false,
+   "minutes": {
+    "fileId": 4020,
+    "label": "Minutes",
+    "name": "2023-04-18 Town Board - Full Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=4020,plainText=false)",
+    "pages": 108,
+    "bytes": 8199612,
+    "sha256": "f7f824ea35c0e18bb07f3df8864f0879f7dce6e27b07168e83c606490230a3b3",
+    "layout": "table"
+   }
+  },
+  "2023-05-02": {
+   "eventId": 2275,
+   "special": false,
+   "minutes": {
+    "fileId": 4179,
+    "label": "Minutes",
+    "name": "2023-05-02 Town Board - Full Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=4179,plainText=false)",
+    "pages": 178,
+    "bytes": 8618496,
+    "sha256": "d8aecfea4b26913cece4d696c7477557ecf0145e9be0922addbc2dc255ef3b76",
+    "layout": "table"
+   }
+  },
+  "2023-05-17": {
+   "eventId": 2408,
+   "special": false,
+   "minutes": {
+    "fileId": 4382,
+    "label": "Minutes",
+    "name": "2023-05-17 Town Board - Full Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=4382,plainText=false)",
+    "pages": 182,
+    "bytes": 11414793,
+    "sha256": "b743c2449927ffe72c2cb75c1cba3782649eb1dc27fed9c47c0007f02794880d",
+    "layout": "table"
+   }
+  },
+  "2023-06-06": {
+   "eventId": 2588,
+   "special": false,
+   "minutes": {
+    "fileId": 4673,
+    "label": "Minutes",
+    "name": "2023-06-06 Town Board - Full Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=4673,plainText=false)",
+    "pages": 358,
+    "bytes": 70412858,
+    "sha256": "5efcb69e4e3ee6083e35c223621ec50faa9de6cb26ed1cad4db7b96d21434269",
+    "layout": "table"
+   }
+  },
+  "2023-06-15": {
+   "eventId": 2644,
+   "special": true,
+   "minutes": {
+    "fileId": 4758,
+    "label": "Minutes",
+    "name": "2023-06-15 Town Board - Full Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=4758,plainText=false)",
+    "pages": 25,
+    "bytes": 1687976,
+    "sha256": "3556bf790aa39851dc9cc557b14297fcb953ee67197fde5de9fb4cf7d846c542",
+    "layout": "table"
+   }
+  },
+  "2023-06-21": {
+   "eventId": 2728,
+   "special": false,
+   "minutes": {
+    "fileId": 4901,
+    "label": "Minutes",
+    "name": "2023-06-21 Town Board - Full Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=4901,plainText=false)",
+    "pages": 351,
+    "bytes": 27343021,
+    "sha256": "3f5e3146174637b8edaeb8df991a3b55d09a1bd8ca267c20cb6313a768a101c3",
+    "layout": "table"
+   }
+  },
+  "2023-07-06": {
+   "eventId": 2843,
+   "special": false,
+   "minutes": {
+    "fileId": 5076,
+    "label": "Minutes",
+    "name": "2023-07-06 Town Board - Full Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=5076,plainText=false)",
+    "pages": 280,
+    "bytes": 22064480,
+    "sha256": "099e2e992d0597804528e8a564f500115d9d732a851b72b2d227e0ad9e332031",
+    "layout": "table"
+   }
+  },
+  "2023-07-18": {
+   "eventId": 2937,
+   "special": false,
+   "minutes": {
+    "fileId": 5222,
+    "label": "Minutes",
+    "name": "2023-07-18 Town Board - Full Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=5222,plainText=false)",
+    "pages": 160,
+    "bytes": 17487811,
+    "sha256": "9b29a6e65e91eb4fdf0c2727c345c758de69114720f80c530e8e724519c52831",
+    "layout": "table"
+   }
+  },
+  "2023-08-01": {
+   "eventId": 3023,
+   "special": false,
+   "minutes": {
+    "fileId": 5351,
+    "label": "Minutes",
+    "name": "2023-08-01 Town Board - Full Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=5351,plainText=false)",
+    "pages": 291,
+    "bytes": 37862107,
+    "sha256": "c13ee0ba1441a482d02788dec8cdd57eb873a7a745fc8a847e803a19a7ff56a2",
+    "layout": "table"
+   }
+  },
+  "2023-08-10": {
+   "eventId": 3111,
+   "special": true,
+   "minutes": {
+    "fileId": 5499,
+    "label": "Minutes",
+    "name": "2023-08-10 Town Board - Full Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=5499,plainText=false)",
+    "pages": 284,
+    "bytes": 17261297,
+    "sha256": "751d6c1f892332865ffe269c7e48f1cbc8eec653f378c240cfef076215fe606a",
+    "layout": "table"
+   }
+  },
+  "2023-08-15": {
+   "eventId": 3138,
+   "special": false,
+   "minutes": {
+    "fileId": 5536,
+    "label": "Minutes",
+    "name": "2023-08-15 Town Board - Full Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=5536,plainText=false)",
+    "pages": 233,
+    "bytes": 17634996,
+    "sha256": "a613cbdf23a9f6355d0339377038044eb04569c1ff3f7314eb1a0f95de9cecf2",
+    "layout": "table"
+   }
+  },
+  "2023-09-06": {
+   "eventId": 3328,
+   "special": false,
+   "minutes": {
+    "fileId": 5834,
+    "label": "Minutes",
+    "name": "2023-09-06 Town Board - Full Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=5834,plainText=false)",
+    "pages": 306,
+    "bytes": 22523827,
+    "sha256": "b6156cf929ac0094fb939f77ebab3e2e05260d72aa1c31520e14752dabdaa5e6",
+    "layout": "table"
+   }
+  },
+  "2023-09-19": {
+   "eventId": 3448,
+   "special": false,
+   "minutes": null
+  },
+  "2023-10-03": {
+   "eventId": 3565,
+   "special": false,
+   "minutes": {
+    "fileId": 6207,
+    "label": "Minutes",
+    "name": "2023-10-03 Town Board - Full Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=6207,plainText=false)",
+    "pages": 420,
+    "bytes": 31644064,
+    "sha256": "94ce3ad6041253156fe5f49589663f603cf7369456dbbbf4d0147626fd8e2d8b",
+    "layout": "table"
+   }
+  },
+  "2023-10-17": {
+   "eventId": 3690,
+   "special": false,
+   "minutes": {
+    "fileId": 6405,
+    "label": "Minutes",
+    "name": "2023-10-17 Town Board - Full Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=6405,plainText=false)",
+    "pages": 208,
+    "bytes": 16111848,
+    "sha256": "37aff3cc603c4be72821c99bb4ba6b7842d9eefa95e65dc33fa8f045345a4b94",
+    "layout": "table"
+   }
+  },
+  "2023-10-24": {
+   "eventId": 3747,
+   "special": true,
+   "minutes": {
+    "fileId": 6506,
+    "label": "Minutes",
+    "name": "2023-10-24 Town Board - Full Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=6506,plainText=false)",
+    "pages": 6,
+    "bytes": 304266,
+    "sha256": "a379afa270a1a280dbfb85d48090121a1443a9c45cb77f221658dbdacc368ce6",
+    "layout": "table"
+   }
+  },
+  "2023-11-09": {
+   "eventId": 3916,
+   "special": false,
+   "minutes": {
+    "fileId": 6720,
+    "label": "Minutes",
+    "name": "2023-11-09 Town Board - Full Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=6720,plainText=false)",
+    "pages": 350,
+    "bytes": 49333028,
+    "sha256": "4940227008659cc310a20bddb102198f2738cbed388998974cf8e159c515e719",
+    "layout": "table"
+   }
+  },
+  "2023-11-15": {
+   "eventId": 3959,
+   "special": true,
+   "minutes": {
+    "fileId": 6783,
+    "label": "Minutes",
+    "name": "2023-11-15 Town Board - Full Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=6783,plainText=false)",
+    "pages": 9,
+    "bytes": 424564,
+    "sha256": "a8ca7bfbdbfd0ca13911dd2bd36806221cfa90959ec893be506ca50abee7f43f",
+    "layout": "table"
+   }
+  },
+  "2023-11-21": {
+   "eventId": 4045,
+   "special": false,
+   "minutes": {
+    "fileId": 6925,
+    "label": "Minutes",
+    "name": "2023-11-21 Town Board - Full Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=6925,plainText=false)",
+    "pages": 149,
+    "bytes": 6571003,
+    "sha256": "e9906e9d4d267ab8fc7c96d0c68dcc1c4e9010652ce0fafe0cfe3336d9e7f19c",
+    "layout": "table"
+   }
+  },
+  "2023-12-05": {
+   "eventId": 4145,
+   "special": false,
+   "minutes": {
+    "fileId": 7071,
+    "label": "Minutes",
+    "name": "2023-12-05 Town Board - Full Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=7071,plainText=false)",
+    "pages": 136,
+    "bytes": 6048679,
+    "sha256": "704943ab5e4c1420caecc141994233604853891abe7de9e0b3ab535771ff0401",
+    "layout": "table"
+   }
+  },
+  "2023-12-19": {
+   "eventId": 4258,
+   "special": false,
+   "minutes": {
+    "fileId": 7252,
+    "label": "Minutes",
+    "name": "2023-12-19 Town Board - Full Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=7252,plainText=false)",
+    "pages": 212,
+    "bytes": 30887894,
+    "sha256": "9f8eaf343a07aaaeb5fecf72148e131572c4731f933a5c4f9f6627bcc451e5ce",
+    "layout": "table"
+   }
+  },
+  "2024-01-03": {
+   "eventId": 1264,
+   "special": false,
+   "minutes": {
+    "fileId": 2595,
+    "label": "Minutes",
+    "name": "2024-01-03 Town Board - Full Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=2595,plainText=false)",
+    "pages": 248,
+    "bytes": 13430115,
+    "sha256": "6fddb9515a7597bc8fe703b9dc05a1e69ac8b404f12589259b194a618bc18c31",
+    "layout": "table"
+   }
+  },
+  "2024-01-17": {
+   "eventId": 1378,
+   "special": false,
+   "minutes": {
+    "fileId": 2809,
+    "label": "Minutes",
+    "name": "2024-01-17 Town Board - Full Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=2809,plainText=false)",
+    "pages": 258,
+    "bytes": 27290981,
+    "sha256": "42ca40c37fc153b969e3a9ca2b0556a09740cec03f85cca333fc326761ca07b7",
+    "layout": "table"
+   }
+  },
+  "2024-02-06": {
+   "eventId": 1545,
+   "special": false,
+   "minutes": {
+    "fileId": 3077,
+    "label": "Minutes",
+    "name": "2024-02-06 Town Board - Full Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=3077,plainText=false)",
+    "pages": 246,
+    "bytes": 28696111,
+    "sha256": "2c4e63575d2853789e244b8c05f9cf6453d938c9fd55c6052d0b313365a4b359",
+    "layout": "table"
+   }
+  },
+  "2024-02-21": {
+   "eventId": 1664,
+   "special": false,
+   "minutes": {
+    "fileId": 3260,
+    "label": "Minutes",
+    "name": "2024-02-21 Town Board - Full Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=3260,plainText=false)",
+    "pages": 170,
+    "bytes": 17811083,
+    "sha256": "c5e9e182a54a53cf7ed1ded07c9edbbe559b97330c932c9c01bb5f0f9f7c13be",
+    "layout": "table"
+   }
+  },
+  "2024-03-05": {
+   "eventId": 1775,
+   "special": false,
+   "minutes": {
+    "fileId": 3430,
+    "label": "Minutes",
+    "name": "2024-03-05 Town Board - Full Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=3430,plainText=false)",
+    "pages": 208,
+    "bytes": 27480378,
+    "sha256": "479184fb2ba62e1504c33db946fcd42e258f6895f8272eb957a97b04684a22b7",
+    "layout": "table"
+   }
+  },
+  "2024-03-19": {
+   "eventId": 1896,
+   "special": false,
+   "minutes": {
+    "fileId": 3619,
+    "label": "Minutes",
+    "name": "2024-03-19 Town Board - Full Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=3619,plainText=false)",
+    "pages": 269,
+    "bytes": 35878763,
+    "sha256": "7da419df364bd106d9965a38f76f599880026a79d8fb22ba7a3430dff09581a9",
+    "layout": "table"
+   }
+  },
+  "2024-04-02": {
+   "eventId": 2008,
+   "special": false,
+   "minutes": {
+    "fileId": 3776,
+    "label": "Minutes",
+    "name": "2024-04-02 Town Board - Full Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=3776,plainText=false)",
+    "pages": 202,
+    "bytes": 34073034,
+    "sha256": "b95147947f3911419ee283a8cc7f402b52a097acf271106f90200815c92fb1d1",
+    "layout": "table"
+   }
+  },
+  "2024-04-16": {
+   "eventId": 2135,
+   "special": false,
+   "minutes": {
+    "fileId": 3973,
+    "label": "Minutes",
+    "name": "2024-04-16 Town Board - Full Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=3973,plainText=false)",
+    "pages": 177,
+    "bytes": 18621469,
+    "sha256": "4776a24ce01db2cb04680aca2a8dc5a173ef18b1706e76d42a9f448d45555296",
+    "layout": "table"
+   }
+  },
+  "2024-04-25": {
+   "eventId": 2217,
+   "special": true,
+   "minutes": {
+    "fileId": 4103,
+    "label": "Minutes",
+    "name": "2024-04-25 Town Board - Full Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=4103,plainText=false)",
+    "pages": 8,
+    "bytes": 377447,
+    "sha256": "fe52a94b30077ec347839bcf36928e04fd1f64570adad311cd7a002e8652e558",
+    "layout": "table"
+   }
+  },
+  "2024-05-07": {
+   "eventId": 2343,
+   "special": false,
+   "minutes": {
+    "fileId": 4294,
+    "label": "Minutes",
+    "name": "2024-05-07 Town Board - Full Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=4294,plainText=false)",
+    "pages": 254,
+    "bytes": 30003275,
+    "sha256": "af0f686acbad8a8505fabff57dc1a2b7570478dc9236c01140d679acef3f844a",
+    "layout": "table"
+   }
+  },
+  "2024-05-20": {
+   "eventId": 2448,
+   "special": true,
+   "minutes": {
+    "fileId": 4453,
+    "label": "Minutes",
+    "name": "2024-05-20 Town Board - Full Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=4453,plainText=false)",
+    "pages": 9,
+    "bytes": 1723462,
+    "sha256": "832065847d177c0d2cfde05dad1fa6711861e80afc0c9aa6e6598ea6909e00ef",
+    "layout": "table"
+   }
+  },
+  "2024-05-22": {
+   "eventId": 2466,
+   "special": false,
+   "minutes": {
+    "fileId": 4487,
+    "label": "Minutes",
+    "name": "2024-05-22 Town Board - Full Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=4487,plainText=false)",
+    "pages": 311,
+    "bytes": 48309074,
+    "sha256": "05e20f000fad38fc8e95b7f0dfe6a12a9c0ca39aacac9025ca13aacf94b4cb32",
+    "layout": "table"
+   }
+  },
+  "2024-05-29": {
+   "eventId": 2496,
+   "special": true,
+   "minutes": {
+    "fileId": 4520,
+    "label": "Minutes",
+    "name": "2024-05-29 Town Board - Full Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=4520,plainText=false)",
+    "pages": 4,
+    "bytes": 296320,
+    "sha256": "793c131bde656ed609b6e48c85d81608b043d5410844c8fb83389d370c5cd82a",
+    "layout": "table"
+   }
+  },
+  "2024-06-04": {
+   "eventId": 2561,
+   "special": false,
+   "minutes": {
+    "fileId": 4625,
+    "label": "Minutes",
+    "name": "2024-06-04 Town Board - Full Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=4625,plainText=false)",
+    "pages": 337,
+    "bytes": 87519570,
+    "sha256": "422af86c5a93ee8af1de4643ec21bcbcb4d73df6c2c3745fe31ed309ed77254d",
+    "layout": "table"
+   }
+  },
+  "2024-06-14": {
+   "eventId": 2631,
+   "special": true,
+   "minutes": {
+    "fileId": 4732,
+    "label": "Minutes",
+    "name": "2024-06-14 Town Board - Full Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=4732,plainText=false)",
+    "pages": 19,
+    "bytes": 626013,
+    "sha256": "7286192529ea47babbccce19de00b12f4d17e07c8de9b88bcb7bc1ba176d80a0",
+    "layout": "table"
+   }
+  },
+  "2024-06-18": {
+   "eventId": 2687,
+   "special": false,
+   "minutes": {
+    "fileId": 4833,
+    "label": "Minutes",
+    "name": "2024-06-18 Town Board - Full Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=4833,plainText=false)",
+    "pages": 289,
+    "bytes": 54550346,
+    "sha256": "3b951ce59c80d852e2bf03c55f83d478457d4403cb64aee3fd2666950c78ce0a",
+    "layout": "table"
+   }
+  },
+  "2024-07-02": {
+   "eventId": 2796,
+   "special": false,
+   "minutes": {
+    "fileId": 4995,
+    "label": "Minutes",
+    "name": "2024-07-02 Town Board - Full Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=4995,plainText=false)",
+    "pages": 256,
+    "bytes": 30879300,
+    "sha256": "234e5838a0f0991912eac1aeed9d560fa282ef7368361ff30da83f4a7120f8a4",
+    "layout": "table"
+   }
+  },
+  "2024-07-16": {
+   "eventId": 2911,
+   "special": false,
+   "minutes": {
+    "fileId": 5178,
+    "label": "Minutes",
+    "name": "2024-07-16 Town Board - Full Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=5178,plainText=false)",
+    "pages": 159,
+    "bytes": 16423805,
+    "sha256": "8f9de58385c2aada444e1d6866f35daeca2eb11606d68ab2ee143075c0499edf",
+    "layout": "table"
+   }
+  },
+  "2024-07-31": {
+   "eventId": 3007,
+   "special": true,
+   "minutes": {
+    "fileId": 5325,
+    "label": "Minutes",
+    "name": "2024-07-31 Town Board - Full Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=5325,plainText=false)",
+    "pages": 7,
+    "bytes": 401172,
+    "sha256": "8cb1b21affd2b0c8acda74f31445cdc978d973ceb288011d74e92a52959a1353",
+    "layout": "table"
+   }
+  },
+  "2024-08-06": {
+   "eventId": 3085,
+   "special": false,
+   "minutes": {
+    "fileId": 5459,
+    "label": "Minutes",
+    "name": "2024-08-06 Town Board - Full Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=5459,plainText=false)",
+    "pages": 351,
+    "bytes": 46493484,
+    "sha256": "55b5c24d6e6006a1cbabe05bdd731716345ca120d782263f11c78a0855a8a2d3",
+    "layout": "table"
+   }
+  },
+  "2024-08-20": {
+   "eventId": 3201,
+   "special": false,
+   "minutes": {
+    "fileId": 5646,
+    "label": "Minutes",
+    "name": "2024-08-20 Town Board - Full Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=5646,plainText=false)",
+    "pages": 296,
+    "bytes": 52042827,
+    "sha256": "37d473ac9086a45dd820426e101a4678c3e9085c937ce500633d3eb56370e387",
+    "layout": "table"
+   }
+  },
+  "2024-08-21": {
+   "eventId": 3214,
+   "special": true,
+   "minutes": {
+    "fileId": 5670,
+    "label": "Minutes",
+    "name": "2024-08-21 Town Board - Full Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=5670,plainText=false)",
+    "pages": 17,
+    "bytes": 882756,
+    "sha256": "98c235a8da86f34482e817509b85259de95f9a77420e2733f4174d81f0ac0869",
+    "layout": "table"
+   }
+  },
+  "2024-09-04": {
+   "eventId": 3301,
+   "special": false,
+   "minutes": {
+    "fileId": 5788,
+    "label": "Minutes",
+    "name": "2024-09-04 Town Board - Full Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=5788,plainText=false)",
+    "pages": 560,
+    "bytes": 123014847,
+    "sha256": "289643f99ff48076140a484bbb4cfb8cdd81cf4e8590997559643b0afbf45135",
+    "layout": "table"
+   }
+  },
+  "2024-09-17": {
+   "eventId": 3424,
+   "special": false,
+   "minutes": {
+    "fileId": 5985,
+    "label": "Minutes",
+    "name": "2024-09-17 Town Board - Full Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=5985,plainText=false)",
+    "pages": 212,
+    "bytes": 36762752,
+    "sha256": "741a3334933be88a12f73c300218789e39a2062976ffd7a5009605f9a0e8f221",
+    "layout": "table"
+   }
+  },
+  "2024-09-26": {
+   "eventId": 3498,
+   "special": true,
+   "minutes": {
+    "fileId": 6101,
+    "label": "Minutes",
+    "name": "2024-09-26 Town Board - Full Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=6101,plainText=false)",
+    "pages": 2,
+    "bytes": 256391,
+    "sha256": "b8f4639eae1026d22a839b59a39f0b52cd63b4dcbfd93d968c2f87bb7f11ef5a",
+    "layout": "table"
+   }
+  },
+  "2024-10-01": {
+   "eventId": 3534,
+   "special": false,
+   "minutes": {
+    "fileId": 6154,
+    "label": "Minutes",
+    "name": "2024-10-01 Town Board - Full Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=6154,plainText=false)",
+    "pages": 211,
+    "bytes": 23764648,
+    "sha256": "9d0103b153294108761c0d3a566bc50fe00fc343b55481dd70692afbe97c1c44",
+    "layout": "table"
+   }
+  },
+  "2024-10-16": {
+   "eventId": 3677,
+   "special": false,
+   "minutes": {
+    "fileId": 6382,
+    "label": "Minutes",
+    "name": "2024-10-16 Town Board - Full Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=6382,plainText=false)",
+    "pages": 151,
+    "bytes": 18722009,
+    "sha256": "6ab96ec02a6d88ab8ae635dbaba41b763b523fd40e0cf60b6f0bd91cb16772f4",
+    "layout": "table"
+   }
+  },
+  "2024-11-07": {
+   "eventId": 3867,
+   "special": false,
+   "minutes": {
+    "fileId": 6684,
+    "label": "Minutes",
+    "name": "2024-11-07 Town Board - Full Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=6684,plainText=false)",
+    "pages": 259,
+    "bytes": 32450977,
+    "sha256": "4b2062755c244f1b83dece46a62ac74671259f9e03bc058af84dab28f0b6d207",
+    "layout": "table"
+   }
+  },
+  "2024-11-19": {
+   "eventId": 4017,
+   "special": false,
+   "minutes": {
+    "fileId": 6878,
+    "label": "Minutes",
+    "name": "2024-11-19 Town Board - Full Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=6878,plainText=false)",
+    "pages": 265,
+    "bytes": 41150232,
+    "sha256": "3f348c215214592d9e568db8faf47a303dc96b77ea506fa7dac65f2e5929d9dd",
+    "layout": "table"
+   }
+  },
+  "2024-12-03": {
+   "eventId": 4117,
+   "special": false,
+   "minutes": {
+    "fileId": 7024,
+    "label": "Minutes",
+    "name": "2024-12-03 Town Board - Full Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=7024,plainText=false)",
+    "pages": 224,
+    "bytes": 28711055,
+    "sha256": "5696bdd6ec080af6588a670b19f10771a5be0d88cd13ed05aee9a88a05044a02",
+    "layout": "table"
+   }
+  },
+  "2024-12-17": {
+   "eventId": 4229,
+   "special": false,
+   "minutes": {
+    "fileId": 7204,
+    "label": "Minutes",
+    "name": "2024-12-17 Town Board - Full Minutes",
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=7204,plainText=false)",
+    "pages": 328,
+    "bytes": 36294153,
+    "sha256": "16b8d458cdd862c8ac6dc543b284129a7eecc424f5e1d40ab52cc29328bb77c5",
+    "layout": "table"
+   }
+  }
+ }
+}

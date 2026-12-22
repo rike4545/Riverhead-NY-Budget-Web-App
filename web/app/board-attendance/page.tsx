@@ -1,13 +1,16 @@
+import AttendanceMember, { Strip } from '../../components/AttendanceMember'
 import PageShell from '../../components/PageShell'
 import PlainCallout from '../../components/PlainCallout'
 import {
-  ATTENDANCE as d, DEPUTY_2026, MINUTES_SAY, POL30, RULE_QUOTES, SOURCES, nameOf,
-  type Absence, type Member,
+  ATTENDANCE as d, DEPUTY_2026, MEMBERS, MINUTES_SAY, POL30, RULE_QUOTES, SOURCES, YEARS, minutesUrl, nameOf, recordNow, recordsOf,
+  type Absence, type NotCounted,
 } from '../../lib/board-attendance'
+import { EVEN_YEAR, TERM_SOURCES, count, inOffice, longDate } from '../../lib/office-terms'
 
-// How often each Town Board member missed votes and meetings, and what an
-// absence changes. The figures come from etl/build_board_attendance.py, which
-// reads the site's voting record on every meeting sync; see lib/board-attendance.ts.
+// How often each Town Board member missed meetings and votes, by term and by
+// year since 2015, and what an absence changes. The figures come from
+// etl/build_board_attendance.py, which reads the minutes on every meeting sync;
+// see lib/board-attendance.ts.
 
 const base = process.env.NEXT_PUBLIC_BASE_PATH || ''
 const card = { background: 'var(--rbl-surface)', border: '1px solid var(--rbl-border-subtle)', borderRadius: 16, padding: 20, marginBottom: 16 } as const
@@ -18,94 +21,89 @@ const link = { color: 'var(--rbl-link)', fontWeight: 600 } as const
 const quote = { color: 'var(--rbl-text-muted)', fontSize: 14, lineHeight: 1.5, margin: '6px 0 0' } as const
 const num = (n: number) => n.toLocaleString('en-US')
 const pct = (part: number, whole: number) => (whole ? `${((part / whole) * 100).toFixed(1)}%` : '0%')
-const longDate = (iso: string) => new Date(`${iso}T12:00:00`).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })
 const plural = (n: number, one: string, many = `${one}s`) => `${num(n)} ${n === 1 ? one : many}`
-const meetingLink = (date: string, number?: string) => `${base}/meetings/?meeting=${date}${number ? `&q=${encodeURIComponent(number)}` : ''}`
-const yearsOf = (m: Member) => { const ys = Object.keys(m.byYear).sort(); return ys.length > 1 ? `${ys[0]}–${ys[ys.length - 1]}` : ys[0] }
 const list = (items: string[]) => new Intl.ListFormat('en', { style: 'long', type: 'conjunction' }).format(items)
-// A roll call that disagrees with the votes is reported in the data's notes.
-const rollCallsAgree = !d.notes.some((n) => /listed (absent|present)/.test(n))
+
+/** The site's own page for a meeting it holds, or the Town's minutes for an older one. */
+const meetingLink = (m: { date: string; file?: number }, number?: string) =>
+  m.file ? minutesUrl(m.file) : `${base}/meetings/?meeting=${m.date}${number ? `&q=${encodeURIComponent(number)}` : ''}`
+
+const board = inOffice().filter((t) => t.office === 'supervisor' || t.office === 'council')
+const current = board.map((t) => t.last).filter((last) => MEMBERS.includes(last))
+const earlier = MEMBERS.filter((last) => !current.includes(last))
+const now = current.map(recordNow).filter((r) => r !== undefined)
+const someMissed = now.filter((r) => r.missed > 0)
+const noneMissed = now.filter((r) => r.missed === 0)
+const newTerms = current.filter((last) => !recordNow(last))
+const latestYear = YEARS.at(-1)!
+const imp = d.implications
+const notCounted = YEARS.flatMap((y) => d.years[y].notCounted)
+const because = (why: NotCounted['why']) => notCounted.filter((n) => n.why === why).map((n) => longDate(n.date))
+// The highest share of a term's meetings anyone has missed, as "one in N".
+const oneIn = Math.floor(1 / Math.max(...d.terms.map((t) => t.missed / t.meetings)))
 
 export const metadata = {
-  title: 'Board attendance: who missed meetings and votes',
-  description: 'How many Town Board meetings and votes each Riverhead Board member has missed since January 2025, from the minutes, and what an absence changes.',
+  title: 'Board attendance: who missed meetings, by term and year',
+  description: 'How many meetings each Riverhead Town Board member has missed in each term and each year since 2015, from the Town’s minutes, and what an absence changes.',
 }
 
 export default function BoardAttendancePage() {
-  const latestYear = Object.keys(d.years).sort().at(-1) ?? ''
-  const current = d.years[latestYear]?.members ?? []
-  const members = [...d.members].sort((a, b) => {
-    const ia = current.indexOf(a.last), ib = current.indexOf(b.last)
-    return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib)
-  })
-  const perfect = members.filter((m) => m.votesMissed === 0)
-  const wholeMeetings = members.reduce((s, m) => s + m.missed, 0)
-  const partMeetings = members.reduce((s, m) => s + m.partly, 0)
-  const imp = d.implications
-  const absences = [...d.absences].reverse()
-
   return (
     <PageShell contents
       title="Board attendance"
-      subtitle="How many Town Board meetings and votes each member has missed since January 2025, from the minutes, and what an absence changes."
+      subtitle="How many meetings each Town Board member has missed, by term and by year, since January 2015."
     >
       <PlainCallout
         tips={[
-          { label: 'Missed a meeting', text: 'recorded absent, or not listed, on every vote taken at it.' },
-          { label: 'Missed part of one', text: 'voted on some resolutions and not others. The minutes don’t say whether the member arrived late, left early or stepped out.' },
-          { label: 'Why', text: 'the minutes record who voted, almost never why someone didn’t. Illness, family and Town business can all keep a member away.' },
+          { label: 'A meeting', text: 'any regular or special Town Board meeting whose minutes show who attended. Work sessions take no votes and aren’t counted.' },
+          { label: 'Missed', text: 'listed as absent, left off the list of those present, or missing from every vote.' },
+          { label: 'Why', text: 'the minutes almost never say. Illness, family and Town business can all keep a member away.' },
         ]}
       >
-        From {longDate(d.from)} to {longDate(d.to)} the Board voted on <strong>{num(d.resolutions)}</strong> resolutions at {d.meetings} meetings.{' '}
-        {perfect.length > 0 && <>{list(perfect.map((m) => m.name))} voted on every one. </>}
-        Members missed a whole meeting {plural(wholeMeetings, 'time')} and part of one {plural(partMeetings, 'time')}.{' '}
-        {imp.couldHaveChanged.length === 0
-          ? <>No absence changed a result: no resolution failed for want of a vote a missing member could have cast.</>
-          : <>{plural(imp.couldHaveChanged.length, 'resolution')} failed with fewer than three yes votes while members were away; they are listed below.</>}
+        In their current terms, through {longDate(d.to)}, {[
+          ...(someMissed.length ? [list(someMissed.map((r, i) => `${r.name} ${i ? '' : 'has missed '}${count(r.missed)} of ${r.meetings}${i ? '' : ' meetings'}`))] : []),
+          ...(noneMissed.length ? [`${list(noneMissed.map((r) => r.name))} ${noneMissed.length === 1 ? 'has' : 'have'} missed none`] : []),
+        ].join('. ')}.{' '}
+        {newTerms.length > 0 && <>{list(newTerms.map(nameOf))} began a new term this year, and none of its meetings has minutes yet. </>}
+        Since 2015 no member has missed more than about one in {count(oneIn)} of the meetings in a term.
       </PlainCallout>
 
-      <section id="members" aria-labelledby="members-heading" style={card}>
-        <h2 id="members-heading" style={h2}>Each member</h2>
-        <p style={prose}>Meetings with a vote record while the member served. A member missed a vote when the minutes list them absent for it or leave them off it.</p>
-        <div style={{ overflowX: 'auto' }}>
-          <table className="rbl-stack" style={{ width: '100%', borderCollapse: 'collapse', fontSize: 15 }}>
-            <thead>
-              <tr style={{ borderBottom: '1px solid var(--rbl-border)' }}>
-                {['Member', 'Served', 'Meetings', 'Missed', 'Missed part', 'Votes missed'].map((h, i) => (
-                  <th key={h} scope="col" style={{ padding: '8px 10px', textAlign: i > 1 ? 'right' : 'left', fontSize: 13, color: 'var(--rbl-text-muted)', fontWeight: 600 }}>{h}</th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {members.map((m) => (
-                <tr key={m.last} data-member={m.last} style={{ borderBottom: '1px solid var(--rbl-border-subtle)' }}>
-                  <th scope="row" style={{ padding: '8px 10px', textAlign: 'left', fontWeight: 600 }}>
-                    {m.name}
-                    <span style={{ display: 'block', fontSize: 13, fontWeight: 400, color: 'var(--rbl-text-muted)' }}>{m.title}</span>
-                  </th>
-                  <td data-label="Served" style={{ padding: '8px 10px' }}>{yearsOf(m)}</td>
-                  <td data-label="Meetings" style={{ padding: '8px 10px', textAlign: 'right' }}>{m.meetings}</td>
-                  <td data-label="Missed" style={{ padding: '8px 10px', textAlign: 'right' }}>{m.missed}</td>
-                  <td data-label="Missed part" style={{ padding: '8px 10px', textAlign: 'right' }}>{m.partly}</td>
-                  <td data-label="Votes missed" style={{ padding: '8px 10px', textAlign: 'right' }}>{num(m.votesMissed)} of {num(m.votes)} ({pct(m.votesMissed, m.votes)})</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+      <section id="now" aria-labelledby="now-heading" style={{ marginBottom: 20 }}>
+        <h2 id="now-heading" style={h2}>In office now</h2>
+        <Key />
+        {current.map((last) => <AttendanceMember key={last} last={last} />)}
+        {d.unlisted.length > 0 && (
+          <p style={prose}>{list(Array.from(new Set(d.unlisted.map((u) => u.last))))} voted at a recent meeting and isn&apos;t shown yet, because this site hasn&apos;t confirmed the dates of the term.</p>
+        )}
+        <p style={{ ...prose, fontSize: 15 }}>
+          {EVEN_YEAR.what} Every elected Town official&apos;s term, with its source, is on <a href={`${base}/town-history/#now`} style={link}>Elected officials and their terms</a>.
+        </p>
+      </section>
+
+      <section id="years" aria-labelledby="years-heading" style={card}>
+        <h2 id="years-heading" style={h2}>Year by year</h2>
+        <p style={prose}>Meetings each member missed. A blank means they weren&apos;t on the Board that year.</p>
+        <YearTable />
+      </section>
+
+      <section id="earlier" aria-labelledby="earlier-heading" style={{ marginBottom: 20 }}>
+        <h2 id="earlier-heading" style={h2}>Earlier members, since 2015</h2>
+        <p style={prose}>Open a name for each term and year. The years are how long each person served. The meetings are the ones counted here, which start in January 2015.</p>
+        {earlier.map((last) => <AttendanceMember key={last} last={last} folded />)}
       </section>
 
       <section id="absences" aria-labelledby="absences-heading" style={card}>
         <h2 id="absences-heading" style={h2}>Every absence</h2>
-        <p style={prose}>Newest first. Each date opens that meeting&apos;s votes.</p>
-        <ol style={{ listStyle: 'none', padding: 0, margin: 0 }}>
-          {absences.map((a) => <AbsenceRow key={a.date} a={a} />)}
-        </ol>
-        {d.withoutVotes.length > 0 && (
-          <p style={{ ...prose, marginTop: 12, fontSize: 15 }}>
-            Not counted: {d.withoutVotes.map((w) => `the ${w.type.toLowerCase()} of ${longDate(w.date)}`).join(', ')}, whose minutes don&apos;t record how each member voted.
-          </p>
-        )}
+        <p style={prose}>Each date opens that meeting&apos;s record: this site&apos;s page from 2025, the Town&apos;s own minutes before that.</p>
+        {[...YEARS].reverse().map((y) => {
+          const away = d.absences.filter((a) => a.date.startsWith(y)).reverse()
+          return (
+            <details key={y} className="rbl-att-absences" open={y === latestYear}>
+              <summary><strong>{y}</strong> <span>{away.length === 0 ? 'nobody missed any of a meeting' : `someone missed all or part of ${away.length} of ${d.years[y].meetings.length} meetings`}</span></summary>
+              <ol>{away.map((a, i) => <AbsenceRow key={`${a.date}-${i}`} a={a} />)}</ol>
+            </details>
+          )
+        })}
       </section>
 
       <section id="implications" aria-labelledby="implications-heading" style={card}>
@@ -119,31 +117,35 @@ export default function BoardAttendancePage() {
               missing member&apos;s vote works like a no: it can&apos;t help a resolution reach three.
             </p>
             <p style={{ ...prose, fontSize: 15.5 }}>
-              {num(imp.withEmptySeat)} of the {num(imp.resolutions)} resolutions ({pct(imp.withEmptySeat, imp.resolutions)}) were decided with a seat
-              empty{imp.threeVoting === 0 ? ', and none with only three members voting' : `, ${plural(imp.threeVoting, 'resolution')} with only three members voting`}.
-              {imp.bareMinimum.length > 0 && <> {plural(imp.bareMinimum.length, 'resolution')} passed with exactly three yes votes while a member was away:{' '}
-                {imp.bareMinimum.map((b, i) => <span key={`${b.date}-${b.number}`}>{i ? ', ' : ''}<a href={meetingLink(b.date, b.number)} style={link}>{b.number}</a></span>)}.
-                The absent member&apos;s vote couldn&apos;t have changed those: three yes votes carry a resolution whatever the other two do.</>}
+              Since September 2018, when the minutes began to record each member&apos;s vote, {num(imp.withEmptySeat)} of {num(imp.resolutions)} votes
+              ({pct(imp.withEmptySeat, imp.resolutions)}) were taken with a seat empty, {num(imp.threeVoting)} of them with only three members
+              voting. {num(imp.bareMinimum.length)} resolutions passed with exactly three yes votes while a member was away. That member&apos;s
+              vote couldn&apos;t have changed those: three yes votes carry a resolution whatever the other two do.
             </p>
             <p style={quote}>Source: <a href={SOURCES.town63.url} style={link}>{SOURCES.town63.label}</a>.</p>
           </div>
           <div>
-            <h3 style={h3}>No result turned on an absence</h3>
+            <h3 style={h3}>{imp.couldHaveChanged.length === 0 ? 'No result turned on an absence' : imp.couldHaveChanged.length === 1 ? 'One result may have turned on an absence' : `${num(imp.couldHaveChanged.length)} results may have turned on an absence`}</h3>
             <p style={{ ...prose, fontSize: 15.5 }}>
-              {imp.failed.length === 0 ? 'No resolution failed in these years.' : <>
-                {plural(imp.failed.length, 'resolution')} failed in these years:{' '}
-                {imp.failed.map((f, i) => <span key={`${f.date}-${f.number}`}>{i ? '; ' : ''}<a href={meetingLink(f.date, f.number)} style={link}>{f.number}</a> on {longDate(f.date)}, with {f.ayes === 0 ? 'no' : f.ayes} yes {f.ayes === 1 ? 'vote' : 'votes'}{f.missing.length ? ` and ${list(f.missing.map(nameOf))} away` : ' and every member voting'}</span>)}.
-              </>}{' '}
+              {plural(imp.failed.length, 'resolution')} failed in the same years.{' '}
               {imp.couldHaveChanged.length === 0
                 ? 'None failed for want of a vote a missing member could have cast.'
-                : `${plural(imp.couldHaveChanged.length, 'resolution')} failed with fewer than three yes votes while enough members were away to have passed it.`}
+                : <>
+                    {imp.couldHaveChanged.length === 1 ? 'One' : count(imp.couldHaveChanged.length)} fell short with enough members away to have passed it:{' '}
+                    {imp.couldHaveChanged.map((c, i) => (
+                      <span key={`${c.date}-${c.number}`}>
+                        {i ? '; ' : ''}<a href={meetingLink(c, c.number)} style={link}>{c.number}</a>
+                        {c.number === '2019-799' ? ', a law on housing standards,' : ''} on {longDate(c.date)}, with {count(c.ayes)} yes {c.ayes === 1 ? 'vote' : 'votes'} and {list(c.missing.map(nameOf))} away
+                      </span>
+                    ))}. It would have needed yes votes from {imp.couldHaveChanged[0].missing.length === 2 ? 'both' : 'enough'} of them.
+                  </>}
             </p>
           </div>
           <div>
             <h3 style={h3}>The Deputy Supervisor chairs</h3>
             <p style={{ ...prose, fontSize: 15.5 }}>
-              The Supervisor chairs the meetings. The Board&apos;s rules say that {RULE_QUOTES.presiding.replace('in his/her absence', 'in the Supervisor’s absence')} (Rule V).{' '}
-              {d.supervisorAbsent.length > 0 && <>The Supervisor missed {d.supervisorAbsent.length === 1 ? 'the meeting' : 'the meetings'} of {list(d.supervisorAbsent.map(longDate))}. </>}
+              The Supervisor chairs the meetings, and has been away from {num(d.supervisorAbsent.length)} of the {num(d.meetings)} counted since 2015. The
+              Board&apos;s rules say that {RULE_QUOTES.presiding.replace('in his/her absence', 'in the Supervisor’s absence')} (Rule V).{' '}
               On {longDate('2026-12-15')} the minutes say the meeting &ldquo;was called to order by Deputy Supervisor Higgins&rdquo;; the Board
               acknowledged that appointment on {longDate(DEPUTY_2026.date)} (Resolution {DEPUTY_2026.resolution}).
             </p>
@@ -171,7 +173,7 @@ export default function BoardAttendancePage() {
             <h3 style={h3}>Attending by video</h3>
             <p style={{ ...prose, fontSize: 15.5 }}>
               Town law lets a member take part by video in some circumstances; see <a href={`${base}/open-meetings/`} style={link}>the Open Meetings
-              Law in Riverhead</a> for when, and what it counts for. A member listed as voting is counted as present here, however they took part.
+              Law in Riverhead</a> for when, and what it counts for. A member who took part by video is counted as present here.
             </p>
             <p style={quote}><a href={SOURCES.videoLaw.url} style={link}>{SOURCES.videoLaw.label}</a></p>
           </div>
@@ -182,50 +184,108 @@ export default function BoardAttendancePage() {
         <h2 id="method-heading" style={h2}>How this is counted</h2>
         <ul style={{ ...prose, paddingLeft: 20 }}>
           <li>
-            The site&apos;s voting record, read from the Town&apos;s minutes on CivicClerk; see <a href={`${base}/meetings/`} style={link}>Town Board
-            meetings</a>. It holds every regular and special meeting from {longDate(d.from)}. Work sessions take no votes, so they aren&apos;t counted.
+            <strong>Which meetings.</strong> The Town&apos;s portal lists {num(d.meetings + notCounted.length)} Town Board meetings from January 2015
+            to {longDate(d.to)}, and {num(d.meetings)} are counted. {count(because('no minutes').length).replace(/^./, (c) => c.toUpperCase())} have no minutes
+            posted: {list(because('no minutes'))}. For {list(because('agenda only'))} the file posted as minutes is the agenda. The minutes
+            of {list(because('attendance not recorded'))} don&apos;t say who attended.
           </li>
           <li>
-            Minutes until mid-2025 print an attendance table{rollCallsAgree ? '; where they do, it matches the votes' : ''}. Later minutes list
-            only who voted yes and who voted no, so a member left off every vote is counted as missing it.
+            <strong>Who attended.</strong> Until August 2018 the minutes are transcripts that open with a list of who was present, so a member
+            left off it is counted as away. From September 2018 to mid-2025 they print an attendance table. Since then they give only each vote,
+            so a member missing from every vote is counted as away.
           </li>
           <li>
-            An abstention or recusal counts as present: the member was there and chose not to vote.
+            <strong>Votes.</strong> Counted from September 2018, when the minutes began to record how each member voted. An abstention or
+            recusal isn&apos;t a missed vote: the member was there and chose not to take sides.
           </li>
           <li>
-            Building this page turned up six places where the site had misread the minutes, and the voting record is now corrected: a 4–1 vote on
-            September 29, 2025 that had been left out; Councilman Kern&apos;s votes on December 30, 2025; Supervisor Halpin&apos;s abstention on
-            2026-257 in March 2026; his vote against 2026-553 on June 2, 2026, which had been read as an abstention; his absence from three
-            votes on December 15, 2026; and Councilman Beyrodt&apos;s votes at the 2022 and 2023 organizational meetings.
+            <strong>Late or by video.</strong> The tables mark a member late {plural(d.elsewhere.filter((e) => e.status === 'Late').length, 'time')} and
+            remote {plural(d.elsewhere.filter((e) => e.status === 'Remote').length, 'time')}. Both count as present.
+          </li>
+          <li>
+            <strong>Where the minutes disagree.</strong> At {count(d.conflicts.length)} meetings the table lists a member as absent and a vote
+            names them anyway: {d.conflicts.map((c, i) => (
+              <span key={`${c.date}-${c.last}`}>{i ? '; ' : ''}{nameOf(c.last)} on <a href={minutesUrl(c.file!)} style={link}>{longDate(c.date)}</a> ({list(c.numbers)})</span>
+            ))}. They are counted as away from the meeting, and the votes are left as the minutes have them.
+          </li>
+          <li>
+            <strong>Terms.</strong> From election results, the Town&apos;s resolutions and local reporting; each is sourced
+            on <a href={`${base}/town-history/#now`} style={link}>Elected officials and their terms</a>. A term that began before 2015 is counted from
+            January 2015, and one still running is counted so far.
           </li>
           <li>Rebuilt by <code>etl/build_board_attendance.py</code> each time the meeting records are.</li>
         </ul>
         <p style={{ ...prose, fontSize: 15 }}>
           Sources: <a href={SOURCES.portal.url} style={link}>{SOURCES.portal.label}</a>; <a href={SOURCES.rules2025.url} style={link}>{SOURCES.rules2025.label}</a>;{' '}
-          <a href={SOURCES.town63.url} style={link}>{SOURCES.town63.label}</a>; <a href={SOURCES.pol30.url} style={link}>{SOURCES.pol30.label}</a>.
+          <a href={SOURCES.town63.url} style={link}>{SOURCES.town63.label}</a>; <a href={SOURCES.pol30.url} style={link}>{SOURCES.pol30.label}</a>;{' '}
+          <a href={TERM_SOURCES[EVEN_YEAR.source].url} style={link}>{TERM_SOURCES[EVEN_YEAR.source].label}</a>.
         </p>
       </section>
     </PageShell>
   )
 }
 
+function Key() {
+  return (
+    <p className="rbl-att-key">
+      Each bar is one meeting:
+      <span><Strip marks="p" /> there</span>
+      <span><Strip marks="m" /> missed part</span>
+      <span><Strip marks="a" /> missed it</span>
+    </p>
+  )
+}
+
+/** Meetings missed by each member in each year: one row a member, one column a year. */
+function YearTable() {
+  const row = (last: string) => {
+    const records = recordsOf(last)
+    return (
+      <tr key={last}>
+        <th scope="row"><span className="rbl-wide">{nameOf(last).slice(0, nameOf(last).indexOf(last))}</span>{last}</th>
+        {YEARS.map((y) => {
+          const held = records.filter((r) => r.byYear[y]).map((r) => r.byYear[y])
+          if (held.length === 0) return <td key={y} />
+          const missed = held.reduce((n, h) => n + h.missed, 0)
+          return <td key={y} data-missed={missed >= 3 ? 'more' : missed ? 'some' : 'none'}>{missed}</td>
+        })}
+      </tr>
+    )
+  }
+  return (
+    <div style={{ overflowX: 'auto' }}>
+      <table className="rbl-years">
+        <thead>
+          <tr>
+            <th scope="col">Member</th>
+            {YEARS.map((y) => <th key={y} scope="col"><span className="rbl-wide">20</span>{y.slice(2)}</th>)}
+          </tr>
+        </thead>
+        <tbody>
+          <tr className="rbl-years-held"><th scope="row">Meetings held</th>{YEARS.map((y) => <td key={y}>{d.years[y].meetings.length}</td>)}</tr>
+          <tr className="rbl-years-group"><th scope="colgroup" colSpan={YEARS.length + 1}>In office now</th></tr>
+          {current.map(row)}
+          <tr className="rbl-years-group"><th scope="colgroup" colSpan={YEARS.length + 1}>Earlier members</th></tr>
+          {earlier.map(row)}
+        </tbody>
+      </table>
+    </div>
+  )
+}
+
 function AbsenceRow({ a }: { a: Absence }) {
   const said = MINUTES_SAY[a.date]
   return (
-    <li data-absence={a.date} style={{ padding: '12px 0', borderTop: '1px solid var(--rbl-border-subtle)' }}>
-      <div style={{ fontSize: 16, color: 'var(--rbl-text-body)', lineHeight: 1.5 }}>
-        <a href={meetingLink(a.date)} style={link}>{longDate(a.date)}</a>
-        <span style={{ color: 'var(--rbl-text-muted)' }}> · {a.type === 'Special Meeting' ? 'special meeting' : 'regular meeting'}, {a.resolutions} {a.resolutions === 1 ? 'vote' : 'votes'}</span>
-      </div>
-      <ul style={{ margin: '4px 0 0', paddingLeft: 20, color: 'var(--rbl-text-body)', fontSize: 15.5, lineHeight: 1.55 }}>
-        {a.missedAll.map((last) => <li key={last}>{nameOf(last)} missed {a.resolutions === 1 ? 'the only vote' : a.resolutions === 2 ? 'both votes' : `all ${a.resolutions} votes`}</li>)}
-        {a.missedSome.map((s) => (
-          <li key={s.last}>
-            {nameOf(s.last)} missed {s.missed} of {a.resolutions}
-            {s.numbers && <>: {s.numbers.map((n, i) => <span key={n}>{i ? ', ' : ''}<a href={meetingLink(a.date, n)} style={link}>{n}</a></span>)}</>}
-          </li>
-        ))}
-      </ul>
+    <li data-absence={a.date}>
+      <a href={meetingLink(a)} style={link}>{longDate(a.date)}</a>
+      <span className="rbl-att-kind">{a.type === 'Special Meeting' ? 'special meeting' : 'regular meeting'}{a.votes !== null && `, ${plural(a.votes, 'vote')}`}</span>
+      {a.missedAll.length > 0 && <p>{list(a.missedAll.map(nameOf))} away</p>}
+      {a.missedSome.map((s) => (
+        <p key={s.last}>
+          {nameOf(s.last)} missed {s.missed === a.votes ? `all ${num(s.missed)} votes, though listed as present at the start` : `${s.missed} of ${a.votes} votes`}
+          {s.numbers && <>: {s.numbers.map((n, i) => <span key={n}>{i ? ', ' : ''}<a href={meetingLink(a, n)} style={link}>{n}</a></span>)}</>}
+        </p>
+      ))}
       {said && <p style={quote}>The minutes, {said.note}: &ldquo;{said.quote}&rdquo;</p>}
     </li>
   )

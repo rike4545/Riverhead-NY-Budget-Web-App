@@ -11,6 +11,7 @@ Keep it under ~40 lines. Update it at the end of every working session. This rep
 - 2027 budget adoption reflected (PR #224).
 - Site prose edited for machine-writing tells (humanizer skill).
 - Canonical links are written at build time by `web/scripts/add-canonical.mjs`, not in per-page metadata, which would give every page the homepage address.
+- Elected officials' terms live in `web/public/data/office-terms.json`; attendance, history, pensions and election pages read them. Older minutes for attendance (2015 to 2024) are kept, cut down, in `etl/data/past-minutes`.
 - The menu lives in `web/lib/site-menu.ts`. A page's topic, colour and last list all come from it.
 - Pressed color-swatch text uses `--rbl-on-fill` (white in light mode, navy in dark) so it meets contrast in both themes.
 

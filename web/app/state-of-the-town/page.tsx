@@ -214,7 +214,7 @@ export default function StateOfTheTownPage() {
             and the <a href={`${base}/board-votes/`} style={link}>Board’s votes</a>.</li>
         </ul>
         <p style={muted}>
-          See also <a href={`${base}/town-history/`} style={link}>Supervisors and Council history</a> and{' '}
+          See also <a href={`${base}/town-history/`} style={link}>Elected officials and their terms</a> and{' '}
           <a href={`${base}/officials/`} style={link}>Elected officials and pensions</a>.
         </p>
       </section>

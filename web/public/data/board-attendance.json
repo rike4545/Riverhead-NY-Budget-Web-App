@@ -1,197 +1,3806 @@
 {
- "from": "2025-01-07",
+ "since": "2015-01-01",
+ "from": "2015-01-06",
  "to": "2026-12-15",
- "meetings": 51,
- "resolutions": 2160,
+ "meetings": 336,
  "years": {
-  "2025": {
-   "members": [
+  "2015": {
+   "meetings": [
+    {
+     "date": "2015-01-06",
+     "type": "Regular Meeting",
+     "votes": null,
+     "file": 2694
+    },
+    {
+     "date": "2015-01-21",
+     "type": "Regular Meeting",
+     "votes": null,
+     "file": 2893
+    },
+    {
+     "date": "2015-02-03",
+     "type": "Regular Meeting",
+     "votes": null,
+     "file": 3010
+    },
+    {
+     "date": "2015-02-18",
+     "type": "Regular Meeting",
+     "votes": null,
+     "file": 3200
+    },
+    {
+     "date": "2015-03-03",
+     "type": "Regular Meeting",
+     "votes": null,
+     "file": 3384
+    },
+    {
+     "date": "2015-03-18",
+     "type": "Regular Meeting",
+     "votes": null,
+     "file": 11727
+    },
+    {
+     "date": "2015-04-07",
+     "type": "Regular Meeting",
+     "votes": null,
+     "file": 3886
+    },
+    {
+     "date": "2015-04-21",
+     "type": "Regular Meeting",
+     "votes": null,
+     "file": 4089
+    },
+    {
+     "date": "2015-05-05",
+     "type": "Regular Meeting",
+     "votes": null,
+     "file": 4244
+    },
+    {
+     "date": "2015-05-20",
+     "type": "Regular Meeting",
+     "votes": null,
+     "file": 4448
+    },
+    {
+     "date": "2015-06-02",
+     "type": "Regular Meeting",
+     "votes": null,
+     "file": 4569
+    },
+    {
+     "date": "2015-06-16",
+     "type": "Regular Meeting",
+     "votes": null,
+     "file": 4777
+    },
+    {
+     "date": "2015-07-07",
+     "type": "Regular Meeting",
+     "votes": null,
+     "file": 5100
+    },
+    {
+     "date": "2015-07-21",
+     "type": "Regular Meeting",
+     "votes": null,
+     "file": 5289
+    },
+    {
+     "date": "2015-08-04",
+     "type": "Regular Meeting",
+     "votes": null,
+     "file": 5415
+    },
+    {
+     "date": "2015-08-18",
+     "type": "Regular Meeting",
+     "votes": null,
+     "file": 5600
+    },
+    {
+     "date": "2015-09-01",
+     "type": "Regular Meeting",
+     "votes": null,
+     "file": 5730
+    },
+    {
+     "date": "2015-09-16",
+     "type": "Regular Meeting",
+     "votes": null,
+     "file": 5956
+    },
+    {
+     "date": "2015-10-01",
+     "type": "Special Meeting",
+     "votes": null,
+     "file": 8186
+    },
+    {
+     "date": "2015-10-06",
+     "type": "Regular Meeting",
+     "votes": null,
+     "file": 6279
+    },
+    {
+     "date": "2015-10-20",
+     "type": "Regular Meeting",
+     "votes": null,
+     "file": 6472
+    },
+    {
+     "date": "2015-11-04",
+     "type": "Regular Meeting",
+     "votes": null,
+     "file": 6608
+    },
+    {
+     "date": "2015-11-17",
+     "type": "Regular Meeting",
+     "votes": null,
+     "file": 6827
+    },
+    {
+     "date": "2015-12-01",
+     "type": "Regular Meeting",
+     "votes": null,
+     "file": 6976
+    },
+    {
+     "date": "2015-12-15",
+     "type": "Regular Meeting",
+     "votes": null,
+     "file": 7155
+    }
+   ],
+   "notCounted": [
+    {
+     "date": "2015-02-26",
+     "type": "Special Meeting",
+     "why": "no minutes"
+    },
+    {
+     "date": "2015-12-31",
+     "type": "Regular Meeting",
+     "why": "agenda only",
+     "file": 7393
+    }
+   ],
+   "board": [
+    "Walter",
+    "Giglio",
+    "Wooten",
+    "Dunleavy",
+    "Gabrielsen"
+   ]
+  },
+  "2016": {
+   "meetings": [
+    {
+     "date": "2016-01-05",
+     "type": "Regular Meeting",
+     "votes": null,
+     "file": 2666
+    },
+    {
+     "date": "2016-01-14",
+     "type": "Special Meeting",
+     "votes": null,
+     "file": 7515
+    },
+    {
+     "date": "2016-01-20",
+     "type": "Regular Meeting",
+     "votes": null,
+     "file": 2872
+    },
+    {
+     "date": "2016-02-02",
+     "type": "Regular Meeting",
+     "votes": null,
+     "file": 2988
+    },
+    {
+     "date": "2016-02-17",
+     "type": "Regular Meeting",
+     "votes": null,
+     "file": 3175
+    },
+    {
+     "date": "2016-02-25",
+     "type": "Special Meeting",
+     "votes": null,
+     "file": 7595
+    },
+    {
+     "date": "2016-03-01",
+     "type": "Regular Meeting",
+     "votes": null,
+     "file": 3334
+    },
+    {
+     "date": "2016-03-03",
+     "type": "Special Meeting",
+     "votes": null,
+     "file": 7608
+    },
+    {
+     "date": "2016-03-15",
+     "type": "Regular Meeting",
+     "votes": null,
+     "file": 3525
+    },
+    {
+     "date": "2016-04-05",
+     "type": "Regular Meeting",
+     "votes": null,
+     "file": 3841
+    },
+    {
+     "date": "2016-04-19",
+     "type": "Regular Meeting",
+     "votes": null,
+     "file": 4039
+    },
+    {
+     "date": "2016-05-03",
+     "type": "Regular Meeting",
+     "votes": null,
+     "file": 4198
+    },
+    {
+     "date": "2016-05-18",
+     "type": "Regular Meeting",
+     "votes": null,
+     "file": 4408
+    },
+    {
+     "date": "2016-05-26",
+     "type": "Special Meeting",
+     "votes": null,
+     "file": 7842
+    },
+    {
+     "date": "2016-05-31",
+     "type": "Special Meeting",
+     "votes": null,
+     "file": 7854
+    },
+    {
+     "date": "2016-06-07",
+     "type": "Regular Meeting",
+     "votes": null,
+     "file": 4694
+    },
+    {
+     "date": "2016-06-21",
+     "type": "Regular Meeting",
+     "votes": null,
+     "file": 4894
+    },
+    {
+     "date": "2016-07-06",
+     "type": "Regular Meeting",
+     "votes": null,
+     "file": 5069
+    },
+    {
+     "date": "2016-07-19",
+     "type": "Regular Meeting",
+     "votes": null,
+     "file": 5246
+    },
+    {
+     "date": "2016-07-28",
+     "type": "Special Meeting",
+     "votes": null,
+     "file": 8028
+    },
+    {
+     "date": "2016-08-02",
+     "type": "Regular Meeting",
+     "votes": null,
+     "file": 5372
+    },
+    {
+     "date": "2016-08-16",
+     "type": "Regular Meeting",
+     "votes": null,
+     "file": 5558
+    },
+    {
+     "date": "2016-09-07",
+     "type": "Regular Meeting",
+     "votes": null,
+     "file": 5858
+    },
+    {
+     "date": "2016-09-20",
+     "type": "Regular Meeting",
+     "votes": null,
+     "file": 6046
+    },
+    {
+     "date": "2016-09-22",
+     "type": "Special Meeting",
+     "votes": null,
+     "file": 8155
+    },
+    {
+     "date": "2016-10-04",
+     "type": "Regular Meeting",
+     "votes": null,
+     "file": 6230
+    },
+    {
+     "date": "2016-10-18",
+     "type": "Regular Meeting",
+     "votes": null,
+     "file": 6428
+    },
+    {
+     "date": "2016-11-01",
+     "type": "Regular Meeting",
+     "votes": null,
+     "file": 6557
+    },
+    {
+     "date": "2016-11-15",
+     "type": "Regular Meeting",
+     "votes": null,
+     "file": 6776
+    },
+    {
+     "date": "2016-11-17",
+     "type": "Special Meeting",
+     "votes": null,
+     "file": 8341
+    },
+    {
+     "date": "2016-12-06",
+     "type": "Regular Meeting",
+     "votes": null,
+     "file": 7093
+    }
+   ],
+   "notCounted": [
+    {
+     "date": "2016-12-20",
+     "type": "Regular Meeting",
+     "why": "no minutes"
+    }
+   ],
+   "board": [
+    "Walter",
+    "Giglio",
+    "Hubbard",
+    "Wooten",
+    "Dunleavy"
+   ]
+  },
+  "2017": {
+   "meetings": [
+    {
+     "date": "2017-01-04",
+     "type": "Regular Meeting",
+     "votes": null,
+     "file": 2629
+    },
+    {
+     "date": "2017-01-18",
+     "type": "Regular Meeting",
+     "votes": null,
+     "file": 2826
+    },
+    {
+     "date": "2017-02-07",
+     "type": "Regular Meeting",
+     "votes": null,
+     "file": 3096
+    },
+    {
+     "date": "2017-02-22",
+     "type": "Regular Meeting",
+     "votes": null,
+     "file": 3271
+    },
+    {
+     "date": "2017-03-07",
+     "type": "Regular Meeting",
+     "votes": null,
+     "file": 3468
+    },
+    {
+     "date": "2017-03-21",
+     "type": "Regular Meeting",
+     "votes": null,
+     "file": 3662
+    },
+    {
+     "date": "2017-04-04",
+     "type": "Regular Meeting",
+     "votes": null,
+     "file": 3817
+    },
+    {
+     "date": "2017-04-18",
+     "type": "Regular Meeting",
+     "votes": null,
+     "file": 4017
+    },
+    {
+     "date": "2017-05-02",
+     "type": "Regular Meeting",
+     "votes": null,
+     "file": 4176
+    },
+    {
+     "date": "2017-05-17",
+     "type": "Regular Meeting",
+     "votes": null,
+     "file": 4379
+    },
+    {
+     "date": "2017-06-06",
+     "type": "Regular Meeting",
+     "votes": null,
+     "file": 4670
+    },
+    {
+     "date": "2017-06-20",
+     "type": "Regular Meeting",
+     "votes": null,
+     "file": 4876
+    },
+    {
+     "date": "2017-07-05",
+     "type": "Regular Meeting",
+     "votes": null,
+     "file": 5044
+    },
+    {
+     "date": "2017-07-18",
+     "type": "Regular Meeting",
+     "votes": null,
+     "file": 5219
+    },
+    {
+     "date": "2017-08-01",
+     "type": "Regular Meeting",
+     "votes": null,
+     "file": 5348
+    },
+    {
+     "date": "2017-08-15",
+     "type": "Regular Meeting",
+     "votes": null,
+     "file": 5533
+    },
+    {
+     "date": "2017-09-06",
+     "type": "Regular Meeting",
+     "votes": null,
+     "file": 5831
+    },
+    {
+     "date": "2017-09-14",
+     "type": "Special Meeting",
+     "votes": null,
+     "file": 8138
+    },
+    {
+     "date": "2017-09-19",
+     "type": "Regular Meeting",
+     "votes": null,
+     "file": 6023
+    },
+    {
+     "date": "2017-09-21",
+     "type": "Special Meeting",
+     "votes": null,
+     "file": 8149
+    },
+    {
+     "date": "2017-10-03",
+     "type": "Regular Meeting",
+     "votes": null,
+     "file": 6204
+    },
+    {
+     "date": "2017-10-17",
+     "type": "Regular Meeting",
+     "votes": null,
+     "file": 6402
+    },
+    {
+     "date": "2017-10-26",
+     "type": "Special Meeting",
+     "votes": null,
+     "file": 8277
+    },
+    {
+     "date": "2017-11-08",
+     "type": "Regular Meeting",
+     "votes": null,
+     "file": 6706
+    },
+    {
+     "date": "2017-11-20",
+     "type": "Special Meeting",
+     "votes": null,
+     "file": 8371
+    },
+    {
+     "date": "2017-11-21",
+     "type": "Regular Meeting",
+     "votes": null,
+     "file": 6922
+    },
+    {
+     "date": "2017-12-05",
+     "type": "Regular Meeting",
+     "votes": null,
+     "file": 7068
+    },
+    {
+     "date": "2017-12-19",
+     "type": "Regular Meeting",
+     "votes": null,
+     "file": 7249
+    }
+   ],
+   "notCounted": [],
+   "board": [
+    "Walter",
+    "Giglio",
+    "Hubbard",
+    "Wooten",
+    "Dunleavy"
+   ]
+  },
+  "2018": {
+   "meetings": [
+    {
+     "date": "2018-01-03",
+     "type": "Regular Meeting",
+     "votes": null,
+     "file": 2587
+    },
+    {
+     "date": "2018-01-17",
+     "type": "Regular Meeting",
+     "votes": null,
+     "file": 2806
+    },
+    {
+     "date": "2018-02-06",
+     "type": "Regular Meeting",
+     "votes": null,
+     "file": 3074
+    },
+    {
+     "date": "2018-02-21",
+     "type": "Regular Meeting",
+     "votes": null,
+     "file": 3257
+    },
+    {
+     "date": "2018-02-27",
+     "type": "Special Meeting",
+     "votes": null,
+     "file": 7600
+    },
+    {
+     "date": "2018-03-06",
+     "type": "Regular Meeting",
+     "votes": null,
+     "file": 3452
+    },
+    {
+     "date": "2018-03-19",
+     "type": "Special Meeting",
+     "votes": null,
+     "file": 7649
+    },
+    {
+     "date": "2018-03-20",
+     "type": "Regular Meeting",
+     "votes": null,
+     "file": 3642
+    },
+    {
+     "date": "2018-04-03",
+     "type": "Regular Meeting",
+     "votes": null,
+     "file": 3796
+    },
+    {
+     "date": "2018-04-17",
+     "type": "Regular Meeting",
+     "votes": null,
+     "file": 3995
+    },
+    {
+     "date": "2018-05-01",
+     "type": "Regular Meeting",
+     "votes": null,
+     "file": 4157
+    },
+    {
+     "date": "2018-05-16",
+     "type": "Regular Meeting",
+     "votes": null,
+     "file": 4361
+    },
+    {
+     "date": "2018-05-24",
+     "type": "Special Meeting",
+     "votes": null,
+     "file": 7830
+    },
+    {
+     "date": "2018-06-05",
+     "type": "Regular Meeting",
+     "votes": null,
+     "file": 4646
+    },
+    {
+     "date": "2018-06-19",
+     "type": "Regular Meeting",
+     "votes": null,
+     "file": 4856
+    },
+    {
+     "date": "2018-07-03",
+     "type": "Regular Meeting",
+     "votes": null,
+     "file": 5017
+    },
+    {
+     "date": "2018-07-17",
+     "type": "Regular Meeting",
+     "votes": null,
+     "file": 5201
+    },
+    {
+     "date": "2018-08-07",
+     "type": "Regular Meeting",
+     "votes": null,
+     "file": 5482
+    },
+    {
+     "date": "2018-08-21",
+     "type": "Regular Meeting",
+     "votes": null,
+     "file": 5667
+    },
+    {
+     "date": "2018-09-05",
+     "type": "Regular Meeting",
+     "votes": null,
+     "file": 5812
+    },
+    {
+     "date": "2018-09-13",
+     "type": "Special Meeting",
+     "votes": 1,
+     "file": 5906
+    },
+    {
+     "date": "2018-09-18",
+     "type": "Regular Meeting",
+     "votes": 24,
+     "file": 6004
+    },
+    {
+     "date": "2018-10-02",
+     "type": "Regular Meeting",
+     "votes": 27,
+     "file": 6177
+    },
+    {
+     "date": "2018-10-16",
+     "type": "Regular Meeting",
+     "votes": 24,
+     "file": 6374
+    },
+    {
+     "date": "2018-10-23",
+     "type": "Special Meeting",
+     "votes": 2,
+     "file": 6501
+    },
+    {
+     "date": "2018-11-01",
+     "type": "Special Meeting",
+     "votes": 3,
+     "file": 6560
+    },
+    {
+     "date": "2018-11-07",
+     "type": "Regular Meeting",
+     "votes": 55,
+     "file": 6680
+    },
+    {
+     "date": "2018-11-07",
+     "type": "Special Meeting",
+     "votes": 1,
+     "file": 8308
+    },
+    {
+     "date": "2018-11-20",
+     "type": "Regular Meeting",
+     "votes": 26,
+     "file": 6902
+    },
+    {
+     "date": "2018-12-04",
+     "type": "Regular Meeting",
+     "votes": 33,
+     "file": 7047
+    },
+    {
+     "date": "2018-12-18",
+     "type": "Regular Meeting",
+     "votes": 37,
+     "file": 7226
+    }
+   ],
+   "notCounted": [],
+   "board": [
+    "Jens-Smith",
+    "Giglio",
+    "Kent",
+    "Hubbard",
+    "Wooten"
+   ]
+  },
+  "2019": {
+   "meetings": [
+    {
+     "date": "2019-01-03",
+     "type": "Regular Meeting",
+     "votes": 42,
+     "file": 2591
+    },
+    {
+     "date": "2019-01-15",
+     "type": "Regular Meeting",
+     "votes": 33,
+     "file": 2768
+    },
+    {
+     "date": "2019-02-05",
+     "type": "Regular Meeting",
+     "votes": 32,
+     "file": 3054
+    },
+    {
+     "date": "2019-03-05",
+     "type": "Regular Meeting",
+     "votes": 29,
+     "file": 3426
+    },
+    {
+     "date": "2019-03-14",
+     "type": "Special Meeting",
+     "votes": 1,
+     "file": 3503
+    },
+    {
+     "date": "2019-03-19",
+     "type": "Regular Meeting",
+     "votes": 40,
+     "file": 3615
+    },
+    {
+     "date": "2019-04-02",
+     "type": "Regular Meeting",
+     "votes": 37,
+     "file": 3772
+    },
+    {
+     "date": "2019-04-11",
+     "type": "Special Meeting",
+     "votes": 3,
+     "file": 3915
+    },
+    {
+     "date": "2019-04-16",
+     "type": "Regular Meeting",
+     "votes": 38,
+     "file": 3969
+    },
+    {
+     "date": "2019-05-07",
+     "type": "Regular Meeting",
+     "votes": 56,
+     "file": 4290
+    },
+    {
+     "date": "2019-05-22",
+     "type": "Regular Meeting",
+     "votes": 65,
+     "file": 4483
+    },
+    {
+     "date": "2019-06-04",
+     "type": "Regular Meeting",
+     "votes": 49,
+     "file": 4621
+    },
+    {
+     "date": "2019-06-18",
+     "type": "Regular Meeting",
+     "votes": 24,
+     "file": 4829
+    },
+    {
+     "date": "2019-06-27",
+     "type": "Special Meeting",
+     "votes": 3,
+     "file": 4929
+    },
+    {
+     "date": "2019-07-02",
+     "type": "Regular Meeting",
+     "votes": 31,
+     "file": 4991
+    },
+    {
+     "date": "2019-07-09",
+     "type": "Special Meeting",
+     "votes": 5,
+     "file": 5120
+    },
+    {
+     "date": "2019-07-16",
+     "type": "Regular Meeting",
+     "votes": 34,
+     "file": 5174
+    },
+    {
+     "date": "2019-08-06",
+     "type": "Regular Meeting",
+     "votes": 56,
+     "file": 5455
+    },
+    {
+     "date": "2019-08-08",
+     "type": "Special Meeting",
+     "votes": 2,
+     "file": 5488
+    },
+    {
+     "date": "2019-08-20",
+     "type": "Regular Meeting",
+     "votes": 29,
+     "file": 5642
+    },
+    {
+     "date": "2019-09-04",
+     "type": "Regular Meeting",
+     "votes": 25,
+     "file": 5784
+    },
+    {
+     "date": "2019-09-17",
+     "type": "Regular Meeting",
+     "votes": 33,
+     "file": 5981
+    },
+    {
+     "date": "2019-09-26",
+     "type": "Special Meeting",
+     "votes": 2,
+     "file": 6097
+    },
+    {
+     "date": "2019-10-02",
+     "type": "Regular Meeting",
+     "votes": 39,
+     "file": 6181
+    },
+    {
+     "date": "2019-10-16",
+     "type": "Regular Meeting",
+     "votes": 33,
+     "file": 6378
+    },
+    {
+     "date": "2019-11-06",
+     "type": "Regular Meeting",
+     "votes": 34,
+     "file": 6655
+    },
+    {
+     "date": "2019-11-13",
+     "type": "Special Meeting",
+     "votes": 1,
+     "file": 6747
+    },
+    {
+     "date": "2019-11-19",
+     "type": "Regular Meeting",
+     "votes": 28,
+     "file": 6874
+    },
+    {
+     "date": "2019-12-03",
+     "type": "Regular Meeting",
+     "votes": 33,
+     "file": 7020
+    },
+    {
+     "date": "2019-12-10",
+     "type": "Special Meeting",
+     "votes": 1,
+     "file": 7124
+    },
+    {
+     "date": "2019-12-17",
+     "type": "Regular Meeting",
+     "votes": 60,
+     "file": 7200
+    }
+   ],
+   "notCounted": [
+    {
+     "date": "2019-02-20",
+     "type": "Regular Meeting",
+     "why": "no minutes"
+    }
+   ],
+   "board": [
+    "Jens-Smith",
+    "Giglio",
+    "Kent",
+    "Hubbard",
+    "Wooten"
+   ]
+  },
+  "2020": {
+   "meetings": [
+    {
+     "date": "2020-01-02",
+     "type": "Special Meeting",
+     "votes": 5,
+     "file": 2552
+    },
+    {
+     "date": "2020-01-07",
+     "type": "Regular Meeting",
+     "votes": 41,
+     "file": 2718
+    },
+    {
+     "date": "2020-01-22",
+     "type": "Regular Meeting",
+     "votes": 32,
+     "file": 2904
+    },
+    {
+     "date": "2020-02-04",
+     "type": "Regular Meeting",
+     "votes": 33,
+     "file": 3034
+    },
+    {
+     "date": "2020-02-19",
+     "type": "Regular Meeting",
+     "votes": 42,
+     "file": 3216
+    },
+    {
+     "date": "2020-03-03",
+     "type": "Regular Meeting",
+     "votes": 39,
+     "file": 3387
+    },
+    {
+     "date": "2020-04-07",
+     "type": "Regular Meeting",
+     "votes": 8,
+     "file": 3889
+    },
+    {
+     "date": "2020-05-05",
+     "type": "Regular Meeting",
+     "votes": 32,
+     "file": 4247
+    },
+    {
+     "date": "2020-06-02",
+     "type": "Regular Meeting",
+     "votes": 30,
+     "file": 4572
+    },
+    {
+     "date": "2020-06-16",
+     "type": "Regular Meeting",
+     "votes": 32,
+     "file": 4780
+    },
+    {
+     "date": "2020-07-07",
+     "type": "Regular Meeting",
+     "votes": 45,
+     "file": 5103
+    },
+    {
+     "date": "2020-07-21",
+     "type": "Regular Meeting",
+     "votes": 29,
+     "file": 5292
+    },
+    {
+     "date": "2020-08-04",
+     "type": "Regular Meeting",
+     "votes": 38,
+     "file": 5418
+    },
+    {
+     "date": "2020-08-18",
+     "type": "Regular Meeting",
+     "votes": 30,
+     "file": 5603
+    },
+    {
+     "date": "2020-09-01",
+     "type": "Regular Meeting",
+     "votes": 27,
+     "file": 5733
+    },
+    {
+     "date": "2020-09-15",
+     "type": "Regular Meeting",
+     "votes": 30,
+     "file": 5933
+    },
+    {
+     "date": "2020-10-01",
+     "type": "Special Meeting",
+     "votes": 0,
+     "file": 6150
+    },
+    {
+     "date": "2020-10-06",
+     "type": "Regular Meeting",
+     "votes": 39,
+     "file": 6282
+    },
+    {
+     "date": "2020-10-20",
+     "type": "Regular Meeting",
+     "votes": 32,
+     "file": 6475
+    },
+    {
+     "date": "2020-11-04",
+     "type": "Regular Meeting",
+     "votes": 37,
+     "file": 6611
+    },
+    {
+     "date": "2020-11-17",
+     "type": "Regular Meeting",
+     "votes": 14,
+     "file": 6830
+    },
+    {
+     "date": "2020-12-01",
+     "type": "Regular Meeting",
+     "votes": 16,
+     "file": 6979
+    },
+    {
+     "date": "2020-12-15",
+     "type": "Regular Meeting",
+     "votes": 34,
+     "file": 7158
+    }
+   ],
+   "notCounted": [
+    {
+     "date": "2020-03-17",
+     "type": "Regular Meeting",
+     "why": "no minutes"
+    },
+    {
+     "date": "2020-04-21",
+     "type": "Regular Meeting",
+     "why": "no minutes"
+    },
+    {
+     "date": "2020-05-20",
+     "type": "Regular Meeting",
+     "why": "no minutes"
+    }
+   ],
+   "board": [
+    "Aguiar",
+    "Hubbard",
+    "Beyrodt",
+    "Giglio",
+    "Kent"
+   ]
+  },
+  "2021": {
+   "meetings": [
+    {
+     "date": "2021-01-05",
+     "type": "Regular Meeting",
+     "votes": 58,
+     "file": 2670
+    },
+    {
+     "date": "2021-01-20",
+     "type": "Regular Meeting",
+     "votes": 37,
+     "file": 2875
+    },
+    {
+     "date": "2021-02-03",
+     "type": "Regular Meeting",
+     "votes": 27,
+     "file": 3013
+    },
+    {
+     "date": "2021-02-17",
+     "type": "Regular Meeting",
+     "votes": 19,
+     "file": 3178
+    },
+    {
+     "date": "2021-03-02",
+     "type": "Regular Meeting",
+     "votes": 28,
+     "file": 3359
+    },
+    {
+     "date": "2021-03-16",
+     "type": "Regular Meeting",
+     "votes": 29,
+     "file": 3547
+    },
+    {
+     "date": "2021-03-29",
+     "type": "Special Meeting",
+     "votes": 1,
+     "file": 3714
+    },
+    {
+     "date": "2021-04-06",
+     "type": "Regular Meeting",
+     "votes": 43,
+     "file": 3866
+    },
+    {
+     "date": "2021-04-20",
+     "type": "Regular Meeting",
+     "votes": 49,
+     "file": 4068
+    },
+    {
+     "date": "2021-05-04",
+     "type": "Regular Meeting",
+     "votes": 34,
+     "file": 4224
+    },
+    {
+     "date": "2021-05-19",
+     "type": "Regular Meeting",
+     "votes": 25,
+     "file": 4431
+    },
+    {
+     "date": "2021-06-02",
+     "type": "Regular Meeting",
+     "votes": 43,
+     "file": 4576
+    },
+    {
+     "date": "2021-06-15",
+     "type": "Regular Meeting",
+     "votes": 44,
+     "file": 4754
+    },
+    {
+     "date": "2021-06-17",
+     "type": "Special Meeting",
+     "votes": 2,
+     "file": 4802
+    },
+    {
+     "date": "2021-07-01",
+     "type": "Special Meeting",
+     "votes": 2,
+     "file": 4965
+    },
+    {
+     "date": "2021-07-07",
+     "type": "Regular Meeting",
+     "votes": 49,
+     "file": 5107
+    },
+    {
+     "date": "2021-07-20",
+     "type": "Regular Meeting",
+     "votes": 21,
+     "file": 5269
+    },
+    {
+     "date": "2021-08-03",
+     "type": "Regular Meeting",
+     "votes": 26,
+     "file": 5397
+    },
+    {
+     "date": "2021-08-17",
+     "type": "Regular Meeting",
+     "votes": 20,
+     "file": 5582
+    },
+    {
+     "date": "2021-08-26",
+     "type": "Special Meeting",
+     "votes": 1,
+     "file": 5686
+    },
+    {
+     "date": "2021-09-08",
+     "type": "Regular Meeting",
+     "votes": 33,
+     "file": 5869
+    },
+    {
+     "date": "2021-09-16",
+     "type": "Special Meeting",
+     "votes": 1,
+     "file": 5959
+    },
+    {
+     "date": "2021-09-21",
+     "type": "Regular Meeting",
+     "votes": 36,
+     "file": 6073
+    },
+    {
+     "date": "2021-09-30",
+     "type": "Special Meeting",
+     "votes": 1,
+     "file": 6127
+    },
+    {
+     "date": "2021-10-05",
+     "type": "Regular Meeting",
+     "votes": 15,
+     "file": 6257
+    },
+    {
+     "date": "2021-10-07",
+     "type": "Special Meeting",
+     "votes": 1,
+     "file": 6303
+    },
+    {
+     "date": "2021-10-19",
+     "type": "Regular Meeting",
+     "votes": 20,
+     "file": 6452
+    },
+    {
+     "date": "2021-11-03",
+     "type": "Regular Meeting",
+     "votes": 47,
+     "file": 6589
+    },
+    {
+     "date": "2021-11-10",
+     "type": "Special Meeting",
+     "votes": 1,
+     "file": 6731
+    },
+    {
+     "date": "2021-11-16",
+     "type": "Regular Meeting",
+     "votes": 37,
+     "file": 6805
+    },
+    {
+     "date": "2021-12-07",
+     "type": "Regular Meeting",
+     "votes": 29,
+     "file": 7114
+    },
+    {
+     "date": "2021-12-21",
+     "type": "Regular Meeting",
+     "votes": 47,
+     "file": 7296
+    }
+   ],
+   "notCounted": [
+    {
+     "date": "2021-02-02",
+     "type": "Regular Meeting",
+     "why": "no minutes"
+    }
+   ],
+   "board": [
+    "Aguiar",
+    "Hubbard",
+    "Beyrodt",
+    "Rothwell",
+    "Kent"
+   ]
+  },
+  "2022": {
+   "meetings": [
+    {
+     "date": "2022-01-04",
+     "type": "Regular Meeting",
+     "votes": 55,
+     "file": 2633
+    },
+    {
+     "date": "2022-01-19",
+     "type": "Regular Meeting",
+     "votes": 35,
+     "file": 2851
+    },
+    {
+     "date": "2022-02-01",
+     "type": "Regular Meeting",
+     "votes": 51,
+     "file": 2965
+    },
+    {
+     "date": "2022-02-15",
+     "type": "Regular Meeting",
+     "votes": 41,
+     "file": 3151
+    },
+    {
+     "date": "2022-03-01",
+     "type": "Regular Meeting",
+     "votes": 29,
+     "file": 3337
+    },
+    {
+     "date": "2022-03-16",
+     "type": "Regular Meeting",
+     "votes": 34,
+     "file": 3551
+    },
+    {
+     "date": "2022-03-24",
+     "type": "Special Meeting",
+     "votes": 1,
+     "file": 3679
+    },
+    {
+     "date": "2022-04-05",
+     "type": "Regular Meeting",
+     "votes": 37,
+     "file": 3844
+    },
+    {
+     "date": "2022-04-19",
+     "type": "Regular Meeting",
+     "votes": 46,
+     "file": 4042
+    },
+    {
+     "date": "2022-05-18",
+     "type": "Regular Meeting",
+     "votes": 38,
+     "file": 4411
+    },
+    {
+     "date": "2022-06-07",
+     "type": "Regular Meeting",
+     "votes": 47,
+     "file": 4697
+    },
+    {
+     "date": "2022-06-21",
+     "type": "Regular Meeting",
+     "votes": 30,
+     "file": 4897
+    },
+    {
+     "date": "2022-07-06",
+     "type": "Regular Meeting",
+     "votes": 40,
+     "file": 5072
+    },
+    {
+     "date": "2022-07-19",
+     "type": "Regular Meeting",
+     "votes": 27,
+     "file": 5249
+    },
+    {
+     "date": "2022-08-02",
+     "type": "Regular Meeting",
+     "votes": 34,
+     "file": 5375
+    },
+    {
+     "date": "2022-08-16",
+     "type": "Regular Meeting",
+     "votes": 43,
+     "file": 5561
+    },
+    {
+     "date": "2022-09-07",
+     "type": "Regular Meeting",
+     "votes": 51,
+     "file": 5861
+    },
+    {
+     "date": "2022-09-13",
+     "type": "Special Meeting",
+     "votes": 1,
+     "file": 5910
+    },
+    {
+     "date": "2022-09-20",
+     "type": "Regular Meeting",
+     "votes": 22,
+     "file": 6049
+    },
+    {
+     "date": "2022-09-27",
+     "type": "Special Meeting",
+     "votes": 0,
+     "file": 6109
+    },
+    {
+     "date": "2022-10-04",
+     "type": "Regular Meeting",
+     "votes": 29,
+     "file": 6233
+    },
+    {
+     "date": "2022-10-18",
+     "type": "Regular Meeting",
+     "votes": 33,
+     "file": 6431
+    },
+    {
+     "date": "2022-11-01",
+     "type": "Regular Meeting",
+     "votes": 34,
+     "file": 6564
+    },
+    {
+     "date": "2022-11-15",
+     "type": "Regular Meeting",
+     "votes": 39,
+     "file": 6779
+    },
+    {
+     "date": "2022-12-06",
+     "type": "Regular Meeting",
+     "votes": 33,
+     "file": 7096
+    },
+    {
+     "date": "2022-12-20",
+     "type": "Regular Meeting",
+     "votes": 31,
+     "file": 7276
+    }
+   ],
+   "notCounted": [
+    {
+     "date": "2022-05-03",
+     "type": "Regular Meeting",
+     "why": "no minutes"
+    }
+   ],
+   "board": [
+    "Aguiar",
+    "Rothwell",
+    "Kern",
+    "Hubbard",
+    "Beyrodt"
+   ]
+  },
+  "2023": {
+   "meetings": [
+    {
+     "date": "2023-01-04",
+     "type": "Regular Meeting",
+     "votes": 43,
+     "file": 2637
+    },
+    {
+     "date": "2023-01-18",
+     "type": "Regular Meeting",
+     "votes": 34,
+     "file": 2829
+    },
+    {
+     "date": "2023-02-01",
+     "type": "Special Meeting",
+     "votes": 1,
+     "file": 2969
+    },
+    {
+     "date": "2023-02-07",
+     "type": "Regular Meeting",
+     "votes": 48,
+     "file": 3099
+    },
+    {
+     "date": "2023-02-22",
+     "type": "Regular Meeting",
+     "votes": 30,
+     "file": 3274
+    },
+    {
+     "date": "2023-03-07",
+     "type": "Regular Meeting",
+     "votes": 32,
+     "file": 3471
+    },
+    {
+     "date": "2023-03-22",
+     "type": "Regular Meeting",
+     "votes": 52,
+     "file": 3666
+    },
+    {
+     "date": "2023-04-04",
+     "type": "Regular Meeting",
+     "votes": 37,
+     "file": 3820
+    },
+    {
+     "date": "2023-04-18",
+     "type": "Regular Meeting",
+     "votes": 24,
+     "file": 4020
+    },
+    {
+     "date": "2023-05-02",
+     "type": "Regular Meeting",
+     "votes": 37,
+     "file": 4179
+    },
+    {
+     "date": "2023-05-17",
+     "type": "Regular Meeting",
+     "votes": 46,
+     "file": 4382
+    },
+    {
+     "date": "2023-06-06",
+     "type": "Regular Meeting",
+     "votes": 61,
+     "file": 4673
+    },
+    {
+     "date": "2023-06-15",
+     "type": "Special Meeting",
+     "votes": 3,
+     "file": 4758
+    },
+    {
+     "date": "2023-06-21",
+     "type": "Regular Meeting",
+     "votes": 40,
+     "file": 4901
+    },
+    {
+     "date": "2023-07-06",
+     "type": "Regular Meeting",
+     "votes": 44,
+     "file": 5076
+    },
+    {
+     "date": "2023-07-18",
+     "type": "Regular Meeting",
+     "votes": 29,
+     "file": 5222
+    },
+    {
+     "date": "2023-08-01",
+     "type": "Regular Meeting",
+     "votes": 32,
+     "file": 5351
+    },
+    {
+     "date": "2023-08-10",
+     "type": "Special Meeting",
+     "votes": 4,
+     "file": 5499
+    },
+    {
+     "date": "2023-08-15",
+     "type": "Regular Meeting",
+     "votes": 40,
+     "file": 5536
+    },
+    {
+     "date": "2023-09-06",
+     "type": "Regular Meeting",
+     "votes": 52,
+     "file": 5834
+    },
+    {
+     "date": "2023-10-03",
+     "type": "Regular Meeting",
+     "votes": 64,
+     "file": 6207
+    },
+    {
+     "date": "2023-10-17",
+     "type": "Regular Meeting",
+     "votes": 35,
+     "file": 6405
+    },
+    {
+     "date": "2023-10-24",
+     "type": "Special Meeting",
+     "votes": 1,
+     "file": 6506
+    },
+    {
+     "date": "2023-11-09",
+     "type": "Regular Meeting",
+     "votes": 57,
+     "file": 6720
+    },
+    {
+     "date": "2023-11-15",
+     "type": "Special Meeting",
+     "votes": 2,
+     "file": 6783
+    },
+    {
+     "date": "2023-11-21",
+     "type": "Regular Meeting",
+     "votes": 27,
+     "file": 6925
+    },
+    {
+     "date": "2023-12-05",
+     "type": "Regular Meeting",
+     "votes": 23,
+     "file": 7071
+    },
+    {
+     "date": "2023-12-19",
+     "type": "Regular Meeting",
+     "votes": 40,
+     "file": 7252
+    }
+   ],
+   "notCounted": [
+    {
+     "date": "2023-09-19",
+     "type": "Regular Meeting",
+     "why": "no minutes"
+    }
+   ],
+   "board": [
+    "Aguiar",
+    "Rothwell",
+    "Kern",
+    "Hubbard",
+    "Beyrodt"
+   ]
+  },
+  "2024": {
+   "meetings": [
+    {
+     "date": "2024-01-03",
+     "type": "Regular Meeting",
+     "votes": 73,
+     "file": 2595
+    },
+    {
+     "date": "2024-01-17",
+     "type": "Regular Meeting",
+     "votes": 39,
+     "file": 2809
+    },
+    {
+     "date": "2024-02-06",
+     "type": "Regular Meeting",
+     "votes": 51,
+     "file": 3077
+    },
+    {
+     "date": "2024-02-21",
+     "type": "Regular Meeting",
+     "votes": 43,
+     "file": 3260
+    },
+    {
+     "date": "2024-03-05",
+     "type": "Regular Meeting",
+     "votes": 30,
+     "file": 3430
+    },
+    {
+     "date": "2024-03-19",
+     "type": "Regular Meeting",
+     "votes": 50,
+     "file": 3619
+    },
+    {
+     "date": "2024-04-02",
+     "type": "Regular Meeting",
+     "votes": 49,
+     "file": 3776
+    },
+    {
+     "date": "2024-04-16",
+     "type": "Regular Meeting",
+     "votes": 40,
+     "file": 3973
+    },
+    {
+     "date": "2024-04-25",
+     "type": "Special Meeting",
+     "votes": 1,
+     "file": 4103
+    },
+    {
+     "date": "2024-05-07",
+     "type": "Regular Meeting",
+     "votes": 66,
+     "file": 4294
+    },
+    {
+     "date": "2024-05-20",
+     "type": "Special Meeting",
+     "votes": 0,
+     "file": 4453
+    },
+    {
+     "date": "2024-05-22",
+     "type": "Regular Meeting",
+     "votes": 70,
+     "file": 4487
+    },
+    {
+     "date": "2024-05-29",
+     "type": "Special Meeting",
+     "votes": 0,
+     "file": 4520
+    },
+    {
+     "date": "2024-06-04",
+     "type": "Regular Meeting",
+     "votes": 48,
+     "file": 4625
+    },
+    {
+     "date": "2024-06-14",
+     "type": "Special Meeting",
+     "votes": 2,
+     "file": 4732
+    },
+    {
+     "date": "2024-06-18",
+     "type": "Regular Meeting",
+     "votes": 38,
+     "file": 4833
+    },
+    {
+     "date": "2024-07-02",
+     "type": "Regular Meeting",
+     "votes": 47,
+     "file": 4995
+    },
+    {
+     "date": "2024-07-16",
+     "type": "Regular Meeting",
+     "votes": 30,
+     "file": 5178
+    },
+    {
+     "date": "2024-07-31",
+     "type": "Special Meeting",
+     "votes": 2,
+     "file": 5325
+    },
+    {
+     "date": "2024-08-06",
+     "type": "Regular Meeting",
+     "votes": 45,
+     "file": 5459
+    },
+    {
+     "date": "2024-08-20",
+     "type": "Regular Meeting",
+     "votes": 35,
+     "file": 5646
+    },
+    {
+     "date": "2024-08-21",
+     "type": "Special Meeting",
+     "votes": 1,
+     "file": 5670
+    },
+    {
+     "date": "2024-09-04",
+     "type": "Regular Meeting",
+     "votes": 30,
+     "file": 5788
+    },
+    {
+     "date": "2024-09-17",
+     "type": "Regular Meeting",
+     "votes": 28,
+     "file": 5985
+    },
+    {
+     "date": "2024-10-01",
+     "type": "Regular Meeting",
+     "votes": 39,
+     "file": 6154
+    },
+    {
+     "date": "2024-10-16",
+     "type": "Regular Meeting",
+     "votes": 24,
+     "file": 6382
+    },
+    {
+     "date": "2024-11-07",
+     "type": "Regular Meeting",
+     "votes": 37,
+     "file": 6684
+    },
+    {
+     "date": "2024-11-19",
+     "type": "Regular Meeting",
+     "votes": 30,
+     "file": 6878
+    },
+    {
+     "date": "2024-12-03",
+     "type": "Regular Meeting",
+     "votes": 40,
+     "file": 7024
+    },
+    {
+     "date": "2024-12-17",
+     "type": "Regular Meeting",
+     "votes": 54,
+     "file": 7204
+    }
+   ],
+   "notCounted": [
+    {
+     "date": "2024-09-26",
+     "type": "Special Meeting",
+     "why": "attendance not recorded",
+     "file": 6101
+    }
+   ],
+   "board": [
     "Hubbard",
     "Rothwell",
     "Kern",
     "Merrifield",
     "Waski"
+   ]
+  },
+  "2025": {
+   "meetings": [
+    {
+     "date": "2025-01-07",
+     "type": "Regular Meeting",
+     "votes": 90
+    },
+    {
+     "date": "2025-01-22",
+     "type": "Regular Meeting",
+     "votes": 45
+    },
+    {
+     "date": "2025-02-04",
+     "type": "Regular Meeting",
+     "votes": 36
+    },
+    {
+     "date": "2025-02-19",
+     "type": "Regular Meeting",
+     "votes": 40
+    },
+    {
+     "date": "2025-03-04",
+     "type": "Regular Meeting",
+     "votes": 32
+    },
+    {
+     "date": "2025-03-18",
+     "type": "Regular Meeting",
+     "votes": 38
+    },
+    {
+     "date": "2025-04-01",
+     "type": "Regular Meeting",
+     "votes": 49
+    },
+    {
+     "date": "2025-04-15",
+     "type": "Regular Meeting",
+     "votes": 47
+    },
+    {
+     "date": "2025-05-06",
+     "type": "Regular Meeting",
+     "votes": 42
+    },
+    {
+     "date": "2025-05-08",
+     "type": "Special Meeting",
+     "votes": 3
+    },
+    {
+     "date": "2025-05-21",
+     "type": "Regular Meeting",
+     "votes": 46
+    },
+    {
+     "date": "2025-06-03",
+     "type": "Regular Meeting",
+     "votes": 44
+    },
+    {
+     "date": "2025-06-17",
+     "type": "Regular Meeting",
+     "votes": 67
+    },
+    {
+     "date": "2025-07-01",
+     "type": "Regular Meeting",
+     "votes": 32
+    },
+    {
+     "date": "2025-07-15",
+     "type": "Regular Meeting",
+     "votes": 33
+    },
+    {
+     "date": "2025-08-05",
+     "type": "Regular Meeting",
+     "votes": 55
+    },
+    {
+     "date": "2025-08-19",
+     "type": "Regular Meeting",
+     "votes": 50
+    },
+    {
+     "date": "2025-09-03",
+     "type": "Regular Meeting",
+     "votes": 29
+    },
+    {
+     "date": "2025-09-16",
+     "type": "Regular Meeting",
+     "votes": 28
+    },
+    {
+     "date": "2025-09-29",
+     "type": "Special Meeting",
+     "votes": 1
+    },
+    {
+     "date": "2025-10-07",
+     "type": "Regular Meeting",
+     "votes": 55
+    },
+    {
+     "date": "2025-10-21",
+     "type": "Regular Meeting",
+     "votes": 33
+    },
+    {
+     "date": "2025-11-06",
+     "type": "Regular Meeting",
+     "votes": 26
+    },
+    {
+     "date": "2025-11-18",
+     "type": "Regular Meeting",
+     "votes": 25
+    },
+    {
+     "date": "2025-12-02",
+     "type": "Regular Meeting",
+     "votes": 27
+    },
+    {
+     "date": "2025-12-16",
+     "type": "Regular Meeting",
+     "votes": 62
+    },
+    {
+     "date": "2025-12-30",
+     "type": "Special Meeting",
+     "votes": 2
+    }
    ],
-   "meetings": 27,
-   "resolutions": 1037
+   "notCounted": [
+    {
+     "date": "2025-07-24",
+     "type": "Special Meeting",
+     "why": "attendance not recorded"
+    }
+   ],
+   "board": [
+    "Hubbard",
+    "Rothwell",
+    "Kern",
+    "Merrifield",
+    "Waski"
+   ]
   },
   "2026": {
-   "members": [
+   "meetings": [
+    {
+     "date": "2026-01-06",
+     "type": "Regular Meeting",
+     "votes": 60
+    },
+    {
+     "date": "2026-01-21",
+     "type": "Regular Meeting",
+     "votes": 40
+    },
+    {
+     "date": "2026-02-03",
+     "type": "Regular Meeting",
+     "votes": 54
+    },
+    {
+     "date": "2026-02-18",
+     "type": "Regular Meeting",
+     "votes": 40
+    },
+    {
+     "date": "2026-03-03",
+     "type": "Regular Meeting",
+     "votes": 27
+    },
+    {
+     "date": "2026-03-17",
+     "type": "Regular Meeting",
+     "votes": 45
+    },
+    {
+     "date": "2026-04-07",
+     "type": "Regular Meeting",
+     "votes": 94
+    },
+    {
+     "date": "2026-04-21",
+     "type": "Regular Meeting",
+     "votes": 52
+    },
+    {
+     "date": "2026-05-05",
+     "type": "Regular Meeting",
+     "votes": 58
+    },
+    {
+     "date": "2026-05-20",
+     "type": "Regular Meeting",
+     "votes": 56
+    },
+    {
+     "date": "2026-06-02",
+     "type": "Regular Meeting",
+     "votes": 39
+    },
+    {
+     "date": "2026-06-16",
+     "type": "Regular Meeting",
+     "votes": 66
+    },
+    {
+     "date": "2026-07-07",
+     "type": "Regular Meeting",
+     "votes": 53
+    },
+    {
+     "date": "2026-07-21",
+     "type": "Regular Meeting",
+     "votes": 30
+    },
+    {
+     "date": "2026-08-04",
+     "type": "Regular Meeting",
+     "votes": 49
+    },
+    {
+     "date": "2026-08-18",
+     "type": "Regular Meeting",
+     "votes": 49
+    },
+    {
+     "date": "2026-09-01",
+     "type": "Regular Meeting",
+     "votes": 27
+    },
+    {
+     "date": "2026-09-15",
+     "type": "Regular Meeting",
+     "votes": 37
+    },
+    {
+     "date": "2026-10-06",
+     "type": "Regular Meeting",
+     "votes": 52
+    },
+    {
+     "date": "2026-10-20",
+     "type": "Regular Meeting",
+     "votes": 39
+    },
+    {
+     "date": "2026-11-05",
+     "type": "Regular Meeting",
+     "votes": 26
+    },
+    {
+     "date": "2026-11-17",
+     "type": "Regular Meeting",
+     "votes": 32
+    },
+    {
+     "date": "2026-12-01",
+     "type": "Regular Meeting",
+     "votes": 40
+    },
+    {
+     "date": "2026-12-15",
+     "type": "Regular Meeting",
+     "votes": 58
+    }
+   ],
+   "notCounted": [],
+   "board": [
     "Halpin",
     "Rothwell",
     "Kern",
     "Merrifield",
     "Waski"
-   ],
-   "meetings": 24,
-   "resolutions": 1123
+   ]
   }
  },
- "members": [
+ "terms": [
   {
-   "last": "Hubbard",
-   "name": "Tim Hubbard",
-   "title": "Supervisor",
-   "byYear": {
-    "2025": {
-     "meetings": 27,
-     "missed": 1,
-     "partly": 0,
-     "votes": 1037,
-     "votesMissed": 32
-    }
-   },
-   "meetings": 27,
+   "last": "Halpin",
+   "name": "Jerry Halpin",
+   "office": "supervisor",
+   "starts": "2026-01-01",
+   "ends": "2026-12-31",
+   "covers": "so far",
+   "votesFrom": "2026-01-06",
+   "meetings": 24,
    "missed": 1,
+   "missedSpecial": 0,
    "partly": 0,
-   "votes": 1037,
-   "votesMissed": 32
+   "votes": 1123,
+   "votesMissed": 58,
+   "byYear": {
+    "2026": {
+     "meetings": 24,
+     "missed": 1,
+     "missedSpecial": 0,
+     "partly": 0,
+     "votes": 1123,
+     "votesMissed": 58,
+     "marks": "pppppppppppppppppppppppa"
+    }
+   }
   },
   {
    "last": "Rothwell",
    "name": "Kenneth Rothwell",
-   "title": "Councilman",
+   "office": "council",
+   "starts": "2022-01-01",
+   "ends": "2025-12-31",
+   "covers": "whole",
+   "votesFrom": "2022-01-04",
+   "meetings": 111,
+   "missed": 8,
+   "missedSpecial": 3,
+   "partly": 1,
+   "votes": 3878,
+   "votesMissed": 202,
    "byYear": {
+    "2022": {
+     "meetings": 26,
+     "missed": 1,
+     "missedSpecial": 1,
+     "partly": 0,
+     "votes": 861,
+     "votesMissed": 0,
+     "marks": "pppppppppppppppppppapppppp"
+    },
+    "2023": {
+     "meetings": 28,
+     "missed": 2,
+     "missedSpecial": 0,
+     "partly": 0,
+     "votes": 938,
+     "votesMissed": 74,
+     "marks": "ppppapppppppppappppppppppppp"
+    },
+    "2024": {
+     "meetings": 30,
+     "missed": 3,
+     "missedSpecial": 1,
+     "partly": 0,
+     "votes": 1042,
+     "votesMissed": 92,
+     "marks": "pppappppppppppppapappppppppppp"
+    },
     "2025": {
      "meetings": 27,
      "missed": 2,
+     "missedSpecial": 1,
      "partly": 1,
      "votes": 1037,
-     "votesMissed": 36
-    },
+     "votesMissed": 36,
+     "marks": "ppppppppppppppamppppppppppa"
+    }
+   }
+  },
+  {
+   "last": "Rothwell",
+   "name": "Kenneth Rothwell",
+   "office": "council",
+   "starts": "2026-01-01",
+   "ends": "2028-12-31",
+   "covers": "so far",
+   "votesFrom": "2026-01-06",
+   "meetings": 24,
+   "missed": 0,
+   "missedSpecial": 0,
+   "partly": 1,
+   "votes": 1123,
+   "votesMissed": 1,
+   "byYear": {
     "2026": {
      "meetings": 24,
      "missed": 0,
+     "missedSpecial": 0,
      "partly": 1,
      "votes": 1123,
-     "votesMissed": 1
+     "votesMissed": 1,
+     "marks": "ppppppppmppppppppppppppp"
     }
-   },
-   "meetings": 51,
-   "missed": 2,
-   "partly": 2,
-   "votes": 2160,
-   "votesMissed": 37
+   }
   },
   {
    "last": "Kern",
    "name": "Robert Kern",
-   "title": "Councilman",
+   "office": "council",
+   "starts": "2022-01-01",
+   "ends": "2025-12-31",
+   "covers": "whole",
+   "votesFrom": "2022-01-04",
+   "meetings": 111,
+   "missed": 6,
+   "missedSpecial": 3,
+   "partly": 0,
+   "votes": 3878,
+   "votesMissed": 136,
    "byYear": {
+    "2022": {
+     "meetings": 26,
+     "missed": 0,
+     "missedSpecial": 0,
+     "partly": 0,
+     "votes": 861,
+     "votesMissed": 0,
+     "marks": "pppppppppppppppppppppppppp"
+    },
+    "2023": {
+     "meetings": 28,
+     "missed": 2,
+     "missedSpecial": 1,
+     "partly": 0,
+     "votes": 938,
+     "votesMissed": 36,
+     "marks": "ppappppppppppppppppppapppppp"
+    },
+    "2024": {
+     "meetings": 30,
+     "missed": 3,
+     "missedSpecial": 2,
+     "partly": 0,
+     "votes": 1042,
+     "votesMissed": 74,
+     "marks": "pppppppppppappapppappppppppppp"
+    },
     "2025": {
      "meetings": 27,
      "missed": 1,
+     "missedSpecial": 0,
      "partly": 0,
      "votes": 1037,
-     "votesMissed": 26
-    },
+     "votesMissed": 26,
+     "marks": "ppppppppppppppppppppppapppp"
+    }
+   }
+  },
+  {
+   "last": "Kern",
+   "name": "Robert Kern",
+   "office": "council",
+   "starts": "2026-01-01",
+   "ends": "2028-12-31",
+   "covers": "so far",
+   "votesFrom": "2026-01-06",
+   "meetings": 24,
+   "missed": 0,
+   "missedSpecial": 0,
+   "partly": 1,
+   "votes": 1123,
+   "votesMissed": 1,
+   "byYear": {
     "2026": {
      "meetings": 24,
      "missed": 0,
+     "missedSpecial": 0,
      "partly": 1,
      "votes": 1123,
-     "votesMissed": 1
+     "votesMissed": 1,
+     "marks": "pppppppppmpppppppppppppp"
     }
-   },
-   "meetings": 51,
-   "missed": 1,
-   "partly": 1,
-   "votes": 2160,
-   "votesMissed": 27
+   }
   },
   {
    "last": "Merrifield",
    "name": "Denise Merrifield",
-   "title": "Councilwoman",
+   "office": "council",
+   "starts": "2024-01-01",
+   "ends": "2027-12-31",
+   "covers": "so far",
+   "votesFrom": "2024-01-03",
+   "meetings": 81,
+   "missed": 1,
+   "missedSpecial": 1,
+   "partly": 0,
+   "votes": 3202,
+   "votesMissed": 2,
    "byYear": {
+    "2024": {
+     "meetings": 30,
+     "missed": 1,
+     "missedSpecial": 1,
+     "partly": 0,
+     "votes": 1042,
+     "votesMissed": 2,
+     "marks": "ppppppppppppppappppppppppppppp"
+    },
     "2025": {
      "meetings": 27,
      "missed": 0,
+     "missedSpecial": 0,
      "partly": 0,
      "votes": 1037,
-     "votesMissed": 0
+     "votesMissed": 0,
+     "marks": "ppppppppppppppppppppppppppp"
     },
     "2026": {
      "meetings": 24,
      "missed": 0,
+     "missedSpecial": 0,
      "partly": 0,
      "votes": 1123,
-     "votesMissed": 0
+     "votesMissed": 0,
+     "marks": "pppppppppppppppppppppppp"
     }
-   },
-   "meetings": 51,
-   "missed": 0,
-   "partly": 0,
-   "votes": 2160,
-   "votesMissed": 0
+   }
   },
   {
    "last": "Waski",
    "name": "Joann Waski",
-   "title": "Councilwoman",
+   "office": "council",
+   "starts": "2024-01-01",
+   "ends": "2027-12-31",
+   "covers": "so far",
+   "votesFrom": "2024-01-03",
+   "meetings": 81,
+   "missed": 0,
+   "missedSpecial": 0,
+   "partly": 0,
+   "votes": 3202,
+   "votesMissed": 0,
    "byYear": {
+    "2024": {
+     "meetings": 30,
+     "missed": 0,
+     "missedSpecial": 0,
+     "partly": 0,
+     "votes": 1042,
+     "votesMissed": 0,
+     "marks": "pppppppppppppppppppppppppppppp"
+    },
     "2025": {
      "meetings": 27,
      "missed": 0,
+     "missedSpecial": 0,
      "partly": 0,
      "votes": 1037,
-     "votesMissed": 0
+     "votesMissed": 0,
+     "marks": "ppppppppppppppppppppppppppp"
     },
     "2026": {
      "meetings": 24,
      "missed": 0,
+     "missedSpecial": 0,
      "partly": 0,
      "votes": 1123,
-     "votesMissed": 0
+     "votesMissed": 0,
+     "marks": "pppppppppppppppppppppppp"
     }
-   },
-   "meetings": 51,
-   "missed": 0,
-   "partly": 0,
-   "votes": 2160,
-   "votesMissed": 0
+   }
   },
   {
-   "last": "Halpin",
-   "name": "Jerry Halpin",
-   "title": "Supervisor",
-   "byYear": {
-    "2026": {
-     "meetings": 24,
-     "missed": 1,
-     "partly": 0,
-     "votes": 1123,
-     "votesMissed": 58
-    }
-   },
-   "meetings": 24,
+   "last": "Hubbard",
+   "name": "Tim Hubbard",
+   "office": "supervisor",
+   "starts": "2024-01-01",
+   "ends": "2025-12-31",
+   "covers": "whole",
+   "votesFrom": "2024-01-03",
+   "meetings": 57,
    "missed": 1,
+   "missedSpecial": 0,
    "partly": 0,
-   "votes": 1123,
-   "votesMissed": 58
+   "votes": 2079,
+   "votesMissed": 32,
+   "byYear": {
+    "2024": {
+     "meetings": 30,
+     "missed": 0,
+     "missedSpecial": 0,
+     "partly": 0,
+     "votes": 1042,
+     "votesMissed": 0,
+     "marks": "pppppppppppppppppppppppppppppp"
+    },
+    "2025": {
+     "meetings": 27,
+     "missed": 1,
+     "missedSpecial": 0,
+     "partly": 0,
+     "votes": 1037,
+     "votesMissed": 32,
+     "marks": "ppppapppppppppppppppppppppp"
+    }
+   }
+  },
+  {
+   "last": "Hubbard",
+   "name": "Tim Hubbard",
+   "office": "council",
+   "starts": "2020-01-01",
+   "ends": "2023-12-31",
+   "covers": "whole",
+   "votesFrom": "2020-01-02",
+   "meetings": 109,
+   "missed": 7,
+   "missedSpecial": 1,
+   "partly": 1,
+   "votes": 3290,
+   "votesMissed": 253,
+   "byYear": {
+    "2020": {
+     "meetings": 23,
+     "missed": 1,
+     "missedSpecial": 0,
+     "partly": 0,
+     "votes": 665,
+     "votesMissed": 30,
+     "marks": "pppppppppppppappppppppp"
+    },
+    "2021": {
+     "meetings": 32,
+     "missed": 3,
+     "missedSpecial": 1,
+     "partly": 1,
+     "votes": 826,
+     "votesMissed": 89,
+     "marks": "pppppppppppppppppappmpppppppapap"
+    },
+    "2022": {
+     "meetings": 26,
+     "missed": 2,
+     "missedSpecial": 0,
+     "partly": 0,
+     "votes": 861,
+     "votesMissed": 74,
+     "marks": "pppppappppppappppppppppppp"
+    },
+    "2023": {
+     "meetings": 28,
+     "missed": 1,
+     "missedSpecial": 0,
+     "partly": 0,
+     "votes": 938,
+     "votesMissed": 60,
+     "marks": "pppppppppppapppppppppppppppp"
+    }
+   }
+  },
+  {
+   "last": "Aguiar",
+   "name": "Yvette Aguiar",
+   "office": "supervisor",
+   "starts": "2022-01-01",
+   "ends": "2023-12-31",
+   "covers": "whole",
+   "votesFrom": "2022-01-04",
+   "meetings": 54,
+   "missed": 6,
+   "missedSpecial": 2,
+   "partly": 0,
+   "votes": 1799,
+   "votesMissed": 173,
+   "byYear": {
+    "2022": {
+     "meetings": 26,
+     "missed": 3,
+     "missedSpecial": 0,
+     "partly": 0,
+     "votes": 861,
+     "votesMissed": 116,
+     "marks": "pppppppppaappppppppppppppa"
+    },
+    "2023": {
+     "meetings": 28,
+     "missed": 3,
+     "missedSpecial": 2,
+     "partly": 0,
+     "votes": 938,
+     "votesMissed": 57,
+     "marks": "ppapppappppppppppapppppppppp"
+    }
+   }
+  },
+  {
+   "last": "Beyrodt",
+   "name": "Frank Beyrodt Jr.",
+   "office": "council",
+   "starts": "2020-01-01",
+   "ends": "2023-12-31",
+   "covers": "whole",
+   "votesFrom": "2020-01-02",
+   "meetings": 109,
+   "missed": 10,
+   "missedSpecial": 0,
+   "partly": 0,
+   "votes": 3290,
+   "votesMissed": 340,
+   "byYear": {
+    "2020": {
+     "meetings": 23,
+     "missed": 0,
+     "missedSpecial": 0,
+     "partly": 0,
+     "votes": 665,
+     "votesMissed": 0,
+     "marks": "ppppppppppppppppppppppp"
+    },
+    "2021": {
+     "meetings": 32,
+     "missed": 1,
+     "missedSpecial": 0,
+     "partly": 0,
+     "votes": 826,
+     "votesMissed": 29,
+     "marks": "pppppapppppppppppppppppppppppppp"
+    },
+    "2022": {
+     "meetings": 26,
+     "missed": 5,
+     "missedSpecial": 0,
+     "partly": 0,
+     "votes": 861,
+     "votesMissed": 155,
+     "marks": "pppppapppppapppappappppppa"
+    },
+    "2023": {
+     "meetings": 28,
+     "missed": 4,
+     "missedSpecial": 0,
+     "partly": 0,
+     "votes": 938,
+     "votesMissed": 156,
+     "marks": "pppppppppapppppappppappppapp"
+    }
+   }
+  },
+  {
+   "last": "Aguiar",
+   "name": "Yvette Aguiar",
+   "office": "supervisor",
+   "starts": "2020-01-01",
+   "ends": "2021-12-31",
+   "covers": "whole",
+   "votesFrom": "2020-01-02",
+   "meetings": 55,
+   "missed": 0,
+   "missedSpecial": 0,
+   "partly": 0,
+   "votes": 1491,
+   "votesMissed": 0,
+   "byYear": {
+    "2020": {
+     "meetings": 23,
+     "missed": 0,
+     "missedSpecial": 0,
+     "partly": 0,
+     "votes": 665,
+     "votesMissed": 0,
+     "marks": "ppppppppppppppppppppppp"
+    },
+    "2021": {
+     "meetings": 32,
+     "missed": 0,
+     "missedSpecial": 0,
+     "partly": 0,
+     "votes": 826,
+     "votesMissed": 0,
+     "marks": "pppppppppppppppppppppppppppppppp"
+    }
+   }
+  },
+  {
+   "last": "Rothwell",
+   "name": "Kenneth Rothwell",
+   "office": "council",
+   "starts": "2021-01-06",
+   "ends": "2021-12-31",
+   "covers": "whole",
+   "votesFrom": "2021-01-20",
+   "meetings": 31,
+   "missed": 0,
+   "missedSpecial": 0,
+   "partly": 0,
+   "votes": 768,
+   "votesMissed": 0,
+   "byYear": {
+    "2021": {
+     "meetings": 31,
+     "missed": 0,
+     "missedSpecial": 0,
+     "partly": 0,
+     "votes": 768,
+     "votesMissed": 0,
+     "marks": "-ppppppppppppppppppppppppppppppp"
+    }
+   }
+  },
+  {
+   "last": "Giglio",
+   "name": "Jodi Giglio",
+   "office": "council",
+   "starts": "2018-01-01",
+   "ends": "2020-12-31",
+   "covers": "whole",
+   "votesFrom": "2018-09-13",
+   "meetings": 85,
+   "missed": 5,
+   "missedSpecial": 2,
+   "partly": 0,
+   "votes": 1796,
+   "votesMissed": 145,
+   "byYear": {
+    "2018": {
+     "meetings": 31,
+     "missed": 0,
+     "missedSpecial": 0,
+     "partly": 0,
+     "votes": 233,
+     "votesMissed": 0,
+     "marks": "ppppppppppppppppppppppppppppppp"
+    },
+    "2019": {
+     "meetings": 31,
+     "missed": 5,
+     "missedSpecial": 2,
+     "partly": 0,
+     "votes": 898,
+     "votesMissed": 145,
+     "marks": "apppppppppappappappppppppppppap"
+    },
+    "2020": {
+     "meetings": 23,
+     "missed": 0,
+     "missedSpecial": 0,
+     "partly": 0,
+     "votes": 665,
+     "votesMissed": 0,
+     "marks": "ppppppppppppppppppppppp"
+    }
+   }
+  },
+  {
+   "last": "Giglio",
+   "name": "Jodi Giglio",
+   "office": "council",
+   "starts": "2014-01-01",
+   "ends": "2017-12-31",
+   "covers": "partly",
+   "votesFrom": null,
+   "meetings": 84,
+   "missed": 6,
+   "missedSpecial": 2,
+   "partly": 0,
+   "votes": 0,
+   "votesMissed": 0,
+   "byYear": {
+    "2015": {
+     "meetings": 25,
+     "missed": 2,
+     "missedSpecial": 1,
+     "partly": 0,
+     "votes": 0,
+     "votesMissed": 0,
+     "marks": "ppppppppppppppppppappppap"
+    },
+    "2016": {
+     "meetings": 31,
+     "missed": 3,
+     "missedSpecial": 1,
+     "partly": 0,
+     "votes": 0,
+     "votesMissed": 0,
+     "marks": "apppppppppppppapppppapppppppppp"
+    },
+    "2017": {
+     "meetings": 28,
+     "missed": 1,
+     "missedSpecial": 0,
+     "partly": 0,
+     "votes": 0,
+     "votesMissed": 0,
+     "marks": "pppppppppapppppppppppppppppp"
+    }
+   }
+  },
+  {
+   "last": "Kent",
+   "name": "Catherine Kent",
+   "office": "council",
+   "starts": "2018-01-01",
+   "ends": "2021-12-31",
+   "covers": "whole",
+   "votesFrom": "2018-09-13",
+   "meetings": 117,
+   "missed": 0,
+   "missedSpecial": 0,
+   "partly": 0,
+   "votes": 2622,
+   "votesMissed": 0,
+   "byYear": {
+    "2018": {
+     "meetings": 31,
+     "missed": 0,
+     "missedSpecial": 0,
+     "partly": 0,
+     "votes": 233,
+     "votesMissed": 0,
+     "marks": "ppppppppppppppppppppppppppppppp"
+    },
+    "2019": {
+     "meetings": 31,
+     "missed": 0,
+     "missedSpecial": 0,
+     "partly": 0,
+     "votes": 898,
+     "votesMissed": 0,
+     "marks": "ppppppppppppppppppppppppppppppp"
+    },
+    "2020": {
+     "meetings": 23,
+     "missed": 0,
+     "missedSpecial": 0,
+     "partly": 0,
+     "votes": 665,
+     "votesMissed": 0,
+     "marks": "ppppppppppppppppppppppp"
+    },
+    "2021": {
+     "meetings": 32,
+     "missed": 0,
+     "missedSpecial": 0,
+     "partly": 0,
+     "votes": 826,
+     "votesMissed": 0,
+     "marks": "pppppppppppppppppppppppppppppppp"
+    }
+   }
+  },
+  {
+   "last": "Hubbard",
+   "name": "Tim Hubbard",
+   "office": "council",
+   "starts": "2016-01-01",
+   "ends": "2019-12-31",
+   "covers": "whole",
+   "votesFrom": "2018-09-13",
+   "meetings": 121,
+   "missed": 6,
+   "missedSpecial": 1,
+   "partly": 0,
+   "votes": 1131,
+   "votesMissed": 124,
+   "byYear": {
+    "2016": {
+     "meetings": 31,
+     "missed": 1,
+     "missedSpecial": 0,
+     "partly": 0,
+     "votes": 0,
+     "votesMissed": 0,
+     "marks": "pppppppppppppppppappppppppppppp"
+    },
+    "2017": {
+     "meetings": 28,
+     "missed": 0,
+     "missedSpecial": 0,
+     "partly": 0,
+     "votes": 0,
+     "votesMissed": 0,
+     "marks": "pppppppppppppppppppppppppppp"
+    },
+    "2018": {
+     "meetings": 31,
+     "missed": 1,
+     "missedSpecial": 0,
+     "partly": 0,
+     "votes": 233,
+     "votesMissed": 32,
+     "marks": "pppppppppppppppppppppppppppppap"
+    },
+    "2019": {
+     "meetings": 31,
+     "missed": 4,
+     "missedSpecial": 1,
+     "partly": 0,
+     "votes": 898,
+     "votesMissed": 92,
+     "marks": "paapppppppppppppppppapapppppppp"
+    }
+   }
+  },
+  {
+   "last": "Wooten",
+   "name": "James Wooten",
+   "office": "council",
+   "starts": "2016-01-01",
+   "ends": "2019-12-31",
+   "covers": "whole",
+   "votesFrom": "2018-09-13",
+   "meetings": 121,
+   "missed": 7,
+   "missedSpecial": 4,
+   "partly": 0,
+   "votes": 1131,
+   "votesMissed": 61,
+   "byYear": {
+    "2016": {
+     "meetings": 31,
+     "missed": 2,
+     "missedSpecial": 1,
+     "partly": 0,
+     "votes": 0,
+     "votesMissed": 0,
+     "marks": "pppppappppppapppppppppppppppppp"
+    },
+    "2017": {
+     "meetings": 28,
+     "missed": 0,
+     "missedSpecial": 0,
+     "partly": 0,
+     "votes": 0,
+     "votesMissed": 0,
+     "marks": "pppppppppppppppppppppppppppp"
+    },
+    "2018": {
+     "meetings": 31,
+     "missed": 2,
+     "missedSpecial": 1,
+     "partly": 0,
+     "votes": 233,
+     "votesMissed": 25,
+     "marks": "ppppppppppppppppppppappappppppp"
+    },
+    "2019": {
+     "meetings": 31,
+     "missed": 3,
+     "missedSpecial": 2,
+     "partly": 0,
+     "votes": 898,
+     "votesMissed": 36,
+     "marks": "pppppppapppppppppppppppppapppap"
+    }
+   }
+  },
+  {
+   "last": "Wooten",
+   "name": "James Wooten",
+   "office": "council",
+   "starts": "2012-01-01",
+   "ends": "2015-12-31",
+   "covers": "partly",
+   "votesFrom": null,
+   "meetings": 25,
+   "missed": 1,
+   "missedSpecial": 0,
+   "partly": 0,
+   "votes": 0,
+   "votesMissed": 0,
+   "byYear": {
+    "2015": {
+     "meetings": 25,
+     "missed": 1,
+     "missedSpecial": 0,
+     "partly": 0,
+     "votes": 0,
+     "votesMissed": 0,
+     "marks": "pppppppppppppppppppppppap"
+    }
+   }
+  },
+  {
+   "last": "Dunleavy",
+   "name": "John Dunleavy",
+   "office": "council",
+   "starts": "2014-01-01",
+   "ends": "2017-12-31",
+   "covers": "partly",
+   "votesFrom": null,
+   "meetings": 84,
+   "missed": 9,
+   "missedSpecial": 3,
+   "partly": 0,
+   "votes": 0,
+   "votesMissed": 0,
+   "byYear": {
+    "2015": {
+     "meetings": 25,
+     "missed": 3,
+     "missedSpecial": 0,
+     "partly": 0,
+     "votes": 0,
+     "votesMissed": 0,
+     "marks": "paappppppppppppppppappppp"
+    },
+    "2016": {
+     "meetings": 31,
+     "missed": 5,
+     "missedSpecial": 3,
+     "partly": 0,
+     "votes": 0,
+     "votesMissed": 0,
+     "marks": "papppapppppppppappppppppaappppp"
+    },
+    "2017": {
+     "meetings": 28,
+     "missed": 1,
+     "missedSpecial": 0,
+     "partly": 0,
+     "votes": 0,
+     "votesMissed": 0,
+     "marks": "papppppppppppppppppppppppppp"
+    }
+   }
+  },
+  {
+   "last": "Gabrielsen",
+   "name": "George Gabrielsen",
+   "office": "council",
+   "starts": "2012-01-01",
+   "ends": "2015-12-31",
+   "covers": "partly",
+   "votesFrom": null,
+   "meetings": 25,
+   "missed": 0,
+   "missedSpecial": 0,
+   "partly": 0,
+   "votes": 0,
+   "votesMissed": 0,
+   "byYear": {
+    "2015": {
+     "meetings": 25,
+     "missed": 0,
+     "missedSpecial": 0,
+     "partly": 0,
+     "votes": 0,
+     "votesMissed": 0,
+     "marks": "ppppppppppppppppppppppppp"
+    }
+   }
+  },
+  {
+   "last": "Jens-Smith",
+   "name": "Laura Jens-Smith",
+   "office": "supervisor",
+   "starts": "2018-01-01",
+   "ends": "2019-12-31",
+   "covers": "whole",
+   "votesFrom": "2018-09-13",
+   "meetings": 62,
+   "missed": 1,
+   "missedSpecial": 0,
+   "partly": 0,
+   "votes": 1131,
+   "votesMissed": 34,
+   "byYear": {
+    "2018": {
+     "meetings": 31,
+     "missed": 0,
+     "missedSpecial": 0,
+     "partly": 0,
+     "votes": 233,
+     "votesMissed": 0,
+     "marks": "ppppppppppppppppppppppppppppppp"
+    },
+    "2019": {
+     "meetings": 31,
+     "missed": 1,
+     "missedSpecial": 0,
+     "partly": 0,
+     "votes": 898,
+     "votesMissed": 34,
+     "marks": "pppppppppppppppppppppppppappppp"
+    }
+   }
+  },
+  {
+   "last": "Walter",
+   "name": "Sean Walter",
+   "office": "supervisor",
+   "starts": "2016-01-01",
+   "ends": "2017-12-31",
+   "covers": "whole",
+   "votesFrom": null,
+   "meetings": 59,
+   "missed": 1,
+   "missedSpecial": 0,
+   "partly": 0,
+   "votes": 0,
+   "votesMissed": 0,
+   "byYear": {
+    "2016": {
+     "meetings": 31,
+     "missed": 0,
+     "missedSpecial": 0,
+     "partly": 0,
+     "votes": 0,
+     "votesMissed": 0,
+     "marks": "ppppppppppppppppppppppppppppppp"
+    },
+    "2017": {
+     "meetings": 28,
+     "missed": 1,
+     "missedSpecial": 0,
+     "partly": 0,
+     "votes": 0,
+     "votesMissed": 0,
+     "marks": "pppppppapppppppppppppppppppp"
+    }
+   }
+  },
+  {
+   "last": "Walter",
+   "name": "Sean Walter",
+   "office": "supervisor",
+   "starts": "2014-01-01",
+   "ends": "2015-12-31",
+   "covers": "partly",
+   "votesFrom": null,
+   "meetings": 25,
+   "missed": 1,
+   "missedSpecial": 0,
+   "partly": 0,
+   "votes": 0,
+   "votesMissed": 0,
+   "byYear": {
+    "2015": {
+     "meetings": 25,
+     "missed": 1,
+     "missedSpecial": 0,
+     "partly": 0,
+     "votes": 0,
+     "votesMissed": 0,
+     "marks": "ppppppapppppppppppppppppp"
+    }
+   }
   }
  ],
  "absences": [
   {
-   "date": "2025-03-04",
+   "date": "2015-01-21",
    "type": "Regular Meeting",
-   "resolutions": 32,
+   "votes": null,
+   "missedAll": [
+    "Dunleavy"
+   ],
+   "missedSome": [],
+   "file": 2893
+  },
+  {
+   "date": "2015-02-03",
+   "type": "Regular Meeting",
+   "votes": null,
+   "missedAll": [
+    "Dunleavy"
+   ],
+   "missedSome": [],
+   "file": 3010
+  },
+  {
+   "date": "2015-04-07",
+   "type": "Regular Meeting",
+   "votes": null,
+   "missedAll": [
+    "Walter"
+   ],
+   "missedSome": [],
+   "file": 3886
+  },
+  {
+   "date": "2015-10-01",
+   "type": "Special Meeting",
+   "votes": null,
+   "missedAll": [
+    "Giglio"
+   ],
+   "missedSome": [],
+   "file": 8186
+  },
+  {
+   "date": "2015-10-06",
+   "type": "Regular Meeting",
+   "votes": null,
+   "missedAll": [
+    "Dunleavy"
+   ],
+   "missedSome": [],
+   "file": 6279
+  },
+  {
+   "date": "2015-12-01",
+   "type": "Regular Meeting",
+   "votes": null,
+   "missedAll": [
+    "Giglio",
+    "Wooten"
+   ],
+   "missedSome": [],
+   "file": 6976
+  },
+  {
+   "date": "2016-01-05",
+   "type": "Regular Meeting",
+   "votes": null,
+   "missedAll": [
+    "Giglio"
+   ],
+   "missedSome": [],
+   "file": 2666
+  },
+  {
+   "date": "2016-01-14",
+   "type": "Special Meeting",
+   "votes": null,
+   "missedAll": [
+    "Dunleavy"
+   ],
+   "missedSome": [],
+   "file": 7515
+  },
+  {
+   "date": "2016-02-25",
+   "type": "Special Meeting",
+   "votes": null,
+   "missedAll": [
+    "Wooten",
+    "Dunleavy"
+   ],
+   "missedSome": [],
+   "file": 7595
+  },
+  {
+   "date": "2016-05-18",
+   "type": "Regular Meeting",
+   "votes": null,
+   "missedAll": [
+    "Wooten"
+   ],
+   "missedSome": [],
+   "file": 4408
+  },
+  {
+   "date": "2016-05-31",
+   "type": "Special Meeting",
+   "votes": null,
+   "missedAll": [
+    "Giglio"
+   ],
+   "missedSome": [],
+   "file": 7854
+  },
+  {
+   "date": "2016-06-07",
+   "type": "Regular Meeting",
+   "votes": null,
+   "missedAll": [
+    "Dunleavy"
+   ],
+   "missedSome": [],
+   "file": 4694
+  },
+  {
+   "date": "2016-07-06",
+   "type": "Regular Meeting",
+   "votes": null,
    "missedAll": [
     "Hubbard"
    ],
    "missedSome": [],
-   "rollCall": {
-    "Hubbard": "Absent",
-    "Rothwell": "Present",
-    "Kern": "Present",
-    "Merrifield": "Present",
-    "Waski": "Present"
-   }
+   "file": 5069
+  },
+  {
+   "date": "2016-08-02",
+   "type": "Regular Meeting",
+   "votes": null,
+   "missedAll": [
+    "Giglio"
+   ],
+   "missedSome": [],
+   "file": 5372
+  },
+  {
+   "date": "2016-09-22",
+   "type": "Special Meeting",
+   "votes": null,
+   "missedAll": [
+    "Dunleavy"
+   ],
+   "missedSome": [],
+   "file": 8155
+  },
+  {
+   "date": "2016-10-04",
+   "type": "Regular Meeting",
+   "votes": null,
+   "missedAll": [
+    "Dunleavy"
+   ],
+   "missedSome": [],
+   "file": 6230
+  },
+  {
+   "date": "2017-01-18",
+   "type": "Regular Meeting",
+   "votes": null,
+   "missedAll": [
+    "Dunleavy"
+   ],
+   "missedSome": [],
+   "file": 2826
+  },
+  {
+   "date": "2017-04-18",
+   "type": "Regular Meeting",
+   "votes": null,
+   "missedAll": [
+    "Walter"
+   ],
+   "missedSome": [],
+   "file": 4017
+  },
+  {
+   "date": "2017-05-17",
+   "type": "Regular Meeting",
+   "votes": null,
+   "missedAll": [
+    "Giglio"
+   ],
+   "missedSome": [],
+   "file": 4379
+  },
+  {
+   "date": "2018-09-13",
+   "type": "Special Meeting",
+   "votes": 1,
+   "missedAll": [
+    "Wooten"
+   ],
+   "missedSome": [],
+   "file": 5906
+  },
+  {
+   "date": "2018-10-16",
+   "type": "Regular Meeting",
+   "votes": 24,
+   "missedAll": [
+    "Wooten"
+   ],
+   "missedSome": [],
+   "file": 6374
+  },
+  {
+   "date": "2018-12-04",
+   "type": "Regular Meeting",
+   "votes": 33,
+   "missedAll": [
+    "Hubbard"
+   ],
+   "missedSome": [],
+   "file": 7047
+  },
+  {
+   "date": "2019-01-03",
+   "type": "Regular Meeting",
+   "votes": 42,
+   "missedAll": [
+    "Giglio"
+   ],
+   "missedSome": [],
+   "file": 2591
+  },
+  {
+   "date": "2019-01-15",
+   "type": "Regular Meeting",
+   "votes": 33,
+   "missedAll": [
+    "Hubbard"
+   ],
+   "missedSome": [],
+   "file": 2768
+  },
+  {
+   "date": "2019-02-05",
+   "type": "Regular Meeting",
+   "votes": 32,
+   "missedAll": [
+    "Hubbard"
+   ],
+   "missedSome": [],
+   "file": 3054
+  },
+  {
+   "date": "2019-04-11",
+   "type": "Special Meeting",
+   "votes": 3,
+   "missedAll": [
+    "Wooten"
+   ],
+   "missedSome": [],
+   "file": 3915
+  },
+  {
+   "date": "2019-05-22",
+   "type": "Regular Meeting",
+   "votes": 65,
+   "missedAll": [
+    "Giglio"
+   ],
+   "missedSome": [],
+   "file": 4483
+  },
+  {
+   "date": "2019-06-27",
+   "type": "Special Meeting",
+   "votes": 3,
+   "missedAll": [
+    "Giglio"
+   ],
+   "missedSome": [],
+   "file": 4929
+  },
+  {
+   "date": "2019-07-16",
+   "type": "Regular Meeting",
+   "votes": 34,
+   "missedAll": [
+    "Giglio"
+   ],
+   "missedSome": [],
+   "file": 5174
+  },
+  {
+   "date": "2019-09-04",
+   "type": "Regular Meeting",
+   "votes": 25,
+   "missedAll": [
+    "Hubbard"
+   ],
+   "missedSome": [],
+   "file": 5784
+  },
+  {
+   "date": "2019-09-26",
+   "type": "Special Meeting",
+   "votes": 2,
+   "missedAll": [
+    "Hubbard"
+   ],
+   "missedSome": [],
+   "file": 6097
+  },
+  {
+   "date": "2019-11-06",
+   "type": "Regular Meeting",
+   "votes": 34,
+   "missedAll": [
+    "Jens-Smith",
+    "Wooten"
+   ],
+   "missedSome": [],
+   "file": 6655
+  },
+  {
+   "date": "2019-12-10",
+   "type": "Special Meeting",
+   "votes": 1,
+   "missedAll": [
+    "Giglio",
+    "Wooten"
+   ],
+   "missedSome": [],
+   "file": 7124
+  },
+  {
+   "date": "2020-08-18",
+   "type": "Regular Meeting",
+   "votes": 30,
+   "missedAll": [
+    "Hubbard"
+   ],
+   "missedSome": [],
+   "file": 5603
+  },
+  {
+   "date": "2021-03-16",
+   "type": "Regular Meeting",
+   "votes": 29,
+   "missedAll": [
+    "Beyrodt"
+   ],
+   "missedSome": [],
+   "file": 3547
+  },
+  {
+   "date": "2021-08-03",
+   "type": "Regular Meeting",
+   "votes": 26,
+   "missedAll": [
+    "Hubbard"
+   ],
+   "missedSome": [],
+   "file": 5397
+  },
+  {
+   "date": "2021-09-08",
+   "type": "Regular Meeting",
+   "votes": 33,
+   "missedAll": [],
+   "missedSome": [
+    {
+     "last": "Hubbard",
+     "missed": 33
+    }
+   ],
+   "file": 5869
+  },
+  {
+   "date": "2021-11-10",
+   "type": "Special Meeting",
+   "votes": 1,
+   "missedAll": [
+    "Hubbard"
+   ],
+   "missedSome": [],
+   "file": 6731
+  },
+  {
+   "date": "2021-12-07",
+   "type": "Regular Meeting",
+   "votes": 29,
+   "missedAll": [
+    "Hubbard"
+   ],
+   "missedSome": [],
+   "file": 7114
+  },
+  {
+   "date": "2022-03-16",
+   "type": "Regular Meeting",
+   "votes": 34,
+   "missedAll": [
+    "Hubbard",
+    "Beyrodt"
+   ],
+   "missedSome": [],
+   "file": 3551
+  },
+  {
+   "date": "2022-05-18",
+   "type": "Regular Meeting",
+   "votes": 38,
+   "missedAll": [
+    "Aguiar"
+   ],
+   "missedSome": [],
+   "file": 4411
+  },
+  {
+   "date": "2022-06-07",
+   "type": "Regular Meeting",
+   "votes": 47,
+   "missedAll": [
+    "Aguiar"
+   ],
+   "missedSome": [],
+   "file": 4697
+  },
+  {
+   "date": "2022-06-21",
+   "type": "Regular Meeting",
+   "votes": 30,
+   "missedAll": [
+    "Beyrodt"
+   ],
+   "missedSome": [],
+   "file": 4897
+  },
+  {
+   "date": "2022-07-06",
+   "type": "Regular Meeting",
+   "votes": 40,
+   "missedAll": [
+    "Hubbard"
+   ],
+   "missedSome": [],
+   "file": 5072
+  },
+  {
+   "date": "2022-08-16",
+   "type": "Regular Meeting",
+   "votes": 43,
+   "missedAll": [
+    "Beyrodt"
+   ],
+   "missedSome": [],
+   "file": 5561
+  },
+  {
+   "date": "2022-09-20",
+   "type": "Regular Meeting",
+   "votes": 22,
+   "missedAll": [
+    "Beyrodt"
+   ],
+   "missedSome": [],
+   "file": 6049
+  },
+  {
+   "date": "2022-09-27",
+   "type": "Special Meeting",
+   "votes": 0,
+   "missedAll": [
+    "Rothwell"
+   ],
+   "missedSome": [],
+   "file": 6109
+  },
+  {
+   "date": "2022-12-20",
+   "type": "Regular Meeting",
+   "votes": 31,
+   "missedAll": [
+    "Aguiar",
+    "Beyrodt"
+   ],
+   "missedSome": [],
+   "file": 7276
+  },
+  {
+   "date": "2023-02-01",
+   "type": "Special Meeting",
+   "votes": 1,
+   "missedAll": [
+    "Aguiar",
+    "Kern"
+   ],
+   "missedSome": [],
+   "file": 2969
+  },
+  {
+   "date": "2023-02-22",
+   "type": "Regular Meeting",
+   "votes": 30,
+   "missedAll": [
+    "Rothwell"
+   ],
+   "missedSome": [],
+   "file": 3274
+  },
+  {
+   "date": "2023-03-22",
+   "type": "Regular Meeting",
+   "votes": 52,
+   "missedAll": [
+    "Aguiar"
+   ],
+   "missedSome": [],
+   "file": 3666
+  },
+  {
+   "date": "2023-05-02",
+   "type": "Regular Meeting",
+   "votes": 37,
+   "missedAll": [
+    "Beyrodt"
+   ],
+   "missedSome": [],
+   "file": 4179
+  },
+  {
+   "date": "2023-06-06",
+   "type": "Regular Meeting",
+   "votes": 61,
+   "missedAll": [
+    "Hubbard"
+   ],
+   "missedSome": [],
+   "file": 4673
+  },
+  {
+   "date": "2023-07-06",
+   "type": "Regular Meeting",
+   "votes": 44,
+   "missedAll": [
+    "Rothwell"
+   ],
+   "missedSome": [],
+   "file": 5076
+  },
+  {
+   "date": "2023-07-18",
+   "type": "Regular Meeting",
+   "votes": 29,
+   "missedAll": [
+    "Beyrodt"
+   ],
+   "missedSome": [],
+   "file": 5222
+  },
+  {
+   "date": "2023-08-10",
+   "type": "Special Meeting",
+   "votes": 4,
+   "missedAll": [
+    "Aguiar"
+   ],
+   "missedSome": [],
+   "file": 5499
+  },
+  {
+   "date": "2023-10-03",
+   "type": "Regular Meeting",
+   "votes": 64,
+   "missedAll": [
+    "Beyrodt"
+   ],
+   "missedSome": [],
+   "file": 6207
+  },
+  {
+   "date": "2023-10-17",
+   "type": "Regular Meeting",
+   "votes": 35,
+   "missedAll": [
+    "Kern"
+   ],
+   "missedSome": [],
+   "file": 6405
+  },
+  {
+   "date": "2023-11-21",
+   "type": "Regular Meeting",
+   "votes": 27,
+   "missedAll": [
+    "Beyrodt"
+   ],
+   "missedSome": [],
+   "file": 6925
+  },
+  {
+   "date": "2024-02-21",
+   "type": "Regular Meeting",
+   "votes": 43,
+   "missedAll": [
+    "Rothwell"
+   ],
+   "missedSome": [],
+   "file": 3260
+  },
+  {
+   "date": "2024-05-22",
+   "type": "Regular Meeting",
+   "votes": 70,
+   "missedAll": [
+    "Kern"
+   ],
+   "missedSome": [],
+   "file": 4487
+  },
+  {
+   "date": "2024-06-14",
+   "type": "Special Meeting",
+   "votes": 2,
+   "missedAll": [
+    "Kern",
+    "Merrifield"
+   ],
+   "missedSome": [],
+   "file": 4732
+  },
+  {
+   "date": "2024-07-02",
+   "type": "Regular Meeting",
+   "votes": 47,
+   "missedAll": [
+    "Rothwell"
+   ],
+   "missedSome": [],
+   "file": 4995
+  },
+  {
+   "date": "2024-07-31",
+   "type": "Special Meeting",
+   "votes": 2,
+   "missedAll": [
+    "Rothwell",
+    "Kern"
+   ],
+   "missedSome": [],
+   "file": 5325
+  },
+  {
+   "date": "2025-03-04",
+   "type": "Regular Meeting",
+   "votes": 32,
+   "missedAll": [
+    "Hubbard"
+   ],
+   "missedSome": []
   },
   {
    "date": "2025-07-15",
    "type": "Regular Meeting",
-   "resolutions": 33,
+   "votes": 33,
    "missedAll": [
     "Rothwell"
    ],
@@ -200,7 +3809,7 @@
   {
    "date": "2025-08-05",
    "type": "Regular Meeting",
-   "resolutions": 55,
+   "votes": 55,
    "missedAll": [],
    "missedSome": [
     {
@@ -215,7 +3824,7 @@
   {
    "date": "2025-11-06",
    "type": "Regular Meeting",
-   "resolutions": 26,
+   "votes": 26,
    "missedAll": [
     "Kern"
    ],
@@ -224,7 +3833,7 @@
   {
    "date": "2025-12-30",
    "type": "Special Meeting",
-   "resolutions": 2,
+   "votes": 2,
    "missedAll": [
     "Rothwell"
    ],
@@ -233,7 +3842,7 @@
   {
    "date": "2026-05-05",
    "type": "Regular Meeting",
-   "resolutions": 58,
+   "votes": 58,
    "missedAll": [],
    "missedSome": [
     {
@@ -248,7 +3857,7 @@
   {
    "date": "2026-05-20",
    "type": "Regular Meeting",
-   "resolutions": 56,
+   "votes": 56,
    "missedAll": [],
    "missedSome": [
     {
@@ -263,34 +3872,1293 @@
   {
    "date": "2026-12-15",
    "type": "Regular Meeting",
-   "resolutions": 58,
+   "votes": 58,
    "missedAll": [
     "Halpin"
    ],
    "missedSome": []
   }
  ],
- "withoutVotes": [
+ "supervisorAbsent": [
   {
-   "date": "2025-07-24",
-   "type": "Special Meeting",
-   "status": "minutes-published-vote-detail-omitted"
+   "date": "2015-04-07",
+   "last": "Walter"
+  },
+  {
+   "date": "2017-04-18",
+   "last": "Walter"
+  },
+  {
+   "date": "2019-11-06",
+   "last": "Jens-Smith"
+  },
+  {
+   "date": "2022-05-18",
+   "last": "Aguiar"
+  },
+  {
+   "date": "2022-06-07",
+   "last": "Aguiar"
+  },
+  {
+   "date": "2022-12-20",
+   "last": "Aguiar"
+  },
+  {
+   "date": "2023-02-01",
+   "last": "Aguiar"
+  },
+  {
+   "date": "2023-03-22",
+   "last": "Aguiar"
+  },
+  {
+   "date": "2023-08-10",
+   "last": "Aguiar"
+  },
+  {
+   "date": "2025-03-04",
+   "last": "Hubbard"
+  },
+  {
+   "date": "2026-12-15",
+   "last": "Halpin"
   }
  ],
- "supervisorAbsent": [
-  "2025-03-04",
-  "2026-12-15"
+ "elsewhere": [
+  {
+   "date": "2020-02-19",
+   "last": "Giglio",
+   "status": "Late",
+   "arrived": "6:35 PM"
+  },
+  {
+   "date": "2020-04-07",
+   "last": "Hubbard",
+   "status": "Remote"
+  },
+  {
+   "date": "2020-04-07",
+   "last": "Giglio",
+   "status": "Remote"
+  },
+  {
+   "date": "2020-12-01",
+   "last": "Beyrodt",
+   "status": "Remote"
+  },
+  {
+   "date": "2020-12-01",
+   "last": "Giglio",
+   "status": "Remote",
+   "arrived": "2:30 PM"
+  },
+  {
+   "date": "2022-02-15",
+   "last": "Aguiar",
+   "status": "Remote"
+  },
+  {
+   "date": "2023-02-07",
+   "last": "Aguiar",
+   "status": "Remote"
+  },
+  {
+   "date": "2023-03-07",
+   "last": "Aguiar",
+   "status": "Late",
+   "arrived": "2:35 PM"
+  },
+  {
+   "date": "2023-10-24",
+   "last": "Rothwell",
+   "status": "Remote"
+  }
+ ],
+ "conflicts": [
+  {
+   "date": "2018-12-04",
+   "last": "Hubbard",
+   "numbers": [
+    "2018-922"
+   ],
+   "votes": 33,
+   "file": 7047
+  },
+  {
+   "date": "2019-11-06",
+   "last": "Wooten",
+   "numbers": [
+    "2019-796",
+    "2019-820"
+   ],
+   "votes": 34,
+   "file": 6655
+  },
+  {
+   "date": "2022-06-21",
+   "last": "Beyrodt",
+   "numbers": [
+    "2022-478"
+   ],
+   "votes": 30,
+   "file": 4897
+  },
+  {
+   "date": "2022-08-16",
+   "last": "Beyrodt",
+   "numbers": [
+    "2022-580",
+    "2022-586"
+   ],
+   "votes": 43,
+   "file": 5561
+  },
+  {
+   "date": "2022-12-20",
+   "last": "Beyrodt",
+   "numbers": [
+    "2022-873",
+    "2022-893"
+   ],
+   "votes": 31,
+   "file": 7276
+  },
+  {
+   "date": "2023-06-06",
+   "last": "Hubbard",
+   "numbers": [
+    "2023-443"
+   ],
+   "votes": 61,
+   "file": 4673
+  },
+  {
+   "date": "2023-10-03",
+   "last": "Beyrodt",
+   "numbers": [
+    "2023-717"
+   ],
+   "votes": 64,
+   "file": 6207
+  }
  ],
  "implications": {
-  "resolutions": 2160,
-  "withEmptySeat": 154,
-  "threeVoting": 0,
+  "from": "2018-09-13",
+  "resolutions": 7623,
+  "withEmptySeat": 1461,
+  "threeVoting": 101,
   "bareMinimum": [
+   {
+    "date": "2018-10-16",
+    "number": "2018-784",
+    "missing": [
+     "Wooten"
+    ],
+    "ayes": 3,
+    "file": 6374
+   },
+   {
+    "date": "2018-10-16",
+    "number": "2018-758",
+    "missing": [
+     "Wooten"
+    ],
+    "ayes": 3,
+    "file": 6374
+   },
+   {
+    "date": "2018-12-04",
+    "number": "2018-919",
+    "missing": [
+     "Hubbard"
+    ],
+    "ayes": 3,
+    "file": 7047
+   },
+   {
+    "date": "2018-12-04",
+    "number": "2018-921",
+    "missing": [
+     "Hubbard"
+    ],
+    "ayes": 3,
+    "file": 7047
+   },
+   {
+    "date": "2019-01-03",
+    "number": "2019-31",
+    "missing": [
+     "Giglio"
+    ],
+    "ayes": 3,
+    "file": 2591
+   },
+   {
+    "date": "2019-01-03",
+    "number": "2019-41",
+    "missing": [
+     "Giglio"
+    ],
+    "ayes": 3,
+    "file": 2591
+   },
+   {
+    "date": "2019-01-15",
+    "number": "2019-74",
+    "missing": [
+     "Hubbard"
+    ],
+    "ayes": 3,
+    "file": 2768
+   },
+   {
+    "date": "2019-02-05",
+    "number": "2019-100",
+    "missing": [
+     "Hubbard"
+    ],
+    "ayes": 3,
+    "file": 3054
+   },
+   {
+    "date": "2019-11-06",
+    "number": "2019-793",
+    "missing": [
+     "Jens-Smith",
+     "Wooten"
+    ],
+    "ayes": 3,
+    "file": 6655
+   },
+   {
+    "date": "2019-11-06",
+    "number": "2019-794",
+    "missing": [
+     "Jens-Smith",
+     "Wooten"
+    ],
+    "ayes": 3,
+    "file": 6655
+   },
+   {
+    "date": "2019-11-06",
+    "number": "2019-795",
+    "missing": [
+     "Jens-Smith",
+     "Wooten"
+    ],
+    "ayes": 3,
+    "file": 6655
+   },
+   {
+    "date": "2019-11-06",
+    "number": "2019-797",
+    "missing": [
+     "Jens-Smith",
+     "Wooten"
+    ],
+    "ayes": 3,
+    "file": 6655
+   },
+   {
+    "date": "2019-11-06",
+    "number": "2019-798",
+    "missing": [
+     "Jens-Smith",
+     "Wooten"
+    ],
+    "ayes": 3,
+    "file": 6655
+   },
+   {
+    "date": "2019-11-06",
+    "number": "2019-800",
+    "missing": [
+     "Jens-Smith",
+     "Wooten"
+    ],
+    "ayes": 3,
+    "file": 6655
+   },
+   {
+    "date": "2019-11-06",
+    "number": "2019-801",
+    "missing": [
+     "Jens-Smith",
+     "Wooten"
+    ],
+    "ayes": 3,
+    "file": 6655
+   },
+   {
+    "date": "2019-11-06",
+    "number": "2019-802",
+    "missing": [
+     "Jens-Smith",
+     "Wooten"
+    ],
+    "ayes": 3,
+    "file": 6655
+   },
+   {
+    "date": "2019-11-06",
+    "number": "2019-803",
+    "missing": [
+     "Jens-Smith",
+     "Wooten"
+    ],
+    "ayes": 3,
+    "file": 6655
+   },
+   {
+    "date": "2019-11-06",
+    "number": "2019-804",
+    "missing": [
+     "Jens-Smith",
+     "Wooten"
+    ],
+    "ayes": 3,
+    "file": 6655
+   },
+   {
+    "date": "2019-11-06",
+    "number": "2019-805",
+    "missing": [
+     "Jens-Smith",
+     "Wooten"
+    ],
+    "ayes": 3,
+    "file": 6655
+   },
+   {
+    "date": "2019-11-06",
+    "number": "2019-806",
+    "missing": [
+     "Jens-Smith",
+     "Wooten"
+    ],
+    "ayes": 3,
+    "file": 6655
+   },
+   {
+    "date": "2019-11-06",
+    "number": "2019-807",
+    "missing": [
+     "Jens-Smith",
+     "Wooten"
+    ],
+    "ayes": 3,
+    "file": 6655
+   },
+   {
+    "date": "2019-11-06",
+    "number": "2019-808",
+    "missing": [
+     "Jens-Smith",
+     "Wooten"
+    ],
+    "ayes": 3,
+    "file": 6655
+   },
+   {
+    "date": "2019-11-06",
+    "number": "2019-809",
+    "missing": [
+     "Jens-Smith",
+     "Wooten"
+    ],
+    "ayes": 3,
+    "file": 6655
+   },
+   {
+    "date": "2019-11-06",
+    "number": "2019-810",
+    "missing": [
+     "Jens-Smith",
+     "Wooten"
+    ],
+    "ayes": 3,
+    "file": 6655
+   },
+   {
+    "date": "2019-11-06",
+    "number": "2019-811",
+    "missing": [
+     "Jens-Smith",
+     "Wooten"
+    ],
+    "ayes": 3,
+    "file": 6655
+   },
+   {
+    "date": "2019-11-06",
+    "number": "2019-812",
+    "missing": [
+     "Jens-Smith",
+     "Wooten"
+    ],
+    "ayes": 3,
+    "file": 6655
+   },
+   {
+    "date": "2019-11-06",
+    "number": "2019-813",
+    "missing": [
+     "Jens-Smith",
+     "Wooten"
+    ],
+    "ayes": 3,
+    "file": 6655
+   },
+   {
+    "date": "2019-11-06",
+    "number": "2019-814",
+    "missing": [
+     "Jens-Smith",
+     "Wooten"
+    ],
+    "ayes": 3,
+    "file": 6655
+   },
+   {
+    "date": "2019-11-06",
+    "number": "2019-815",
+    "missing": [
+     "Jens-Smith",
+     "Wooten"
+    ],
+    "ayes": 3,
+    "file": 6655
+   },
+   {
+    "date": "2019-11-06",
+    "number": "2019-816",
+    "missing": [
+     "Jens-Smith",
+     "Wooten"
+    ],
+    "ayes": 3,
+    "file": 6655
+   },
+   {
+    "date": "2019-11-06",
+    "number": "2019-817",
+    "missing": [
+     "Jens-Smith",
+     "Wooten"
+    ],
+    "ayes": 3,
+    "file": 6655
+   },
+   {
+    "date": "2019-11-06",
+    "number": "2019-818",
+    "missing": [
+     "Jens-Smith",
+     "Wooten"
+    ],
+    "ayes": 3,
+    "file": 6655
+   },
+   {
+    "date": "2019-11-06",
+    "number": "2019-819",
+    "missing": [
+     "Jens-Smith",
+     "Wooten"
+    ],
+    "ayes": 3,
+    "file": 6655
+   },
+   {
+    "date": "2019-11-06",
+    "number": "2019-821",
+    "missing": [
+     "Jens-Smith",
+     "Wooten"
+    ],
+    "ayes": 3,
+    "file": 6655
+   },
+   {
+    "date": "2019-11-06",
+    "number": "2019-822",
+    "missing": [
+     "Jens-Smith",
+     "Wooten"
+    ],
+    "ayes": 3,
+    "file": 6655
+   },
+   {
+    "date": "2019-11-06",
+    "number": "2019-823",
+    "missing": [
+     "Jens-Smith",
+     "Wooten"
+    ],
+    "ayes": 3,
+    "file": 6655
+   },
+   {
+    "date": "2019-11-06",
+    "number": "2019-824",
+    "missing": [
+     "Jens-Smith",
+     "Wooten"
+    ],
+    "ayes": 3,
+    "file": 6655
+   },
+   {
+    "date": "2019-11-06",
+    "number": "2019-825",
+    "missing": [
+     "Jens-Smith",
+     "Wooten"
+    ],
+    "ayes": 3,
+    "file": 6655
+   },
+   {
+    "date": "2019-11-06",
+    "number": "2019-826",
+    "missing": [
+     "Jens-Smith",
+     "Wooten"
+    ],
+    "ayes": 3,
+    "file": 6655
+   },
+   {
+    "date": "2019-12-10",
+    "number": "2019-888",
+    "missing": [
+     "Giglio",
+     "Wooten"
+    ],
+    "ayes": 3,
+    "file": 7124
+   },
+   {
+    "date": "2020-08-18",
+    "number": "2020-408",
+    "missing": [
+     "Hubbard"
+    ],
+    "ayes": 3,
+    "file": 5603
+   },
+   {
+    "date": "2020-08-18",
+    "number": "2020-409",
+    "missing": [
+     "Hubbard"
+    ],
+    "ayes": 3,
+    "file": 5603
+   },
+   {
+    "date": "2021-09-08",
+    "number": "2021-566",
+    "missing": [
+     "Hubbard"
+    ],
+    "ayes": 3,
+    "file": 5869
+   },
+   {
+    "date": "2021-11-10",
+    "number": "2021-708",
+    "missing": [
+     "Hubbard"
+    ],
+    "ayes": 3,
+    "file": 6731
+   },
+   {
+    "date": "2022-03-16",
+    "number": "2022-212",
+    "missing": [
+     "Hubbard",
+     "Beyrodt"
+    ],
+    "ayes": 3,
+    "file": 3551
+   },
+   {
+    "date": "2022-03-16",
+    "number": "2022-213",
+    "missing": [
+     "Hubbard",
+     "Beyrodt"
+    ],
+    "ayes": 3,
+    "file": 3551
+   },
+   {
+    "date": "2022-03-16",
+    "number": "2022-214",
+    "missing": [
+     "Hubbard",
+     "Beyrodt"
+    ],
+    "ayes": 3,
+    "file": 3551
+   },
+   {
+    "date": "2022-03-16",
+    "number": "2022-215",
+    "missing": [
+     "Hubbard",
+     "Beyrodt"
+    ],
+    "ayes": 3,
+    "file": 3551
+   },
+   {
+    "date": "2022-03-16",
+    "number": "2022-216",
+    "missing": [
+     "Hubbard",
+     "Beyrodt"
+    ],
+    "ayes": 3,
+    "file": 3551
+   },
+   {
+    "date": "2022-03-16",
+    "number": "2022-217",
+    "missing": [
+     "Hubbard",
+     "Beyrodt"
+    ],
+    "ayes": 3,
+    "file": 3551
+   },
+   {
+    "date": "2022-03-16",
+    "number": "2022-218",
+    "missing": [
+     "Hubbard",
+     "Beyrodt"
+    ],
+    "ayes": 3,
+    "file": 3551
+   },
+   {
+    "date": "2022-03-16",
+    "number": "2022-219",
+    "missing": [
+     "Hubbard",
+     "Beyrodt"
+    ],
+    "ayes": 3,
+    "file": 3551
+   },
+   {
+    "date": "2022-03-16",
+    "number": "2022-220",
+    "missing": [
+     "Hubbard",
+     "Beyrodt"
+    ],
+    "ayes": 3,
+    "file": 3551
+   },
+   {
+    "date": "2022-03-16",
+    "number": "2022-221",
+    "missing": [
+     "Hubbard",
+     "Beyrodt"
+    ],
+    "ayes": 3,
+    "file": 3551
+   },
+   {
+    "date": "2022-03-16",
+    "number": "2022-222",
+    "missing": [
+     "Hubbard",
+     "Beyrodt"
+    ],
+    "ayes": 3,
+    "file": 3551
+   },
+   {
+    "date": "2022-03-16",
+    "number": "2022-223",
+    "missing": [
+     "Hubbard",
+     "Beyrodt"
+    ],
+    "ayes": 3,
+    "file": 3551
+   },
+   {
+    "date": "2022-03-16",
+    "number": "2022-224",
+    "missing": [
+     "Hubbard",
+     "Beyrodt"
+    ],
+    "ayes": 3,
+    "file": 3551
+   },
+   {
+    "date": "2022-03-16",
+    "number": "2022-225",
+    "missing": [
+     "Hubbard",
+     "Beyrodt"
+    ],
+    "ayes": 3,
+    "file": 3551
+   },
+   {
+    "date": "2022-03-16",
+    "number": "2022-226",
+    "missing": [
+     "Hubbard",
+     "Beyrodt"
+    ],
+    "ayes": 3,
+    "file": 3551
+   },
+   {
+    "date": "2022-03-16",
+    "number": "2022-227",
+    "missing": [
+     "Hubbard",
+     "Beyrodt"
+    ],
+    "ayes": 3,
+    "file": 3551
+   },
+   {
+    "date": "2022-03-16",
+    "number": "2022-228",
+    "missing": [
+     "Hubbard",
+     "Beyrodt"
+    ],
+    "ayes": 3,
+    "file": 3551
+   },
+   {
+    "date": "2022-03-16",
+    "number": "2022-229",
+    "missing": [
+     "Hubbard",
+     "Beyrodt"
+    ],
+    "ayes": 3,
+    "file": 3551
+   },
+   {
+    "date": "2022-03-16",
+    "number": "2022-230",
+    "missing": [
+     "Hubbard",
+     "Beyrodt"
+    ],
+    "ayes": 3,
+    "file": 3551
+   },
+   {
+    "date": "2022-03-16",
+    "number": "2022-231",
+    "missing": [
+     "Hubbard",
+     "Beyrodt"
+    ],
+    "ayes": 3,
+    "file": 3551
+   },
+   {
+    "date": "2022-03-16",
+    "number": "2022-232",
+    "missing": [
+     "Hubbard",
+     "Beyrodt"
+    ],
+    "ayes": 3,
+    "file": 3551
+   },
+   {
+    "date": "2022-03-16",
+    "number": "2022-233",
+    "missing": [
+     "Hubbard",
+     "Beyrodt"
+    ],
+    "ayes": 3,
+    "file": 3551
+   },
+   {
+    "date": "2022-03-16",
+    "number": "2022-234",
+    "missing": [
+     "Hubbard",
+     "Beyrodt"
+    ],
+    "ayes": 3,
+    "file": 3551
+   },
+   {
+    "date": "2022-03-16",
+    "number": "2022-235",
+    "missing": [
+     "Hubbard",
+     "Beyrodt"
+    ],
+    "ayes": 3,
+    "file": 3551
+   },
+   {
+    "date": "2022-03-16",
+    "number": "2022-236",
+    "missing": [
+     "Hubbard",
+     "Beyrodt"
+    ],
+    "ayes": 3,
+    "file": 3551
+   },
+   {
+    "date": "2022-03-16",
+    "number": "2022-237",
+    "missing": [
+     "Hubbard",
+     "Beyrodt"
+    ],
+    "ayes": 3,
+    "file": 3551
+   },
+   {
+    "date": "2022-03-16",
+    "number": "2022-238",
+    "missing": [
+     "Hubbard",
+     "Beyrodt"
+    ],
+    "ayes": 3,
+    "file": 3551
+   },
+   {
+    "date": "2022-03-16",
+    "number": "2022-239",
+    "missing": [
+     "Hubbard",
+     "Beyrodt"
+    ],
+    "ayes": 3,
+    "file": 3551
+   },
+   {
+    "date": "2022-03-16",
+    "number": "2022-240",
+    "missing": [
+     "Hubbard",
+     "Beyrodt"
+    ],
+    "ayes": 3,
+    "file": 3551
+   },
+   {
+    "date": "2022-03-16",
+    "number": "2022-242",
+    "missing": [
+     "Hubbard",
+     "Beyrodt"
+    ],
+    "ayes": 3,
+    "file": 3551
+   },
+   {
+    "date": "2022-03-16",
+    "number": "2022-243",
+    "missing": [
+     "Hubbard",
+     "Beyrodt"
+    ],
+    "ayes": 3,
+    "file": 3551
+   },
+   {
+    "date": "2022-03-16",
+    "number": "2022-244",
+    "missing": [
+     "Hubbard",
+     "Beyrodt"
+    ],
+    "ayes": 3,
+    "file": 3551
+   },
+   {
+    "date": "2022-03-16",
+    "number": "2022-245",
+    "missing": [
+     "Hubbard",
+     "Beyrodt"
+    ],
+    "ayes": 3,
+    "file": 3551
+   },
+   {
+    "date": "2022-12-20",
+    "number": "2022-864",
+    "missing": [
+     "Aguiar",
+     "Beyrodt"
+    ],
+    "ayes": 3,
+    "file": 7276
+   },
+   {
+    "date": "2022-12-20",
+    "number": "2022-865",
+    "missing": [
+     "Aguiar",
+     "Beyrodt"
+    ],
+    "ayes": 3,
+    "file": 7276
+   },
+   {
+    "date": "2022-12-20",
+    "number": "2022-866",
+    "missing": [
+     "Aguiar",
+     "Beyrodt"
+    ],
+    "ayes": 3,
+    "file": 7276
+   },
+   {
+    "date": "2022-12-20",
+    "number": "2022-867",
+    "missing": [
+     "Aguiar",
+     "Beyrodt"
+    ],
+    "ayes": 3,
+    "file": 7276
+   },
+   {
+    "date": "2022-12-20",
+    "number": "2022-868",
+    "missing": [
+     "Aguiar",
+     "Beyrodt"
+    ],
+    "ayes": 3,
+    "file": 7276
+   },
+   {
+    "date": "2022-12-20",
+    "number": "2022-869",
+    "missing": [
+     "Aguiar",
+     "Beyrodt"
+    ],
+    "ayes": 3,
+    "file": 7276
+   },
+   {
+    "date": "2022-12-20",
+    "number": "2022-870",
+    "missing": [
+     "Aguiar",
+     "Beyrodt"
+    ],
+    "ayes": 3,
+    "file": 7276
+   },
+   {
+    "date": "2022-12-20",
+    "number": "2022-871",
+    "missing": [
+     "Aguiar",
+     "Beyrodt"
+    ],
+    "ayes": 3,
+    "file": 7276
+   },
+   {
+    "date": "2022-12-20",
+    "number": "2022-872",
+    "missing": [
+     "Aguiar",
+     "Beyrodt"
+    ],
+    "ayes": 3,
+    "file": 7276
+   },
+   {
+    "date": "2022-12-20",
+    "number": "2022-874",
+    "missing": [
+     "Aguiar",
+     "Beyrodt"
+    ],
+    "ayes": 3,
+    "file": 7276
+   },
+   {
+    "date": "2022-12-20",
+    "number": "2022-875",
+    "missing": [
+     "Aguiar",
+     "Beyrodt"
+    ],
+    "ayes": 3,
+    "file": 7276
+   },
+   {
+    "date": "2022-12-20",
+    "number": "2022-876",
+    "missing": [
+     "Aguiar",
+     "Beyrodt"
+    ],
+    "ayes": 3,
+    "file": 7276
+   },
+   {
+    "date": "2022-12-20",
+    "number": "2022-877",
+    "missing": [
+     "Aguiar",
+     "Beyrodt"
+    ],
+    "ayes": 3,
+    "file": 7276
+   },
+   {
+    "date": "2022-12-20",
+    "number": "2022-878",
+    "missing": [
+     "Aguiar",
+     "Beyrodt"
+    ],
+    "ayes": 3,
+    "file": 7276
+   },
+   {
+    "date": "2022-12-20",
+    "number": "2022-879",
+    "missing": [
+     "Aguiar",
+     "Beyrodt"
+    ],
+    "ayes": 3,
+    "file": 7276
+   },
+   {
+    "date": "2022-12-20",
+    "number": "2022-880",
+    "missing": [
+     "Aguiar",
+     "Beyrodt"
+    ],
+    "ayes": 3,
+    "file": 7276
+   },
+   {
+    "date": "2022-12-20",
+    "number": "2022-881",
+    "missing": [
+     "Aguiar",
+     "Beyrodt"
+    ],
+    "ayes": 3,
+    "file": 7276
+   },
+   {
+    "date": "2022-12-20",
+    "number": "2022-882",
+    "missing": [
+     "Aguiar",
+     "Beyrodt"
+    ],
+    "ayes": 3,
+    "file": 7276
+   },
+   {
+    "date": "2022-12-20",
+    "number": "2022-883",
+    "missing": [
+     "Aguiar",
+     "Beyrodt"
+    ],
+    "ayes": 3,
+    "file": 7276
+   },
+   {
+    "date": "2022-12-20",
+    "number": "2022-884",
+    "missing": [
+     "Aguiar",
+     "Beyrodt"
+    ],
+    "ayes": 3,
+    "file": 7276
+   },
+   {
+    "date": "2022-12-20",
+    "number": "2022-885",
+    "missing": [
+     "Aguiar",
+     "Beyrodt"
+    ],
+    "ayes": 3,
+    "file": 7276
+   },
+   {
+    "date": "2022-12-20",
+    "number": "2022-886",
+    "missing": [
+     "Aguiar",
+     "Beyrodt"
+    ],
+    "ayes": 3,
+    "file": 7276
+   },
+   {
+    "date": "2022-12-20",
+    "number": "2022-887",
+    "missing": [
+     "Aguiar",
+     "Beyrodt"
+    ],
+    "ayes": 3,
+    "file": 7276
+   },
+   {
+    "date": "2022-12-20",
+    "number": "2022-888",
+    "missing": [
+     "Aguiar",
+     "Beyrodt"
+    ],
+    "ayes": 3,
+    "file": 7276
+   },
+   {
+    "date": "2022-12-20",
+    "number": "2022-889",
+    "missing": [
+     "Aguiar",
+     "Beyrodt"
+    ],
+    "ayes": 3,
+    "file": 7276
+   },
+   {
+    "date": "2022-12-20",
+    "number": "2022-890",
+    "missing": [
+     "Aguiar",
+     "Beyrodt"
+    ],
+    "ayes": 3,
+    "file": 7276
+   },
+   {
+    "date": "2022-12-20",
+    "number": "2022-891",
+    "missing": [
+     "Aguiar",
+     "Beyrodt"
+    ],
+    "ayes": 3,
+    "file": 7276
+   },
+   {
+    "date": "2022-12-20",
+    "number": "2022-892",
+    "missing": [
+     "Aguiar",
+     "Beyrodt"
+    ],
+    "ayes": 3,
+    "file": 7276
+   },
+   {
+    "date": "2022-12-20",
+    "number": "2022-894",
+    "missing": [
+     "Aguiar",
+     "Beyrodt"
+    ],
+    "ayes": 3,
+    "file": 7276
+   },
+   {
+    "date": "2023-02-01",
+    "number": "2023-78",
+    "missing": [
+     "Aguiar",
+     "Kern"
+    ],
+    "ayes": 3,
+    "file": 2969
+   },
+   {
+    "date": "2023-10-03",
+    "number": "2023-751",
+    "missing": [
+     "Beyrodt"
+    ],
+    "ayes": 3,
+    "file": 6207
+   },
+   {
+    "date": "2024-06-14",
+    "number": "2024-561",
+    "missing": [
+     "Kern",
+     "Merrifield"
+    ],
+    "ayes": 3,
+    "file": 4732
+   },
+   {
+    "date": "2024-06-14",
+    "number": "2024-562",
+    "missing": [
+     "Kern",
+     "Merrifield"
+    ],
+    "ayes": 3,
+    "file": 4732
+   },
+   {
+    "date": "2024-07-31",
+    "number": "2024-678",
+    "missing": [
+     "Rothwell",
+     "Kern"
+    ],
+    "ayes": 3,
+    "file": 5325
+   },
+   {
+    "date": "2024-07-31",
+    "number": "2024-679",
+    "missing": [
+     "Rothwell",
+     "Kern"
+    ],
+    "ayes": 3,
+    "file": 5325
+   },
    {
     "date": "2025-03-04",
     "number": "2025-220",
-    "title": "Ratifies the Transfer of an Employee into a Provisional Appointment of a Community Development Program Analyst",
-    "result": "ADOPTED [3 TO 1]",
     "missing": [
      "Hubbard"
     ],
@@ -299,8 +5167,6 @@
    {
     "date": "2025-03-04",
     "number": "2025-234",
-    "title": "Assumes Lead Agency, Issues Conditional Negative Declaration for the Site Plan Application of Island Water Park (D/B/A Scott's Pointe) 5835 Middle Country Road, Calverton, NY SCTM No. 600- 135-1-7.34",
-    "result": "ADOPTED [3 TO 1]",
     "missing": [
      "Hubbard"
     ],
@@ -309,25 +5175,152 @@
    {
     "date": "2025-12-30",
     "number": "2025-1036",
-    "title": "Approves Transfer of Funds for the Suffolk County Fiscal Year 2024 & 2025 Community Development Block Grant Funds",
-    "result": "ADOPTED [3 - 1]",
     "missing": [
      "Rothwell"
     ],
     "ayes": 3
    }
   ],
-  "couldHaveChanged": [],
+  "couldHaveChanged": [
+   {
+    "date": "2019-11-06",
+    "number": "2019-799",
+    "missing": [
+     "Jens-Smith",
+     "Wooten"
+    ],
+    "ayes": 1,
+    "file": 6655
+   }
+  ],
   "failed": [
+   {
+    "date": "2018-12-18",
+    "number": "2018-957",
+    "missing": [],
+    "ayes": 0,
+    "file": 7226
+   },
+   {
+    "date": "2019-05-07",
+    "number": "2019-361",
+    "missing": [],
+    "ayes": 2,
+    "file": 4290
+   },
+   {
+    "date": "2019-05-22",
+    "number": "2019-399",
+    "missing": [
+     "Giglio"
+    ],
+    "ayes": 1,
+    "file": 4483
+   },
+   {
+    "date": "2019-06-04",
+    "number": "2019-444",
+    "missing": [],
+    "ayes": 2,
+    "file": 4621
+   },
+   {
+    "date": "2019-07-02",
+    "number": "2019-525",
+    "missing": [],
+    "ayes": 0,
+    "file": 4991
+   },
+   {
+    "date": "2019-07-02",
+    "number": "2019-526",
+    "missing": [],
+    "ayes": 0,
+    "file": 4991
+   },
+   {
+    "date": "2019-07-02",
+    "number": "2019-527",
+    "missing": [],
+    "ayes": 0,
+    "file": 4991
+   },
+   {
+    "date": "2019-10-02",
+    "number": "2019-752",
+    "missing": [],
+    "ayes": 2,
+    "file": 6181
+   },
+   {
+    "date": "2019-11-06",
+    "number": "2019-799",
+    "missing": [
+     "Jens-Smith",
+     "Wooten"
+    ],
+    "ayes": 1,
+    "file": 6655
+   },
+   {
+    "date": "2019-11-19",
+    "number": "2019-843",
+    "missing": [],
+    "ayes": 2,
+    "file": 6874
+   },
+   {
+    "date": "2021-07-07",
+    "number": "2021-472",
+    "missing": [],
+    "ayes": 2,
+    "file": 5107
+   },
+   {
+    "date": "2022-05-18",
+    "number": "2022-384",
+    "missing": [
+     "Aguiar"
+    ],
+    "ayes": 0,
+    "file": 4411
+   },
+   {
+    "date": "2022-10-04",
+    "number": "2022-671",
+    "missing": [],
+    "ayes": 0,
+    "file": 6233
+   },
+   {
+    "date": "2023-01-04",
+    "number": "2023-39",
+    "missing": [],
+    "ayes": 2,
+    "file": 2637
+   },
+   {
+    "date": "2024-05-07",
+    "number": "2024-392",
+    "missing": [],
+    "ayes": 0,
+    "file": 4294
+   },
+   {
+    "date": "2024-11-19",
+    "number": "2024-880",
+    "missing": [],
+    "ayes": 0,
+    "file": 6878
+   },
    {
     "date": "2025-01-07",
     "number": "2024-925",
-    "title": "Awards Re-Bid for Meetinghouse Creek Stormwater Wetland and Habitat Restoration Project",
-    "result": "NOT ADOPTED [0 TO 5]",
     "missing": [],
     "ayes": 0
    }
   ]
  },
+ "unlisted": [],
  "notes": []
 }

@@ -1,6 +1,12 @@
 import PageShell from '../../components/PageShell'
 import PlainCallout from '../../components/PlainCallout'
 import data from '../../public/data/officials-pensions.json'
+import { supervisorResult2026 as race } from '../../lib/election-results-2026'
+import { inOffice, longDate, nextTerm } from '../../lib/office-terms'
+
+const base = process.env.NEXT_PUBLIC_BASE_PATH || ''
+const num = (n: number) => n.toLocaleString('en-US')
+const [halpin, rothwell] = race.candidates
 
 const card = { background: 'var(--rbl-surface)', border: '1px solid var(--rbl-border-subtle)', borderRadius: 16, padding: 18 } as const
 
@@ -21,7 +27,10 @@ const ORDER = ['pension', 'unconfirmed', 'active', 'none', 'review']
 
 export default function OfficialsPage() {
   const officials = [...data.officials].sort((a, b) => ORDER.indexOf(a.status) - ORDER.indexOf(b.status))
-  const pensionCount = data.officials.filter((o) => o.status === 'pension').length
+  // Who is in office, and until when, comes from lib/office-terms.ts, so someone who has left isn't counted as serving.
+  const termOf = (name: string) => inOffice().find((t) => name.endsWith(t.last))
+  const serving = data.officials.filter((o) => termOf(o.name))
+  const former = data.officials.filter((o) => !termOf(o.name))
   const labels = data.statusLabels as Record<string, string>
 
   return (
@@ -31,15 +40,16 @@ export default function OfficialsPage() {
       </div>
 
       <section style={{ ...card, display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(180px,1fr))', gap: 12, marginBottom: 16 }}>
-        <Stat label="Elected officials reviewed" value={String(data.officials.length)} />
-        <Stat label="Collect a public pension while serving" value={String(pensionCount)} accent />
-        <Stat label="Still-active career public employees" value={String(data.officials.filter((o) => o.status === 'active').length)} />
+        <Stat label="Elected officials in office now" value={String(serving.length)} />
+        <Stat label="Of them, collecting a public pension" value={String(serving.filter((o) => o.status === 'pension').length)} accent />
+        <Stat label="Of them, career public employees still working" value={String(serving.filter((o) => o.status === 'active').length)} />
       </section>
 
       <PlainCallout title="What counts here">
         We flag officials <strong>collecting</strong> a New York pension while in office: retirees from a government
         career. People still working a public job (even a long one) are <em>building</em> a pension, not drawing one, so
         they’re listed separately. Private-sector business owners have no public pension at all.
+        {former.length > 0 && <> Also listed: {former.map((o) => o.name).join(', ')}, who {former.length === 1 ? "has left office and isn’t" : "have left office and aren’t"} in the counts above.</>}
       </PlainCallout>
 
       <div style={{ display: 'grid', gap: 12, marginTop: 4 }}>
@@ -56,7 +66,8 @@ export default function OfficialsPage() {
                   {labels[o.status]}
                 </span>
               </div>
-              <p style={{ color: 'var(--rbl-text-strong)', fontSize: 14.5, lineHeight: 1.55, margin: '10px 0 6px' }}>{o.background}</p>
+              <TermLine name={o.name} />
+              <p style={{ color: 'var(--rbl-text-strong)', fontSize: 14.5, lineHeight: 1.55, margin: '6px 0' }}>{o.background}</p>
               <p style={{ color: o.status === 'pension' ? 'var(--rbl-warn-strong)' : 'var(--rbl-text-body)', fontSize: 14, lineHeight: 1.55, margin: 0, fontWeight: o.status === 'pension' ? 700 : 400 }}>{o.pension}</p>
               {o.sources?.length > 0 && (
                 <div style={{ color: 'var(--rbl-text-muted)', fontSize: 12, marginTop: 8, lineHeight: 1.45 }}>Sources: {o.sources.join(' · ')}</div>
@@ -67,15 +78,17 @@ export default function OfficialsPage() {
       </div>
 
       <section style={{ ...card, marginTop: 16 }}>
-        <div style={{ color: 'var(--rbl-violet)', fontWeight: 700, fontSize: 13.5 }}>Coming up</div>
-        <h3 style={{ margin: '4px 0 8px', color: 'var(--rbl-title)' }}>The 2026 Town Supervisor race</h3>
-        <p style={{ color: 'var(--rbl-text-strong)', fontSize: 14.5, lineHeight: 1.6, margin: 0 }}>
-          Riverhead&apos;s next Supervisor election is in <strong>November 2026</strong>: Republican councilman
-          {' '}<strong>Kenneth Rothwell</strong> (nominated by the Riverhead GOP in February 2026) against incumbent Democrat
-          {' '}<strong>Jerry Halpin</strong>, who won the seat by 37 votes in 2025. New York&apos;s shift toward even-year
-          local elections is what puts this contest on the 2026 ballot so soon after the last one.
+        <h2 style={{ margin: '0 0 8px', color: 'var(--rbl-title)', fontSize: 20 }}>The November 2026 Supervisor race</h2>
+        <p style={{ color: 'var(--rbl-text-strong)', fontSize: 15.5, lineHeight: 1.6, margin: 0 }}>
+          Supervisor <strong>Jerry Halpin</strong> led Councilman <strong>Kenneth Rothwell</strong> {num(halpin.votes)} votes to{' '}
+          {num(rothwell.votes)} on {race.electionDate}, for a two-year term from January 1, 2027 to December 31, 2028. The County still marked the count
+          unofficial on December 22. Only the Supervisor&apos;s seat was on that ballot, because New York&apos;s move to even-year elections had cut the
+          term won in 2025 to one year. Rothwell&apos;s Council seat runs through December 31, 2028.
         </p>
-        <div style={{ color: 'var(--rbl-text-muted)', fontSize: 12, marginTop: 8, lineHeight: 1.45 }}>Sources: Riverhead News-Review, “Riverhead GOP nominate Kenneth Rothwell for town supervisor” (Feb. 2026) · NYS Board of Elections, even-year local-elections guidance (2025).</div>
+        <div style={{ color: 'var(--rbl-text-muted)', fontSize: 13.5, marginTop: 8, lineHeight: 1.45 }}>
+          Source: <a href={race.source.url} style={{ color: 'var(--rbl-link)', fontWeight: 600 }}>Suffolk County Board of Elections</a>. Every elected
+          official&apos;s term is on <a href={`${base}/town-history/#now`} style={{ color: 'var(--rbl-link)', fontWeight: 600 }}>Elected officials and their terms</a>.
+        </div>
       </section>
 
       <section style={{ ...card, marginTop: 12, background: 'var(--rbl-surface-2)' }}>
@@ -83,6 +96,18 @@ export default function OfficialsPage() {
         <p style={{ color: 'var(--rbl-text-muted)', fontSize: 12.5, lineHeight: 1.5, margin: '10px 0 0' }}>Sources: {data.sources.join(' · ')}</p>
       </section>
     </PageShell>
+  )
+}
+
+/** When the official's term ends, from the terms file. */
+function TermLine({ name }: { name: string }) {
+  const term = inOffice().find((t) => name.endsWith(t.last))
+  if (!term) return null
+  const next = nextTerm(term)
+  return (
+    <p style={{ color: 'var(--rbl-text-muted)', fontSize: 14.5, margin: '4px 0 0' }}>
+      Term ends {longDate(term.ends)}{next && `; re-elected through ${longDate(next.ends)}`}
+    </p>
   )
 }
 

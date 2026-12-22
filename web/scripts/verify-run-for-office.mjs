@@ -55,6 +55,14 @@ for (const name of ['Superintendent of Highways', 'Supervisor']) {
   if (ON_BALLOT_2027.some((s) => s.office.startsWith(name))) fail(`${name} is listed for 2027`)
 }
 if (!NOT_ON_BALLOT_2027.some((o) => o.office === 'Supervisor')) fail('the Supervisor is missing from the offices not on the ballot')
+// Every seat's holder and end date is the one in the site's terms file.
+const terms = JSON.parse(readFileSync(join(root, 'public/data/office-terms.json'), 'utf8')).terms.filter((t) => t.starts <= '2027-06-30' && t.ends >= '2027-06-30')
+for (const t of terms) {
+  const up = t.ends === '2027-12-31'
+  const said = (up ? ON_BALLOT_2027.map((s) => s.holder) : NOT_ON_BALLOT_2027.map((s) => s.why)).filter((s) => s.includes(t.last))
+  if (said.length !== 1 || (!up && !said[0].includes('December 31, 2028'))) fail(`${t.name}'s term ends ${t.ends}, but the page says ${JSON.stringify(said)}`)
+}
+if (terms.filter((t) => t.ends === '2027-12-31').length !== seatCount) fail('the seats on the 2027 ballot are not the terms that end in 2027')
 
 // Steps and sources
 for (const s of STEPS) if (!/§/.test(s.source)) fail(`step "${s.title}" names no statute`)

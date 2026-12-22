@@ -180,6 +180,53 @@ main code{overflow-wrap:anywhere}
 .rbl-dated>li{display:grid;grid-template-columns:9.5rem minmax(0,1fr);gap:2px 16px}
 @media(max-width:640px){.rbl-dated>li{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:560px){.rbl-rounds th[scope=row]{display:block;width:auto!important;padding:4px 0!important}.rbl-rounds td{border:0;padding:4px 0!important}}
+/* Board attendance (components/AttendanceMember.tsx). A card per member: who on the left, each term on the right, and in it a bar for every meeting of every year, tall and dark for one missed. The words beside each row say the same, so nothing rests on the bars. */
+.rbl-att{container-type:inline-size;margin:0 0 12px;padding:16px 18px;border:1px solid var(--rbl-border-subtle);border-radius:16px;background:var(--rbl-surface)}
+.rbl-att h3{margin:0;color:var(--rbl-title);font-size:19px;line-height:1.25}
+.rbl-att header p{margin:2px 0 0;color:var(--rbl-text-muted);font-size:14.5px}
+.rbl-att-term{padding:14px 0 0}.rbl-att-term+.rbl-att-term{margin-top:14px;border-top:1px solid var(--rbl-border-subtle)}
+.rbl-att-term h4{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin:0;color:var(--rbl-title);font-size:16px;line-height:1.35}
+.rbl-att-now{padding:1px 9px;border:1px solid var(--tp-line);border-radius:999px;background:var(--tp-band);color:var(--tp-ink);font-size:13px;font-weight:600}
+.rbl-att-how{margin:3px 0 0;color:var(--rbl-text-body);font-size:14.5px;line-height:1.5}
+.rbl-att-total{margin:8px 0 0;color:var(--rbl-title);font-size:17px;font-weight:700}.rbl-att-total span{font-weight:400;color:var(--rbl-text-body);font-size:15px}
+.rbl-att-votes{margin:8px 0 0;color:var(--rbl-text-muted);font-size:14px;line-height:1.5}
+.rbl-att-since{margin:10px 0 0;color:var(--rbl-text-body);font-size:15px}
+.rbl-att-years{display:grid;gap:8px;margin:8px 0 0;padding:0;list-style:none}
+.rbl-att-years li{display:grid;grid-template-columns:2.6rem minmax(0,1fr);align-items:end;gap:3px 10px;color:var(--rbl-text-body);font-size:14.5px;line-height:1.35}
+.rbl-att-years b{color:var(--rbl-text-strong);font-weight:600}
+.rbl-att-years li>span:last-child{grid-column:2}
+.rbl-att-years small{margin-left:8px;color:var(--rbl-text-muted);font-size:13.5px}
+.rbl-att-strip{display:flex;align-items:flex-end;gap:2px;height:20px}
+.rbl-att-strip i{flex:0 1 8px;min-width:3px;height:7px;border-radius:2px;background:var(--tp-line)}
+.rbl-att-strip i[data-kind=part]{height:13px;background:var(--tp-mark)}
+.rbl-att-strip i[data-kind=away]{height:20px;background:var(--rbl-title)}
+.rbl-att-strip i[data-kind=none]{background:none}
+@media(forced-colors:active){.rbl-att-strip i{forced-color-adjust:none}}
+.rbl-att-key{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;margin:0 0 12px;color:var(--rbl-text-body);font-size:14.5px}.rbl-att-key span{display:inline-flex;align-items:flex-end;gap:6px}.rbl-att-key .rbl-att-strip i{flex:0 0 8px}
+.rbl-att.is-folded{padding:0 18px}.rbl-att.is-folded[open]{padding-bottom:16px}
+.rbl-att.is-folded>summary{display:grid;gap:0 16px;padding:12px 0;cursor:pointer;list-style:none;color:var(--rbl-text-body);font-size:14.5px;line-height:1.4}
+.rbl-att.is-folded>summary h3{font-size:17px}.rbl-att.is-folded>summary h3::after{content:" +";color:var(--rbl-text-muted);font-weight:400}.rbl-att.is-folded[open]>summary h3::after{content:" \2212"}
+.rbl-att.is-folded>summary strong{color:var(--rbl-text-strong);font-weight:600}
+@container (min-width:640px){.rbl-att-years li{grid-template-columns:2.6rem minmax(0,21.5rem) minmax(0,1fr)}.rbl-att-years li>span:last-child{grid-column:auto}}
+@media(min-width:760px){.rbl-att.is-folded>summary{grid-template-columns:12rem minmax(0,1fr) auto;align-items:baseline}}
+@media(min-width:960px){article.rbl-att{display:grid;grid-template-columns:13rem minmax(0,1fr);gap:0 28px}article.rbl-att .rbl-att-term:first-child{padding-top:0}}
+.rbl-att-absences{border-top:1px solid var(--rbl-border-subtle)}
+.rbl-att-absences>summary{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px;padding:10px 0;cursor:pointer;color:var(--rbl-text-body);font-size:15.5px}.rbl-att-absences>summary strong{color:var(--rbl-title);font-size:17px}.rbl-att-absences>summary::after{content:"+";color:var(--rbl-text-muted)}.rbl-att-absences[open]>summary::after{content:"\2212"}
+.rbl-att-absences ol{display:grid;gap:12px;margin:0 0 14px;padding:0;list-style:none}
+.rbl-att-absences li{color:var(--rbl-text-body);font-size:15.5px;line-height:1.5}.rbl-att-absences li p{margin:0}
+.rbl-att-kind{margin-left:8px;color:var(--rbl-text-muted);font-size:14.5px}
+/* Its year-by-year table: the count in each cell, tinted by how many. Short names and years on a phone, so all twelve fit. */
+.rbl-years{width:100%;border-collapse:separate;border-spacing:2px;table-layout:fixed;font-size:15px}
+.rbl-years th,.rbl-years td{padding:5px 0;border:0;text-align:center;font-weight:400;color:var(--rbl-text-body)}
+.rbl-years th[scope=row],.rbl-years th:first-child{width:5.6rem;text-align:left;font-weight:600;color:var(--rbl-text-strong);white-space:nowrap}
+.rbl-years thead th{color:var(--rbl-text-muted);font-size:14px;font-weight:600}
+.rbl-years td[data-missed]{border-radius:6px;background:var(--rbl-surface-2)}
+.rbl-years td[data-missed=some]{background:var(--tp-band);color:var(--tp-ink);font-weight:600}
+.rbl-years td[data-missed=more]{background:var(--tp-line);color:var(--tp-ink);font-weight:700}
+.rbl-years-held td,.rbl-years-held th[scope=row]{color:var(--rbl-text-muted);font-weight:400}
+.rbl-years-group th[scope=colgroup]{padding-top:12px;text-align:left;color:var(--rbl-title);font-size:14.5px;font-weight:700}
+@media(max-width:759px){.rbl-years .rbl-wide{display:none}.rbl-years{font-size:14px;border-spacing:1px}}
+@media(min-width:760px){.rbl-years th[scope=row],.rbl-years th:first-child{width:11rem}}
 /* Rules for single components. They were <style> elements inside the page body, which the HTML standard does not allow (a style element belongs in head), so the W3C Nu HTML Checker failed every page on them. */
 /* Topic colours. Each of the menu's nine topics (lib/site-menu.ts) has one hue at the same lightness and strength, so a colour says where you are and none shouts: DESIGN.md has the recipe. band is a tinted ground, line its border, mark a shape or an icon, ink words on the band or on a card. A page outside the menu takes Help's slate. scripts/verify-menu.mjs measures the contrast in both modes. */
 :root{--tp-band:#ebf0f4;--tp-line:#ccd6dd;--tp-mark:#6e8393;--tp-ink:#404f5b}

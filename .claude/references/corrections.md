@@ -38,6 +38,15 @@ copy.
   agree. (2026-12-18: /meetings/ gave speakers five minutes from the void 2019
   rules; the 2025 rules give three, as /open-meetings/ already said.)
 
+- Count a record of service (attendance, votes, pay) by each person's real term
+  and by year, and give the dates they served, never the span the data happens
+  to cover. Terms are in `web/public/data/office-terms.json`; a page that names
+  someone in office takes the dates from it. When asked how a group has done,
+  cover everyone who has held the seat over the period, not only today's
+  members. (2026-12-22: /board-attendance/ said Kenneth Rothwell "served
+  2025–2026", the years counted, when the seat had been theirs since January
+  2021, and it left out everyone before 2025.)
+
 ## Design
 
 - Check every new or changed control in dark mode as well as light, and put
