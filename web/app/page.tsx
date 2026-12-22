@@ -1,39 +1,22 @@
-import { ArrowRight, FileSearch } from 'lucide-react'
+import { ArrowRight, FileSearch, Gavel, Landmark, Receipt, Users } from 'lucide-react'
 import PageShell from '../components/PageShell'
 import UpdateSummary from '../components/UpdateSummary'
-import TentativeReleased from '../components/TentativeReleased'
-import { released2027 } from '../lib/tentative-2027'
-import { stageDoc } from '../lib/budget-stages'
+import HomeTaxCard from '../components/HomeTaxCard'
+import TownHallLatest from '../components/TownHallLatest'
+import Budget2027Glance from '../components/Budget2027Glance'
+import { is2027Adopted, medianAssessed, rates2026, rates2027, residentialAssessmentRatio } from '../lib/town-tax'
 
 const base = process.env.NEXT_PUBLIC_BASE_PATH || ''
 
-// The newest 2027 stage the Town has printed, so the page does not call the Preliminary a Tentative.
-const stage2027 = stageDoc(2027, 'adopted') ? 'Adopted' : stageDoc(2027, 'preliminary') ? 'Preliminary' : 'Tentative'
-
-const popular = [
-  ...(released2027 ? [[`2027 ${stage2027} Budget`, '/tentative-2027/']] : []),
-  ['Why did my property taxes change?', '/tax-bill/'],
-  ['What changed in the budget?', '/what-changed/'],
-  ['Who gets paid the most?', '/payroll/'],
-  ['How are Town property taxes used?', '/taxpayer-impact/'],
-  ['The Board’s six changes to the 2027 budget', '/budget-amendments-2027/'],
-  ['Read the original records', '/sources/'],
-]
-
-// Where to go next, in one plain list: the four things most people come for first,
-// then the deeper records. Each line says where it goes.
-const places = [
-  { title: 'Understand your taxes', text: 'Estimate the Town portion of your bill and see what changed.', href: '/tax-bill/' },
-  { title: 'Follow the money', text: 'See how the Town property-tax amount is divided among funds and services.', href: '/taxpayer-impact/' },
-  { title: 'Payroll Explorer', text: 'Look up reported employee pay, overtime, job titles, departments, and separation payments.', href: '/payroll/' },
-  { title: 'Check fiscal health', text: 'See the Town’s savings, debt, spending trends, and other measures of financial health.', href: '/analytics/' },
-  { title: 'Budget and funds', text: 'See what each fund plans to spend, down to individual budget lines.', href: '/funds/' },
-  { title: 'Town Board votes', text: 'Follow resolutions and voting records back to meetings.', href: '/meetings/' },
-  { title: '2027 budget outlook', text: 'Compare the projection with the tax cap and the choices the Town can make.', href: '/predict-2027/' },
-  { title: 'Governance and accountability', text: 'Track the Town’s priorities, services, spending, openness and results.', href: '/governance-accountability/' },
-  { title: 'EPCAL at Calverton', text: 'Where the Town’s 1,643 acres stand after the failed sale, and what to weigh before the next deal.', href: '/epcal/' },
-  { title: 'Evidence library', text: 'Open the original Town records and State Comptroller guidance behind the analysis.', href: '/sources/' },
-]
+// The home page leads with one thing to try (the Town tax card) and what is
+// happening now (Town Hall, the 2027 budget), then four paths into the site, in
+// the menu's own words. Everything else is in the menu.
+const paths = [
+  { title: 'My taxes', icon: Receipt, links: [['Estimate your Town tax', '/tax-bill/'], ['Where your Town levy goes', '/taxpayer-impact/'], ['The property-tax cap', '/tax-cap/']] },
+  { title: 'The budget', icon: Landmark, links: [['The 2027 budget', '/tentative-2027/'], ['What changed from 2026', '/what-changed/'], ['Financial health', '/analytics/']] },
+  { title: 'Who decides', icon: Gavel, links: [['Board votes', '/meetings/'], ['How each member votes', '/board-votes/'], ['Board attendance', '/board-attendance/']] },
+  { title: 'Pay and staff', icon: Users, links: [['Employee pay and overtime', '/payroll/'], ['Top earners and overtime', '/top-earners/'], ['Fringe benefits', '/fringe-benefits/']] },
+] as const
 
 export default function Page() {
   return (
@@ -48,24 +31,38 @@ export default function Page() {
           </div>
         </section>
 
-        <section className="home-question-strip" aria-label="Popular questions">
-          <div className="home-question-label">What are you looking for?</div>
-          <div className="home-question-links">
-            {popular.map(([label, href]) => <a key={href} href={`${base}${href}`}>{label}<ArrowRight size={13} aria-hidden="true" /></a>)}
-          </div>
-        </section>
+        <div className="home-now">
+          {rates2027 && (
+            <HomeTaxCard
+              rates2026={rates2026}
+              rates2027={rates2027}
+              adopted={is2027Adopted}
+              residentialAssessmentRatio={residentialAssessmentRatio}
+              medianAssessed={medianAssessed}
+            />
+          )}
+          <TownHallLatest />
+        </div>
 
-        <TentativeReleased />
+        <Budget2027Glance />
         <UpdateSummary />
 
         <section className="home-places" aria-labelledby="home-places-title">
           <h2 id="home-places-title">What would you like to understand?</h2>
-          <ul>
-            {places.map((p) => (
-              <li key={p.href}><a href={`${base}${p.href}`}>{p.title}</a><span>{p.text}</span></li>
+          <div className="home-paths">
+            {paths.map((p) => (
+              <div key={p.title}>
+                <h3><p.icon size={18} strokeWidth={2.25} aria-hidden="true" /> {p.title}</h3>
+                <ul>
+                  {p.links.map(([label, href]) => <li key={href}><a href={`${base}${href}`}>{label}</a></li>)}
+                </ul>
+              </div>
             ))}
-          </ul>
-          <p className="home-method">Each figure on this site is labelled as reported by the Town, calculated here, or projected. <a href={`${base}/evidence/`}>How to check a figure</a> · <a href={`${base}/guide/`}>The site guide</a></p>
+          </div>
+          <p className="home-method">
+            Everything else is in the menu. Each figure on this site is labelled as reported by the Town, calculated here, or projected.{' '}
+            <a href={`${base}/evidence/`}>How to check a figure</a> · <a href={`${base}/guide/`}>The site guide</a> · <a href={`${base}/sources/`}>Original documents</a>
+          </p>
         </section>
       </div>
     </PageShell>

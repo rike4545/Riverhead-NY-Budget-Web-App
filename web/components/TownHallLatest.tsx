@@ -1,0 +1,99 @@
+'use client'
+
+import { useEffect, useState } from 'react'
+import { meetingsIndex } from '../lib/meetings'
+import { NEW_PAGES } from '../lib/site-pages'
+import scheduleJson from '../public/data/meetings/upcoming.json'
+import { eventKey, formatMeeting, newYorkNowKey } from './MeetingTimeline'
+
+// "Latest from Town Hall" on the home page: the newest meeting whose votes are
+// on record here, the next meeting the Town has scheduled, and the newest pages
+// on this site. Everything comes from data the meeting sync rewrites twice a
+// day (meetings/index.json, meetings/upcoming.json), so nothing here is edited
+// by hand except NEW_PAGES. The next meeting is worked out in the browser
+// against New York's clock, as /meetings/ does, so a meeting that has passed
+// since the last build is not offered as upcoming.
+
+type Scheduled = { slug: string; startDateTime: string; type: string }
+type Schedule = {
+  generatedAt: string
+  scheduleSource?: { title: string; url: string }
+  officialScheduleDates?: string[]
+  meetings: Scheduled[]
+}
+
+const schedule = scheduleJson as unknown as Schedule
+const base = process.env.NEXT_PUBLIC_BASE_PATH || ''
+const NEW_FOR_DAYS = 60
+const longDay = (iso: string) => new Date(`${iso}T12:00:00Z`).toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' })
+const longDate = (iso: string) => new Date(`${iso}T12:00:00Z`).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' })
+const dayKey = (iso: string) => Date.UTC(Number(iso.slice(0, 4)), Number(iso.slice(5, 7)) - 1, Number(iso.slice(8, 10)), 23, 59)
+
+/** The next meeting at or after `now` (a New York wall-clock key): a scheduled event with its time, else a date on the Town's published schedule. */
+function nextMeeting(now: number): string | null {
+  const event = schedule.meetings.map((m) => m.startDateTime).filter((t) => eventKey(t) >= now).sort((a, b) => eventKey(a) - eventKey(b))[0]
+  if (event) return formatMeeting(event)
+  const day = (schedule.officialScheduleDates ?? []).filter((d) => dayKey(d) >= now).sort()[0]
+  return day ? longDay(day) : null
+}
+
+/** What the vote record says, in words: "58 resolutions, all adopted unanimously". */
+function voteSummary(m: (typeof meetingsIndex.meetings)[number]): string {
+  const n = `${m.total} resolution${m.total === 1 ? '' : 's'}`
+  if (m.total > 0 && m.unanimous === m.total) return `${n}, all adopted unanimously`
+  const parts = [
+    m.unanimous && `${m.unanimous} unanimous`,
+    m.contested && `${m.contested} split`,
+    m.failed && `${m.failed} failed`,
+    m.tabled && `${m.tabled} tabled`,
+  ].filter(Boolean)
+  return parts.length ? `${n}: ${parts.join(', ')}` : n
+}
+
+export default function TownHallLatest() {
+  // Until the browser's clock is read, the build's date stands in for today.
+  const [now, setNow] = useState(() => dayKey(schedule.generatedAt) - 23 * 3_600_000 - 59 * 60_000)
+  useEffect(() => setNow(newYorkNowKey()), [])
+
+  const latest = meetingsIndex.meetings[0]
+  const fromMinutes = latest?.voteSource === 'minutes'
+  const next = nextMeeting(now)
+  const scheduled = (schedule.officialScheduleDates ?? []).slice().sort()
+  const lastScheduled = scheduled[scheduled.length - 1]
+  const newest = NEW_PAGES[0]
+  const showNew = newest && dayKey(schedule.generatedAt) - dayKey(newest.added) <= NEW_FOR_DAYS * 86_400_000
+
+  return (
+    <section aria-labelledby="town-hall-title" className="home-card home-townhall">
+      <h2 id="town-hall-title">Latest from Town Hall</h2>
+      <dl>
+        {latest && (
+          <div>
+            <dt>Latest votes on record</dt>
+            <dd>
+              The {latest.date} {latest.type.toLowerCase()}: {fromMinutes ? <>{voteSummary(latest)}.</> : <>its votes are not in the published minutes yet.</>}{' '}
+              <a href={`${base}/meetings/?meeting=${latest.slug}`}>See the {fromMinutes ? 'votes' : 'meeting'} →</a>
+            </dd>
+          </div>
+        )}
+        <div>
+          <dt>Next Board meeting</dt>
+          <dd>
+            {next
+              ? <>{next}. <a href={`${base}/meetings/`}>Agenda and timeline →</a></>
+              : <>The Town&apos;s published schedule lists no meeting after {lastScheduled ? longDate(lastScheduled) : 'the last one'} yet.{' '}
+                {schedule.scheduleSource && <a href={schedule.scheduleSource.url} target="_blank" rel="noreferrer">The Town&apos;s meeting schedule ↗</a>}</>}
+          </dd>
+        </div>
+        {showNew && (
+          <div>
+            <dt>New on this site</dt>
+            <dd>
+              {NEW_PAGES.slice(0, 2).map((p, i) => <span key={p.path}>{i > 0 && ' · '}<a href={`${base}${p.path}`}>{p.label}</a></span>)}
+            </dd>
+          </div>
+        )}
+      </dl>
+    </section>
+  )
+}

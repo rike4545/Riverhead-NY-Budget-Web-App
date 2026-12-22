@@ -9,6 +9,7 @@ import { allOperatingFunds2026 } from '../../lib/all-funds'
 import { stageDoc } from '../../lib/budget-stages'
 import data from '../../public/data/tax-bill.json'
 import { homes, uniformPercent } from '../../lib/assessment'
+import { label2027, medianAssessed, rates2027 } from '../../lib/town-tax'
 
 export const metadata = {
   title: 'My tax bill: what would I actually pay?',
@@ -20,18 +21,9 @@ export default function TaxBillPage() {
   const rateChange = data.rates2026.totalTownWide - data.rates2025.totalTownWide
   const preliminary2027 = stageDoc(2027, 'preliminary')
   const adopted2027 = stageDoc(2027, 'adopted')
-  const proposal2027 = adopted2027 ?? preliminary2027 ?? stageDoc(2027, 'tentative')
-  const proposalFundRates = proposal2027?.townWide?.fundRates
-  const proposalRates =
-    proposal2027?.townWide && proposalFundRates?.A01 && proposalFundRates.DA1 && proposalFundRates.SL1
-      ? {
-          generalFund: proposalFundRates.A01.rate,
-          highway: proposalFundRates.DA1.rate,
-          streetLighting: proposalFundRates.SL1.rate,
-          totalTownWide: proposal2027.townWide.rate,
-        }
-      : undefined
-  const proposalLabel = adopted2027 ? '2027 Adopted Budget' : preliminary2027 ? '2027 Preliminary Budget' : '2027 Tentative Budget'
+  // The 2027 rates and the name of the book they come from, shared with the home page's tax card.
+  const proposalRates = rates2027
+  const proposalLabel = label2027
   const rateChangePct = (rateChange / data.rates2025.totalTownWide) * 100
   const tentative2027 = stageDoc(2027, 'tentative')
   const rateRows = [
@@ -43,8 +35,6 @@ export default function TaxBillPage() {
   ]
   const latestRate = rateRows[rateRows.length - 1]
   const latestChange = latestRate.rate - data.rates2026.totalTownWide
-  // The median one-family home on the 2026 final roll, the roll the 2027 Town taxes are levied on.
-  const medianAssessed = Math.round((homes.median * uniformPercent) / 100) * 100
   const levyFunds = allOperatingFunds2026
     .filter((fund) => fund.taxLevy2026 > 0)
     .sort((a, b) => b.taxLevy2026 - a.taxLevy2026)

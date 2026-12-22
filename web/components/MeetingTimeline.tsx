@@ -31,7 +31,7 @@ const SEPT_1_VIDEO = 'https://videoplayer.telvue.com/player/BjiipOg61Ac-YpNM5RFZ
 const SEPT_1_EVENT = 'https://townofriverheadny.gov/Calendar.aspx?EID=1374'
 const PENDING_GRACE_DAYS = 7
 
-function formatMeeting(iso: string) {
+export function formatMeeting(iso: string) {
   const [d, t = ''] = iso.split('T')
   const day = new Date(`${d}T12:00:00Z`).toLocaleDateString('en-US', {
     weekday: 'long', month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC',
@@ -43,13 +43,13 @@ function formatMeeting(iso: string) {
   return `${day} · ${h}:${min} ${suffix}`
 }
 
-function eventKey(value: string) {
+export function eventKey(value: string) {
   const m = value.match(/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/)
   if (!m) return Number.POSITIVE_INFINITY
   return Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3]), Number(m[4]), Number(m[5]))
 }
 
-function newYorkNowKey() {
+export function newYorkNowKey() {
   const parts = new Intl.DateTimeFormat('en-US', {
     timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit',
     hour: '2-digit', minute: '2-digit', hourCycle: 'h23',

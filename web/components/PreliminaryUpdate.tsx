@@ -28,7 +28,7 @@ export const preliminaryIsLatest = () => {
 // parsed. Once the Board has adopted a 2027 budget it says so instead, with
 // the adopted figures.
 /** The Board's 2027 adoption vote, from the record of every adoption (lib/budget-adoption.ts). */
-const adoption2027 = RECORD.find((r) => r.year === 2027)?.adoption ?? null
+export const adoption2027 = RECORD.find((r) => r.year === 2027)?.adoption ?? null
 const longDate = (iso: string) => new Date(`${iso}T12:00:00`).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })
 
 const signed = (n: number) => (n === 0 ? 'no change' : `${n > 0 ? '+' : '−'}${usd(Math.abs(n))}`)
@@ -40,7 +40,7 @@ const cellStyle = { padding: '6px 10px', textAlign: 'right' as const, verticalAl
  * the 2027 books' own prior-year columns. Each later stage shows its change
  * from the one before, and the adopted column its change from 2026.
  */
-function StageTable() {
+export function StageTable({ bare = false }: { bare?: boolean } = {}) {
   const t = stageDoc(2027, 'tentative')
   const p = stageDoc(2027, 'preliminary')
   const a = stageDoc(2027, 'adopted')
@@ -62,9 +62,7 @@ function StageTable() {
     v === 0 ? 'no change' : `${v > 0 ? '+' : '−'}${rate ? `$${Math.abs(v).toFixed(3)}` : usd(Math.abs(v))}`
   const pctOf = (v: number, base: number) => `${v - base >= 0 ? '+' : '−'}${Math.abs((v / base - 1) * 100).toFixed(2)}%`
   const sub = { color: 'var(--rbl-text-muted)', fontSize: 12.5, fontWeight: 400 } as const
-  return (
-    <details className="stage-details" style={{ margin: '12px 0 0' }}>
-      <summary style={{ cursor: 'pointer', color: 'var(--rbl-link)', fontWeight: 700, fontSize: 15, minHeight: 24 }}>The three stages side by side, with 2026</summary>
+  const table = (
     <div style={{ overflowX: 'auto', margin: '10px 0 0' }}>
       <table data-stage-table className="rbl-stack stage-table" style={{ borderCollapse: 'collapse', fontSize: 14, background: 'var(--rbl-surface)' }}>
         <caption style={{ textAlign: 'left', fontWeight: 700, color: 'var(--rbl-title)', padding: '0 0 6px', fontSize: 15 }}>
@@ -101,6 +99,13 @@ function StageTable() {
         </tbody>
       </table>
     </div>
+  )
+  // `bare` is for a page that already puts the table behind its own disclosure (the home page's 2027 glance).
+  if (bare) return table
+  return (
+    <details className="stage-details" style={{ margin: '12px 0 0' }}>
+      <summary style={{ cursor: 'pointer', color: 'var(--rbl-link)', fontWeight: 700, fontSize: 15, minHeight: 24 }}>The three stages side by side, with 2026</summary>
+      {table}
     </details>
   )
 }
@@ -109,7 +114,7 @@ function StageTable() {
  * This site's September model, kept as it was made (budget-2027-prediction-september.json).
  * A projection from recent cost trends and contract raises, not a Town figure and not what happened.
  */
-function SeptemberModel() {
+export function SeptemberModel() {
   const a = stageDoc(2027, 'adopted')
   if (!a) return null
   const m = september.levyEstimate

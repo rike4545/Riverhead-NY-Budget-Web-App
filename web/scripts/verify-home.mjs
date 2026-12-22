@@ -1,0 +1,76 @@
+// The home page (app/page.tsx). Every figure it shows is worked out again here
+// from the same files, so a change to the data or to a component can't leave it
+// saying something the records don't:
+// - the Town tax card's opening estimate for a typical home (the 2026 roll's
+//   median one-family home, at the newest 2027 rate), its change from 2026 and
+//   its split among the three funds, which must add up to the town-wide rate;
+// - Latest from Town Hall: the newest meeting with votes on record and its
+//   count, and the newest pages (lib/site-pages.ts NEW_PAGES), each a real page;
+// - the 2027 glance: the adopted totals, levy and rate against 2026;
+// - the four paths: every link is a page that was built.
+import { existsSync, readFileSync } from 'node:fs'
+import { join } from 'node:path'
+
+const root = process.cwd()
+const fail = (m) => { console.error(`HOME VERIFY FAILED: ${m}`); process.exitCode = 1 }
+const json = (p) => JSON.parse(readFileSync(join(root, p), 'utf8'))
+const usd = (n) => `$${Math.round(n).toLocaleString('en-US')}`
+
+const out = join(root, 'out/index.html')
+if (!existsSync(out)) { fail('out/index.html was not built'); process.exit() }
+const html = readFileSync(out, 'utf8').replace(/<!-- -->/g, '').replace(/&#x27;/g, "'").replace(/&amp;/g, '&')
+const text = html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ')
+const shows = (s, what) => { if (!text.includes(s)) fail(`the home page doesn't show ${what} (${s})`) }
+
+// The tax card's opening estimate.
+const roll = json('public/data/assessment-roll-2026.json')
+const taxBill = json('public/data/tax-bill.json')
+const stages = json('public/data/history/budget-stages.json')
+const book = stages.years['2027']?.adopted ?? stages.years['2027']?.preliminary ?? stages.years['2027']?.tentative
+const rates = book?.townWide?.fundRates
+if (!book?.townWide || !rates?.A01 || !rates.DA1 || !rates.SL1) fail('no 2027 book with fund rates to check the tax card against')
+else {
+  const sum = rates.A01.rate + rates.DA1.rate + rates.SL1.rate
+  if (Math.abs(sum - book.townWide.rate) > 0.0015) fail(`the 2027 fund rates add up to ${sum.toFixed(3)}, not the town-wide ${book.townWide.rate}`)
+  const assessed = Math.round((roll.oneFamilyHomes.median * roll.final.uniformPercent) / 100 / 100) * 100
+  const t2027 = (assessed / 1000) * book.townWide.rate
+  const t2026 = (assessed / 1000) * taxBill.rates2026.totalTownWide
+  const change = t2027 - t2026
+  shows(`Use a typical home: ${usd(assessed)}`, 'the typical home')
+  shows(`${usd(t2027)} for a typical home`, "a typical home's 2027 Town tax")
+  shows(`${change >= 0 ? 'Up' : 'Down'} ${usd(Math.abs(change))} (${((Math.abs(change) / t2026) * 100).toFixed(1)}%) from 2026`, 'the change from 2026')
+  for (const [label, code] of [['General Fund', 'A01'], ['Highway Fund', 'DA1'], ['Street Lighting', 'SL1']]) shows(`${label} ${usd((assessed / 1000) * rates[code].rate)}`, `the ${label} share`)
+}
+
+// Latest from Town Hall.
+const meetings = json('public/data/meetings/index.json').meetings
+const latest = meetings[0]
+if (meetings.some((m) => m.slug > latest.slug)) fail('meetings/index.json is not newest first, so the home page may show an old meeting')
+shows(`The ${latest.date} ${latest.type.toLowerCase()}`, 'the newest meeting on record')
+if (!html.includes(`/meetings/?meeting=${latest.slug}`)) fail(`the home page doesn't link the ${latest.slug} meeting`)
+if (latest.voteSource === 'minutes') shows(`${latest.total} resolution${latest.total === 1 ? '' : 's'}`, "the newest meeting's resolution count")
+const sitePages = readFileSync(join(root, 'lib/site-pages.ts'), 'utf8')
+const newBlock = sitePages.match(/export const NEW_PAGES[^=]*=\s*\[([\s\S]*?)\n\]/)?.[1] ?? ''
+const newPages = [...newBlock.matchAll(/path: '([^']+)', label: '([^']+)', added: '(\d{4}-\d{2}-\d{2})'/g)].map((m) => ({ path: m[1], label: m[2], added: m[3] }))
+if (newPages.length === 0) fail('NEW_PAGES in lib/site-pages.ts is empty or could not be read')
+newPages.forEach((p, i) => {
+  if ((sitePages.match(new RegExp(`path: '${p.path.replace(/\//g, '\\/')}'`, 'g')) ?? []).length < 2) fail(`NEW_PAGES lists ${p.path}, which is not in SITE_PAGES`)
+  if (!existsSync(join(root, 'out', p.path, 'index.html'))) fail(`NEW_PAGES lists ${p.path}, which was not built`)
+  if (i > 0 && p.added > newPages[i - 1].added) fail('NEW_PAGES is not newest first')
+})
+
+// The 2027 glance, once the budget is adopted.
+const adopted = stages.years['2027']?.adopted
+if (adopted?.townWide) {
+  const w = adopted.townWide
+  for (const [s, what] of [[usd(adopted.totals.appropriations), 'spending across all funds'], [usd(w.levy), 'the town-wide levy'], [usd(w.priorLevy), "2026's levy"], [`$${w.rate.toFixed(3)}`, 'the 2027 rate'], [`$${w.priorRate.toFixed(3)}`, "2026's rate"]]) shows(s, what)
+  shows(`${(w.levy / w.priorLevy - 1) * 100 >= 0 ? 'up' : 'down'} ${Math.abs((w.levy / w.priorLevy - 1) * 100).toFixed(2)}% from 2026`, "the levy's change")
+}
+
+// The four paths.
+const paths = readFileSync(join(root, 'app/page.tsx'), 'utf8').match(/const paths = \[([\s\S]*?)\n\] as const/)?.[1] ?? ''
+const links = [...paths.matchAll(/\['[^']+', '(\/[^']*)'\]/g)].map((m) => m[1])
+if (links.length < 8) fail(`only ${links.length} links found in the home page's paths`)
+for (const href of links) if (!existsSync(join(root, 'out', href, 'index.html'))) fail(`a home-page path links ${href}, which was not built`)
+
+if (!process.exitCode) console.log(`Home: the typical-home tax, its change and fund split, the ${latest.slug} meeting, ${newPages.length} new pages, the 2027 glance and ${links.length} path links match the data.`)

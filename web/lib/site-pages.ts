@@ -124,4 +124,15 @@ export const SITE_PAGES: SitePage[] = [
 ]
 
 /** The pages as search records, searched and ranked beside the index's own records. */
+/**
+ * The newest pages, newest first, for "New on this site" on the home page. Add a
+ * page here when it is published, with the date its page.tsx was added (git log
+ * --diff-filter=A); the home page shows the first two while the newest is under
+ * 60 days old. scripts/verify-home.mjs checks each path is in SITE_PAGES.
+ */
+export const NEW_PAGES: { path: string; label: string; added: string }[] = [
+  { path: '/top-earners/', label: 'Top earners and overtime', added: '2026-12-20' },
+  { path: '/board-attendance/', label: 'Board attendance', added: '2026-12-18' },
+]
+
 export const siteEntries = () => SITE_PAGES.map((p) => ({ t: 'site' as const, n: p.title, x: p.summary, k: p.keywords, u: p.path }))

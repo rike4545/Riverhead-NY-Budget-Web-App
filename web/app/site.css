@@ -77,19 +77,64 @@ summary{min-height:24px}input[type=range]{min-height:24px}
 .home-secondary-action:hover{text-decoration:underline;text-underline-offset:4px}
 .home-places{margin:clamp(36px,5vw,56px) 0 0}
 .home-places h2{margin:0 0 12px;color:var(--rbl-title);font-size:clamp(24px,3vw,30px);line-height:1.15}
-.home-places ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:40px}
-.home-places li{padding:13px 0;border-top:1px solid var(--rbl-border-subtle)}
-.home-places li a{color:var(--rbl-link);font-size:17px;font-weight:700;text-decoration:none}
-.home-places li a:hover{text-decoration:underline;text-underline-offset:3px}
-.home-places li span{display:block;margin-top:3px;color:var(--rbl-text-muted);font-size:15px;line-height:1.5}
+/* Four paths into the site, in the menu's words: four columns on a wide screen, two on a tablet, one on a phone. */
+.home-paths{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 28px}
+@media(max-width:980px){.home-paths{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.home-paths{grid-template-columns:minmax(0,1fr);gap:10px}}
+.home-paths h3{display:flex;align-items:center;gap:8px;margin:0 0 4px;padding-top:12px;border-top:1px solid var(--rbl-border-subtle);color:var(--rbl-title);font-size:17px}
+.home-paths ul{list-style:none;margin:0;padding:0}
+.home-paths li a{display:inline-flex;align-items:center;min-height:34px;color:var(--rbl-link);font-size:16px;font-weight:600;text-decoration:none}
+.home-paths li a:hover{text-decoration:underline;text-underline-offset:3px}
 .home-method{margin:22px 0 0;padding-top:16px;border-top:1px solid var(--rbl-border-subtle);color:var(--rbl-text-body);font-size:15.5px}
 .home-method a{color:var(--rbl-link);font-weight:600}
-.home-question-strip{display:grid;grid-template-columns:190px minmax(0,1fr);gap:18px;align-items:start;padding:19px 0 22px;border-bottom:1px solid var(--rbl-border-subtle)}
-.home-question-label{padding-top:6px;color:var(--rbl-text-muted);font-size:14.5px;font-weight:650}
-.home-question-links{display:flex;flex-wrap:wrap;gap:9px}
-.home-question-links a{display:inline-flex;align-items:center;gap:7px;padding:8px 13px;border:1px solid var(--rbl-border-subtle);border-radius:999px;background:var(--rbl-surface);color:var(--rbl-text-strong);font-size:14px;font-weight:650;text-decoration:none;transition:border-color .15s ease,background .15s ease}
-.home-question-links a:hover{border-color:var(--rbl-accent);background:var(--rbl-info-bg)}
-@media(max-width:680px){.home-question-strip{grid-template-columns:1fr;gap:8px}.home-places ul{grid-template-columns:1fr}.home-actions{flex-direction:column;align-items:stretch}.home-primary-action{justify-content:center}}
+@media(max-width:680px){.home-actions{flex-direction:column;align-items:stretch}.home-primary-action{justify-content:center}}
+/* The tax card and Town Hall side by side on a wide screen, then the 2027 glance. Flat cards, as DESIGN.md asks. */
+.home-now{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;margin:30px 0 16px}
+@media(min-width:980px){.home-now{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:start}}
+.home-card{background:var(--rbl-surface);border:1px solid var(--rbl-border-subtle);border-radius:16px;padding:20px 22px}
+.home-card h2{margin:0 0 6px;color:var(--rbl-title);font-size:21px;line-height:1.25}
+.home-card-lead{margin:0 0 14px;color:var(--rbl-text-body);font-size:16px;line-height:1.55;max-width:64ch}
+.home-card-note{margin:16px 0 0;color:var(--rbl-text-muted);font-size:14px;line-height:1.5;max-width:68ch}
+.home-card a{color:var(--rbl-link);font-weight:600}
+.home-seg{display:inline-flex;gap:2px;padding:3px;margin:0 0 14px;border-radius:10px;background:var(--rbl-surface-3)}
+.home-seg button{min-height:34px;padding:6px 14px;border:1px solid transparent;border-radius:8px;background:transparent;color:var(--rbl-text-muted);font-size:14px;font-weight:600;cursor:pointer}
+.home-seg button[aria-pressed=true]{border-color:var(--rbl-border);background:var(--rbl-surface);color:var(--rbl-title)}
+.home-field-label{display:block;margin:0 0 6px;color:var(--rbl-title);font-size:15px;font-weight:600}
+.home-money{display:flex;align-items:center;max-width:280px;border:1px solid var(--rbl-border);border-radius:10px;background:var(--rbl-surface)}
+.home-money span{padding:0 4px 0 12px;color:var(--rbl-text-muted);font-weight:600}
+.home-money input{flex:1;min-width:0;min-height:44px;padding:6px 10px 6px 0;border:0;background:transparent;color:var(--rbl-text-strong);font-size:18px;font-weight:600}
+.home-hint{margin:8px 0 0;color:var(--rbl-text-muted);font-size:14px;line-height:1.55;max-width:64ch}
+.home-chip{min-height:32px;padding:4px 12px;border:1px solid var(--rbl-border-strong);border-radius:999px;background:var(--rbl-surface);color:var(--rbl-link);font-size:14px;font-weight:600;cursor:pointer}
+.home-chip:hover{border-color:var(--rbl-accent);background:var(--rbl-info-bg)}
+.home-tax-result{margin:16px 0 0;padding-top:14px;border-top:1px solid var(--rbl-border-subtle)}
+.home-tax-figure{margin:0;color:var(--rbl-text-body);font-size:16px}
+.home-tax-figure strong{margin-right:6px;color:var(--rbl-title);font-size:34px;font-weight:700;font-variant-numeric:tabular-nums}
+.home-tax-change{margin:4px 0 0;color:var(--rbl-text-body);font-size:15.5px}
+.home-split{margin:14px 0 0}
+.home-split figcaption,.home-glance-bars figcaption{margin:0 0 6px;color:var(--rbl-text-strong);font-size:14px;font-weight:700}
+/* A 2 px surface gap between the fund segments; the legend under the bar carries each fund's name and amount, so colour is never the only key. */
+.home-split-bar{display:flex;gap:2px;height:14px;overflow:hidden;border-radius:7px;background:var(--rbl-track)}
+.home-split-bar span{display:block;min-width:3px;height:100%}
+.home-split-legend{display:flex;flex-wrap:wrap;gap:4px 18px;margin:8px 0 0;padding:0;list-style:none;color:var(--rbl-text-body);font-size:14px}
+.home-split-legend li{display:inline-flex;align-items:center;gap:6px}
+.home-split-legend strong{color:var(--rbl-text-strong)}
+.home-swatch{display:inline-block;width:10px;height:10px;border-radius:3px}
+.home-townhall dl{display:grid;gap:14px;margin:6px 0 0}
+.home-townhall dt{color:var(--rbl-text-muted);font-size:14px;font-weight:600}
+.home-townhall dd{margin:2px 0 0;color:var(--rbl-text-body);font-size:15.5px;line-height:1.5}
+.home-glance{margin:0 0 16px}
+.home-glance-bars{display:grid;grid-template-columns:minmax(0,1fr);gap:14px 36px;max-width:900px}
+@media(min-width:760px){.home-glance-bars{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.home-glance-bars figure{margin:0}
+.home-glance-row{display:grid;grid-template-columns:42px minmax(0,1fr) auto;gap:10px;align-items:center;margin:5px 0}
+.home-glance-year{color:var(--rbl-text-muted);font-size:14px;font-weight:600}
+.home-glance-track{display:block;height:12px;overflow:hidden;border-radius:6px;background:var(--rbl-track)}
+.home-glance-track span{display:block;height:100%;border-radius:6px;background:var(--rbl-series-slate)}
+.home-glance-track span.is-2027{background:var(--rbl-series-blue)}
+.home-glance-value{min-width:96px;color:var(--rbl-title);font-size:14.5px;font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
+.home-more{margin:16px 0 0}
+.home-more summary{color:var(--rbl-link);font-size:15px;font-weight:700;cursor:pointer}
+.home-more-links{display:flex;flex-wrap:wrap;gap:6px 20px;margin:12px 0 0;font-size:15px}
 
 
 /* October 2026 GUI pass: compact, predictable navigation and a guided budget dashboard. */
