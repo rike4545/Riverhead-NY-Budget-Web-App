@@ -19,6 +19,7 @@ type Schedule = {
   generatedAt: string
   scheduleSource?: { title: string; url: string }
   officialScheduleDates?: string[]
+  recent?: Scheduled[]
   meetings: Scheduled[]
 }
 
@@ -29,16 +30,20 @@ const longDay = (iso: string) => new Date(`${iso}T12:00:00Z`).toLocaleDateString
 const longDate = (iso: string) => new Date(`${iso}T12:00:00Z`).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' })
 const dayKey = (iso: string) => Date.UTC(Number(iso.slice(0, 4)), Number(iso.slice(5, 7)) - 1, Number(iso.slice(8, 10)), 23, 59)
 
+/** Days with a meeting the Town has posted, still to come or already held. */
+const postedDays = new Set([...schedule.meetings, ...(schedule.recent ?? [])].map((m) => m.startDateTime.slice(0, 10)))
+
 /**
  * The next meeting at or after `now` (a New York wall-clock key). `posted` is a
  * meeting the Town has posted, with its time, which /meetings/ lists. Otherwise
  * it is a date on the Board's adopted calendar alone: /meetings/ does not list
- * it and it has no agenda yet, so the card points to the Town's schedule.
+ * it and it has no agenda yet, so the card points to the Town's schedule. A date
+ * with a posted meeting is never calendar-only, even after that meeting starts.
  */
 function nextMeeting(now: number): { when: string; posted: boolean } | null {
   const event = schedule.meetings.map((m) => m.startDateTime).filter((t) => eventKey(t) >= now).sort((a, b) => eventKey(a) - eventKey(b))[0]
   if (event) return { when: formatMeeting(event), posted: true }
-  const day = (schedule.officialScheduleDates ?? []).filter((d) => dayKey(d) >= now).sort()[0]
+  const day = (schedule.officialScheduleDates ?? []).filter((d) => dayKey(d) >= now && !postedDays.has(d)).sort()[0]
   return day ? { when: longDay(day), posted: false } : null
 }
 

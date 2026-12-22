@@ -55,7 +55,8 @@ if (latest.voteSource === 'minutes') shows(`${latest.total} resolution${latest.t
 // in for today until the browser reads its clock. Only a meeting the Town has
 // posted may link to /meetings/, whose timeline lists posted meetings alone. A
 // date that is only on the Board's calendar, or none at all, points to the
-// Town's schedule instead.
+// Town's schedule instead. A date with a posted meeting, even one already held,
+// is not calendar-only: the card must never say it has no agenda.
 const schedule = json('public/data/meetings/upcoming.json')
 const nextDd = html.match(/<dt>Next Board meeting<\/dt>\s*<dd>([\s\S]*?)<\/dd>/)?.[1]
 if (nextDd === undefined) fail('the home page has no "Next Board meeting" entry')
@@ -63,7 +64,8 @@ else {
   const nextText = nextDd.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ')
   const today = schedule.generatedAt
   const posted = schedule.meetings.some((m) => m.startDateTime.slice(0, 10) >= today)
-  const calendarDay = (schedule.officialScheduleDates ?? []).filter((d) => d >= today).sort()[0]
+  const postedDays = new Set([...schedule.meetings, ...(schedule.recent ?? [])].map((m) => m.startDateTime.slice(0, 10)))
+  const calendarDay = (schedule.officialScheduleDates ?? []).filter((d) => d >= today && !postedDays.has(d)).sort()[0]
   const toMeetings = /href="[^"]*\/meetings\/"/.test(nextDd)
   if (posted) {
     if (!toMeetings || !nextText.includes('Agenda and timeline')) fail('a posted next meeting should link to its agenda and timeline on /meetings/')
