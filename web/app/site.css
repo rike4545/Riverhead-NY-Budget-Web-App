@@ -166,6 +166,19 @@ main code{overflow-wrap:anywhere}
 .stage-table{min-width:700px}@media(max-width:560px){.stage-table{min-width:0}.stage-table th[scope=row]{display:block;padding:4px 0!important;font-weight:800!important}}
 /* A stacked cell that holds prose (a quotation, a resolution's clauses) takes the full width on a phone, its label above it, rather than a narrow right-aligned column. */
 @media(max-width:560px){.rbl-stack td.rbl-stack-prose{display:block;text-align:left!important}.rbl-stack td.rbl-stack-prose::before{display:block;margin-bottom:2px}}
+/* The train station page: the sketch of the two lots (components/StationMap.tsx), whose names are HTML so they stay readable on a phone, its dated lists, and its three-round table. */
+.rbl-station-map{position:relative;aspect-ratio:700/370;max-width:680px}
+.rbl-station-map svg{position:absolute;inset:0;width:100%;height:100%}
+.rbl-station-map span{position:absolute;transform:translate(-50%,-50%) rotate(var(--turn,0deg));color:var(--rbl-text-body);font-size:12px;line-height:1.15;text-align:center;white-space:nowrap}
+.rbl-station-map .is-lot{color:var(--rbl-text-strong);font-weight:700}
+.rbl-station-map .is-filled{color:var(--rbl-on-series)}
+@container (min-width:480px){.rbl-station-map span{font-size:14px}.rbl-station-map .is-lot{font-size:16px}}
+@container (max-width:479px){.rbl-station-map .is-wide{display:none}}
+.rbl-lots{display:grid;gap:14px 28px}@media(min-width:1000px){.rbl-lots{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:start}}
+.rbl-dated{display:grid;gap:12px;margin:0;padding:0;list-style:none}
+.rbl-dated>li{display:grid;grid-template-columns:9.5rem minmax(0,1fr);gap:2px 16px}
+@media(max-width:640px){.rbl-dated>li{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.rbl-rounds th[scope=row]{display:block;width:auto!important;padding:4px 0!important}.rbl-rounds td{border:0;padding:4px 0!important}}
 /* Rules for single components. They were <style> elements inside the page body, which the HTML standard does not allow (a style element belongs in head), so the W3C Nu HTML Checker failed every page on them. */
 /* Site menu: keep the full desktop navigation only when the masthead has enough room (1366px and up; at 1280px the links overran the window by a few pixels). On narrower screens use a viewport-bounded menu panel; hidden must win over the grid display rule at every breakpoint. */
 .nav-dropdown{opacity:0;visibility:hidden;pointer-events:none;transform:translateY(-3px);transition:opacity .12s ease,transform .12s ease;max-width:calc(100vw - 24px)}.nav-group:hover .nav-dropdown,.nav-group:focus-within .nav-dropdown,.nav-dropdown.force-open{opacity:1;visibility:visible;pointer-events:auto;transform:translateY(0)}.nav-dropdown-link:hover{background:var(--rbl-info-bg)!important}.nav-mobile-panel[hidden]{display:none!important}@media(max-width:1365px){.nav-links{display:none!important}.nav-hamburger{display:inline-block!important}.nav-root{position:static!important}.nav-mobile-panel{display:grid!important;left:auto!important;right:12px!important;top:calc(100% + 8px)!important;width:min(560px,calc(100vw - 24px))!important;max-width:560px!important;max-height:min(78dvh,720px)!important}}

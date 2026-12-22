@@ -8,6 +8,7 @@
     { "id": "police-contracts", "pages": ["/payroll/", "/predict-2027/"], "phrases": ["police benevolent association", "superior officers association"] },
     { "id": "csea", "pages": ["/payroll/", "/predict-2027/"], "phrases": ["csea"] },
     { "id": "pattern-book", "pages": ["/pattern-book/"], "phrases": ["pattern book", "dc-1", "downtown center 1"] },
+    { "id": "train-station", "pages": ["/train-station/"], "phrases": ["transit-oriented", "transit oriented", "railroad street", "railroad ave. parking", "railroad avenue parking", "railroad avenue redevelop", "railroad avenue urban renewal", "tod railroad", "246 griffing"] },
     { "id": "armory", "pages": ["/armory/"], "phrases": ["armory", "ymca"] },
     { "id": "justice-court", "pages": ["/justice-court/"], "phrases": ["200 howell", "justice court"] },
     { "id": "cable-franchise", "pages": ["/cable-franchise/"], "phrases": ["cable franchise", "optimum", "cablevision", "verizon"] },

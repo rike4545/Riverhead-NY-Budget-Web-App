@@ -603,6 +603,8 @@ export default function TownSquarePage() {
           <a href={`${base}/meetings/`} style={{ color: 'var(--rbl-link)', fontWeight: 700 }}>Town Board Votes</a> page,
           and the note itself is itemised on{' '}
           <a href={`${base}/capital-debt/`} style={{ color: 'var(--rbl-link)', fontWeight: 700 }}>Capital &amp; Debt</a>.
+          The Town’s other downtown land sale is on the{' '}
+          <a href={`${base}/train-station/`} style={{ color: 'var(--rbl-link)', fontWeight: 700 }}>train station project</a> page.
         </p>
       </section>
 

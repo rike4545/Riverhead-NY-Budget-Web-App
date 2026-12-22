@@ -1,0 +1,18 @@
+# Town Board Resolution 2026-552, June 2, 2026, from the Town Board agenda packet, page 189 of 267.
+# Source: https://riverheadny.portal.civicclerk.com/
+# Text extracted with pdftotext; kept so web/scripts/verify-train-station.mjs can check what the page says.
+
+[page 189]
+WHEREAS, the Town of Riverhead is desirous of retaining the services of Goodman-
+Marks Associates, Inc., to perform an appraisal of the Town’s Railroad Avenue Parking Lot at
+the intersections of Court Street, Osborne Avenue, Railroad Avenue and Cedar Street in
+furtherance of the Riverhead Transit Oriented Development project; and
+WHEREAS, Goodman-Marks Associates, Inc., is ready, willing and able to provide such
+services and has provided an Agreement to conduct an appraisal in the amount of $3,500.00;
+
+[page 189]
+RESULT: Adopted
+MOVER: Councilman Robert Kern
+SECONDER: Councilwoman Denise Merrifield
+AYES: Jerry Halpin, Kenneth Rothwell, Robert Kern, Denise Merrifield, Joann Waski
+NAYS: None

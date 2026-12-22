@@ -1,0 +1,12 @@
+# Town of Riverhead press release on the train station request for qualifications, dated March 24, 2021 (the Town’s page lists it as March 26, 2021).
+# Source: https://www.townofriverheadny.gov/DocumentCenter/View/460
+# Text extracted with pdftotext; kept so web/scripts/verify-train-station.mjs can check what the page says.
+
+[page 1]
+FOR IMMEDIATE RELEASE: March 24, 2021
+
+[page 1]
+“The plan, in part,
+involves the Town leveraging the train station surface parking lot for a new mixed use TOD
+development that we are confident will transform this long blighted area,” Community
+Development Director Dawn Thomas said.

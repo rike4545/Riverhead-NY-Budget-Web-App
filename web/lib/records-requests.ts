@@ -107,6 +107,19 @@ export const RECORD_REQUESTS: RecordRequest[] = [
     ],
   },
   {
+    id: 'train-station-lot',
+    title: 'The train station lot: the appraisal, the letter of intent and who sent proposals',
+    why: 'The Board agreed in June 2026 to pay $3,500 for an appraisal of the Town’s parking lot by the train station, asked for proposals for it by August 24, 2026, and in October 2025 authorized a letter of intent for the County’s lot at 246 Griffing Avenue. This site has not found the appraisal, the letter or the names of those who sent proposals in the Board’s published records. The Town may refuse some of these while it is still choosing a developer: the law lets it withhold what “would impair present or imminent contract awards” (Public Officers Law §87(2)(c)).',
+    describe: 'For the Town-owned parking lot bounded by Osborne Avenue, Railroad Street, Cedar Avenue and Court Street: (a) the appraisal report by Goodman-Marks Associates, Inc. authorized by Town Board Resolution 2026-552 of June 2, 2026; and (b) a list of the firms that submitted proposals in response to the Request for Proposals authorized by Resolution 2026-668 of July 7, 2026. For 246 Griffing Avenue: (c) the letter of intent with Georgica Green Ventures, LLC authorized by Resolution 2025-837 of October 7, 2025.',
+    // The office that prepared Resolution 2025-837 and was sent 2026-668.
+    department: 'Community Development',
+    page: { label: 'Train station project', href: '/train-station/' },
+    sources: [
+      { label: 'Town Board Resolution 2026-552, June 2, 2026', url: 'https://rike4545.github.io/Riverhead-NY-Budget-Web-App/meetings/?meeting=2026-06-02&q=2026-552' },
+      { label: 'Public Officers Law §87', url: 'https://www.nysenate.gov/legislation/laws/PBO/87' },
+    ],
+  },
+  {
     id: 'payroll-record',
     title: 'The current payroll record',
     why: 'Every agency must keep “a record setting forth the name, public office address, title and salary of every officer or employee of the agency” (Public Officers Law §87(3)(b)). This site’s payroll runs through 2025, and some Board resolutions name employees only by payroll file number, which a current record would let residents match.',

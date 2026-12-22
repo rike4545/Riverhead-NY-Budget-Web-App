@@ -29,11 +29,11 @@ number and see where it came from.
 | See what each Board member voted for, and what it cost | [Board votes](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/meetings/) · [Cost of Board decisions](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/fiscal-impact/) |
 | Look up what Town employees were paid, 2018–2025 | [Payroll](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/payroll/) |
 | Check the Town's savings, debt and credit rating | [Savings and reserves](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/reserves/) · [Projects and borrowing](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/capital-debt/) |
-| Follow land use: EPCAL, downtown, tax breaks | [EPCAL](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/epcal/) · [Pattern Book](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/pattern-book/) · [Arts District](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/arts-district/) · [IDA tax breaks](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/ida/) |
+| Follow land use: EPCAL, downtown, tax breaks | [EPCAL](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/epcal/) · [Pattern Book](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/pattern-book/) · [Arts District](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/arts-district/) · [Train station project](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/train-station/) · [IDA tax breaks](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/ida/) |
 | See who funds Town campaigns | [Campaign finance](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/campaign-finance/) |
 | Read the original documents | [Source library](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/sources/) |
 
-The site menu lists 98 pages: quick links to property taxes, Board votes and
+The site menu lists 99 pages: quick links to property taxes, Board votes and
 search, and seven menus, **2027 budget**, **Finances**, **Pay and staff**,
 **Spending checks**, **Land use**, **Elections** and **Help**. Every fund also
 has a page of its own. [Every page](#every-page) below says what each covers.
@@ -47,7 +47,7 @@ has a page of its own. [Every page](#every-page) below says what each covers.
 - **Every figure traces to an official record.** Pages quote the Town's
   budgets, audits, minutes and agenda packets, and link to them. Where a record
   is missing, the figure is left blank and the page says why.
-- **The build checks itself.** 69 scripts in `web/scripts/verify-*.mjs`
+- **The build checks itself.** More than 80 scripts in `web/scripts/verify-*.mjs`
   compare the built pages with their records: dollar figures, votes, quotes,
   links and data freshness. A misread number fails the build instead of
   reaching a page.
@@ -104,6 +104,7 @@ one on phones, and first under **Pay and staff** on desktop):
 - **Community Preservation Fund** (`/community-preservation-fund`): the 2% transfer-tax revenue history and what its swings mean.
 - **Community Housing Plan** (`/housing-plan`): the one Peconic Bay requirement Riverhead has not met.
 - **Downtown Arts District** (`/arts-district`): the arts overlay district the Town Board adopted in 1997 (Town Code Article XXXVI): what it allows, the 2003 plan's unadopted proposals to widen it, options for doing so, places that tried it, and research on the arts and community life. Plan quotes are checked against kept excerpts in `etl/data/arts-district/` by `scripts/verify-arts-district.mjs`.
+- **Train Station Project** (`/train-station`): the Town-owned parking lot across from the LIRR station and the County lot tied to it: the 2021, 2022 and 2026 rounds side by side, the Board votes on both (read from the meeting data at build time), questions to ask before a deal is signed, and which of the Town's 11 downtown documents still apply. Quotes and figures are checked against kept excerpts in `etl/data/train-station/` by `scripts/verify-train-station.mjs`; terms known only from news reports are labelled.
 - **Energy Bills** (`/energy-bills`): what the State Comptroller's December 2026 report *Shock to the System* found about utility bills, the Long Island figures for LIPA and National Grid, the measures the State has already taken, this site's suggestions for the Assembly (each tied to the report), who represents Riverhead, and help paying a bill. Quotes are checked against passages kept in `etl/data/energy-bills/` by `scripts/verify-energy-bills.mjs`.
 - **Community** (`/community`): population, the tax base, the largest taxpayers and assessment disputes.
 
