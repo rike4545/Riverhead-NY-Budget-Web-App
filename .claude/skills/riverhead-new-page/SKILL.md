@@ -10,7 +10,7 @@ category: site-pages
 2. `web/scripts/verify-<page>.mjs`: quotes checked against `etl/data/meetings/*.txt`, link domains,
    no emails or tax-map numbers, and the built `out/<page>/index.html` shows the content.
    Add it to `verify:output` in package.json. Plant one error to prove it fails.
-3. Menu: add to GROUPS in `web/components/SiteNav.tsx`; list it in `web/lib/site-pages.ts`
+3. Menu: add to the section of GROUPS in `web/components/SiteNav.tsx` where a newcomer would look (a section holds at most five; `verify-menu.mjs` checks); list it in `web/lib/site-pages.ts`
    (verify-search requires it); update the README page and search counts. Put it first in
    `NEW_PAGES` in the same file, with its menu label and the date its page.tsx was added, so the
    home page's "New on this site" names it (verify-home checks the list).

@@ -134,6 +134,20 @@ more than two boxes deep.
 - Unofficial material stays labelled, in words: "Tentative", "forecast",
   "calculated", "machine transcript".
 
+## The menu
+
+`web/components/SiteNav.tsx`. Nine topics at most, each a word a resident would
+use, with a hint that fits one line on a phone. A topic has two to five headed
+sections of two to five pages. A new page goes in the section where someone who
+doesn't know the site would look; if none fits, rethink the sections before
+adding a tenth topic. `web/scripts/verify-menu.mjs` checks the shape and
+`web/scripts/menu-checks.mjs` drives it by mouse and keyboard.
+
+- One list, three layouts: a bar with panels on a wide screen, topics beside
+  their pages on a laptop or tablet, and a full-screen list on a phone.
+- A topic opens on a click or a tap, never by pointing at it.
+- The masthead slides back in when a reader scrolls up.
+
 ## Access and words
 
 - WCAG 2.2 AA is the target (`.claude/references/accessibility-baseline.md`):

@@ -33,10 +33,11 @@ number and see where it came from.
 | See who funds Town campaigns | [Campaign finance](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/campaign-finance/) |
 | Read the original documents | [Source library](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/sources/) |
 
-The site menu lists 99 pages: quick links to property taxes, Board votes and
-search, and seven menus, **2027 budget**, **Finances**, **Pay and staff**,
-**Spending checks**, **Land use**, **Elections** and **Help**. Every fund also
-has a page of its own. [Every page](#every-page) below says what each covers.
+The site menu holds 99 pages in nine topics: **Taxes**, **2027 budget**,
+**Finances**, **Spending**, **Pay and staff**, **Town Board**, **Land and
+projects**, **Elections** and **Help**. Its search finds a page by what it is
+about ("apartments" finds the train station project). Every fund also has a page
+of its own. [Every page](#every-page) below says what each covers.
 
 <p>
   <img src="docs/images/epcal-desktop.jpg" alt="The EPCAL page: where the Town's Calverton land stands" width="70%">

@@ -2,6 +2,7 @@
 // The W3C checker validates markup; this pass checks the rendered experience at
 // phone and desktop widths and runs axe against representative resident workflows.
 import { createServer } from 'node:http'
+import { checkMenu } from './menu-checks.mjs'
 import { createReadStream, existsSync, mkdirSync, readdirSync, statSync, writeFileSync } from 'node:fs'
 import { extname, join, resolve, sep } from 'node:path'
 import { createRequire } from 'node:module'
@@ -23,6 +24,7 @@ const failures = []
 const layoutIssues = []
 const accessibility = []
 const controlIssues = []
+const menuIssues = []
 let controlPagesChecked = 0
 const mime = {
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8',
@@ -173,6 +175,9 @@ try {
   await Promise.all(Array.from({ length: 4 }, async () => { while (queue.length) await checkRoute(queue.shift()) }))
   controlPagesChecked = pages.length
   await themed.close()
+
+  // The site menu, driven by mouse and keyboard in each of its layouts.
+  menuIssues.push(...await checkMenu(browser, `${origin}${basePath}`, `${origin}${basePath}/__audit/axe.min.js`))
 } finally {
   await browser.close()
   await new Promise((resolveClose) => server.close(resolveClose))
@@ -237,16 +242,19 @@ const report = {
   failures,
   layoutIssues,
   controlIssues,
+  menuIssues,
   accessibility,
 }
 writeFileSync(reportPath, JSON.stringify(report, null, 2) + '\n')
 console.log(`Browser audit: ${accessibility.length}/${routes.length} routes; axe violations ${JSON.stringify(counts)}; 320px layout issues ${layoutIssues.length}; route failures ${failures.length}.`)
 console.log(`Control contrast: ${controlPagesChecked} pages in dark and light mode; ${controlIssues.length} control(s) below WCAG AA.`)
+console.log(`Site menu: ${menuIssues.length} problem(s) across its bar, two-pane and phone layouts.`)
 console.log(`Visual QA screenshots and full accessibility report: ${reportPath}`)
-if (failures.length || layoutIssues.length || counts.critical > 0 || controlIssues.length || controlPagesChecked === 0) {
+if (failures.length || layoutIssues.length || counts.critical > 0 || controlIssues.length || controlPagesChecked === 0 || menuIssues.length) {
   for (const issue of failures) console.error(`BROWSER VERIFY FAILED: ${issue.route}: ${issue.issue}`)
   for (const issue of layoutIssues) console.error(`MOBILE LAYOUT ISSUE: ${issue.route}: ${JSON.stringify(issue)}`)
   for (const c of controlIssues) console.error(`CONTROL CONTRAST: ${c.route} (${c.scheme ?? 'load'}): ${c.issue ?? `${c.control} is ${c.ratio}:1, needs ${c.need}:1 (${c.colors})`}`)
+  for (const m of menuIssues) console.error(`SITE MENU: ${m}`)
   if (controlPagesChecked === 0) console.error('CONTROL CONTRAST: no pages were checked')
   if (counts.critical > 0) console.error(`ACCESSIBILITY: ${counts.critical} critical axe violation group(s); see ${reportPath}`)
   process.exitCode = 1
