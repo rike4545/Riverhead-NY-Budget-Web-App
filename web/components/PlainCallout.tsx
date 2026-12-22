@@ -14,23 +14,16 @@ export default function PlainCallout({
   tips?: { label: string; text: string }[]
 }) {
   const Heading = `h${headingLevel}` as 'h2' | 'h3' | 'h4'
+  // On a wide screen the terms sit beside the text (site.css, "Plain-English box").
   return (
-    <section
-      data-plain-callout
-      style={{
-        background: 'var(--rbl-info-bg)', border: '1px solid var(--rbl-info-border)',
-        borderRadius: 14, padding: '18px 22px 20px', marginBottom: 20, width: 'fit-content', maxWidth: '100%', boxSizing: 'border-box',
-      }}
-    >
-      <Heading style={{ margin: '0 0 6px', color: 'var(--rbl-title)', fontSize: 18, fontWeight: 700, lineHeight: 1.3 }}>{title}</Heading>
-      <div style={{ color: 'var(--rbl-info-text)', fontSize: 16.5, lineHeight: 1.6, maxWidth: '72ch' }}>{children}</div>
+    <section data-plain-callout className="rbl-plain">
+      <div>
+        <Heading>{title}</Heading>
+        <div className="rbl-plain-text">{children}</div>
+      </div>
       {tips && tips.length > 0 && (
-        <ul style={{ margin: '12px 0 0', paddingLeft: 20, display: 'grid', gap: 6, maxWidth: '72ch' }}>
-          {tips.map((t) => (
-            <li key={t.label} style={{ fontSize: 15.5, color: 'var(--rbl-info-text)', lineHeight: 1.5, paddingLeft: 2 }}>
-              <strong>{t.label}:</strong> {t.text}
-            </li>
-          ))}
+        <ul>
+          {tips.map((t) => <li key={t.label}><strong>{t.label}:</strong> {t.text}</li>)}
         </ul>
       )}
     </section>

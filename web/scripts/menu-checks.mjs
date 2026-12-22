@@ -1,4 +1,5 @@
-// Drives the site menu (components/SiteNav.tsx) in a browser, in each of its three layouts, by mouse and keyboard.
+// Drives the site menu (components/SiteNav.tsx) in a browser, in each of its three layouts, by mouse and keyboard,
+// with the two other things every page opens with: the masthead's name and the "On this page" list.
 // verify-browser.mjs runs this on every pull request; to run it alone against a server already serving the built site:
 //   node scripts/menu-checks.mjs http://localhost:4319/Riverhead-NY-Budget-Web-App
 const PAGE = '/top-earners/' // a page inside a topic ("Pay and staff"), long enough to scroll
@@ -31,7 +32,22 @@ export async function checkMenu(browser, site, axeUrl) {
     is(bad.length === 0, `axe, with ${what}: ${bad.join(' | ')}`)
   }
 
+  // A page's own topic button, in its title band, opens the menu at that topic.
+  const fromPage = async (p, is) => {
+    await p.locator('.rbl-topic-link').click(); await p.waitForTimeout(100)
+    is(await topic(p, 'Pay and staff').getAttribute('aria-expanded') === 'true' && await openPanels(p) === 1, 'the page’s topic button does not open the menu at its topic')
+    is(await p.evaluate(() => document.activeElement?.matches('.nav-topic-button')), 'the page’s topic button does not move the keyboard into the menu')
+    await p.keyboard.press('Escape'); is(await openPanels(p) === 0, 'Escape does not close the menu the page opened')
+  }
+
   await Promise.all([
+    run('from a page at 1280px', { viewport: { width: 1280, height: 720 } }, fromPage),
+    run('from a page at 1024px', { viewport: { width: 1024, height: 720 } }, fromPage),
+    run('from a page at 390px', { viewport: { width: 390, height: 844 } }, fromPage),
+    run('from the end of a page at 390px', { viewport: { width: 390, height: 844 } }, async (p, is) => {
+      await p.locator('.rbl-topic-all').click(); await p.waitForTimeout(100)
+      is(await topic(p, 'Pay and staff').evaluate((e) => { const r = e.getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight }) && await openPanels(p) === 1, 'the last list’s button does not show the topic in the menu')
+    }),
     run('bar at 1280px', { viewport: { width: 1280, height: 720 } }, async (p, is) => {
       is(await layout(p) === 'bar', `the layout is "${await layout(p)}", not the bar`)
       is(await fits(p), 'the masthead is wider than the window')
@@ -88,6 +104,7 @@ export async function checkMenu(browser, site, axeUrl) {
       // Under the search field, or lower only if everything in it is already showing.
       const seen = await topic(p, 'Elections').evaluate((e) => ({ top: Math.round(e.getBoundingClientRect().top), bottom: Math.round(e.closest('li').getBoundingClientRect().bottom), window: innerHeight }))
       is(await openPanels(p) === 1 && seen.top > 120 && (seen.top < 190 || seen.bottom <= seen.window), `the opened topic is out of view (${JSON.stringify(seen)})`)
+      await p.locator('#site-menu').evaluate((e) => e.scrollTo(0, 0)) // axe counts a topic half under the search field as too small a target
       await axe(p, is, 'a topic open')
       is((await results(p, 'who gets a tax break'))[0] === 'IDA tax breaks', '“who gets a tax break” does not lead with IDA tax breaks')
       await p.locator('.nav-toggle').tap(); is(!await p.locator('#site-menu').isVisible(), 'Close does not close the menu')
@@ -97,6 +114,21 @@ export async function checkMenu(browser, site, axeUrl) {
       await p.evaluate(() => scrollBy(0, -200)); await p.waitForTimeout(150); is(await mast() >= 60, 'the masthead does not come back when scrolling up')
       await p.locator('.nav-toggle').tap(); is(await p.locator('.nav-topic-button').first().isVisible(), 'the menu does not open from the middle of a page')
     }),
+    run('the contents list at 1280px', { viewport: { width: 1280, height: 720 } }, async (p, is) => {
+      const list = p.locator('.rbl-on-this-page ol'), button = p.locator('.rbl-on-this-page summary')
+      const before = await p.locator('.rbl-page-content').boundingBox()
+      await button.click(); is(await list.isVisible(), 'the button does not show the list')
+      is((await p.locator('.rbl-page-content').boundingBox()).y === before.y, 'opening the list moves the page')
+      await p.keyboard.press('Escape'); is(!await list.isVisible() && await button.evaluate((e) => e === document.activeElement), 'Escape does not put the list away and go back to its button')
+      await button.click(); await list.locator('a').last().click(); await p.waitForTimeout(200)
+      is(!await list.isVisible() && await p.evaluate(() => scrollY > 200 && location.hash.length > 1), 'choosing a section does not go there and put the list away')
+    }),
+    ...['100', '130'].flatMap((zoom) => [320, 360, 375, 390].map((width) => run(`masthead at ${width}px, text at ${zoom}%`, { viewport: { width, height: 700 } }, async (p, is) => {
+      await p.evaluate((z) => document.documentElement.setAttribute('data-zoom', z), zoom)
+      const [name, menu] = await p.evaluate(() => { const r = document.createRange(); r.selectNodeContents(document.querySelector('.brand-name')); return [r.getBoundingClientRect().right, document.querySelector('.nav-toggle').getBoundingClientRect().left] })
+      is(name <= menu, `the site's name runs ${Math.round(name - menu)}px under the Menu button`)
+      is(await fits(p), 'the page is wider than the window')
+    }))),
     run('narrow phone at 320px', { viewport: { width: 320, height: 640 } }, async (p, is) => {
       await p.locator('.nav-toggle').click(); is(await fits(p), 'the open menu is wider than the window')
       await topic(p, 'Land and projects').click(); is(await fits(p), 'an open topic is wider than the window')

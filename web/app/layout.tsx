@@ -35,8 +35,8 @@ export const metadata: Metadata = {
 }
 
 const LIGHT_TOKENS = `
-  --rbl-bg:#f7f9fb;
-  --rbl-page:#f7f9fb;
+  --rbl-bg:#f0f4f7;
+  --rbl-page:#f0f4f7;
   --rbl-surface:#ffffff;
   --rbl-surface-2:#f8fafc;
   --rbl-surface-3:#f1f5f9;

@@ -43,7 +43,7 @@ export default function TrendColors() {
 
   return (
     <div style={{ display: 'inline-flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
-      <span style={{ color: 'var(--rbl-text-muted)', fontSize: 14, fontWeight: 600 }}>Color an increase:</span>
+      <span style={{ fontSize: 14, fontWeight: 600 }}>Color an increase:</span>
       <div style={{ display: 'inline-flex', gap: 6 }}>
         {swatch('red-up', 'var(--rbl-fill-danger)')}
         {swatch('green-up', 'var(--rbl-fill-success)')}

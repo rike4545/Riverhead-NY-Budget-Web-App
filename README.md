@@ -35,8 +35,9 @@ number and see where it came from.
 
 The site menu holds 99 pages in nine topics: **Taxes**, **2027 budget**,
 **Finances**, **Spending**, **Pay and staff**, **Town Board**, **Land and
-projects**, **Elections** and **Help**. Its search finds a page by what it is
-about ("apartments" finds the train station project). Every fund also has a page
+projects**, **Elections** and **Help**. Each topic has its own colour, in the
+menu, behind its pages' titles and in both apps. The menu's search finds a page
+by what it is about ("apartments" finds the train station project). Every fund also has a page
 of its own. [Every page](#every-page) below says what each covers.
 
 <p>
@@ -326,6 +327,7 @@ Every page shows when its data was last refreshed.
 | `build_campaign_reports.py` | Each committee's 2026 General Election reports from data.ny.gov, by report and schedule. If data.ny.gov cannot be reached, the last copy stays and the run shows a warning |
 | `build_campaign_totals.py` | Each committee's stored figures on `/campaign-finance/`: what it raised, refunded and borrowed, its in-kind gifts, and what it owed at its latest report. It writes `campaign-finance-totals.json` and never the hand-typed `campaign-finance.json`. The rules match the page's live Refresh: money moved between one official's own committees is not counted twice. If data.ny.gov cannot be reached, the last figures stay |
 | `build_donation_map.py` | Each committee's itemized contributions (Schedules A to C) by ZIP code and year, from the same data.ny.gov dataset, for `/donation-map/` (`campaign-donations-by-zip.json`). No names or addresses are kept. If data.ny.gov cannot be reached, the last file stays |
+| `build_town_shape.py` | The Town's outline and its preserved farmland as drawings (`geo/riverhead-outline.json`, `geo/riverhead-farmland-shape.json`), made from the two County GIS files the site already holds: the election districts and the farmland parcels. Run it after either changes |
 | `build_preserved_land.py` | Riverhead's preserved-farmland parcels from the County GIS (`geo/riverhead-preserved-farmland.json`), with who holds the rights, acres, year and hamlet, never the address. If the GIS cannot be reached, the last file stays |
 | `build_vote_agreement.py` | Each contested resolution since 2025 and how often each pair of Board members voted alike (`vote-agreement.json`), from the site's own voting record; it reruns whenever the meeting records change |
 | `build_grants.py` | Grants and State and federal aid the Town received each year since 2018, by revenue account, from the State Comptroller's data, and each single audit's federal awards from the Federal Audit Clearinghouse (`grants-received.json`). It stops if an audit's federal total differs from the Comptroller's. If a source cannot be reached, the last file stays. The award-by-award list (`grants-awards.json`) is hand-curated from Board resolutions |

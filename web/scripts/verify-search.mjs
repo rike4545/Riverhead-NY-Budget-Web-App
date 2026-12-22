@@ -18,7 +18,7 @@ const path = (...parts) => join(root, ...parts)
 const fail = (message) => { console.error(`SEARCH VERIFY FAILED: ${message}`); process.exitCode = 1 }
 
 // Every menu page is a search result, and every listed page exists.
-const nav = readFileSync(path('components/SiteNav.tsx'), 'utf8')
+const nav = readFileSync(path('lib/site-menu.ts'), 'utf8')
 const navRoutes = new Set([...nav.matchAll(/\$\{base\}(\/[a-z0-9-]+\/)/g)].map((m) => m[1]))
 const listed = new Set(SITE_PAGES.map((p) => p.path))
 for (const route of navRoutes) if (route !== '/search/' && !listed.has(route)) fail(`Menu page ${route} is missing from lib/site-pages.ts`)

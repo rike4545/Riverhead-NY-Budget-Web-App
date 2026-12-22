@@ -38,8 +38,8 @@ for (const file of [...requiredFiles, ...requiredOutputs]) {
   if (!existsSync(path(file))) fail(`Missing required file: ${file}`)
 }
 
-// Route integrity: every root-relative page href defined in SiteNav must export.
-const nav = readFileSync(path('components/SiteNav.tsx'), 'utf8')
+// Route integrity: every root-relative page href defined in lib/site-menu.ts must export.
+const nav = readFileSync(path('lib/site-menu.ts'), 'utf8')
 const routeMatches = [...nav.matchAll(/\$\{base\}(\/[^'"`?#]*\/)/g)].map((m) => m[1])
 for (const route of new Set(routeMatches)) {
   const output = route === '/' ? 'out/index.html' : `out${route}index.html`

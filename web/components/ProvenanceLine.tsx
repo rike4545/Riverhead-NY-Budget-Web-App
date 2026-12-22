@@ -42,7 +42,7 @@ export default function ProvenanceLine({
       data-claim-source={claimId ? source : undefined}
       data-claim-as-of={claimId ? asOf : undefined}
       data-claim-calculation={claimId ? calculation : undefined}
-      style={{ marginTop: 10, paddingTop: 9, borderTop: '1px solid var(--rbl-border-subtle)', display: 'flex', gap: 10, flexWrap: 'wrap', alignItems: 'center', color: 'var(--rbl-text-muted)', fontSize: 11.5, lineHeight: 1.4 }}
+      style={{ marginTop: 10, marginBottom: claimId ? 0 : 18, paddingTop: 9, borderTop: '1px solid var(--rbl-border-subtle)', display: 'flex', gap: '4px 12px', flexWrap: 'wrap', alignItems: 'center', color: 'var(--rbl-text-muted)', fontSize: 13, lineHeight: 1.45 }}
     >
       <DataStatus status={status} />
       <span>

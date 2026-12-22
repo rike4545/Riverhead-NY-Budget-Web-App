@@ -181,6 +181,125 @@ main code{overflow-wrap:anywhere}
 @media(max-width:640px){.rbl-dated>li{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:560px){.rbl-rounds th[scope=row]{display:block;width:auto!important;padding:4px 0!important}.rbl-rounds td{border:0;padding:4px 0!important}}
 /* Rules for single components. They were <style> elements inside the page body, which the HTML standard does not allow (a style element belongs in head), so the W3C Nu HTML Checker failed every page on them. */
+/* Topic colours. Each of the menu's nine topics (lib/site-menu.ts) has one hue at the same lightness and strength, so a colour says where you are and none shouts: DESIGN.md has the recipe. band is a tinted ground, line its border, mark a shape or an icon, ink words on the band or on a card. A page outside the menu takes Help's slate. scripts/verify-menu.mjs measures the contrast in both modes. */
+:root{--tp-band:#ebf0f4;--tp-line:#ccd6dd;--tp-mark:#6e8393;--tp-ink:#404f5b}
+[data-topic=taxes]{--tp-band:#e4f1fe;--tp-line:#bbd8f4;--tp-mark:#4285c1;--tp-ink:#1e507b}
+[data-topic=budget]{--tp-band:#f8eedc;--tp-line:#e5d2b0;--tp-mark:#a2781b;--tp-ink:#644701}
+[data-topic=finances]{--tp-band:#ddf5f3;--tp-line:#afdfdb;--tp-mark:#04938e;--tp-ink:#025956}
+[data-topic=spending]{--tp-band:#ffebe3;--tp-line:#f2cabb;--tp-mark:#b96746;--tp-ink:#753a22}
+[data-topic=pay]{--tp-band:#fee9f2;--tp-line:#efc7d9;--tp-mark:#b3628a;--tp-ink:#713654}
+[data-topic=board]{--tp-band:#eaefff;--tp-line:#c8d3f6;--tp-mark:#687bc5;--tp-ink:#3c497e}
+[data-topic=land]{--tp-band:#e6f4e4;--tp-line:#c2ddbf;--tp-mark:#56914f;--tp-ink:#2e5929}
+[data-topic=elections]{--tp-band:#f4ebfd;--tp-line:#ddccee;--tp-mark:#936cb5;--tp-ink:#5b3e73}
+[data-topic=help]{--tp-band:#ebf0f4;--tp-line:#ccd6dd;--tp-mark:#6e8393;--tp-ink:#404f5b}
+:root[data-theme=dark]{--tp-band:#212629;--tp-line:#3b444a;--tp-mark:#94a8b6;--tp-ink:#c6d3dd}
+[data-theme=dark] [data-topic=taxes]{--tp-band:#182734;--tp-line:#2c455c;--tp-mark:#70aae0;--tp-ink:#b0d6fa}
+[data-theme=dark] [data-topic=budget]{--tp-band:#2d2413;--tp-line:#504022;--tp-mark:#c49e57;--tp-ink:#e7cea1}
+[data-theme=dark] [data-topic=finances]{--tp-band:#102a29;--tp-line:#1d4b48;--tp-mark:#4ab9b2;--tp-ink:#9fdfda}
+[data-theme=dark] [data-topic=spending]{--tp-band:#332019;--tp-line:#59392d;--tp-mark:#da8f72;--tp-ink:#f7c4b0}
+[data-theme=dark] [data-topic=pay]{--tp-band:#311f27;--tp-line:#573746;--tp-mark:#d48aad;--tp-ink:#f3c0d7}
+[data-theme=dark] [data-topic=board]{--tp-band:#202435;--tp-line:#39415d;--tp-mark:#8fa1e4;--tp-ink:#c2cffd}
+[data-theme=dark] [data-topic=land]{--tp-band:#1c291b;--tp-line:#334930;--tp-mark:#80b57a;--tp-ink:#badcb5}
+[data-theme=dark] [data-topic=elections]{--tp-band:#2a2131;--tp-line:#4a3b57;--tp-mark:#b694d5;--tp-ink:#ddc6f3}
+[data-theme=dark] [data-topic=help]{--tp-band:#212629;--tp-line:#3b444a;--tp-mark:#94a8b6;--tp-ink:#c6d3dd}
+@media (scripting:none) and (prefers-color-scheme:dark){
+:root{--tp-band:#212629;--tp-line:#3b444a;--tp-mark:#94a8b6;--tp-ink:#c6d3dd}
+[data-topic=taxes]{--tp-band:#182734;--tp-line:#2c455c;--tp-mark:#70aae0;--tp-ink:#b0d6fa}
+[data-topic=budget]{--tp-band:#2d2413;--tp-line:#504022;--tp-mark:#c49e57;--tp-ink:#e7cea1}
+[data-topic=finances]{--tp-band:#102a29;--tp-line:#1d4b48;--tp-mark:#4ab9b2;--tp-ink:#9fdfda}
+[data-topic=spending]{--tp-band:#332019;--tp-line:#59392d;--tp-mark:#da8f72;--tp-ink:#f7c4b0}
+[data-topic=pay]{--tp-band:#311f27;--tp-line:#573746;--tp-mark:#d48aad;--tp-ink:#f3c0d7}
+[data-topic=board]{--tp-band:#202435;--tp-line:#39415d;--tp-mark:#8fa1e4;--tp-ink:#c2cffd}
+[data-topic=land]{--tp-band:#1c291b;--tp-line:#334930;--tp-mark:#80b57a;--tp-ink:#badcb5}
+[data-topic=elections]{--tp-band:#2a2131;--tp-line:#4a3b57;--tp-mark:#b694d5;--tp-ink:#ddc6f3}
+[data-topic=help]{--tp-band:#212629;--tp-line:#3b444a;--tp-mark:#94a8b6;--tp-ink:#c6d3dd}
+}
+
+/* Page frame (components/PageShell.tsx): the masthead, a title band in the topic's colour, the page, the topic's other pages, and the footer. */
+.rbl-page{min-height:100vh;background:var(--rbl-bg);color:var(--rbl-text)}
+.rbl-wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,3vw,28px)}
+.rbl-mast{padding:12px clamp(14px,3vw,26px);background:var(--rbl-fill-brand);color:#fff}
+.rbl-mast-row{display:flex;justify-content:space-between;align-items:center;gap:16px;max-width:1500px;margin:0 auto}
+.rbl-brand{display:flex;align-items:center;gap:10px;min-width:0;border-radius:8px;color:#fff;text-decoration:none}
+.rbl-brand-mark{display:grid;place-items:center;flex:0 0 auto;width:36px;height:36px;border-radius:9px;background:#fff;color:var(--rbl-logo-fg);font-size:14px;font-weight:800}
+.brand-name{display:block;font-size:17.5px;font-weight:700;line-height:1.15;white-space:nowrap}
+.brand-subtitle{display:block;margin-top:1px;color:#d7e7f4;font-size:13px}
+.header-tools{display:flex;align-items:center;gap:9px;min-width:0;margin-left:auto}
+@media(max-width:1120px){.header-tools{flex-shrink:0}}
+@media(max-width:640px){.brand-subtitle{display:none}}
+/* The name gives way to the Menu button: smaller first, then on two lines, then without the mark beside it. These measure the masthead, so they hold when the text is enlarged. */
+@container mast (max-width:358px){.brand-name{font-size:15.5px}}
+@container mast (max-width:338px){.brand-name{white-space:normal;text-wrap:balance}}
+@container mast (max-width:262px){.rbl-brand-mark{display:none}}
+.rbl-page-header{margin-bottom:28px;border-bottom:1px solid var(--tp-line);background:var(--tp-band)}
+/* A grid, so the Town never sits under the words: beside them on a wide screen, and beside the two notes on a phone, where it gives way when the text is large. */
+.rbl-page-header>.rbl-wrap{display:grid;grid-template:"title title town" auto "intro intro town" auto "tools notes town" 1fr/auto minmax(0,1fr) clamp(180px,30%,352px);padding-top:clamp(26px,3.4vw,42px);padding-bottom:24px}
+.rbl-page-header h1{grid-area:title;max-width:800px;margin:0 28px 12px 0;color:var(--rbl-title);font-size:clamp(31px,4.6vw,46px);font-weight:700;line-height:1.08;letter-spacing:-.035em;overflow-wrap:anywhere}
+.rbl-page-header p{grid-area:intro;max-width:62ch;margin:0 28px 0 0;color:var(--rbl-text-sub);font-size:clamp(16.5px,2vw,19px);line-height:1.55}
+.rbl-page-tools{grid-area:tools;position:relative;display:flex;flex-wrap:wrap;align-items:flex-start;gap:8px;margin:20px 18px 0 0}
+.rbl-page-tools:empty{display:none}
+.rbl-page-tools :is(.rbl-topic-link,summary){display:inline-flex;align-items:center;gap:7px;min-height:38px;padding:4px 11px 4px 13px;border:1px solid var(--tp-mark);border-radius:10px;background:var(--rbl-surface);color:var(--tp-ink);font-size:15px;font-weight:700;text-decoration:none;cursor:pointer}
+.rbl-page-tools :is(.rbl-topic-link,summary):hover{border-color:var(--tp-ink)}
+.rbl-page-notes{grid-area:notes;display:flex;flex-wrap:wrap;align-items:center;gap:2px 18px;min-height:38px;margin-top:20px;color:var(--rbl-text-sub);font-size:14px}
+.rbl-page-notes a{display:inline-flex;align-items:center;gap:7px;min-height:24px;color:var(--tp-ink);font-weight:600;text-decoration:none}
+.rbl-page-notes a:hover{text-decoration:underline;text-underline-offset:3px}
+.rbl-fresh::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--rbl-success)}
+.rbl-fresh[data-tone=warn]::before{background:var(--rbl-warn)}
+.rbl-fresh[data-tone=danger]::before{background:var(--rbl-danger)}
+.rbl-page-town{grid-area:town;align-self:start;width:100%;fill:var(--tp-line);fill-opacity:.55;stroke:var(--tp-mark);stroke-width:3;stroke-linejoin:round}
+/* On this page (components/OnThisPage.tsx): a list that floats over the page, so opening it moves nothing. */
+.rbl-on-this-page ol{position:absolute;z-index:5;top:calc(100% + 8px);left:0;box-sizing:border-box;width:max-content;min-width:100%;max-width:460px;max-height:440px;overflow-y:auto;margin:0;padding:10px 20px 12px 40px;border:1px solid var(--rbl-border);border-radius:14px;background:var(--rbl-surface);box-shadow:0 18px 44px rgb(15 35 55/.18);color:var(--rbl-text-muted);font-size:16px}
+.rbl-on-this-page li a{display:block;padding:7px 0;color:var(--rbl-title);font-weight:600;line-height:1.4;text-decoration:none}
+.rbl-on-this-page li a:hover{text-decoration:underline;text-underline-offset:3px}
+.rbl-on-this-page [open] summary svg{transform:rotate(180deg)}
+@media(max-width:640px){
+.rbl-page-header{margin-bottom:20px}
+.rbl-page-header>.rbl-wrap{grid-template:"title title" auto "intro intro" auto "tools tools" auto "notes town" auto/minmax(0,1fr) min(max(0px,(100% - 303px)*999),112px,100% - 243px)}
+.rbl-page-header :is(h1,p){margin-right:0}
+.rbl-page-tools{margin-right:0}
+.rbl-page-notes{flex-direction:column;align-items:flex-start;gap:4px;margin:12px 12px 0 0}
+.rbl-page-town{align-self:center;margin-top:12px;stroke-width:7}
+.rbl-on-this-page summary span{display:none}
+.rbl-on-this-page ol{right:0;width:auto;max-width:none}
+}
+/* Plain-English box (components/PlainCallout.tsx): the summary at the top of most pages. As the first thing on a page it is a white card over the edge of the title band; further down it is a tinted panel. Its terms sit beside the text where there is room for both. */
+.rbl-plain{box-sizing:border-box;width:fit-content;max-width:100%;margin-bottom:20px;padding:20px 24px 22px;border:1px solid var(--tp-line);border-radius:16px;background:var(--tp-band);color:var(--rbl-info-text)}
+.rbl-plain:has(>ul){width:auto}
+.rbl-plain>div>:is(h2,h3,h4):first-child{margin:0 0 6px;color:var(--tp-ink);font-size:19px;font-weight:700;line-height:1.3;letter-spacing:-.01em}
+.rbl-plain-text{max-width:68ch;color:var(--rbl-text);font-size:17px;line-height:1.6}
+.rbl-plain>ul{display:grid;gap:10px;align-content:start;max-width:68ch;margin:14px 0 0;padding:0;list-style:none}
+.rbl-plain>ul li{color:var(--rbl-text-body);font-size:15.5px;line-height:1.5}
+.rbl-plain>ul strong{color:var(--rbl-title)}
+@media(min-width:900px){.rbl-plain:has(>ul){display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px}.rbl-plain>ul{margin:0;padding:3px 0 3px 30px;border-left:1px solid var(--rbl-border-subtle)}}
+/* A link in a tinted panel takes the topic's ink: the usual blue and steel fall just short of 4.5 to 1 on some of the tints. */
+.rbl-plain:not(.rbl-page-content>.rbl-plain:first-child){--rbl-link:var(--tp-ink);--rbl-accent:var(--tp-ink)}
+.rbl-page-content>.rbl-plain:first-child{position:relative;border-color:var(--rbl-border-subtle);background:var(--rbl-surface)}
+.rbl-page-header:has(+.rbl-wrap>.rbl-page-content>.rbl-plain:first-child){margin-bottom:-36px}
+.rbl-page-header:has(+.rbl-wrap>.rbl-page-content>.rbl-plain:first-child)>.rbl-wrap{padding-bottom:60px}
+/* The topic's other pages, at the end of each page (components/TopicScope.tsx). */
+.rbl-topic-end{margin-top:clamp(16px,3vw,32px);padding:clamp(26px,3.6vw,40px) 0 clamp(30px,4vw,46px);border-top:1px solid var(--tp-line);background:var(--tp-band)}
+.rbl-topic-end h2{display:flex;align-items:center;gap:10px;margin:0 0 14px;color:var(--rbl-title);font-size:clamp(21px,2.4vw,25px);line-height:1.2;letter-spacing:-.02em}
+.rbl-topic-end h2 svg{flex:none;color:var(--tp-mark)}
+.rbl-topic-sections{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px 32px}
+.rbl-topic-sections h3{margin:0 0 3px;color:var(--tp-ink);font-size:15px;font-weight:700;line-height:1.35}
+.rbl-topic-sections ul{margin:0;padding:0;list-style:none}
+.rbl-topic-sections a{display:flex;align-items:center;min-height:36px;color:var(--rbl-title);font-size:16px;font-weight:500;line-height:1.3;text-decoration:none}
+.rbl-topic-sections a:hover{text-decoration:underline;text-underline-offset:3px}
+.rbl-topic-sections a[aria-current]{color:var(--tp-ink);font-weight:700}
+.rbl-topic-all{display:none;align-items:center;gap:6px;min-height:44px;margin-top:12px;padding:6px 16px;border:1px solid var(--tp-mark);border-radius:10px;background:var(--rbl-surface);color:var(--tp-ink);font-size:16px;font-weight:700;text-decoration:none}
+@media(max-width:640px){.rbl-topic-sections>div:not([data-here]){display:none}.rbl-topic-sections a{min-height:44px;border-top:1px solid var(--tp-line)}.rbl-topic-all{display:inline-flex}}
+/* Site footer (components/ExperienceFooter.tsx): navy in both modes, like the masthead. */
+.rbl-foot{position:relative;overflow:hidden;padding:clamp(30px,4vw,46px) 0 clamp(34px,4vw,50px);background:var(--rbl-fill-brand);color:#cfdfec}
+.rbl-foot-town{position:absolute;right:max(-60px,calc(50% - 640px));bottom:-46px;width:min(440px,86vw);fill:rgb(255 255 255/.05);stroke:rgb(255 255 255/.2);stroke-width:2.5;stroke-linejoin:round}
+.rbl-foot .rbl-wrap{position:relative;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:24px 56px}
+.rbl-foot .rbl-wrap>div:first-child{flex:1 1 460px;max-width:760px}
+.rbl-foot p{max-width:none;margin:6px 0 0;font-size:14.5px;line-height:1.6}
+.rbl-foot .rbl-foot-title{margin:0;color:#fff;font-size:17px;font-weight:700}
+.rbl-foot .rbl-foot-links{display:flex;flex-wrap:wrap;gap:4px 22px;margin-top:14px}
+.rbl-foot-links a{display:inline-flex;align-items:center;min-height:28px;color:#fff;font-weight:600;text-decoration:none}
+.rbl-foot-links a:hover{text-decoration:underline;text-underline-offset:3px}
+.rbl-foot :is(a,button):focus-visible{outline-color:var(--rbl-focus-on-dark)}
+@media print{.rbl-topic-end,.rbl-foot-town,.rbl-page-town{display:none}}
 /* Site menu (components/SiteNav.tsx): one list of nine topics, laid out three ways by the masthead's own width, so the text-size setting needs no rules of its own.
    list: a phone. The Menu button opens a full-height sheet; a topic opens in place.
    pane: 700px and up. The same button opens a panel with the topics on the left and the open topic's pages on the right.
@@ -216,24 +335,25 @@ html[data-zoom="115"]{--rbl-zoom:1.15}html[data-zoom="130"]{--rbl-zoom:1.3}
 .nav-note{margin:4px 10px;color:var(--rbl-text-muted);font-size:14.5px}
 /* Links, in every list. */
 .nav-link{display:flex;align-items:center;min-height:44px;padding:8px 12px;border-radius:10px;color:var(--rbl-text-strong);font-size:15.5px;font-weight:500;line-height:1.35;text-decoration:none}
-.nav-link:hover{background:var(--rbl-info-bg);color:var(--rbl-title)}
-.nav-link[aria-current]{background:var(--rbl-info-bg);color:var(--rbl-title);font-weight:700}
+.nav-link:hover{background:var(--tp-band);color:var(--rbl-title)}
+.nav-link[aria-current]{background:var(--tp-band);color:var(--tp-ink);font-weight:700}
 .nav-hit{flex-wrap:wrap;gap:0 8px;padding:9px 12px}
 .nav-hit strong{color:var(--rbl-title)}
-.nav-hit span{color:var(--rbl-text-muted);font-size:13.5px}
+.nav-hit span{color:var(--tp-ink);font-size:14px;font-weight:600}
 .nav-hit small{flex-basis:100%;font-weight:400;display:-webkit-box;overflow:hidden;color:var(--rbl-text-body);font-size:14px;line-height:1.4;-webkit-box-orient:vertical;-webkit-line-clamp:2}
 .nav-all{gap:6px;color:var(--rbl-link);font-weight:650}
 /* Topics. */
 .nav-topic{border-top:1px solid var(--rbl-border-subtle)}
-.nav-topic-button{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 12px;width:100%;min-height:60px;padding:9px 6px;border:0;border-radius:10px;background:none;color:var(--rbl-title);font:inherit;text-align:left;cursor:pointer}
+.nav-topic-button{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:0 14px;width:100%;min-height:58px;padding:7px 6px;border:0;border-radius:10px;background:none;color:var(--rbl-title);font:inherit;text-align:left;cursor:pointer}
 .nav-topic-button span{font-size:17px;font-weight:700;line-height:1.3}
-.nav-topic-button small{grid-column:1;color:var(--rbl-text-muted);font-size:14px;line-height:1.35}
-.nav-topic-button svg{grid-area:1/2/span 2;color:var(--rbl-text-muted);transition:transform .16s ease}
-.nav-topic-button[aria-expanded=true] svg{transform:rotate(180deg)}
-.nav-topic[data-here] small{color:var(--rbl-link);font-weight:600}
+.nav-topic-button small{grid-column:2;color:var(--rbl-text-muted);font-size:14px;line-height:1.35}
+.nav-topic-icon{grid-area:1/1/span 2;width:24px;height:24px;color:var(--tp-mark)}
+.nav-topic-chevron{grid-area:1/3/span 2;color:var(--rbl-text-muted);transition:transform .16s ease}
+.nav-topic-button[aria-expanded=true] .nav-topic-chevron{transform:rotate(180deg)}
+.nav-topic[data-here] small{color:var(--tp-ink);font-weight:600}
 .nav-panel{padding:0 0 14px}
 .nav-hint{display:none;margin:0;color:var(--rbl-text-muted);font-size:14.5px}
-.nav-section>p{margin:0;padding:10px 12px 3px;color:var(--rbl-text-muted);font-size:14px;font-weight:650}
+.nav-section>p{margin:0;padding:10px 12px 3px;color:var(--tp-ink);font-size:14px;font-weight:700}
 /* On a narrow phone the word is enough, and the site's name needs the room. */
 @container mast (max-width:430px){.nav-toggle svg{display:none}}
 @container mast (min-width:700px){
@@ -245,10 +365,11 @@ html[data-zoom="115"]{--rbl-zoom:1.15}html[data-zoom="130"]{--rbl-zoom:1.3}
 .nav-topic-button{min-height:46px;padding:8px 12px}
 .nav-topic-button span{font-size:16px;font-weight:650}
 .nav-topic-button small{display:none}
-.nav-topic-button svg{grid-area:1/2;transform:rotate(-90deg)}
+.nav-topic-icon{grid-area:1/1;width:20px;height:20px}
+.nav-topic-chevron{grid-area:1/3;transform:rotate(-90deg)}
 .nav-topic-button:hover{background:var(--rbl-surface-2)}
-.nav-topic-button[aria-expanded=true]{background:var(--rbl-info-bg)}
-.nav-topic-button[aria-expanded=true] svg{transform:rotate(-90deg);color:var(--rbl-title)}
+.nav-topic-button[aria-expanded=true]{background:var(--tp-band)}
+.nav-topic-button[aria-expanded=true] .nav-topic-chevron{transform:rotate(-90deg);color:var(--rbl-title)}
 .nav-panel{position:absolute;inset:0 0 0 228px;overflow-y:auto;padding:0 0 0 16px;border-left:1px solid var(--rbl-border-subtle)}
 .nav-hint{display:block;padding:9px 12px 0}
 .nav-sections{columns:2;column-gap:12px}
@@ -269,10 +390,11 @@ html[data-zoom="115"]{--rbl-zoom:1.15}html[data-zoom="130"]{--rbl-zoom:1.3}
 .nav-topics{display:flex;gap:2px;position:relative;min-height:0;padding:0}
 .nav-topic-button{display:inline-flex;gap:3px;width:auto;min-height:44px;padding:7px 9px;border-radius:9px;color:#fff;white-space:nowrap}
 .nav-topic-button span{font-size:14px;font-weight:650}
-.nav-topic-button svg{display:none;color:inherit;opacity:.8;transform:none}
+.nav-topic-icon{display:none}
+.nav-topic-chevron{display:none;color:inherit;opacity:.8;transform:none}
 .nav-topic-button:hover{background:rgb(255 255 255/.12)}
 .nav-topic-button[aria-expanded=true]{background:rgb(255 255 255/.2)}
-.nav-topic-button[aria-expanded=true] svg{transform:rotate(180deg);color:inherit}
+.nav-topic-button[aria-expanded=true] .nav-topic-chevron{transform:rotate(180deg);color:inherit}
 .nav-topic-button:focus-visible{outline-color:var(--rbl-focus-on-dark)}
 .nav-topic[data-here] .nav-topic-button span{box-shadow:0 2px 0 0 currentColor}
 .nav-panel{inset:calc(100% + 20px) auto auto 0;width:max-content;max-width:calc(100cqw - 48px);max-height:calc(100dvh/var(--rbl-zoom,1) - 96px);padding:12px 14px 16px;border:1px solid var(--rbl-border);border-radius:16px;background:var(--rbl-surface);box-shadow:0 18px 44px rgb(15 35 55/.18);animation:nav-in .16s ease-out}
@@ -280,18 +402,14 @@ html[data-zoom="115"]{--rbl-zoom:1.15}html[data-zoom="130"]{--rbl-zoom:1.3}
 .nav-hint{padding:4px 12px 2px}
 .nav-sections{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(196px,248px);gap:0 8px}
 }
-@container mast (min-width:1350px){.nav-topic-button svg{display:block}}
+@container mast (min-width:1350px){.nav-topic-chevron{display:block}}
 .nav-panel[hidden]{display:none}
 /* With scripts off nothing can open a topic, so pointing at one or tabbing to it does. */
 @media (scripting:none){.nav-topic:is(:hover,:focus-within) .nav-panel[hidden]{display:block}}
 @media print{.rbl-mast{position:static}}
-@media (prefers-reduced-motion:reduce){.rbl-mast,.nav-topic-button svg{transition:none}.nav-menu[data-open],.nav-panel,.nav-find-panel[data-open]{animation:none!important}}
+@media (prefers-reduced-motion:reduce){.rbl-mast,.nav-topic-chevron{transition:none}.nav-menu[data-open],.nav-panel,.nav-find-panel[data-open]{animation:none!important}}
 /* Anything else that sticks to the top of the window makes room while the masthead is showing. */
 html:has(.rbl-mast:is([data-pinned],[data-menu])) .rbl-budget-jump{top:68px}
-/* Page masthead (components/PageShell.tsx) on small screens. */
-@media(max-width:640px){.brand-subtitle{display:none!important}}.brand-name{white-space:nowrap}@media(max-width:1120px){.header-tools{flex-shrink:0}}@media(max-width:380px){.brand-name{font-size:15.5px!important}}
-/* Site footer (components/ExperienceFooter.tsx): one column on a phone. */
-@media(max-width:760px){footer{grid-template-columns:1fr!important}footer>div:last-of-type{justify-self:start!important}}
 /* Display settings (components/DisplaySettings.tsx): its summary draws its own marker, so the default triangle is hidden. */
 summary::-webkit-details-marker{display:none}
 /* Home page (app/page.tsx): contents hover, call-to-action hover, and the steps stacked on a phone. */
@@ -305,77 +423,115 @@ summary::-webkit-details-marker{display:none}
 /* Tap targets (WCAG 2.5.8, 24 by 24 CSS px): a disclosure's summary line and a range slider's track are too short by default. scripts/audit-targets.mjs measures the rest. */
 summary{min-height:24px}input[type=range]{min-height:24px}
 
-/* Homepage refresh: editorial hero, clear task paths, and a responsive research index. */
-.home-page{padding-bottom:clamp(32px,5vw,56px)}
-.home-hero{margin:clamp(24px,4vw,44px) 0 8px;max-width:760px}
-.home-hero h1{margin:0 0 14px;color:var(--rbl-title);font-size:clamp(32px,4.6vw,48px);line-height:1.08;letter-spacing:-.02em;font-weight:700;text-wrap:balance}
-.home-intro{margin:0;color:var(--rbl-text-body);font-size:clamp(16.5px,1.6vw,18.5px);line-height:1.6}
-.home-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;margin-top:22px}
-.home-primary-action,.home-secondary-action{min-height:44px;display:inline-flex;align-items:center;gap:9px;text-decoration:none;font-size:16px;font-weight:700}
-.home-primary-action{padding:0 18px;border:1px solid var(--rbl-primary);border-radius:10px;background:var(--rbl-primary);color:var(--rbl-on-fill)}
-.home-primary-action:hover{background:var(--rbl-primary-hover);border-color:var(--rbl-primary-hover)}
-.home-secondary-action{color:var(--rbl-link)}
-.home-secondary-action:hover{text-decoration:underline;text-underline-offset:4px}
-.home-places{margin:clamp(36px,5vw,56px) 0 0}
-.home-places h2{margin:0 0 12px;color:var(--rbl-title);font-size:clamp(24px,3vw,30px);line-height:1.15}
-/* Four paths into the site, in the menu's words: four columns on a wide screen, two on a tablet, one on a phone. */
-.home-paths{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 28px}
-@media(max-width:980px){.home-paths{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){.home-paths{grid-template-columns:minmax(0,1fr);gap:10px}}
-.home-paths h3{display:flex;align-items:center;gap:8px;margin:0 0 4px;padding-top:12px;border-top:1px solid var(--rbl-border-subtle);color:var(--rbl-title);font-size:17px}
-.home-paths ul{list-style:none;margin:0;padding:0}
-.home-paths li a{display:inline-flex;align-items:center;min-height:34px;color:var(--rbl-link);font-size:16px;font-weight:600;text-decoration:none}
-.home-paths li a:hover{text-decoration:underline;text-underline-offset:3px}
-.home-method{margin:22px 0 0;padding-top:16px;border-top:1px solid var(--rbl-border-subtle);color:var(--rbl-text-body);font-size:15.5px}
-.home-method a{color:var(--rbl-link);font-weight:600}
-@media(max-width:680px){.home-actions{flex-direction:column;align-items:stretch}.home-primary-action{justify-content:center}}
-/* The tax card and Town Hall side by side on a wide screen, then the 2027 glance. Flat cards, as DESIGN.md asks. */
-.home-now{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;margin:30px 0 16px}
-@media(min-width:980px){.home-now{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:start}}
-.home-card{background:var(--rbl-surface);border:1px solid var(--rbl-border-subtle);border-radius:16px;padding:20px 22px}
-.home-card h2{margin:0 0 6px;color:var(--rbl-title);font-size:21px;line-height:1.25}
-.home-card-lead{margin:0 0 14px;color:var(--rbl-text-body);font-size:16px;line-height:1.55;max-width:64ch}
-.home-card-note{margin:16px 0 0;color:var(--rbl-text-muted);font-size:14px;line-height:1.5;max-width:68ch}
+/* Home page (app/page.tsx). */
+.home-hero{padding:clamp(30px,4.4vw,56px) 0 clamp(92px,9vw,116px);background:var(--rbl-fill-brand);color:#d7e7f4}
+.home-hero .rbl-wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:26px 52px;align-items:center}
+.home-hero h1{margin:0 0 14px;color:#fff;font-size:clamp(33px,3.6vw,46px);font-weight:700;line-height:1.06;letter-spacing:-.03em;text-wrap:balance}
+.home-hero-text>p{max-width:58ch;margin:0;font-size:clamp(16.5px,1.5vw,18.5px);line-height:1.6}
+.home-search{display:flex;align-items:center;position:relative;max-width:560px;margin:24px 0 0}
+.home-search svg{position:absolute;left:16px;color:var(--rbl-text-muted);pointer-events:none}
+.home-search input{flex:1;min-width:0;height:54px;padding:0 112px 0 48px;border:1px solid transparent;border-radius:14px;background:var(--rbl-surface);color:var(--rbl-text);font-size:17px}
+.home-search button{position:absolute;right:6px;height:42px;padding:0 18px;border:0;border-radius:10px;background:var(--rbl-primary);color:var(--rbl-on-fill);font-size:16px;font-weight:700;cursor:pointer}
+.home-search button:hover{background:var(--rbl-primary-hover)}
+.home-hero :is(a,input,button):focus-visible{outline-color:var(--rbl-focus-on-dark)}
+.home-hero-text .home-tries{margin-top:12px;font-size:15px}
+.home-tries span{white-space:nowrap}
+.home-tries a{display:inline-block;padding:2px 0;color:#fff;font-weight:600}
+.home-map{margin:0}
+.home-map svg{display:block;width:100%;height:auto;stroke-linejoin:round}
+.home-map-land{fill:rgb(255 255 255/.09)}
+.home-map-farms{fill:#7dbb8f}
+.home-map-edge{fill:none;stroke:#bcd6ea;stroke-width:3}
+.home-map figcaption{margin-top:8px;font-size:14px;line-height:1.5}
+.home-map figcaption a{color:#a9dcb6;font-weight:600;text-decoration:none}
+.home-map figcaption a:hover{text-decoration:underline}
+@media(min-width:900px){.home-hero .rbl-wrap{grid-template-columns:minmax(0,1.08fr) minmax(0,1fr)}}
+@media(max-width:899px){.home-map{max-width:560px}.home-map figcaption{margin-top:4px}}
+.home-page{padding-bottom:clamp(20px,3vw,36px)}
+.home-now{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;position:relative;margin:-68px 0 16px}
+@media(min-width:1000px){.home-now{grid-template-columns:minmax(0,1.62fr) minmax(0,1fr)}}
+.home-card{padding:22px 24px;border:1px solid var(--rbl-border-subtle);border-radius:16px;background:var(--rbl-surface)}
+.home-card h2{display:flex;align-items:center;gap:10px;margin:0 0 6px;color:var(--rbl-title);font-size:22px;line-height:1.25;letter-spacing:-.015em}
+.home-card h2 svg{flex:none;color:var(--tp-mark)}
+.home-card-lead{margin:0 0 16px;color:var(--rbl-text-body);font-size:16.5px;line-height:1.55;max-width:64ch}
+.home-card-note{margin:18px 0 0;color:var(--rbl-text-muted);font-size:14.5px;line-height:1.5;max-width:none}
 .home-card a{color:var(--rbl-link);font-weight:600}
-.home-seg{display:inline-flex;gap:2px;padding:3px;margin:0 0 14px;border-radius:10px;background:var(--rbl-surface-3)}
-.home-seg button{min-height:34px;padding:6px 14px;border:1px solid transparent;border-radius:8px;background:transparent;color:var(--rbl-text-muted);font-size:14px;font-weight:600;cursor:pointer}
+/* The Town tax card: what you enter on the left, what it comes to on the right. */
+.home-tax{container:home-tax/inline-size}
+.home-tax-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:20px 28px}
+@container home-tax (min-width:600px){.home-tax-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.04fr)}}
+.home-seg{display:inline-flex;gap:2px;margin:0 0 14px;padding:3px;border-radius:10px;background:var(--rbl-surface-3)}
+.home-seg button{min-height:36px;padding:6px 14px;border:1px solid transparent;border-radius:8px;background:transparent;color:var(--rbl-text-muted);font-size:15px;font-weight:600;cursor:pointer}
 .home-seg button[aria-pressed=true]{border-color:var(--rbl-border);background:var(--rbl-surface);color:var(--rbl-title)}
 .home-field-label{display:block;margin:0 0 6px;color:var(--rbl-title);font-size:15px;font-weight:600}
-.home-money{display:flex;align-items:center;max-width:280px;border:1px solid var(--rbl-border);border-radius:10px;background:var(--rbl-surface)}
-.home-money span{padding:0 4px 0 12px;color:var(--rbl-text-muted);font-weight:600}
-.home-money input{flex:1;min-width:0;min-height:44px;padding:6px 10px 6px 0;border:0;background:transparent;color:var(--rbl-text-strong);font-size:18px;font-weight:600}
-.home-hint{margin:8px 0 0;color:var(--rbl-text-muted);font-size:14px;line-height:1.55;max-width:64ch}
-.home-chip{min-height:32px;padding:4px 12px;border:1px solid var(--rbl-border-strong);border-radius:999px;background:var(--rbl-surface);color:var(--rbl-link);font-size:14px;font-weight:600;cursor:pointer}
+.home-money{display:flex;align-items:center;border:1px solid var(--rbl-text-muted);border-radius:10px;background:var(--rbl-surface)}
+.home-money:focus-within{outline:3px solid var(--rbl-focus);outline-offset:2px}
+.home-money span{padding:0 4px 0 14px;color:var(--rbl-text-muted);font-size:19px;font-weight:600}
+.home-money input{flex:1;min-width:0;min-height:50px;padding:6px 12px 6px 0;border:0;background:transparent;color:var(--rbl-text-strong);font-size:22px;font-weight:700;font-variant-numeric:tabular-nums}
+.home-money input:focus-visible{outline-color:transparent}
+.home-slider{display:block;width:100%;height:34px;margin:6px 0 0;accent-color:var(--tp-mark);cursor:pointer}
+.home-hint{margin:4px 0 0;color:var(--rbl-text-muted);font-size:14px;line-height:1.55}
+.home-chip{min-height:32px;margin-top:6px;padding:4px 12px;border:1px solid var(--rbl-border-strong);border-radius:999px;background:var(--rbl-surface);color:var(--rbl-link);font-size:14px;font-weight:600;cursor:pointer}
 .home-chip:hover{border-color:var(--rbl-accent);background:var(--rbl-info-bg)}
-.home-tax-result{margin:16px 0 0;padding-top:14px;border-top:1px solid var(--rbl-border-subtle)}
-.home-tax-figure{margin:0;color:var(--rbl-text-body);font-size:16px}
-.home-tax-figure strong{margin-right:6px;color:var(--rbl-title);font-size:34px;font-weight:700;font-variant-numeric:tabular-nums}
-.home-tax-change{margin:4px 0 0;color:var(--rbl-text-body);font-size:15.5px}
-.home-split{margin:14px 0 0}
-.home-split figcaption,.home-glance-bars figcaption{margin:0 0 6px;color:var(--rbl-text-strong);font-size:14px;font-weight:700}
-/* A 2 px surface gap between the fund segments; the legend under the bar carries each fund's name and amount, so colour is never the only key. */
-.home-split-bar{display:flex;gap:2px;height:14px;overflow:hidden;border-radius:7px;background:var(--rbl-track)}
+.home-tax-answer{align-self:stretch;padding:18px 20px 20px;border:1px solid var(--tp-line);border-radius:12px;background:var(--tp-band)}
+.home-tax-figure{margin:0;color:var(--rbl-text-body);font-size:17px;line-height:1.2}
+.home-tax-figure strong{display:block;color:var(--rbl-title);font-size:clamp(44px,5vw,56px);font-weight:700;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.home-tax-change{margin:8px 0 0;color:var(--rbl-text-body);font-size:16px}
+.home-split{margin:18px 0 0}
+.home-split figcaption,.home-glance-bars figcaption{margin:0 0 6px;color:var(--rbl-text-strong);font-size:14.5px;font-weight:700}
+/* Rounding the bar's own ends, not each segment, keeps the 2px gaps square. */
+.home-split-bar{display:flex;gap:2px;height:18px;overflow:hidden;border-radius:9px}
 .home-split-bar span{display:block;min-width:3px;height:100%}
-.home-split-legend{display:flex;flex-wrap:wrap;gap:4px 18px;margin:8px 0 0;padding:0;list-style:none;color:var(--rbl-text-body);font-size:14px}
-.home-split-legend li{display:inline-flex;align-items:center;gap:6px}
-.home-split-legend strong{color:var(--rbl-text-strong)}
-.home-swatch{display:inline-block;width:10px;height:10px;border-radius:3px}
-.home-townhall dl{display:grid;gap:14px;margin:6px 0 0}
-.home-townhall dt{color:var(--rbl-text-muted);font-size:14px;font-weight:600}
-.home-townhall dd{margin:2px 0 0;color:var(--rbl-text-body);font-size:15.5px;line-height:1.5}
-.home-glance{margin:0 0 16px}
-.home-glance-bars{display:grid;grid-template-columns:minmax(0,1fr);gap:14px 36px;max-width:900px}
-@media(min-width:760px){.home-glance-bars{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.home-split-legend{display:grid;gap:3px;margin:10px 0 0;padding:0;list-style:none;color:var(--rbl-text-body);font-size:15px}
+.home-split-legend li{display:flex;align-items:center;gap:8px}
+.home-split-legend strong{margin-left:auto;color:var(--rbl-text-strong);font-variant-numeric:tabular-nums}
+.home-swatch{display:inline-block;width:11px;height:11px;border-radius:3px}
+/* Latest from Town Hall: each entry beside a calendar leaf. */
+.home-townhall dl{display:grid;gap:20px;margin:14px 0 0}
+.home-townhall dl>div{position:relative;min-height:58px;padding-left:70px}
+.home-townhall dt{color:var(--rbl-title);font-size:16px;font-weight:700}
+.home-townhall dd{margin:2px 0 0;color:var(--rbl-text-body);font-size:16px;line-height:1.5}
+.home-day{display:grid;place-items:center;align-content:center;position:absolute;top:2px;left:0;width:54px;height:56px;overflow:hidden;border:1px solid var(--tp-line);border-radius:10px;background:var(--rbl-surface);color:var(--rbl-title);font-size:23px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+.home-day small{align-self:start;width:54px;margin:-1px 0 6px;padding:4px 0 3px;background:var(--tp-band);color:var(--tp-ink);font-size:13px;font-weight:700;text-align:center}
+.home-day svg{color:var(--tp-mark)}
+.home-townhall ul{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.home-townhall li small{display:-webkit-box;overflow:hidden;font-size:15px;line-height:1.45;-webkit-box-orient:vertical;-webkit-line-clamp:2}
+/* The 2027 budget at a glance. */
+.home-glance{display:grid;grid-template-columns:minmax(0,1fr);gap:4px 44px;margin:0 0 16px}
+.home-glance .home-card-lead{margin:0 0 12px;font-size:17px;line-height:1.6}
+.home-glance .home-card-lead strong{display:block;margin:2px 0 6px;color:var(--rbl-title);font-size:clamp(34px,4vw,44px);line-height:1.05;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.home-glance-bars{display:grid;gap:14px}
 .home-glance-bars figure{margin:0}
+@media(min-width:900px){.home-glance{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}.home-glance>h2,.home-glance>details{grid-column:1/-1}}
 .home-glance-row{display:grid;grid-template-columns:42px minmax(0,1fr) auto;gap:10px;align-items:center;margin:5px 0}
-.home-glance-year{color:var(--rbl-text-muted);font-size:14px;font-weight:600}
-.home-glance-track{display:block;height:12px;overflow:hidden;border-radius:6px;background:var(--rbl-track)}
-.home-glance-track span{display:block;height:100%;border-radius:6px;background:var(--rbl-series-slate)}
+.home-glance-year{color:var(--rbl-text-muted);font-size:15px;font-weight:600}
+.home-glance-track{display:block;height:16px;overflow:hidden;border-radius:4px;background:var(--rbl-track)}
+.home-glance-track span{display:block;height:100%;border-radius:4px;background:var(--rbl-series-slate)}
 .home-glance-track span.is-2027{background:var(--rbl-series-blue)}
-.home-glance-value{min-width:96px;color:var(--rbl-title);font-size:14.5px;font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
-.home-more{margin:16px 0 0}
-.home-more summary{color:var(--rbl-link);font-size:15px;font-weight:700;cursor:pointer}
+.home-glance-value{min-width:100px;color:var(--rbl-title);font-size:15.5px;font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
+.home-more{margin:12px 0 0}
+.home-more summary{color:var(--rbl-link);font-size:15.5px;font-weight:700;cursor:pointer}
 .home-more-links{display:flex;flex-wrap:wrap;gap:6px 20px;margin:12px 0 0;font-size:15px}
+/* The nine topics, each with its figure. */
+.home-heading{margin:clamp(34px,4.6vw,56px) 0 16px;color:var(--rbl-title);font-size:clamp(25px,3vw,33px);line-height:1.15}
+.home-topics{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:14px;margin:0;padding:0;list-style:none}
+.home-topics>li{display:flex;flex-direction:column;padding:18px 20px 10px;border:1px solid var(--tp-line);border-radius:16px;background:var(--tp-band);scroll-margin-top:84px}
+.home-topics h3{display:flex;align-items:center;gap:9px;margin:0 0 10px;color:var(--tp-ink);font-size:18px;font-weight:700}
+.home-topics p{margin:0;color:var(--rbl-text-strong);font-size:16.5px;line-height:1.48}
+.home-topics strong{display:block;margin:0 0 4px;color:var(--rbl-title);font-size:35px;font-weight:700;line-height:1.05;letter-spacing:-.025em;font-variant-numeric:tabular-nums}
+.home-share{position:relative;height:8px;margin:12px 0 0;border-radius:4px;background:var(--rbl-surface)}
+.home-share span{display:block;height:100%;border-radius:4px;background:var(--tp-mark)}
+.home-share i{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--rbl-title)}
+.home-topic-links{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 14px;margin-top:auto;padding-top:6px}
+.home-topic-links a{display:inline-flex;align-items:center;gap:5px;min-height:42px;color:var(--tp-ink);font-size:16px;font-weight:700;text-decoration:none}
+.home-topic-links a+a{font-size:15px;font-weight:600}
+.home-topic-links a:hover{text-decoration:underline;text-underline-offset:3px}
+/* How to read the site's figures, and how fresh they are. */
+.home-foot{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:18px 48px;margin-top:30px}
+.home-foot p{max-width:62ch;margin:0;color:var(--rbl-text-body);font-size:15.5px;line-height:1.6}
+.home-foot a{color:var(--rbl-link);font-weight:600}
+.home-updates strong{display:block;color:var(--rbl-title)}
+.home-updates a{display:inline-flex;align-items:center;min-height:32px;text-decoration:none}
 
 
 /* October 2026 GUI pass: compact, predictable navigation and a guided budget dashboard. */
@@ -395,9 +551,6 @@ summary{min-height:24px}input[type=range]{min-height:24px}
 
 
 /* Shared page polish: consistent reading rhythm, clear section hierarchy, and visible focus. */
-.rbl-page-header{position:relative}
-.rbl-page-header h1{letter-spacing:-.035em!important}
-.rbl-page-header p{max-width:68ch}
 .rbl-page-content{min-width:0;padding-bottom:clamp(30px,4vw,54px)}
 .rbl-page-content :where(h2){color:var(--rbl-title);letter-spacing:-.022em;line-height:1.2;text-wrap:balance}
 .rbl-page-content :where(h3){color:var(--rbl-title);line-height:1.3;text-wrap:balance}
@@ -409,7 +562,6 @@ summary{min-height:24px}input[type=range]{min-height:24px}
 .rbl-page-content :where(button,input,select,textarea){max-width:100%}
 .rbl-page-content :where(img,svg,canvas){max-width:100%}
 @media(max-width:640px){
-  .rbl-page-header{padding-top:26px!important;margin-bottom:20px!important}
   .rbl-page-content{padding-bottom:30px}
   .rbl-page-content :where(h2){font-size:clamp(20px,5.4vw,26px)}
 }
@@ -444,11 +596,3 @@ summary{min-height:24px}input[type=range]{min-height:24px}
   html.eff-quality-printing #eff-quality-report { border: 0 !important; border-radius: 0 !important; padding: 0 !important; margin: 0 !important; }
 }
 
-.rbl-on-this-page{margin:0 0 22px}
-.rbl-on-this-page details{border:1px solid var(--rbl-border-subtle);border-radius:12px;background:var(--rbl-surface);padding:0 16px;width:fit-content;max-width:100%;box-sizing:border-box}
-.rbl-on-this-page summary{min-height:44px;display:flex;align-items:center;cursor:pointer;color:var(--rbl-title);font-weight:700;font-size:15.5px}
-.rbl-on-this-page details[open]{padding-bottom:12px}
-.rbl-on-this-page ol{margin:0;padding-left:20px;display:grid;gap:6px;max-width:72ch}
-.rbl-on-this-page li{font-size:15.5px;line-height:1.55}
-.rbl-on-this-page a{color:var(--rbl-link);text-decoration:none}
-.rbl-on-this-page a:hover{text-decoration:underline;text-underline-offset:3px}

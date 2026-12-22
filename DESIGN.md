@@ -10,6 +10,12 @@ reworked against two references:
 
 This is that brief. Change it when the design changes, not after.
 
+In December 2026 the site got a look of its own. Until then every page was
+white cards on a pale ground with one blue accent, which could have been a
+bank's. Three things now say whose site it is and where a reader is in it: the
+Town's own outline, a colour for each of the menu's topics, and real figures on
+the home page.
+
 Its sections follow the nine-part `DESIGN.md` layout collected in
 [awesome-claude-design](https://github.com/VoltAgent/awesome-claude-design):
 theme, colour, type, components, layout, depth, do's and don'ts, responsive
@@ -28,8 +34,9 @@ explorer, search and the tax estimator are tools ("Operate" mode).
 ## Tone
 
 Calm, plain and trustworthy. A public record set out for neighbours: civic, not
-corporate, and never alarmed. The numbers and their sources carry the page; the
-design gets out of their way.
+corporate, and never alarmed. The numbers and their sources carry the page. Think
+of a well-made budget book: a cover with the Town on it, and chapters you can
+tell apart by the colour of their tabs.
 
 ## Type
 
@@ -60,7 +67,7 @@ The tokens a new screen needs most, with their values in `layout.tsx`:
 
 | Role | Token | Value |
 | --- | --- | --- |
-| Page ground | `--rbl-bg` | `#f7f9fb` |
+| Page ground | `--rbl-bg` | `#f0f4f7` |
 | Card | `--rbl-surface` | `#ffffff` |
 | Card border | `--rbl-border` | `#d8e0e7` |
 | Text | `--rbl-text` | `#1f2933` |
@@ -85,6 +92,47 @@ white: most fills turn light in dark mode, and white text on them can't be read.
 `--rbl-fill-brand` stays navy in both modes and is for the masthead and header
 bands, not buttons. `web/scripts/verify-browser.mjs`, run on every pull request,
 checks the contrast of every page's controls in both modes.
+
+### Topic colours
+
+Each of the menu's nine topics has one hue. It colours the band behind a page's
+title, the list of the topic's other pages at the end, the topic's place in the
+menu and its tile on the home page. The apps use the same hues. A colour always
+sits beside the topic's name and icon, so nobody has to tell two hues apart.
+
+| Topic | Key | Band | Line | Mark | Ink |
+| --- | --- | --- | --- | --- | --- |
+| Taxes | `taxes` | `#e4f1fe` | `#bbd8f4` | `#4285c1` | `#1e507b` |
+| 2027 budget | `budget` | `#f8eedc` | `#e5d2b0` | `#a2781b` | `#644701` |
+| Finances | `finances` | `#ddf5f3` | `#afdfdb` | `#04938e` | `#025956` |
+| Spending | `spending` | `#ffebe3` | `#f2cabb` | `#b96746` | `#753a22` |
+| Pay and staff | `pay` | `#fee9f2` | `#efc7d9` | `#b3628a` | `#713654` |
+| Town Board | `board` | `#eaefff` | `#c8d3f6` | `#687bc5` | `#3c497e` |
+| Land and projects | `land` | `#e6f4e4` | `#c2ddbf` | `#56914f` | `#2e5929` |
+| Elections | `elections` | `#f4ebfd` | `#ddccee` | `#936cb5` | `#5b3e73` |
+| Help | `help` | `#ebf0f4` | `#ccd6dd` | `#6e8393` | `#404f5b` |
+
+- The band is a ground, the line its border, the mark an icon or a bar, and the
+  ink words on the band or on a card. Dark mode has its own four for each.
+- Inside anything with `data-topic`, use `--tp-band`, `--tp-line`, `--tp-mark`
+  and `--tp-ink`. `PageShell` sets it from the page's address, so a page never
+  names its own topic.
+- They come from one recipe in OKLCH, so no topic is louder than another: the
+  same lightness and strength (light: band .953/.026, line .87/.05, mark
+  .60/.115, ink .42/.09; dark: .265/.032, .38/.05, .72/.10, .86/.065) at hues
+  248, 82, 190, 42, 350, 272, 142 and 308, with Help a grey at 240.
+  `web/scripts/verify-menu.mjs` measures their contrast in both modes.
+- They mark places, never data. A chart keeps the series colours, and a warning
+  keeps the status colours, whatever topic the page is in.
+
+### The Town's outline
+
+The site's own mark is the Town of Riverhead: its outline, from the County's
+election districts, drawn by `etl/build_town_shape.py`. It sits in every page's
+title band in the topic's colour and in the footer. The home page draws it large
+with the Town's preserved farmland in green, and says so in a caption. It is the
+real shape from a public record, so don't redraw, tilt or crop it for effect, and
+don't put it inside a card.
 
 ## Charts
 
@@ -120,24 +168,32 @@ in a card are in `web/components/infographics/`.
 ## Depth
 
 Two levels only. A card sits on the page with its border and no shadow, or a
-hairline one (`--rbl-shadow`). Something that floats over the page, such as a
+hairline one (`--rbl-shadow`). The first card on a page may overlap the edge of
+the band above it; that is the one overlap. Something that floats over the page, such as a
 menu, a sticky jump bar or a popover, gets one soft shadow. Nothing is nested
 more than two boxes deep.
 
 ## Structure
 
+- Every page opens the same way (`components/PageShell.tsx`): a band in the
+  topic's colour with the title, one or two sentences, and under them the
+  topic's name as a button that opens the menu there. The "In plain English"
+  card (`components/PlainCallout.tsx`) comes first and overlaps the band. Its
+  terms sit beside the text on a wide screen and below it on a phone.
+- Every page ends with the topic's other pages (`components/TopicScope.tsx`),
+  so a reader who has finished one can see what is next to it.
 - A heading speaks for itself. **No kicker or eyebrow label above a heading**,
   and no section numbers unless the order itself matters.
 - Data that belongs with a heading, such as a fund code, a meeting's status or
   a date, goes after it or in it, not above it.
-- Long pages get an "On this page" list: pass `contents` to `PageShell` and it lists the page's section headings (`components/OnThisPage.tsx`). A page with its own layout can build one by hand, as `/tax-cap-letter/` does.
+- Long pages get an "On this page" list, beside the topic button: pass `contents` to `PageShell` and it lists the page's section headings (`components/OnThisPage.tsx`). A page with its own layout can build one by hand, as `/tax-cap-letter/` does.
 - Unofficial material stays labelled, in words: "Tentative", "forecast",
   "calculated", "machine transcript".
 
 ## The menu
 
-`web/components/SiteNav.tsx`. Nine topics at most, each a word a resident would
-use, with a hint that fits one line on a phone. A topic has two to five headed
+`web/lib/site-menu.ts` holds it and `web/components/SiteNav.tsx` draws it. Nine
+topics at most, each a word a resident would use, with a hint that fits one line on a phone. A topic has two to five headed
 sections of two to five pages. A new page goes in the section where someone who
 doesn't know the site would look; if none fits, rethink the sections before
 adding a tenth topic. `web/scripts/verify-menu.mjs` checks the shape and
@@ -147,6 +203,18 @@ adding a tenth topic. `web/scripts/verify-menu.mjs` checks the shape and
   their pages on a laptop or tablet, and a full-screen list on a phone.
 - A topic opens on a click or a tap, never by pointing at it.
 - The masthead slides back in when a reader scrolls up.
+
+## The home page
+
+In order: the Town and a search; one thing to try, the Town tax card; what is
+happening at Town Hall; the 2027 budget; and the nine topics.
+
+Each topic leads with one figure (`web/lib/home-facts.ts`). A figure there is
+worked out from the data its own page uses, links to the page that states it,
+and is worked out again by `web/scripts/verify-home.mjs`. If a topic has no
+figure that can pass that, it shows its hint instead. Choose one that makes a
+resident want the page behind it, and that can't be mistaken for another figure
+on the home page.
 
 ## Access and words
 
@@ -173,13 +241,14 @@ adding a tenth topic. `web/scripts/verify-menu.mjs` checks the shape and
 
 ## Icons
 
-From `lucide-react`, at 14–18px with a 2–2.25 stroke, beside words, never
-instead of them. No emoji and no Unicode symbols as icons. Arrows in link text
+From `lucide-react`, at 14–24px with a 2–2.25 stroke, beside words, never
+instead of them, and never in a tinted square of their own. Each topic has one
+icon, the same everywhere (`components/TopicIcon.tsx`). No emoji and no Unicode symbols as icons. Arrows in link text
 (→, ↗) are typography and stay.
 
 ## Do not add
 
-Anything the brief does not ask for: extra banners, badges, hero metrics,
+Anything the brief does not ask for: extra banners, badges, rows of statistics,
 promo cards, gradients, glass, confetti, photos or decorative illustrations.
 When a page feels empty, the fix is a clearer sentence, not more chrome.
 
