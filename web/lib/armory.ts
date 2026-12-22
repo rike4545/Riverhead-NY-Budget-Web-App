@@ -1,6 +1,6 @@
 // The former New York State Armory at 1405 Old Country Road, for /armory/:
-// the 2011 State law that gave it to the Town, the 2025-26 bill that would let
-// the Town lease it to the YMCA, and what the Town Board has done. armory.json
+// the 2011 State law that gave it to the Town, the 2026 law that lets the Town
+// lease it to the YMCA, and what the Town Board has done. armory.json
 // is hand-curated and quotes each record; web/scripts/verify-armory.mjs checks
 // the quotes against the minutes and packets the repository keeps.
 
@@ -14,7 +14,7 @@ type File = {
   asOf: string
   property: { name: string; address: string; acres: string; acresSource: string; building: string; buildingSource: string }
   law2011: { chapter: string; bill: string; signed: string; url: string; conveyance: string; section4: string }
-  bill2026: { numbers: string; sponsors: string; url: string; senateUrl: string; section4: string; effective: string; steps: BillStep[]; earlierTry: string }
+  bill2026: { numbers: string; chapter: string; signed: string; sponsors: string; url: string; senateUrl: string; section4: string; effective: string; steps: BillStep[]; earlierTry: string }
   ymcaPlan: { facilities: string; health: string; park: string; differs: string; unknown: string }
   loi: { resolution: string; date: string; url: string; pages: string; signedNote: string; terms: { topic: string; quote: string }[] }
   timeline: TimelineItem[]

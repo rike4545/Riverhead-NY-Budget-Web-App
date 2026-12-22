@@ -43,14 +43,21 @@ for (const s of steps) if (s.done !== (s.date !== null)) fail(`bill step "${s.st
 const firstOpen = steps.findIndex((s) => !s.done)
 if (firstOpen >= 0 && steps.slice(firstOpen).some((s) => s.done)) fail('a later bill step is done while an earlier one is not')
 
+// Once the last step is done the page describes a law, so it must name it and drop the words that fit a bill.
+const signed = steps.find((s) => s.step === 'Signed into law')
+if (signed?.date !== data.bill2026.signed || !signed.note.includes(data.bill2026.chapter)) fail('the signing step does not match the signing date and chapter')
+
 const page = join(root, 'out/armory/index.html')
 if (!existsSync(page)) fail('out/armory/index.html was not built')
 else {
-  const html = norm(readFileSync(page, 'utf8').replace(/<[^>]+>/g, ' ').replace(/&#x27;|&#39;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, '&'))
+  const html = norm(readFileSync(page, 'utf8').replace(/<!-- -->/g, '').replace(/<[^>]+>/g, ' ').replace(/&#x27;|&#39;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, '&'))
   for (const s of steps) if (!html.includes(s.step)) fail(`the page does not show the bill step "${s.step}"`)
   for (const t of data.loi.terms) if (!html.includes(norm(t.quote))) fail(`the page does not quote the letter of intent on "${t.topic}"`)
   for (const k of ['facilities', 'health', 'park']) if (!html.includes(norm(data.ymcaPlan[k]))) fail(`the page does not quote the YMCA's plan (${k})`)
   if (!html.includes('99 years')) fail('the page does not state the 99-year term')
+  if (!html.includes(`Now (${data.bill2026.chapter}`)) fail('the page does not show the new law by its chapter')
+  if (!html.includes('There is no lease yet')) fail('the page does not say that no lease has been signed; if one has, update this check and the page together')
+  for (const s of ['not yet law', 'the bill would', 'would let the Town', 'sign or veto']) if (html.toLowerCase().includes(s.toLowerCase())) fail(`the page still describes the law as a bill: "${s}"`)
 }
 
 if (!process.exitCode) console.log(`armory: ${data.quotes.length} Town quotes found in the minutes and packets, ${data.timeline.length} dated events, ${steps.filter((s) => s.done).length} of ${steps.length} bill steps done, ${data.loi.terms.length} letter-of-intent terms on the page.`)

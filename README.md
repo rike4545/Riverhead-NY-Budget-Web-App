@@ -725,10 +725,10 @@ record, news, video or machine transcript; checked by
 `web/scripts/verify-supervisor-addresses.mjs`.
 
 #### 🏛️ The former armory and the YMCA — `/armory`
-What the 2011 State law (Chapter 495) allows at the former armory at 1405 Old
-Country Road, and how S.8378-B / A.8809-B, passed by the Senate on May 14 and
-the Assembly on June 5, 2026 but not yet law, would let the Town lease it to
-the YMCA of Long Island for 99 years at $1. Quotes the Town's home rule
+How Chapter 582 of the Laws of 2026 (S.8378-B / A.8809-B), signed on December
+19, 2026, lets the Town lease the former armory at 1405 Old Country Road to the
+YMCA of Long Island for 99 years at $1, and what the 2011 law (Chapter 495)
+allowed before. No lease has been signed. Quotes the Town's home rule
 requests and its non-binding letter of intent with the YMCA (Resolution
 2026-520), what the YMCA would offer, the ambulance corps' temporary use, and
 where the records disagree. Data: hand-curated `web/public/data/armory.json`;

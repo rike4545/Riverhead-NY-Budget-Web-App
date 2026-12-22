@@ -72,8 +72,8 @@ export default function JusticeCourtPage() {
         <p style={prose}>In Resolution 2025-458 (May 21, 2025) the Board stated that</p>
         <blockquote style={quoteBox}>“{committed.text}.”</blockquote>
         <p style={prose}>
-          The same resolution said the armory was no longer needed for the court, which is why the Town is now seeking to lease the armory to
-          the YMCA; see <a href={`${base}/armory/`} style={link}>The former armory and the YMCA</a>.
+          The same resolution said the armory was no longer needed for the court, which is why the Town is seeking to lease the armory to
+          the YMCA. A State law signed in December 2026 allows it; see <a href={`${base}/armory/`} style={link}>The former armory and the YMCA</a>.
         </p>
       </section>
 

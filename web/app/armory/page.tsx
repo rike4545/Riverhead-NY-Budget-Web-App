@@ -15,7 +15,7 @@ const href = (url: string) => (url.startsWith('/') ? `${base}${url}` : url)
 
 export const metadata = {
   title: 'The former armory and the YMCA',
-  description: 'What the 2011 State law allows at Riverhead’s former armory on Route 58, how the bill the Legislature passed in 2026 would change it, the Town’s letter of intent with the YMCA, and what it means for taxpayers.',
+  description: 'A State law signed in December 2026 lets Riverhead lease the former armory on Route 58 to the YMCA. What changed, what the Town has agreed so far, and what it means for taxpayers.',
 }
 
 export default function ArmoryPage() {
@@ -25,11 +25,10 @@ export default function ArmoryPage() {
   const repairs = quote('repairs')
   const received = quote('received')
   const ages = quote('ages')
-  const pending = bill.steps.find((s) => !s.done)
   return (
     <PageShell contents
       title="The former armory and the YMCA"
-      subtitle={`What State law allows at ${property.address}, what the Legislature has passed to change it, and what the Town has agreed with the YMCA so far, as of ${longDate(armoryAsOf)}.`}
+      subtitle={`What a new State law allows at ${property.address}, and what the Town has agreed with the YMCA so far, as of ${longDate(armoryAsOf)}.`}
     >
       <PlainCallout
         tips={[
@@ -38,13 +37,14 @@ export default function ArmoryPage() {
           { label: 'Letter of intent', text: 'a non-binding outline of a deal. Either side can walk away.' },
         ]}
       >
-        The State gave the armory to the Town under a 2011 law that limits it to <strong>police, court, public safety and police-run recreation</strong>.
-        In 2025 the Town Board said that <q>{unable.text}</q>. Both houses of the Legislature have now passed a bill, {bill.numbers}, that would let
-        the Town <strong>lease it to the YMCA of Long Island for 99 years at $1</strong>. {pending ? <>The bill is not yet law: {pending.note.charAt(0).toLowerCase() + pending.note.slice(1)}</> : null}
+        The State gave the armory to the Town under a 2011 law that limited it to <strong>police, court, public safety and police-run recreation</strong>.
+        In 2025 the Town Board said that <q>{unable.text}</q>. On {longDate(bill.signed)} the Governor signed a change to that law, and the Town
+        may now <strong>lease it to the YMCA of Long Island for 99 years at $1</strong>. There is no lease yet: none had come before the Board in
+        the meeting records through December 15, 2026.
       </PlainCallout>
 
       <section aria-labelledby="status-heading" style={card}>
-        <h2 id="status-heading" style={h2}>Where the bill stands</h2>
+        <h2 id="status-heading" style={h2}>How the law was changed</h2>
         <ol style={{ listStyle: 'none', margin: '8px 0 12px', padding: 0, display: 'grid', gap: 10 }}>
           {bill.steps.map((s) => (
             <li key={s.step} style={{ display: 'grid', gridTemplateColumns: '24px 1fr', gap: 10, alignItems: 'start' }}>
@@ -68,21 +68,21 @@ export default function ArmoryPage() {
       </section>
 
       <section aria-labelledby="change-heading" style={card}>
-        <h2 id="change-heading" style={h2}>What the bill changes</h2>
+        <h2 id="change-heading" style={h2}>What the new law changes</h2>
         <p style={prose}>
-          The bill rewrites one section of the 2011 law, which conveyed the land to the Town <q>{law2011.conveyance}</q>. Both versions keep the
-          condition that the land goes back to the State if it stops being used as the law says.
+          The new law rewrites one section of the 2011 law that gave the Town the land (<q>{law2011.conveyance}</q>). Both versions send the land
+          back to the State if it stops being used as the law says.
         </p>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: 16 }}>
           <div>
-            <h3 style={h3}>The law now ({law2011.chapter}, signed {longDate(law2011.signed)})</h3>
+            <h3 style={h3}>Before ({law2011.chapter}, signed {longDate(law2011.signed)})</h3>
             <blockquote style={quoteBox}>“{law2011.section4}”</blockquote>
             <p style={{ ...muted, margin: '6px 0 0' }}><a href={law2011.url} style={link}>The 2011 law’s text and history</a></p>
           </div>
           <div>
-            <h3 style={h3}>As the bill would amend it ({bill.numbers})</h3>
+            <h3 style={h3}>Now ({bill.chapter}, signed {longDate(bill.signed)})</h3>
             <blockquote style={quoteBox}>“{bill.section4}”</blockquote>
-            <p style={{ ...muted, margin: '6px 0 0' }}>{bill.effective} The bill allows a lease, not a sale.</p>
+            <p style={{ ...muted, margin: '6px 0 0' }}>“{bill.effective}” The law allows a lease. It does not allow a sale.</p>
           </div>
         </div>
       </section>
@@ -108,7 +108,7 @@ export default function ArmoryPage() {
         <p style={prose}>
           On {longDate(loi.date)} the Board adopted Resolution {loi.resolution}, authorizing the Supervisor to sign a letter of intent toward a
           lease. The letter is in the <a href={loi.url} style={link}>agenda packet</a>, {loi.pages}. {loi.signedNote} It is not a lease, and
-          no lease had come before the Board in the meeting records through December 1, 2026. Its main terms, in its own words:
+          no lease had come before the Board in the meeting records through December 15, 2026. Its main terms, in its own words:
         </p>
         <dl style={{ margin: 0 }}>
           {loi.terms.map((t) => (
@@ -186,7 +186,7 @@ export default function ArmoryPage() {
         <h2 id="method-heading" style={h2}>How this was put together</h2>
         <p style={prose}>
           Town Board resolutions are quoted from their agenda packets and minutes on the Town’s CivicClerk portal. The letter of intent is a scanned
-          attachment in the May 20, 2026 packet and was read from the page images. The 2011 law and the 2025–26 bill are quoted from the Assembly’s
+          attachment in the May 20, 2026 packet and was read from the page images. The 2011 law and the 2026 law are quoted from the Assembly’s
           bill record, which also gives each step’s date. The site is {property.acres} acres ({property.acresSource.charAt(0).toLowerCase() + property.acresSource.slice(1)})
           with a building of {property.building} ({property.buildingSource}).
         </p>
