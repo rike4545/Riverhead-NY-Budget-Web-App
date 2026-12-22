@@ -1,43 +1,64 @@
 import type { ReactNode } from 'react'
 
-// Shared chrome for every chart on the site: a heading that names the series
-// (so a single-series chart needs no legend box), optional lede, the plot, an
-// optional legend, and the source line. Keeping this in one place is what makes
-// twelve charts read as one system rather than twelve one-off drawings.
+/** The chart's figures as a table: the first column names the row, the rest are figures. */
+export type ChartTable = { head: string[]; rows: string[][] }
+
+// Shared chrome for every chart on the site: a heading, optional lede, the plot,
+// an optional legend, the figures as a table a reader can open, and the source
+// line. Keeping this in one place is what makes the charts read as one system
+// rather than so many one-off drawings. In an infographic card with room for it,
+// the words sit beside the plot instead of above it (site.css).
 export default function ChartFrame({
-  title, lede, source, legend, children,
+  title, lede, source, legend, table, children,
 }: {
   title: string
   lede?: string
   source?: string
-  legend?: { label: string; color: string }[]
+  legend?: { label: string; color: string; pattern?: boolean }[]
+  /** Any chart whose figures are not all printed as text must pass one: a screen reader has no other way to them. */
+  table?: ChartTable
   children: ReactNode
 }) {
   return (
-    <figure style={{ margin: 0 }}>
+    <figure className="rbl-fig">
       <figcaption>
-        <div style={{ color: 'var(--rbl-title)', fontSize: 16, fontWeight: 800 }}>{title}</div>
-        {lede && (
-          <p style={{ color: 'var(--rbl-text-body)', fontSize: 13.5, lineHeight: 1.55, margin: '4px 0 0' }}>{lede}</p>
-        )}
+        <div className="rbl-fig-title">{title}</div>
+        {lede && <p className="rbl-fig-lede">{lede}</p>}
       </figcaption>
 
-      {/* rbl-chart is a size container: the charts inside switch to their phone drawing by its width (site.css). */}
-      <div className="rbl-chart" style={{ marginTop: 12 }}>{children}</div>
+      <div className="rbl-fig-plot">
+        {/* rbl-chart is a size container: a chart thins its crowded labels by its own width, not the screen's (site.css). */}
+        <div className="rbl-chart">{children}</div>
+        {legend && legend.length > 0 && (
+          <ul className="rbl-fig-legend">
+            {legend.map((l) => (
+              <li key={l.label}>
+                <span aria-hidden="true" className={l.pattern ? 'rbl-swatch is-hatched' : 'rbl-swatch'} style={{ '--c': l.color } as React.CSSProperties} />
+                {l.label}
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
 
-      {legend && legend.length > 0 && (
-        <ul style={{ display: 'flex', flexWrap: 'wrap', gap: '6px 16px', listStyle: 'none', padding: 0, margin: '12px 0 0' }}>
-          {legend.map((l) => (
-            <li key={l.label} style={{ display: 'flex', alignItems: 'center', gap: 7, fontSize: 12.5, color: 'var(--rbl-text-body)' }}>
-              <span aria-hidden style={{ width: 12, height: 12, borderRadius: 3, background: l.color, flexShrink: 0 }} />
-              {l.label}
-            </li>
-          ))}
-        </ul>
-      )}
-
-      {source && (
-        <p style={{ color: 'var(--rbl-text-muted)', fontSize: 12, lineHeight: 1.5, margin: '10px 0 0' }}>{source}</p>
+      {(table || source) && (
+        <div className="rbl-fig-foot">
+          {table && (
+            <details className={`rbl-fig-table${table.head.length > 3 ? ' is-wide' : ''}`}>
+              <summary>Show the numbers</summary>
+              <table>
+                <caption className="rbl-sr-only">{title}</caption>
+                <thead><tr>{table.head.map((h) => <th key={h} scope="col">{h}</th>)}</tr></thead>
+                <tbody>
+                  {table.rows.map((r) => (
+                    <tr key={r[0]}><th scope="row">{r[0]}</th>{r.slice(1).map((c, i) => <td key={table.head[i + 1]} data-label={table.head[i + 1]}>{c}</td>)}</tr>
+                  ))}
+                </tbody>
+              </table>
+            </details>
+          )}
+          {source && <p className="rbl-fig-source">{source}</p>}
+        </div>
       )}
     </figure>
   )

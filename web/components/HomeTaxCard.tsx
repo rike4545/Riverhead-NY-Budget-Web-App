@@ -1,6 +1,7 @@
 'use client'
 
 import { useId, useState } from 'react'
+import { FUND_COLORS } from '../lib/fund-colors'
 import { assessedFromMarketValue, estimateTaxBill, type TaxRates } from '../lib/tax-bill'
 
 // The home page's one tool: the Town part of a home's 2027 tax bill, with the
@@ -16,11 +17,11 @@ const parse = (s: string) => {
   return Number.isFinite(n) ? n : 0
 }
 
-// The three funds on the bill, in the chart palette's fixed order (DESIGN.md: series colours, never status colours).
+// The three funds on the bill, each in its own colour wherever a chart names it (lib/fund-colors.ts).
 const FUNDS: { key: Exclude<keyof TaxRates, 'totalTownWide'>; label: string; color: string }[] = [
-  { key: 'generalFund', label: 'General Fund', color: 'var(--rbl-series-blue)' },
-  { key: 'highway', label: 'Highway Fund', color: 'var(--rbl-series-teal)' },
-  { key: 'streetLighting', label: 'Street Lighting', color: 'var(--rbl-series-indigo)' },
+  { key: 'generalFund', label: 'General Fund', color: FUND_COLORS.A01 },
+  { key: 'highway', label: 'Highway Fund', color: FUND_COLORS.DA1 },
+  { key: 'streetLighting', label: 'Street Lighting', color: FUND_COLORS.SL1 },
 ]
 
 export default function HomeTaxCard({

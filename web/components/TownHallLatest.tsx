@@ -7,7 +7,7 @@ import scheduleJson from '../public/data/meetings/upcoming.json'
 import { eventKey, formatMeeting, newYorkNowKey } from './MeetingTimeline'
 
 // "Latest from Town Hall" on the home page: the newest meeting whose votes are
-// on record here, the next meeting the Town has scheduled, and the newest pages
+// on record here, the next meeting on the Town's schedule, and the newest pages
 // on this site. Everything comes from data the meeting sync rewrites twice a
 // day (meetings/index.json, meetings/upcoming.json), so nothing here is edited
 // by hand except NEW_PAGES. The next meeting is worked out in the browser
@@ -29,12 +29,17 @@ const longDay = (iso: string) => new Date(`${iso}T12:00:00Z`).toLocaleDateString
 const longDate = (iso: string) => new Date(`${iso}T12:00:00Z`).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' })
 const dayKey = (iso: string) => Date.UTC(Number(iso.slice(0, 4)), Number(iso.slice(5, 7)) - 1, Number(iso.slice(8, 10)), 23, 59)
 
-/** The next meeting at or after `now` (a New York wall-clock key): a scheduled event with its time, else a date on the Town's published schedule. */
-function nextMeeting(now: number): string | null {
+/**
+ * The next meeting at or after `now` (a New York wall-clock key). `posted` is a
+ * meeting the Town has posted, with its time, which /meetings/ lists. Otherwise
+ * it is a date on the Board's adopted calendar alone: /meetings/ does not list
+ * it and it has no agenda yet, so the card points to the Town's schedule.
+ */
+function nextMeeting(now: number): { when: string; posted: boolean } | null {
   const event = schedule.meetings.map((m) => m.startDateTime).filter((t) => eventKey(t) >= now).sort((a, b) => eventKey(a) - eventKey(b))[0]
-  if (event) return formatMeeting(event)
+  if (event) return { when: formatMeeting(event), posted: true }
   const day = (schedule.officialScheduleDates ?? []).filter((d) => dayKey(d) >= now).sort()[0]
-  return day ? longDay(day) : null
+  return day ? { when: longDay(day), posted: false } : null
 }
 
 /** What the vote record says, in words: "58 resolutions, all adopted unanimously". */
@@ -79,9 +84,11 @@ export default function TownHallLatest() {
         <div>
           <dt>Next Board meeting</dt>
           <dd>
-            {next
-              ? <>{next}. <a href={`${base}/meetings/`}>Agenda and timeline →</a></>
-              : <>The Town&apos;s published schedule lists no meeting after {lastScheduled ? longDate(lastScheduled) : 'the last one'} yet.{' '}
+            {next?.posted
+              ? <>{next.when}. <a href={`${base}/meetings/`}>Agenda and timeline →</a></>
+              : <>{next
+                ? <>{next.when}, on the Board&apos;s calendar. No agenda is posted yet.</>
+                : <>The Town&apos;s published schedule lists no meeting after {lastScheduled ? longDate(lastScheduled) : 'the last one'} yet.</>}{' '}
                 {schedule.scheduleSource && <a href={schedule.scheduleSource.url} target="_blank" rel="noreferrer">The Town&apos;s meeting schedule ↗</a>}</>}
           </dd>
         </div>

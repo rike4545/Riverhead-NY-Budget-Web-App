@@ -26,16 +26,141 @@ table{font-variant-numeric:tabular-nums}
 .rbl-sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 /* Reduced motion keeps colour and opacity changes, which carry state, and drops movement. */
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:1ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-property:color,background-color,border-color,opacity,box-shadow!important}}
-/* Charts are drawn twice (components/charts): the desktop drawing, and when the chart is narrower than 560px (a phone, or a half-width column) a phone drawing with its own proportions and type. */
-.rbl-chart{container-type:inline-size}
-.rbl-chart-wide{display:block}
-.rbl-chart-narrow{display:none}
-@container (max-width:560px){.rbl-chart-wide{display:none}.rbl-chart-narrow{display:block}}
+/* A long file name breaks rather than widening a phone's page. */
+main code{overflow-wrap:anywhere}
+/* Charts (components/charts). Each is a size container: under 560px wide, on a phone or in a half-width column, it leaves out crowded labels instead of shrinking them. */
+.rbl-chart{container-type:inline-size;position:relative}
+.rbl-fig{margin:0}
+.rbl-fig-title{color:var(--rbl-title);font-size:16px;font-weight:800;line-height:1.3;text-wrap:balance}
+.rbl-fig-lede{margin:4px 0 0;color:var(--rbl-text-body);font-size:14px;line-height:1.55}
+.rbl-fig-plot{margin-top:14px;min-width:0}
+.rbl-fig-legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin:12px 0 0;padding:0;list-style:none}
+.rbl-fig-legend li{display:flex;align-items:center;gap:7px;color:var(--rbl-text-body);font-size:13px}
+.rbl-swatch{flex:0 0 auto;width:12px;height:12px;border-radius:3px;background:var(--c)}
+.rbl-fig-source,.rbl-fig-base{margin:10px 0 0;color:var(--rbl-text-muted);font-size:12px;line-height:1.5}
+.rbl-fig-foot{container-type:inline-size}
+.rbl-fig-table{margin:12px 0 0}
+.rbl-fig-table summary{display:list-item;list-style-position:inside;width:fit-content;min-height:24px;padding:2px 0;color:var(--rbl-link);cursor:pointer;font-size:13.5px;font-weight:600}
+.rbl-fig-table table{width:100%;margin:6px 0 0;border-collapse:collapse;font-size:13px}
+.rbl-fig-table th,.rbl-fig-table td{padding:5px 0 5px 12px;border-bottom:1px solid var(--rbl-border-subtle);color:var(--rbl-text-body);font-weight:400;text-align:right;vertical-align:top}
+.rbl-fig-table th:first-child{padding-left:0;text-align:left}
+.rbl-fig-table thead th{color:var(--rbl-text-muted);font-weight:600;vertical-align:bottom}
+.rbl-fig-table tbody th{color:var(--rbl-text-strong)}
+@container (max-width:290px){
+.rbl-fig-table.is-wide thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+.rbl-fig-table.is-wide tr{display:block;padding:6px 0;border-bottom:1px solid var(--rbl-border-subtle)}
+.rbl-fig-table.is-wide tbody th{display:block;padding:0;border:0;font-weight:600}
+.rbl-fig-table.is-wide td{display:flex;justify-content:space-between;padding:2px 0;border:0}
+.rbl-fig-table.is-wide td::before{content:attr(data-label);color:var(--rbl-text-muted)}
+}
+/* A count that is not final is hatched, in a legend and on a bar. */
+.is-hatched{background:repeating-linear-gradient(135deg,var(--c) 0 3px,transparent 3px 6px)!important;box-shadow:inset 0 0 0 1.5px var(--c)}
+/* Infographic card: with room, the words sit beside the plot. */
+.rbl-infographic{container:infographic/inline-size;margin:16px 0;padding:20px;border:1px solid var(--rbl-border-subtle);border-radius:16px;background:var(--rbl-surface)}
+.rbl-infographic .rbl-fig-title{font-size:19px}
+.rbl-fig-pair{display:grid;gap:32px}
+.rbl-fig-pair>*+*{padding-top:28px;border-top:1px solid var(--rbl-border-subtle)}
+@container infographic (min-width:860px){
+.rbl-infographic .rbl-fig{display:grid;grid-template-columns:minmax(0,20rem) minmax(0,1fr);grid-template-rows:auto 1fr;grid-template-areas:"words plot" "foot plot";column-gap:48px}
+.rbl-infographic .rbl-fig>figcaption{grid-area:words}
+.rbl-infographic .rbl-fig-plot{grid-area:plot;margin-top:0}
+.rbl-infographic .rbl-fig-foot{grid-area:foot}
+}
+/* Columns: HTML, so the text keeps its size at any width. */
+.rbl-cols{padding-top:22px}
+.rbl-cols-plot{position:relative;display:flex;height:100%}
+.rbl-col{position:relative;flex:1 1 0;min-width:0}
+.rbl-col-bar{position:absolute;z-index:1;left:50%;width:min(62%,44px);transform:translateX(-50%);border-radius:4px 4px 0 0;background:var(--c)}
+.rbl-col-bar.is-negative{border-radius:0 0 4px 4px}
+.rbl-col-bar.is-block{border-radius:3px}
+.rbl-col.is-wide .rbl-col-bar{width:min(66%,72px)}
+.rbl-col-value{position:absolute;z-index:2;left:50%;transform:translateX(-50%);padding-bottom:4px;color:var(--rbl-text-strong);font-size:12.5px;font-weight:600;line-height:1.2;white-space:nowrap}
+.rbl-col-value.is-strong{font-weight:800}
+.rbl-col-join{position:absolute;left:50%;width:100%;height:0;border-top:1px solid var(--rbl-border-strong)}
+.rbl-cols-zero{position:absolute;right:0;left:0;height:1px;margin-bottom:-1px;background:var(--rbl-border-strong)}
+.rbl-ref-line{position:absolute;right:0;left:0;height:0;border-top:1.5px dashed var(--rbl-text-body)}
+.rbl-ref-key{display:flex;align-items:center;gap:8px;margin-top:10px;color:var(--rbl-text-body);font-size:13px;font-weight:600}
+.rbl-ref-dash{flex:0 0 auto;width:22px;height:0;border-top:1.5px dashed var(--rbl-text-body)}
+.rbl-cols-labels{display:flex;margin-top:6px;color:var(--rbl-text-muted);font-size:12px;line-height:1.3;text-align:center}
+.rbl-cols-labels>span{flex:1 1 0;min-width:0;white-space:nowrap}
+.rbl-cols-labels small{display:block;font-size:12px;white-space:normal}
+.rbl-cols-labels.is-wrapping>span{padding:0 3px;color:var(--rbl-text-strong);font-size:12.5px;font-weight:600;white-space:normal}
+/* Lines: the SVG stretches, the labels and points do not. */
+.rbl-lines{padding:8px var(--gr) 0 var(--gl)}
+.rbl-lines-plot{position:relative;height:var(--h)}
+.rbl-lines-plot svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.rbl-lines-tick{position:absolute;right:0;left:0;height:0;border-top:1px solid var(--rbl-border-subtle)}
+.rbl-lines-tick i{position:absolute;right:calc(100% + 8px);color:var(--rbl-text-muted);font-size:12px;font-style:normal;line-height:1;white-space:nowrap;transform:translateY(-50%)}
+.rbl-lines-dot{position:absolute;box-sizing:content-box;width:7px;height:7px;border:2px solid var(--rbl-surface);border-radius:50%;transform:translate(-50%,50%)}
+.rbl-lines-end{position:absolute;display:flex;align-items:center;gap:4px;padding-left:9px;color:var(--rbl-text-strong);font-size:12.5px;font-weight:700;line-height:1;white-space:nowrap;transform:translateY(50%)}
+.rbl-lines-end i{width:8px;height:3px;border-radius:2px}
+.rbl-lines-labels{position:relative;height:18px;margin-top:8px;color:var(--rbl-text-muted);font-size:12px;line-height:1.3}
+.rbl-lines-labels span{position:absolute;white-space:nowrap;transform:translateX(-50%)}
+.rbl-lines-labels .is-narrow{display:none}
+.rbl-lines-hit{position:absolute;top:0;bottom:0;min-width:12px;transform:translateX(-50%)}
+.rbl-lines-hit::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:1px;background:transparent}
+.rbl-lines-hit:hover::before{background:var(--rbl-border-strong)}
+.rbl-tip{position:absolute;z-index:3;top:0;left:calc(50% + 10px);display:none;gap:3px;padding:8px 10px;border:1px solid var(--rbl-border);border-radius:8px;background:var(--rbl-surface);box-shadow:0 4px 14px rgb(15 23 42/.14);color:var(--rbl-text-body);font-size:12.5px;line-height:1.35;pointer-events:none;white-space:nowrap}
+.rbl-lines-hit.is-right .rbl-tip{right:calc(50% + 10px);left:auto}
+.rbl-lines-hit:hover .rbl-tip{display:grid}
+.rbl-tip strong,.rbl-tip b{color:var(--rbl-text-strong)}
+.rbl-tip span{display:flex;align-items:center;gap:6px}
+.rbl-tip i{width:10px;height:3px;border-radius:2px}
+@container (max-width:559px){
+.rbl-lines-plot{height:var(--hn)}
+.is-thinned{display:none}
+.rbl-lines-labels .is-narrow{display:inline}
+}
+/* One bar split into shares, with its list. */
+.rbl-stackbar{display:flex;gap:2px;height:28px}
+.rbl-stackbar span{display:block;min-width:3px;border-radius:4px}
+.rbl-stacklist{display:grid;gap:10px;margin:14px 0 0;padding:0;list-style:none}
+.rbl-stacklist li{display:grid;grid-template-columns:12px minmax(0,1fr) auto 6.2rem;align-items:center;gap:2px 10px;color:var(--rbl-text-strong);font-size:14px}
+.rbl-stacklist-name{font-weight:600}
+.rbl-stacklist strong{font-weight:800}
+.rbl-stacklist-value{color:var(--rbl-text-body);text-align:right}
+.rbl-stacklist small{grid-column:2/-1;color:var(--rbl-text-muted);font-size:12.5px;line-height:1.4}
+/* Bars measured against a mark. */
+.rbl-limits{display:grid;gap:14px;margin:0;padding:0;list-style:none}
+.rbl-limits-text{display:flex;align-items:baseline;justify-content:space-between;gap:12px;color:var(--rbl-text-strong);font-size:14px;font-weight:600}
+.rbl-limits-text strong{font-weight:800;white-space:nowrap}
+.rbl-limits-track{position:relative;display:flex;gap:2px;height:16px;margin-top:5px;border-bottom:0;background:linear-gradient(var(--rbl-track),var(--rbl-track)) 0 50%/100% 2px no-repeat}
+.rbl-limits-track>span{display:block;height:100%;transition:width .3s ease}
+.rbl-limits-track>span:last-of-type{border-radius:0 4px 4px 0}
+.rbl-limits-mark{position:absolute;top:-3px;bottom:-3px;width:3px;margin-left:-1.5px;border-radius:1px;background:var(--rbl-text-strong);box-shadow:0 0 0 1.5px var(--rbl-surface);transition:left .3s ease}
+.rbl-limits-key{flex:0 0 auto;width:3px;height:16px;border-radius:1px;background:var(--rbl-text-strong)}
+.rbl-limits small{display:block;margin-top:4px;color:var(--rbl-text-muted);font-size:12.5px}
+/* A margin either side of a centre line. */
+.rbl-diverging{margin:0;padding:0;list-style:none;columns:1;column-gap:40px}
+@container (min-width:620px){.rbl-diverging.is-long{columns:2}}
+.rbl-diverging li{display:grid;grid-template-columns:2.6rem minmax(0,1fr) 6.2rem;align-items:center;gap:8px;padding:2px 0;break-inside:avoid;color:var(--rbl-text-strong);font-size:12.5px}
+.rbl-diverging strong{font-weight:700;text-align:right;white-space:nowrap}
+.rbl-diverging-plot{position:relative;height:18px}
+.rbl-diverging-plot::before{content:"";position:absolute;top:-2px;bottom:-2px;left:var(--zero);width:1px;background:var(--rbl-border-strong)}
+.rbl-diverging-plot i{position:absolute;top:3px;bottom:3px;border-radius:0 3px 3px 0}
+.rbl-diverging-plot i.is-left{border-radius:3px 0 0 3px}
+/* A two-way switch, and columns that are buttons. */
+.rbl-toggle{display:inline-flex;gap:2px;margin:0 0 14px;padding:3px;border-radius:10px;background:var(--rbl-surface-3)}
+.rbl-toggle button{min-height:34px;padding:5px 12px;border:1px solid transparent;border-radius:8px;background:transparent;color:var(--rbl-text-body);cursor:pointer;font:inherit;font-size:13.5px;font-weight:600}
+.rbl-toggle button[aria-pressed=true]{border-color:var(--rbl-border);background:var(--rbl-surface);color:var(--rbl-title)}
+.rbl-picks{display:flex;gap:2px}
+.rbl-picks button{flex:1 1 0;min-width:0;padding:4px 0 6px;border:1px solid transparent;border-radius:8px;background:transparent;color:var(--rbl-text-body);cursor:pointer;font:inherit}
+.rbl-picks button:hover{background:var(--rbl-surface-2)}
+.rbl-picks button[aria-pressed=true]{border-color:var(--rbl-border);background:var(--rbl-surface-3)}
+.rbl-picks-plot{position:relative;display:block;height:150px;margin-top:20px;border-bottom:1px solid var(--rbl-border-strong)}
+.rbl-picks-label{display:block;margin-top:6px;font-size:12px;line-height:1.25}
+@container (max-width:559px){.rbl-picks-label span{display:block}}
+.rbl-picks button[aria-pressed=true] .rbl-picks-label{color:var(--rbl-title);font-weight:700}
+.rbl-picked{margin-top:14px;color:var(--rbl-text-body);font-size:14px;line-height:1.55}
+.rbl-picked strong{color:var(--rbl-title);font-size:15px}
+.rbl-picked p{margin:4px 0 0}
+.rbl-picked a{display:inline-block;margin-top:6px;min-height:24px;color:var(--rbl-link);font-weight:600}
+@media (prefers-reduced-motion:reduce){.rbl-limits-track>span,.rbl-limits-mark{transition:none}}
 .rbl-flow-band{transition:fill-opacity .15s ease}@media (prefers-reduced-motion:reduce){.rbl-flow-band{transition:none}}
 /* Map labels (district numbers, ZIP codes) render at 5 or 6px on a phone, too small to read, and pile up on small districts: hide them there. Tapping a district still names it. */
 @container (max-width:560px){.rbl-map-label{display:none}}
 /* A table that becomes one labeled block per row on a phone, so no column is scrolled out of view. Each cell after the first carries data-label. */
-@media(max-width:560px){.rbl-stack thead{display:none}.rbl-stack,.rbl-stack tbody,.rbl-stack tr{display:block;width:100%}.rbl-stack tr{padding:8px 0}.rbl-stack td{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:2px 0!important;text-align:right!important}.rbl-stack td::before{content:attr(data-label);color:var(--rbl-text-muted);font-weight:600;text-align:left}.rbl-stack td:first-child{font-weight:800}.rbl-stack td:first-child::before{content:none}.rbl-stack caption{display:block;width:100%}}
+@media(max-width:560px){.rbl-stack thead{display:none}.rbl-stack,.rbl-stack tbody,.rbl-stack tr{display:block;width:100%}.rbl-stack tr{padding:8px 0}.rbl-stack td{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:2px 0!important;text-align:right!important}.rbl-stack td::before{content:attr(data-label);white-space:normal;color:var(--rbl-text-muted);font-weight:600;text-align:left}.rbl-stack td:first-child{font-weight:800}.rbl-stack td:first-child::before{content:none}.rbl-stack caption{display:block;width:100%}}
 @media(max-width:560px){.rbl-narrow-hide{display:none}}
 /* The 2027 budget's three-stage table (components/PreliminaryUpdate.tsx): wide on a desktop, one card per figure on a phone, its row heading on top. */
 .stage-table{min-width:700px}@media(max-width:560px){.stage-table{min-width:0}.stage-table th[scope=row]{display:block;padding:4px 0!important;font-weight:800!important}}

@@ -86,6 +86,25 @@ white: most fills turn light in dark mode, and white text on them can't be read.
 bands, not buttons. `web/scripts/verify-browser.mjs`, run on every pull request,
 checks the contrast of every page's controls in both modes.
 
+## Charts
+
+The drawings are in `web/components/charts/`; the ones that tell a budget story
+in a card are in `web/components/infographics/`.
+
+- **The headline says what the chart shows**, with its figure ("The adopted 2027
+  levy is $643,858 below the Tentative"), worked out from the data so it can't
+  go stale. `web/scripts/verify-infographics.mjs` works it out again.
+- **Text is HTML, never SVG text**, at 12px or more. An SVG's type shrinks on a
+  phone and swells in a wide column. A crowded chart leaves labels out instead.
+- **Every drawn figure is also in a table** ("Show the numbers"), so a reader can
+  quote it and a screen reader can reach it.
+- **One colour per thing, everywhere.** The General Fund is blue, the Highway
+  Fund gold and Street Lighting indigo (`web/lib/fund-colors.ts`), in the apps
+  too. Labels are in text colours, with the series colour in a mark beside them.
+- **A limit, a floor or a budget is a dark tick or a dashed line**, not a colour.
+  A count that isn't final is hatched.
+- In a card with room, the words sit beside the plot.
+
 ## Shapes and surfaces
 
 - Cards are flat: white, a faint 1px border, 14–16px corners, no drop shadow.

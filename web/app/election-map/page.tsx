@@ -148,6 +148,7 @@ export default function ElectionMapPage() {
           lede="Votes cast in the Town-wide race that drew the most votes, out of the Town's registered voters."
           columns={turnoutHistory.map((t) => ({ label: String(t.year), value: t.votesCast / t.registered, display: `${Math.round((t.votesCast / t.registered) * 100)}%`, emphasis: t.year === turnoutHistory[turnoutHistory.length - 1].year }))}
           format={(n) => `${Math.round(n * 100)}%`}
+          table={false}
           source={`Suffolk County Board of Elections, final results for each year (${turnoutHistory.map((t) => t.year).join(', ')}).`}
         />
         <details style={{ marginTop: 10 }}>

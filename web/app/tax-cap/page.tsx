@@ -152,10 +152,11 @@ export default function TaxCapPage() {
         <ColumnChart
           title="General Fund levy growth vs. a 2% reference line"
           lede="This is a directional spending/tax-pressure chart, not a tax-cap compliance test. A bar above 2% only means this General Fund series grew faster than that reference."
-          columns={d.levyContext.rows.map((r) => ({ label: String(r.year), value: r.pct, display: `${r.pct > 0 ? '+' : ''}${r.pct.toFixed(1)}%`, emphasis: r.pct > 2, color: r.pct > 2 ? 'var(--rbl-danger)' : 'var(--rbl-series-slate)' }))}
+          columns={d.levyContext.rows.map((r) => ({ label: String(r.year), value: r.pct, display: `${r.pct > 0 ? '+' : ''}${r.pct.toFixed(1)}%`, emphasis: r.pct > 2, color: r.pct > 2 ? 'var(--rbl-series-gold)' : 'var(--rbl-series-slate)' }))}
           format={(n) => `${n.toFixed(1)}%`}
+          valueLabel="Levy growth"
           threshold={{ value: 2, label: '2% growth reference' }}
-          legend={[{ label: 'Above 2% reference', color: 'var(--rbl-danger)' }, { label: 'At/below reference', color: 'var(--rbl-series-slate)' }]}
+          legend={[{ label: 'Above 2% reference', color: 'var(--rbl-series-gold)' }, { label: 'At/below reference', color: 'var(--rbl-series-slate)' }]}
           source="General Fund levy only; not the statutory town-wide tax-cap measure."
         />
         <p style={{ color: 'var(--rbl-text-muted)', fontSize: 13, lineHeight: 1.5 }}>{d.levyContext.note}</p>
