@@ -87,7 +87,7 @@ export default function OfficialsPage() {
         </p>
         <div style={{ color: 'var(--rbl-text-muted)', fontSize: 13.5, marginTop: 8, lineHeight: 1.45 }}>
           Source: <a href={race.source.url} style={{ color: 'var(--rbl-link)', fontWeight: 600 }}>Suffolk County Board of Elections</a>. Every elected
-          official&apos;s term is on <a href={`${base}/town-history/#now`} style={{ color: 'var(--rbl-link)', fontWeight: 600 }}>Elected officials and their terms</a>.
+          official&apos;s term is on <a href={`${base}/town-history/`} style={{ color: 'var(--rbl-link)', fontWeight: 600 }}>Elected officials and their terms</a>.
         </div>
       </section>
 

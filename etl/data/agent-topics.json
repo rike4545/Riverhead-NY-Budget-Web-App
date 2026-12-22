@@ -13,6 +13,7 @@
     { "id": "justice-court", "pages": ["/justice-court/"], "phrases": ["200 howell", "justice court"] },
     { "id": "cable-franchise", "pages": ["/cable-franchise/"], "phrases": ["cable franchise", "optimum", "cablevision", "verizon"] },
     { "id": "buyout", "pages": ["/buyout/"], "phrases": ["retirement incentive"] },
-    { "id": "comprehensive-plan", "pages": ["/comprehensive-plan/"], "phrases": ["comprehensive plan"] }
+    { "id": "comprehensive-plan", "pages": ["/comprehensive-plan/"], "phrases": ["comprehensive plan"] },
+    { "id": "communications-plan", "pages": ["/communications-plan/"], "phrases": ["public information officer", "communications director", "communications coordinator", "communications specialist", "communications officer", "director of communications", "newsletter", "public relations"] }
   ]
 }

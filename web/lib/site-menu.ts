@@ -73,10 +73,13 @@ export const GROUPS: Topic[] = [
   ] },
   { label: 'Town Board', key: 'board', hint: 'Votes, meetings and the people in office', sections: [
     { title: 'Votes and meetings', links: [
-      ['Board votes', `${base}/meetings/`], ['How each member votes', `${base}/board-votes/`], ['Board attendance', `${base}/board-attendance/`], ['Cost of Board decisions', `${base}/fiscal-impact/`], ['Open Meetings Law', `${base}/open-meetings/`],
+      ['Board votes', `${base}/meetings/`], ['How each member votes', `${base}/board-votes/`], ['Board attendance', `${base}/board-attendance/`], ['Cost of Board decisions', `${base}/fiscal-impact/`],
     ] },
     { title: 'People in office', links: [
-      ['Supervisor’s promises', `${base}/supervisor-promises/`], ['State of the Town addresses', `${base}/state-of-the-town/`], ['Elected officials and their terms', `${base}/town-history/`], ['Officials on social media', `${base}/official-social-media/`], ['Following how the Town is governed', `${base}/governance-accountability/`],
+      ['Elected officials and their terms', `${base}/town-history/`], ['Supervisor’s promises', `${base}/supervisor-promises/`], ['State of the Town addresses', `${base}/state-of-the-town/`], ['Following how the Town is governed', `${base}/governance-accountability/`],
+    ] },
+    { title: 'Keeping residents informed', links: [
+      ['A 90-day communications plan', `${base}/communications-plan/`], ['Open Meetings Law', `${base}/open-meetings/`], ['Officials on social media', `${base}/official-social-media/`],
     ] },
   ] },
   { label: 'Land and projects', key: 'land', hint: 'Downtown, Calverton, housing, farmland', sections: [
