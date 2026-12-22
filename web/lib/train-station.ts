@@ -258,7 +258,7 @@ export const QUESTIONS: ({ q: string; why: string } & Basis)[] = [
   },
   {
     q: 'What is the lot worth, and how much of the price will the Town keep?',
-    why: 'The Town has ordered an appraisal, and the Board’s records don’t give the result. In the 2022 plan nearly all of the price went back into the garage.',
+    why: 'The Town has ordered an appraisal, and the Board’s records don’t give the result. Under the 2022 plan, nearly all of the price would have gone back into the garage.',
     quotes: ['fee3500', 'price2022', 'toGarage2022'],
   },
   {
