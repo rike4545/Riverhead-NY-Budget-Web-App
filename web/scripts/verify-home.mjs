@@ -5,7 +5,9 @@
 //   median one-family home, at the newest 2027 rate), its change from 2026 and
 //   its split among the three funds, which must add up to the town-wide rate;
 // - Latest from Town Hall: the newest meeting with votes on record and its
-//   count, and the newest pages (lib/site-pages.ts NEW_PAGES), each a real page;
+//   count, the next meeting and where its link goes (/meetings/ only for a
+//   meeting the Town has posted), and the newest pages (lib/site-pages.ts
+//   NEW_PAGES), each a real page;
 // - the 2027 glance: the adopted totals, levy and rate against 2026;
 // - the four paths: every link is a page that was built.
 import { existsSync, readFileSync } from 'node:fs'
@@ -49,6 +51,31 @@ if (meetings.some((m) => m.slug > latest.slug)) fail('meetings/index.json is not
 shows(`The ${latest.date} ${latest.type.toLowerCase()}`, 'the newest meeting on record')
 if (!html.includes(`/meetings/?meeting=${latest.slug}`)) fail(`the home page doesn't link the ${latest.slug} meeting`)
 if (latest.voteSource === 'minutes') shows(`${latest.total} resolution${latest.total === 1 ? '' : 's'}`, "the newest meeting's resolution count")
+// The next meeting, as the build renders it: the schedule's generatedAt stands
+// in for today until the browser reads its clock. Only a meeting the Town has
+// posted may link to /meetings/, whose timeline lists posted meetings alone. A
+// date that is only on the Board's calendar, or none at all, points to the
+// Town's schedule instead.
+const schedule = json('public/data/meetings/upcoming.json')
+const nextDd = html.match(/<dt>Next Board meeting<\/dt>\s*<dd>([\s\S]*?)<\/dd>/)?.[1]
+if (nextDd === undefined) fail('the home page has no "Next Board meeting" entry')
+else {
+  const nextText = nextDd.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ')
+  const today = schedule.generatedAt
+  const posted = schedule.meetings.some((m) => m.startDateTime.slice(0, 10) >= today)
+  const calendarDay = (schedule.officialScheduleDates ?? []).filter((d) => d >= today).sort()[0]
+  const toMeetings = /href="[^"]*\/meetings\/"/.test(nextDd)
+  if (posted) {
+    if (!toMeetings || !nextText.includes('Agenda and timeline')) fail('a posted next meeting should link to its agenda and timeline on /meetings/')
+  } else {
+    if (toMeetings || nextText.includes('Agenda and timeline')) fail('the next meeting is not posted, so /meetings/ will not list it; the card must not link there')
+    if (schedule.scheduleSource?.url && !nextDd.includes(schedule.scheduleSource.url)) fail("the next-meeting entry doesn't link the Town's meeting schedule")
+    if (calendarDay) {
+      const day = new Date(`${calendarDay}T12:00:00Z`).toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' })
+      if (!nextText.includes(`${day}, on the Board's calendar. No agenda is posted yet.`)) fail(`the next-meeting entry should name ${day} as a calendar date with no agenda yet`)
+    } else if (!nextText.includes('lists no meeting after')) fail('with no meeting ahead, the next-meeting entry should say the schedule lists none yet')
+  }
+}
 const sitePages = readFileSync(join(root, 'lib/site-pages.ts'), 'utf8')
 const newBlock = sitePages.match(/export const NEW_PAGES[^=]*=\s*\[([\s\S]*?)\n\]/)?.[1] ?? ''
 const newPages = [...newBlock.matchAll(/path: '([^']+)', label: '([^']+)', added: '(\d{4}-\d{2}-\d{2})'/g)].map((m) => ({ path: m[1], label: m[2], added: m[3] }))
