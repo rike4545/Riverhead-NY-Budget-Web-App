@@ -97,13 +97,26 @@ export function leader(c: Contest, ed: string) {
 }
 export const ledCount = (c: Contest, name: string) => districts.filter((d) => !leader(c, d.ed).tie && leader(c, d.ed).name === name).length
 
+/**
+ * A candidate's name as a contest's record writes it, found by surname. The
+ * results site rewrites its tickets ("Kathy C Hochul AND Adrienne E Adams" in
+ * November 2026, "Kathy C. Hochul/Adrienne E. Adams" in December), and a name
+ * matched whole then finds nobody and reads as no votes. So this stops the build
+ * rather than returning a name with no votes behind it.
+ */
+export function candidateNamed(contest: string, surname: string): string {
+  const found = contestByKey.get(contest)?.candidates.filter((c) => new RegExp(`\\b${surname}\\b`).test(c.name)) ?? []
+  if (found.length !== 1) throw new Error(`${contest} has ${found.length} candidates named ${surname}; the results site may have changed how it writes the name (lib/election-map.ts)`)
+  return found[0].name
+}
+
 /** Contests where one person's share in one contest is set against another's. */
 export const comparisons = [
   {
     key: 'halpin-2025-2026',
     label: 'Halpin, 2025 to 2026',
-    from: { contest: 'supervisor-2025', candidate: 'Jerome Halpin' },
-    to: { contest: 'supervisor-2026', candidate: 'Jerome Halpin' },
+    from: { contest: 'supervisor-2025', candidate: candidateNamed('supervisor-2025', 'Halpin') },
+    to: { contest: 'supervisor-2026', candidate: candidateNamed('supervisor-2026', 'Halpin') },
     higher: 'Halpin’s share rose',
     lower: 'Halpin’s share fell',
     explain: 'Jerry Halpin’s share of the Supervisor vote in each district in 2026, minus his share in 2025.',
@@ -111,8 +124,8 @@ export const comparisons = [
   {
     key: 'halpin-hochul-2026',
     label: 'Halpin against Hochul, 2026',
-    from: { contest: 'governor-2026', candidate: 'Kathy C Hochul AND Adrienne E Adams' },
-    to: { contest: 'supervisor-2026', candidate: 'Jerome Halpin' },
+    from: { contest: 'governor-2026', candidate: candidateNamed('governor-2026', 'Hochul') },
+    to: { contest: 'supervisor-2026', candidate: candidateNamed('supervisor-2026', 'Halpin') },
     higher: 'Halpin ran ahead of Hochul',
     lower: 'Halpin ran behind Hochul',
     explain: 'Jerry Halpin’s share of the Supervisor vote in each district, minus Governor Hochul’s share of the vote for Governor on the same ballots.',
@@ -120,8 +133,8 @@ export const comparisons = [
   {
     key: 'halpin-harris',
     label: 'Halpin in 2026 against Harris in 2024',
-    from: { contest: 'president-2024', candidate: 'Kamala D Harris AND Tim Walz' },
-    to: { contest: 'supervisor-2026', candidate: 'Jerome Halpin' },
+    from: { contest: 'president-2024', candidate: candidateNamed('president-2024', 'Harris') },
+    to: { contest: 'supervisor-2026', candidate: candidateNamed('supervisor-2026', 'Halpin') },
     higher: 'Halpin ran ahead of Harris',
     lower: 'Halpin ran behind Harris',
     explain: 'Jerry Halpin’s share of the 2026 Supervisor vote in each district, minus Kamala Harris’s share of the 2024 vote for President.',
@@ -141,8 +154,8 @@ export const certified = {
   council: certified2025.find((r) => r.office === 'Council member') ?? null,
 }
 
-/** "Kathy C Hochul AND Adrienne E Adams" to "Kathy C Hochul and Adrienne E Adams". */
-export const displayName = (n: string) => n.replace(/ AND /g, ' and ')
+/** A ticket as a sentence writes it: "Kathy C. Hochul/Adrienne E. Adams" or "Kathy C Hochul AND Adrienne E Adams" to "Kathy C Hochul and Adrienne E Adams", without the periods, as the other contests' names are written. */
+export const displayName = (n: string) => n.replace(/ AND |\//g, ' and ').replace(/\b([A-Z])\./g, '$1')
 
 /** A history candidate's party, from the County's line names. */
 export const historyParty = (c: HistoryCandidate) => ('Democratic' in c.lines ? 'DEM' : 'Republican' in c.lines ? 'REP' : 'Conservative' in c.lines ? 'CON' : 'other')
