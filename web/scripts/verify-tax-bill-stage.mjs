@@ -9,6 +9,8 @@ const data = read('public/data/tax-bill.json')
 const stages = read('public/data/history/budget-stages.json')
 const page = readFileSync(resolve(process.cwd(), 'app/tax-bill/page.tsx'), 'utf8')
 const component = readFileSync(resolve(process.cwd(), 'components/TaxBillEstimator.tsx'), 'utf8')
+// The 2027 fund rates are mapped once, in lib/town-tax.ts, for this page and the home page's tax card.
+const helper = readFileSync(resolve(process.cwd(), 'lib/town-tax.ts'), 'utf8')
 const current = stages.years['2027']?.preliminary ?? stages.years['2027']?.tentative
 if (data.asOf !== '2026' || data.rateSource?.title !== '2026 Adopted Budget') fail('historical official rate source must remain the 2026 adopted table')
 if (!page.includes("stageDoc(2027, 'preliminary')") || !page.includes("stageDoc(2027, 'tentative')")) fail('page must prefer Preliminary and fall back to Tentative')
@@ -17,7 +19,7 @@ if (current?.townWide?.fundRates) {
   const r = current.townWide.fundRates
   const actual = [r.A01?.rate, r.DA1?.rate, r.SL1?.rate, current.townWide.rate]
   if (actual.some(n => !Number.isFinite(n))) fail('current proposal is missing a required town-wide rate')
-  if (!page.includes('proposalFundRates.A01') || !page.includes('proposalFundRates.DA1') || !page.includes('proposalFundRates.SL1')) fail('proposal fund rates are not mapped to the estimator')
+  if (!['fundRates.A01.rate', 'fundRates.DA1.rate', 'fundRates.SL1.rate'].every((s) => helper.includes(s)) || !page.includes("from '../../lib/town-tax'")) fail('proposal fund rates are not mapped to the estimator (lib/town-tax.ts)')
   console.log(`2027 proposal rate available: town-wide ${current.townWide.rate.toFixed(3)} per $1,000; source ${current.source.title}`)
 } else {
   console.log('No 2027 proposal rate table is present; historical adopted calculator remains available.')

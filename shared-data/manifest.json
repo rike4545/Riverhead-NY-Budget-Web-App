@@ -134,6 +134,14 @@
       "sha256": "0c6572d1d0253e1164bbfe6973be18e15aa7ab38ed722cba82103eb0edf79b74",
       "android": "salary/peer-title-pay.json",
       "note": "The same job title in Riverhead, Southampton and Southold in 2022, 2024 and 2026, from each town's own salary records (etl/build_peer_title_pay.py). iOS reads it for the Purchasing Power view."
+    },
+    {
+      "id": "assessment-roll-2026",
+      "web": "assessment-roll-2026.json",
+      "ios": "BudgetHistory/assessment-roll-2026.json",
+      "sha256": "386562bf42178dcdda8851518e395014b1ef2c08245352f6eec1c353eeb98e0d",
+      "android": "assessment-roll-2026.json",
+      "note": "Town-wide totals from the 2026 assessment rolls. The apps' home screens take the typical one-family home from it (the final roll's median market value at its uniform percentage, rounded to $100), as the website's home page and /tax-bill/ do."
     }
   ]
 }

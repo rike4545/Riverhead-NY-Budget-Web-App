@@ -169,7 +169,7 @@ if (existsSync(path('out/data/meta.json'))) {
 }
 
 const home = readFileSync(path('out/index.html'), 'utf8')
-for (const text of ['Payroll Explorer', 'What would you like to understand?', 'Latest available data snapshot', 'Search the records']) if (!home.includes(text)) fail(`Missing expected home-page content: ${text}`)
+for (const text of ['Search the records', 'Your Town tax in 2027', 'Latest from Town Hall', 'Latest available data snapshot', 'What would you like to understand?', 'Employee pay and overtime']) if (!home.includes(text)) fail(`Missing expected home-page content: ${text}`)
 
 // Long pages that opt into an "On this page" list (PageShell's `contents` prop) must still render it.
 {
