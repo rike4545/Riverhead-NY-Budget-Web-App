@@ -82,13 +82,16 @@ else {
 }
 const sitePages = readFileSync(join(root, 'lib/site-pages.ts'), 'utf8')
 const newBlock = sitePages.match(/export const NEW_PAGES[^=]*=\s*\[([\s\S]*?)\n\]/)?.[1] ?? ''
-const newPages = [...newBlock.matchAll(/path: '([^']+)', label: '([^']+)', added: '(\d{4}-\d{2}-\d{2})'/g)].map((m) => ({ path: m[1], label: m[2], added: m[3] }))
-if (newPages.length === 0) fail('NEW_PAGES in lib/site-pages.ts is empty or could not be read')
+const newPages = [...newBlock.matchAll(/path: '([^']+)', label: '([^']+)', about: '([^']+)', added: '(\d{4}-\d{2}-\d{2})'/g)].map((m) => ({ path: m[1], label: m[2], about: m[3], added: m[4] }))
+if (newPages.length === 0 || newPages.length !== (newBlock.match(/path:/g) ?? []).length) fail('NEW_PAGES in lib/site-pages.ts is empty, or has an entry that could not be read')
 newPages.forEach((p, i) => {
   if ((sitePages.match(new RegExp(`path: '${p.path.replace(/\//g, '\\/')}'`, 'g')) ?? []).length < 2) fail(`NEW_PAGES lists ${p.path}, which is not in SITE_PAGES`)
   if (!existsSync(join(root, 'out', p.path, 'index.html'))) fail(`NEW_PAGES lists ${p.path}, which was not built`)
   if (i > 0 && p.added > newPages[i - 1].added) fail('NEW_PAGES is not newest first')
+  if (p.about.length > 90) fail(`NEW_PAGES: the line for ${p.path} is ${p.about.length} characters; the home page has room for 90`)
 })
+
+if ((Date.parse(schedule.generatedAt.slice(0, 10)) - Date.parse(newPages[0]?.added ?? '')) / 86_400_000 <= 60) for (const p of newPages.slice(0, 2)) shows(p.about, `what ${p.path} is about, in full`)
 
 // The 2027 glance, once the budget is adopted.
 const adopted = stages.years['2027']?.adopted

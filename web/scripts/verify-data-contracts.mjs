@@ -104,7 +104,10 @@ const safePath = (value) => text(value) && !value.split('/').includes('..') && !
         if (!object(entry)) { fail(path, 'every files entry must be an object'); continue }
         if (!text(entry.id) || ids.has(entry.id)) fail(path, `missing or duplicate dataset id: ${entry.id}`)
         ids.add(entry.id)
-        for (const key of ['web', 'ios', 'android']) if (!safePath(entry[key])) fail(path, `${entry.id ?? '(unknown)'} has an unsafe or missing ${key} path`)
+        // A file may map to only the apps that read it, but to at least one.
+        const readers = ['ios', 'android'].filter((key) => entry[key] !== undefined)
+        if (!readers.length) fail(path, `${entry.id ?? '(unknown)'} needs a path for at least one app`)
+        for (const key of ['web', ...readers]) if (!safePath(entry[key])) fail(path, `${entry.id ?? '(unknown)'} has an unsafe or missing ${key} path`)
         if (text(entry.web) && paths.has(entry.web)) fail(path, `duplicate canonical dataset path: ${entry.web}`)
         if (text(entry.web)) paths.add(entry.web)
         if (typeof entry.sha256 !== 'string' || !/^[a-f0-9]{64}$/.test(entry.sha256)) fail(path, `${entry.id ?? '(unknown)'} needs a 64-character SHA-256 digest`)

@@ -582,7 +582,7 @@ summary{min-height:24px}input[type=range]{min-height:24px}
 .home-day small{align-self:start;width:54px;margin:-1px 0 6px;padding:4px 0 3px;background:var(--tp-band);color:var(--tp-ink);font-size:13px;font-weight:700;text-align:center}
 .home-day svg{color:var(--tp-mark)}
 .home-townhall ul{display:grid;gap:8px;margin:0;padding:0;list-style:none}
-.home-townhall li small{display:-webkit-box;overflow:hidden;font-size:15px;line-height:1.45;-webkit-box-orient:vertical;-webkit-line-clamp:2}
+.home-townhall li small{display:block;font-size:15px;line-height:1.45}
 /* The 2027 budget at a glance. */
 .home-glance{display:grid;grid-template-columns:minmax(0,1fr);gap:4px 44px;margin:0 0 16px}
 .home-glance .home-card-lead{margin:0 0 12px;font-size:17px;line-height:1.6}

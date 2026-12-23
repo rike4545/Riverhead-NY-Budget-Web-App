@@ -13,7 +13,8 @@ category: site-pages
 3. Menu: add to the section of GROUPS in `web/lib/site-menu.ts` where a newcomer would look (a section holds at most five; `verify-menu.mjs` checks). That also gives the page its topic's
    colour, its header button and its place in the topic's last list, so the page itself names no topic; list it in `web/lib/site-pages.ts`
    (verify-search requires it); update the README page and search counts. Put it first in
-   `NEW_PAGES` in the same file, with its menu label and the date its page.tsx was added, so the
+   `NEW_PAGES` in the same file, with its menu label, one line on what it is about (90 characters at
+   most) and the date its page.tsx was added, so the
    home page's "New on this site" names it (verify-home checks the list).
 4. Apps, in PRs merged after the website PR:
    - Android: a WebParityRoute in WebParityScreen.kt; check with

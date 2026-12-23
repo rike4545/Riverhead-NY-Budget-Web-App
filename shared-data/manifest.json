@@ -149,13 +149,12 @@
       "ios": "BudgetHistory/office-terms.json",
       "android": "office-terms.json",
       "sha256": "afdfa390dc0eb194e80a8e765ac00a19564d93bcfdb1fcde3332b6017560ccac",
-      "note": "Every elected Town office, who holds it and until when, entered by hand with its sources. iOS reads it for the scorecard's terms and the elected officials screen."
+      "note": "Every elected Town office, who holds it and until when, entered by hand with its sources. Both apps read it for the scorecard and their officials and elections screens."
     },
     {
       "id": "geo/riverhead-outline",
       "web": "geo/riverhead-outline.json",
       "ios": "BudgetHistory/riverhead-outline.json",
-      "android": "geo/riverhead-outline.json",
       "sha256": "08373dc4acccaaf7dbfeeb09f2ec29363b08dfaa684e48d6a9efedeba693e1dd",
       "note": "The Town's outline from the County's election districts, as one SVG path. iOS draws it behind its headings and on its home screen."
     },
@@ -163,7 +162,6 @@
       "id": "geo/riverhead-farmland-shape",
       "web": "geo/riverhead-farmland-shape.json",
       "ios": "BudgetHistory/riverhead-farmland-shape.json",
-      "android": "geo/riverhead-farmland-shape.json",
       "sha256": "73f66ddec5f0f67a0807de16961f8536f66dd3a1e2e5b9a75b01addf010d4458",
       "note": "The Town's preserved farmland, drawn to the same box as the outline. iOS shows it in green on its home screen's map."
     }

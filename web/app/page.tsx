@@ -6,7 +6,7 @@ import HomeTopics from '../components/HomeTopics'
 import TownHallLatest from '../components/TownHallLatest'
 import Budget2027Glance from '../components/Budget2027Glance'
 import { base } from '../lib/site-menu'
-import { NEW_PAGES, SITE_PAGES } from '../lib/site-pages'
+import { NEW_PAGES } from '../lib/site-pages'
 import schedule from '../public/data/meetings/upcoming.json'
 import { is2027Adopted, medianAssessed, rates2026, rates2027, residentialAssessmentRatio } from '../lib/town-tax'
 
@@ -15,7 +15,7 @@ import { is2027Adopted, medianAssessed, rates2026, rates2027, residentialAssessm
 // and the menu's nine topics, each led by a real figure.
 const NEW_FOR_DAYS = 60
 const isNew = Date.parse(schedule.generatedAt.slice(0, 10)) - Date.parse(NEW_PAGES[0]?.added ?? '') <= NEW_FOR_DAYS * 86_400_000
-const newest = isNew ? NEW_PAGES.slice(0, 2).map(({ path, label }) => ({ path, label, about: SITE_PAGES.find((p) => p.path === path)?.summary })) : []
+const newest = isNew ? NEW_PAGES.slice(0, 2) : []
 
 export default function Page() {
   return (

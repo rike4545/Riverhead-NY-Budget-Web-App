@@ -107,9 +107,9 @@ const srcBase = join(REPO, manifest.canonicalRoot)
 // are expanded against what is on disk now, so a meeting added this morning is
 // carried without anyone editing the manifest.
 const pairs = []
-for (const f of manifest.files) pairs.push({ src: join(srcBase, f.web), dest: join(destBase, f[consumerName]), label: f.web })
-// A directory a consumer does not read has no key for it, and is skipped
-// rather than resolved to an "undefined" folder.
+// A file or directory a consumer does not read has no key for it, and is skipped
+// rather than resolved to an "undefined" path.
+for (const f of manifest.files.filter((f) => f[consumerName])) pairs.push({ src: join(srcBase, f.web), dest: join(destBase, f[consumerName]), label: f.web })
 const dirs = (manifest.directories ?? []).filter((d) => d[consumerName])
 for (const d of dirs) {
   const from = join(srcBase, d.web)
@@ -134,7 +134,9 @@ for (const p of pairs) {
 // Anything in a mirrored directory on the consumer side that this repo no longer
 // produces. Not deleted automatically — a stale meeting file is worth a human
 // glance, and deleting from a bundle can break a build that references it.
+// A file the manifest puts there by name is not one of them.
 const orphans = []
+const placed = new Set(pairs.map((p) => p.dest))
 for (const d of dirs) {
   const there = join(destBase, d[consumerName])
   if (!existsSync(there)) continue
@@ -144,7 +146,7 @@ for (const d of dirs) {
   for (const name of readdirSync(there)) {
     if (excluded.has(name)) continue
     if (suffix && !name.endsWith(suffix)) continue
-    if (!here.has(name)) orphans.push(`${d[consumerName]}/${name}`)
+    if (!here.has(name) && !placed.has(join(there, name))) orphans.push(`${d[consumerName]}/${name}`)
   }
 }
 

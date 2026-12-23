@@ -62,7 +62,7 @@ function voteSummary(m: (typeof meetingsIndex.meetings)[number]): string {
 }
 
 /** `newest`: the newest pages with what each is about, while the first is new enough to announce. */
-export default function TownHallLatest({ newest }: { newest: { path: string; label: string; about?: string }[] }) {
+export default function TownHallLatest({ newest }: { newest: { path: string; label: string; about: string }[] }) {
   // Until the browser's clock is read, the build's date stands in for today.
   const [now, setNow] = useState(() => dayKey(schedule.generatedAt) - 23 * 3_600_000 - 59 * 60_000)
   useEffect(() => setNow(newYorkNowKey()), [])
@@ -104,7 +104,7 @@ export default function TownHallLatest({ newest }: { newest: { path: string; lab
             <dt>New on this site</dt>
             <dd>
               <span className="home-day" aria-hidden="true"><FilePlus2 size={24} strokeWidth={1.75} /></span>
-              <ul>{newest.map((p) => <li key={p.path}><a href={`${base}${p.path}`}>{p.label}</a>{p.about && <small>{p.about}</small>}</li>)}</ul>
+              <ul>{newest.map((p) => <li key={p.path}><a href={`${base}${p.path}`}>{p.label}</a><small>{p.about}</small></li>)}</ul>
             </dd>
           </div>
         )}

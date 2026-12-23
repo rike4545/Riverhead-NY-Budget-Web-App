@@ -5,7 +5,7 @@ Keep it under ~40 lines. Update it at the end of every working session. This rep
 
 ## Current focus
 - Riverhead Budget Live: Town budgets, taxes, payroll and Board decisions in plain English, traced to official records.
-- Visual pass (2026-12-22): the Town's outline, a colour for each menu topic and real figures on the home page. `DESIGN.md` has the rules. iOS and Android follow in their own PRs.
+- PR #256 (open): nine-topic menu, new look, Board attendance since 2015, terms of office, and pages on downtown parking, a communications plan and the train station. `DESIGN.md` has the look's rules. The apps follow in Android PR #68 and iOS PR #94.
 
 ## Decisions locked
 - 2027 budget adoption reflected (PR #224).
@@ -25,12 +25,14 @@ Tap targets: `node scripts/audit-targets.mjs --width 390`, then `--width 1280` (
 CI's browser check (`scripts/verify-browser.mjs`) measures the contrast of every page's controls and text in light and dark mode, and sideways scroll at 1280px. Its axe rules run in light mode, on 11 pages.
 
 ## Open questions / deferred
+- The County had not certified the November 3, 2026 count by December 22. When it does: `lib/election-results-2026.ts`, `office-terms.json`, `board-elections.json` and both apps.
+- Watch for a Board vote or hearing on paid parking (`agent-topics.json` lists it).
 - Add a dark-mode pass of the axe rules to `scripts/verify-browser.mjs` (contrast is already measured in both modes).
 - Figures the UNSLOP detector flagged as `invented-stat` (11 hits in `web/app` and `web/components`) need source checks.
 - No page has an `og:image` (needs an image asset). 62 pages have titles over 70 characters.
 - Render-blocking CSS (70 to 140 ms), legacy JavaScript (about 12 KiB) and Google Analytics main-thread cost: product and analytics decisions.
 
 ## Pick up here
-Carry the topic colours and icons through the iOS and Android apps, then the source checks for the flagged figures.
+Merge #256, then re-run Android #68's check and merge it, then mark iOS #94 ready and let its tests run.
 
-_Last updated: 2026-12-22_
+_Last updated: 2026-12-23_
