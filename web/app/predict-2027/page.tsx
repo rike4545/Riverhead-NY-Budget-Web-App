@@ -3,11 +3,11 @@ import Budget2027Table from '../../components/Budget2027Table'
 import ProvenanceLine from '../../components/ProvenanceLine'
 import TentativeReleased from '../../components/TentativeReleased'
 import { preliminaryIsLatest } from '../../components/PreliminaryUpdate'
-import { released2027, levySentence, statedLimitPct } from '../../lib/tentative-2027'
+import { adopted2027, released2027, levySentence, statedLimitPct } from '../../lib/tentative-2027'
 import p from '../../public/data/budget-2027-prediction-september.json'
 import {
   boardOptions, leversAvailable, overlapCaveat, calendar, scorecard, release,
-  levy2026, onePercent,
+  levy2026, capAllowed, onePercent,
 } from '../../lib/budget-2027-options'
 import {
   drawCounts, recurringCostCounts, generalFundCommitments2026, committedTotal, openingSurplusAbovePolicy,
@@ -21,7 +21,7 @@ import {
   bothDirections, limits as annualisationLimits,
 } from '../../lib/annualization-2027'
 import {
-  units as laborUnits, openUnits, headline as laborHeadline,
+  units as laborUnits, openUnits, policeSettled, headline as laborHeadline,
   whyItMatters as laborWhyItMatters, limits as laborLimits,
   triborough, placeholderVsFloor,
 } from '../../lib/labor-contracts-2027'
@@ -132,7 +132,9 @@ export default function Predict2027Page() {
               <Stat label="Tax-cap override" value="None expected" sub={updated.statedLimitPct !== null ? `The Supervisor’s letter puts the Tentative within its ${updated.statedLimitPct}% limit, and the amendments only lower the levy` : 'The amendments only lower the levy'} />
             </div>
             <p style={{ color: 'var(--rbl-text-muted)', fontSize: 13, lineHeight: 1.5, margin: '0 0 6px' }}>
-              The prediction beside the Tentative. The adopted column fills in when the Town publishes the adopted budget, and the prediction stays as it is.
+              {adoptedBook
+                ? 'The prediction beside the Tentative and the adopted budget. The prediction stays as it was made.'
+                : 'The prediction beside the Tentative. The adopted column fills in when the Town publishes the adopted budget, and the prediction stays as it is.'}
             </p>
             {adoptedBook?.townWide && (
               <p data-prediction-outcome style={{ color: 'var(--rbl-text-body)', fontSize: 14.5, lineHeight: 1.6, margin: '0 0 10px' }}>
@@ -176,7 +178,7 @@ export default function Predict2027Page() {
                 <a href={`${base}/budget-amendments-2027/`} style={{ color: 'var(--rbl-link)', fontWeight: 750 }}>What each one changes →</a>
               </li>
               <li data-amendments-adopted>
-                The Board adopted all six on {basis.meeting.date}, with no votes against, so they are now part of the Preliminary Budget.
+                The Board adopted all six on {basis.meeting.date}, with no votes against, so they {adoptedBook ? 'became' : 'are now'} part of the Preliminary Budget.
                 {adoptedBook ? ' The budget the Board adopted on November 17 keeps all six.' : ' What remains to be seen is whether the budget the Board adopts in November keeps them.'}
               </li>
               <li>
@@ -219,7 +221,7 @@ export default function Predict2027Page() {
               <li>{adoptedBook ? 'A vote the other way, or an amendment withdrawn, would have moved' : 'A vote that goes the other way, or an amendment withdrawn, moves'} the levy back toward the Tentative’s {updated.row('town-wide-change').tentative.toFixed(2)}%.</li>
               <li>
                 More changes before adoption. This site’s{' '}
-                <a href={`${base}/zero-percent-2027/`} style={{ color: 'var(--rbl-link)', fontWeight: 750 }}>zero-percent page</a> shows a 1% increase is within
+                <a href={`${base}/zero-percent-2027/`} style={{ color: 'var(--rbl-link)', fontWeight: 750 }}>zero-percent page</a> shows a 1% increase {adoptedBook ? 'was' : 'is'} within
                 reach by budgeting interest at the pace it is coming in, but no one {adoptedBook ? 'proposed' : 'has proposed'} it.
               </li>
               <li>{adoptedBook ? 'The November 3 election did not change who voted: the Board that adopted the budget on November 17 was the one already sitting.' : <>The November 3 election does not change who votes: the Board that adopts the budget by {ADOPTION_DEADLINE} is the one sitting now.</>}</li>
@@ -230,7 +232,7 @@ export default function Predict2027Page() {
                 status="projected"
                 source="2027 Tentative Budget, changed by the six amendments on the October 20 draft agenda"
                 asOf={UPDATED.date}
-                calculation="Each amendment’s FROM and TO lines applied to the Tentative’s Summary; scored against the adopted budget once it is published"
+                calculation={`Each amendment’s FROM and TO lines applied to the Tentative’s Summary; scored against the adopted budget${adoptedBook ? '' : ' once it is published'}`}
                 evidenceHref="/budget-amendments-2027/"
               />
             </div>
@@ -308,8 +310,12 @@ export default function Predict2027Page() {
 
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(245px,100%),1fr))', gap: 10, marginTop: 14 }}>
           <Callout title="Known today" text={`The statewide 2027 allowable levy growth factor is 2%. The model also identifies a PFRS exclusion estimate tied to retirement-rate growth above the statutory threshold.${statedLimitPct !== null ? ` The Supervisor’s letter in the 2027 Tentative puts Riverhead’s limit at ${statedLimitPct}%.` : ''}`} />
-          <Callout title="Not known yet" text={statedLimitPct !== null ? `How the Town reached ${statedLimitPct}%: the tax-base-growth factor, carryover, PILOT adjustments and exclusions behind it, and the limit in dollars. Those come with the Town’s filing with the State Comptroller.` : 'Riverhead’s final filed tax-cap limit, including its tax-base-growth factor, carryover, PILOT adjustments and final exclusion amounts.'} />
-          <Callout title="Decision point" text="If the adopted levy exceeds the final legal limit, the Board can still do so lawfully by enacting an override local law with at least 60% of its voting power before budget adoption." />
+          <Callout title={adopted2027 ? 'Not in the budget' : 'Not known yet'} text={statedLimitPct !== null ? `How the Town reached ${statedLimitPct}%: the tax-base-growth factor, carryover, PILOT adjustments and exclusions behind it, and the limit in dollars. Those are in the Town’s filing with the State Comptroller.` : 'Riverhead’s final filed tax-cap limit, including its tax-base-growth factor, carryover, PILOT adjustments and final exclusion amounts.'} />
+          {adopted2027?.townWide && adopted2027.townWide.levyPct !== null && statedLimitPct !== null ? (
+            <Callout title="What happened" text={`The adopted town-wide levy is up ${adopted2027.townWide.levyPct.toFixed(2)}%, inside the ${statedLimitPct}% limit the Supervisor’s letter gives, and the meeting records show no override law for 2027. A Board that goes over its limit has to adopt the override local law first, with at least 60% of its voting power.`} />
+          ) : (
+            <Callout title="Decision point" text="If the adopted levy exceeds the final legal limit, the Board can still do so lawfully by enacting an override local law with at least 60% of its voting power before budget adoption." />
+          )}
         </div>
 
         <ProvenanceLine
@@ -350,9 +356,15 @@ export default function Predict2027Page() {
       </section>
 
       <section id="board-choices" style={{ marginBottom: 16, scrollMarginTop: 16 }}>
-        <h2 style={{ margin: '26px 0 5px', color: 'var(--rbl-title)', fontSize: 21 }}>The Board’s practical choices</h2>
-        <p style={{ color: 'var(--rbl-text-body)', fontSize: 14.5, lineHeight: 1.6, margin: '0 0 12px', maxWidth: 820 }}>
-          The model is a baseline, not destiny. The Board can hold the levy flat, target a conservative 2% benchmark, combine recurring savings with one-time resources, or adopt a higher levy with a lawful override. The comparison below keeps the arithmetic visible without pretending one option is automatically correct.
+        <h2 style={{ margin: '26px 0 5px', color: 'var(--rbl-title)', fontSize: 21 }}>{adoptedBook ? 'The choices the Board had, as priced in September' : 'The Board’s practical choices'}</h2>
+        <p data-board-choices-intro style={{ color: 'var(--rbl-text-body)', fontSize: 14.5, lineHeight: 1.6, margin: '0 0 12px', maxWidth: 820 }}>
+          {adopted2027 && adopted2027.levyPct !== null ? (
+            <>
+              These options are kept as they were written before the Tentative, each measured against the September model. On November 17 the
+              Board adopted a levy across all funds of {usd(adopted2027.levy)}, up {adopted2027.levyPct.toFixed(2)}%: {usd(Math.abs(capAllowed - adopted2027.levy))}{' '}
+              {adopted2027.levy <= capAllowed ? 'under' : 'over'} the 2% option, with no override.
+            </>
+          ) : 'The model is a baseline, not destiny. The Board can hold the levy flat, target a conservative 2% benchmark, combine recurring savings with one-time resources, or adopt a higher levy with a lawful override. The comparison below keeps the arithmetic visible without pretending one option is automatically correct.'}
         </p>
         <div style={{ display: 'grid', gap: 10 }}>
           {boardOptions.map((o) => {
@@ -379,7 +391,7 @@ export default function Predict2027Page() {
       </section>
 
       <section style={{ ...card, marginBottom: 16 }}>
-        <h2 style={{ margin: '0 0 8px', color: 'var(--rbl-title)', fontSize: 18 }}>What can close the modeled gap?</h2>
+        <h2 style={{ margin: '0 0 8px', color: 'var(--rbl-title)', fontSize: 18 }}>{adoptedBook ? 'What could have closed the modeled gap' : 'What can close the modeled gap?'}</h2>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(180px,100%),1fr))', gap: 10 }}>
           <Stat label="Full savings catalogue" value={usd(leversAvailable.package)} />
           <Stat label="Firm items only" value={usd(leversAvailable.firm)} />
@@ -409,7 +421,7 @@ export default function Predict2027Page() {
         <p style={{ color: 'var(--rbl-text-body)', fontSize: 14.2, lineHeight: 1.6, margin: '0 0 14px', maxWidth: 800 }}>
           The surplus these options draw on is the audited position at <strong>December 31, 2025</strong>. The Board
           has been spending against it all through 2026. Every adopted resolution that draws on fund balance reduces
-          what is left for the choices above, so the number to plan against is the netted one, not the opening balance.
+          what is left{adoptedBook ? ' for the 2028 budget' : ' for the choices above'}, so the number to plan against is the netted one, not the opening balance.
         </p>
 
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(190px,100%),1fr))', gap: 10, marginBottom: 14 }}>
@@ -571,9 +583,9 @@ export default function Predict2027Page() {
         </div>
 
         {/* Which unions have a signed 2027 rate and which do not */}
-        <div style={{ background: 'var(--rbl-warn-bg)', border: '1px solid var(--rbl-warn-border)', borderRadius: 10, padding: '12px 14px', marginBottom: 12 }}>
-          <strong style={{ color: 'var(--rbl-warn-strong)', fontSize: 14 }}>
-            Two of the three union contracts run out before the year this page is about
+        <div style={{ background: openUnits.length ? 'var(--rbl-warn-bg)' : 'var(--rbl-surface-2)', border: `1px solid ${openUnits.length ? 'var(--rbl-warn-border)' : 'var(--rbl-border-subtle)'}`, borderRadius: 10, padding: '12px 14px', marginBottom: 12 }}>
+          <strong style={{ color: openUnits.length ? 'var(--rbl-warn-strong)' : 'var(--rbl-title)', fontSize: 14 }}>
+            {openUnits.length ? 'Two of the three union contracts run out before the year this page is about' : 'All three union contracts now set a 2027 raise'}
           </strong>
           <p style={{ color: 'var(--rbl-text-strong)', fontSize: 13.6, lineHeight: 1.6, margin: '4px 0 10px' }}>{laborHeadline}</p>
 
@@ -608,7 +620,9 @@ export default function Predict2027Page() {
           {/* An expired contract is not a pay freeze */}
           <div style={{ background: 'var(--rbl-surface)', border: '1px solid var(--rbl-border-strong)', borderRadius: 9, padding: '11px 13px', margin: '0 0 10px' }}>
             <strong style={{ color: 'var(--rbl-title)', fontSize: 13.8 }}>
-              An expired contract is not a pay freeze: it costs {usd(triborough.stepCost2027)} in 2027
+              {policeSettled
+                ? `With no new police contract, step raises alone would have cost ${usd(triborough.stepCost2027)} in 2027`
+                : `An expired contract is not a pay freeze: it costs ${usd(triborough.stepCost2027)} in 2027`}
             </strong>
             <p style={{ color: 'var(--rbl-text-body)', fontSize: 13.2, lineHeight: 1.6, margin: '5px 0 8px' }}>
               New York&apos;s Taylor Law makes it an improper practice for a public employer{' '}
@@ -840,7 +854,7 @@ export default function Predict2027Page() {
 
       <section id="budget-clock" style={{ ...card, marginBottom: 16, scrollMarginTop: 16 }}>
         <h2 style={{ margin: '0 0 4px', color: 'var(--rbl-title)', fontSize: 18 }}>{calendar.headline}</h2>
-        <p style={{ color: 'var(--rbl-text-body)', fontSize: 14, lineHeight: 1.55, margin: '0 0 12px' }}>The projection becomes testable as the Town moves through the statutory budget calendar.</p>
+        <p style={{ color: 'var(--rbl-text-body)', fontSize: 14, lineHeight: 1.55, margin: '0 0 12px' }}>{adoptedBook ? 'Each step State law sets for a town budget, and when Riverhead took it for 2027.' : 'The projection becomes testable as the Town moves through the statutory budget calendar.'}</p>
         <ol style={{ listStyle: 'none', padding: 0, margin: 0, display: 'grid', gap: 8 }}>
           {calendar.steps.map((step) => (
             <li key={step.when} style={{ background: 'var(--rbl-surface-2)', border: '1px solid var(--rbl-border-subtle)', borderRadius: 10, padding: '10px 13px' }}>
@@ -858,23 +872,43 @@ export default function Predict2027Page() {
 
       <section id="scorecard" style={{ ...card, marginBottom: 16, scrollMarginTop: 16 }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', gap: 10, alignItems: 'baseline', flexWrap: 'wrap' }}>
-          <h2 style={{ margin: 0, color: 'var(--rbl-title)', fontSize: 18 }}>Scorecard: projection vs. what the Town actually files</h2>
+          <h2 style={{ margin: 0, color: 'var(--rbl-title)', fontSize: 18 }}>{adoptedBook ? 'Scorecard: the model, the Tentative and the adopted budget' : 'Scorecard: projection vs. what the Town actually files'}</h2>
           <span style={{ ...chip, background: release.status === 'awaiting' ? 'var(--rbl-warn-bg)' : 'var(--rbl-success-bg)', color: release.status === 'awaiting' ? 'var(--rbl-warn-strong)' : 'var(--rbl-success-strong)', border: '1px solid var(--rbl-border-subtle)' }}>
-            {release.status === 'awaiting' ? `Tentative budget due ${release.dueBy}` : 'Tentative budget filed'}
+            {release.status === 'awaiting' ? `Tentative budget due ${release.dueBy}` : adoptedBook ? 'Adopted November 17, 2026' : 'Tentative budget filed'}
           </span>
         </div>
         {release.status === 'awaiting' ? (
           <p style={{ color: 'var(--rbl-text-body)', fontSize: 14, lineHeight: 1.55 }}>The right-hand side stays empty until the Town files its tentative budget. That prevents the model from being rewritten after the fact.</p>
         ) : (
           <p style={{ color: 'var(--rbl-text-body)', fontSize: 14, lineHeight: 1.55 }}>
-            The right-hand side is read from the Tentative the Town published. The projection beside it is the one made before, unchanged,
-            so the model is not rewritten after the fact. <a href={`${base}/tentative-2027/`} style={{ color: 'var(--rbl-link)', fontWeight: 800 }}>Fund by fund →</a>
+            {adoptedBook
+              ? 'The Tentative and adopted figures are read from the Town’s budget books. The projection beside them is the one made before either, unchanged, so the model is not rewritten after the fact.'
+              : 'The right-hand side is read from the Tentative the Town published. The projection beside it is the one made before, unchanged, so the model is not rewritten after the fact.'} <a href={`${base}/tentative-2027/`} style={{ color: 'var(--rbl-link)', fontWeight: 800 }}>Fund by fund →</a>
           </p>
         )}
         <div style={{ overflowX: 'auto' }}>
-          <table style={{ width: '100%', minWidth: 620, borderCollapse: 'collapse', fontSize: 13.3 }}>
-            <thead><tr style={{ textAlign: 'left', color: 'var(--rbl-text-muted)', borderBottom: '2px solid var(--rbl-border-subtle)' }}><th style={th}>Metric</th><th style={th}>Basis</th><th style={{ ...th, textAlign: 'right' }}>Projection</th><th style={{ ...th, textAlign: 'right' }}>As filed</th></tr></thead>
-            <tbody>{scorecard.map((r) => <tr key={r.metric} style={{ borderBottom: '1px solid var(--rbl-border-subtle)' }}><td style={{ ...td, fontWeight: 750, color: 'var(--rbl-title)' }}>{r.metric}</td><td style={{ ...td, color: 'var(--rbl-text-muted)' }}>{r.basis}</td><td style={{ ...td, textAlign: 'right', fontWeight: 700 }}>{r.ourEstimate !== null ? usd(r.ourEstimate) : (r.estimateLabel ?? '—')}</td><td data-filed style={{ ...td, textAlign: 'right', ...(r.actual !== null || r.actualLabel ? { fontWeight: 700, color: 'var(--rbl-title)' } : { color: 'var(--rbl-text-faint)' }) }}>{r.actual !== null ? usd(r.actual) : (r.actualLabel ?? 'Not yet filed')}</td></tr>)}</tbody>
+          <table data-scorecard className="rbl-stack" style={{ width: '100%', borderCollapse: 'collapse', fontSize: 13.3 }}>
+            <thead>
+              <tr style={{ textAlign: 'left', color: 'var(--rbl-text-muted)', borderBottom: '2px solid var(--rbl-border-subtle)' }}>
+                <th style={th}>Metric</th><th style={th}>Basis</th><th style={{ ...th, textAlign: 'right' }}>September model</th>
+                <th style={{ ...th, textAlign: 'right' }}>Tentative</th><th style={{ ...th, textAlign: 'right' }}>Adopted</th>
+              </tr>
+            </thead>
+            <tbody>
+              {scorecard.map((r) => (
+                <tr key={r.metric} style={{ borderBottom: '1px solid var(--rbl-border-subtle)' }}>
+                  <td style={{ ...td, fontWeight: 750, color: 'var(--rbl-title)' }}><span>{r.metric}</span></td>
+                  <td data-label="Basis" style={{ ...td, color: 'var(--rbl-text-muted)' }}><span>{r.basis}</span></td>
+                  <td data-label="September model" style={{ ...td, textAlign: 'right' }}><span>{r.ourEstimate !== null ? usd(r.ourEstimate) : (r.estimateLabel ?? '—')}</span></td>
+                  <td data-filed data-label="Tentative" style={{ ...td, textAlign: 'right', ...(r.actual !== null || r.actualLabel ? {} : { color: 'var(--rbl-text-faint)' }) }}>
+                    <span>{r.actual !== null ? usd(r.actual) : (r.actualLabel ?? 'Not yet filed')}</span>
+                  </td>
+                  <td data-scored data-label="Adopted" style={{ ...td, textAlign: 'right', ...(r.adopted !== null || r.adoptedLabel ? { fontWeight: 700, color: 'var(--rbl-title)' } : { color: 'var(--rbl-text-faint)' }) }}>
+                    <span>{r.adopted !== null ? usd(r.adopted) : (r.adoptedLabel ?? 'Not yet adopted')}</span>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
           </table>
         </div>
         {modelMiss && (() => {
@@ -887,6 +921,7 @@ export default function Predict2027Page() {
                 The Tentative spends {usd(gap)} less than the model, but not because departments’ costs came in low. Salaries and wages came in{' '}
                 {usd(wages.tentative - wages.model)} above it: the Tentative raises them {wages.tentativePct.toFixed(1)}%, against the model’s{' '}
                 {wages.modelPct.toFixed(1)}%. The difference is debt.
+                {adopted2027 && ` The six amendments then took off ${usd(modelMiss.totals.tentative - adopted2027.appropriations)} more, so the adopted budget spends ${usd(adopted2027.appropriations)}.`}
               </p>
               <div style={{ overflowX: 'auto' }}>
                 <table data-model-miss-table className="rbl-stack" style={{ width: '100%', borderCollapse: 'collapse', fontSize: 13.3 }}>
@@ -927,16 +962,25 @@ export default function Predict2027Page() {
       </section>
 
       <section style={{ ...card, marginBottom: 16 }}>
-        <h2 style={{ margin: '0 0 5px', color: 'var(--rbl-title)', fontSize: 18 }}>What could still move the model</h2>
+        <h2 style={{ margin: '0 0 5px', color: 'var(--rbl-title)', fontSize: 18 }}>{adoptedBook ? 'What has changed since the September model' : 'What could still move the model'}</h2>
         <div style={{ display: 'grid', gap: 8 }}>
-          {p.watchList.map((w) => (adoptedBook && /PBA and SOA stipulations were ratified/.test(w.item) ? {
+          {p.watchList.map((w) => (adoptedBook && /Town Hall BAN has to become bonds/.test(w.item) ? {
+            item: w.item,
+            effect: 'still ahead, and not in this model',
+            detail: 'State law gives a capital bond anticipation note five years from its original issue date to convert to long-term debt. This one was issued February 21, 2023. Converting it would add a new annual debt-service line, roughly $1.3M–$1.6M a year on a 15-to-20-year term, which this model does not include. It is the largest single item on this list for the 2028 budget.',
+          } : adoptedBook && modelMiss && /bond anticipation notes matured/.test(w.item) ? {
+            item: w.item,
+            effect: 'lowered 2027 debt service',
+            detail: w.detail.replace(/ No financial report covering 2026 has been filed.*$/, '') +
+              ` The adopted 2027 budget’s Debt Service Fund is ${usd(adoptedBook.funds.V01?.appropriations ?? modelMiss.debt.fund.y2027)}, against ${usd(modelMiss.debt.fund.y2026)} in 2026.`,
+          } : adoptedBook && /PBA and SOA stipulations were ratified/.test(w.item) ? {
             item: 'PBA and SOA 2027–2030 stipulations, approved November 17, 2026',
             effect: 'known now; the model keeps its placeholders',
             detail: 'Resolutions 2026-1020 and 2026-1021 raise every police step 3.75% a year, plus $500 in 2027. This September model used each unit’s trailing average raise instead and is kept as it was made.',
           } : w.id === 'tentative' && released2027 ? {
             item: adoptedBook ? 'The Town Board adopted the 2027 budget on November 17, 2026' : preliminaryIsLatest() ? 'The Town’s 2027 Tentative and Preliminary budgets are out' : 'The Town’s own 2027 Tentative Budget is out',
             effect: 'now the number to measure',
-            detail: `${levySentence(released2027)} This projection is left as it was, as the yardstick for it.`,
+            detail: `${adopted2027 ? levySentence(adopted2027, { verb: 'sets', model: 'the September model’s levy' }) : levySentence(released2027)} This projection is left as it was, as the yardstick for it.`,
           } : w)).map((w) => (
             <div key={w.item} style={{ background: 'var(--rbl-surface-2)', border: '1px solid var(--rbl-border-subtle)', borderRadius: 10, padding: '10px 13px' }}>
               <div style={{ display: 'flex', gap: 8, justifyContent: 'space-between', flexWrap: 'wrap' }}><strong style={{ color: 'var(--rbl-title)' }}>{w.item}</strong><span style={{ color: 'var(--rbl-warn)', fontSize: 11.5, fontWeight: 850 }}>{w.effect}</span></div>

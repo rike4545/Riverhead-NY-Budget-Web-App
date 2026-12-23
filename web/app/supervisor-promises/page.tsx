@@ -7,7 +7,8 @@ import {
 } from '../../lib/supervisor-promises'
 import { checks, YEARS as T_YEARS, preparedUnder, firstFound2027, beyondTheDocument, type CheckState } from '../../lib/tentative-transparency'
 import { criteria, scores, revenueGrowth, spendingCaveats, RULE } from '../../lib/restraint-score'
-import { statedLimitPct } from '../../lib/tentative-2027'
+import { adopted2027, released2027, statedLimitPct } from '../../lib/tentative-2027'
+import { supervisorRaceStands } from '../../lib/election-results-2026'
 
 const base = process.env.NEXT_PUBLIC_BASE_PATH || ''
 const card = { background: 'var(--rbl-surface)', border: '1px solid var(--rbl-border-subtle)', borderRadius: 16, padding: 20 } as const
@@ -28,6 +29,12 @@ const yearHead = (y: number, who: string | null) => (
   </th>
 )
 const pctSigned = (n: number) => `${n > 0 ? '+' : n < 0 ? '−' : ''}${Math.abs(n).toFixed(2)}%`
+
+// His proposal beside the budget the Board adopted, from the Town's own Summaries.
+const proposedTw = released2027?.townWide ?? null
+const adoptedTw = adopted2027?.townWide ?? null
+const proposedSavings = released2027?.generalFund?.fundBalance ?? null
+const adoptedSavings = adopted2027?.generalFund?.fundBalance ?? null
 
 // How many claims land in each rating, for the plain-English summary up top.
 const NUMBER_WORDS = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine']
@@ -51,7 +58,7 @@ const STATUS_STYLE: Record<ClaimStatus, { bg: string; fg: string }> = {
 export const metadata = {
   title: 'The Supervisor’s promises and the record',
   description:
-    'What Supervisor Jerry Halpin promised and what he says he has done, checked against the Town of Riverhead’s own votes, budgets and resolutions, plus the tests his 2027 budget will answer.',
+    'What Supervisor Jerry Halpin promised and what he says he has done, checked against the Town of Riverhead’s own votes, budgets and resolutions, including his first budget, for 2027.',
 }
 
 export default function SupervisorPromisesPage() {
@@ -70,11 +77,11 @@ export default function SupervisorPromisesPage() {
           { label: 'Roll call', text: 'how each of the five Town Board members voted.' },
         ]}
       >
-        {SUPERVISOR} became Town Supervisor in January 2026 and is on the ballot again on {ELECTION}. This page checks
+        {SUPERVISOR} became Town Supervisor in January 2026 and ran again on {ELECTION}. {supervisorRaceStands} This page checks
         what he promised and what he says he has done against the Town’s own records. Of the claims on his campaign
         site, {tallyText}.{' '}
         {released
-          ? 'The biggest test is his first budget, the 2027 proposal the Town published on September 24. The tables below read it.'
+          ? 'The biggest test so far is his first budget, the 2027 proposal the Town published on September 24. The tables below read it.'
           : 'The biggest test is still ahead: his first budget, for 2027, which fills in below as soon as the Town publishes it.'}
       </PlainCallout>
 
@@ -83,8 +90,9 @@ export default function SupervisorPromisesPage() {
         <p style={{ color: 'var(--rbl-text-body)', fontSize: 14.5, lineHeight: 1.6, margin: '6px 0 0' }}>
           This page doesn’t endorse or oppose anyone, and it doesn’t judge anyone’s character or motives. It puts the
           Supervisor’s own words next to the Town’s own records. We never call a claim false. If the records back up only
-          part of a claim, we say which part; if they can’t settle it, we say so. His opponent hasn’t served as Supervisor,
-          so there’s no record of his to check here; both candidates’ plans are compared side by side on{' '}
+          part of a claim, we say which part; if they can’t settle it, we say so. His opponent in the November election,
+          Councilman Kenneth Rothwell, hasn’t served as Supervisor, so there’s no such record to check here; both
+          candidates’ plans are compared side by side on{' '}
           <a href={`${base}/candidate-cost-benefit/`} style={{ color: 'var(--rbl-accent)', fontWeight: 700 }}>Candidate Proposals</a>.
           Every vote on this page shows how all five Board members voted.
         </p>
@@ -126,16 +134,21 @@ export default function SupervisorPromisesPage() {
       </section>
 
       <section style={{ ...card, marginBottom: 16, borderColor: 'var(--rbl-border-strong)' }}>
-        <h3 style={{ marginTop: 0, color: 'var(--rbl-title)' }}>What changed after the Tentative Budget</h3>
+        <h3 style={{ marginTop: 0, color: 'var(--rbl-title)' }}>What the Board changed before adopting it</h3>
         <p style={{ color: 'var(--rbl-text-body)', fontSize: 14.5, lineHeight: 1.6, marginTop: 0 }}>
-          The Town Board adopted six amendments to the 2027 budget on October 20. The scorecard above deliberately
-          remains labeled as the Supervisor’s <strong>Tentative</strong> proposal; it should not be mistaken for a
-          final, line-by-line Preliminary Budget. The amendment analysis applies the adopted resolutions to affected
-          lines and labels those figures as this site’s calculations, not Town-published totals.
+          The Town Board adopted six amendments to his proposal on October 20, and on November 17 it adopted the amended
+          budget, 5–0 (Resolution 2026-995).{' '}
+          {adoptedTw && proposedTw && (
+            <>The town-wide levy now rises <strong>{pctSigned(adoptedTw.levyPct ?? 0)}</strong>, not the {pctSigned(proposedTw.levyPct ?? 0)} he proposed. </>
+          )}
+          {adoptedSavings != null && proposedSavings != null && (
+            <>The General Fund uses {usd(adoptedSavings)} of its savings, not {usd(proposedSavings)}. </>
+          )}
+          The table above still measures his <strong>Tentative</strong> proposal, because that is the document he prepared.
         </p>
         <p style={{ margin: '8px 0', fontSize: 14 }}>
           <a href={`${base}/budget-amendments-2027/`} style={{ color: 'var(--rbl-accent)', fontWeight: 800 }}>
-            Read the six amendments, their roll calls and the calculated tax impact →
+            Read the six amendments, their roll calls and what they did to taxes →
           </a>
         </p>
         <p style={{ margin: '8px 0', fontSize: 14, color: 'var(--rbl-text-body)' }}>
@@ -325,7 +338,7 @@ export default function SupervisorPromisesPage() {
                   </p>
                 )}
                 <div style={{ color: 'var(--rbl-text-body)', fontSize: 13, marginTop: 6 }}>
-                  {t && <>Watch for it in the 2027 budget: <a href={`#test-${t.id}`} style={{ color: 'var(--rbl-accent)' }}>{t.question}</a>{l.link && ' · '}</>}
+                  {t && <>Measured in his 2027 proposal: <a href={`#test-${t.id}`} style={{ color: 'var(--rbl-accent)' }}>{t.question}</a>{l.link && ' · '}</>}
                   {l.link && <a href={`${base}${l.link.path}`} style={{ color: 'var(--rbl-accent)' }}>{l.link.label}</a>}
                 </div>
                 <div style={{ color: 'var(--rbl-text-muted)', fontSize: 12, marginTop: 6 }}>Sources: {l.sources.join('; ')}</div>
@@ -338,7 +351,7 @@ export default function SupervisorPromisesPage() {
       <section id="transparency" style={{ ...card, marginBottom: 16 }}>
         <h3 style={{ marginTop: 0, color: 'var(--rbl-title)' }}>How open is each budget proposal?</h3>
         <p style={{ color: 'var(--rbl-text-body)', fontSize: 14.5, lineHeight: 1.6, marginTop: 0 }}>
-          Neither candidate lists transparency as a campaign promise on Candidate Watch, and his campaign page uses the word
+          Neither candidate listed transparency as a campaign promise on Candidate Watch, and his campaign page uses the word
           “accountability” once, without a specific pledge. What we can measure is the part the budget officer controls:
           what goes into the budget proposal itself. We run the same six checks on every year’s proposal, so his first one
           can be compared with the three before it. Where a letter was a scanned image, we read it by hand; the quotes are

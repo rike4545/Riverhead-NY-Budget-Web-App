@@ -1,6 +1,6 @@
 {
  "note": "Hand-curated. Town records (minutes, resolutions, meeting transcripts) are marked 'town'; news coverage is marked 'news' and is not a Town record. Machine transcripts can mishear words. Checked by web/scripts/verify-supervisor-addresses.mjs.",
- "asOf": "2026-12-01",
+ "asOf": "2026-12-15",
  "law": {
   "governor": {
    "text": "The governor shall communicate by message to the legislature at every session the condition of the state, and recommend such matters to it as he or she shall judge expedient.",
@@ -299,7 +299,7 @@
    },
    "addresses": [],
    "gaps": [
-    "No State of the Town address found in 2026 in the Town Board records through December 1."
+    "No State of the Town address found in 2026 in the Town Board records through December 15."
    ],
    "inaugurationYears": [
     2026

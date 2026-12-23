@@ -1,6 +1,6 @@
 import PageShell from '../../components/PageShell'
 import PlainCallout from '../../components/PlainCallout'
-import { ROLES, RIVERHEAD_SERVICE, SUPERVISOR_START_SOURCE, formatServiceDate, riverheadRoles, compare, percentFrom, peerSalary, type Peer, type RoleKey, type SalaryRecord } from '../../lib/supervisor-office-pay'
+import { ROLES, RIVERHEAD_SERVICE, RIVERHEAD_LEFT, SUPERVISOR_START_SOURCE, formatServiceDate, riverheadRoles, compare, percentFrom, peerSalary, type Peer, type RoleKey, type SalaryRecord } from '../../lib/supervisor-office-pay'
 import peerData from '../../public/data/salary/peer-supervisor-offices.json'
 import pep from '../../public/data/census-pep.json'
 import a2023 from '../../public/data/salary/authorized-2023.json'
@@ -71,7 +71,7 @@ export default function SupervisorOfficePayPage() {
     >
       <PlainCallout
         tips={[
-          { label: 'Five roles, four people', text: 'Riverhead’s Chief of Staff is also its Town Budget Officer, paid one salary.' },
+          { label: 'Five roles, four people', text: 'in the 2026 schedule, Riverhead’s Chief of Staff was also its Town Budget Officer, paid one salary.' },
           { label: 'Base salary', text: 'pay before benefits, longevity and overtime. The towns’ records differ in what else they list.' },
           { label: 'Counterpart', text: 'the title doing the same job in another town. Where a town has none, the table says so.' },
         ]}
@@ -105,6 +105,11 @@ export default function SupervisorOfficePayPage() {
           “in a full-time capacity”. Resolution 2026-59 acknowledges the Chief of Staff, who serves “under all terms and conditions previously adopted” and
           appears in the schedule as Town Budget Officer. Resolution 2026-58 appoints the Legislative Aide, listed in the schedule as Secretary, at $59,740.45.
         </p>
+        <p style={{ ...prose, margin: '10px 0 0' }}>
+          <strong>Since then:</strong> the Town Budget Officer, who was also the Chief of Staff, resigned effective November 20, 2026. The Board
+          accepted it on December 1 (<a href={`${base}/meetings/?meeting=2026-12-01&q=2026-1048`} style={link}>Resolution 2026-1048</a>). The records
+          through December 15 name no one new, so this page keeps the salary set for 2026.
+        </p>
       </section>
 
       <section style={card} aria-labelledby="compared" data-supervisor-comparison>
@@ -125,6 +130,7 @@ export default function SupervisorOfficePayPage() {
                   <td style={td}>
                     {role.key === 'budget' ? <span style={help}>Combined with Chief of Staff</span> : riverhead === null ? '—' : <span style={money}>{usd(riverhead)}</span>}
                     {role.key !== 'budget' && RIVERHEAD_SERVICE[role.key] && <div style={{ ...help, fontSize: 13 }}>{RIVERHEAD_SERVICE[role.key]}</div>}
+                    {RIVERHEAD_LEFT[role.key] && <div style={{ ...help, fontSize: 13 }}>{RIVERHEAD_LEFT[role.key]}</div>}
                   </td>
                   {cells.map((c) => (
                     <td key={c.town} style={td}>

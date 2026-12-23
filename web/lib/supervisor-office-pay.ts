@@ -1,10 +1,11 @@
 // The Supervisor's office roles in Riverhead and their counterparts in other
 // towns, for /supervisor-office-pay/.
 //
-// Riverhead's office has five titles held by four people in 2026: the
-// Supervisor, the Deputy Supervisor, a Chief of Staff who is also the Town
+// Riverhead's 2026 schedule has five titles held by four people: the
+// Supervisor, the Deputy Supervisor, a Chief of Staff who was also the Town
 // Budget Officer (Resolution 2026-59; one salary, listed under Town Budget
-// Officer), and a Legislative Aide listed in the salary schedule as Secretary
+// Officer) and resigned effective November 20, 2026 (Resolution 2026-1048),
+// and a Legislative Aide listed in the salary schedule as Secretary
 // (Resolution 2026-58). Riverhead's salaries come from the 2026 salary
 // schedule (authorized-2026.json); the peers' from their own records, quoted in
 // public/data/salary/peer-supervisor-offices.json.
@@ -18,7 +19,7 @@ export type RoleKey = 'supervisor' | 'deputy' | 'chief' | 'budget' | 'aide'
 export const ROLES: { key: RoleKey; label: string; riverheadTitle: string; what: string }[] = [
   { key: 'supervisor', label: 'Supervisor', riverheadTitle: 'Town Supervisor', what: 'The elected head of town government, its chief fiscal officer, and a voting member of the Town Board.' },
   { key: 'deputy', label: 'Deputy Supervisor', riverheadTitle: 'Deputy Town Supervisor', what: 'Acts for the Supervisor when the Supervisor is absent. Some towns make it a full-time job; others give a stipend to a part-time appointee or a Board member.' },
-  { key: 'chief', label: 'Chief of Staff', riverheadTitle: 'Chief of Staff (Resolution 2026-59)', what: 'Runs the Supervisor’s office day to day. In Riverhead the same person is the Town Budget Officer and is paid one salary.' },
+  { key: 'chief', label: 'Chief of Staff', riverheadTitle: 'Chief of Staff (Resolution 2026-59)', what: 'Runs the Supervisor’s office day to day. In Riverhead’s 2026 schedule the same person was the Town Budget Officer, paid one salary.' },
   { key: 'budget', label: 'Budget Officer', riverheadTitle: 'Town Budget Officer', what: 'Helps prepare the tentative budget. Under the State’s Town Law the Supervisor is the budget officer unless the Board appoints someone else, so towns differ in who does this work.' },
   { key: 'aide', label: 'Legislative Aide or Secretary', riverheadTitle: 'Secretary (Legislative Aide, Resolution 2026-58)', what: 'Supports the Supervisor with correspondence, scheduling and Board business.' },
 ]
@@ -65,6 +66,9 @@ export const RIVERHEAD_SERVICE: Record<RoleKey, string | null> = {
   budget: 'Hired July 5, 2022',
   aide: 'Term began January 1, 2026',
 }
+
+/** Who has left a role since the 2026 schedule: Resolution 2026-1048, December 1, 2026, accepts the Budget Officer's resignation. */
+export const RIVERHEAD_LEFT: Partial<Record<RoleKey, string>> = { chief: 'Resigned effective November 20, 2026' }
 
 /** The salary compared for a role: the primary title's, else the only one. */
 export function peerSalary(p: Peer, role: RoleKey): PeerRole | null {

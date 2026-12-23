@@ -144,10 +144,42 @@ class AmountTest(unittest.TestCase):
         self.assertEqual(ca.amount_of(PURCHASE)["amount"], 399625.0)
 
 
+class ClauseTest(unittest.TestCase):
+    def test_initials_and_abbreviations_do_not_end_it(self):
+        """The list once quoted "authorized to retain John M." and stopped there."""
+        for name in ("John M. Smith, Esq. of Smith & Jones, PLLC", "P.W. Grosser Consulting Engineering", "Tink & E. Co., Inc. v. Town of Riverhead"):
+            body = f"NOW, THEREFORE, BE IT RESOLVED, that the Town Attorney is authorized to retain {name} for the appeal; and be it further\nRESOLVED, that the Town Clerk"
+            self.assertEqual(ca.awarded_clause(body), f"RESOLVED, that the Town Attorney is authorized to retain {name} for the appeal")
+
+    def test_ends_at_and_be_it_further(self):
+        """Resolution 2026-1122 joins its clauses with a comma, not a semicolon."""
+        body = "RESOLVED, that the Town Attorney is authorized to retain John M. Smith as special counsel, and it be further, RESOLVED, that the Town Clerk is hereby directed to forward a certified copy"
+        self.assertEqual(ca.awarded_clause(body), "RESOLVED, that the Town Attorney is authorized to retain John M. Smith as special counsel")
+
+    def test_leaves_out_the_address_block(self):
+        """A bidder can be a person at home: the quotation stops before the address."""
+        body = "RESOLVED, that the Town accepts the bid for a used outboard motor from the bidder indicated below for the pricing attached herewith:\nJOHN Q PUBLIC\n1 ANY ST\nRIVERHEAD, NY 11901\nand be it further RESOLVED, that the Town Clerk is directed to forward a copy"
+        clause = ca.awarded_clause(body)
+        self.assertTrue(clause.endswith("for the pricing attached herewith"), clause)
+        self.assertNotIn("11901", clause)
+        until = ca.awarded_clause(body.replace("and be it further", "until November 16, 2027 and be it further"))
+        self.assertTrue(until.endswith("for the pricing attached herewith … until November 16, 2027"), until)
+
+    def test_a_sentence_still_ends_it(self):
+        body = "RESOLVED, that the Town Board approves the purchase of two trucks. The Town Clerk is directed to forward a copy;"
+        self.assertEqual(ca.awarded_clause(body), "RESOLVED, that the Town Board approves the purchase of two trucks.")
+
+
 class EntryTest(unittest.TestCase):
     def test_license_is_left_out(self):
         text = "TB Resolution 2026-455\n\nAUTHORIZES SUPERVISOR TO EXECUTE AN AGREEMENT WITH 3 LITTLE SCOOPS, INC.\n\nCouncilwoman Waski offered the following resolution,\n" + LICENSE
         self.assertEqual(ca.entries("2026-06-02", text, None), [])
+
+
+    def test_employment_contract_is_left_out(self):
+        """The page says it leaves out agreements setting a Town employee's terms (Resolution 2026-1095)."""
+        self.assertIsNone(ca.kind_of("AMENDS EMPLOYMENT CONTRACT BETWEEN THE TOWN OF RIVERHEAD AND A PAYROLL SUPERVISOR"))
+        self.assertEqual(ca.kind_of("AMENDS CONTRACT WITH A VENDOR"), "agreement")
 
 
 class OutputTest(unittest.TestCase):
@@ -159,7 +191,10 @@ class OutputTest(unittest.TestCase):
         self.assertTrue(out["awards"])
         for a in out["awards"]:
             self.assertIn(a["kind"], ca.KIND_LABEL)
+            self.assertNotRegex(a["title"].lower(), r"employment (?:contract|agreement)", a["resolution"])
             self.assertNotRegex(json.dumps(a), r"\S+@\S+\.\w+", a["resolution"])
+            # No address block after "the bidder indicated below:".
+            self.assertNotRegex(a["clause"] or "", r"\bbelow\b[^:]*:.*\b\d{5}\b", a["resolution"])
             if a["amount"]:
                 self.assertTrue(a["quote"], a["resolution"])
             self.assertTrue(a["sourceUrl"], a["resolution"])

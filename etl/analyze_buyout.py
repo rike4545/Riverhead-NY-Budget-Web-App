@@ -469,7 +469,7 @@ def build(year=2025, prior_year=2024):
         ),
         "assumptions": [
             "Eligible pool is an upper bound from hire date and union; actual eligibility also requires age / retirement eligibility, so fewer people likely qualify.",
-            "Participation is unknown until the September 1, 2026 election deadline; scenarios show 15%, 30%, 50%, and 100% uptake.",
+            "The scenarios were set before the September 1, 2026 election deadline, when no one knew how many would take it, so they show 15%, 30%, 50%, and 100% uptake. The Town's own count is ten: three CSEA members and seven PBA members (Resolution 2026-996).",
             "These figures count SALARY only. They do not net out retiree healthcare (OPEB): each new retiree keeps Town-paid health for life (~$17k/yr), which the buyout pulls forward, and a refilled position then carries both retiree and new-active health coverage. See the retiree-healthcare section — net savings are smaller than the salary numbers shown.",
             "The step-based backfill assumes each vacated role is filled by a NEW HIRE at the entry step. In practice a retirement may instead trigger a promotion (an existing employee moves up and gets a raise, which reduces the net saving), a lateral transfer (the vacancy simply moves to another role), or elimination/restructuring of the position (which increases the saving). For ranked jobs like police, a retiring sergeant is not replaced by a rookie sergeant — a senior officer is promoted and the rookie is hired at the bottom of the chain, so the real saving lands there.",
             "The police sick-day payout is modeled at its 30-day maximum; many members have no excess accrual, so police cost is likely lower.",

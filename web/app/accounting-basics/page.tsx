@@ -44,7 +44,7 @@ const STEPS: { stage: string; what: React.ReactNode }[] = [
 ]
 
 const REPORTS: { name: string; answers: string; basis: string; href: string; page: string }[] = [
-  { name: 'Tentative, Preliminary and Adopted budgets', answers: 'What does the Town plan to spend and collect next year, line by line?', basis: 'Budgetary', href: '/tentative-2027/', page: 'The 2027 Tentative Budget' },
+  { name: 'Tentative, Preliminary and Adopted budgets', answers: 'What does the Town plan to spend and collect next year, line by line?', basis: 'Budgetary', href: '/funds/', page: 'Budget overview: funds and line items' },
   { name: 'Budget transfers and amendments', answers: 'How did the Board change the plan during the year?', basis: 'Budgetary', href: '/budget-changes/', page: 'Budget changes the Board approved' },
   { name: 'Budget Supplement', answers: 'What did each revenue and spending line actually come to in past years?', basis: 'Budgetary', href: '/budget-accuracy/', page: 'Budget vs. actual spending' },
   { name: 'Annual Financial Report (AFR)', answers: 'What did the Town report to the State for the year, fund by fund? It is not audited.', basis: 'Modified accrual, in the State’s format', href: '/annual-report/', page: 'Annual financial report' },

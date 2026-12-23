@@ -1,5 +1,6 @@
-// The choices in front of the Town Board for 2027, and a scorecard that fills in
-// when the tentative budget is actually filed.
+// The choices the Town Board had for 2027, priced in September 2026 before the
+// Tentative, and a scorecard that sets the model beside the Tentative and the
+// adopted budget as each one is published.
 //
 // WHY THIS EXISTS. The prediction page answers "what happens if nothing changes."
 // That is not a decision. The Board has a small set of real options, each with a
@@ -23,7 +24,7 @@ import prediction from '../public/data/budget-2027-prediction-september.json'
 import { fullRecurringReductionPackage, personnelPolicyItems } from './spending-reduction-2027'
 import { firmRecurringTotal, retirementIncentive2027 } from './close-the-gap-2027'
 import { surplusAboveFloor } from './reserve-policy'
-import { released2027, statedLimitPct } from './tentative-2027'
+import { adopted2027, released2027, statedLimitPct } from './tentative-2027'
 import { stageDoc } from './budget-stages'
 
 const le = prediction.levyEstimate
@@ -193,11 +194,11 @@ export const boardOptions: BoardOption[] = [
     legalTone: 'override',
     whatItTakes:
       'Nothing has to be found. This is simply what the projection says happens if current trends are carried ' +
-      'into the budget with no offsetting action, which is why it is the baseline the other three are measured against.',
+      'into the budget with no offsetting action, which is why it is the baseline the other options are measured against.',
     canWeGetThere:
       'Not a savings question. The constraint here is procedural, not arithmetic: the override local law has to ' +
-      'be adopted first, at a public meeting, on a recorded vote. Riverhead did that properly in 2023, 2024 and ' +
-      '2026, and failed to do it at all in each of the five years from 2018 to 2022.',
+      'be adopted first, at a public meeting, on a recorded vote. Riverhead did that for the 2023, 2024, ' +
+      '2025 and 2026 budgets, and failed to do it at all in each of the five years from 2018 to 2022.',
     reach: 'none',
     theCase:
       'If the services are worth it, the cap can be exceeded lawfully. Doing it deliberately and in public is ' +
@@ -258,9 +259,9 @@ export const leversAvailable = {
     'one-time money.',
 }
 
-// NY Town Law fixes the calendar, and in 2026 it collides with an election.
+// NY Town Law fixes the calendar, and in 2026 it collided with an election.
 export const calendar = {
-  headline: 'The statutory clock, and why 2026 is unusual',
+  headline: 'The statutory clock for the 2027 budget',
   steps: [
     {
       when: 'On or before September 30, 2026',
@@ -277,8 +278,9 @@ export const calendar = {
     },
     {
       when: 'November 3, 2026',
-      what: 'General election. The Supervisor’s office is on the ballot.',
+      what: 'General election. The Supervisor’s office was on the ballot.',
       law: '',
+      done: { label: 'Held: the unofficial count', href: '/candidate-watch/' },
     },
     {
       when: 'On or before Thursday, November 5, 2026',
@@ -294,19 +296,20 @@ export const calendar = {
     },
   ],
   theCollision:
-    'The tentative budget is due about five weeks BEFORE the election, and the ' +
-    'public hearing falls two days AFTER it. So residents see a proposed levy while they are voting, but get ' +
-    'to comment on the Board’s revised version only once the result is known. That is the ordinary operation ' +
-    'of the statute, not anything unusual the Town has done, but it does mean this year’s tentative budget ' +
-    'is a campaign document as well as a fiscal one.',
+    'The tentative budget was due about five weeks BEFORE the election, and the ' +
+    'public hearing fell two days AFTER it. So residents saw a proposed levy while they were voting, but got ' +
+    'to comment on the Board’s revised version only once the votes were counted. That is the ordinary operation ' +
+    'of the statute, not anything unusual the Town did.',
   overrideNote:
-    'If the Board intends to exceed the cap it must adopt the override local law BEFORE adopting the budget. ' +
-    'That sequencing is the step Riverhead missed every year from 2018 through 2022.',
+    'A Board that intends to exceed the cap must adopt the override local law BEFORE adopting the budget. ' +
+    'That is the step Riverhead missed every year from 2018 through 2022.' +
+    (adopted2027 ? ' For 2027 the meeting records show no override law.' : ''),
 }
 
-// The scorecard. `actual` is read from the Tentative once it is parsed, and stays
-// null until then; the page renders an explicit awaiting state rather than a zero
-// or a blank. The projection column never changes after the fact.
+// The scorecard. `actual` is read from the Tentative and `adopted` from the
+// adopted budget once each is parsed, and stays null until then; the page says it
+// is waiting rather than showing a zero or a blank. The projection column never
+// changes after the fact.
 export type ScorecardRow = {
   metric: string
   basis: string
@@ -315,10 +318,13 @@ export type ScorecardRow = {
   actual: number | null
   /** Shown in place of a dollar figure where the filed value is not one. */
   actualLabel?: string
+  adopted: number | null
+  adoptedLabel?: string
   note: string
 }
 
 const filed = released2027
+const pctLabel = (pct: number | null | undefined) => (pct == null ? undefined : `${pct > 0 ? '+' : ''}${pct.toFixed(1)}%`)
 
 const generalFund2027 =
   prediction.byFund.find((f) => f.fundCode === 'A01')?.v2027 ?? 0
@@ -340,6 +346,7 @@ export const scorecard: ScorecardRow[] = [
     basis: 'All funds, special districts included',
     ourEstimate: levyPredicted,
     actual: filed ? filed.levy : null,
+    adopted: adopted2027?.levy ?? null,
     note: 'Our projection carries current trends forward with no policy change. The distance between this and the filed number is the size of the choice the administration made.',
   },
   {
@@ -348,7 +355,9 @@ export const scorecard: ScorecardRow[] = [
     ourEstimate: null,
     estimateLabel: `+${le.levyIncreasePct}%`,
     actual: null,
-    actualLabel: filed && filed.levyPct !== null ? `${filed.levyPct > 0 ? '+' : ''}${filed.levyPct.toFixed(1)}%` : undefined,
+    actualLabel: pctLabel(filed?.levyPct),
+    adopted: null,
+    adoptedLabel: pctLabel(adopted2027?.levyPct),
     note: 'Compare against the four options above, which one did the filed budget actually land on?',
   },
   {
@@ -356,6 +365,7 @@ export const scorecard: ScorecardRow[] = [
     basis: 'All operating funds',
     ourEstimate: prediction.totals.appropriations2027,
     actual: filed ? filed.appropriations : null,
+    adopted: adopted2027?.appropriations ?? null,
     note: `Our line-by-line projection across ${prediction.totals.lineItems.toLocaleString()} lines.`,
   },
   {
@@ -363,6 +373,7 @@ export const scorecard: ScorecardRow[] = [
     basis: 'A01 only',
     ourEstimate: generalFund2027,
     actual: filed?.generalFund ? filed.generalFund.appropriations : null,
+    adopted: adopted2027?.generalFund?.appropriations ?? null,
     note: 'The fund carrying the police department and most employee benefits, where the cost pressure actually sits.',
   },
   {
@@ -371,6 +382,7 @@ export const scorecard: ScorecardRow[] = [
     ourEstimate: null,
     estimateLabel: 'Not forecast',
     actual: filed ? filed.fundBalance : null,
+    adopted: adopted2027?.fundBalance ?? null,
     note: 'We do not project this: it is a policy choice, not a trend. It is the number telling you whether a low levy was funded by savings or by surplus.',
   },
   {
@@ -382,9 +394,11 @@ export const scorecard: ScorecardRow[] = [
     // Not part of any budget document: the Board adopts it as a local law.
     actualLabel: filed
       ? statedLimitPct !== null
-        ? `None needed if the letter’s ${statedLimitPct}% limit is right; watch the agendas`
-        : 'Not in the budget; watch the agendas'
+        ? `None needed if the letter’s ${statedLimitPct}% limit is right`
+        : 'Not in the budget'
       : undefined,
+    adopted: null,
+    adoptedLabel: adopted2027 ? 'None in the meeting records' : undefined,
     note: 'Required before the budget if the levy exceeds the cap. Its presence or absence is a fact, not an estimate.',
   },
 ]
@@ -392,12 +406,12 @@ export const scorecard: ScorecardRow[] = [
 export const accountability = {
   headline: 'What this measures, and what it does not',
   fair:
-    'Both candidates for Supervisor have put tax restraint on the record. The incumbent, Jerome (Jerry) ' +
-    'Halpin, campaigns on keeping "a tight lid on Town spending" and on growing new tax dollars through ' +
-    'economic development instead of raising the levy. His challenger, Council Member Kenneth Rothwell, names ' +
+    'Both candidates for Supervisor put tax restraint on the record. The incumbent, Jerome (Jerry) ' +
+    'Halpin, campaigned on keeping "a tight lid on Town spending" and on growing new tax dollars through ' +
+    'economic development instead of raising the levy. The challenger, Council Member Kenneth Rothwell, named ' +
     'lowering the cost of taxes as the campaign\u2019s stated top issue. Under Town Law the Supervisor writes the ' +
-    'tentative budget and the Board adopts it \u2014 so this year one of them files the proposal and the other ' +
-    'votes on it. The filed budget is the first moment either stated intention becomes a number with a date on it.',
+    'tentative budget and the Board adopts it \u2014 so in 2026 one of them filed the proposal and both ' +
+    'voted on it. The filed budget was the first moment either stated intention became a number with a date on it.',
   method:
     'The comparison is between three things: what this site projected from trend alone, what each of the ' +
     'Board’s realistic options would cost, and what was actually filed. A budget close to our projection means ' +

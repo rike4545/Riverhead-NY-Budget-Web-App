@@ -180,8 +180,16 @@ export const timeline: Milestone[] = [
     kind: 'build',
     what: 'The Town seeks proposals for a destination attraction at 111 East Main Street',
     detail:
-      'A unanimous vote authorizing the Town Clerk to publish a Request for Proposals, in the October 15 News-Review, for “Redevelopment and Operation of a Destination Attraction at 111 East Main Street.” The Town “seeks proposals from qualified developers, attraction operators, entertainment companies, destination retailers, hospitality groups, and public-private partnership teams.” The fiscal impact statement marks no cost to the Town. No developer had been chosen in the Board records through December 1, 2026.',
+      'A unanimous vote authorizing the Town Clerk to publish a Request for Proposals, in the October 15 News-Review, for “Redevelopment and Operation of a Destination Attraction at 111 East Main Street.” The Town “seeks proposals from qualified developers, attraction operators, entertainment companies, destination retailers, hospitality groups, and public-private partnership teams.” The fiscal impact statement marks no cost to the Town. No developer had been chosen in the Board records through December 15, 2026.',
     source: 'Town Board resolution 2026-922, agenda packet, October 6, 2026',
+  },
+  {
+    date: 'December 15, 2026',
+    kind: 'build',
+    what: 'Hearings are set on water mains for the square and the hotel',
+    detail:
+      'The Board voted 4–0 to hold two public hearings at Town Hall on January 5, 2027. At 2:05 p.m.: about 550 feet of water main for the Town Square and Riverfront Playground, $294,000 “at the sole cost of the Town of Riverhead,” plus $72,026.60 in Water District connection fees for the spray park. At 2:10 p.m.: water mains for the hotel at 127 East Main Street, $683,000 “at the sole cost of the developer of the Development,” plus $124,815.60 in connection fees.',
+    source: 'Town Board resolutions 2026-1105 and 2026-1106, agenda packet, December 15, 2026',
   },
 ]
 

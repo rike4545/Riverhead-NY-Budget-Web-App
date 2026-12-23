@@ -63,7 +63,7 @@ export const affectedPositions: NamedPosition[] = [
     salary2026: whole(budgetOfficer.salary2026),
     actual2025: whole(budgetOfficer.paid2025),
     note:
-      `Resolution 2025-984 names "Chief of Staff or Budget Officer" as one title. Resolution 2026-59 confirms the same person holds the Chief of Staff appointment, so the schedule line and the resolution describe one position. The 2025 schedule prints $${Math.round(budgetOfficer.schedule2025).toLocaleString('en-US')}; Resolution ${raise2025.resolution}, adopted with it on ${raise2025.adopted} at Supervisor Hubbard’s request, added ${raise2025.rate * 100}% from January 1, and the 2025 figure here includes it.`,
+      `Resolution 2025-984 names "Chief of Staff or Budget Officer" as one title. Resolution 2026-59 confirms the same person held the Chief of Staff appointment, so the schedule line and the resolution describe one position. The holder resigned effective November 20, 2026 (Resolution 2026-1048). The 2025 schedule prints $${Math.round(budgetOfficer.schedule2025).toLocaleString('en-US')}; Resolution ${raise2025.resolution}, adopted with it on ${raise2025.adopted} at Supervisor Hubbard’s request, added ${raise2025.rate * 100}% from January 1, and the 2025 figure here includes it.`,
   },
   {
     title: 'Deputy Town Supervisor',
@@ -128,6 +128,22 @@ export const resolution984 = {
   after: 'Those premiums are 100% employer paid.',
   statedReason:
     'The resolution recites that the titles’ contribution "is not equal to that of other employees with similar management level positions," and that the Supervisor suggested the change "in lieu of merit increases" so the contribution would be "comparable to those in similar management positions where contributions are 100% employer paid."',
+}
+
+/**
+ * The payment for declining Town coverage, extended to department heads and other
+ * management or non-union staff by Resolution 2026-1062, in the CSEA contract's amounts.
+ */
+export const buyback2026 = {
+  number: '2026-1062',
+  adopted: '2026-12-01',
+  vote: '4–0, with Councilwoman Merrifield abstaining',
+  effective: 'January 1, 2026',
+  payments: [
+    { change: 'from family coverage to none', amount: 4_500 },
+    { change: 'from family to individual coverage', amount: 2_500 },
+    { change: 'from individual coverage to none', amount: 1_800 },
+  ],
 }
 
 /** The appointment resolutions adopted three weeks later. */
@@ -208,7 +224,7 @@ export const raises2023 = {
 }
 
 export const limits = [
-  'Enrollment is unknown, in both directions. The premium used here is the NYSHIP Empire Plan participating-agency INDIVIDUAL rate, the cheapest tier, so a position holding family coverage carries a materially larger premium than is modelled. But a position that waives Town coverage (on a spouse\u2019s plan, say) costs the Town nothing and is still counted here as though enrolled. The benefit figures are therefore what the policy is worth at full enrollment, not a floor: the Town publishes no enrollment by position, so neither correction can be made.',
+  'Enrollment is unknown, in both directions. The premium used here is the NYSHIP Empire Plan participating-agency INDIVIDUAL rate, the cheapest tier, so a position holding family coverage carries a materially larger premium than is modelled. But a position that waives Town coverage (on a spouse\u2019s plan, say) costs the Town only the yearly payment for declining it and is still counted here as though enrolled. The benefit figures are therefore what the policy is worth at full enrollment, not a floor: the Town publishes no enrollment by position, so neither correction can be made.',
   'The resolution covers dental and vision as well as medical. Only the medical premium is modelled, which understates the change again.',
   `Whether the 2026 salary increases are merit increases is not stated anywhere this site can read. Both were ${scheduleRate === null ? 'the same rate' : `${(scheduleRate * 100).toFixed(3)}%`}, the rate the same schedules gave ${scheduleRateCount} other positions paid off the union grid, which points to the year’s general increase rather than an award to these two. No resolution setting that rate apart from the schedules is in the records this site reads.`,
   'An earlier version of this page compared the two January schedules alone and reported the Chief of Staff’s 2026 increase as 11.0%. Most of that was Resolution 2025-64, a 7.5% raise adopted a year earlier with the 2025 schedule; measured from her salary after it, the 2026 increase was 3.3%.',
@@ -222,6 +238,7 @@ export const sources = [
   { title: '2025 salary resolutions', detail: 'Town Board minutes, January 7, 2025 (Resolution 2025-9).' },
   { title: 'TB Resolution 2025-64, Approves Salary Increase for Chief of Staff', detail: 'Adopted January 7, 2025, unanimously: 7.5% from January 1, 2025, at the Supervisor’s request, on top of the 2025 schedule.' },
   { title: 'TB Resolutions 2026-58, 2026-59 and 2026-60', detail: 'January 6, 2026 organizational meeting. Each carries a fiscal impact statement answering "yes."' },
+  { title: 'TB Resolution 2026-1062, health insurance buybacks', detail: 'Adopted December 1, 2026. Its fiscal impact statement answers "yes" and gives no amount.' },
   { title: 'Town Board minutes, January 4, 2023', detail: 'Resolutions 2023-1 through 2023-8 set the year\u2019s salary schedules; 2023-9 through 2023-22 raise fourteen individuals above them.' },
   { title: 'Town Board minutes, January 4 2022, January 3 2024 and January 7 2025', detail: 'The adopted salary schedules behind the four-year management series.' },
   { title: 'RiverheadLOCAL, January 5, 2023', detail: 'Contemporaneous reporting on the same round, and the source of the CSEA response quoted here.' },

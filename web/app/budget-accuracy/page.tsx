@@ -189,7 +189,7 @@ export default function BudgetAccuracyPage() {
           <h3 style={{ marginTop: 0, color: 'var(--rbl-title)' }}>On a cycle, and due again in {historyBudgetYear}</h3>
           <p style={{ color: 'var(--rbl-text-body)', fontSize: 14.5, lineHeight: 1.6, marginTop: 0 }}>
             Spending here repeats on a regular interval rather than every year. The last spike and the interval say the
-            next one lands in {historyBudgetYear}, the budget now before the Board.
+            next one lands in {historyBudgetYear}, the newest budget.
           </p>
           <div style={{ display: 'grid', gap: 10 }}>
             {dueInBudgetYear.map((c) => (

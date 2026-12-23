@@ -231,20 +231,20 @@ export const topics: AnswerTopic[] = [
   {
     id: 'next-year',
     title: 'What happens next year',
-    blurb: 'The 2027 budget: the projection, the choices, and the deadline.',
+    blurb: 'The 2027 budget: what the Board adopted, and the choices it had.',
     answers: [
       tentative2027
         ? {
             q: 'Will my taxes go up again in 2027?',
             a: adopted2027?.townWide
-              ? `Yes, a little. On November 17, 2026 the Board adopted the 2027 budget (Resolution 2026-995, 5–0), unchanged from the Preliminary. The town-wide levy is $${Math.round(adopted2027.townWide.levy).toLocaleString('en-US')}, up ${(((adopted2027.townWide.levy / adopted2027.townWide.priorLevy) - 1) * 100).toFixed(2)}% from 2026, and the town-wide rate is $${adopted2027.townWide.rate.toFixed(3)} per $1,000 of assessed value, against $${adopted2027.townWide.priorRate.toFixed(3)} in 2026. It started from the Supervisor’s Tentative: ${levySentence(tentative2027)}`
+              ? `Yes, a little. On November 17, 2026 the Board adopted the 2027 budget (Resolution 2026-995, 5–0), unchanged from the Preliminary. The town-wide levy is $${Math.round(adopted2027.townWide.levy).toLocaleString('en-US')}, up ${(((adopted2027.townWide.levy / adopted2027.townWide.priorLevy) - 1) * 100).toFixed(2)}% from 2026, and the town-wide rate is $${adopted2027.townWide.rate.toFixed(3)} per $1,000 of assessed value, against $${adopted2027.townWide.priorRate.toFixed(3)} in 2026. The Supervisor’s Tentative had started higher. ${levySentence(tentative2027, { verb: 'proposed' })}`
               : `The Town's 2027 Tentative Budget is out. ${levySentence(tentative2027)}${prelimSentence} It is a proposal: the Board can change it before adopting a budget by November 20.${
               updatedPrediction
                 ? ` As of ${UPDATED.date}, this site predicts the Board adopts it with the six amendments on its agenda, for a town-wide levy ${updatedPrediction.row('town-wide-change').predicted.toFixed(2)}% above 2026's.`
                 : ''
             }`,
-            href: `${base}/tentative-2027/`,
-            cta: 'The Tentative against the forecast',
+            href: adopted2027 ? `${base}/what-changed/` : `${base}/tentative-2027/`,
+            cta: adopted2027 ? 'What changes in 2027' : 'The Tentative against the forecast',
           }
         : {
             q: 'Will my taxes go up again in 2027?',
@@ -253,21 +253,23 @@ export const topics: AnswerTopic[] = [
             cta: 'How the projection is built',
           },
       {
-        q: "What are the Town Board's options for my 2027 taxes?",
-        a: `There are ${boardOptions.length}: hold the levy flat, cut it, raise it inside the cap, raise it above the cap, or a hybrid of savings and reserves. Each has a levy number, a dollar amount the Board would have to find, and a different legal requirement: only going above the cap needs an override vote.`,
-        href: `${base}/predict-2027/#the-choice`,
+        q: adopted2027 ? 'What options did the Town Board have for my 2027 taxes?' : "What are the Town Board's options for my 2027 taxes?",
+        a: adopted2027?.townWide
+          ? `There were ${boardOptions.length}: hold the levy flat, cut it, raise it inside the cap, raise it above the cap, or a hybrid of savings and reserves. The Board raised it ${(((adopted2027.townWide.levy / adopted2027.townWide.priorLevy) - 1) * 100).toFixed(2)}%, inside the cap. Each option had a levy number, a dollar amount the Board would have had to find, and a different legal requirement: only going above the cap needed an override vote.`
+          : `There are ${boardOptions.length}: hold the levy flat, cut it, raise it inside the cap, raise it above the cap, or a hybrid of savings and reserves. Each has a levy number, a dollar amount the Board would have to find, and a different legal requirement: only going above the cap needs an override vote.`,
+        href: `${base}/predict-2027/#board-choices`,
         cta: 'Compare all five',
       },
       {
         q: 'Could Riverhead just freeze taxes, like Suffolk County did?',
-        a: `For a year, yes, though it is harder than it sounds. The 2027 Tentative raises the town-wide levy ${usd(freeze.tentativeRise)} (${freeze.tentativePct.toFixed(2)}%), and six amendments the Board adopted on October 20 ${adopted2027 ? 'cut that to' : 'would cut that to'} ${usd(freeze.amendedRise)} (${freeze.amendedPct.toFixed(2)}%)${adopted2027 ? ', the levy the Board adopted on November 17' : ''}. Holding it flat would take ${usd(freeze.zeroBeyond)} more than the amendments find, and a 1% increase ${usd(freeze.oneBeyond)} more. Interest the Town is already earning covers most of the 1%; no increase also needs savings. Unlike Suffolk, Riverhead's police department sits inside the very fund a freeze would apply to.`,
+        a: `For a year, yes, though it is harder than it sounds. The 2027 Tentative ${adopted2027 ? 'raised' : 'raises'} the town-wide levy ${usd(freeze.tentativeRise)} (${freeze.tentativePct.toFixed(2)}%), and six amendments the Board adopted on October 20 ${adopted2027 ? 'cut that to' : 'would cut that to'} ${usd(freeze.amendedRise)} (${freeze.amendedPct.toFixed(2)}%)${adopted2027 ? ', the levy the Board adopted on November 17' : ''}. Holding it flat would ${adopted2027 ? 'have taken' : 'take'} ${usd(freeze.zeroBeyond)} more than the amendments ${adopted2027 ? 'found' : 'find'}, and a 1% increase ${usd(freeze.oneBeyond)} more. Interest the Town is already earning covers most of the 1%; no increase also needs savings. Unlike Suffolk, Riverhead's police department sits inside the very fund a freeze would apply to.`,
         href: `${base}/zero-percent-2027/`,
-        cta: 'What zero or 1% would take',
+        cta: adopted2027 ? 'What zero or 1% would have taken' : 'What zero or 1% would take',
       },
       {
         q: 'When does the Board actually decide, and can I say anything?',
         a: `${adopted2027 ? 'For 2027 it has: the Board adopted the budget on November 17, 2026, after the public hearing on November 5. For the 2028 budget, the same calendar applies. ' : tentative2027 ? 'The 2027 Tentative is out, so the Board’s part has begun. ' : ''}The Supervisor files a tentative budget by September 30. The public hearing falls on or before the Thursday after the November election, and the Board must adopt by November 20. The hearing is the formal moment residents are heard.`,
-        href: `${base}/predict-2027/#the-clock`,
+        href: `${base}/predict-2027/#budget-clock`,
         cta: 'The statutory calendar',
       },
     ],

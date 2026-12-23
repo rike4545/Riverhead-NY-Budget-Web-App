@@ -211,7 +211,7 @@ export default function CapitalDebtPage() {
         <p style={{ color: 'var(--rbl-text-body)', fontSize: 13.8, lineHeight: 1.6, marginBottom: 0 }}>
           Bond principal by fund in the Tentative:{' '}
           {debtPlan2027.bonds.principal.byFund.filter((f) => f.tentative > 0).map((f) => `${f.fund} ${usd(f.tentative)}`).join(', ')}. The
-          notes have no schedule because they are renewed year to year: the Tentative still budgets{' '}
+          notes have no schedule because they are renewed year to year: the 2027 budget still has{' '}
           {usd(debtPlan2027.notes.interest.tentative2027)} of note interest, so the $19,250,000 Town Hall note is expected to be
           outstanding in 2027. It must be converted to bonds by February 2028. No resolution renewing it is in the meeting records
           this site reads. Figures are the 2027 Budget Supplement&apos;s lines, which add up to the Tentative to the dollar.

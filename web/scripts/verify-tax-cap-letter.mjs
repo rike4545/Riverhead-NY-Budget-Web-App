@@ -53,6 +53,13 @@ if (refuseRows.length !== 1) fail(`The refuse district has ${refuseRows.length} 
 
 for (const a of ASKS) if (!a.source.url.startsWith('https://')) fail(`A quoted ask has no source link: "${a.text.slice(0, 40)}…"`)
 
+// The same lines in the adopted budget (the Preliminary, unchanged), once there is one.
+const adoptedGf = stages['2027']?.adopted?.funds?.A01
+const adoptedFile = JSON.parse(readFileSync(path('public/data/budget-2027-preliminary-lines.json'), 'utf8'))
+const adoptedGrowth = adoptedGf
+  ? BENEFIT_LINES_2027.reduce((s, l) => s + (adoptedFile.lines.find((x) => x.account === l.account)?.preliminary ?? NaN) - l.adopted2026, 0)
+  : null
+
 // ── The built page ──────────────────────────────────────────────────────────
 const built = path('out/tax-cap-letter/index.html')
 if (!existsSync(built)) fail('out/tax-cap-letter/index.html was not built')
@@ -60,6 +67,11 @@ else {
   const html = readFileSync(built, 'utf8')
   for (const figure of [usd(benefitGrowth2027), usd(REFUSE_2027.tentative2027)]) {
     if (!html.includes(figure)) fail(`The built page does not show ${figure}`)
+  }
+  if (adoptedGrowth !== null) {
+    const i = html.indexOf('data-adopted-benefits')
+    const said = i === -1 ? '' : html.slice(i, html.indexOf('</span>', i))
+    for (const figure of [usd(adoptedGrowth), usd(adoptedGf.levy - prior.levy)]) if (!said.includes(figure)) fail(`The built page does not give the adopted budget’s ${figure}`)
   }
 }
 

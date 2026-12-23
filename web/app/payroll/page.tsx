@@ -17,7 +17,7 @@ import { CORRECTION_URL, KIND_CONTEXT, PERSONNEL_LAW, type Statute } from '../..
 import authorized2026 from '../../public/data/salary/authorized-2026.json'
 import payrollRecords from '../../public/data/payroll/records.json'
 import { CSEA_2027, ELECTED_2027, raises2027, type Authorized, type PayrollRow } from '../../lib/raises-2027'
-import { triborough, units as laborUnits } from '../../lib/labor-contracts-2027'
+import { policeSettled, triborough, units as laborUnits } from '../../lib/labor-contracts-2027'
 import { PoliceStipulations2027 } from '../../components/PoliceStipulations2027'
 import { WATCH } from '../../lib/police-stipulations-2027'
 import { statusPhrase, watched } from '../../lib/watched-resolutions'
@@ -413,13 +413,22 @@ function Raises2027() {
                       ? 'Set by contract, newly approved.'
                       : watched(WATCH.pba).status === 'pending' || watched(WATCH.soa).status === 'pending' ? 'Proposed, not yet approved.'
                       : watched(WATCH.pba).status === 'adopted' || watched(WATCH.soa).status === 'adopted' ? 'Partly set.' : 'Not set.'}{' '}
-                    Both contracts expire December 31, 2026. Stipulations for 2027 to 2030 were put on the Board’s November 17, 2026
-                    agenda. Officers’ contract: {statusPhrase(watched(WATCH.pba))}. Superior officers’ contract: {statusPhrase(watched(WATCH.soa))}. Their schedules raise
-                    every step 3.75% a year, plus $500 in 2027 for the body-camera agreement (see the schedules below). Without an approved
-                    successor, the 2026 salary schedule stands and step movement continues
-                    under the Taylor Law’s Triborough Amendment (Civil Service Law § 209-a(1)(e)): on the Police Officer ladder alone about{' '}
-                    {money(triborough.stepCost2027)} for the {triborough.officersMoving} officers still climbing it, this site’s estimate. The
-                    agreement that continues until then is the {pba.contractTerm}.
+                    {policeSettled ? 'The 2023–2026 contracts run out on December 31, 2026.' : 'Both contracts expire December 31, 2026.'} Stipulations
+                    for 2027 to 2030 were put on the Board’s November 17, 2026 agenda. Officers’ contract: {statusPhrase(watched(WATCH.pba))}. Superior officers’ contract: {statusPhrase(watched(WATCH.soa))}. Their schedules raise
+                    every step 3.75% a year, plus $500 in 2027 for the body-camera agreement (see the schedules below).{' '}
+                    {policeSettled ? (
+                      <>
+                        Moving up a step comes on top of that: on the Police Officer ladder alone about {money(triborough.stepCost2027)} at 2026
+                        rates for the {triborough.officersMoving} officers still climbing it, this site’s estimate.
+                      </>
+                    ) : (
+                      <>
+                        Without an approved successor, the 2026 salary schedule stands and step movement continues
+                        under the Taylor Law’s Triborough Amendment (Civil Service Law § 209-a(1)(e)): on the Police Officer ladder alone about{' '}
+                        {money(triborough.stepCost2027)} for the {triborough.officersMoving} officers still climbing it, this site’s estimate. The
+                        agreement that continues until then is the {pba.contractTerm}.
+                      </>
+                    )}
                   </span>
                 </td>
               </tr>

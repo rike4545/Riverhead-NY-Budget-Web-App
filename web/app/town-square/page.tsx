@@ -35,6 +35,9 @@ export const metadata = {
     "Riverhead's Town Square project in one place: what the land cost and what the Town sells it back for; the lease whose rent is the Town's own debt service; the pending IDA tax abatement; the construction schedule to 2030; and what the draws do to the General Fund balance.",
 }
 
+// "December 15, 2026" → "December 2026"
+const monthYear = (date: string) => date.replace(/ \d{1,2},/, '')
+
 export default function TownSquarePage() {
   // Both draws against the audited balance: the offer as authorized, and the
   // note paydown as resolution 2026-762 booked it against fund balance.
@@ -568,10 +571,10 @@ export default function TownSquarePage() {
       <section style={{ ...card, marginBottom: 18 }}>
         <h2 style={{ marginTop: 0, marginBottom: 4, color: 'var(--rbl-title)', fontSize: 22 }}>How it got here</h2>
         <p style={{ color: 'var(--rbl-text-body)', fontSize: 14.2, lineHeight: 1.6, margin: '0 0 4px' }}>
-          Seventeen dated steps from the first two state grants in December 2019 to the schedule published in August
-          2026. Everything here is drawn from a named source.
+          {timeline.length} dated steps, from the first two State grants in {monthYear(timeline[0].date)} to{' '}
+          {monthYear(timeline[timeline.length - 1].date)}. Everything here is drawn from a named source.
         </p>
-        <Collapse summary={`Show the full timeline, December 2019 to August 2026`}>
+        <Collapse summary={`Show the full timeline, ${monthYear(timeline[0].date)} to ${monthYear(timeline[timeline.length - 1].date)}`}>
       <div style={{ display: 'grid', gap: 10 }}>
         {timeline.map((m) => {
           const k = KIND[m.kind]

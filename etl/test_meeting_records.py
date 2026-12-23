@@ -17,6 +17,9 @@ of the official sources stored in etl/data/meetings.
    abstention), so it must fall between the two. Four of the six misreadings
    of the minutes found in December 2026 broke this, so it would have caught
    them.
+4. A resolution whose Minutes and Agenda Packet print different outcomes says
+   so (``recordConflict``). On September 15, 2026 the Board tabled Resolution
+   2026-856: the packet says "Tabled", the Minutes "ADOPTED [UNANIMOUS]".
 """
 
 import json
@@ -25,6 +28,7 @@ import unittest
 from pathlib import Path
 
 from parse_meetings import MEMBER_PARTY
+from reconcile_meeting_sources import mark_record_conflicts, packet_results
 from refresh_meeting_records import BUILD_STEPS
 from vote_packet_parser import parse_vote_packet
 
@@ -82,6 +86,34 @@ class PublishedMeetingRecordTests(unittest.TestCase):
                 if ayes != yes or not nays <= other <= nays + abstains:
                     wrong.append(f"{path.stem} {r.get('number')} {r.get('result')}: {ayes} yes, {nays} no, {abstains} abstained")
         self.assertEqual(wrong, [], "parsed votes differ from the printed tally:\n" + "\n".join(wrong))
+
+    def test_a_result_the_town_records_two_ways_is_marked(self):
+        packet = "\n".join([
+            "TB Resolution 2026-1", "THE VOTE ", " ", "RESULT: Tabled ", "MOVER: A",
+            "TB Resolution 2026-2", "THE VOTE", "RESULT: Adopted",
+            "TB Resolution 2026-3", "THE VOTE", "RESULT:", "MOVER: B",
+            "TB Resolution 2026-4", "THE VOTE", "RESULT: Withdrawn",
+        ])
+        self.assertEqual(packet_results(packet), {"2026-1": "Tabled", "2026-2": "Adopted", "2026-4": "Withdrawn"})
+        items = [
+            {"number": "2026-1", "result": "ADOPTED [UNANIMOUS]"},
+            {"number": "2026-2", "result": "[UNANIMOUS]", "recordConflict": {"minutes": "old", "packet": "old"}},
+            {"number": "2026-3", "result": "TABLED [UNANIMOUS]"},
+            {"number": "2026-4", "result": "TABLED [5 - 0]"},
+        ]
+        self.assertEqual(mark_record_conflicts(items, packet), ["2026-1"])
+        self.assertEqual(items[0]["recordConflict"], {"minutes": "ADOPTED [UNANIMOUS]", "packet": "Tabled"})
+        self.assertNotIn("recordConflict", items[1])
+
+    def test_published_conflicts_match_the_stored_packets(self):
+        for path in sorted(PUBLISHED.glob("20??-??-??.json")):
+            meeting = json.loads(path.read_text(encoding="utf-8"))
+            packet = SOURCES / f"{path.stem}-vote-packet.txt"
+            if (meeting.get("officialRecord") or {}).get("voteSourceKind") != "minutes" or not packet.exists():
+                continue
+            published = [r["number"] for r in meeting["resolutions"] if r.get("recordConflict")]
+            rebuilt = mark_record_conflicts([dict(r) for r in meeting["resolutions"]], packet.read_text(encoding="utf-8", errors="ignore"))
+            self.assertEqual(published, rebuilt, f"{path.stem}: run etl/refresh_meeting_records.py --offline")
 
 
 if __name__ == "__main__":

@@ -28,17 +28,17 @@ export default function BuyoutPage() {
   return (
     <PageShell contents
       title="2026 Early Retirement Buyout"
-      subtitle="The Town’s 2026 Voluntary Retirement Incentive Program: the final, executed terms offered to eligible CSEA, police (PBA), and superior-officer (SOA) employees who retire this year."
+      subtitle="The Town’s 2026 Voluntary Retirement Incentive Program: the final, executed terms offered to eligible CSEA, police (PBA), and superior-officer (SOA) employees who retired by October 1, 2026."
     >
       <PlainCallout
         tips={[
           { label: 'What a buyout is', text: 'a one-time payment the Town offers to encourage eligible longtime employees to retire now, so it can reshape or trim staffing and reduce future payroll cost.' },
           { label: 'This is final language', text: 'these are the actual executed union agreements (not a proposal or a model), transcribed from the Town Board agenda.' },
-          { label: 'Two deadlines', text: 'an eligible employee must commit in writing by September 1, 2026 and retire by October 1, 2026.' },
+          { label: 'Two deadlines', text: 'an eligible employee had to commit in writing by September 1, 2026 and retire by October 1, 2026. Both have passed.' },
         ]}
       >
         In 2026 the Town reached agreements with all three of its unions to offer a <strong>voluntary early-retirement
-        buyout</strong>. This page lays out exactly who qualifies, the deadlines, and what each retiree is paid.
+        buyout</strong>. This page lays out who qualified, the deadlines, what each retiree was paid, and what the records show since.
       </PlainCallout>
 
       <ProvenanceLine
@@ -78,15 +78,15 @@ export default function BuyoutPage() {
         <p style={{ color: 'var(--rbl-text-body)', fontSize: 14, lineHeight: 1.55, margin: 0 }}>
           The Town has now confirmed the actual eligible headcount and its own savings estimate: see the cost-and-savings
           analysis further down this page for how that compares to the payroll-derived upper-bound model. The Town
-          declined to give a gross cost estimate until it knew which of the 53 eligible employees opted in. The
-          September 1, 2026 election deadline has since passed, so that set is now fixed, and the section below reads
-          the running answer off the Board&apos;s own resolutions.
+          declined to give a gross cost estimate until it knew which of the 53 eligible employees opted in. It has one
+          now: on {MEETING.date} the Board moved {usd(INCENTIVE_PAYOUTS.fromFundBalance)} of General Fund savings for the
+          payouts. The sections below set out who took it and what the Board&apos;s own resolutions show.
         </p>
       </section>
 
       {released2027 && <OutcomeSection />}
 
-      {/* What the resolution record shows so far: the election deadline has passed, the effective-date deadline has not */}
+      {/* What the resolution record shows, now that both deadlines have passed */}
       <section style={{ ...card, marginBottom: 18 }}>
         <h3 style={{ marginTop: 0, color: 'var(--rbl-title)' }}>Who actually went</h3>
         <p style={{ color: 'var(--rbl-text-body)', fontSize: 14.5, lineHeight: 1.6, margin: '0 0 12px' }}>
@@ -208,7 +208,7 @@ export default function BuyoutPage() {
       </section>
 
       {/* Per-union programs */}
-      <h2 style={{ color: 'var(--rbl-title)' }}>What each retiree receives</h2>
+      <h2 style={{ color: 'var(--rbl-title)' }}>What each retiree was offered</h2>
       <section style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(300px,100%),1fr))', gap: 14, marginBottom: 18 }}>
         {b.programs.map((p) => (
           <article key={p.unit} style={{ ...card }}>
@@ -232,14 +232,14 @@ export default function BuyoutPage() {
       {/* Eligibility + terms */}
       <section style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(300px,100%),1fr))', gap: 14, marginBottom: 18 }}>
         <div style={card}>
-          <h3 style={{ marginTop: 0 }}>Who is eligible</h3>
-          <p style={{ color: 'var(--rbl-text-muted)', fontSize: 13.5, marginTop: 0 }}>An employee must meet all of these:</p>
+          <h3 style={{ marginTop: 0 }}>Who was eligible</h3>
+          <p style={{ color: 'var(--rbl-text-muted)', fontSize: 13.5, marginTop: 0 }}>The agreements set these conditions, and an employee had to meet all of them:</p>
           <ul style={{ color: 'var(--rbl-text-strong)', fontSize: 14, lineHeight: 1.55, paddingLeft: 18, margin: 0 }}>
             {b.commonEligibility.map((e, i) => <li key={i}>{e}</li>)}
           </ul>
         </div>
         <div style={card}>
-          <h3 style={{ marginTop: 0 }}>What they must do</h3>
+          <h3 style={{ marginTop: 0 }}>What the agreements asked of them</h3>
           <ul style={{ color: 'var(--rbl-text-strong)', fontSize: 14, lineHeight: 1.55, paddingLeft: 18, margin: 0 }}>
             {b.commonTerms.map((t, i) => <li key={i}>{t}</li>)}
           </ul>
@@ -288,9 +288,8 @@ export default function BuyoutPage() {
         <h3 style={{ marginTop: 0 }}>Cost and yearly savings by how many take the buyout</h3>
         <p style={{ color: 'var(--rbl-text-muted)', fontSize: 13.5, marginTop: 0 }}>
           These are the scenarios modeled before the deadline, kept because they show how the arithmetic moves with uptake.
-          For what has actually happened so far, see <strong>Who actually went</strong> above: the Board has confirmed{' '}
-          {uptake.windowRetirements} retirements since ratification, with the October 1, 2026 effective-date deadline
-          still ahead. Yearly savings still depend on whether each vacated
+          For what actually happened, see <strong>Who actually went</strong> above: the Board confirmed{' '}
+          {uptake.windowRetirements} retirements in the months after ratification. Yearly savings still depend on whether each vacated
           job is refilled at the same cost, refilled cheaper (a new hire starts at a lower step), or held open.
         </p>
         <div style={{ overflowX: 'auto' }}>
@@ -560,9 +559,8 @@ export default function BuyoutPage() {
         <ul style={{ color: 'var(--rbl-text-body)', fontSize: 14, lineHeight: 1.55, paddingLeft: 18, margin: 0 }}>
           {analysis.assumptions.map((a, i) => <li key={i}>{a}</li>)}
           <li style={{ color: 'var(--rbl-warn)', fontWeight: 600 }}>
-            Superseded in part: the assumption above that participation is unknown until the September 1, 2026 election
-            deadline was written before that deadline passed. The Board has since confirmed {uptake.windowRetirements}{' '}
-            retirements: {uptake.sworn} sworn, {uptake.civilian} civilian, read off the resolution record rather than
+            What the record shows since: the Board confirmed {uptake.windowRetirements}{' '}
+            retirements in the window: {uptake.sworn} sworn, {uptake.civilian} civilian, read off the resolution record rather than
             modeled.{' '}
             {windowSettled
               ? `The Board has since met past the October 20, 2026 cutoff this page uses for late acceptances, so no further resolution can join that count.`

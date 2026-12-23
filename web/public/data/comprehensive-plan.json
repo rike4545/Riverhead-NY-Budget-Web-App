@@ -1,6 +1,6 @@
 {
  "note": "Hand-curated from the adopted plan and Town Board resolutions. A 'none' status means no Town Board action was found in the records this site searched; it does not mean the Town did nothing. Checked by web/scripts/verify-comprehensive-plan.mjs.",
- "asOf": "2026-12-01",
+ "asOf": "2026-12-15",
  "plan": {
   "title": "Town of Riverhead 2024 Comprehensive Plan Update",
   "pages": 210,
@@ -15,7 +15,7 @@
    "replaces": "the 2003 Comprehensive Plan"
   }
  },
- "coverage": "Town Board resolutions from September 4, 2024 to December 1, 2026: agendas and minutes from CivicClerk for 2024, and this site's meeting records and agenda packets for 2025 and 2026. Planning Board actions, building permits and capital projects were not searched.",
+ "coverage": "Town Board resolutions from September 4, 2024 to December 15, 2026: agendas and minutes from CivicClerk for 2024, and this site's meeting records and agenda packets for 2025 and 2026. Planning Board actions, building permits and capital projects were not searched.",
  "statuses": {
   "done": "Law adopted",
   "partial": "Partly adopted",
@@ -257,7 +257,7 @@
      "url": "/meetings/?meeting=2026-10-20&q=2026-968"
     }
    ],
-  "note": "The hearing set for December 1, 2026 is marked cancelled on that day's agenda; no new date had been set in the records through December 1, 2026."
+   "note": "The hearing set for December 1, 2026 is marked cancelled on that day's agenda; no new date had been set in the records through December 15, 2026."
   },
   {
    "id": "dc1-cap",
@@ -278,21 +278,45 @@
    "actions": []
   },
   {
+   "id": "shared-parking",
+   "group": "Commercial areas and hamlets",
+   "recommendation": "Ease the parking requirements on Route 58, including letting businesses share parking.",
+   "planPage": 196,
+   "quote": "Town can also allow for more flexibility in meeting parking requirements, including the ability to share parking facilities among businesses.",
+   "status": "related",
+   "actions": [
+    {
+     "date": "2026-11-05",
+     "resolution": "2026-986",
+     "what": "Set a hearing for November 17 on making the Town’s shared-parking rule apply in every zoning district",
+     "citesPlan": false,
+     "url": "/meetings/?meeting=2026-11-05&q=2026-986"
+    },
+    {
+     "date": "2026-12-15",
+     "resolution": "2026-1116",
+     "what": "Added the rule to the townwide parking section: the reviewing board may cut the required spaces by up to 20% for uses whose busy times differ, on evidence from a traffic engineer. The resolution does not cite the plan",
+     "citesPlan": false,
+     "url": "/meetings/?meeting=2026-12-15&q=2026-1116"
+    },
+    {
+     "date": "2026-12-15",
+     "resolution": "2026-1112",
+     "what": "With Resolutions 2026-1113, 2026-1114 and 2026-1115, took the same rule out of the four districts that already had it: Hamlet Center, Village Center, Business Center and Business CR",
+     "citesPlan": false,
+     "url": "/meetings/?meeting=2026-12-15&q=2026-1112"
+    }
+   ]
+  },
+  {
    "id": "hamlet-design",
    "group": "Commercial areas and hamlets",
    "recommendation": "Add design guidelines and buffers to the hamlet and village center districts, and work with residents on hamlet studies.",
    "planPage": 197,
    "quote": "It is recommended that the Town work with residents in several hamlet areas such as Aquebogue, Jamesport, Calverton, and Polish Town, to develop hamlet studies with design guidelines or a pattern book for new development.",
-   "status": "underway",
-   "actions": [
-    {
-     "date": "2026-11-05",
-     "resolution": "2026-986",
-     "what": "Set a hearing on amendments to the HC, VC, BC and BUS CR districts and the supplementary use rules; the resolution does not cite the plan",
-     "citesPlan": false,
-     "url": "/meetings/?meeting=2026-11-05&q=2026-986"
-    }
-   ]
+   "status": "none",
+   "actions": [],
+   "note": "The Board changed these districts on December 15, 2026 (Resolutions 2026-1112 and 2026-1113), but only to move a parking rule into the townwide code. It added no design guidelines or buffers."
   },
   {
    "id": "bus-f",
