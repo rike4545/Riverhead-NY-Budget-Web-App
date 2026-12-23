@@ -14,6 +14,7 @@ Keep it under ~40 lines. Update it at the end of every working session. This rep
 - Elected officials' terms live in `web/public/data/office-terms.json`; attendance, history, pensions, campaign finance and election pages read them. Older minutes for attendance (2015 to 2024) are kept, cut down, in `etl/data/past-minutes`.
 - The menu lives in `web/lib/site-menu.ts`. A page's topic, colour and last list all come from it. The README's page list follows it: when a page is added, renamed or moved, change both.
 - All three repos are under CC BY 4.0 since November 11, 2026.
+- `/festive` in a search box puts up holiday decorations (`components/Festive.tsx`, rules in `DESIGN.md`). It is ignored inside the iPhone app's web view, because Apple's rules bar hidden features, and has no native copy in either app.
 - Pressed color-swatch text uses `--rbl-on-fill` (white in light mode, navy in dark) so it meets contrast in both themes.
 
 ## Verify (run before calling anything done)
@@ -42,6 +43,6 @@ CI's browser check (`scripts/verify-browser.mjs`) measures the contrast of every
 - Render-blocking CSS (70 to 140 ms), legacy JavaScript (about 12 KiB) and Google Analytics main-thread cost: product and analytics decisions.
 
 ## Pick up here
-Review and merge the campaign finance update, then the two app pull requests that go with it. Next: the County's certified count when it comes.
+Review and merge the holiday easter eggs (website only). Next: the County's certified count when it comes, and the first scheduled check for new campaign committees (December 28).
 
 _Last updated: 2026-12-23_

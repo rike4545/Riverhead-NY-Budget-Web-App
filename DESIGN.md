@@ -252,6 +252,23 @@ Anything the brief does not ask for: extra banners, badges, rows of statistics,
 promo cards, gradients, glass, confetti, photos or decorative illustrations.
 When a page feels empty, the fix is a clearer sentence, not more chrome.
 
+### The holiday easter egg
+
+The one exception is the decorations behind `/festive` (`components/Festive.tsx`),
+because no one sees them without asking. They keep to these rules:
+
+- Nothing goes up by itself, no page mentions them, and no page loads them until a
+  reader types a command or, during a holiday, reaches the footer.
+- They hang from the masthead and around a search box. They never cover words, never
+  take a click, and clear away while the masthead follows a reader up the page.
+- They move for less than five seconds, then hold still. Under reduced motion they
+  don't move at all.
+- A note says which holiday it is, when it falls and how to take them down.
+- They are drawn flat, in their own colours, with no emoji and no confetti, and no
+  flag that could be a country's.
+- Solemn days are treated as solemn. Yom Kippur is one still candle and is not offered
+  in the footer. Fast days and days of mourning are left out.
+
 ## How a change is checked
 
 1. Build it with the real copy and the real figures, never placeholder text.

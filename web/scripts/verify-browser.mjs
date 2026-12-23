@@ -2,6 +2,7 @@
 // The W3C checker validates markup; this pass checks the rendered experience at
 // phone and desktop widths and runs axe against representative resident workflows.
 import { createServer } from 'node:http'
+import { checkHolidays } from './holiday-checks.mjs'
 import { checkMenu } from './menu-checks.mjs'
 import { createReadStream, existsSync, mkdirSync, readdirSync, statSync, writeFileSync } from 'node:fs'
 import { extname, join, resolve, sep } from 'node:path'
@@ -25,6 +26,7 @@ const layoutIssues = []
 const accessibility = []
 const controlIssues = []
 const menuIssues = []
+const holidayIssues = []
 let controlPagesChecked = 0
 const mime = {
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8',
@@ -183,6 +185,8 @@ try {
 
   // The site menu, driven by mouse and keyboard in each of its layouts.
   menuIssues.push(...await checkMenu(browser, `${origin}${basePath}`, `${origin}${basePath}/__audit/axe.min.js`))
+  // The holiday easter egg, on days that are and are not holidays.
+  holidayIssues.push(...await checkHolidays(browser, `${origin}${basePath}`, `${origin}${basePath}/__audit/axe.min.js`))
 } finally {
   await browser.close()
   await new Promise((resolveClose) => server.close(resolveClose))
@@ -259,18 +263,21 @@ const report = {
   layoutIssues,
   controlIssues,
   menuIssues,
+  holidayIssues,
   accessibility,
 }
 writeFileSync(reportPath, JSON.stringify(report, null, 2) + '\n')
 console.log(`Browser audit: ${accessibility.length}/${routes.length} routes; axe violations ${JSON.stringify(counts)}; layout issues at 320px and 1280px ${layoutIssues.length}; route failures ${failures.length}.`)
 console.log(`Contrast: the controls and text of ${controlPagesChecked} pages in dark and light mode; ${controlIssues.length} below WCAG AA.`)
 console.log(`Site menu: ${menuIssues.length} problem(s) across its bar, two-pane and phone layouts.`)
+console.log(`Holiday easter egg: ${holidayIssues.length} problem(s) on four days, in season and out.`)
 console.log(`Visual QA screenshots and full accessibility report: ${reportPath}`)
-if (failures.length || layoutIssues.length || counts.critical > 0 || controlIssues.length || controlPagesChecked === 0 || menuIssues.length) {
+if (failures.length || layoutIssues.length || counts.critical > 0 || controlIssues.length || controlPagesChecked === 0 || menuIssues.length || holidayIssues.length) {
   for (const issue of failures) console.error(`BROWSER VERIFY FAILED: ${issue.route}: ${issue.issue}`)
   for (const issue of layoutIssues) console.error(`LAYOUT ISSUE: ${issue.route}: ${JSON.stringify(issue)}`)
   for (const c of controlIssues) console.error(`CONTRAST: ${c.route} (${c.scheme ?? 'load'}): ${c.issue ?? `${c.control} is ${c.ratio}:1, needs ${c.need}:1 (${c.colors})`}`)
   for (const m of menuIssues) console.error(`SITE MENU: ${m}`)
+  for (const h of holidayIssues) console.error(`HOLIDAYS: ${h}`)
   if (controlPagesChecked === 0) console.error('CONTRAST: no pages were checked')
   if (counts.critical > 0) console.error(`ACCESSIBILITY: ${counts.critical} critical axe violation group(s); see ${reportPath}`)
   process.exitCode = 1

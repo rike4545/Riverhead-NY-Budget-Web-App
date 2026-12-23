@@ -326,6 +326,38 @@ when the tab closes. The answer is built only from the
 most relevant search records, and it cites them by number, so every answer
 can be traced to a real record.
 
+### A surprise in the search box
+
+Type `/festive` in the site's search, on any page, and press Return. The command
+disappears, and decorations for the holiday that is on go up around the search box
+and along the top of every page. They stay up while you look around, until you type
+`/festive` again or close the tab. When two holidays overlap, `/festive` shows one,
+then the other. When none is on, it shows the next one coming. During a holiday, an
+icon beside the leaf at the foot of each page does the same, without typing.
+
+Each holiday also has its own command, at any time of year:
+
+| Holiday | Type | In 2026 | What goes up |
+| --- | --- | --- | --- |
+| Tu BiShvat | `/tubishvat` | February 2 | almond blossom |
+| Purim | `/purim` | March 3 | pennants and three-cornered cookies |
+| Passover | `/passover` | April 2 to 9 | matzah, wine cups and spring greens |
+| Lag BaOmer | `/lagbaomer` | May 5 | 33 small fires, for the 33rd day of the Omer |
+| Shavuot | `/shavuot` | May 22 to 23 | flowers and wheat |
+| Rosh Hashanah | `/roshhashanah` | September 12 to 13 | apples, honey and pomegranates |
+| Yom Kippur | `/yomkippur` | September 21 | one still candle |
+| Sukkot | `/sukkot` | September 26 to October 2 | branches hung with fruit |
+| Simchat Torah | `/simchattorah` | October 4 | Torah scrolls and flags |
+| Hanukkah | `/hanukkah` | December 5 to 12 | the candles, with the right number lit each night |
+| Christmas | `/christmas` | December 25 | colored lights |
+
+Each Jewish holiday begins at sundown the evening before. `web/lib/holidays.ts` works
+the dates out for any year by the Hebrew calendar's own arithmetic, and
+`web/scripts/verify-holidays.mjs` checks them against
+[Hebcal](https://www.hebcal.com/holidays/). Fast days and days of mourning are left
+out, because they are not days for decorations. To add a holiday, give it a line in
+`web/lib/holidays.ts`, and a drawing in `web/components/festive-shapes.tsx`.
+
 ---
 
 ## Data sources
@@ -650,6 +682,7 @@ from other projects.
 - [WoodSpring Suites rezoning](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/woodspring-hotel/) and
   [Social Security and Riverhead](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/social-security/)
 - One page that isn't in the menu. Look for the leaf.
+- Decorations for the holidays, if you know [what to type](#a-surprise-in-the-search-box).
 - [Paid parking downtown](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/downtown-parking/),
   [Train station project](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/train-station/) and
   [Downtown Arts District](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/arts-district/)

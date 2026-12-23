@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import type { ReactNode } from 'react'
 import localFont from 'next/font/local'
 import './site.css'
+import Festive from '../components/Festive'
 import ScrollRegions from '../components/ScrollRegions'
 
 // Source Sans 3, self-hosted: the Latin subset of the variable font, upright and
@@ -208,7 +209,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <script dangerouslySetInnerHTML={{ __html: GA_INIT }} />
       </head>
       <body>
-        <div id="rbl-shell" style={{ background: 'var(--rbl-page)' }}>{children}</div>
+        <div id="rbl-shell" style={{ background: 'var(--rbl-page)' }}>{children}<Festive /></div>
         <ScrollRegions />
       </body>
     </html>
