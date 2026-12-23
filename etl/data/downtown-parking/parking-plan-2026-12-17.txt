@@ -1,0 +1,910 @@
+Downtown Riverhead Parking Utilization Plan, working draft of December 14, 2026,
+presented at the Town Board work session of December 17, 2026 by Parking and Mobility Consultants Inc.
+Text of pages 2 to 55 of the Town's agenda packet, extracted with pdftotext on December 22, 2026.
+https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=12704,plainText=false)
+
+The list of lots is part of a picture on slide 13, so it was read by eye:
+1 - 2nd street lot - 331
+2 - Roanoke Lot - 128
+3 - Griffing Lot - 78
+4 - River Lot - 170
+5 - 2 Hour Lot - 35
+6 - 2 Hour Lot - 46
+7 - Main and Union - 32
+8 - 3rd street lot - 60
+9 - 3rd and Railroad lot - 39
+10 - Town Hall Lot - 164
+11 - Court Lot - 116
+12 - Back of court lot - 155
+13 - Railroad Lot - 226
+Main Street - 112
+Total spaces 1,692
+
+--- packet page 2
+Downtown Riverhead Parking Utilization Plan (P.U.P.)
+A Strategic Framework for Access, Turnover, and Economic Vitality
+  Presented To: Town of Riverhead Town Board
+  Prepared By: Parking and Mobility Consultants Inc.
+  Date: December 17, 2026
+  WORKING DRAFT 12/14/26
+  Page 2 of 115
+--- packet page 3
+Page 3 of 115
+--- packet page 4
+Scope & Phasing Note:
+ This presentation outlines Phase 1 of the Downtown Riverhead Parking
+ Utilization Plan (P.U.P.). Subsequent phases will incorporate formal
+ Payment-in-Lieu-of-Parking (PILOP) policies alongside targeted solutions
+ addressing Town Board resolutions on future hotel parking, multi deck parking
+ structures, future new construction projects & mobility solutions. Because
+ this framework is digital-first, policies, rates, and technology can be adjusted "at
+ will" to adapt seamlessly to Riverhead's evolving needs.
+  Page 4 of 115
+  3
+--- packet page 5
+Vision and Purpose
+  Protecting & Maximizing Riverhead Parking Equity
+ To establish an actively managed, user-friendly parking system
+ that treats the Riverhead parking experience as the essential
+ precursor to the downtown experience—supporting economic vitality,
+ ensuring equitable access, and maximizing existing supply before
+ costly capital expansion.
+  Page 5 of 115
+  4
+--- packet page 6
+Strategic Pillars
+  Core policy principles guiding downtown and waterfront parking management.
+ 1. Leverage Existing Equity  2. Drive Prime Turnover  3. Support Revitalization  4. Modernize Governance
+Leverage Existing  Drive Prime  Support Downtown  Modernize
+Equity: According to  Turnover: Prioritize  Revitalization:  Experience &
+Urban Land Institute (ULI)  high-demand Main  Proactively align  Governance: Replace
+and municipal parking  Street and core spaces
+industry benchmarks, a
+  parking capacity,  fragmented oversight ,
+single high-turnover
+  for shoppers and  shared-use  and handwritten
+downtown retail/dining  diners through clear  agreements, and  ticketing with clear
+space supports  zoning and consistent  fee-in-lieu (PILOP)  enforcement,
+$135,000–$190,000 in  enforcement, while  policies with Town  accountability, unified
+annual local spending.  shifting long-term
+Maximizing turnover across  Square, TOD projects,  wayfinding,
+our 2,153+ existing  employee and
+  and seasonal surges.  well-maintained lots,
+spaces—especially our  residential parking to
+prime Main Street and core  peripheral and shared  and modern digital
+stalls—is the highest-ROI  lots.  tools.
+investment the Town can
+make.
+  Page 6 of 115
+  5
+--- packet page 7
+Action Requested:
+  Formal Board Adoption of the Downtown Riverhead
+  Parking Utilization Plan as the Town’s guiding policy roadmap
+  for phased operational, technological, and code updates.
+  Page 7 of 115
+  6
+--- packet page 8
+Current landscape
+Sufficient overall supply today, but uneven core congestion and zero overtime enforcement create bottlenecks.
+  *2,153  58% vs 85%+  600+  <25
+  Total Spaces  Occupancy Split  Unused Private Stalls  Overtime Citations
+ System-wide  Overall peak  Private commercial
+ downtown parking  Out of 3,500
+  occupancy averages  and institutional lots
+ inventory across  town-wide citations
+  58%, yet central core  remain empty during
+ municipal lots and  (and 534 downtown)
+  lots routinely exceed  peak evening and
+ on-street stalls (55%  from Jan–Oct 2025,
+  85% effective capacity  weekend demand,
+ within the Parking  <25 were issued for
+  while peripheral lots  offering immediate
+ District).  overtime parking.
+  sit underused.  shared potential.
+ *1,692 mapped core/study-area spaces out of 2,153 total downtown/side-street spaces  Page 8 of 115
+  7
+--- packet page 9
+Key Operational & User Pain Points:
+Root causes behind perceived parking shortages and visitor friction in Downtown Riverhead.
+  Main Street Turnover Breakdown  Seasonal & Event Surges
+  Employees and long-term parkers routinely  Heavy congestion from May through October and
+  exceed Main Street's 1-hour limit due to manual  during major events (such as Alive on 25),
+  foot-patrol enforcement.  contrasted with low winter demand.
+  Infrastructure & Wayfinding Deficits  Automobile-Dependent Access
+  Faded striping, inconsistent lot naming,  Infrequent regional transit service and limited bike
+  lighting/safety perceptions, and no digital  infrastructure make driving and pedestrian
+  wayfinding increase circling and driver anxiety.  walkability essential within the district.
+  Page 9 of 115
+  8
+--- packet page 10
+Automobile dependent access
+Root causes behind perceived parking shortages and visitor friction in Downtown Riverhead.
+  Once drivers arrive downtown, the goal is a "park once and walk"
+  experience. If visitors feel unsafe walking a block or two from a
+  peripheral lot (like Lots 3, 5–9, or Shared Lots 10–13) because of poor
+  lighting, missing crosswalks, or confusing signs, they will endlessly circle
+  Main Street and Lots 1, 2, and 4 instead.
+  Page 10 of 115
+  9
+--- packet page 11
+Growth Projections and Future Demand
+Preparing proactively for Downtown's renaissance as Town Square, TOD, and residential projects come online.
+  Projected Demand Forecast  Primary Drivers of New Parking Pressure
+ *2,153 Spaces: Current system-wide
+  Transformative Catalysts: Town Square,
+ downtown inventory.
+  Transit-Oriented Development (TOD), and renovated
+  venues drawing year-round crowds.
+ 2,800 Spaces: Projected peak demand driven
+ by Town Square, TOD & venue growth.
+  Residential Expansion: ~287+ new downtown
+  apartments planned without dedicated off-street parking,
+ -647 Space Deficit: Projected peak shortfall
+  increasing overnight/weekend load.
+ (higher at 85% effective capacity).
+  Construction & Capital Costs: Temporary stall
+ 428 Spaces: Previously modeled future
+  closures during construction and steep per-space multi
+ garage concept at Roanoke Ave in between
+  deck costs demand immediate operational solutions.
+ 1st & 2nd street
+ *1,692 mapped core/study-area spaces out of 2,153 total downtown/side-street spaces  Page 11 of 115
+  10
+--- packet page 12
+Equity in Parking - Fair access
+Ensuring balanced parking access, affordability, and shared responsibility for Riverhead residents, workers, visitors, and taxpayers.
+  Equitable access for every user  Fairness for workers and merchants  Taxpayer and Townwide Equity
+  Free Options Always Preserved:  Nominal Employee & Resident  User-Pays Core Convenience:
+  Over 1,063 free and shared spaces  Permits ($25/yr): Predictable  Peak-hour visitors using prime core
+  remain available around the  outer-perimeter and peripheral permit  stalls help fund lot lighting, striping,
+  perimeter (Lots 3 & 5–13) alongside  access for a nominal $25 annual  and maintenance—relieving general
+  free 1-hour Main Street and side  fee—covering software costs while  Town taxpayers.
+  street curb parking.  respecting Parking District taxpayers.
+  Town-Wide Permit Consistency:
+  Protected ADA & Senior Access:  Merchant Validation Parity:  Unifies downtown permits with beach
+  Handicap spaces remain 100% free  Cloud-based digital validation lets  and waterfront enforcement so rules
+  with zero time limits as well as any  small local shops offer the same free  apply fairly across all Riverhead
+  PAID space is FREE to park with a  customer parking perks as suburban  districts as well as practice and
+  valid NYS handicap permit  plazas.  training.
+  Grace Period for Quick Errands: A  Shared Supply, Shared Rules:  Data-Driven Policy Adjustments:
+  universal 30-minute free grace period  Consistent, transparent enforcement  Digital tracking monitors occupancy
+  in core Lots 1, 2 & 4 ensures quick  stops all-day vehicle camping so every  across neighborhoods so rates and
+  pick-ups and local errands cost  Main Street business gets fair curb  zones can be adjusted equitably over
+  $0.00. (Zero)  turnover.  time.
+  Page 12 of 115
+  11
+--- packet page 13
+Phased "Ease-In" Paid Parking Policy
+ Core Strategy: Phased "Ease-In" Paid Parking for High-Demand Core Lots
+  Pricing prime convenience in Lots 1, 2 & 4 (502
+  plus 127 perimeter parking spaces) while keeping
+  1,063+ surrounding spaces free, driving turnover
+  without sticker shock.
+  Page 13 of 115
+  12
+--- packet page 14
+Downtown Parking Zones: Paid Core, Free & Shared Lots
+Pricing prime convenience strictly in Lots 1, 2 & 4 (502 spaces) while keeping 1,063 surrounding spaces free or shared.
+  Paid core(502)  Outer Permits(127)  Free Lots (290)  Shared (661)
+  Paid Core — 502 Interior spaces
+  Lots 1, 2 & 4: Thu–Sun 12–9 PM; first 30
+  mins free, $1/hr (hrs 1–3), $2/hr (4+ hrs).
+  Core Perimeter Permits — 127 Spaces
+  Furthest Outer Rows: Employee &
+  resident permits only (Lot 1: 48 | Lot 2: 36 |
+  Lot 4: 43).
+  Free Municipal Lots — 290 Spaces
+  Lots 3 & 5–9: Always free; 2-hour shopper
+  limits (Lots 5 & 6) and all-day employee
+  stalls.
+  Shared Overflow — 661 Spaces
+  Lots 10–13: Free evening, weekend, and
+  major event overflow capacity (1,692
+  mapped total).
+  On-Street Curb — 112 Spaces
+  Gray Curb Boxes: Free 1-hour & 15
+  minute Main Street quick-turnover spaces
+  enforced via ALPR Electronic chalking.
+  Page 14 of 115
+--- packet page 15
+April 2027 - Permitted Spaces
+LOT 1
+331 - TOTAL SPACES
+  ●  48 - dedicated permitted spaces  39
+  EV
+  ●  14% of spaces reserved for employees
+  and or residents  9
+  CH
+  UR
+  CH
+  WOOLWORTH
+**Employees and residents are permitted
+  ALLEY
+  ALLEY
+  ALLEY
+  SUFFOLK
+  THEATRE
+to park here with nominal permit fee $25/yr
+  BANK
+  Page 15 of 115
+  14
+--- packet page 16
+FUTURE - TENTATIVE
+2028/2029 - Valet Spaces
+LOT 1
+331 - TOTAL SPACES
+  ●  94 - dedicated valet spaces  39
+  ●  28% of spaces reserved  EV
+  9  39
+  7
+  CH
+  UR
+  CH
+  WOOLWORTH
+  ALLEY
+  ALLEY
+  ALLEY
+  SUFFOLK
+  THEATRE
+  BANK
+• Phased Expansion (48 → 94 Spaces): Adds the adjacent 39-stall row plus 7 to Lot 1's northern perimeter (28% of Lot 1) when the 94-room Town Square Hotel opens
+(projected Fall/Winter 2028). • Interim Bridge to 2030 Garage: Serves hotel valet operations until the proposed First Street parking garage opens (projected Fall
+  Page 2030),  15
+  16 of 115
+leaving 237 interior stalls open for Main Street visitors.
+--- packet page 17
+PERMITTED SPACES AFTER VALET & BEFORE MULTI DECK
+TBD
+  EV
+  VALET
+  PERMITS
+  CH
+  UR
+  CH
+  WOOLWORTH
+  ALLEY
+  ALLEY
+  ALLEY
+  SUFFOLK
+  THEATRE
+  BANK
+  16
+  Page 17 of 115
+--- packet page 18
+PERMITTED SPACES AFTER VALET & BEFORE MULTI DECK
+Expanded permitted
+parking - TBD
+  VALET
+  EAST
+  VALET
+  ROANOKE
+  PERMITS
+  17
+  Page 18 of 115
+--- packet page 19
+LOT 2 (Digger’s Lot)
+128 - TOTAL SPACES
+ ●  36 - dedicated permitted spaces
+ ●  28% of spaces permitted
+  22
+  14
+  **Employees and residents are permitted
+  to park here with nominal permit fee $25/yr
+  Page 19 of 115
+  18
+--- packet page 20
+LOT 4
+ 170 TOTAL SPACES
+  ●  43 - dedicated permitted spaces
+  ALLEY
+  ●  25% of spaces permitted
+  HEIDI BEHR
+  ALL
+  EY
+  **Employees and residents are  9
+  permitted to park here with nominal
+  permit fee $25/yr
+  34
+**Employees and residents are permitted
+to park here with nominal permit fee.
+  Page 20 of 115
+  19
+--- packet page 21
+Who Pays to Park? Fair Rules for Parking DIstrict Stakeholders
+  Balancing short-term customer turnover in Lots 1, 2 & 4 with tax-fair access for employees, merchants, and residents.
+  Peripheral &
+  Outer Permit Row  Shared Lots
+  User Group  Core Paid Stalls (Lots 1, 2 & 4)  (Lots 1, 2 & 4)  (Lots 3 & 5–13)
+  Pays Hourly Rate (Thu–Sun, 12–9 PM); First  Not Permitted (Reserved  100% FREE (1,063 free &
+Regular Visitor Patrons
+  30 mins FREE (1× daily); Merchant validation  strictly for registered permit  shared spaces; 2-hr shopper
+(Shoppers & Diners)  plates during active hours)  limits in Lots 5 & 6)
+  eligible
+  Nominal Permit $25/yr
+Main Street Employees &  ALPR Overflow Safety Net (Directed to Outer  100% FREE All-Day
+  Priority access to 127 outer-row
+  Permit Rows & Free Lots first; whitelisted against citations  (Unlimited employee parking in
+Merchants (Parking District)  if permit rows fill)
+  stalls; expandable "at will" based
+  non-time-limited lots)
+  on ALPR demand data
+  FREE Overnight & Off-Peak + ALPR Permit  Nominal Permit $25/yr
+Existing Main St. Apartment  100% FREE 24/7 (Valid
+  (Up to 1–2 plate-linked permits
+  Protection (Free Mon–Wed & after 9 PM;  overnight and all-day in
+Residents (Parking District)  per unit, valid 24/7; zone size
+  designated peripheral lots)
+  registered permit plates protected if outer rows fill)  adjustable based on usage)
+New Multi-Family / TOD  Pays Visitor Rate (Unless developer satisfies  Not Eligible (Preserves core Paid Permit Only
+  perimeter spaces for existing  (Designated peripheral/shared
+Developments  Town parking code or PILOP)  District stakeholders)  lots such as Railroad Lot 13)
+ Why a Nominal $25/Year Permit Fee? Unlike Parking District property owners, downtown employees and apartment tenants do not pay Page 21 of 115
+  20
+ the Parking District tax—making a $25 annual plate-permit fee a fair way to cover cloud permitting software and administration.
+--- packet page 22
+Recommended Launch Standard & Rate Structure
+  Policy Element  Recommended Launch  Strategic Rationale
+  Standard
+  Target Core Lots  Lot 1 Lot 2 Lot 4  Focuses on highest-demand core; leaves
+  Lots 3, 5–9 Free & Lots 10–13 Shared
+  Quick-Stop Grace  First 30 Minutes FREE  Protects coffee, takeout & quick-errand
+  (1x daily per plate)  merchant traffic
+  Introductory Rate  $1.00 / hr (hrs 1–3)  Half of local municipality rates; deters all-day
+  $2.00 / hr (4+ hrs)  employee/commuter camping
+  Active Days & Hours  Thursday – Sunday,  Free before noon & Mon–Wed; targets true
+  12:00 PM – 9:00 PM  dining, retail & event peaks
+  Payment Platform  100% Pay-by-Cell  Zero kiosk hardware cost; no app download
+  (QR Scan, Text-to-Park & App)  required; SMS extension alerts
+  Exemptions  FREE for valid ADA plates/placards  Full accessibility compliance & community
+  support
+*** Note, recommending fee will be net to Town of Riverhead after processing charges, processing fees paid by user  21
+  Page 22 of 115
+--- packet page 23
+Driver Cost Examples: "Ease-In" Progressive Pricing
+How the 30-minute free grace period and $1.00/hr introductory rate work in Lots 1, 2 & 4 (Thu–Sun, 12 PM–9 PM).
+  How It Calculates  Town Parking
+  Total Time Parked  (with 30-Min Free Grace)  Rate (Net to TOR)  Convenience Fee
+  Paid by Town of
+  Up to 30 mins  Free grace period  $0.00
+  Riverhead ($0.00 to driver)
+  30 mins free + 1 hour (min paid block) @  Paid by Parker
+  1 Hour, 30 mins  $1.00
+  $1.00/hr  (pass-through at checkout)
+  Paid by Parker
+  2 Hours, 30 mins  30 mins free + 2 hrs @ $1.00/hr  $2.00
+  (pass-through at checkout)
+  Paid by Parker
+  3 Hours, 30 mins  30 mins free + 3 hrs @ $1.00/hr  $3.00
+  (pass-through at checkout)
+  30 mins free + 3hrs @ $1.00/hr + 1 hr @  Paid by Parker
+  4 Hours, 30 mins  $5.00
+  $2.00/hr  (pass-through at checkout)
+  30 mins free + 3 hrs @ $1.00/hr + 2 hrs @  Paid by Parker
+  5 Hours, 30 mins  $7.00
+  $2.00/hr  (pass-through at checkout)
+ While the Town absorbs nominal session processing costs during the 30-minute free grace period to support quick Main
+ Street errands, those minimal costs are substantially outweighed by net revenue from consistent ALPR overtime
+  22
+ enforcement and paid-lot compliance.  Page 23 of 115
+--- packet page 24
+1. Official Town Branding & Dual Access
+Features the Town of Riverhead seal with both QR
+Scan-to-Park and SMS Text-to-Park—no app download
+required.
+2. Transparent Rates & 30-Min Free Grace
+Displays clear hourly pricing ($1.00/hr hours 1–3; $2.00/hr 4+
+hours) and active Thu–Sun 12 PM–9 PM enforcement hours.
+Seasonally expected April 1 through October 30th by
+resolution of the town board
+  Page 24 of 115
+  23
+--- packet page 25
+1. Quick switch based on policy
+12” x 18” blank steel signs allow 12” x 18” coroplast change
+out - based on season, policy and time of year.
+2. Placement
+Proposed paid lots have a sufficient number of existing light
+poles to place scan to park signs - greenrail can be placed in
+outer perimeter where needed
+  Page 25 of 115
+  24
+--- packet page 26
+Zero Infrastructure Footprint: Mounting signs directly onto existing light poles
+in Lots 1, 2, and 4 eliminates the capital cost of core-drilling asphalt or erecting
+new posts.
+Optimal Ergonomics: Positioned just above the concrete bollard (approx. 5.5’
+off the ground), the sign sits right at eye level for drivers stepping out of their
+vehicles.
+Clutter Reduction: Keeps sightlines open while delivering clear, actionable
+instructions for pay-by-cell parkers.
+  Page 26 of 115
+  25
+--- packet page 27
+Frictionless Scan-to-Park Experience  No app download required—scan, enter your plate, and go in seconds.
+  26
+  Page 27 of 115
+--- packet page 28
+Standardizing Lot Signage: The RiverWalk Design Standard
+ Transitioning aging wood signs to the unified Downtown RiverWalk look with low-cost, swappable policy riders.
+  Legacy Signage (Retire & Replace)  New Standard (RiverWalk Identity)  Low-Cost Changeable Policy Riders
+  Bolted Bottom Panels:
+  Permanent main lot signs accept
+  inexpensive, swappable aluminum
+  rider panels underneath.
+  Instant Policy Updates: Swap
+  riders in minutes for seasonal
+  hours, rates, or holiday
+  free-parking promotions—zero new
+  posts needed.
+  Weathered & Inconsistent:  Cohesive Civic Branding:
+  Peeling painted wood lacks  Matches the newer RiverWalk
+  lot numbers, enforcement  coastal blue, deep navy, and
+  Sample Rider:
+  hours, or Pay-by-Cell  black finial-post standard.  PAID PARKING THURSDAY – SUNDAY
+  instructions.  12 NOON TO 9 PM • SCAN TO PARK
+  Page 28 of 115
+  27
+--- packet page 29
+Core Lot Entry Mockups: For Lots 1, 2 & 4 with Policy Riders
+ Consistent RiverWalk gateway branding paired with standardized Thursday–Sunday 12 Noon–9 PM Scan-to-Park riders.
+  Page 29 of 115
+  28
+--- packet page 30
+Budget friendly option, while keeping design consistency
+ Suggested Material: Weather-resistant 1/2-inch rigid coroplast panels mounted directly onto standard 4×4 posts
+ for crisp graphics at a fraction of metal-fabrication cost.
+  Page 30 of 115
+  29
+--- packet page 31
+Downtown Parking Ambassadors (Launching April 1, 2027)
+  High-achieving local high school students providing friendly, hands-on hospitality in Lots 1, 2 & 4.
+1. Hands-On Scan-to-Park Support
+Walk patrons through QR Scan-to-Park, Text-to-Park, and
+claiming the 30-minute free grace period—eliminating tech
+friction.
+2. Downtown Concierge & Lot Monitoring
+Greet visitors, share restaurant and event directions, guide drivers to
+open stalls, and provide a welcoming visible presence.
+3. Local Youth Workforce Investment
+Recruits high-achieving Riverhead high school students (2
+per shift), keeping program wages right in our community.
+  Page 31 of 115
+  30
+--- packet page 32
+Ambassador Shift Coverage & Program Cost ($16/Hr)
+ Targeted evening coverage (5:00 PM – 9:00 PM) funded directly through dedicated Parking District revenues.
+  Shift Schedule & Coverage  Transparent Cost Breakdown  Funding & Rollout Value
+  4-Hour Peak Evening Shift: 5:00  $64 / Shift Per Student: 4 hours ×  Parking District Funded:
+  PM – 9:00 PM during peak  $16.00/hr per ambassador.  Salaries paid directly from
+  dinner, theater, and evening  Parking District funds—zero
+  arrivals.  $128 / Evening (2 Students): Full  impact on the Town General
+  2-person team coverage from 5:00  Fund.
+  2 Ambassadors Per Shift:  PM to 9:00 PM.
+  Paired coverage rotating across  Higher Day-One Compliance:
+  core Lots 1, 2 & 4 (Thu–Sun paid  Friendly on-site guidance boosts
+  schedule).  $512 / Week (Thu–Sun):  paid compliance and reduces
+  ~$2,220/month across 16 evening  avoidable tickets.
+  School-Friendly Hours:  shifts—modest, predictable
+  After-school 5–9 PM window  operating cost.  April 1, 2027 Launch Ready:
+  fits student schedules cleanly  Gives patrons warm, personal
+  without weekday school  support throughout spring and
+  conflicts.  summer kickoff.
+  Page 32 of 115
+  31
+--- packet page 33
+24/7 Text-for-Help: Instant Automated & Admin Support
+ Every lot sign connects patrons to 24/7 automated SMS answers and direct administrator follow-up.
+  1. Instant 24/7 Automated Answers
+  Automated SMS replies deliver rates, enforcement hours,
+  free lot directions, and 30-minute grace rules around the
+  clock.
+  2. Direct Text Escalation to Admins
+  When prompted, patrons leave a direct SMS message
+  logged straight to Town parking admins for fast resolution.
+  3. Zero App & Zero Hardware Friction
+  Works on any mobile phone via standard text
+  messaging—bridging after-hours gaps without
+  call-center overhead.
+  Page 33 of 115
+  32
+--- packet page 34
+Inclusive Access: Optional Tap-to-Pay & Cash Kiosks
+  Ensuring seniors and non-smartphone drivers can pay effortlessly if needed—without cluttering every lot.
+  1. Full Cash, Card & Tap-to-Pay Support
+  Pay-by-plate kiosks sync directly with our cloud and LPR
+  system—so seniors or drivers without smartphones never
+  feel excluded.
+  2. Strategic Alleyway Placement (Lots 1, 2 & 4)
+  Positioned right at the parking-lot entrances of pedestrian
+  alleys leading to Main Street—capturing foot traffic naturally
+  with just 1 kiosk per lot.
+  3. Flexible "At-Will" Addition
+  Launch lean with 100% Pay-by-Cell, SMS Text-to-Park, and
+  Student Ambassadors—with the plug-and-play option to add
+  alley kiosks anytime.
+●  Minimum investment in physical kiosks are $7,500 per, plus monthly, plus staff for collection ,banking and managementPage 34 of 115
+  33
+--- packet page 35
+Evening Visitor Comfort & Safety Support Signage
+ Discreet, reassuring 12" × 18" signs mounted on existing lot light poles provide an immediate direct
+ support line.
+  Safety communication in public lots
+  Discreet signage 4 to 8 per lot
+  Page 35 of 115
+  34
+--- packet page 36
+Technology & Enforcement Modernization
+  Omitting physical meters and manual chalking with Pay-by-Cell and LPR enforcement.
+  Pay-by-Cell  Digital Handhelds  ALPR Enforcement  Real-Time Data
+Zero Upfront Kiosk  No more handwritten  Live Occupancy:
+  Dedicated Staff:
+Costs  tickets: Digital tickets  Tracks peak bottlenecks
+  Focused downtown
+  with the ability for  and underused lots
+  enforcement
+Eliminates expensive  violators to pay on the  automatically.
+meter hardware and  spot via cell phone
+  Plate-Based Scans:
+winter maintenance.  Smart Policy: Lets the
+  Mobile License Plate
+  Cloud based  Board adjust hours or
+  Recognition replaces
+No App Required:  handhelds: Expecting  rates using actual usage
+  manual chalking.
+Scan lot QR codes or  6 to 8 units to start - tied  data.
+text-to-park in seconds.  into cloud based system
+  Fair & Consistent:
+  accessible by multiple  Wayfinder Ready:
+  Enforces Main St 1-hour
+SMS Alerts: 15-minute  departments.  Feeds live availability
+  limits and core paid lots
+text reminders let diners  into Riverhead future
+  equally.
+extend remotely.  Parking Navigator.
+  Page 36 of 115
+  35
+--- packet page 37
+Frictionless Pay-by-Cell & Merchant Validation
+  Helping Downtown businesses compete with suburban shopping plazas without eroding Town revenue or curb turnover.
+  Zero-Friction Driver Access  Merchant & BIDMA Promotions  Budget Controls & ROI Data
+  No App Download Required:  Flexible Validation Rules:  Strict Anti-Abuse Caps:
+  Visitors pay or redeem parking in  Shops and restaurants offer "first  Merchants set hard monthly
+  seconds via QR scan or SMS  2 hours free," purchase credits, or  budgets, active hours, and
+  text. Apple Pay - Google Pay  stacked multi-store perks.  single-use plate validations.
+  Hardware-Free Operation: Runs  Longer Visits & Discovery:  Stops Code Leakage: Replaces
+  entirely on the cloud pay-by-plate  Shoppers linger and visit  paper stamps and tokens so
+  platform using existing lot  neighboring stores instead of  subsidies fund real
+  signage.  rushing back to feed a meter.  customers—never employee
+  camping.
+  Eliminates Price Friction:  District-Wide Campaigns:
+  Removes paid-parking hesitation  BIDMA or merchant groups can  Verified Foot-Traffic ROI: Ties
+  at checkout so Main Street  sponsor seasonal dining or event  every validated plate session
+  competes with free plazas.  parking promotions.  directly to in-store visits and
+  point-of-sale activity.
+  Page 37 of 115
+  36
+--- packet page 38
+Why Digital Validation Works for Riverhead
+  Targeted merchant-funded customer parking outperforms blanket "free parking" days on revenue, turnover, and enforcement.
+  100% Revenue-Neutral  Strategic Lot Load-Shifting  Seamless ALPR Integration
+  Protects Town Tariffs: Unlike  Guides Longer Stays: Validation  Real-Time Plate Sync: Open
+  blanket free-parking days, the  rules can steer multi-hour diners  APIs link digital validations
+  Town never waives standard  toward designated lots rather  directly to Riverhead's ALPR and
+  parking fees.  than prime curb stalls.  handheld enforcement system.
+  Merchant-Funded Wallets:  Preserves Main St Turnover:  Instant Officer Verification:
+  Participating businesses or  Keeps front-door 1-hour on-street  Patrol units recognize validated
+  BIDMA cover validated sessions  spaces open for quick errands  vehicles
+  via pre-loaded accounts or  and takeout.  automatically—eliminating
+  monthly billing.  mistaken citations.
+  Deters Commuter Abuse:
+  Zero Capital Expense: Deploys  Targeted plate-level rules prevent  Aligned with RFP 2026-05:
+  rapidly with zero new meters,  all-day commuter camping  Matches the optional merchant
+  kiosks, or hardware maintenance  triggered by free-parking days.  validation module included in the
+  costs.  Town's vendor RFP.
+  Page 38 of 115
+  37
+--- packet page 39
+Entertainment Venue Parking & Reserved Access:
+Historic Downtown
+Riverhead entertainment
+venues draw regional
+visitors—including from
+Nassau County—who value
+guaranteed arrival. This
+framework establishes
+barrier-free accessibility,
+clear wayfinding, and
+ticket-linked reserved
+parking to serve event
+crowds seamlessly.
+  Page 39 of 115
+  38
+--- packet page 40
+Regional Audience & Event Parking Demand:
+ 200  100+  Regional
+  Attendees per full show  Vehicles arriving per event  Nassau & Western Suffolk draw
+  Out-of-area theater and concert guests gladly pay a modest fee for
+  guaranteed, stress-free parking—arriving early to dine on Main Street
+  rather than circling downtown blocks.
+  Page 40 of 115
+  39
+--- packet page 41
+Accessibility, Drop-Off & Safe Walk Flow:
+Handicap Priority  Drop-Off & Walk Gates  Bus Drop-Off Zones  Clear Lot Egress
+Zero-step ADA stalls  Marked guest drop-offs  Designated charter coach  Separated exits prevent
+closest to venue doors.  and well-lit alley paths.  staging off main lanes.  post-show traffic gridlock.
+  Page 41 of 115
+  40
+--- packet page 42
+Clear Signage Reduces Box-Office Phone Calls:
+●  Unified Lot Identifiers: Numbered Lot 1–13 signs
+  match GPS pins and confirmation emails.
+●  Reserved Event Riders: High-contrast panels
+  guide
+  passholders directly to designated rows.
+●  ADA, Drop-Off & Bus Blades: Clear directional
+  arrows eliminate front-door confusion.
+●  24/7 SMS Help Line: Automated text directions
+  answer parking questions before patrons call staff.
+  Page 42 of 115
+  41
+--- packet page 43
+Ticket-Linked Prepaid Reserved Parking:
+STEP 1  STEP 2  STEP 3  STEP 4
+Checkout Add-On  Post-Ticket Redirect  Map & Walk Guide  ALPR Plate Pass
+Add prepaid reserved  Instant confirmation  SMS confirmation  License plate validates
+parking during ticket  link reserves a spot  sends lot entry and  automatically without
+purchase.  after checkout.  walk path.  paper passes.
+  Page 43 of 115
+  42
+--- packet page 44
+Town-Wide Unified Ecosystem: Downtown & Waterfront
+  Expanding the PUP into one cloud-based platform (RFP 2026-05) serving Main Street, town beaches, and marine facilities.
+  One Platform, Town-Wide  Multi-Permit Plate Linkage  Court, DMV & Offline Sync
+Eliminates Siloed Systems:  License Plate as Credential: Links  Justice Court & DMV Sync:
+Combines downtown Pay-by-Cell,  multiple virtual permits to one  Bi-directional exchange with
+beach permits, and ALPR  plate—replacing physical window  Riverhead Justice Court automates
+enforcement under one vendor  stickers and manual checks.  dockets, late notices, and DMV
+contract.  scofflaw locks.
+  All Permit Tiers Supported:
+24/7 Public Customer Portal:  Manages Resident, Commercial,  Low-Signal Beach Reliability:
+Residents buy or renew beach, 4x4,  Employee, Visitor, 4x4 Drive-On  Offline data caching guarantees
+and employee permits online—or pay  Beach, Night Fishing, and Event  uninterrupted ticketing and permit
+and appeal tickets digitally.  permits.  scans at remote shoreline lots.
+Single-Device Code Issuance:  Instant ALPR Verification: Mobile  Future-Ready Architecture: Open
+Rugged handhelds issue both  and fixed plate readers verify  APIs scale seamlessly into EV
+parking tickets and municipal beach  multi-permit eligibility in seconds  charger enforcement, merchant
+or environmental code violations.  across lots and beaches.  validations, and dynamic signage.
+  Page 44 of 115
+  43
+--- packet page 45
+Unified Cloud & ALPR Ecosystem
+  Extending the exact same downtown ALPR and license-plate permit platform to beaches and waterfront landings miles away.
+  Downtown Core & Lots  One Cloud Platform & Plate ID  Beaches & Waterfront Landings
+  One Plate = All Permits: Links  4 Major Beaches: Automates
+Core Paid & Permit Stalls: Enforces  downtown employee/resident permits  resident, 4×4 drive-on, and night
+502 paid core spaces and 127  and coastal beach passes to a single  fishing checks at Iron Pier, Reeves,
+employee/resident permit stalls via  license plate.  Wading River & S. Jamesport.
+mobile ALPR.
+  Real-Time & Offline Sync: Caches  13 Road-End Landings &
+Main St. Turnover: Electronic plate  active permit databases locally for  Launches: Roaming ALPR sweeps
+chalking enforces 1-hour curb limits  uninterrupted scans in low-signal  protect waterfront road ends, East
+without manual foot patrols.  beach zones.  Creek & S. Jamesport boat ramps.
+Real-Time Occupancy: Live cloud  Single-Contract ROI: Runs on the  Shared Patrol Fleet: Same ALPR
+sync tracks downtown bottlenecks  same cloud vendor platform (RFP  vehicle patrols beaches on summer
+and feeds the Parking Navigator.  2026-05) with zero duplicate software  mornings and downtown on busy
+  costs.  evenings.
+  Page 45 of 115
+  44
+--- packet page 46
+SAME SYSTEM • SAME PLATFORM • TOWNWIDE COVERAGE
+  Page 46 of 115
+  45
+--- packet page 47
+Digital Parking Portal: One-Stop Resident & Visitor Hub
+  A single mobile-friendly Town web portal unifying interactive lot maps, policies, permit sales, sessions, and shuttle info.
+  Interactive Lot Map & Policies
+  Color-coded guide to Paid, Free, and Shared lots
+  with clear hours, rates, and 30-min free grace rules.
+  Instant Pay-to-Park Sessions
+  Start or extend a parking session right from any
+  browser or phone—zero app download required.
+  Self-Service Digital Permits
+  Online applications and renewals for Downtown
+  employee, resident, and Beach/Waterfront permits.
+  Future Downtown Shuttle Loop
+  Built-in route maps and live circulator updates
+  ready for Phase 3 seasonal shuttle rollout.
+  Page 47 of 115
+  46
+--- packet page 48
+Beach, Waterfront & Marine Permit Enforcement
+  Protecting resident shoreline access and automating seasonal permit compliance across all 17+ coastal and marine sites.
+  Primary Town Beach Lots  Waterfront & Road-End Access  Marine & Docking Facilities
+4 Major Beach Facilities:  13 Waterfront Access Points: Roaming
+  Boat Launches & Marinas:
+Continuous ALPR and handheld  LPR patrols cover Roanoke Beach,  Dedicated permit verification at East
+coverage at Iron Pier, Reeves,  Hulse Landing, Edwards Ave, Miamogue,  Creek Docking Facility and South
+Wading River, and South Jamesport  Oakleigh Ave, Corwell Ave, Meeting  Jamesport Boat Launch.
+beaches.  House Creek , Washington Ave, Oak
+  Street, Center Street, Point Street, Willow  Vehicle & Trailer Validation:
+4x4 & Night Fishing Control:  St & Wading River Launch.  Associates tow vehicles, boat trailers,
+Instant plate verification enforces  and seasonal launch permits under
+  Designated Road-End Protection:
+specialized 4x4 drive-on beach and  Rapid mobile sweeps enforce
+  one resident account.
+overnight fishing rules.  neighborhood permit-only road ends
+  without permanent staffing.  Shared Seasonal Staffing:
+Peak Summer Throughput:  Maximizes ROI by deploying the
+Eliminates gatehouse sticker  Beach & Code Compliance: Officers  same ALPR fleet downtown in
+bottlenecks while deterring  issue dumping, noise, or beach access  evenings and at beaches on summer
+unauthorized non-resident overflow.  infractions on the same handheld device.  mornings.
+  Page 48 of 115
+  47
+--- packet page 49
+Wayfinding, Signage & Surface Lot Maintenance
+  Eliminating driver confusion and upgrading lot conditions as the precursor to the downtown experience.
+ Unified Wayfinding & Branding  Striping & Lot Reconfiguration  ADA Compliance & Safety
+  Immediate Restriping:  Federal & NYS Standards:
+ Lot Names & Numbers: Assign
+  Aggressively bid and restripe  Audit and upgrade accessible
+ clear identifiers (Lots 1–13) with
+  faded municipal lots to maximize  stalls and van-accessible ratios
+ consistent entry signs and
+  stall visibility and capacity.  to meet strict ADA mandates.
+ changeable policy riders.
+  Layout Optimization:  Safety & Lighting: Address
+ Digital Wayfinder: Launch the
+  Reconfigure inefficient layouts  resident and merchant safety
+ Riverhead Parking Navigator and
+  and remove obsolete islands to  feedback through improved lot
+ dedicated website for real-time
+  capture additional spaces.  lighting, visibility, and upkeep.
+ lot guidance.
+  Maintenance Schedule:  Pedestrian Connections:
+ Text-to-Help Support: Post a
+  Establish clear departmental  Enhance safe, well-marked
+ live SMS help number at every
+  ownership and an ongoing  walkways linking peripheral free
+ lot for immediate visitor
+  striping/signage asset calendar.  lots to Main Street storefronts.
+ questions or issues.
+  Page 49 of 115
+  48
+--- packet page 50
+Policy, Zoning & Governance
+  Aligning Town code, shared-use partnerships, and clear administrative ownership for long-term success.
+  Two-Way Shared Parking  Zoning & PILOP Standards  Accountable Leadership
+Unlock 600+ Private Spaces: Partner  Payment-in-Lieu-of-Parking: Establish  Single Point of Ownership:
+with underutilized private lots for evening  a uniform PILOP fee for developments  Eliminate fragmented oversight by
+and weekend public overflow.  lacking stalls.  designating clear municipal parking
+  leadership.
+Reverse Shared Agreements: Offer  Residential & TOD Alignment:
+structured off-peak municipal lot access  Manage parking-to-unit ratios for new  Interagency Coordination: Align
+for anchor venues like Suffolk Theater.  apartments so residential demand  Town departments, BIDMA, the
+  protects retail spaces.  Chamber, and Riverhead NOW
+Taxpayer-Friendly Growth: Add  around unified rules.
+immediate downtown capacity at a  Dedicated Capital Reserve: Ring-fence
+fraction of new construction cost.  PILOP funds exclusively for downtown  Parking District Evolution: Evaluate
+  parking capacity and mobility upgrades.  long-term district tax fairness,
+  employee permits, and multi-deck
+  Hotel & New Construction Resolutions: Establish  governance.
+  formal shared-parking, valet lease, and PILOP
+  agreements—including Lot 1's tentative 94 -space
+  valet allocation (2028–2030) for the 94-room Town
+  Square Hotel until the First Street garage opens.
+  Page 50 of 115
+  49
+--- packet page 51
+Financial Model & Revenue Reinvestment
+  Self-sustaining funding that avoids heavy capital debt and reinvests every net dollar back into Downtown Riverhead.
+  Low-Capital Operations  Reinvestment  Taxpayer & District Relief
+  Ring-Fenced Parking Fund:  Protects General Fund:
+  Zero Meter Hardware Cost:
+  Net parking and PILOP revenues  Shifts core parking
+  100% Pay-by-Cell eliminates
+  stay dedicated to downtown  maintenance from general
+  $300K+ in upfront kiosk
+  mobility and maintenance.  taxpayers to peak-hour
+  installation and maintenance.
+  convenience users.
+  Visible Streetscape Upgrades:
+  Targeted Peak Pricing:
+  Funds lot restriping, brighter LED  Parking District Relief:
+  Revenue generated strictly
+  safety lighting, unified signs, and  Builds a dedicated reserve to
+  from core Lots 1, 2 & 4 during  crosswalks.  ease long-term tax pressure
+  peak Thu–Sun hours.
+  on Parking District properties.
+  Permit Software & Transit
+  Predictable Enforcement
+  Support: Nominal $25/yr  Scalable Capital Reserve:
+  ROI: LPR patrols and  employee and resident permit  Accumulates matching funds
+  citations offset staffing costs  fees offset digital permitting  for future shared-lot leases or
+  while restoring curb turnover.  software and fund future
+  structured parking grants.
+  downtown loop transit.
+  Page 51 of 115
+  50
+--- packet page 52
+KPIs
+ Key Performance Indicators - Measurable benchmarks to track system performance and immediate resolutions to launch the
+ Parking Utilization Plan.
+  Target Utilization KPIs  Community & Fiscal Metrics
+  Balanced 80–85% Peak Occupancy:
+  Friction-Free Access & Support: Measure
+  Maintain open prime stalls on Main
+  Pay-by-Cell usage across Lots 1, 2 & 4 and verify fast
+  Street and Lots 1, 2 & 4 while raising
+  resolution of 24/7 help-text inquiries.
+  peripheral lot use.
+  Self-Sustaining Fund Balance: Cover 100% of LPR
+  Faster Curb Turnover: Reduce average
+  and Pay-by-Cell operating costs while funding lot
+  Main Street stay to under 60 minutes
+  upgrades.
+  through consistent LPR compliance.
+  Quarterly Board Scorecards: Deliver transparent
+  Shared Supply Expansion: If possible ,  occupancy, citation, and reinvestment reports every 90
+  bring 150–300+ private spaces online via  days.
+  two-way agreements within 12 months.
+  Page 52 of 115
+  51
+--- packet page 53
+Phased Implementation Roadmap
+  Sequenced rollout delivering visible quick wins before peak summer demand and scaling with downtown growth.
+  Phase 1: Immediate (Days 1–90)
+  Parking ambassadors: Identify
+Board Adoption & Leadership: Adopt  Signage - Plan , order and install
+  possible ambassadors and the
+the Parking Utilization Plan and  consistent entry signs with riders. Rider
+  department they will report to. Train
+designate single-point administrative  can be installed pre-policy launch.
+  ambassadors and establish
+oversight.  Likely outside vendor
+  expectations and accountability.
+Release RFP- So that vendors may be  Install equipment/QR signage:
+chosen to fulfill plan  Install ALPR camera equipment on  Revenue planning - Identify
+  police vehicles and software on
+  future revenue accounts,
+Execute agreements: Execute  managed Town computers
+agreements with vendors needed to
+  oversight , management and
+fulfill plan.  Training: Identify staff needing training  training of managing said
+  ,setup training schedules on paid
+  revenue, software, reports and
+Lot Restriping & ADA Audit: Bid  parking, ALPR enforcement and
+immediate restriping of lots 1, 2 & 4,  permitting  accountability.
+assign Lot 1–13 identifiers, and
+upgrade accessible stalls.
+  Page 53 of 115
+  52
+--- packet page 54
+Phased Implementation Roadmap
+  Sequenced rollout delivering visible quick wins before peak summer demand and scaling with downtown growth.
+  Phase 2: Peak Launch (APRIL 1, 2027) + 6 months  Phase 3: Long-Term (Months 7–12+)
+ Train and work in effective ALPR usage determine
+  PILOP & Hotel Parking Resolutions:
+ number of cars that are needed to keep system running
+  Incorporate Payment-in-Lieu-of-Parking (PILOP) rules and
+ efficiently.
+  targeted solutions for Town Board resolutions on hotel
+  parking and new construction.
+ Ease-In Paid Parking Pilot: Activate Pay-by-Cell in Lots 1,
+ 2 & 4 (Thu–Sun, 12 PM–9 PM; first 30 mins free).
+  "At-Will" Digital Adaptability: Leverage the cloud-based
+  platform to adjust rates, zones, and enforcement rules on
+ Wayfinder & Text-to-Help: Launch the Riverhead Parking
+  demand as downtown grows.
+ Navigator web guide, unified signs, and live SMS support.
+  Shared-Lot Leases & Transit:
+ Shared Lot adoption : Identify and execute first private  Execute formal agreements for additional private or non
+ shared-lot agreements and encourage usage of downtown  municipal owned lots and evaluate a seasonal downtown
+ employees to these peripheral free lots.  loop shuttle.
+  Page 54 of 115
+  53
+--- packet page 55
+END
+Parking and Mobility Consultants Inc.  Page 55 of 115
+  54

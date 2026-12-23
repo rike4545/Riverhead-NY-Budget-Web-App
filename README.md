@@ -33,7 +33,7 @@ number and see where it came from.
 | See who funds Town campaigns | [Campaign finance](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/campaign-finance/) |
 | Read the original documents | [Source library](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/sources/) |
 
-The site menu holds 100 pages in nine topics: **Taxes**, **2027 budget**,
+The site menu holds 101 pages in nine topics: **Taxes**, **2027 budget**,
 **Finances**, **Spending**, **Pay and staff**, **Town Board**, **Land and
 projects**, **Elections** and **Help**. Each topic has its own colour, in the
 menu, behind its pages' titles and in both apps. The menu's search finds a page
@@ -133,6 +133,7 @@ one on phones, and first under **Pay and staff** on desktop):
 - **Supervisor's Promises** (`/supervisor-promises`): commitments checked against the record.
 - **State of the Town Addresses** (`/state-of-the-town`): what each Supervisor said in their inaugural and yearly addresses, and what the law requires.
 - **Open Meetings Law** (`/open-meetings`): what the law requires, and what the Town's records show.
+- **Paid Parking Downtown** (`/downtown-parking`): the draft plan the Town Board reviewed on December 17, 2026 to charge for three downtown lots. A map tool prices a visit by the draft's own rules; the page then sets out the benefits and drawbacks, shows that the draft's occupancy figures match a one-day count from July 2018, compares what it could raise with the parking district's money, and gives this site's suggested steps, labelled as its own view. The draft's text and the passages the page relies on are kept in `etl/data/downtown-parking/`, and `scripts/verify-downtown-parking.mjs` checks the page against them.
 - **A 90-day Communications Plan** (`/communications-plan`): this site's own proposal for keeping residents informed, beside what the Town does now: its newsletter, news page, email alerts and the budget lines for public information, 2019 to 2027. What the Town's pages showed on December 22, 2026 is kept in `etl/data/communications-plan/`, and `scripts/verify-communications-plan.mjs` checks the page against it.
 
 ## Research
@@ -187,7 +188,7 @@ the numbers are labeled and sourced (`/evidence`).
 
 ## Search
 
-The search covers about 17,400 records: the site's own 99 pages, 848 budget
+The search covers about 17,400 records: the site's own 100 pages, 848 budget
 lines, 1,228 employee pay records, 347 authorized salaries, about 2,180 Town
 Board votes, 19 funds and about 12,650 pages from 133 financial documents.
 The counts grow as the pipeline adds records.

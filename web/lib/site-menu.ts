@@ -84,7 +84,7 @@ export const GROUPS: Topic[] = [
   ] },
   { label: 'Land and projects', key: 'land', hint: 'Downtown, Calverton, housing, farmland', sections: [
     { title: 'Downtown', links: [
-      ['Town Square project', `${base}/town-square/`], ['Train station project', `${base}/train-station/`], ['Downtown Pattern Book', `${base}/pattern-book/`], ['Downtown Arts District', `${base}/arts-district/`],
+      ['Town Square project', `${base}/town-square/`], ['Paid parking downtown', `${base}/downtown-parking/`], ['Train station project', `${base}/train-station/`], ['Downtown Pattern Book', `${base}/pattern-book/`], ['Downtown Arts District', `${base}/arts-district/`],
     ] },
     { title: 'Other Town sites', links: [
       ['EPCAL at Calverton', `${base}/epcal/`], ['New Justice Court at 200 Howell', `${base}/justice-court/`], ['The former armory and the YMCA', `${base}/armory/`],

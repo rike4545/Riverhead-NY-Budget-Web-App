@@ -1,0 +1,208 @@
+Records behind the /downtown-parking/ page. Each part names where it came from. "..." marks words left out.
+
+SEPTEMBER 10, 2026 WORK SESSION: DRAFT PROJECTIONS (packet pages 13, 25 to 28; "talking points only")
+https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=12358,plainText=false)
+2020 strategic parking plan (Sam Schwartz)
+  Key Takeaways & Core Findings
+  1. Sufficient Total Supply, Uneven Spatial Distribution
+  ●  Utilization Patterns: Overall peak system-wide occupancy reached 58% at 10:00 AM. However, demand
+  is highly uneven:
+  ○ Central Parking District lots along Main Street and Roanoke Avenue regularly exceed their 85%
+  functional capacity.
+  ○ Peripheral public lots and private lots remain significantly underutilized (hundreds of spaces were
+  vacant during peak hours).
+  2. Enforcement & Behavioral Misalignment
+  ●  Lack of Dedicated Enforcement: Parking enforcement is handled by general police foot-patrol officers
+  with wide-ranging duties. Out of over 750 annual citations, 68% are for expired
+  registrations/inspections, while less than 2% are for exceeding 2-hour limits.
+  ●  Employee Parking Abuse: Due to low risk of overtime fines, employees frequently occupy prime
+  downtown, short-term on-street spaces for entire shifts rather than parking in designated peripheral lots.
+  Page 13 of 229
+Paid parking - Draft projections  (talking points only)
+  Revenue Projections for Project 2027 P.U.P. (Parking Utilization Plan)
+  For conventional visitor parking
+  Page 25 of 229
+Paid parking - Draft projections
+  Potential paid inventory baseline of 608 total spaces across Lots 1, 2, and 4
+  Baseline Parameters:
+  ● Total Paid Supply: 608 spaces (Lots 1, 2 & 4)
+  ● Season Duration: May 1 – October 31 (184 days / 26 weeks)
+  ● Paid Hours: 11:00 AM – 9:00 PM (10 hours/day)
+  ● Rate: $1.25 / hour or $1.50 / hour
+  ● Total Available Paid Hours: 608 spaces × 10 hrs/day × 184 days = 1,118,720
+  potential space-hours
+  Page 26 of 229
+Paid parking - Draft projections
+  Seasonal Gross Revenue Scenarios at $1.25 an hour:
+  PARKING WOULD BE FREE NOVEMBER 1 through April 30th
+  ● Conservative Model (30% Average Seasonal Utilization)
+  1,118,720 space hours x 0.30 x $1.25 = $419,520
+  ● Moderate Model (45% Average Seasonal Utilization)
+  1,118,720 spacehours x 0.30 x $1.25 = $629,280
+  ● Optimistic Model (60% Average Seasonal Utilization):
+  1,118,720 space hours x 0.60 x $1.25 = $839,040
+  Page 27 of 229
+Paid parking - Draft projections
+  Seasonal Gross Revenue Scenarios at $1.50 an hour:
+  PARKING WOULD BE FREE November 1 through April 30th
+  ● Conservative Model (30% Average Seasonal Utilization)
+  1,118,720 space hours x 0.30 x $1.50 = $503.424
+  ● Moderate Model (45% Average Seasonal Utilization)
+  1,118,720 spacehours x 0.30 x $1.50 = $755,136
+  ● Optimistic Model (60% Average Seasonal Utilization):
+  1,118,720 space hours x 0.60 x $1.50 = $1,006,848
+  Notes:
+  ●  Could change rates and policies on a dime, change software, change riders
+  ●  Could do a park all night after 6pm at $5
+  Page 28 of 229
+
+RESOLUTION 2024-353, APRIL 16, 2024: THE CONSULTANT'S AGREEMENT (packet page 85, a scan, read with text recognition and checked by eye)
+https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=3972,plainText=false)
+"3. PAYMENT. For these services, Town will pay Consultant an hourly rate of $140 per hour subject to a maximum flat fee for each Component. Component 1 = maximum fee of $7,000; Component 2 = maximum fee of $11,200; and Component 3 = maximum fee of $14,000."
+
+RESOLUTION 2026-525, MAY 20, 2026: THE EXTENSION (packet pages 339, 343 and 344)
+https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=11919,plainText=false)
+WHEREAS, the Town Board entered into a contract with Parking Mobility Consultants,
+Inc. on April 22, 2024 for the purpose of consulting with the Town regarding the creation of a
+parking system for downtown Riverhead; and
+  WHEREAS, the aforementioned contract required that the consultant complete 3
+components each with attendant deliverables; and
+  WHEREAS, the first component was completed and all but the final deliverable of the
+second component was completed, however during the course of completing task two, it
+became evident the need to discuss the enforcement of the current code was necessary and
+that the deliverables included in the third component, which related to the construction of the
+parking garage, could not be completed due to the fact that the Town had not yet received the
+contract for the RAISE grant which delayed that project; and
+  WHEREAS, the Town Board wishes to extend the contract and modify the terms to
+address the information gathered and to implement enforcement and ultimately a paid parking
+system for the downtown area.
+...
+3. Consultant shall deliver a Comprehensive Paid Parking Program Strategy including
+  Downtown & Surface Lot Optimization through designing a managed program that
+  maximizes turnover for local businesses while maintaining accessibility for residents
+  and Revenue Modeling with projections for a fully managed paid parking system based
+  on equipment selection and enforcement rigor.
+...
+The services herein shall be completed and/or otherwise delivered not later
+  than December 31, 2026.
+...
+7. Additional compensation payable to the Consultant hereunder shall not exceed
+  $28,000.00, representing 200 hours of work paid at a rate of $140/hour. Additional
+  sums shall not be authorized and paid to Consultant without express consent of the
+  Riverhead Town Board duly authorized by a duly adopted Town Board Resolution.
+  Further, the Town shall be entitled to a credit against billed time totaling twenty-eight
+  (28) hours of work, including eight (8) hours billed in January 2026 in excess of sums
+  initially authorized and twenty (20) hours, representing time previously allocated for
+  “Component 3” in the underlying agreement and instead utilized for “Component 2” in
+  the underlying agreement.
+...
+Fiscal Impact Statement (page 341): D.  Will the Proposed Legislation have a Fiscal Impact: No
+
+RESOLUTION 2025-202, FEBRUARY 19, 2025: THE HONKMOBILE AGREEMENT (work session packet of February 13, 2025, pages 160, 165 and 175, scans read with text recognition and checked by eye)
+https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=8600,plainText=false)
+to facilitate paid parking at certain parking areas owned by the Town, on a temporary basis for the purpose of gathering data as to the benefit and efficacy of a paid-managed parking system.
+...
+6.1 Term and Termination. This Agreement is entered into for a three (3) month trial period
+...
+Parking Transaction Fee - All Txns: Base Price x 5.00%* (*$0.35 minimum per transaction)
+Card processing: 2.90% + $0.30
+
+LETTER FROM THE BUSINESS IMPROVEMENT DISTRICT AND THE CHAMBER OF COMMERCE, SEPTEMBER 4, 2026 (September 15, 2026 packet, pages 273 and 274, a scan, read with text recognition)
+https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=12366,plainText=false)
+Most recently, two-hour parking restrictions are being enforced in municipal riverfront lots from 8:00 a.m. until 11:00 p.m.
+...
+Where are people expected to park?
+...
+2. Clearly designated parking for downtown residents and employees who require parking for periods longer than two hours.
+...
+Enforcement should support turnover and access to businesses without creating unnecessary hardship for residents and employees who presently have limited alternatives.
+...
+The business community should not learn about significant parking restrictions after signs have been installed or enforcement has begun.
+...
+Gary Hygom, President, Riverhead Business Improvement District; Connie Lassandro, President, Riverhead Chamber of Commerce
+
+STRATEGIC PARKING PLAN, SAM SCHWARTZ CONSULTING, JANUARY 2020
+https://www.townofriverheadny.gov/DocumentCenter/View/496/2020-Strategic-Parking-Plan-PDF
+Page 12: Parking demand was analyzed through a system-wide utilization survey completed on Wednesday, July 17, 2018 between the hours of 9:00 am and 6:00 pm to determine the peak period of demand within the Study Area.
+Figure 5, hourly surveyed parking demand: 9am 45%, 10am 58%, 11am 48%, 12pm 50%, 4pm 36%, 5pm 30%, 6pm 27%. (The chart has no figures between 12pm and 4pm.)
+Page 12: As a whole, the greatest system wide demand recorded was 58% at 10:00am.
+Page 12: The effective and efficient turnover of convenient parking spaces is most successful when the facility reaches an 85% occupancy rate, meaning that 10% to 15% of spaces are not occupied at any given time and are available for incoming parkers.
+Page 14, Figure 7 (a map, read by eye and by the colour of each lot): at 10am, Lots K, L and I are 86 - 100% +, and Lot V is 0 - 50%. Lot L is north of East Main Street between Roanoke and East Avenues; Lot K is north of West Main Street between Griffing and Roanoke Avenues; Lot V is south of East Main Street, east of Peconic Avenue.
+Page 15: The peak demand for Parking District facilities occurred at 10:00 am and was 68%, which quickly tapered off until 12pm, reaching its lowest point at 6pm (32%).
+Page 16: The fine rate for these violations is $50, with the exception parking in a handicapped space which is $280. The $50 fine increases to $100 after 60 days, and $200 after 90 days.
+Page 16: Parking over the 2-hour maximum and additional parking regulations making up less than 2%.
+Page 19: Parking meters were removed due to lack of demand and enforcement. Stakeholders are open to reinstalling meters if the demand is high and enforcement is effective.
+Page 19: Parking demand is extremely high in the summer months (April through October) and very low in winter months (November through March)
+Page 21: 3. During the peak demand period of publicly available spaces, over 600 private spaces were empty. Three of the 12 parking facilities owned by the Parking District exceeded their functional capacity (Lots I, K, and L) while the overall demand of these public facilities was 72%. During this same time period, the utilization of private lots was 33%, with over 623 vacant spaces.
+Page 22: 7. Approximately 287 dwelling units are primed to be constructed in the next five years
+Page 26: It is recommended that the pilot program take place for a minimum of six (6) months
+Page 26: Conduct a parking utilization survey during the peak demand period prior to and during the pilot program Distribute a survey to merchants within the Parking District after the pilot has been completed
+Page 28: Lots V and L both displayed low parking demand (below 40%) during the 6pm hour
+Page 28: Lots C, B, D, and E each displayed a low demand rate throughout the day and are therefore recommended to be designated as locations for an employee parking permit program
+Page 31: it is recommended that Riverhead extend the hours of enforcement to 8:30pm in key areas: Lots I, K, L and Main Street between Griffing Avenue and Union Avenue
+Page 31: the extended enforcement may only be needed during the peak season (May through September).
+Page 33: Bi-annual utilization counts of private and public lots (both on and off-street) should be performed each season (summer and winter).
+Page 40, the implementation matrix lists 15 steps, 1A to 4D. None is to charge for parking. 2A "Hire enforcement staff to exclusively monitor and manage parking demand in the downtown area" and 3B "Monitor systemwide demand on a bi-annual basis" are both set for 0-18 months.
+
+PARKING GENERATION AND ANALYSIS, SAM SCHWARTZ CONSULTING TO THE TOWN, OCTOBER 13, 2022
+https://www.townofriverheadny.gov/DocumentCenter/View/1337/Final-Parking-Plan-Update-PDF
+The existing parking supply in Riverhead was also obtained through data previously collected for the 2020 Strategic Plan and includes both on-street and off-street parking for a total of 2,881 spaces. The maximum parking loss due to planned development was calculated and subtracted from the current parking supply, shown in, Figure 1. It is assumed that the development would encroach Lots C, H, L, and U, shown in Figure 2, resulting in the loss of 728 parking spaces.
+...
+The 2020 Strategic Parking Plan Addendum was also referenced to establish the current parking demand (1,671 parking spaces).
+...
+Existing Parking Spaces 2,881; Parking to be Removed 728; Total Parking Spaces 2,153. Existing Demand 1,671; New Demand 1,129; New Parking Demand 2,800.
+...
+Therefore, the existing demand (2,800) less the existing total spaces (2,153) leaves a total new parking demand of 647 spaces.
+
+NEW YORK TOWN LAW, SECTION 198(5), PUBLIC PARKING DISTRICTS
+https://newyork.public.law/laws/n.y._town_law_section_198
+The town board may fix reasonable charges for the use of such public parking places, and for the purpose of collecting such charges may acquire, install and maintain parking meters.
+
+NEW YORK LABOR LAW, SECTION 651(5), THE MINIMUM WAGE ACT'S MEANING OF "EMPLOYEE"
+https://newyork.public.law/laws/n.y._labor_law_section_651
+... shall not include any individual who is employed or permitted to work: ... (m) by a federal, state or municipal government or political subdivision thereof
+
+NEW YORK STATE MINIMUM WAGE FOR 2027
+https://www.governor.ny.gov/new-york-state-minimum-wage-2027
+On January 1, 2027, New York’s minimum wage will stay the same: $17.00 per hour in New York City, Long Island, and Westchester County
+
+VILLAGE OF GREENPORT, PAID PARKING QUESTIONS (read December 23, 2026)
+https://villageofgreenport.gov/paid-parking-faq/
+Paid parking is in effect daily from 9:00 AM to 9:00 PM, beginning Memorial Day Weekend through Columbus Day.
+Parking is $3.50 per hour.
+Users can pay directly through the app using their smartphone, by texting the code listed on the signs, or by calling the toll-free number listed on the signs.
+ParkMobile retains 15% of collected parking revenue for operating the system and processing payments.
+10% of the Village’s parking revenue share is specifically dedicated to road and sidewalk repairs and improvements.
+
+VILLAGE OF PORT JEFFERSON, PARKING (read December 23, 2026)
+https://portjeff.com/parking
+Port Jefferson residents with a valid virtual permit park free in Village lots.
+Pay stations accept payment in coins or credit cards
+On-street parking is free
+
+WHAT THE NEWS REPORTED (short quotations the page relies on)
+
+RiverheadLOCAL, December 22, 2026: https://riverheadlocal.com/2026/12/22/consultant-lays-our-plan-for-paid-parking-in-three-downtown-riverhead-lots/
+  They reviewed the plan "but they did not adopt the plan or set a public hearing."
+  Of the number of downtown workers' cars, the consultant estimated "about 300."
+  Business owners are "vehemently opposed" to hotel parking behind the theater (Gary Hygom, Suffolk Theater and the business district's association).
+  Space "markedly improved" when the Board made enforcement a priority, then "slid right back to where it was."
+  Dawn Thomas suggested "a small area of paid parking just to see how that goes."
+  Kevin Wood: "We don't have actual numbers."
+  Supervisor Halpin said his first priority was handheld ticketing devices.
+RiverheadLOCAL, September 8, 2026: https://riverheadlocal.com/2026/09/08/riverhead-eyes-townwide-parking-overhaul-as-downtown-construction-tightens-spaces/
+  Two-hour limits in Lots 5 and 6 appear "to have opened up spaces for restaurant customers" (Denise Merrifield).
+  Ken Rothwell said any agreement should keep the data in a closed, Town-controlled system, not shared with outside vendors.
+RiverheadLOCAL, July 7, 2026: https://riverheadlocal.com/2026/07/07/riverhead-to-step-up-parking-enforcement-with-handheld-ticketing-devices/
+  Six handheld devices: "The startup cost will be $24,259"; "$3,000 per year in years two and three."
+RiverheadLOCAL, October 8, 2024: https://riverheadlocal.com/2024/10/08/paid-parking-is-coming-soon-to-downtown-riverhead-with-trial-run-to-begin-later-this-month/
+  A 30-day trial in the lot between Roanoke and Griffing avenues: "$1 per hour and $5 for one day, with a 35 cent 'convenience to parker fee.'"
+RiverheadLOCAL, October 22, 2024: https://riverheadlocal.com/2024/10/22/paid-parking-pilot-program-postponed-town-board-meeting-wrap-up-oct-16/
+  The trial was postponed so the Parking District Advisory Committee could weigh in.
+The Suffolk Times, June 2026: https://suffolktimes.timesreview.com/2026/06/greenport-paid-parking-sparks-resident-pushback-over-permit-relief/
+  Greenport's first full fiscal year of paid parking brought in about $104,000.
+The Suffolk Times, July 2026: https://suffolktimes.timesreview.com/2026/07/greenport-delays-resident-parking-passes-as-paid-parking-enforcement-moves-ahead/
+  Greenport budgeted $165,000 for this fiscal year; resident passes were put off to next year; one seasonal parking officer was approved on June 29, a month after the season began.
+News 12 Long Island, July 1, 2026: https://longisland.news12.com/2026/07/01/cost-of-port-jefferson-parking-hurting-business-shop-restaurant-owners/1kYto9dSHg5RjclqND7KLl
+  "It costs $2 an hour to park in metered lots in Port Jefferson on weekdays and $3 an hour on weekends." It "used to cost $1 an hour." One owner estimated a loss of at least 20% of business.
+

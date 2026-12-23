@@ -175,6 +175,46 @@ main code{overflow-wrap:anywhere}
 .rbl-station-map .is-filled{background:var(--rbl-series-blue);color:var(--rbl-on-series)}
 @container (min-width:480px){.rbl-station-map span{font-size:14px}.rbl-station-map .is-lot{font-size:16px}}
 @container (max-width:479px){.rbl-station-map .is-wide{display:none}}
+/* The paid parking page: a sketch of downtown whose lots are radio buttons, beside the other choices and the answer (components/ParkingVisit.tsx). Each kind of lot has its own line, so nothing rests on colour. */
+.rbl-park{display:grid;gap:20px 28px}@media(min-width:1000px){.rbl-park{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:start}}
+.rbl-park fieldset{min-width:0;margin:0;padding:0;border:0}
+.rbl-park legend{margin:0 0 8px;padding:0;color:var(--rbl-text-strong);font-size:16px;font-weight:700}
+.rbl-park-map{position:relative;aspect-ratio:1330/850}
+.rbl-park-map svg{position:absolute;inset:0;width:100%;height:100%}
+.rbl-park-map polygon.is-paid{fill:var(--rbl-series-blue);fill-opacity:.28;stroke:var(--rbl-series-blue);stroke-width:3}
+.rbl-park-map polygon.is-free{fill:var(--rbl-surface);stroke:var(--rbl-series-teal);stroke-width:4}
+.rbl-park-map polygon.is-shared{fill:var(--rbl-surface);stroke:var(--rbl-text-muted);stroke-width:3;stroke-dasharray:9 7}
+.rbl-park-map>span{position:absolute;transform:translate(-50%,-50%) rotate(var(--turn,0deg));color:var(--rbl-text-body);font-size:12px;line-height:1.1;white-space:nowrap}
+.rbl-lot{position:relative;display:inline-grid;place-items:center;flex:none;width:28px;height:28px;border:2px solid var(--rbl-series-teal);border-radius:50%;background:var(--rbl-surface);color:var(--rbl-text-strong);font-size:14px;font-weight:700;line-height:1}
+.rbl-lot.is-paid{border-color:var(--rbl-series-blue);background:var(--rbl-series-blue);color:var(--rbl-on-series)}
+.rbl-lot.is-shared{border:2px dashed var(--rbl-text-muted)}
+.rbl-lot.is-curb{width:auto;padding:0 9px;border-radius:14px}
+.rbl-park-map .rbl-lot{position:absolute;transform:translate(-50%,-50%);cursor:pointer}
+.rbl-park-map .rbl-lot.is-on{outline:3px solid var(--rbl-title);outline-offset:2px}
+.rbl-lot input,.rbl-pick input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.rbl-park-map .rbl-lot:has(:focus-visible),.rbl-pick:has(:focus-visible){outline:3px solid var(--rbl-focus);outline-offset:4px}
+@container (min-width:560px){.rbl-park-map>span{font-size:13.5px}.rbl-park-map .rbl-lot{width:36px;height:36px;font-size:17px}.rbl-park-map .rbl-lot.is-curb{width:auto;border-radius:18px;padding:0 12px}}
+@container (max-width:559px){.rbl-park-map .is-wide{display:none}}
+.rbl-park-key{display:grid;gap:8px;margin:12px 0 0;padding:0;list-style:none;color:var(--rbl-text-body);font-size:15px;line-height:1.45}
+.rbl-park-key li{display:flex;gap:10px;align-items:flex-start}
+.rbl-park-key .rbl-lot{width:26px;height:26px;font-size:13px}
+.rbl-park-ask{display:grid;gap:16px}
+.rbl-picks{display:flex;flex-wrap:wrap;gap:8px}
+.rbl-pick{position:relative;display:inline-flex;align-items:center;min-height:40px;padding:6px 14px;border:1px solid var(--rbl-border-strong);border-radius:10px;background:var(--rbl-surface);color:var(--rbl-text-strong);font-size:15px;font-weight:600;line-height:1.25}
+.rbl-pick:hover{border-color:var(--rbl-accent);background:var(--rbl-info-bg)}
+.rbl-pick.is-on{border-color:var(--rbl-primary);background:var(--rbl-primary);color:var(--rbl-on-fill)}
+.rbl-park-permit{display:flex;gap:10px;align-items:center;min-height:32px;color:var(--rbl-text-body);font-size:15px}
+.rbl-park-permit input{flex:none;width:22px;height:22px;margin:0}
+.rbl-park-answer{padding:16px 18px;border:1px solid var(--tp-line);border-radius:14px;background:var(--tp-band);color:var(--rbl-info-text)}
+.rbl-park-answer span{display:block;font-size:15px}
+.rbl-park-answer strong{display:block;margin:2px 0 6px;color:var(--rbl-title);font-size:clamp(26px,6vw,32px);line-height:1.15}
+.rbl-park-answer p{margin:0;font-size:16px;line-height:1.5}
+@media(forced-colors:active){.rbl-pick.is-on,.rbl-park-map .rbl-lot.is-on{outline:3px solid Highlight}}
+/* Its two lists, the case for and the case against, and its numbered steps. */
+.rbl-sides{display:grid;gap:16px 28px}@media(min-width:860px){.rbl-sides{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.rbl-steps{display:grid;gap:16px;margin:0;padding:0;list-style:none;counter-reset:step}
+.rbl-steps>li{display:grid;grid-template-columns:36px minmax(0,1fr);gap:4px 14px;counter-increment:step}
+.rbl-steps>li::before{content:counter(step);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--tp-band);border:1px solid var(--tp-line);color:var(--tp-ink);font-size:17px;font-weight:700}
 .rbl-lots{display:grid;gap:14px 28px}@media(min-width:1000px){.rbl-lots{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:start}}
 .rbl-dated{display:grid;gap:12px;margin:0;padding:0;list-style:none}
 .rbl-dated>li{display:grid;grid-template-columns:9.5rem minmax(0,1fr);gap:2px 16px}
