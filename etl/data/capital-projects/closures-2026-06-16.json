@@ -1,0 +1,86 @@
+{
+ "note": "The WHEREAS clauses of the resolutions that closed 15 Capital Projects Fund projects on June 16, 2026, from the agenda packet, extracted with PyMuPDF. Downloaded December 23, 2026.",
+ "source": {
+  "url": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=12025,plainText=false)",
+  "meeting": "2026-06-16",
+  "packetSha256": "cd20a6ec92363a0ef5e6c0687e68f58d360530766e68c6eb9b1dd91c5ecdd2ae"
+ },
+ "resolutions": {
+  "2026-566": {
+   "page": 134,
+   "title": "CAPITAL PROJECT #12101 - TOWN SQUARE PROPERTIES CLOSURE",
+   "whereas": "WHEREAS, Town Board Resolution 2020-399, adopted on August 4, 2020, authorized the purchase of property located at 117 East Main Street, Riverhead, NY (SCTM #0600-129- 1.00-012.000); 121 East Main Street, Riverhead, NY (SCTM #0600-129-1.00-013.000) and 127 East Main Street, Riverhead, NY (SCTM #0600-129-1.00-014.000) for the purpose of creating a public gathering space with pedestrian connectivity and open vistas from Main Street to the Peconic River; and WHEREAS, Town Board Resolution 2020-400, adopted on August 4, 2020, authorized the issuance of $5,500,000.00 bonds to pay the cost of the acquisition of parcels of land and demolition of existing structures at the locations listed above with an additional $497,855.57 of funding borrowed from the General Fund to cover engineering costs associated with this capital project; and WHEREAS, Town Board Resolution 2021-185, adopted on March 16, 2021, authorized the use of $800,000 of CFA Round 9 Empire State Development Funds for Capital Project #12101; and WHEREAS, Town Board Resolution 2023-693, adopted on October 3,2023, authorized $8,500 of funding borrowed from the General Fund to cover professional fees for an associated Grant Disbursement Agreement; and WHEREAS, Town Board Resolution 2024-243, adopted on March 19, 2024, authorized the sale of 201 Howell Avenue, Riverhead, NY (SCTM #0600-127-4.00-034- 000) for $525,000.00; and WHEREAS, Town Board Resolution 2025-705, adopted on August 19, 2025, authorized the proceeds from the sale of 201 Howell Avenue to be used to repay the outstanding borrowings of $497,855.57 from the General Fund associated with the Town Square Properties Capital Project #12101; and WHEREAS, all improvements have been completed and the unspent funds of $2,144.43 remaining from this project can now be returned to the General Fund and the project can be closed."
+  },
+  "2026-567": {
+   "page": 137,
+   "title": "CAPITAL PROJECT #32218 - ARPA SECURITY CAMERA INSTALLATIONS CLOSURE",
+   "whereas": "WHEREAS, Town Board Resolution 2022-621, adopted on August 16, 2022, established Capital Project #32218 to provide $200,000 for the installation and operation of a multi-phase security camera system initiative in the downtown area of Riverhead in 2020; and WHEREAS, on September 17, 2024, the Town Board adopted Resolution #2024-792 to authorize excess funds remaining in the Project of $52,265.25 to be transferred back to the General Fund’s ARPA reserve; and WHEREAS, all remaining funds have been completely spent, and the Police Department has determined Capital Project #32218 to be complete and can therefore be closed."
+  },
+  "2026-568": {
+   "page": 139,
+   "title": "CAPITAL PROJECT #44037 - DOWNTOWN REVITALIZATION ROUND 18 CLOSURE",
+   "whereas": "WHEREAS, Town Board Resolution #2020-324, adopted on July 7, 2020, accepted Downtown Revitalization Round 18 Grant of $68,000 and established Capital Project #44037 for enhancement to electrical facilities in Grangebel Park, Riverhead, NY; and WHEREAS, under Town Board Resolution 2024-383, adopted on May 7, 2024, BIDMA provided a matching grant up to $14,000 in addition to Downtown Revitalization Round 18 funding; and WHEREAS, the project was completed at a cost of $79,750 leaving $2,250 of unspent funds. Due to reduced spending on the project, the total BIDMA grant received was $11,750; and WHEREAS, the Community Development Department has determined Downtown Revitalization Round 18 Capital Project #44037 to be complete and can now be closed."
+  },
+  "2026-569": {
+   "page": 142,
+   "title": "CAPITAL PROJECT #52311 - EPCAL EMERGENCY ACCESS ROAD PROJECT",
+   "whereas": "WHEREAS, the Engineering Department has determined that Capital Project #52311 EPCAL Emergency Access Road, authorized on April 18, 2023, under Town Board Resolution #2023-284, has been completed and can now be closed; and WHEREAS, anticipated post-construction remediation and cleanup costs of $25,000 were funded by the Community Benefit Funds Nextera Easement category, as adopted under Town Board Resolution #2024-311 on April 2, 2024; and WHEREAS, the unspent funds of $17,972.55 remaining from this project can now be returned to the Restricted Fund Balance, restricted for Community Benefit Funds, as part of the Riverhead Solar I (Nextera) Easement held in the General Fund."
+  },
+  "2026-570": {
+   "page": 145,
+   "title": "CAPITAL PROJECT #52312 2023-24 CHIPS CLOSURE",
+   "whereas": "WHEREAS, on June 6, 2023, Town Board Resolution #2023-390 established Capital Project #52312 for the 2023-24 Consolidated Local Street and Highway Improvement Program (CHIPS) Grant, where state funds of $539,387.97 were to be made available for road resurfacing in the Town of Riverhead; and WHEREAS, the 2023-24 project was completed at a cost of $530,995.37 with unspent funds of $8,392.60. The Town Board adopted Resolution #2025-708 on August 19, 2025, to rollover said unspent funds to the 2024-25 CHIPS program allocated by New York State under capital project #52511."
+  },
+  "2026-571": {
+   "page": 147,
+   "title": "CAPITAL PROJECT #52313 2023-24 PAVE NY CLOSURE",
+   "whereas": "WHEREAS, on June 6, 2023, Town Board Resolution #2023-389 established Capital Project #52313 as part of the 2023-24 PAVE-NY Program, where state funds of $163,404.33 were made available for road resurfacing in the Town of Riverhead; and, WHEREAS, the 2023-24 project was completed at a cost of $160,268.91 with unspent funds of $3,135.42. The Town Board adopted Resolution #2025-709 on August 19, 2025, to rollover said unspent funds to the 2024-25 PAVE-NY program allocated by New York State under Capital Project #52512."
+  },
+  "2026-572": {
+   "page": 149,
+   "title": "CAPITAL PROJECT #52314 2023-24 EWR CLOSURE",
+   "whereas": "WHEREAS, on June 6, 2023, Town Board Resolution #2023-388 established Capital Project #52314 as part of the 2023-24 Extreme Winter Recovery (EWR) Program, where state funds of $129,320.83 were made available for road resurfacing in the Town of Riverhead; and, WHEREAS, the 2023-24 project was completed at a cost of $115,167.39 with unspent funds of $14,153.44. The Town Board adopted Resolution #2025-707 on August 19, 2025, to rollover said unspent funds to the 2024-25 EWR program allocated by New York State under Capital Project #52513."
+  },
+  "2026-573": {
+   "page": 151,
+   "title": "CAPITAL PROJECT #52315 2023-24 POP CLOSURE",
+   "whereas": "WHEREAS, on June 6, 2023, Town Board Resolution #2023-387 established Capital Project #52315 for the 2023-24 Pave Our Potholes (POP) Program, where state funds of $149,429.31 were made available for road resurfacing in the Town of Riverhead; and WHEREAS, on April 16, 2024, Town Board Resolution #2024-357, decreased the budget on Capital Project #52315 by $61,853.17 to correct the budget for state reimbursements not accounted for appropriately in the original apportionment; and WHEREAS, per the Highway Department, Capital Project #52315 is hereby considered to be complete at a cost of $87,576.14."
+  },
+  "2026-574": {
+   "page": 153,
+   "title": "CAPITAL PROJECT #52413 2024-25 PAVE NY CLOSURE",
+   "whereas": "WHEREAS, on June 4, 2024, Town Board Resolution #2024-518 established Capital Project #52413 as part of the 2024-25 PAVE-NY Program, where state funds of $127,646.68 were made available for road resurfacing in the Town of Riverhead; and, WHEREAS, per the Highway Department, Capital Project #52413 is hereby considered complete at a cost of $127,646.68."
+  },
+  "2026-575": {
+   "page": 155,
+   "title": "CAPITAL PROJECT #52414 2024-25 EWR CLOSURE",
+   "whereas": "WHEREAS, on June 4, 2024, Town Board Resolution #2024-519 established Capital Project #52414 as part of the 2024-25 Extreme Winter Recovery (EWR) Program, where state funds of $104,639.86 were made available for road resurfacing in the Town of Riverhead; and, WHEREAS, the 2024-25 project was completed at a cost of $104,514.12 with unspent funds of $125.74. The Town Board adopted Resolution #2025-707 on August 19, 2025, to rollover said unspent funds to the 2025-26 EWR program allocated by New York State under Capital Project #52513."
+  },
+  "2026-576": {
+   "page": 157,
+   "title": "CAPITAL PROJECT #52415 2024-25 POP CLOSURE",
+   "whereas": "WHEREAS, on June 4, 2024, Town Board Resolution #2024-516 established Capital Project #52415 for the 2024-25 Pave Our Potholes (POP) Program, where state funds of $85,097.79 were made available for road resurfacing in the Town of Riverhead; and WHEREAS, the 2024-25 project was completed at a cost of $79,398.55 with unspent funds of $5,699.24. The Town Board adopted Resolution #2025-710 on August 19, 2025, to rollover said unspent funds to the 2025-26 POP program allocated by New York State under Capital Project #52514."
+  },
+  "2026-577": {
+   "page": 159,
+   "title": "CAPITAL PROJECT #72323 - STOTZKY PARK BASKETBALL COURT CLOSURE",
+   "whereas": "WHEREAS, Engineering Department has determined that Capital Project #72323 Stotzky Park Basketball Court, authorized on August 1, 2023 under Town Board Resolution #2023-566 has been completed for a total cost of $35,000 and can now be closed; and WHEREAS, the unspent funds of $1,500.00 remaining from this project can be returned to the Restricted Fund Balance, restricted for Community Benefit Funds for the Community Health and Welfare Initiative funding category, as part of the Riverhead Solar I (Nextera Phase 2) Agreement held in the General Fund."
+  },
+  "2026-578": {
+   "page": 162,
+   "title": "CAPITAL PROJECT #72406 PARKING LOT AT VETERAN'S MEMORIAL PARK CLOSURE",
+   "whereas": "WHEREAS, the Town of Riverhead adopted Resolution #2024-359 on April 16, 2024, to establish Capital Project #72406 for the surveying, drainage, curbing, paving, and striping for the parking lot located at Veterans Memorial Park in Calverton, New York; and WHEREAS, anticipated costs for Capital Project #72406 of $389,926.00 were funded by the American Rescue Plan Act, Community Benefit Fund Nextera Agreement and the General Fund; and WHEREAS, the Town Engineer has determined this project to be complete, with unspent funds of $182.61 that can be returned to the General Fund."
+  },
+  "2026-579": {
+   "page": 165,
+   "title": "CAPITAL PROJECT #72509 - PICKLEBALL COURTS AT VETERAN'S MEMORIAL PARK CLOSURE",
+   "whereas": "WHEREAS, the Town of Riverhead adopted Resolution #2025-610 on July 15, 2025, to establish Capital Project #72509 for the resurfacing of the pickleball courts at Veteran’s Memorial Park in Wading River, New York; and WHEREAS, the projected cost for Capital Project #72509 was $25,000.00 funded by the General Fund’s Tax on Adult-Use Cannabis balance; and WHEREAS, the Town Engineer has determined this project to be complete, with a final cost of $16,220, leaving $8,780.00 that can be returned to the General Fund."
+  },
+  "2026-580": {
+   "page": 168,
+   "title": "CAPITAL PROJECT #72519 - IMPROVEMENTS AT BAYBERRY PARK CLOSURE",
+   "whereas": "WHEREAS, the Town of Riverhead ratified Resolution #2025-863 on October 21, 2025, to establish Capital Project #72519 in order to rehabilitate Bayberry Park located in Wading River, New York; and WHEREAS, projected costs for Capital Project #72519 were $323,000.00 funded by $256,000 of the General Fund’s Tax on Adult-Use Cannabis balance and $67,000 of the CM3 Parks and Recreation Special Trust Fund; and WHEREAS, the Town Engineer has determined this project to be complete, with unspent funds of $96,132.05 remaining in the Project.",
+   "adjustments": "FROM TO H01-7-7110-230-000-72519 Parks - Improvements $ 38,132.05 H01-7-7110-484-000-72519 Parks - Contingencies $ 58,000.00 H01-5031-A01-72519-K – Transfers from Other Funds-A01 $ 29,132.05 H01-5031-CM3-72519-K – Transfers from Other Funds-CM3 $ 67,000.00"
+  }
+ }
+}

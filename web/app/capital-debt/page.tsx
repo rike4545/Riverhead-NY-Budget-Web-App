@@ -11,6 +11,7 @@ import {
 } from '../../lib/debt-profile'
 import { debtPlan2027, principalBelowSchedule } from '../../lib/debt-2027-plan'
 
+const base = process.env.NEXT_PUBLIC_BASE_PATH || ''
 const card = { background: 'var(--rbl-surface)', border: '1px solid var(--rbl-border-subtle)', borderRadius: 16, padding: 20 } as const
 const usd = (n: number) => new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(n)
 
@@ -82,7 +83,8 @@ export default function CapitalDebtPage() {
       <p style={{ color: 'var(--rbl-text-body)', fontSize: 14.5, lineHeight: 1.6, marginTop: 0, maxWidth: 900 }}>
         Balances are as of {debtProfile.asOf}, from the Town&apos;s Statement of Indebtedness. Interest rates and
         formal issue names come from the last independent audit, a year earlier: the Annual Financial Report
-        doesn&apos;t print them. Sorted largest balance first.
+        doesn&apos;t print them. Sorted largest balance first. For what the money bought, see{' '}
+        <a href={`${base}/capital-spending/`} style={{ color: 'var(--rbl-link)', fontWeight: 700 }}>capital spending, 2019 to 2025</a>.
       </p>
       <p style={{ color: 'var(--rbl-text-body)', fontSize: 14.5, lineHeight: 1.6, marginTop: 0, maxWidth: 900 }}>
         Bonds and notes the Town sells to investors are also recorded on{' '}
