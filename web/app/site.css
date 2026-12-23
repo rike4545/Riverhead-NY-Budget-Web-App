@@ -651,6 +651,8 @@ summary{min-height:24px}input[type=range]{min-height:24px}
 .rbl-page-content :where(table){border-collapse:separate;border-spacing:0}
 .rbl-page-content :where(thead th){background:var(--rbl-surface-2)}
 .rbl-page-content :where(tbody tr+tr td){border-top:1px solid var(--rbl-border-subtle)}
+/* A row's heading gets the same line as the cells beside it. On a phone the stacked layouts draw their own. */
+@media(min-width:561px){.rbl-page-content :where(tbody tr+tr th[scope=row]){border-top:1px solid var(--rbl-border-subtle)}}
 .rbl-page-content :where(button,input,select,textarea){max-width:100%}
 .rbl-page-content :where(img,svg,canvas){max-width:100%}
 @media(max-width:640px){
