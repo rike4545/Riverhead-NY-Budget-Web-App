@@ -1,0 +1,380 @@
+{
+ "source": {
+  "label": "New York State Board of Elections, Campaign Finance Filer Data (data.ny.gov)",
+  "url": "https://data.ny.gov/Transparency/Campaign-Finance-Filer-Data-Beginning-1974/7x2g-h32p"
+ },
+ "watchBegan": "2026-12-23",
+ "fetchedOn": "2026-12-23",
+ "filers": [
+  {
+   "id": "319454",
+   "name": "Angela De Vito for Supervisor",
+   "kind": "committee",
+   "type": "Authorized Single Candidate Committee",
+   "office": null,
+   "open": true,
+   "riverhead": true,
+   "latest": "2024-07-02"
+  },
+  {
+   "id": "13343",
+   "name": "Citizens For James Wooten",
+   "kind": "committee",
+   "type": "Authorized Single Candidate Committee",
+   "office": null,
+   "open": false,
+   "riverhead": true,
+   "latest": "2016-07-25"
+  },
+  {
+   "id": "319756",
+   "name": "Committee to Elect Denise Merrifield",
+   "kind": "committee",
+   "type": "Authorized Single Candidate Committee",
+   "office": null,
+   "open": false,
+   "riverhead": true,
+   "latest": "2023-11-30"
+  },
+  {
+   "id": "602664",
+   "name": "Committee to Elect Denise Merrifield",
+   "kind": "committee",
+   "type": "Authorized Single Candidate Committee",
+   "office": null,
+   "open": true,
+   "riverhead": true,
+   "latest": null
+  },
+  {
+   "id": "319755",
+   "name": "Denise M. Merrifield",
+   "kind": "candidate",
+   "type": null,
+   "office": "Council Member",
+   "open": true,
+   "riverhead": true,
+   "latest": null
+  },
+  {
+   "id": "154941",
+   "name": "Friends of Bob Kern",
+   "kind": "committee",
+   "type": "Authorized Single Candidate Committee",
+   "office": null,
+   "open": true,
+   "riverhead": true,
+   "latest": "2023-11-30"
+  },
+  {
+   "id": "9053",
+   "name": "Friends Of Catherine Kent",
+   "kind": "committee",
+   "type": "Authorized Single Candidate Committee",
+   "office": null,
+   "open": false,
+   "riverhead": true,
+   "latest": "2023-06-30"
+  },
+  {
+   "id": "20799",
+   "name": "Friends Of Frank Beyrodt",
+   "kind": "committee",
+   "type": "Authorized Single Candidate Committee",
+   "office": null,
+   "open": true,
+   "riverhead": true,
+   "latest": "2022-08-26"
+  },
+  {
+   "id": "14946",
+   "name": "Friends Of Greg Fischer",
+   "kind": "committee",
+   "type": "Authorized Single Candidate Committee",
+   "office": null,
+   "open": true,
+   "riverhead": true,
+   "latest": "2019-11-30"
+  },
+  {
+   "id": "8236",
+   "name": "Friends Of James Wooten",
+   "kind": "committee",
+   "type": "Authorized Single Candidate Committee",
+   "office": null,
+   "open": false,
+   "riverhead": true,
+   "latest": "2014-01-07"
+  },
+  {
+   "id": "506796",
+   "name": "Friends of Jerry Halpin",
+   "kind": "committee",
+   "type": "Authorized Single Candidate Committee",
+   "office": null,
+   "open": true,
+   "riverhead": true,
+   "latest": "2026-11-14"
+  },
+  {
+   "id": "320293",
+   "name": "Friends of Joann Waski",
+   "kind": "committee",
+   "type": "Authorized Single Candidate Committee",
+   "office": null,
+   "open": true,
+   "riverhead": true,
+   "latest": "2025-07-28"
+  },
+  {
+   "id": "3421",
+   "name": "Friends Of Jodi Giglio",
+   "kind": "committee",
+   "type": "Authorized Single Candidate Committee",
+   "office": null,
+   "open": false,
+   "riverhead": false,
+   "latest": "2019-04-12"
+  },
+  {
+   "id": "319619",
+   "name": "Friends of Josephine Passantino Makowski for Riverhead Town Clerk",
+   "kind": "committee",
+   "type": "Authorized Single Candidate Committee",
+   "office": null,
+   "open": true,
+   "riverhead": true,
+   "latest": "2024-02-07"
+  },
+  {
+   "id": "154927",
+   "name": "Friends of Ken Rothwell",
+   "kind": "committee",
+   "type": "Authorized Single Candidate Committee",
+   "office": null,
+   "open": true,
+   "riverhead": true,
+   "latest": "2026-11-19"
+  },
+  {
+   "id": "2378",
+   "name": "Friends Of Laura Jens-Smith",
+   "kind": "committee",
+   "type": "Authorized Single Candidate Committee",
+   "office": null,
+   "open": false,
+   "riverhead": true,
+   "latest": "2021-09-03"
+  },
+  {
+   "id": "7609",
+   "name": "Friends Of Laurie Zaneski",
+   "kind": "committee",
+   "type": "Authorized Single Candidate Committee",
+   "office": null,
+   "open": true,
+   "riverhead": true,
+   "latest": "2026-05-01"
+  },
+  {
+   "id": "448",
+   "name": "Friends of Laverne Tennenberg",
+   "kind": "committee",
+   "type": "Authorized Single Candidate Committee",
+   "office": null,
+   "open": true,
+   "riverhead": true,
+   "latest": "2026-02-12"
+  },
+  {
+   "id": "16159",
+   "name": "Friends Of Lori M. Hulse",
+   "kind": "committee",
+   "type": "Authorized Single Candidate Committee",
+   "office": null,
+   "open": false,
+   "riverhead": true,
+   "latest": "2016-01-11"
+  },
+  {
+   "id": "517177",
+   "name": "Friends of Mark Woolley",
+   "kind": "committee",
+   "type": "Authorized Single Candidate Committee",
+   "office": null,
+   "open": true,
+   "riverhead": true,
+   "latest": "2025-10-20"
+  },
+  {
+   "id": "13016",
+   "name": "Friends Of Meredith Lipinsky",
+   "kind": "committee",
+   "type": "Authorized Single Candidate Committee",
+   "office": null,
+   "open": true,
+   "riverhead": true,
+   "latest": "2026-01-08"
+  },
+  {
+   "id": "165086",
+   "name": "Friends of Mike Zaleski",
+   "kind": "committee",
+   "type": "Authorized Single Candidate Committee",
+   "office": null,
+   "open": true,
+   "riverhead": true,
+   "latest": "2026-05-26"
+  },
+  {
+   "id": "527501",
+   "name": "Friends of Robert Kern",
+   "kind": "committee",
+   "type": "Authorized Single Candidate Committee",
+   "office": null,
+   "open": true,
+   "riverhead": true,
+   "latest": "2026-06-23"
+  },
+  {
+   "id": "2200",
+   "name": "Friends Of Sean Walter",
+   "kind": "committee",
+   "type": "Authorized Single Candidate Committee",
+   "office": null,
+   "open": false,
+   "riverhead": false,
+   "latest": "2018-09-29"
+  },
+  {
+   "id": "425262",
+   "name": "Friends of Sean Walter",
+   "kind": "committee",
+   "type": "Authorized Single Candidate Committee",
+   "office": null,
+   "open": false,
+   "riverhead": true,
+   "latest": "2025-01-15"
+  },
+  {
+   "id": "3085",
+   "name": "Friends Of Tim Hubbard",
+   "kind": "committee",
+   "type": "Authorized Single Candidate Committee",
+   "office": null,
+   "open": false,
+   "riverhead": true,
+   "latest": "2023-04-19"
+  },
+  {
+   "id": "320367",
+   "name": "James Wooten for Town Clerk",
+   "kind": "committee",
+   "type": "Authorized Single Candidate Committee",
+   "office": null,
+   "open": true,
+   "riverhead": true,
+   "latest": "2025-07-28"
+  },
+  {
+   "id": "506792",
+   "name": "Jerome Halpin",
+   "kind": "candidate",
+   "type": null,
+   "office": "Supervisor",
+   "open": true,
+   "riverhead": true,
+   "latest": null
+  },
+  {
+   "id": "9841",
+   "name": "Jodi Giglio For Riverhead Town Council",
+   "kind": "committee",
+   "type": "Authorized Single Candidate Committee",
+   "office": null,
+   "open": false,
+   "riverhead": true,
+   "latest": "2023-07-11"
+  },
+  {
+   "id": "154926",
+   "name": "Kenneth T Rothwell",
+   "kind": "candidate",
+   "type": null,
+   "office": "Supervisor",
+   "open": true,
+   "riverhead": true,
+   "latest": null
+  },
+  {
+   "id": "496656",
+   "name": "Kevin Shea",
+   "kind": "candidate",
+   "type": null,
+   "office": "Council Member",
+   "open": true,
+   "riverhead": true,
+   "latest": null
+  },
+  {
+   "id": "5418",
+   "name": "Riverhead Republican Committee",
+   "kind": "committee",
+   "type": "Constituted County Committee",
+   "office": null,
+   "open": true,
+   "riverhead": true,
+   "latest": "2026-11-23"
+  },
+  {
+   "id": "13181",
+   "name": "Riverhead Town Democratic Committee",
+   "kind": "committee",
+   "type": "Duly Constituted Sub-Committee of a County Committee - Town",
+   "office": null,
+   "open": true,
+   "riverhead": true,
+   "latest": "2026-11-23"
+  },
+  {
+   "id": "21516",
+   "name": "Sean Walter For Justice",
+   "kind": "committee",
+   "type": "Authorized Single Candidate Committee",
+   "office": null,
+   "open": false,
+   "riverhead": true,
+   "latest": "2020-12-18"
+  },
+  {
+   "id": "18707",
+   "name": "Taxpayers For Aguiar",
+   "kind": "committee",
+   "type": "Authorized Single Candidate Committee",
+   "office": null,
+   "open": true,
+   "riverhead": true,
+   "latest": "2026-07-08"
+  },
+  {
+   "id": "16750",
+   "name": "Taxpayers For Jodi Giglio",
+   "kind": "committee",
+   "type": "Authorized Single Candidate Committee",
+   "office": null,
+   "open": false,
+   "riverhead": true,
+   "latest": "2010-02-19"
+  },
+  {
+   "id": "319970",
+   "name": "Tim Hubbard for Supervisor",
+   "kind": "committee",
+   "type": "Authorized Single Candidate Committee",
+   "office": null,
+   "open": true,
+   "riverhead": true,
+   "latest": "2026-07-07"
+  }
+ ]
+}

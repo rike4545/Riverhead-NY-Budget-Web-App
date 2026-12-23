@@ -60,6 +60,26 @@ export const boardSince = (last: string) =>
   (data.boardSince as Record<string, string>)[last]
   ?? TERMS.filter((t) => t.last === last && (t.office === 'supervisor' || t.office === 'council')).map((t) => t.starts.slice(0, 7)).sort()[0]
 
+export type BoardYears = { office: 'supervisor' | 'council'; from: string; to: string }
+/** The Town Board seats someone has held, latest first, with the years served in each: "2010" to "2020". */
+export function boardYears(last: string): BoardYears[] {
+  const held: BoardYears[] = []
+  const terms = TERMS.filter((t) => t.last === last && (t.office === 'supervisor' || t.office === 'council') && t.starts <= BUILT)
+  for (const t of terms.sort((a, b) => b.starts.localeCompare(a.starts))) {
+    const latest = held.at(-1)
+    if (latest?.office === t.office) latest.from = t.starts.slice(0, 4)
+    else held.push({ office: t.office as BoardYears['office'], from: t.starts.slice(0, 4), to: t.ends.slice(0, 4) })
+  }
+  // The terms start in 2015; boardSince knows who was already there.
+  if (held.length) held.at(-1)!.from = boardSince(last).slice(0, 4)
+  return held
+}
+/** "Supervisor 2024–2025 and council member 2016–2023". */
+export const boardYearsText = (last: string) =>
+  boardYears(last)
+    .map((h) => `${h.office === 'supervisor' ? 'Supervisor' : 'council member'} ${h.from === h.to ? h.from : `${h.from}–${h.to}`}`)
+    .join(' and ')
+
 export const longDate = (iso: string) => new Date(`${iso}T12:00:00`).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })
 export const shortDate = (iso: string) => new Date(`${iso}T12:00:00`).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
 export const monthYear = (iso: string) => new Date(`${iso.slice(0, 7)}-15T12:00:00`).toLocaleDateString('en-US', { month: 'long', year: 'numeric' })

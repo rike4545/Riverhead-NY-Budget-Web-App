@@ -259,8 +259,8 @@ file, `web/lib/site-menu.ts`.
 
 **Money and law**
 
-- [Campaign finance](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/campaign-finance/): every current and recent member's committee and both town party committees: what each raised, refunded, borrowed and owes, the 2026 election reports, the County's contribution limits, how to read a filing, and donors matched by name with the Town payroll. A Refresh button reads the latest State filings.
-- [Donation map](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/donation-map/): where each committee's itemized contributions came from, by ZIP code and year. No names or addresses.
+- [Campaign finance](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/campaign-finance/): the committees of all 13 elected officials, both town party committees and everyone who has left the Town Board since 2019: what each raised, refunded, borrowed and owes, which committees are open on the State's list, the 2026 election reports, the County's contribution limits, how to read a filing, and donors matched by name with the Town payroll. A Refresh button reads the latest State filings.
+- [Donation map](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/donation-map/): where the itemized contributions to each official and party committee came from, by ZIP code and year. No names or addresses.
 - [Election law case](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/election-law-case/): what the Town spent fighting New York's even-year election law before it withdrew.
 
 ### Help
@@ -479,7 +479,7 @@ The site keeps itself current. Seven GitHub Actions workflows do the work
 | Workflow | When | What it does |
 | --- | --- | --- |
 | **Deploy GitHub Pages** (`deploy-pages.yml`) | Every push to `main`, and on demand | Re-parses every financial-report PDF. Rebuilds the budget stages, General Fund history, adoption record, department requests, Preliminary and Supplement lines, CPF results, Board attendance, top earners, search index, research packets and freshness stamp, then commits any data that changed. It then typechecks, builds, adds the Content-Security-Policy, verifies the output and deploys, waits for the new build to go live, and checks that key pages and data files load. A failed check stops the deploy, and the live site keeps its last good build. |
-| **Parse Financial Reports** (`parse-financial-reports.yml`) | Mondays 09:00; daily at 09:00 and 22:00 in September–November | Nearly the whole pipeline: financial reports, budget lines, history and stages, year-end results, Supplements, pay, the 2027 projection, the buyout, police and crime, road spending, grants, preserved land, campaign finance, the election and donation maps, search and the CSV files. It rebuilds the meeting records from the sources already stored. Commits the results and redeploys. |
+| **Parse Financial Reports** (`parse-financial-reports.yml`) | Mondays 09:00; daily at 09:00 and 22:00 in September–November | Nearly the whole pipeline: financial reports, budget lines, history and stages, year-end results, Supplements, pay, the 2027 projection, the buyout, police and crime, road spending, grants, preserved land, campaign finance, the election and donation maps, search and the CSV files. It rebuilds the meeting records from the sources already stored. Commits the results and redeploys. When the State lists a new open campaign committee for Riverhead, it opens an issue naming it. |
 | **Sync Town Board Meetings** (`sync-meetings.yml`) | Twice a day, 12:30 and 23:30 | Re-checks CivicClerk minutes and agenda packets and the upcoming-meeting schedule. Re-parses votes, falls back to the agenda packet when the minutes omit them, and reconciles each meeting against its official sources. Records how the Board voted on the resolutions that pages are waiting for, and refreshes attendance, each meeting's video and its transcript links. Redeploys when anything changed. |
 | **Transcribe Town Board Meetings** (`transcribe-meetings.yml`) | Weekly, Thursdays at 14:07, and on demand | Transcribes up to three meeting videos a run, newest first, with faster-whisper on the runner's CPU (about 15 minutes for a two-hour meeting). It finds the moment each resolution is read out, and finds them again in saved transcripts when a meeting's record changes. It checks the results, commits them and redeploys. |
 | **Watch for budget releases** (`watch-budget-release.yml`) | Every 15 minutes, Sept 24–Oct 6; every 30 minutes, Nov 1–21 | Checks the Town's Financial Reports page for a budget document the site hasn't parsed yet, and starts a deploy the moment one appears. The check itself downloads nothing. It skips while a deploy is already running and limits how often it can start one. |
@@ -554,8 +554,9 @@ resolutions and their votes off the site.
 
 | Script | Produces |
 | --- | --- |
+| `build_campaign_filers.py` | Which campaign committees and candidate records are open for Riverhead on the State's list, and any that are new. It never reads the list's addresses or contact names |
 | `build_campaign_reports.py` | Each committee's 2026 General Election reports from data.ny.gov, by report and schedule |
-| `build_campaign_totals.py` | Each committee's stored figures: what it raised, refunded and borrowed, its in-kind gifts, and what it owed at its latest report. The rules match the page's live Refresh: money moved between one official's own committees is not counted twice |
+| `build_campaign_totals.py` | Each committee's stored figures: what it raised, refunded and borrowed, its in-kind gifts, and what it still owed at its latest report. The rules match the page's live Refresh: money that moved in from the same person's other or earlier committee is not counted as raised |
 | `build_donation_map.py` | Each committee's itemized contributions (Schedules A to C) by ZIP code and year. No names or addresses are kept |
 | `build_election_map.py` | Riverhead's 22 election-district boundaries from the County GIS, each district's votes in the 2026 and 2025 general elections, every Supervisor race and each November's turnout since 2013. A candidate on several party lines is counted once |
 | `build_preserved_land.py` | Riverhead's preserved-farmland parcels from the County GIS, with who holds the rights, acres, year and hamlet, never the address |
@@ -605,8 +606,9 @@ downloaded again from the Town's Financial Reports page on each run.
   election, an appointment or a resignation; attendance is counted by it.
 - **The 2026 election result:** `web/lib/election-results-2026.ts`, unofficial
   until the County certifies the count.
-- **The facts about each official on `/campaign-finance/`** (office, term, salary
-  and notes), in `campaign-finance.json`. Filing lists, donor breakdowns and
+- **The facts about each official on `/campaign-finance/`** (committees, salary
+  and notes), in `campaign-finance.json`. Offices, terms and years served come
+  from `office-terms.json`. Filing lists, donor breakdowns and
   watch lists come from data.ny.gov live in the browser when a reader presses
   Refresh; the pipeline stores only the committee totals and the 2026 General
   Election reports.
@@ -685,11 +687,32 @@ from other projects.
 - **Comprehensive Plan tracker.** Hamlet design read "Under way" because of a
   hearing that was only about parking. It now reads "No action found", and the
   shared-parking rule the Board adopted on December 15 has its own entry.
+- **Campaign money** (`/campaign-finance`), checked again against the State
+  Board of Elections' data:
+  - The cards for three former officials gave the wrong years. Yvette Aguiar was
+    Supervisor from 2020 to 2023, not from 2012; Laura Jens-Smith served 2018 to
+    2019, and Jodi Giglio 2010 to 2020.
+  - Laura Jens-Smith's total counted $82,094 raised for a State Assembly race. It
+    is now her Town committee's $91,541, and Giglio's gained an early committee.
+  - After a refresh, the watch lists read only the newest 5,000 of about 9,200
+    contributions, back to May 2017, and left out gifts to former officials in
+    2026. They now read every one since 2005.
+  - A loan that was partly repaid or forgiven counted at its first amount. The
+    page now shows what the filing says is still owed.
+  - The yearly list on each card called contributions "donors". One donor who
+    gives twice is two contributions. That list and the donation map now also say
+    that a year is the year of the report, not of the gift.
+- **Place names on the donation map** come from the name most often written with
+  each ZIP code, as the page said, not from the largest gift.
 - **One vote the Town records two ways.** The minutes of September 15 list the
   school resource officer agreement as adopted. The agenda packet with results
   and the Town's video say it was tabled. The site now shows both.
 
 #### Also this month
+- **Campaign finance** (`/campaign-finance`) now covers every elected office: the
+  Town Clerk, the Receiver of Taxes, the Superintendent of Highways, the
+  Assessors and the Town Justices join the Town Board. A new section lists the
+  committees open for Riverhead on the State's list and shows a new one by itself.
 - **The former armory** (`/armory`): the Governor signed the law on December 19
   that lets the Town lease it to the YMCA. No lease has been signed.
 - **Town Square** (`/town-square`): the hotel's tax-break application, and the
@@ -726,7 +749,7 @@ corrected:
 - **Totals are current.** Two cards stopped in June; they now run to each
   committee's latest report, rebuilt from data.ny.gov on every data refresh.
 - **Nothing is counted twice.** Money moved between one official's own
-  committees is counted once, where it was first raised.
+  committees is not counted as raised again.
 - **Refunds, in-kind gifts and loans are shown.** Each card says what it
   refunded and what in-kind gifts it got. It also shows what it still owed
   at its latest report, rather than "None on file".
@@ -872,8 +895,8 @@ tables under the diagram. Money that moves between funds appears on both
 sides, and the page says how much.
 
 #### Donation map (`/donation-map`)
-Where each Town Board candidate's and party committee's itemized contributions
-came from, by ZIP code. Pick a committee and a year, or every year since 2005,
+Where the itemized contributions to each official and party committee came
+from, by ZIP code. Pick a committee and a year, or every year since 2005,
 and the map shades the ZIP code areas around Riverhead.
 
 - **Breakdown:** money from ZIP codes that reach into the Town, from elsewhere

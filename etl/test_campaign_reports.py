@@ -43,6 +43,10 @@ class NormalizeTest(unittest.TestCase):
         self.assertEqual(len(rows), 3)
         self.assertTrue(all(r["report"] in cr.REPORTS for r in rows))
 
+    def test_schedule_n_is_what_is_still_owed(self):
+        r = {"filer_id": "506796", "filing_desc": "27-Day Post-General", "filing_sched_abbrev": "N", "amount": "10000", "still_owed": "5000", "row_count": "2"}
+        self.assertEqual(cr.normalize([r])[0]["amount"], 5000)
+
     def test_orders_by_committee_then_report_then_schedule(self):
         rows = cr.normalize(list(reversed(self.RAW)))
         self.assertEqual([(r["filerID"], r["report"]) for r in rows],

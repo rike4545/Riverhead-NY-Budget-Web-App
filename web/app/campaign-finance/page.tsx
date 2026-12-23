@@ -5,15 +5,17 @@ import EmployeeDonorWatch from '../../components/EmployeeDonorWatch'
 import UnofficialElectionResult from '../../components/UnofficialElectionResult'
 import { nextFilingDeadline, riverheadContributionLimits } from '../../lib/campaign-finance'
 import CampaignSummaryTable from '../../components/CampaignSummaryTable'
+import OpenCommittees from '../../components/OpenCommittees'
+import { filerOpen } from '../../lib/campaign-filers'
 import { campaignFacts, campaignOfficials, totalsSource } from '../../lib/campaign-officials'
 import general2026 from '../../public/data/campaign-finance-2026-general.json'
 
 const base = process.env.NEXT_PUBLIC_BASE_PATH || ''
 
 export const metadata = {
-  title: "Campaign finance, who's funding the Town Board",
+  title: 'Campaign finance: who funds Riverhead’s elected officials',
   description:
-    "Explore Riverhead Town Board campaign committees, contribution patterns, employee-donor matches, and New York contribution limits.",
+    'What the committees of all 13 elected Town officials, both town party committees and recent former Board members raised, refunded and owe, which committees are open, and New York’s contribution limits.',
 }
 
 const sectionLinkStyle = {
@@ -54,9 +56,10 @@ export default function CampaignFinancePage() {
       }}>
         <a href="#election-2026" style={sectionLinkStyle}><span aria-hidden="true">01</span><span>The 2026 election</span></a>
         <a href="#at-a-glance" style={sectionLinkStyle}><span aria-hidden="true">02</span><span>Every committee at a glance</span></a>
-        <a href="#candidate-records" style={sectionLinkStyle}><span aria-hidden="true">03</span><span>Committee details</span></a>
-        <a href="#rules" style={sectionLinkStyle}><span aria-hidden="true">04</span><span>The rules, and how to read a filing</span></a>
-        <a href="#employee-donors" style={sectionLinkStyle}><span aria-hidden="true">05</span><span>Town employee donor matches</span></a>
+        <a href="#open-committees" style={sectionLinkStyle}><span aria-hidden="true">03</span><span>Open committees</span></a>
+        <a href="#candidate-records" style={sectionLinkStyle}><span aria-hidden="true">04</span><span>Committee details</span></a>
+        <a href="#rules" style={sectionLinkStyle}><span aria-hidden="true">05</span><span>The rules, and how to read a filing</span></a>
+        <a href="#employee-donors" style={sectionLinkStyle}><span aria-hidden="true">06</span><span>Town employee donor matches</span></a>
         <a href="#data-notes" style={sectionLinkStyle}><span aria-hidden="true">i</span><span>Sources</span></a>
       </nav>
 
@@ -70,11 +73,13 @@ export default function CampaignFinancePage() {
 
       <CampaignSummaryTable officials={campaignOfficials} startYear={campaignFacts.startYear} endYear={campaignFacts.endYear} source={totalsSource} />
 
+      <OpenCommittees officials={campaignOfficials} />
+
       <section id="candidate-records" style={{ scrollMarginTop: 20 }}>
         <div style={{ marginBottom: 12 }}>
           <h2 style={{ margin: 0, color: 'var(--rbl-title)', fontSize: 22 }}>Committee details</h2>
           <p style={{ margin: '5px 0 0', color: 'var(--rbl-text-muted)', fontSize: 14, lineHeight: 1.55 }}>
-            The 2026 election reports, then each committee: its totals, loans and what it owes, with donors, filings and watch lists one tap away. Refresh pulls the latest filings.
+            The 2026 election reports, then a card for each person and party committee: totals, loans and what is owed, with donors, filings and watch lists one tap away. Refresh pulls the latest filings.
             Where each committee&apos;s money came from, by ZIP code, is on the <a href={`${base}/donation-map/`} style={{ color: 'var(--rbl-link)', fontWeight: 600 }}>Donation map</a>.
           </p>
         </div>
@@ -82,6 +87,7 @@ export default function CampaignFinancePage() {
           officials={campaignOfficials}
           startYear={campaignFacts.startYear}
           endYear={campaignFacts.endYear}
+          filerOpen={filerOpen}
           generalReports={general2026}
         />
       </section>
@@ -178,7 +184,8 @@ export default function CampaignFinancePage() {
             </p>
             <ul>
               <li>Candidate registrations and committee/filer records are separate records and may have different statuses.</li>
-              <li>Where historical committees are combined, the page notes the scope so a committee total is not mistaken for a single election total.</li>
+              <li>A card counts every committee the person has had for a Town race, and names them. Committees for other offices, such as State Assembly, are left out.</li>
+              <li>Terms, and the years former members served, come from the same record as the <a href={`${base}/town-history/`} style={{ color: 'var(--rbl-link)' }}>Elected officials and their terms</a> page.</li>
               <li>Missing activity in a snapshot does not necessarily mean no contribution occurred; check live data and source filings.</li>
               <li>Employee-donor matches rely on names and can produce false positives or miss name variations. They are not findings of misconduct.</li>
               <li>Contribution-limit figures are dated references. Current compliance requires the current limits and complete filing context.</li>

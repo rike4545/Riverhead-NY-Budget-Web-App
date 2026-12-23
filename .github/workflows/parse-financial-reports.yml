@@ -27,6 +27,10 @@ concurrency:
 jobs:
   parse:
     runs-on: ubuntu-latest
+    outputs:
+      new_filers: ${{ steps.filers.outputs.new }}
+      new_filers_text: ${{ steps.filers.outputs.body }}
+      published: ${{ steps.commit.outputs.changed }}
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -123,6 +127,13 @@ jobs:
       # published file unchanged.
       - name: Refresh road spending per mile
         run: python etl/parse_road_spending.py
+      # The State's list of campaign filers for Riverhead (/campaign-finance/):
+      # which committees are open, and any that were not there last time. It
+      # never reads the addresses or contact names. A failed download keeps the
+      # last list.
+      - name: Look for new Riverhead campaign committees
+        id: filers
+        run: python etl/build_campaign_filers.py
       # The 2026 General Election reports (32-Day and 11-Day Pre-General,
       # 27-Day Post-General) on /campaign-finance/, from data.ny.gov. A failed
       # download leaves the published file unchanged and prints a warning.
@@ -206,3 +217,26 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh workflow run deploy-pages.yml --ref main --repo "$GITHUB_REPOSITORY"
+
+  # A new open committee is on the page already. Whether it belongs on someone's
+  # card is a person's decision, so an issue asks. A separate job, because it is
+  # the only one that needs to write issues, and only after the list that named
+  # the committee is published: otherwise the next run would find it, and ask,
+  # again. The text comes through the environment, never into the script, since
+  # the names in it are the State's data.
+  tell-owner:
+    needs: parse
+    if: needs.parse.outputs.new_filers == 'true' && needs.parse.outputs.published == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      issues: write
+    steps:
+      - name: Open an issue about the new committee
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BODY: ${{ needs.parse.outputs.new_filers_text }}
+        run: |
+          gh issue create --repo "$GITHUB_REPOSITORY" \
+            --title "New Riverhead campaign committee on the State's list ($(date -u +%F))" \
+            --body "$BODY"

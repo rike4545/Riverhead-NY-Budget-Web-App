@@ -59,12 +59,14 @@ export const townPaths: string[] = (districtsJson as unknown as { features: EdFe
 export const riverheadZips = zipShapes.filter((z) => z.riverheadShare > 0).map((z) => z.zip)
 
 /** One committee's money by ZIP code and year: [amount, contributions]. */
-export type DonationCommittee = { name: string; label: string; years: string[]; byYear: Record<string, Record<string, [number, number]>> }
+export type DonationCommittee = { name: string; label: string; group: string; years: string[]; byYear: Record<string, Record<string, [number, number]>> }
+const GROUPS = { board: 'Town Board', office: 'Other elected offices', party: 'Town party committees', former: 'Former officials' }
 export const donationCommittees: DonationCommittee[] = campaignOfficials
   .filter((o) => donations.committees[o.name])
   .map((o) => ({
     name: o.name,
     label: o.name.replace(/^Honorable /, ''),
+    group: GROUPS[o.group],
     years: Object.keys(donations.committees[o.name]).filter((y) => Object.keys(donations.committees[o.name][y]).length > 0),
     byYear: donations.committees[o.name],
   }))

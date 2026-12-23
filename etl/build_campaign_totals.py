@@ -6,20 +6,20 @@ contribution, the 2026 cycle, in-kind gifts, refunds, loans received and the
 balance still owed. This script computes them from data.ny.gov's Campaign
 Finance Disclosure Reports Data (dataset e9ss-239a) and writes them to
 web/public/data/campaign-finance-totals.json, apart from the facts typed by
-hand in campaign-finance.json (office, term, salary, notes, committees), which
-it only reads. It uses the same schedules as the live refresh:
+hand in campaign-finance.json (names, committees, salary, notes), which it only
+reads. It uses the same schedules as the live refresh:
 
   contributions   Schedules A, B and C (money from people, corporations, others)
-  transfers in    Schedule G, apart from money moved between the official's own
-                  committees: a card that combines an old and a new committee
-                  already counts that money where it was first raised, so it is
-                  reported apart (internalTransfers) and not added again
+  transfers in    Schedule G, apart from money that came from the same person's or
+                  committee's own earlier committee. That is not newly raised, so
+                  it is reported apart (internalTransfers) and not added
   in-kind gifts   Schedule D, shown on its own: goods and services, not money
   refunded        Schedule M, contributions the committee gave back
   loans received  Schedule I, summed: each row is new money
   owed            Schedule N in the committee's latest report, summed: N repeats
                   the open loans and bills in every report, so it is a balance,
-                  and only the latest report's is current
+                  and only the latest report's is current. It is what is still
+                  owed (owed_amt), not what each loan or bill first came to
   this cycle      Schedules A to C with the page's last election year
 
 The window is the page's own (campaignFilingStartYear to campaignFilingEndYear).
@@ -58,8 +58,8 @@ UNNAMED_REPORT = REPORT_ORDER["July Periodic"] + 0.5
 def query_url(ids: list[str], start: int, end: int) -> str:
     quoted = lambda values: ",".join(f"'{v}'" for v in values)
     params = {
-        "$select": "filer_id,election_year,filing_desc,filing_sched_abbrev,sum(org_amt) as amount,count(*) as row_count,"
-                   "max(sched_date) as last_date",
+        "$select": "filer_id,election_year,filing_desc,filing_sched_abbrev,sum(org_amt) as amount,sum(owed_amt) as still_owed,"
+                   "count(*) as row_count,max(sched_date) as last_date",
         "$where": f"filer_id in({quoted(ids)}) and election_year in({quoted(str(y) for y in range(start, end + 1))})",
         "$group": "filer_id,election_year,filing_desc,filing_sched_abbrev",
         "$limit": "50000",
@@ -85,7 +85,12 @@ def normalize_name(name: str) -> str:
 
 
 def internal_transfers(transfer_rows: list[dict], own_names: list[str]) -> float:
-    """Transfers into these committees from a committee of the same official, matched by its name."""
+    """Transfers into these committees from one with the same official's, or the same, committee name.
+
+    Most are from another committee on the card, which already counts the money. A few are from an
+    earlier committee the State no longer lists (Tennenberg 2009, the Democratic committee 2006 and
+    2010). Nothing on file says when that money was raised, so it is reported apart, never as raised.
+    """
     own = {normalize_name(n) for n in own_names}
     sender = lambda r: r.get("flng_ent_name") or f"{r.get('flng_ent_first_name') or ''} {r.get('flng_ent_last_name') or ''}"
     return round(sum(float(r.get("amount") or 0) for r in transfer_rows if normalize_name(sender(r)) in own), 2)
@@ -107,7 +112,7 @@ def totals(rows: list[dict], end_year: int, internal: float = 0) -> dict:
     dated = [r["last_date"][:10] for r in of(CONTRIBUTIONS + ("G",)) if r.get("last_date")]
     latest = max((report_key(r) for r in rows), default=None)
     latest_rows = [r for r in rows if report_key(r) == latest] if latest else []
-    owed = amount([r for r in latest_rows if r["filing_sched_abbrev"] == "N"])
+    owed = round(sum(float(r.get("still_owed") or 0) for r in latest_rows if r["filing_sched_abbrev"] == "N"), 2)
     cycle = [r for r in of(CONTRIBUTIONS) if r["election_year"] == str(end_year)]
     return {
         "raised": round(direct + transfers, 2),
@@ -143,6 +148,8 @@ def main() -> int:
     committees = {}
     for official in data["officials"]:
         ids = [ref["filerID"] for ref in official["filerIDs"]]
+        if not ids:
+            continue  # no committee: no figures, not a row of zeros
         own_names = [ref["committeeName"] for ref in official["filerIDs"]]
         internal = internal_transfers([r for r in transfer_rows if r.get("filer_id") in ids], own_names)
         committees[official["name"]] = {"filerIDs": ids, **totals([r for r in rows if r["filer_id"] in ids], end, internal)}

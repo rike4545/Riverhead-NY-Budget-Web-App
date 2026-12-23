@@ -29,10 +29,11 @@ export default function GeneralElectionReports({
   liveAt?: string
 }) {
   const summaries = summarizeElectionReports(rows, officials)
-  // The candidates are the officials (not party committees) whose committees filed these reports; a
-  // candidate's next election may already point past this one, to the seat they still hold.
+  // The candidates are the Board members whose committees filed these reports: the Supervisor's post was
+  // the only Town seat on this ballot, and a candidate's next election may already point past it, to the
+  // seat they still hold. Another official's committee can file the same reports without a race of its own.
   const filers = new Set(rows.map((r) => r.filerID))
-  const onBallot = officials.filter((o) => !o.isPartyCommittee && o.filerIDs.some((f) => filers.has(f.filerID)))
+  const onBallot = officials.filter((o) => o.group === 'board' && o.filerIDs.some((f) => filers.has(f.filerID)))
 
   return (
     <section

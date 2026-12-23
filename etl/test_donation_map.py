@@ -22,9 +22,19 @@ class Zips(unittest.TestCase):
     def test_place_names(self):
         self.assertEqual(m.place_name("RIVERHEAD"), "Riverhead")
         self.assertEqual(m.place_name(" wading  river "), "Wading River")
+        for written in ("SO. JAMESPORT", "S Jamesport", "South Jamesport"):
+            self.assertEqual(m.place_name(written), "South Jamesport")
+        self.assertEqual(m.place_name("Mt Sinai"), "Mount Sinai")
+        self.assertEqual(m.place_name("W."), "W.")  # a lone letter is not a direction
 
 
 class Aggregate(unittest.TestCase):
+    def test_a_zip_code_takes_the_place_most_often_written_not_the_largest_gift(self):
+        gift = lambda city, amount, items: {"filer_id": "1", "election_year": "2025", "flng_ent_zip": "11050", "flng_ent_state": "NY",
+                                            "flng_ent_city": city, "amount": str(amount), "items": str(items)}
+        _, zips = m.aggregate([gift("Glen Cove", 1000, 1), gift("Port Washington", 740, 4)], {"A": ["1"]})
+        self.assertEqual(zips["11050"]["place"], "Port Washington")
+
     def test_committees_years_and_zips(self):
         rows = [
             {"filer_id": "1", "election_year": "2025", "flng_ent_zip": "11901", "flng_ent_state": "NY", "flng_ent_city": "RIVERHEAD", "amount": "100.5", "items": "2"},

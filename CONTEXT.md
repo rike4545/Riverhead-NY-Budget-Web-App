@@ -11,7 +11,7 @@ Keep it under ~40 lines. Update it at the end of every working session. This rep
 - 2027 budget adoption reflected (PR #224).
 - Site prose edited for machine-writing tells (humanizer skill).
 - Canonical links are written at build time by `web/scripts/add-canonical.mjs`, not in per-page metadata, which would give every page the homepage address.
-- Elected officials' terms live in `web/public/data/office-terms.json`; attendance, history, pensions and election pages read them. Older minutes for attendance (2015 to 2024) are kept, cut down, in `etl/data/past-minutes`.
+- Elected officials' terms live in `web/public/data/office-terms.json`; attendance, history, pensions, campaign finance and election pages read them. Older minutes for attendance (2015 to 2024) are kept, cut down, in `etl/data/past-minutes`.
 - The menu lives in `web/lib/site-menu.ts`. A page's topic, colour and last list all come from it. The README's page list follows it: when a page is added, renamed or moved, change both.
 - All three repos are under CC BY 4.0 since November 11, 2026.
 - Pressed color-swatch text uses `--rbl-on-fill` (white in light mode, navy in dark) so it meets contrast in both themes.
@@ -32,6 +32,7 @@ CI's browser check (`scripts/verify-browser.mjs`) measures the contrast of every
 - `/capital-spending/`: spending for every project needs the Town's ledger (the request is on the page). Add 2026 to `lib/capital-spending.ts` when its audit is accepted. The 2021 audit is a scan; its cited pages are kept as OCR text in `etl/data/audits`.
 - `/three-year-outlook/` starts from the adopted 2027 budget. Move its base year when the 2028 budget is adopted, and its pension rates each September.
 - `/woodspring-hotel/`: no vote or hearing as of December 23, 2026. Update after the Planning Board's recommendation or any Town Board action (`agent-topics.json` lists it).
+- `/campaign-finance/`: Denise Merrifield's new committee (filer 602664) had nothing itemized on December 23, 2026. When `build_campaign_filers.py` finds a new committee it opens an issue: decide whether it goes on a card (`campaign-finance.json`). No section yet on what the two police unions' committees give. January's periodic reports come under 2027: once they are in, raise the last year (2026) in `campaign-finance.json` (`campaignFilingEndYear`) and in both apps (`CouncilScorecardView.swift`, `ScorecardRepository.kt`).
 - `/cannabis/` is left out of the menu on purpose (`HIDDEN_PAGE` in `lib/site-menu.ts`). It stays off the apps' menus: Apple's rules bar hidden features. Update it after the appeal or the 2,500-foot case.
 - `/social-security/` quotes the 2026 Trustees Report. The next report is due in 2027.
 - Watch for a Board vote or hearing on paid parking (`agent-topics.json` lists it).
@@ -41,6 +42,6 @@ CI's browser check (`scripts/verify-browser.mjs`) measures the contrast of every
 - Render-blocking CSS (70 to 140 ms), legacy JavaScript (about 12 KiB) and Google Analytics main-thread cost: product and analytics decisions.
 
 ## Pick up here
-Review and merge the pull request with five new pages (capital spending, three-year outlook, WoodSpring hotel, Social Security, and the hidden cannabis page), then the two app pull requests that add the four menu pages. Next: the County's certified count when it comes.
+Review and merge the campaign finance update, then the two app pull requests that go with it. Next: the County's certified count when it comes.
 
 _Last updated: 2026-12-23_

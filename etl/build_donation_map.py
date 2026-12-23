@@ -54,17 +54,25 @@ def zip5(raw: str | None) -> str:
     return m.group(1) if m else ""
 
 
+# "So. Jamesport", "S Jamesport" and "South Jamesport" are one place.
+SHORT = {"n": "North", "no": "North", "s": "South", "so": "South", "e": "East", "w": "West", "mt": "Mount", "pt": "Port"}
+
+
 def place_name(raw: str | None) -> str:
-    """'RIVERHEAD' or 'riverhead ' to 'Riverhead'."""
-    return " ".join(w.capitalize() for w in (raw or "").split())
+    """'RIVERHEAD' or 'riverhead ' to 'Riverhead', and 'So. Jamesport' to 'South Jamesport'."""
+    words = [w.capitalize() for w in (raw or "").split()]
+    if len(words) > 1:
+        words[0] = SHORT.get(words[0].rstrip(".").lower(), words[0])
+    return " ".join(words)
 
 
 def aggregate(rows: list[dict], committees: dict[str, list[str]]) -> tuple[dict, dict]:
-    """Rows to {official: {year: {zip: [amount, items]}}} and each ZIP's most-filed place name and state."""
+    """Rows to {official: {year: {zip: [amount, items]}}} and the place name and state most often written with each ZIP."""
     owner = {fid: name for name, fids in committees.items() for fid in fids}
     out: dict[str, dict[str, dict[str, list]]] = {name: defaultdict(dict) for name in committees}
-    places: dict[str, dict[str, float]] = defaultdict(lambda: defaultdict(float))
-    states: dict[str, dict[str, float]] = defaultdict(lambda: defaultdict(float))
+    # How often each name was written with a ZIP code, then for how much, to settle a tie.
+    places: dict[str, dict[str, list]] = defaultdict(lambda: defaultdict(lambda: [0, 0.0]))
+    states: dict[str, dict[str, list]] = defaultdict(lambda: defaultdict(lambda: [0, 0.0]))
     for r in rows:
         name = owner.get(r["filer_id"])
         if not name:
@@ -75,19 +83,18 @@ def aggregate(rows: list[dict], committees: dict[str, list[str]]) -> tuple[dict,
         cell = out[name][year].setdefault(z, [0.0, 0])
         cell[0] = round(cell[0] + amount, 2)
         cell[1] += items
-        places[z][place_name(r.get("flng_ent_city"))] += amount
-        states[z][(r.get("flng_ent_state") or "").strip().upper()] += amount
-    zips = {
-        z: {"place": max(places[z].items(), key=lambda kv: kv[1])[0], "state": max(states[z].items(), key=lambda kv: kv[1])[0]}
-        for z in places
-    }
+        for written, by_zip in ((place_name(r.get("flng_ent_city")), places), ((r.get("flng_ent_state") or "").strip().upper(), states)):
+            by_zip[z][written][0] += items
+            by_zip[z][written][1] += amount
+    commonest = lambda names: max(names.items(), key=lambda kv: kv[1])[0]
+    zips = {z: {"place": commonest(places[z]), "state": commonest(states[z])} for z in places}
     return {name: dict(sorted(years.items())) for name, years in out.items()}, dict(sorted(zips.items()))
 
 
 def main() -> int:
     data = json.loads(OFFICIALS.read_text(encoding="utf-8"))
     start, end = data["campaignFilingStartYear"], data["campaignFilingEndYear"]
-    committees = {o["name"]: [f["filerID"] for f in o["filerIDs"]] for o in data["officials"]}
+    committees = {o["name"]: [f["filerID"] for f in o["filerIDs"]] for o in data["officials"] if o["filerIDs"]}
     ids = sorted({fid for fids in committees.values() for fid in fids}, key=int)
     try:
         rows = json.loads(http_get(query_url(ids, start, end)))

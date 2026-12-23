@@ -8,7 +8,7 @@ import { useState } from 'react'
 // the table, which carry every figure the colors show.
 
 export type DonationZip = { zip: string; place: string | null; riverheadShare: number; path: string; x: number; y: number }
-export type DonationCommitteeData = { name: string; label: string; years: string[]; byYear: Record<string, Record<string, [number, number]>> }
+export type DonationCommitteeData = { name: string; label: string; group: string; years: string[]; byYear: Record<string, Record<string, [number, number]>> }
 
 const SEQ = ['var(--rbl-map-seq-1)', 'var(--rbl-map-seq-2)', 'var(--rbl-map-seq-3)', 'var(--rbl-map-seq-4)', 'var(--rbl-map-seq-5)']
 const usd = (n: number) => new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(n)
@@ -70,11 +70,15 @@ export default function DonationMap({
         <label style={field}>
           <span style={label}>Committee</span>
           <select value={name} onChange={(e) => { setName(e.target.value); setPeriod('all'); setActive(null) }} style={select}>
-            {committees.map((c) => <option key={c.name} value={c.name}>{c.label}</option>)}
+            {Array.from(new Set(committees.map((c) => c.group))).map((g) => (
+              <optgroup key={g} label={g}>
+                {committees.filter((c) => c.group === g).map((c) => <option key={c.name} value={c.name}>{c.label}</option>)}
+              </optgroup>
+            ))}
           </select>
         </label>
         <label style={{ ...field, maxWidth: 260 }}>
-          <span style={label}>Year</span>
+          <span style={label}>Year of the report</span>
           <select value={period} onChange={(e) => setPeriod(e.target.value)} style={select}>
             <option value="all">Every year ({committee.years[0]}–{committee.years[committee.years.length - 1]})</option>
             {[...committee.years].reverse().map((y) => <option key={y} value={y}>{y}</option>)}
@@ -82,8 +86,8 @@ export default function DonationMap({
         </label>
       </div>
       <p style={{ margin: '0 0 12px', color: 'var(--rbl-text-body)', fontSize: 15.5 }}>
-        {committee.label}: <strong>{usd(total)}</strong> in {num(items)} itemized contributions
-        {period === 'all' ? `, ${committee.years[0]} to ${committee.years[committee.years.length - 1]}` : ` in ${period}`}.
+        {committee.label}: <strong>{usd(total)}</strong> in {num(items)} itemized contribution{items === 1 ? '' : 's'}, from the{' '}
+        {period === 'all' ? `${committee.years[0]} to ${committee.years[committee.years.length - 1]}` : period} reports.
       </p>
 
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))', gap: 16, alignItems: 'start' }}>

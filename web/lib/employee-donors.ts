@@ -5,7 +5,7 @@
 // and case-insensitive; it does not use middle names/initials, so a shared first+last name
 // with a different person is possible and not verified beyond the name match itself.
 import { PAYROLL_RECORDS_URL, mapRawRecords, type PayrollRecordRaw } from './payroll'
-import type { CampaignOfficial } from './campaign-finance'
+import { fetchOpenData, openDataURL, type CampaignOfficial } from './campaign-finance'
 import { fetchJSON } from './fetch-errors'
 
 export type EmployeeDonorMatch = {
@@ -32,7 +32,7 @@ type ContributionRow = {
   cntrbr_type_desc?: string
 }
 
-// A council member draws a Town salary too, so without this a candidate donating to their
+// An elected official draws a Town salary too, so without this a candidate donating to their
 // own committee would show up as a "town employee donor" — trivially true and not a
 // meaningful finding. Excludes those self-donations from the results.
 const SELF_NAME_KEYS: Record<string, string[]> = {
@@ -43,6 +43,15 @@ const SELF_NAME_KEYS: Record<string, string[]> = {
   // After hyphen normalization, "spanburgh-waski" → "spanburgh waski".
   'Joann Waski': ['waski|joann', 'spanburgh waski|joann', 'spanburgh|joann'],
   'Denise Merrifield': ['merrifield|denise'],
+  'James Wooten': ['wooten|james'],
+  'Laurie Zaneski': ['zaneski|laurie'],
+  'Michael Zaleski': ['zaleski|michael', 'zaleski|mike'],
+  'Laverne Tennenberg': ['tennenberg|laverne'],
+  'Meredith Lipinsky': ['lipinsky|meredith'],
+  'Lori Hulse': ['hulse|lori'],
+  'Sean Walter': ['walter|sean'],
+  'Frank Beyrodt Jr.': ['beyrodt|frank', 'beyrodt jr|frank', 'beyrodt jr.|frank'],
+  'Catherine Kent': ['kent|catherine'],
   'Tim Hubbard': ['hubbard|tim', 'hubbard|timothy'],
   'Jodi Giglio': ['giglio|jodi'],
   'Yvette Aguiar': ['aguiar|yvette'],
@@ -71,15 +80,12 @@ async function fetchIndividualContributions(filerIDs: string[], startYear: numbe
   if (filerIDs.length === 0) return []
   const inClause = filerIDs.map((id) => `'${id}'`).join(',')
   const years = Array.from({ length: endYear - startYear + 1 }, (_, i) => `'${startYear + i}'`).join(',')
-  const url =
-    `https://data.ny.gov/resource/4j2b-6a2j.json?` +
-    new URLSearchParams({
-      '$select': 'filer_id,election_year,filing_desc,flng_ent_first_name,flng_ent_last_name,org_amt,sched_date,cntrbr_type_desc',
-      '$where': `filer_id in (${inClause}) and election_year in(${years}) and filing_sched_abbrev in('A','B','C') and cntrbr_type_desc='Individual'`,
-      '$limit': '10000',
-      '$order': 'election_year DESC, sched_date DESC',
-    }).toString()
-  return fetchJSON<ContributionRow[]>(url, 'state')
+  const url = openDataURL('4j2b-6a2j', {
+    '$select': 'filer_id,election_year,filing_desc,flng_ent_first_name,flng_ent_last_name,org_amt,sched_date,cntrbr_type_desc',
+    '$where': `filer_id in (${inClause}) and election_year in(${years}) and filing_sched_abbrev in('A','B','C') and cntrbr_type_desc='Individual'`,
+    '$order': 'election_year DESC, sched_date DESC',
+  })
+  return fetchOpenData<ContributionRow>(url)
 }
 
 export async function fetchEmployeeDonorMatches(
