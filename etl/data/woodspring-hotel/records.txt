@@ -1,0 +1,72 @@
+Records behind the /woodspring-hotel/ page, read December 23, 2026. Each part names where it came from. Short quotations only; "..." marks words left out.
+
+THE TOWN'S COMPREHENSIVE PLAN UPDATE (draft dated September 4, 2024, as posted by the Town)
+https://www.townofriverheadny.gov/DocumentCenter/View/1327/Comprehensive-Plan-Update-Draft-9-4-2024-PDF
+  p. 57: "The Streetsense Market Study, completed in 2021, suggests there could be growth in retail with the implementation of a successful placemaking strategy, and that there is strong demand for hotels."
+  p. 197: "BUS F - Manufacturer's Outlet Overlay Zone The BUS F district includes Tanger Outlets at Riverhead and another adjacent property."
+  p. 197: flexibility for "new concepts, such as pop-up shops, restaurants, experiential retail, or mixed-use developments that include office spaces."
+  p. 198: "This flexibility should be extended to the vacant parcel between Tanger I and Tanger II campuses, to reduce barriers to the creation of a more unified shopping center with complementary adjacent uses. The Town may also consider rezoning the non Tanger-owned parcel as BC or DRC."
+
+RIVERHEADLOCAL, DECEMBER 18, 2026
+https://riverheadlocal.com/2026/12/18/woodspring-suites-developer-seeks-riverhead-rezoning-for-hotel-on-old-country-road/
+  "a 122-room extended-stay hotel on a vacant parcel between Tanger I and Tanger II"
+  "a building of about 48,100 square feet on 4.15 acres"
+  The property "is zoned Business F, which allows outlet stores, restaurants and other commercial uses but not hotels."
+  The brand's directory "lists one in New York, in the Rochester suburb of Greece, and none on Long Island."
+  Supervisor Halpin "raised concerns about traffic on Tanger Mall Drive and demand on water, sewer, police and fire services."
+  Council Member Waski: "I do not support another hotel in the Town of Riverhead."
+  Waski "questioned whether Riverhead needed another hotel while other projects were pending and said the new property would compete for the longer-stay guests other hotels rely on in winter."
+  Council Member Merrifield "asked whether the hotel would leave enough water and sewer capacity for new businesses at Tanger."
+  Council Member Kern: "I think there's a need for all levels, right?"
+  Council Member Rothwell said the hotel use "fits in" at that location, and asked for "a deed restriction barring its use for county emergency housing even if it changed hands."
+  Developer John Femenia: "In the summer, you're at 95% occupancy."
+  Planning staff: both districts "permit the same as-of-right 20% floor area ratio, with up to 30% FAR with the use of the transfer of development rights"
+  "the transfer of about 3.98 development rights"
+  "it would use 13,420 gallons of water a day, while demand for a maximum-size, 54,000-square-foot retail development would require about 1,600 gallons a day ... though restaurants could use more."
+  "the sewer system serving western Route 58 is at or near capacity"
+  "The Planning Board approved a roughly 31,000-square-foot outlet center for the site in May 2025."
+  "Planning Board Chair Ed Densieski said he supported the rezoning."
+  "The Town Board has the final say on the zoning change."
+
+RIVERHEAD NEWS-REVIEW, DECEMBER 23, 2026
+https://riverheadnewsreview.timesreview.com/2026/12/142111/extended-stay-hotel-plan-at-tanger-draws-riverhead-board-pushback/
+  Supervisor Halpin: "We're a tourist town, more hotels, more people, and we're adding more infrastructure, we're adding more pressure to our EMS or fire"
+  Waski: "I would prefer to put a cap on the hotels at this point."
+  Waski "agreed with the supervisor and Ms. Merrifield and said the Town Board should hold off on further hotel approvals while other applications are pending."
+  "Ms. Waski noted that a state emergency order could override local rules."
+  "Nearby properties, including Hotel Indigo, the Residence Inn by Marriott, Hilton Garden Inn and Walmart Supercenter, are zoned DRC."
+  "Tanger does not own the vacant lot eyed for the proposed hotel."
+  The Business F district "permits retail stores, personal service shops, indoor recreation, banks, movie theaters and restaurants with or without drive-throughs. Hotels are excluded."
+  The retail approval "is valid through May 2029."
+  The review would also involve "the Planning Board, the New York State Department of Environmental Conservation, the Suffolk County Planning Commission and county Department of Public Works, as well as Riverhead's sewer and water districts."
+  "The developers said they would not pursue voucher programs."
+
+HOTEL OCCUPANCY
+Dan's Papers, September 2025: https://www.danspapers.com/2025/09/east-end-tourism-industry-escapes-flu
+  "Suffolk County in July had an 80.5% occupancy rate, up from 79.6% a year ago, according to CoStar, which includes but doesn't break out the East End separately."
+LongIsland.com, September 3, 2024: https://longisland.com/news/09-03-24/long-islands-tourism-hits-new-highs-as-nassau-county-hotel-occupancy-leads-nation.html
+  "Over the past 12 months, in Suffolk County, monthly occupancy has averaged 68.0%."
+
+HOTEL ROOMS BESIDE THE LOT
+REBusinessOnline: https://rebusinessonline.com/bradford-allen-acquires-two-long-island-hotels-totaling-245-rooms/
+  "The 131-suite Residence Inn by Marriott was built in 2017 and is located at 2012 Old Country Road, and the 114-key Hilton Garden Inn was constructed in 2008 at 2038 Old Country Road."
+
+THE BOULEVARD, YAPHANK
+Bohler Engineering: https://bohlerengineering.com/blog/news/the-boulevard-adds-new-commercial-tenants/
+  "a 322-acre mixed-use development in Yaphank, New York"
+  "The shopping center's leasable area is expected to increase to 300,000 square feet"
+  "535 rental apartments, a 146-key Home2 Suites by Hilton hotel, and a two-building Chelsea Senior Living complex"
+
+THE BROOKHAVEN LANDFILL
+The Long Island Advance: https://longislandadvance.net/stories/landfill-still-accepting-waste-until-full,92921
+  "located at 350 Horseblock Road in Yaphank"
+  "It is not anticipated to close to household incinerated ash until 2028."
+
+PLACES (OpenStreetMap, latitude and longitude), for the straight-line distances
+  Brookhaven Town Landfill 40.7959, -72.9330
+  Meadows Boulevard West, Yaphank (The Boulevard) 40.8451, -72.9031
+  2009 Old Country Road, Riverhead 40.9210, -72.7141
+
+NEW YORK COURT OF APPEALS, APRIL 28, 1987: SUN-BRITE CAR WASH v. BOARD OF ZONING AND APPEALS, 69 N.Y.2d 406
+https://www.courtlistener.com/opinion/5688650/sun-brite-car-wash-inc-v-board-of-zoning-appeals/
+  "Where, however, petitioner's only substantiated objection is the threat of increased business competition — an interest not within the "zone of interest" protected by the zoning laws — even a close neighbor lacks standing to contest a zoning determination."
