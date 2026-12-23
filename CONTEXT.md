@@ -5,14 +5,15 @@ Keep it under ~40 lines. Update it at the end of every working session. This rep
 
 ## Current focus
 - Riverhead Budget Live: Town budgets, taxes, payroll and Board decisions in plain English, traced to official records.
-- PR #256 (open): nine-topic menu, new look, Board attendance since 2015, terms of office, and pages on downtown parking, a communications plan and the train station. `DESIGN.md` has the look's rules. The apps follow in Android PR #68 and iOS PR #94.
+- Live since December 23, 2026 (PR #256, with Android PR #68 and iOS PR #94): the nine-topic menu, the new look, Board attendance since 2015, terms of office, and pages on downtown parking, a communications plan and the train station. `DESIGN.md` has the look's rules.
 
 ## Decisions locked
 - 2027 budget adoption reflected (PR #224).
 - Site prose edited for machine-writing tells (humanizer skill).
 - Canonical links are written at build time by `web/scripts/add-canonical.mjs`, not in per-page metadata, which would give every page the homepage address.
 - Elected officials' terms live in `web/public/data/office-terms.json`; attendance, history, pensions and election pages read them. Older minutes for attendance (2015 to 2024) are kept, cut down, in `etl/data/past-minutes`.
-- The menu lives in `web/lib/site-menu.ts`. A page's topic, colour and last list all come from it.
+- The menu lives in `web/lib/site-menu.ts`. A page's topic, colour and last list all come from it. The README's page list follows it: when a page is added, renamed or moved, change both.
+- All three repos are under CC BY 4.0 since November 11, 2026.
 - Pressed color-swatch text uses `--rbl-on-fill` (white in light mode, navy in dark) so it meets contrast in both themes.
 
 ## Verify (run before calling anything done)
@@ -26,6 +27,7 @@ CI's browser check (`scripts/verify-browser.mjs`) measures the contrast of every
 
 ## Open questions / deferred
 - The County had not certified the November 3, 2026 count by December 22. When it does: `lib/election-results-2026.ts`, `office-terms.json`, `board-elections.json` and both apps.
+- Out of date on the site: `/supervisor-promises/` still opens as if the November 3 election and the 2027 budget were ahead; `/budget-accuracy/` calls the 2027 budget "now before the Board"; the search summaries of `/tax-bill/` and `/taxpayer-impact/` still say 2026 (`lib/site-pages.ts`); `/contracts/` stops at the December 1 meeting (rerun `etl/build_contract_awards.py`).
 - Watch for a Board vote or hearing on paid parking (`agent-topics.json` lists it).
 - Add a dark-mode pass of the axe rules to `scripts/verify-browser.mjs` (contrast is already measured in both modes).
 - Figures the UNSLOP detector flagged as `invented-stat` (11 hits in `web/app` and `web/components`) need source checks.
@@ -33,6 +35,6 @@ CI's browser check (`scripts/verify-browser.mjs`) measures the contrast of every
 - Render-blocking CSS (70 to 140 ms), legacy JavaScript (about 12 KiB) and Google Analytics main-thread cost: product and analytics decisions.
 
 ## Pick up here
-Merge #256, then re-run Android #68's check and merge it, then mark iOS #94 ready and let its tests run.
+No feature work is half done. Start with the out-of-date pages listed above, then the County's certified count when it comes.
 
 _Last updated: 2026-12-23_
