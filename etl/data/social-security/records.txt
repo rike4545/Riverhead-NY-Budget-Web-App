@@ -1,0 +1,38 @@
+Records behind the /social-security/ page, read December 23, 2026. Short quotations; "..." marks words left out.
+
+THE 2026 TRUSTEES REPORT (Old-Age and Survivors Insurance and Disability Insurance)
+https://www.ssa.gov/oact/tr/2026/II_E_conclu.html
+Read from a copy of the full report (https://assets.socialsecurityreport.org/media/Social-Security-2026-Trustees-Report.pdf, sha256 fb4e1556a00d925efa03e6355f64f911656a2626eaaceeb16062687008feb683), because ssa.gov refuses automated readers.
+Conclusion, pages 28 and 29:
+  "The OASI Trust Fund is projected to have sufficient reserves to pay full benefits on time until 2032."
+  "The DI Trust Fund is projected to have sufficient reserves to pay full benefits throughout the 75-year projection period ending in 2100."
+  "Legislative action will be needed to prevent OASI reserve depletion. In the absence of such legislation, continuing income to the OASI Trust Fund at the time of reserve depletion would be sufficient to pay 78 percent of OASI benefits."
+  "Full payment of benefits until the combined reserves are depleted in 2034 implicitly assumes that the law will have been changed to permit the transfer of funds between OASI and DI as needed. At the time of reserve depletion, projected continuing income to the combined trust funds equals about 83 percent of the program cost. By 2100, continuing income equals about 65 percent of the program cost."
+  "The actuarial deficit for the combined trust funds under the intermediate assumptions is 4.42 percent of taxable payroll for the 75-year period 2026-2100, which is larger than the deficit of 3.82 percent for 2025-99 in last year's report."
+  "increasing revenue from workers and employers by raising the tax rate or the maximum level of taxable earnings, or by dedicating revenue from other sources; ... lowering benefits for some or all beneficiaries by changing certain program parameters; or ... a combination of these approaches."
+  "The Trustees recommend that lawmakers address the projected trust fund shortfalls in a timely way in order to phase in necessary changes gradually and give workers and beneficiaries time to adjust. Implementing changes sooner rather than later would allow more generations to share in the needed revenue increases or reductions in scheduled benefits."
+Highlights, page 7 (page 14 of the PDF):
+  "Increase the payroll tax rate from 12.40 percent to 16.65 percent starting in January 2026, or"
+  "Reduce scheduled benefits by 25.2 percent for all current and future beneficiaries starting in January 2026, or"
+  "Reduce scheduled benefits by 30.3 percent for only those who become eligible for benefits in 2026 and later, but not for current beneficiaries, or"
+  "Increase the payroll tax rate from 12.40 percent to 17.30 percent starting in 2034, or"
+  "Reduce scheduled benefits for all current and future beneficiaries by 28.5 percent starting in 2034, or"
+
+THE TRUSTEES' MESSAGE TO THE PUBLIC, 2026 (U.S. Treasury)
+https://home.treasury.gov/system/files/136/2026-Message-to-the-Public.pdf
+  OASI: "will be able to pay 100 percent of total scheduled benefits until the fourth quarter of 2032, one quarter earlier than projected last year."
+  Combined: "until the third quarter of 2034, unchanged from last year's report."
+  Hospital Insurance: "will be able to pay 100 percent of total scheduled benefits until the second quarter of 2033 ... sufficient to pay 89 percent of total scheduled benefits."
+  "the assumed ultimate total fertility rate was lowered from 1.90 children per woman to 1.75"; "net total immigration are lower this year"; "the OASI and DI Trust Funds will receive lower levels of revenue in the future from income taxation of Social Security benefits."
+
+U.S. CENSUS BUREAU, AMERICAN COMMUNITY SURVEY 2020-2024, RIVERHEAD TOWN (E = estimate, M = margin of error at 90 percent)
+https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/
+Table B19055, households by Social Security income (001 all, 002 with, 003 without):
+GEO_ID|B19055_E001|B19055_M001|B19055_E002|B19055_M002|B19055_E003|B19055_M003
+0600000US3610361984|14202|538|6783|615|7419|707
+Table B19065, total Social Security income of households in the past 12 months, in 2024 dollars:
+GEO_ID|B19065_E001|B19065_M001
+0600000US3610361984|181165300|19039205
+Table B01001, people by age and sex (001 everyone; 020 to 025 men 65 and over; 044 to 049 women 65 and over):
+GEO_ID|B01001_E001|B01001_E020|B01001_E021|B01001_E022|B01001_E023|B01001_E024|B01001_E025|B01001_E044|B01001_E045|B01001_E046|B01001_E047|B01001_E048|B01001_E049
+0600000US3610361984|35980|478|1160|1572|765|525|397|911|1096|1266|995|666|525

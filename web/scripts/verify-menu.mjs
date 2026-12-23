@@ -1,6 +1,6 @@
 // The site menu (lib/site-menu.ts, drawn by components/SiteNav.tsx): how its pages are organized, and that every page of the site carries it whole.
 // - at most nine topics, each with a hint, in two to five headed sections of no more than five pages;
-// - every page of the site is in the menu once, and every menu link was built;
+// - every page of the site is in the menu once, except the one hidden on purpose, and every menu link was built;
 // - the shortcuts repeat pages that have a place in a topic;
 // - each topic has its own key and its own colour, in light and dark mode, with enough contrast for the words and icons set on it;
 // - a built page holds every link inside the menu, with closed panels hidden, so no reader has to tab through 99 links.
@@ -45,7 +45,15 @@ for (const key of ['href', 'label']) {
 for (const l of all) if (l.label.length > 38) fail(`“${l.label}” is ${l.label.length} characters; keep a menu label to 38`)
 const routes = new Set(all.map((l) => l.href.split('#')[0]))
 for (const r of routes) if (!existsSync(join(root, 'out', r, 'index.html'))) fail(`the menu links ${r}, which was not built`)
-for (const p of SITE_PAGES) if (!routes.has(p.path)) fail(`${p.path} (${p.title}) is not in the menu`)
+// One page is kept out of the menu on purpose. Search lists it and every page's footer links it.
+const hidden = src.match(/export const HIDDEN_PAGE = '([^']+)'/)?.[1]
+for (const p of SITE_PAGES) if (!routes.has(p.path) && p.path !== hidden) fail(`${p.path} (${p.title}) is not in the menu`)
+if (!hidden) fail('lib/site-menu.ts names no HIDDEN_PAGE')
+else {
+  if (routes.has(hidden)) fail(`${hidden} is in the menu, so it is not hidden`)
+  if (!SITE_PAGES.some((p) => p.path === hidden)) fail(`${hidden} is not in lib/site-pages.ts, so search can't find it`)
+  for (const page of ['index.html', 'tax-bill/index.html', 'meetings/index.html']) if (!new RegExp(`<a href="[^"]*${hidden}" class="rbl-foot-leaf"[^>]*aria-label="[^"]+"`).test(readFileSync(join(root, 'out', page), 'utf8'))) fail(`out/${page} has no footer link to ${hidden}`)
+}
 for (const l of quick) if (!routes.has(l.href)) fail(`the shortcut ${l.href} has no place in a topic`)
 
 // Topic colours (site.css, "Topic colours"): four for each topic in each mode, measured against what is set on them.

@@ -34,6 +34,8 @@ const routeContracts = [
   { route: 'app/budget-changes/page.tsx', tier: 'historical-plus-current', deps: ['budget-changes'], why: 'Live adopted resolutions are sourced from the meeting-record budget-change model; do not require a proposal-stage index for this resolution ledger.' },
   { route: 'app/fund-balance-draws/page.tsx', tier: 'historical-plus-current', deps: ['fund-balance-draws'], why: 'Committed/drawn amounts must not be treated as the current unassigned balance.' },
   { route: 'app/reserves/page.tsx', tier: 'indirect', deps: ['reserve-availability', 'reserve-policy'], why: 'Reserve percentages and policy comparisons may change with appropriation totals.' },
+  { route: 'app/three-year-outlook/page.tsx', tier: 'stage-sensitive', deps: ['three-year-outlook', 'fiscal-commitments-2027'], why: 'Starts from the adopted 2027 budget. When the 2028 budget is adopted, the base year must move.' },
+  { route: 'app/capital-spending/page.tsx', tier: 'historical', deps: ['capital-spending'], why: 'Audited years 2019 to 2025. Add 2026 when its audit is accepted.' },
   { route: 'app/predict-2027/page.tsx', tier: 'stage-sensitive', deps: ['predict-2027-update'], why: 'Keep the original forecast, revised proposal-stage estimate and eventual adopted result separate.' },
   { route: 'app/taxpayer-impact/page.tsx', tier: 'stage-sensitive', deps: ['all-funds', 'budget-stages'], why: 'Allocates the newest Adopted budget’s levy by fund and labels its year; it must never read a Tentative or Preliminary.' },
   { route: 'app/tax-bill/page.tsx', tier: 'stage-sensitive', deps: ['tax-bill'], why: 'The calculator must state which published Town-wide rate it uses.' },

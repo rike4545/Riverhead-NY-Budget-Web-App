@@ -26,8 +26,8 @@ export const GROUPS: Topic[] = [
     { title: 'Limits and breaks', links: [
       ['Property-tax cap', `${base}/tax-cap/`], ['The tax-cap letter, checked', `${base}/tax-cap-letter/`], ['A 0% or 1% levy for 2027', `${base}/zero-percent-2027/`], ['IDA tax breaks', `${base}/ida/`],
     ] },
-    { title: 'Other household bills', links: [
-      ['Energy bills and Albany', `${base}/energy-bills/`], ['Optimum cable franchise and Verizon', `${base}/cable-franchise/`],
+    { title: 'Household budgets', links: [
+      ['Energy bills and Albany', `${base}/energy-bills/`], ['Optimum cable franchise and Verizon', `${base}/cable-franchise/`], ['Social Security and Riverhead', `${base}/social-security/`],
     ] },
   ] },
   { label: '2027 budget', key: 'budget', hint: 'What was adopted and what changed', sections: [
@@ -35,7 +35,7 @@ export const GROUPS: Topic[] = [
       ['The 2027 budget', `${base}/tentative-2027/`], ['What changed from 2026', `${base}/what-changed/`], ['Budget amendments', `${base}/budget-amendments-2027/`], ['Where the money goes (flow chart)', `${base}/budget-flow/`], ['How the budget is adopted', `${base}/budget-adoption/`],
     ] },
     { title: 'Forecasts and what-ifs', links: [
-      ['2027 forecast', `${base}/predict-2027/`], ['Ways to cut 2027 spending', `${base}/spending-reduction-2027/`], ['Try your own budget', `${base}/scenarios/`],
+      ['2027 forecast', `${base}/predict-2027/`], ['Three-year outlook, 2028 to 2030', `${base}/three-year-outlook/`], ['Ways to cut 2027 spending', `${base}/spending-reduction-2027/`], ['Try your own budget', `${base}/scenarios/`],
     ] },
     { title: 'Neighboring towns', links: [
       ['Brookhaven’s 2027 budget', `${base}/brookhaven-2027/`], ['Southold’s 2027 budget', `${base}/southold-2027/`],
@@ -46,7 +46,7 @@ export const GROUPS: Topic[] = [
       ['Revenue', `${base}/revenue/`], ['Grants', `${base}/grants/`], ['Budget by fund', `${base}/funds/`], ['General Fund', `${base}/general-fund/`], ['Compare budgets', `${base}/compare/`],
     ] },
     { title: 'Savings and debt', links: [
-      ['Savings and reserves', `${base}/reserves/`], ['How savings were used', `${base}/fund-balance-draws/`], ['Projects and borrowing', `${base}/capital-debt/`], ['Credit rating', `${base}/credit-rating/`],
+      ['Savings and reserves', `${base}/reserves/`], ['How savings were used', `${base}/fund-balance-draws/`], ['Projects and borrowing', `${base}/capital-debt/`], ['Capital spending, 2019 to 2025', `${base}/capital-spending/`], ['Credit rating', `${base}/credit-rating/`],
     ] },
     { title: 'Results over time', links: [
       ['Financial health', `${base}/analytics/`], ['Fiscal history, 2007 onward', `${base}/fiscal-history/`], ['Annual financial report', `${base}/annual-report/`],
@@ -86,8 +86,8 @@ export const GROUPS: Topic[] = [
     { title: 'Downtown', links: [
       ['Town Square project', `${base}/town-square/`], ['Paid parking downtown', `${base}/downtown-parking/`], ['Train station project', `${base}/train-station/`], ['Downtown Pattern Book', `${base}/pattern-book/`], ['Downtown Arts District', `${base}/arts-district/`],
     ] },
-    { title: 'Other Town sites', links: [
-      ['EPCAL at Calverton', `${base}/epcal/`], ['New Justice Court at 200 Howell', `${base}/justice-court/`], ['The former armory and the YMCA', `${base}/armory/`],
+    { title: 'Elsewhere in Town', links: [
+      ['EPCAL at Calverton', `${base}/epcal/`], ['New Justice Court at 200 Howell', `${base}/justice-court/`], ['The former armory and the YMCA', `${base}/armory/`], ['WoodSpring Suites rezoning', `${base}/woodspring-hotel/`],
     ] },
     { title: 'Plans and housing', links: [
       ['Comprehensive Plan tracker', `${base}/comprehensive-plan/`], ['2003 and 2024 plans compared', `${base}/comprehensive-plans/`], ['Community Housing Plan', `${base}/housing-plan/`],
@@ -128,6 +128,11 @@ export const GROUPS: Topic[] = [
 export const QUICK: Link[] = [
   ['Property taxes', `${base}/tax-bill/`], ['2027 budget', `${base}/tentative-2027/`], ['Employee pay', `${base}/payroll/`], ['Board votes', `${base}/meetings/`],
 ]
+
+// One page is left out of the menu on purpose: a small surprise. A leaf in the
+// footer of every page leads to it, and search finds it. scripts/verify-menu.mjs
+// checks that it stays out of the menu and can still be reached.
+export const HIDDEN_PAGE = '/cannabis/'
 
 export const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
 export const normalize = (p: string) => (p.endsWith('/') ? p : `${p}/`)

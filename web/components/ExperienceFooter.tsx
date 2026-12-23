@@ -1,4 +1,5 @@
-import { base } from '../lib/site-menu'
+import { Leaf } from 'lucide-react'
+import { HIDDEN_PAGE, base } from '../lib/site-menu'
 import TownShape from './TownShape'
 import TrendColors from './TrendColors'
 
@@ -16,6 +17,7 @@ export default function ExperienceFooter() {
             <a href={`${base}/sources/`}>Where the information comes from →</a>
             <a href={`${base}/data-quality/`}>When the information was updated →</a>
             <a href="https://ko-fi.com/riker" rel="noopener">Support this independent site on Ko-fi →</a>
+            <a href={`${base}${HIDDEN_PAGE}`} className="rbl-foot-leaf" title="A page that isn’t in the menu" aria-label="A page that isn’t in the menu"><Leaf size={16} aria-hidden="true" /></a>
           </p>
         </div>
         <TrendColors />

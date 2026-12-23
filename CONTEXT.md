@@ -29,7 +29,11 @@ CI's browser check (`scripts/verify-browser.mjs`) measures the contrast of every
 - The County had not certified the November 3, 2026 count by December 22. When it does: `lib/election-results-2026.ts`, `office-terms.json`, `board-elections.json` and both apps.
 - The Town's minutes list Resolution 2026-856 (school resource officers, September 15) as adopted; its agenda packet with results and its video say tabled. `etl/reconcile_meeting_sources.py` marks such a vote `recordConflict` and the site shows both. If the Clerk corrects the minutes, the mark goes on the next sync; then simplify `/school-resource-officers/`.
 - `/contracts/` is not rebuilt by the meeting sync: rerun `etl/build_contract_awards.py` after new meetings (last run: December 15's).
-- A seven-year reconciliation of the Capital Projects Fund (2019 to 2025) and a three-year outlook are feasible from what is on file: the State annual reports and the audits print the fund each year. The 2021 audit is a scan, and spending by project needs the Town's project ledger.
+- `/capital-spending/`: spending for every project needs the Town's ledger (the request is on the page). Add 2026 to `lib/capital-spending.ts` when its audit is accepted. The 2021 audit is a scan; its cited pages are kept as OCR text in `etl/data/audits`.
+- `/three-year-outlook/` starts from the adopted 2027 budget. Move its base year when the 2028 budget is adopted, and its pension rates each September.
+- `/woodspring-hotel/`: no vote or hearing as of December 23, 2026. Update after the Planning Board's recommendation or any Town Board action (`agent-topics.json` lists it).
+- `/cannabis/` is left out of the menu on purpose (`HIDDEN_PAGE` in `lib/site-menu.ts`). It stays off the apps' menus: Apple's rules bar hidden features. Update it after the appeal or the 2,500-foot case.
+- `/social-security/` quotes the 2026 Trustees Report. The next report is due in 2027.
 - Watch for a Board vote or hearing on paid parking (`agent-topics.json` lists it).
 - Add a dark-mode pass of the axe rules to `scripts/verify-browser.mjs` (contrast is already measured in both modes).
 - Figures the UNSLOP detector flagged as `invented-stat` (11 hits in `web/app` and `web/components`) need source checks.
@@ -37,6 +41,6 @@ CI's browser check (`scripts/verify-browser.mjs`) measures the contrast of every
 - Render-blocking CSS (70 to 140 ms), legacy JavaScript (about 12 KiB) and Google Analytics main-thread cost: product and analytics decisions.
 
 ## Pick up here
-No feature work is half done. Next: the County's certified count when it comes, and the capital fund reconciliation if the owner wants it.
+Review and merge the pull request with five new pages (capital spending, three-year outlook, WoodSpring hotel, Social Security, and the hidden cannabis page), then the two app pull requests that add the four menu pages. Next: the County's certified count when it comes.
 
 _Last updated: 2026-12-23_
