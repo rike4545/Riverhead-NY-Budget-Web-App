@@ -29,12 +29,12 @@ number and see where it came from.
 | See what each Board member voted for, and what it cost | [Board votes](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/meetings/) · [Cost of Board decisions](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/fiscal-impact/) |
 | See who holds office, until when, and how many meetings they miss | [Elected officials and their terms](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/town-history/) · [Board attendance](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/board-attendance/) |
 | Look up what Town employees were paid, 2018–2025 | [Employee pay and overtime](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/payroll/) · [Top earners](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/top-earners/) |
-| Check the Town's savings, debt and credit rating | [Savings and reserves](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/reserves/) · [Projects and borrowing](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/capital-debt/) · [Credit rating](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/credit-rating/) |
+| Check the Town's savings, debt and credit rating | [Savings and reserves](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/reserves/) · [Projects and borrowing](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/capital-debt/) · [Capital spending](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/capital-spending/) · [Credit rating](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/credit-rating/) |
 | Follow what is planned for the Town's land | [Paid parking downtown](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/downtown-parking/) · [Town Square](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/town-square/) · [Train station project](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/train-station/) · [EPCAL](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/epcal/) |
 | See how your district voted, and who funds campaigns | [Election map](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/election-map/) · [Campaign finance](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/campaign-finance/) |
 | Read the original documents, or ask for one that isn't published | [Original documents](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/sources/) · [Records the Town has not published](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/records/) |
 
-The site menu sorts 100 pages into nine topics: **Taxes**, **2027 budget**,
+The site menu sorts 104 pages into nine topics: **Taxes**, **2027 budget**,
 **Finances**, **Spending**, **Pay and staff**, **Town Board**, **Land and
 projects**, **Elections** and **Help**. Each topic has its own colour, in the
 menu, behind its pages' titles and in both apps. The menu's search finds a page
@@ -50,7 +50,7 @@ page](#every-page) below says what each one covers.
 - **Every figure traces to an official record.** Pages quote the Town's
   budgets, audits, minutes and agenda packets, and link to them. Where a record
   is missing, the figure is left blank and the page says why.
-- **The build checks itself.** More than 80 scripts in `web/scripts/verify-*.mjs`
+- **The build checks itself.** More than 90 scripts in `web/scripts/verify-*.mjs`
   compare the built pages with their records: dollar figures, votes, quotes,
   links and data freshness. A misread number they catch fails the build instead
   of reaching a page.
@@ -100,10 +100,11 @@ file, `web/lib/site-menu.ts`.
 - [A 0% or 1% levy for 2027](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/zero-percent-2027/): what a 1% increase in the 2027 town-wide levy, or none, would have taken, next to the 1.73% the Board adopted.
 - [IDA tax breaks](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/ida/): the Riverhead Industrial Development Agency's projects, 2017 to 2024: the taxes each was spared, what it paid instead, the jobs reported against those promised, and whose taxes they were.
 
-**Other household bills**
+**Household budgets**
 
 - [Energy bills and Albany](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/energy-bills/): what the State Comptroller's December 2026 report *Shock to the System* found about utility bills, the figures for LIPA and National Grid customers, this site's suggestions for the Legislature, and help paying a bill.
 - [Optimum cable franchise and Verizon](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/cable-franchise/): what the Town's 2016 agreement with Optimum provides and brings in, when it comes up for renewal, and whether a competitor could come in.
+- [Social Security and Riverhead](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/social-security/): the 2026 Trustees Report's conclusion, what a 22% cut in late 2032 would mean for the 6,783 local households that get Social Security, and what a higher payroll tax would cost the Town.
 
 ### 2027 budget
 
@@ -118,6 +119,7 @@ file, `web/lib/site-menu.ts`.
 **Forecasts and what-ifs**
 
 - [2027 forecast](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/predict-2027/): two predictions this site made before the vote, set against the budget the Board adopted.
+- [Three-year outlook, 2028 to 2030](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/three-year-outlook/): this site's own projection of the General Fund: what today's services would cost, how far a 2% levy increase goes, and sliders to change the assumptions. It is labelled unofficial. A gap in it is a budget question, not a forecast deficit: 2024 and 2025 ended $4.3 million and $7.2 million better than budgeted.
 - [Ways to cut 2027 spending](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/spending-reduction-2027/): how the retirement incentive and sourced line trims could have closed the gap between this site's forecast and the tax cap.
 - [Try your own budget](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/scenarios/): close that gap yourself, with your own mix of trims, buyout savings, new revenue and reserves.
 
@@ -141,6 +143,7 @@ file, `web/lib/site-menu.ts`.
 - [Savings and reserves](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/reserves/): the five kinds of fund balance, the Town's own reserve rules beside its neighbors', what the Board has already committed, and one way to use what is left, once.
 - [How savings were used](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/fund-balance-draws/): every 2026 resolution that spent savings, and what it paid for.
 - [Projects and borrowing](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/capital-debt/): every bond and note the Town owed at the close of 2025, the repayment schedule through 2053, and a calculator for two ways to pay for a project.
+- [Capital spending, 2019 to 2025](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/capital-spending/): seven years of the Capital Projects Fund, $41,503,945, reconciled to the audits: what it bought, who paid, why it ran below zero, how the first reports to the State differ, and what 13 finished projects cost. No published record gives spending for every project, and the page has the request that would get it.
 - [Credit rating](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/credit-rating/): Riverhead's Aa2 beside Brookhaven's AAA and other Suffolk towns, the State Comptroller's fiscal stress score, and steps that match what the rating agencies weigh.
 
 **Results over time**
@@ -222,11 +225,12 @@ file, `web/lib/site-menu.ts`.
 - [Downtown Pattern Book](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/pattern-book/): what the 2021 design guide asks for, why it never went into the zoning code, and why that may be a hard sell now.
 - [Downtown Arts District](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/arts-district/): the arts overlay district adopted in 1997: what it allows, the 2003 plan's proposals to widen it, options for doing so, and research on the arts and community life.
 
-**Other Town sites**
+**Elsewhere in Town**
 
 - [EPCAL at Calverton](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/epcal/): the failed $40 million sale and the lawsuit, what the land earns and costs now, the plans on the table, and what the record suggests weighing before the next deal.
 - [New Justice Court at 200 Howell](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/justice-court/): the plan to move the court into the former Town Hall: the $6.5 million in bonds the Board authorized, what has not happened yet, and grants that could help.
 - [The former armory and the YMCA](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/armory/): what the State law signed in December 2026 allows, what the Town has agreed with the YMCA so far, and what it means for taxpayers.
+- [WoodSpring Suites rezoning](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/woodspring-hotel/): the 122-room extended-stay hotel proposed between the two Tanger centers. Five questions residents ask about the Board's resistance, each answered from the record, and what would settle them.
 
 **Plans and housing**
 
@@ -349,7 +353,8 @@ This project uses publicly available records, including:
 - **NYSDOT** Local Highway Inventory road mileage.
 - **Division of Criminal Justice Services** Index crime counts (data.ny.gov).
 - **State law**, quoted from the State Senate's text where a page cites it (Town
-  Law, General Municipal Law, Public Officers Law, Election Law), and the
+  Law, General Municipal Law, Public Officers Law, Election Law, Cannabis Law,
+  Tax Law), and the
   **Committee on Open Government's** text of the Open Meetings Law and its
   advisory opinions.
 
@@ -362,8 +367,11 @@ This project uses publicly available records, including:
 
 - **U.S. Census Bureau**: the 2020 Census count (redistricting data, table P1),
   the latest July 1 estimates (`web/public/data/census-pep.json`), which every
-  per-resident figure divides by through `web/lib/population.ts`, and ZIP code
-  areas.
+  per-resident figure divides by through `web/lib/population.ts`, ZIP code
+  areas, and the American Community Survey's estimates of households with Social
+  Security income.
+- **Social Security's trustees**: the 2026 annual report and their message to the
+  public.
 - **Federal Audit Clearinghouse**: the federal awards in the Town's audits.
 - **Bureau of Labor Statistics** New York-area inflation, as the St. Louis Fed
   republishes it.
@@ -635,6 +643,11 @@ from other projects.
   open with a list of what is on them.
 
 #### New pages
+- [Capital spending, 2019 to 2025](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/capital-spending/) and
+  [Three-year outlook, 2028 to 2030](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/three-year-outlook/)
+- [WoodSpring Suites rezoning](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/woodspring-hotel/) and
+  [Social Security and Riverhead](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/social-security/)
+- One page that isn't in the menu. Look for the leaf.
 - [Paid parking downtown](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/downtown-parking/),
   [Train station project](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/train-station/) and
   [Downtown Arts District](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/arts-district/)

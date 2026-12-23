@@ -49,6 +49,8 @@ for (const [q, want] of [
   ['reserves', '/reserves/'], ['buyout', '/buyout/'], ['open meetings', '/open-meetings/'], ['tax cap', '/tax-cap/'],
   ['ICE', '/know-your-rights/'], ['Vail-Leavitt', '/supervisor-promises/'], ['early retirement', '/buyout/'],
   ['EMMA', '/capital-debt/'], ['CUSIP', '/capital-debt/'],
+  ['weed', '/cannabis/'], ['420', '/cannabis/'], ['dispensary', '/cannabis/'],
+  ['woodspring', '/woodspring-hotel/'], ['social security', '/social-security/'],
 ]) {
   const got = firstSite(q)
   if (got !== want) fail(`"${q}" should offer ${want} first, offered ${got ?? 'no page'}`)
