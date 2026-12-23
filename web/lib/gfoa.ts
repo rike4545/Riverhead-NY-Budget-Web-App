@@ -223,10 +223,10 @@ export const gfoaCategories: GfoaCategory[] = [
       'What were trends from prior years and their impact on the future outlook?',
     ],
     howWeAddress:
-      'A 2027 projection built from signed contract terms, the cap gap it implies, a debt schedule running to 2053, the unfunded OPEB liability, and twenty years of General Fund history behind it all.',
+      'A 2027 projection built from signed contract terms, a three-year outlook for the General Fund to 2030 with assumptions a reader can change, a debt schedule running to 2053, the unfunded OPEB liability, and twenty years of General Fund history behind it all.',
     status: 'strong', selfScore: 15,
-    link: `${base}/predict-2027/`, linkLabel: '2027 outlook',
-    gapNote: 'No multi-year forecast beyond 2027, and the Town publishes no long-range financial plan to check against.',
+    link: `${base}/three-year-outlook/`, linkLabel: 'Three-year outlook',
+    gapNote: 'The outlook is this site’s own, covers the General Fund only and stops at 2030. GFOA recommends at least five years, and the Town publishes no long-range financial plan to check against.',
   },
   {
     kind: 'content', name: 'Revenue Budget', points: 20,
@@ -294,7 +294,7 @@ export const gfoaCategories: GfoaCategory[] = [
       'What are the major projects?',
     ],
     howWeAddress:
-      'The financing side is covered well: outstanding bonds and notes, the amortization schedule, debt limit headroom, the credit rating, and a bond-versus-note calculator.',
+      'The financing side is covered well: outstanding bonds and notes, the amortization schedule, debt limit headroom, the credit rating, and a bond-versus-note calculator. Seven years of capital spending, 2019 to 2025, are reconciled to the audits.',
     status: 'partial', selfScore: 8,
     link: `${base}/capital-debt/`, linkLabel: 'Capital and debt',
     gapNote: 'There is no project-level capital plan here (what is being built, when, and at what cost) because the Town publishes no extractable capital improvement plan.',

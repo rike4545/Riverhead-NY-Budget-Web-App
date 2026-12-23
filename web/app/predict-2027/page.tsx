@@ -963,11 +963,12 @@ export default function Predict2027Page() {
 
       <section style={{ ...card, marginBottom: 16 }}>
         <h2 style={{ margin: '0 0 5px', color: 'var(--rbl-title)', fontSize: 18 }}>{adoptedBook ? 'What has changed since the September model' : 'What could still move the model'}</h2>
+        <p style={{ margin: '0 0 10px', color: 'var(--rbl-text-body)', fontSize: 14.5, lineHeight: 1.6 }}>For the years after 2027, see the <a href={`${base}/three-year-outlook/`} style={{ color: 'var(--rbl-link)', fontWeight: 700 }}>three-year outlook, 2028 to 2030</a>.</p>
         <div style={{ display: 'grid', gap: 8 }}>
           {p.watchList.map((w) => (adoptedBook && /Town Hall BAN has to become bonds/.test(w.item) ? {
             item: w.item,
             effect: 'still ahead, and not in this model',
-            detail: 'State law gives a capital bond anticipation note five years from its original issue date to convert to long-term debt. This one was issued February 21, 2023. Converting it would add a new annual debt-service line, roughly $1.3M–$1.6M a year on a 15-to-20-year term, which this model does not include. It is the largest single item on this list for the 2028 budget.',
+            detail: 'State law gives a capital bond anticipation note five years from its original issue date to convert to long-term debt. This one was issued February 21, 2023. Bonds would cost roughly $1.3M–$1.6M a year on a 15-to-20-year term. The adopted 2027 budget already pays $1,557,270 on the note ($800,000 of principal and $757,270 of interest), so the bonds would mostly replace a cost the Town has now. The interest rate they will carry isn’t known.',
           } : adoptedBook && modelMiss && /bond anticipation notes matured/.test(w.item) ? {
             item: w.item,
             effect: 'lowered 2027 debt service',
