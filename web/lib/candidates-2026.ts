@@ -111,7 +111,7 @@ export const candidates2026: Candidate[] = [
         cost:
           'Most of the budget base is personnel and mandated costs (pension, debt service, insurance) a spending freeze can’t touch. Real restraint means audits, held vacancies, and deferred equipment/capital, each of which trades a dollar saved for a service or a delayed repair.',
         tradeoff:
-          (adoptedAsPreliminary(2027) ? 'The two largest cost drivers, the PBA and SOA contracts, expire 12/31/2026; On November 17, 2026 the Board approved 2027–2030 stipulations for both: 3.75% a year, plus $500 in 2027 (Resolutions 2026-1020 and 2026-1021).' : 'The two largest cost drivers, the PBA and SOA contracts, expire 12/31/2026 and settle through binding arbitration, not a Supervisor’s pen.') + ' Much of the 2027 payroll pressure is locked until those settle.',
+          (adoptedAsPreliminary(2027) ? 'The two largest cost drivers, the PBA and SOA contracts, expire 12/31/2026. On November 17, 2026 the Board approved 2027–2030 stipulations for both: 3.75% a year, plus $500 in 2027 (Resolutions 2026-1020 and 2026-1021). Those raises are now set by contract, not a Supervisor’s pen.' : 'The two largest cost drivers, the PBA and SOA contracts, expire 12/31/2026 and settle through binding arbitration, not a Supervisor’s pen. Much of the 2027 payroll pressure is locked until those settle.'),
         anchor: { label: 'The 2027 spending-reduction package', href: '/spending-reduction-2027/' },
       },
       {
@@ -281,7 +281,10 @@ export const neutralView = {
     {
       title: 'Go at the real cost drivers, with the data',
       detail:
-        'The 2026 retirement incentive, police-overtime normalization, and the audited line-item increases in the Budget Supplement are where the recurring dollars are. Prepare early and with comparables for the PBA/SOA arbitrations expiring 12/31/2026: that is the largest single driver and it is decided by an arbitrator, not the budget.',
+        'The 2026 retirement incentive, police-overtime normalization, and the audited line-item increases in the Budget Supplement are where the recurring dollars are. ' +
+        (adoptedAsPreliminary(2027)
+          ? 'The largest single driver, the PBA and SOA contracts, was settled on November 17, 2026 for 2027–2030, so prepare early and with comparables for the round after that.'
+          : 'Prepare early and with comparables for the PBA/SOA arbitrations expiring 12/31/2026: that is the largest single driver and it is decided by an arbitrator, not the budget.'),
     },
     {
       title: 'Diversify revenue, but don’t bank it early',

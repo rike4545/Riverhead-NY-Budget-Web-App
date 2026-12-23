@@ -149,6 +149,31 @@ class EntryTest(unittest.TestCase):
         text = "TB Resolution 2026-455\n\nAUTHORIZES SUPERVISOR TO EXECUTE AN AGREEMENT WITH 3 LITTLE SCOOPS, INC.\n\nCouncilwoman Waski offered the following resolution,\n" + LICENSE
         self.assertEqual(ca.entries("2026-06-02", text, None), [])
 
+    def test_employment_contract_is_left_out(self):
+        # Resolution 2026-1095: a Town employee's terms, which the page says it leaves out.
+        self.assertIsNone(ca.kind_of("AMENDS EMPLOYMENT CONTRACT BETWEEN THE TOWN OF RIVERHEAD AND A PAYROLL SUPERVISOR"))
+        self.assertEqual(ca.kind_of("AMENDS CONTRACT WITH A VENDOR"), "agreement")
+
+
+class ClauseTest(unittest.TestCase):
+    def test_initial_does_not_end_the_clause(self):
+        # Resolution 2026-1122, cut at "John M." before.
+        body = ("NOW, THEREFORE, BE IT RESOLVED, that the Town Attorney is authorized to retain\nJohn M. Wagner, Esq., of "
+                "Certilman, Balin, Adler & Hyman, LLP as special counsel, and it be further,\nRESOLVED, that the "
+                "Town Clerk is hereby directed to forward a certified copy of this resolution to the Planning Department;")
+        self.assertTrue(ca.awarded_clause(body).endswith("Certilman, Balin, Adler & Hyman, LLP as special counsel"))
+        self.assertIn("Consulting", ca.awarded_clause("RESOLVED, that an Agreement with P.W. Grosser Consulting is approved;"))
+
+    def test_individual_bidders_address_is_not_quoted(self):
+        # The form of Resolution 2026-1060: no semicolon between the address and the boilerplate.
+        body = ("RESOLVED that the Town accepts the bid from the bidder indicated below for the pricing attached herewith:\n"
+                "A BIDDER\n1 EXAMPLE DR\nRIVERHEAD, NY 11901\nand BE IT FURTHER RESOLVED, that the Town Clerk be and is hereby "
+                "authorized to forward a copy of this resolution to the bidder;")
+        self.assertIsNone(ca.awarded_clause(body))
+
+    def test_sentence_still_ends_the_clause(self):
+        self.assertEqual(ca.awarded_clause("RESOLVED, that the bid is extended. The Clerk shall file it;"), "RESOLVED, that the bid is extended.")
+
 
 class OutputTest(unittest.TestCase):
     """The committed output."""

@@ -10,10 +10,10 @@
   "agreement": "Agreement"
  },
  "counts": {
-  "resolutions": 103,
-  "withVendor": 93,
+  "resolutions": 106,
+  "withVendor": 95,
   "withAmount": 18,
-  "meetings": 22
+  "meetings": 23
  },
  "awards": [
   {
@@ -484,7 +484,7 @@
    "amount": null,
    "basis": "none",
    "quote": null,
-   "clause": "RESOLVED, that the Supervisor is hereby authorized to execute an Agreement with P.W.",
+   "clause": "RESOLVED, that the Supervisor is hereby authorized to execute an Agreement with P.W. Grosser Consulting Engineering & Hydrogeologist, D.P.C., in substantially the same form as attached",
    "funds": [],
    "townFiscalImpact": "Yes",
    "result": "ADOPTED [UNANIMOUS]",
@@ -1034,7 +1034,7 @@
    "amount": null,
    "basis": "none",
    "quote": null,
-   "clause": "RESOLVED, that the Town Board of the Town of Riverhead hereby ratifies the appointment of Siegel & Sitler, PLLC to defend or appear in the above action commenced in Supreme Court, Suffolk County, entitled Tink & E.",
+   "clause": "RESOLVED, that the Town Board of the Town of Riverhead hereby ratifies the appointment of Siegel & Sitler, PLLC to defend or appear in the above action commenced in Supreme Court, Suffolk County, entitled Tink & E. Co., Inc. v.",
    "funds": [],
    "townFiscalImpact": "Yes",
    "result": "ADOPTED [UNANIMOUS]",
@@ -3023,6 +3023,87 @@
     "Waski": "aye"
    },
    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=12656,plainText=false)"
+  },
+  {
+   "date": "2026-12-15",
+   "resolution": "2026-1097",
+   "title": "Awards Bid for Installation of Water Main & Appurtenances - Summerwind Subdivision",
+   "kind": "bid-award",
+   "vendors": [
+    {
+     "name": "Roadwork Construction Corp",
+     "role": null
+    }
+   ],
+   "amount": null,
+   "basis": "attached",
+   "quote": null,
+   "clause": null,
+   "funds": [
+    "Water District — developer fees"
+   ],
+   "townFiscalImpact": "Yes",
+   "result": "ADOPTED [4 - 0]",
+   "adopted": true,
+   "votes": {
+    "Halpin": "absent",
+    "Rothwell": "aye",
+    "Kern": "aye",
+    "Merrifield": "aye",
+    "Waski": "aye"
+   },
+   "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=12711,plainText=false)"
+  },
+  {
+   "date": "2026-12-15",
+   "resolution": "2026-1103",
+   "title": "Ratifies Authorization for the Supervisor To Execute An Agreement With DiLandro Andrews Engineering for 1177 Osborn Avenue Salt Barns",
+   "kind": "agreement",
+   "vendors": [
+    {
+     "name": "DiLandro Andrews Engineering",
+     "role": null
+    }
+   ],
+   "amount": null,
+   "basis": "none",
+   "quote": null,
+   "clause": "RESOLVED, that the Town Board hereby ratifies authorization for the Supervisor to execute a Professional Services Agreement with DiLandro Andrews Engineering in substantially the same form annexed hereto",
+   "funds": [],
+   "townFiscalImpact": "Yes",
+   "result": "ADOPTED [4 - 0]",
+   "adopted": true,
+   "votes": {
+    "Halpin": "absent",
+    "Rothwell": "aye",
+    "Kern": "aye",
+    "Merrifield": "aye",
+    "Waski": "aye"
+   },
+   "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=12711,plainText=false)"
+  },
+  {
+   "date": "2026-12-15",
+   "resolution": "2026-1122",
+   "title": "Authorizes Town Attorney To Retain Special Counsel For Perfection Of An Appeal",
+   "kind": "services",
+   "vendors": [],
+   "amount": null,
+   "basis": "none",
+   "quote": null,
+   "clause": "RESOLVED, that the Town Attorney is authorized to retain John M. Wagner, Esq., of Certilman, Balin, Adler & Hyman, LLP as special counsel and perfect an appeal and be compensated at the rate not to exceed that which was previously authorized in this action",
+   "funds": [],
+   "townFiscalImpact": "No",
+   "result": "ADOPTED [4 - 0]",
+   "adopted": true,
+   "votes": {
+    "Halpin": "absent",
+    "Rothwell": "aye",
+    "Kern": "aye",
+    "Merrifield": "aye",
+    "Waski": "aye"
+   },
+   "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=12711,plainText=false)"
   }
  ]
 }

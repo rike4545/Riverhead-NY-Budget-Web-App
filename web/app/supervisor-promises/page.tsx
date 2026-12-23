@@ -8,6 +8,8 @@ import {
 import { checks, YEARS as T_YEARS, preparedUnder, firstFound2027, beyondTheDocument, type CheckState } from '../../lib/tentative-transparency'
 import { criteria, scores, revenueGrowth, spendingCaveats, RULE } from '../../lib/restraint-score'
 import { statedLimitPct } from '../../lib/tentative-2027'
+import { adoptedAsPreliminary } from '../../lib/budget-stages'
+import { supervisorResult2026 } from '../../lib/election-results-2026'
 
 const base = process.env.NEXT_PUBLIC_BASE_PATH || ''
 const card = { background: 'var(--rbl-surface)', border: '1px solid var(--rbl-border-subtle)', borderRadius: 16, padding: 20 } as const
@@ -51,7 +53,7 @@ const STATUS_STYLE: Record<ClaimStatus, { bg: string; fg: string }> = {
 export const metadata = {
   title: 'The Supervisor’s promises and the record',
   description:
-    'What Supervisor Jerry Halpin promised and what he says he has done, checked against the Town of Riverhead’s own votes, budgets and resolutions, plus the tests his 2027 budget will answer.',
+    'What Supervisor Jerry Halpin promised and what he says he has done, checked against the Town of Riverhead’s own votes, budgets and resolutions, plus how the 2027 budget proposal did on tests set before it came out.',
 }
 
 export default function SupervisorPromisesPage() {
@@ -70,11 +72,12 @@ export default function SupervisorPromisesPage() {
           { label: 'Roll call', text: 'how each of the five Town Board members voted.' },
         ]}
       >
-        {SUPERVISOR} became Town Supervisor in January 2026 and is on the ballot again on {ELECTION}. This page checks
-        what he promised and what he says he has done against the Town’s own records. Of the claims on his campaign
-        site, {tallyText}.{' '}
+        {SUPERVISOR} became Town Supervisor in January 2026 and ran again on {ELECTION}. In the County’s{' '}
+        {supervisorResult2026.status.toLowerCase()} count, {supervisorResult2026.candidates[0].name} leads by{' '}
+        {supervisorResult2026.margin} votes. This page checks the Supervisor’s promises, and what the Supervisor says is
+        done, against the Town’s own records. Of the claims on the campaign site, {tallyText}.{' '}
         {released
-          ? 'The biggest test is his first budget, the 2027 proposal the Town published on September 24. The tables below read it.'
+          ? `The biggest test was the first budget ${SUPERVISOR} prepared, for 2027. The Town published the proposal on September 24, and the tables below read it.${adoptedAsPreliminary(2027) ? ' The Town Board made six amendments on October 20 and adopted the budget on November 17, 2026, 5–0 (Resolution 2026-995).' : ''}`
           : 'The biggest test is still ahead: his first budget, for 2027, which fills in below as soon as the Town publishes it.'}
       </PlainCallout>
 

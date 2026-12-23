@@ -63,7 +63,7 @@ KIND_LABEL = {
 EXCLUDE_TITLE = re.compile(
     r"notice to bidders|publish and post|request for proposals? for|issuance of a request|\brejects?\b"
     r"|license|lease|intermunicipal|memorandum|accept funds|grant|polling place|runway use"
-    r"|town employee|\bCSEA\b|\bPBA\b|\bAFSCME\b|application|\bapply\b|letter of intent|donation|budget adjustment"
+    r"|town employee|employment (?:contract|agreement)|\bCSEA\b|\bPBA\b|\bAFSCME\b|application|\bapply\b|letter of intent|donation|budget adjustment"
     # Agreements with other governments, which as often bring money in as send it out.
     r"|county of suffolk|suffolk county|new york state|\bNYS\b|state of new york|U\.?S\.? department|town of brookhaven"
     r"|school district|board of elections|office for the aging|long island power authority|\bLIPA\b",
@@ -296,7 +296,11 @@ def amount_of(body: str) -> dict:
 def awarded_clause(body: str) -> str | None:
     """The RESOLVED clause that makes the award, extension or approval."""
     text = flat(body.split("THE VOTE")[0])
-    for m in re.finditer(r"RESOLVED.*?(?:;|\.\s+(?=[A-Z][a-z])|$)", text):
+    # A clause ends at a semicolon, at Resolution 2026-1122's "and it be further", or at a
+    # sentence's end. The period of an initial ("John M. Wagner", "P.W. Grosser") does not
+    # end a sentence. Leave "and BE IT FURTHER" out: ending there would print the street
+    # address of the individual who won the bid in Resolution 2026-1060.
+    for m in re.finditer(r"RESOLVED.*?(?:;|(?=,? and it be further\b)|(?<![\s.][A-Z])\.\s+(?=[A-Z][a-z])|$)", text):
         clause = m.group(0).strip(" ;")
         if pa.BOILERPLATE.search(clause):
             continue
