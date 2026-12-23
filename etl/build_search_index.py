@@ -225,7 +225,11 @@ def build():
     if sal:
         for r in sal["records"]:
             change = ""
+            # The raise is on the main job, so a stipend or a second post under
+            # the same name does not repeat it.
             c = comparison.get(r["name"])
+            if c and c["annual2026"] != r["annual"]:
+                c = None
             compared = bool(c and c.get("comparable") and c.get("raise"))
             if compared:
                 amount = c["raise"]

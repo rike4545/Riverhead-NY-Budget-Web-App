@@ -123,7 +123,7 @@
       "id": "payroll/purchasing-power",
       "web": "payroll/purchasing-power.json",
       "ios": "purchasing-power.json",
-      "sha256": "98bd8839fc5583f23397ab39af079885d2436b49a3128c30ca704c8c31973cc6",
+      "sha256": "1ec84d6b51142b5705f5b3f10b9037957f161eaea6e5273fabb8e43ee2977ba4",
       "android": "payroll/purchasing-power.json",
       "note": "Each 2026 authorized salary against the first salary on file for the same person, carried forward by the New York-area CPI-U (etl/build_purchasing_power.py). iOS reads it for the Purchasing Power view."
     },
@@ -131,7 +131,7 @@
       "id": "salary/peer-title-pay",
       "web": "salary/peer-title-pay.json",
       "ios": "peer-title-pay.json",
-      "sha256": "0c6572d1d0253e1164bbfe6973be18e15aa7ab38ed722cba82103eb0edf79b74",
+      "sha256": "e351354a723a3754fffd8cd9edecc91a1d84d02ed2937f44ef713a42aa6d3212",
       "android": "salary/peer-title-pay.json",
       "note": "The same job title in Riverhead, Southampton and Southold in 2022, 2024 and 2026, from each town's own salary records (etl/build_peer_title_pay.py). iOS reads it for the Purchasing Power view."
     },

@@ -1,4 +1,5 @@
 name,grade,title,department,group,annual_salary,is_stipend
+"Frost, Edward",,Chief,Police Officers,Police,237471.8,False
 "Willsey, Danielle",,Captain,Police Officers,Police,215381.4,False
 "Clements, Brian",,Lieutenant,Police Officers,Police,201531.81,False
 "Devereaux, Jonathan",,Lieutenant,Police Officers,Police,201531.81,False
@@ -23,13 +24,13 @@ name,grade,title,department,group,annual_salary,is_stipend
 "Prudenti, Annemarie",,Deputy Town Attorney,Town Attorney,General Fund,171435.81,False
 "DiPaola, Jeanette",,Chief Accountant,Finance,General Fund,171023.4,False
 "Hogan, Daniel",,Detective Grade II,Detectives,Police,170754.31,False
-"Dist, Wastewater",,Super,Rs/Sca/Cs,New in 2026,167305.5,False
 "Carrieri, Michael",,Detective Grade III,Detectives,Police,163860.84,False
 "Evans, Sean",,Detective Grade III,Detectives,Police,163860.84,False
 "Perez, Byron",,Detective Grade III,Detectives,Police,163860.84,False
 "Testa, Kenneth",,Town Engineer,Engineering,General Fund,162119.03,False
 "Kreymborg, Henry",,Network and Systems Coordinator,Information Technology,General Fund,160076.25,False
 "Flynn, John",,Asst Water Dist Superintendent Type I B,Water District,Water District,156639.0,False
+"Thomas, Dawn",,Community Dev Admin,Economic Development,General Fund,153968.87,False
 "Adla, Taleb",,Police Officer,Police Officers,New in 2026,152900.66,False
 "Anderson, Peter",,Police Officer,Police Officers,Police,152900.66,False
 "Bianco, William",,Police Officer,Police Officers,Police,152900.66,False
@@ -96,7 +97,6 @@ name,grade,title,department,group,annual_salary,is_stipend
 "Stevens, William",,Police Officer,Police Officers,Police,120567.07,False
 "Bergman, Gregory",10/10,Senior Planner,Planning,General Fund,115299.34,False
 "Smith, Andrew",10/9,Chief Fire Marshal,Town Attorney,General Fund,112344.89,False
-"Wastewater, Assistant",,Dist. Super,Rs/Sca/Cs,New in 2026,111020.63,False
 "Tennenberg, Laverne",,"Assessor, Chairperson",,Elected Officials,110663.0,False
 "Halpin, Jerry",,Town Supervisor,,New in 2026,110000.0,False
 "Montella, Michael",,Principal Accountant,Finance,General Fund,108438.75,False
@@ -121,6 +121,7 @@ name,grade,title,department,group,annual_salary,is_stipend
 "Hulse, Lori",,Town Justice,,Elected Officials,96872.0,False
 "Walter, Sean",,Town Justice,,Elected Officials,96872.0,False
 "Buckner, Nicole",9/5A,Town Investigator,Town Attorney,General Fund,96262.97,False
+"Wooten, James",,Town Clerk,,Elected Officials,96085.0,False
 "Brown, Dana",,Assessor,,Elected Officials,96085.0,False
 "Lipinsky, Meredith",,Assessor,,Elected Officials,96085.0,False
 "Zaneski, Laurie",,Receiver of Taxes,,Elected Officials,96085.0,False
@@ -128,6 +129,7 @@ name,grade,title,department,group,annual_salary,is_stipend
 "Eastwood, Colleen",4/19,Recreation Supervisor,Recreation,General Fund,93572.32,False
 "Occhiogrosso, Karen",7/9,Paralegal,Town Attorney,General Fund,93312.4,False
 "McKay, Steven",16/19,Grounds Maintenance Supervisor,Buildings & Grounds,General Fund,92645.21,False
+"DeFilippis, Theresa",6/11A,Network and Systems Specialist II,Information Technology,General Fund,92566.32,False
 "Keller, Daniel",17/18,Sr. Water Treatment Plant Operator Type I B,Water District,Water District,92355.7,False
 "Dick, Andrew",,Deputy Highway Superintendent,Transportation Administration,Highway,92147.0,False
 "Blackmore, Melissa",7/8A,Accountant,Finance,New in 2026,92097.61,False
@@ -135,8 +137,6 @@ name,grade,title,department,group,annual_salary,is_stipend
 "Thompson, Daniel",5/14,Housing Inspector,Economic Development,General Fund,91136.79,False
 "Striplin-Tio, Ashley",,Town Personnel Officer,Human Resources,General Fund,90409.52,False
 "Hubbard, Jason",16/17A,Sr Water Trt. Plant Operator IIB,Water District,Water District,90116.87,False
-"Waste, Sr",,Water Trmt Plant Operator IIIA,Rs/Sca/Cs,New in 2026,89403.16,False
-"Tmt, Wastewater",,Plant Oper II,Rs/Sca/Cs,New in 2026,88287.3,False
 "Buczynski, Julia",,Police Officer,Police Officers,Police,88233.47,False
 "Doscinski, Brett",,Police Officer,Police Officers,Police,88233.47,False
 "Lazar, Anthony",,Police Officer,Police Officers,Police,88233.47,False
@@ -154,8 +154,10 @@ name,grade,title,department,group,annual_salary,is_stipend
 "Godzieba, Benjamin",14/16,Water District Maintenance Crew Leader,Water District,Water District,85008.16,False
 "Mottern, Joan",5/11,Administrative Assistant (HWY),Transportation Administration,General Fund,84870.72,False
 "Kellar, John",15/15,Water Treatment Plant Operator Type II B,Water District,Water District,84717.96,False
+"Merker, William",12/17,Maintenance Mechanic III,Gf/Stlt,Street Lighting,83981.59,False
 "Del Vecchio, Carol",15/18,Senior Account Clerk,Town Clerk,General Fund,83917.87,False
 "Inghingolo, Michael",6/7A,Building Inspector,Building,General Fund,83562.23,False
+"Smith, James",12/15A,Maintenance Mechanic III,Gf/Stlt,Street Lighting,81595.29,False
 "Sulzer, Scott",8/19,Maintenance Mechanic III,Buildings & Grounds,General Fund,81341.16,False
 "Triebwasser, Anna",6/6A,GIS Technician III,Information Technology,General Fund,81311.2,False
 "Schandel, Ashley",,Assistant Superintendent of Recreatiob,Recreation,General Fund,81000.0,False
@@ -168,7 +170,6 @@ name,grade,title,department,group,annual_salary,is_stipend
 "Danowski, Marisa",7/P,Site Plan Reviewer,Planning,General Fund,78734.86,False
 "Rutt, Joseph",7/P,Junior Civil Engineer,Engineering,New in 2026,78734.86,False
 "Ayala, Juan",7/18,Maintenance Mechanic II,Buildings & Grounds,General Fund,78501.24,False
-"Wastewater, Sr.",,Treatment Plant Operator 3A,Rs/Sca/Cs,New in 2026,77225.45,False
 "Marshak, Dionne",,Personnel Assistant,Human Resources,General Fund,77173.77,False
 "Wulffraat, Lisa",15/13A,Account Clerk,Assessors,General Fund,76832.03,False
 "Schwarz, Christopher",6/4A,Electrical Inspector,Building,General Fund,76809.16,False
@@ -187,7 +188,6 @@ name,grade,title,department,group,annual_salary,is_stipend
 "Tedesco, Robert",9/13,Heavy Equipment Operator,,Highway,73858.21,False
 "Witt, Jeffrey",9/13,Construction Equipment Operator,,Highway,73858.21,False
 "Kornafel, Cheryl",9/19,Account Clerk,Police Civilian,General Fund,73638.68,False
-"Account, Senior",,Clerk,Rs/Sca/Cs,New in 2026,73550.41,False
 "Popino, Donald",6/P,Harbormaster I,Harbormaster,New in 2026,73432.62,False
 "Palmer, Jordan",6/P,Fire Marshal I,Town Attorney,New in 2026,73432.62,False
 "Keller, Elizabeth",4/8A,Community Development Program Analyst,Economic Development,General Fund,73430.8,False
@@ -238,7 +238,6 @@ name,grade,title,department,group,annual_salary,is_stipend
 "Enaya, Mahmoud",8/7,Auto Mechanic II,Municipal Garage Employees,New in 2026,63646.82,False
 "Davis, Keith",6/8A,Automotive Equipment Operator,,Highway,63637.66,False
 "Baird, Kim",1/7A,Public Safety Dispatcher I,Police Civilian,General Fund,63286.51,False
-"Trt, Wastewater",,Plnt Operator Trainee,Rs/Sca/Cs,New in 2026,63271.37,False
 "Behr, Cheryl",9/11,Account Clerk,Juvenile Aid Bureau,General Fund,62967.96,False
 "Bowe, Howard",3/10A,Groundskeeper I,Buildings & Grounds,General Fund,62868.95,False
 "Waskowiak, Lauren",12/7,Senior Justice Court Clerk,Justice Court,General Fund,62549.29,False
@@ -268,7 +267,6 @@ name,grade,title,department,group,annual_salary,is_stipend
 "Blackmore, Andrew",7/4A,Maintenance Mechanic II,Buildings & Grounds,General Fund,58923.83,False
 "Colon, Michael",7/4A,Maintenance Mechanic II,Buildings & Grounds,General Fund,58923.83,False
 "Mabanta, Kristen",11/5A,Justice Court Clerk,Justice Court,General Fund,58778.07,False
-"Treatment, Wastewater",,Plant Operator Trainee,Rs/Sca/Cs,New in 2026,58734.15,False
 "Calderon, Christopher",9/P,Water Treatment Plant Operator Trainee,Water District,New in 2026,58734.15,False
 "LaRocco, Paul",9/P,Water Treatment Plant Operator Trainee,Water District,New in 2026,58734.15,False
 "LeCann, Vanessa",,Deputy Town Clerk,Town Clerk,General Fund,58661.49,False
@@ -278,7 +276,6 @@ name,grade,title,department,group,annual_salary,is_stipend
 "McGarrity, Brian",6/5,Automotive Equipment Operator,,New in 2026,58628.32,False
 "Sostre, Steven",6/5,Automotive Equipment Operator,,New in 2026,58628.32,False
 "Urbinati, Frank",6/5,Automotive Equipment Operator,,New in 2026,58628.32,False
-"Mechanic, Maintenance",,II,Rs/Sca/Cs,New in 2026,58198.74,False
 "Avelar Gonzalez, Yenci",11/4A,Justice Court Clerk- Spanish Speaking,Justice Court,General Fund,57371.18,False
 "Biancospino, Kathleen",11/4A,Justice Court Clerk,Justice Court,General Fund,57371.18,False
 "Sostre, Angelo",6/4,Automotive Equipment Operator,Sanitation Department & Yard Waste Program,General Fund,57197.08,False
@@ -346,3 +343,4 @@ name,grade,title,department,group,annual_salary,is_stipend
 "Acevedo, Marjorie",,Member,Assessment Review Board,Boards,1200.0,False
 "Hogan, Jeanne",,Member,Assessment Review Board,Boards,1200.0,False
 "Mills, Brian",,Member,Assessment Review Board,Boards,1200.0,False
+"LeCann, Vanessa",,Deputy Registrar,Registrar Of Vital Statistics,General Fund,1000.0,False
