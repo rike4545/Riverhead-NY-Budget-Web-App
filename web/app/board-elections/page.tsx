@@ -3,6 +3,7 @@ import ElectionPictures from '../../components/infographics/ElectionPictures'
 import PageShell from '../../components/PageShell'
 import PlainCallout from '../../components/PlainCallout'
 import data from '../../public/data/board-elections.json'
+import { inOffice, longDate, nextTerm } from '../../lib/office-terms'
 import {
   electedRequirements, notRequired, termLimitNote, appointedStaff, disclaimer,
   elector, electedOffices, oddYearElections,
@@ -34,6 +35,13 @@ type PriorElection = { year: number; status?: string; turnoutNote: string; turno
 
 const pct = (n: number, d: number) => `${((n / d) * 100).toFixed(1)}%`
 const num = (n: number) => n.toLocaleString()
+
+/** When the member's term ends, and the next one for someone already re-elected (lib/office-terms.ts). */
+function termEnds(name: string) {
+  const term = inOffice().find((t) => name.endsWith(t.last))
+  const next = term && nextTerm(term)
+  return term ? `. Term ends ${longDate(term.ends)}${next ? `; re-elected through ${longDate(next.ends)}` : ''}` : ''
+}
 
 export default function BoardElectionsPage() {
   const { population, registeredVoters } = data.denominators
@@ -79,7 +87,7 @@ export default function BoardElectionsPage() {
                 <span style={{ fontSize: 18, fontWeight: 900, color: 'var(--rbl-title)' }}>{m.name}</span>
                 <span style={{ color: 'var(--rbl-text-muted)', fontWeight: 700, marginLeft: 8 }}>{m.office} · {m.party}</span>
               </div>
-              <span style={{ color: 'var(--rbl-text-muted)', fontSize: 13, fontWeight: 700 }}>{m.electionLabel}</span>
+              <span style={{ color: 'var(--rbl-text-muted)', fontSize: 14, fontWeight: 600 }}>Elected {m.electionLabel}{termEnds(m.name)}</span>
             </div>
 
             <div style={{ margin: '12px 0' }}>

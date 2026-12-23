@@ -38,7 +38,7 @@ function* sourceFiles(dir) {
 }
 
 const EMOJI = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{26FF}\u{2B50}\u{2705}]/u
-const STRIPE = /border(?:Left|Right)\s*:\s*['`]([2-9]|\d{2,})px solid/
+const STRIPE = /border(?:Left|Right)\s*:[^,\n]*['`]([2-9]|\d{2,})px solid/ // a stripe chosen by a condition counts too
 const VAGUE_LABEL = />\s*(Learn more|Read more|Click here|Submit|OK|Go)\s*</i
 const PLACEHOLDER = /lorem ipsum|placeholder text|\b(John|Jane) Doe\b|\$X,XXX/i
 const NO_OUTLINE = /outline\s*:\s*['"]?(none|0)\b/

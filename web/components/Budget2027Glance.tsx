@@ -1,6 +1,7 @@
 import TentativeReleased from './TentativeReleased'
 import { SeptemberModel, StageTable, adoption2027 } from './PreliminaryUpdate'
 import { stageDoc } from '../lib/budget-stages'
+import TopicIcon from './TopicIcon'
 
 // The home page's 2027 budget box, cut to what can be taken in at a glance: one
 // sentence with the adopted figures, the town-wide levy and tax rate against
@@ -28,13 +29,14 @@ export default function Budget2027Glance() {
   ]
 
   return (
-    <section aria-labelledby="glance-title" className="home-card home-glance">
-      <h2 id="glance-title">The 2027 budget at a glance</h2>
+    <section aria-labelledby="glance-title" data-topic="budget" className="home-card home-glance">
+      <h2 id="glance-title"><TopicIcon topic="budget" size={22} /> The 2027 budget at a glance</h2>
       <p className="home-card-lead">
+        <strong>{usd(a.totals.appropriations)}</strong> across all funds.{' '}
         {adoption2027?.date
-          ? <>The Town Board adopted it on {longDate(adoption2027.date)}{adoption2027.resolution ? <> (Resolution {adoption2027.resolution.replace('#', '')}, <span style={{ whiteSpace: 'nowrap' }}>{adoption2027.vote}</span>)</> : null}</>
-          : <>The Town has published its 2027 Adopted Budget</>}
-        : {usd(a.totals.appropriations)} across all funds. The town-wide levy is {usd(w.levy)}, {change(w.levy, w.priorLevy)} from 2026.
+          ? <>The Town Board adopted it on {longDate(adoption2027.date)}{adoption2027.resolution ? <> (<span style={{ whiteSpace: 'nowrap' }}>Resolution {adoption2027.resolution.replace('#', '')}</span>, <span style={{ whiteSpace: 'nowrap' }}>{adoption2027.vote}</span>)</> : null}.</>
+          : <>The Town has published its 2027 Adopted Budget.</>}{' '}
+        The town-wide levy, the part raised from property taxes on every bill, is {usd(w.levy)}, {change(w.levy, w.priorLevy)} from 2026.
       </p>
       <div className="home-glance-bars">
         {rows.map((r) => {

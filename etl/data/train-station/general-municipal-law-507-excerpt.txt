@@ -1,0 +1,6 @@
+# New York General Municipal Law section 507, subdivision 2, paragraph (d) (urban renewal: disposition of property), from a public copy of the law.
+# Source: https://newyork.public.law/laws/n.y._general_municipal_law_section_507
+# Text of the web page; kept so web/scripts/verify-train-station.mjs can check what the page says.
+
+[507(2)(d)]
+(d) to any person, firm or corporation designated by the agency as a qualified and eligible sponsor pursuant to the provisions of clause (1) of subsection (c) of this subdivision without public auction or sealed bids, provided that (1) the price or rental to be paid by such sponsor for such property and all other essential terms and conditions of such sale, lease or other disposition shall be included in the notice published by the agency pursuant to the said clause (1) of subsection (c) of this subdivision, (2) that such sale, lease or other disposition be approved by the governing body after a public hearing held not less than ten days after the publication of such notice

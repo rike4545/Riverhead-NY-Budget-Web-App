@@ -113,7 +113,7 @@ export default function CommunityPreservationFundPage() {
       <section style={{ ...card, marginBottom: 16, background: 'var(--rbl-success-bg)', border: '1px solid var(--rbl-success-border)', borderColor: 'var(--rbl-success-border)' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
           <h3 style={{ margin: 0, color: 'var(--rbl-success-strong)' }}>Adopted: paying off the remaining preservation debt 5 years early</h3>
-          <span style={{ background: 'var(--rbl-fill-success)', color: 'white', fontWeight: 700, fontSize: 13, padding: '3px 10px', borderRadius: 999 }}>Adopted {cpfDebtPayoffProposal.adoptedDate}</span>
+          <span style={{ background: 'var(--rbl-fill-success)', color: 'var(--rbl-on-fill)', fontWeight: 700, fontSize: 13, padding: '3px 10px', borderRadius: 999 }}>Adopted {cpfDebtPayoffProposal.adoptedDate}</span>
         </div>
         <p style={{ color: 'var(--rbl-success-strong)', fontSize: 14.5, lineHeight: 1.65 }}>
           On {cpfDebtPayoffProposal.adoptedDate} the Town Board voted{' '}

@@ -29,14 +29,16 @@ number and see where it came from.
 | See what each Board member voted for, and what it cost | [Board votes](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/meetings/) · [Cost of Board decisions](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/fiscal-impact/) |
 | Look up what Town employees were paid, 2018–2025 | [Payroll](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/payroll/) |
 | Check the Town's savings, debt and credit rating | [Savings and reserves](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/reserves/) · [Projects and borrowing](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/capital-debt/) |
-| Follow land use: EPCAL, downtown, tax breaks | [EPCAL](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/epcal/) · [Pattern Book](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/pattern-book/) · [Arts District](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/arts-district/) · [IDA tax breaks](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/ida/) |
+| Follow land use: EPCAL, downtown, tax breaks | [EPCAL](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/epcal/) · [Pattern Book](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/pattern-book/) · [Arts District](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/arts-district/) · [Train station project](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/train-station/) · [IDA tax breaks](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/ida/) |
 | See who funds Town campaigns | [Campaign finance](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/campaign-finance/) |
 | Read the original documents | [Source library](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/sources/) |
 
-The site menu lists 98 pages: quick links to property taxes, Board votes and
-search, and seven menus, **2027 budget**, **Finances**, **Pay and staff**,
-**Spending checks**, **Land use**, **Elections** and **Help**. Every fund also
-has a page of its own. [Every page](#every-page) below says what each covers.
+The site menu holds 101 pages in nine topics: **Taxes**, **2027 budget**,
+**Finances**, **Spending**, **Pay and staff**, **Town Board**, **Land and
+projects**, **Elections** and **Help**. Each topic has its own colour, in the
+menu, behind its pages' titles and in both apps. The menu's search finds a page
+by what it is about ("apartments" finds the train station project). Every fund also has a page
+of its own. [Every page](#every-page) below says what each covers.
 
 <p>
   <img src="docs/images/epcal-desktop.jpg" alt="The EPCAL page: where the Town's Calverton land stands" width="70%">
@@ -47,7 +49,7 @@ has a page of its own. [Every page](#every-page) below says what each covers.
 - **Every figure traces to an official record.** Pages quote the Town's
   budgets, audits, minutes and agenda packets, and link to them. Where a record
   is missing, the figure is left blank and the page says why.
-- **The build checks itself.** 69 scripts in `web/scripts/verify-*.mjs`
+- **The build checks itself.** More than 80 scripts in `web/scripts/verify-*.mjs`
   compare the built pages with their records: dollar figures, votes, quotes,
   links and data freshness. A misread number fails the build instead of
   reaching a page.
@@ -104,6 +106,7 @@ one on phones, and first under **Pay and staff** on desktop):
 - **Community Preservation Fund** (`/community-preservation-fund`): the 2% transfer-tax revenue history and what its swings mean.
 - **Community Housing Plan** (`/housing-plan`): the one Peconic Bay requirement Riverhead has not met.
 - **Downtown Arts District** (`/arts-district`): the arts overlay district the Town Board adopted in 1997 (Town Code Article XXXVI): what it allows, the 2003 plan's unadopted proposals to widen it, options for doing so, places that tried it, and research on the arts and community life. Plan quotes are checked against kept excerpts in `etl/data/arts-district/` by `scripts/verify-arts-district.mjs`.
+- **Train Station Project** (`/train-station`): the Town-owned parking lot across from the LIRR station and the County lot tied to it: the 2021, 2022 and 2026 rounds side by side, the Board votes on both (read from the meeting data at build time), questions to ask before a deal is signed, and which of the Town's 11 downtown documents still apply. Quotes and figures are checked against kept excerpts in `etl/data/train-station/` by `scripts/verify-train-station.mjs`; terms known only from news reports are labelled.
 - **Energy Bills** (`/energy-bills`): what the State Comptroller's December 2026 report *Shock to the System* found about utility bills, the Long Island figures for LIPA and National Grid, the measures the State has already taken, this site's suggestions for the Assembly (each tied to the report), who represents Riverhead, and help paying a bill. Quotes are checked against passages kept in `etl/data/energy-bills/` by `scripts/verify-energy-bills.mjs`.
 - **Community** (`/community`): population, the tax base, the largest taxpayers and assessment disputes.
 
@@ -116,7 +119,7 @@ one on phones, and first under **Pay and staff** on desktop):
 - **2026 Buyout** (`/buyout`): the final CSEA, PBA and SOA retirement-incentive terms, eligibility and likely savings.
 - **Police Spending & Crime** (`/police-crime`): police appropriations next to the Index crime the department reports to the State.
 - **School Resource Officers** (`/school-resource-officers`): who pays for them, and every funding route proposed.
-- **Supervisors & Council History** (`/town-history`): who has held each seat since 2004.
+- **Elected Officials and Their Terms** (`/town-history`): every elected official in office now, when the term ends and when the seat is next on the ballot, and who has held the Supervisor's and Council seats since 2004.
 - **Board Elections** (`/board-elections`): the vote counts that elected each current member.
 - **Running for Town Office** (`/run-for-office`): who may run, the seven Town seats on the November 2027 ballot, how many petition signatures each route needs, the 2027 dates worked out from the Election Law, and the steps from petition to Election Day. `scripts/verify-run-for-office.mjs` checks the dates against the statutes' rules and the counts against the election data.
 - **Campaign Finance** (`/campaign-finance`): every current and recent member's committee and both town party committees, from New York State's campaign-finance data. It covers:
@@ -130,6 +133,8 @@ one on phones, and first under **Pay and staff** on desktop):
 - **Supervisor's Promises** (`/supervisor-promises`): commitments checked against the record.
 - **State of the Town Addresses** (`/state-of-the-town`): what each Supervisor said in their inaugural and yearly addresses, and what the law requires.
 - **Open Meetings Law** (`/open-meetings`): what the law requires, and what the Town's records show.
+- **Paid Parking Downtown** (`/downtown-parking`): the draft plan the Town Board reviewed on December 17, 2026 to charge for three downtown lots. A map tool prices a visit by the draft's own rules; the page then sets out the benefits and drawbacks, shows that the draft's occupancy figures match a one-day count from July 2018, compares what it could raise with the parking district's money, and gives this site's suggested steps, labelled as its own view. The draft's text and the passages the page relies on are kept in `etl/data/downtown-parking/`, and `scripts/verify-downtown-parking.mjs` checks the page against them.
+- **A 90-day Communications Plan** (`/communications-plan`): this site's own proposal for keeping residents informed, beside what the Town does now: its newsletter, news page, email alerts and the budget lines for public information, 2019 to 2027. What the Town's pages showed on December 22, 2026 is kept in `etl/data/communications-plan/`, and `scripts/verify-communications-plan.mjs` checks the page against it.
 
 ## Research
 - **Start Here** (`/guide`): a plain-English guide to every tool, a budget primer, and links to the glossary and accounting basics.
@@ -166,7 +171,7 @@ one on phones, and first under **Pay and staff** on desktop):
 - **Preserved Land** (`/preserved-land`): every preserved farm parcel, by who holds the rights and when.
 - **Board Votes** (`/board-votes`): how each member voted when the Board did not agree, and who votes with whom.
 - **Top Earners and Overtime** (`/top-earners`): how many people the Town paid $100,000 and $200,000 or more, how much was overtime and buy-outs, how it changed from 2018 to 2025, and how Riverhead compares with Newsday's 2025 count of Long Island's towns and cities, including the police department's average pay, the region's highest.
-- **Board Attendance** (`/board-attendance`): how many meetings and votes each member has missed since January 2025, and what an absence changes.
+- **Board Attendance** (`/board-attendance`): how many meetings each Town Board member has missed, by term and by year since 2015, and what an absence changes.
 - **Budget Flow** (`/budget-flow`): the 2027 Preliminary budget from revenue, through the funds, to spending.
 - **Grants** (`/grants`): grants and State and federal aid received since 2018, and each grant the Board accepted since 2025 with its award and cost share.
 - **Assessment Roll** (`/assessment`): market value by property class, exemptions, home values and what changed between the 2026 tentative and final rolls.
@@ -183,8 +188,8 @@ the numbers are labeled and sourced (`/evidence`).
 
 ## Search
 
-The search covers about 17,400 records: the site's own 98 pages, 848 budget
-lines, 1,228 employee pay records, 347 authorized salaries, about 2,180 Town
+The search covers about 17,400 records: the site's own 100 pages, 848 budget
+lines, 1,228 employee pay records, 345 authorized salaries, about 2,180 Town
 Board votes, 19 funds and about 12,650 pages from 133 financial documents.
 The counts grow as the pipeline adds records.
 
@@ -324,8 +329,11 @@ Every page shows when its data was last refreshed.
 | `build_campaign_reports.py` | Each committee's 2026 General Election reports from data.ny.gov, by report and schedule. If data.ny.gov cannot be reached, the last copy stays and the run shows a warning |
 | `build_campaign_totals.py` | Each committee's stored figures on `/campaign-finance/`: what it raised, refunded and borrowed, its in-kind gifts, and what it owed at its latest report. It writes `campaign-finance-totals.json` and never the hand-typed `campaign-finance.json`. The rules match the page's live Refresh: money moved between one official's own committees is not counted twice. If data.ny.gov cannot be reached, the last figures stay |
 | `build_donation_map.py` | Each committee's itemized contributions (Schedules A to C) by ZIP code and year, from the same data.ny.gov dataset, for `/donation-map/` (`campaign-donations-by-zip.json`). No names or addresses are kept. If data.ny.gov cannot be reached, the last file stays |
+| `build_town_shape.py` | The Town's outline and its preserved farmland as drawings (`geo/riverhead-outline.json`, `geo/riverhead-farmland-shape.json`), made from the two County GIS files the site already holds: the election districts and the farmland parcels. Run it after either changes |
 | `build_preserved_land.py` | Riverhead's preserved-farmland parcels from the County GIS (`geo/riverhead-preserved-farmland.json`), with who holds the rights, acres, year and hamlet, never the address. If the GIS cannot be reached, the last file stays |
 | `build_vote_agreement.py` | Each contested resolution since 2025 and how often each pair of Board members voted alike (`vote-agreement.json`), from the site's own voting record; it reruns whenever the meeting records change |
+| `build_board_attendance.py` | How many meetings and votes each Board member missed, by term and by year since 2015 (`board-attendance.json`), for `/board-attendance/`. Terms come from the hand-entered `office-terms.json`; the meetings from the voting record since 2025 and `etl/data/past-minutes` before that. It reruns whenever the meeting records change, and says so if someone votes who has no term on file |
+| `import_past_minutes.py` | Run by hand: the 2015 to 2024 Town Board minutes from the Town's portal, cut down to the heading, who attended and the votes (`etl/data/past-minutes`). It stops if a transcript's attendance list disagrees with its roll calls, or if a year's resolution numbers have a gap no missing meeting explains. Needs poppler-utils and tesseract |
 | `build_grants.py` | Grants and State and federal aid the Town received each year since 2018, by revenue account, from the State Comptroller's data, and each single audit's federal awards from the Federal Audit Clearinghouse (`grants-received.json`). It stops if an audit's federal total differs from the Comptroller's. If a source cannot be reached, the last file stays. The award-by-award list (`grants-awards.json`) is hand-curated from Board resolutions |
 | `build_assessment_roll.py` | Run by hand when the Assessor posts a roll (tentative by May 1, final in September): town-wide totals from the 2026 tentative and final rolls (`assessment-roll-2026.json`) by property class, roll section, school district and exemption, and the spread of one-family home values. No owner, address or single parcel's value is kept. It writes nothing unless the parcel records add to the roll's own section totals. Needs `pdftotext` |
 | `build_election_map.py` | Riverhead's 22 election-district boundaries from the County GIS (`riverhead-districts.json`) and each district's votes in the 2026 and 2025 general elections from the Board of Elections' results site, plus every Supervisor race and each November's turnout since 2013 from the County's final results pages (`riverhead-map.json`), for `/election-map/`. A candidate on several party lines is counted once. If a source cannot be reached, its file stays as it was |
@@ -724,10 +732,10 @@ record, news, video or machine transcript; checked by
 `web/scripts/verify-supervisor-addresses.mjs`.
 
 #### 🏛️ The former armory and the YMCA — `/armory`
-What the 2011 State law (Chapter 495) allows at the former armory at 1405 Old
-Country Road, and how S.8378-B / A.8809-B, passed by the Senate on May 14 and
-the Assembly on June 5, 2026 but not yet law, would let the Town lease it to
-the YMCA of Long Island for 99 years at $1. Quotes the Town's home rule
+How Chapter 582 of the Laws of 2026 (S.8378-B / A.8809-B), signed on December
+19, 2026, lets the Town lease the former armory at 1405 Old Country Road to the
+YMCA of Long Island for 99 years at $1, and what the 2011 law (Chapter 495)
+allowed before. No lease has been signed. Quotes the Town's home rule
 requests and its non-binding letter of intent with the YMCA (Resolution
 2026-520), what the YMCA would offer, the ambulance corps' temporary use, and
 where the records disagree. Data: hand-curated `web/public/data/armory.json`;

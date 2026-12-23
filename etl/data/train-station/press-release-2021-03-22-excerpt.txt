@@ -1,0 +1,9 @@
+# Town of Riverhead press release on public input for the Town Square, March 22, 2021.
+# Source: https://www.townofriverheadny.gov/DocumentCenter/View/468
+# Text extracted with pdftotext; kept so web/scripts/verify-train-station.mjs can check what the page says.
+
+[page 2]
+Upon being awarded an $800,000 grant from Empire State Development, the Town of
+Riverhead leveraged $612,000 in Suffolk County water quality funding and $400,000 in Suffolk
+County Jump Start funding to enter into contract to acquire three parcels that will result in the
+Town Square.

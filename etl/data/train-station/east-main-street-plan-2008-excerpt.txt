@@ -1,0 +1,12 @@
+# Draft East Main Street Urban Renewal Plan Update 2008, Town of Riverhead Community Development Agency with AKRF, Inc., May 2008.
+# Source: https://www.townofriverheadny.gov/DocumentCenter/View/438
+# Text extracted with pdftotext; kept so web/scripts/verify-train-station.mjs can check what the page says.
+
+[PDF page 8]
+boundary is approximately 41 acres and includes 90 separate Suffolk County Tax Map parcels.
+More than 98 percent of the land within the EMSURA is developed or in active use, including
+
+[PDF page 36]
+51. Construct a parking garage to serve the EMSURA that would result in a net increase in
+parking supply of approximately 1,100 spaces.
+52. Install a traffic signal at the intersection of CR 94 at County Center Spur.

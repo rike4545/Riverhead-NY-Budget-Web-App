@@ -1,8 +1,8 @@
 {
  "title": "Supervisors & Council Members, 2004–2026",
  "asOf": "2026",
- "intro": "Who has held Riverhead's top elected offices over roughly the last two decades: sourced from RiverheadLOCAL, Riverhead News-Review, and campaign/election records.",
- "scopeNote": "This is not a complete roster back to the Town's 1792 founding: the town's own Historian's office cites Daniel Well as its first Supervisor, elected at the town's first meeting in April 1792, and Sylvester Miller as its longest-serving (1841–1861), but a full year-by-year record isn't published online. This page covers what could be sourced for the last ~20 years. The Town Board always has a Supervisor plus four council seats; coverage is complete for every seat from 2016 onward, but thinner for 2008–2016, when not every seat-holder could be pinned down with a specific source. If you can source a correction or fill a gap, please flag it.",
+ "intro": "Who has held Riverhead's top elected offices over roughly the last two decades, from the Town's own minutes and resolutions, election results, RiverheadLOCAL and the Riverhead News-Review.",
+ "scopeNote": "This is not a complete roster back to the Town's 1792 founding: the town's own Historian's office cites Daniel Well as its first Supervisor, elected at the town's first meeting in April 1792, and Sylvester Miller as its longest-serving (1841–1861), but a full year-by-year record isn't published online. This page covers what could be sourced for the last ~20 years. The Town Board always has a Supervisor plus four council seats; every seat is covered from January 2010 on, but the council list is thinner before that, when not every seat-holder could be pinned down with a specific source. If you can source a correction or fill a gap, please flag it.",
  "supervisors": [
   {
    "name": "Phil Cardinale", "party": null, "termStart": "2004-01-01", "termEnd": "2010-01-01",
@@ -11,8 +11,8 @@
   },
   {
    "name": "Sean Walter", "party": "R", "termStart": "2010-01-01", "termEnd": "2018-01-01",
-   "note": "Elected four times, serving 2010–2017; defeated by Laura Jens-Smith in the November 2017 election. Later elected Riverhead Town Justice in 2020.",
-   "sources": ["Riverhead News-Review, “Q&A with outgoing Riverhead Town supervisor Sean Walter” (Dec. 2017).", "RiverheadLOCAL, “Sean Walter sworn in as Riverhead town justice” (Nov. 2020)."]
+   "note": "Elected four times, serving 2010–2017; defeated by Laura Jens-Smith in the November 2017 election. Later elected Riverhead Town Justice, in 2020 and again in 2024.",
+   "sources": ["Riverhead News-Review, “Q&A with outgoing Riverhead Town supervisor Sean Walter” (Dec. 2017).", "RiverheadLOCAL, “Sean Walter sworn in as Riverhead town justice” (Nov. 2020).", "Town Board minutes, December 17, 2024 (oath of office)."]
   },
   {
    "name": "Laura Jens-Smith", "party": "D", "termStart": "2018-01-01", "termEnd": "2020-01-01",
@@ -31,8 +31,8 @@
   },
   {
    "name": "Jerome Halpin", "party": "D", "termStart": "2026-01-01", "termEnd": null,
-   "note": "Currently serving. A pastor of North Shore Christian Church for about 22 years and a political newcomer before winning the Supervisor race by 37 votes.",
-   "sources": ["RiverheadLOCAL, “Pastor Jerry Halpin will be sworn in as town supervisor” (Dec. 31, 2025)."]
+   "note": "Elected in November 2025 by 37 votes, after a recount, to a one-year term: January 1 to December 31, 2026. New York's move to even-year elections cut the usual two years to one. Elected again on November 3, 2026 to a two-year term, January 1, 2027 to December 31, 2028; the County still marked that count unofficial on December 22, 2026. A pastor of North Shore Christian Church for about 22 years and a political newcomer before 2025.",
+   "sources": ["RiverheadLOCAL, “Pastor Jerry Halpin will be sworn in as town supervisor” (Dec. 31, 2025).", "Suffolk County Board of Elections, 2025 and 2026 results.", "Association of Towns, even-year election law questions and answers (Nov. 21, 2025)."]
   }
  ],
  "councilMembers": [
@@ -42,14 +42,19 @@
    "sources": ["Riverhead News-Review, “Town Board members thank Wooten for his 12 years of service” (Dec. 2019).", "RiverheadLOCAL, “Former councilman James Wooten returns to Riverhead Town Hall” (Dec. 3, 2020)."]
   },
   {
-   "name": "George Gabrielsen", "party": "R", "termStart": "2009-11-01", "termEnd": "2015-11-01",
+   "name": "George Gabrielsen", "party": "R", "termStart": "2009-11-01", "termEnd": "2016-01-01",
    "note": "Elected in a November 2009 special election to fill the remaining term of a departed councilman, then won a full four-year term in 2011. Did not seek re-election in 2015, citing business commitments.",
-   "sources": ["Riverhead News-Review, “Gabrielsen will not seek re-election, cites business commitments” (April 2015)."]
+   "sources": ["Riverhead News-Review, “Gabrielsen will not seek re-election, cites business commitments” (April 2015).", "Town Board minutes, December 15, 2015 (present as Councilman)."]
   },
   {
-   "name": "Jodi Giglio", "party": "R", "termStart": "2010-01-01", "termEnd": "2021-01-05",
-   "note": "Elected in 2009 and re-elected in 2013, serving about a decade on the Town Board before resigning to take office in the NY State Assembly (District 2), sworn in January 5, 2021.",
-   "sources": ["RiverheadLOCAL, “Jodi Giglio sworn in as member of State Assembly” (Jan. 6, 2021).", "New York State Assembly, Jodi Giglio member biography."]
+   "name": "John Dunleavy", "party": "R", "termStart": "2006-01-01", "termEnd": "2018-01-01",
+   "note": "First elected in 2005 and served three four-year terms, the limit the Town adopted in 2016.",
+   "sources": ["RiverheadLOCAL, “Dunleavy, term-limited as councilman, considers running for supervisor” (May 30, 2017).", "Riverhead News-Review, November 2013 election results.", "Town Board minutes, December 19, 2017 (present as Councilman)."]
+  },
+  {
+   "name": "Jodi Giglio", "party": "R", "termStart": "2010-01-01", "termEnd": "2021-01-01",
+   "note": "Elected in 2009 and re-elected in 2013 and 2017. Resigned effective December 31, 2020, a year before that term ended, to take office in the NY State Assembly (District 2), sworn in January 5, 2021.",
+   "sources": ["Town Board Resolution 2021-1 (Jan. 5, 2021).", "RiverheadLOCAL, “Jodi Giglio sworn in as member of State Assembly” (Jan. 6, 2021).", "New York State Assembly, Jodi Giglio member biography."]
   },
   {
    "name": "Tim Hubbard", "party": "R", "termStart": "2016-01-01", "termEnd": "2024-01-01",
@@ -67,24 +72,24 @@
    "sources": ["Riverhead News-Review, “Endorsement: Frank Beyrodt, Diane Tucci for Town Board” (Nov. 2019).", "RiverheadLOCAL, “Board members, staff and residents bid farewell to three elected officials at final Town Board meeting of 2023” (Dec. 2023)."]
   },
   {
-   "name": "Kenneth Rothwell", "party": "R", "termStart": "2021-01-01", "termEnd": null,
-   "note": "Appointed in January 2021 to fill the vacancy left by Jodi Giglio's move to the Assembly, then won his first full term in November 2021. Currently serving.",
-   "sources": ["RiverheadLOCAL, “Meet Riverhead Town's new councilman, Kenneth Rothwell” (Jan. 2021)."]
+   "name": "Kenneth Rothwell", "party": "R", "termStart": "2021-01-06", "termEnd": null,
+   "note": "Appointed by the Board on January 5, 2021, effective the next day, to finish Jodi Giglio's term. Elected in November 2021 to four years and re-elected in November 2025 to three. The current term runs from January 1, 2026 to December 31, 2028. Ran for Supervisor in November 2026 and kept the council seat.",
+   "sources": ["Town Board Resolution 2021-3 (Jan. 5, 2021).", "RiverheadLOCAL, “Meet Riverhead Town's new councilman, Kenneth Rothwell” (Jan. 2021).", "Suffolk County Board of Elections, 2021, 2025 and 2026 results."]
   },
   {
    "name": "Robert \"Bob\" Kern", "party": "R", "termStart": "2022-01-01", "termEnd": null,
-   "note": "Elected November 2021. Currently serving.",
-   "sources": ["Riverhead News-Review / Patch candidate profiles — Bob Kern (2021, 2025)."]
+   "note": "Elected in November 2021 to four years and re-elected in November 2025 to three. The current term runs from January 1, 2026 to December 31, 2028.",
+   "sources": ["Suffolk County Board of Elections, 2021 and 2025 results.", "Riverhead News-Review / Patch candidate profiles — Bob Kern (2021, 2025)."]
   },
   {
    "name": "Joann Waski", "party": "R", "termStart": "2024-01-01", "termEnd": null,
-   "note": "Elected November 2023. Currently serving.",
-   "sources": ["Riverhead News-Review, “Election 2023: Meet the candidates for Town Council” (Oct. 2023)."]
+   "note": "Elected in November 2023 to four years. The current term runs from January 1, 2024 to December 31, 2027, and the seat is next on the ballot in November 2027.",
+   "sources": ["Suffolk County Board of Elections, 2023 results.", "Riverhead News-Review, “Election 2023: Meet the candidates for Town Council” (Oct. 2023)."]
   },
   {
    "name": "Denise Merrifield", "party": "R", "termStart": "2024-01-01", "termEnd": null,
-   "note": "Elected November 2023. Currently serving.",
-   "sources": ["Riverhead News-Review, “Election 2023: Meet the candidates for Town Council” (Oct. 2023)."]
+   "note": "Elected in November 2023 to four years. The current term runs from January 1, 2024 to December 31, 2027, and the seat is next on the ballot in November 2027.",
+   "sources": ["Suffolk County Board of Elections, 2023 results.", "Riverhead News-Review, “Election 2023: Meet the candidates for Town Council” (Oct. 2023)."]
   }
  ]
 }

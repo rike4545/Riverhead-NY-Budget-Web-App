@@ -93,6 +93,12 @@ python3 etl/build_search_index.py && python3 etl/write_meta.py
   (`etl/resolve_watched.py` fills it on every sync). Add the resolution there
   rather than writing "proposed" into a page; list in `followUps` what a
   person must still do once it is decided.
+- Who holds each elected office, and until when, is in
+  `web/public/data/office-terms.json`, entered by hand with its sources. Pages
+  take a term's dates from it (`web/lib/office-terms.ts`) instead of typing
+  them. Update it after an election, an appointment or a resignation:
+  `/board-attendance/` counts by it, and would show someone who has left office
+  as absent.
 - `draft-board-followups` runs a Claude agent on decided watched resolutions
   and new on-topic resolutions (`etl/data/agent-topics.json`) and opens a
   draft PR for the owner. It never merges; review its PRs like any other.

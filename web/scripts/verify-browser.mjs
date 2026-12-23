@@ -2,6 +2,7 @@
 // The W3C checker validates markup; this pass checks the rendered experience at
 // phone and desktop widths and runs axe against representative resident workflows.
 import { createServer } from 'node:http'
+import { checkMenu } from './menu-checks.mjs'
 import { createReadStream, existsSync, mkdirSync, readdirSync, statSync, writeFileSync } from 'node:fs'
 import { extname, join, resolve, sep } from 'node:path'
 import { createRequire } from 'node:module'
@@ -23,6 +24,7 @@ const failures = []
 const layoutIssues = []
 const accessibility = []
 const controlIssues = []
+const menuIssues = []
 let controlPagesChecked = 0
 const mime = {
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8',
@@ -140,6 +142,9 @@ try {
   // into its fill in dark mode (white on a fill that turns light there) went
   // unnoticed. This measures each button, picker and button-styled link against
   // the colour behind it and fails below WCAG AA (4.5:1, or 3:1 for large text).
+  // It measures headings, paragraphs, list items and table cells the same way: a
+  // navy heading on a navy panel had been on /answers/ unseen. In the same visit
+  // it fails a page that scrolls sideways at 1280px.
   const pages = []
   const walk = (dir, rel) => {
     for (const name of readdirSync(dir)) {
@@ -156,13 +161,15 @@ try {
     tab.setDefaultTimeout(15000)
     try {
       await tab.goto(`${origin}${basePath}${route}`, { waitUntil: 'networkidle', timeout: 30000 }).catch(() => tab.waitForLoadState('load'))
+      const width = await tab.evaluate(() => document.documentElement.scrollWidth)
+      if (width > 1281) layoutIssues.push({ route, issue: `scrolls sideways at 1280px (${width}px wide)` })
       for (const scheme of ['dark', 'light']) {
         if (scheme === 'light') {
           await tab.emulateMedia({ colorScheme: 'light' })
           const switched = await tab.waitForFunction(() => document.documentElement.getAttribute('data-theme') === 'light', null, { timeout: 3000 }).then(() => true, () => false)
           if (!switched) { controlIssues.push({ route, scheme, issue: 'the page did not switch to light mode' }); continue }
         }
-        for (const c of await tab.evaluate(measureControls)) controlIssues.push({ route, scheme, ...c })
+        for (const c of await tab.evaluate(measureContrast)) controlIssues.push({ route, scheme, ...c })
       }
     } catch (error) {
       controlIssues.push({ route, issue: String(error).slice(0, 300) })
@@ -173,13 +180,16 @@ try {
   await Promise.all(Array.from({ length: 4 }, async () => { while (queue.length) await checkRoute(queue.shift()) }))
   controlPagesChecked = pages.length
   await themed.close()
+
+  // The site menu, driven by mouse and keyboard in each of its layouts.
+  menuIssues.push(...await checkMenu(browser, `${origin}${basePath}`, `${origin}${basePath}/__audit/axe.min.js`))
 } finally {
   await browser.close()
   await new Promise((resolveClose) => server.close(resolveClose))
 }
 
-// Runs in the page. Returns the controls whose text is below WCAG AA contrast.
-function measureControls() {
+// Runs in the page. Returns the controls and the text below WCAG AA contrast.
+function measureContrast() {
   document.querySelectorAll('details').forEach((d) => { d.open = true })
   const parse = (s) => {
     let m = s && s.match(/^rgba?\(([\d.]+),\s*([\d.]+),\s*([\d.]+)(?:,\s*([\d.]+))?\)$/)
@@ -205,6 +215,16 @@ function measureControls() {
   }
   const hex = (c) => '#' + [c.r, c.g, c.b].map((v) => Math.round(v).toString(16).padStart(2, '0')).join('')
   const found = []
+  const measure = (el, cs, text) => {
+    const bg = behind(el)
+    let fg = parse(cs.color)
+    if (!fg) return
+    if (fg.a < 1) fg = over(fg, bg)
+    const size = parseFloat(cs.fontSize), weight = parseInt(cs.fontWeight, 10)
+    const need = size >= 24 || (size >= 18.66 && weight >= 700) ? 3 : 4.5
+    const ratio = contrast(fg, bg)
+    if (ratio < need) found.push({ control: `${el.tagName.toLowerCase()} “${text.slice(0, 50)}”`, ratio: +ratio.toFixed(2), need, colors: `${hex(fg)} on ${hex(bg)}` })
+  }
   for (const el of document.querySelectorAll('button, [role="button"], input[type="button"], input[type="submit"], input[type="reset"], select, a, summary')) {
     const box = el.getBoundingClientRect()
     const cs = getComputedStyle(el)
@@ -214,15 +234,16 @@ function measureControls() {
     const styled = (own && own.a > 0) || cs.backgroundImage.includes('gradient') || (parseFloat(cs.borderTopWidth) >= 1 && cs.borderTopStyle !== 'none' && parseFloat(cs.borderTopLeftRadius) > 0)
     if ((tag === 'a' || tag === 'summary') && !styled) continue
     const text = (el.innerText || el.value || '').trim().replace(/\s+/g, ' ')
-    if (!text) continue
-    const bg = behind(el)
-    let fg = parse(cs.color)
-    if (!fg) continue
-    if (fg.a < 1) fg = over(fg, bg)
-    const size = parseFloat(cs.fontSize), weight = parseInt(cs.fontWeight, 10)
-    const need = size >= 24 || (size >= 18.66 && weight >= 700) ? 3 : 4.5
-    const ratio = contrast(fg, bg)
-    if (ratio < need) found.push({ control: `${tag} “${text.slice(0, 50)}”`, ratio: +ratio.toFixed(2), need, colors: `${hex(fg)} on ${hex(bg)}` })
+    if (text) measure(el, cs, text)
+  }
+  // Text, once for each element that holds some itself. One faint column is one finding, not one for every row.
+  const seen = new Set(found.map((f) => f.colors))
+  for (const el of document.querySelectorAll('main :is(h1,h2,h3,h4,p,li,dt,dd,th,td,caption,figcaption,label,small,strong,span,a,summary), footer :is(p,a,span)')) {
+    const text = [...el.childNodes].filter((n) => n.nodeType === 3).map((n) => n.textContent).join(' ').trim().replace(/\s+/g, ' ')
+    if (!text || el.closest('button, select, svg, .rbl-sr-only') || !el.checkVisibility({ visibilityProperty: true, opacityProperty: true })) continue
+    const before = found.length
+    measure(el, getComputedStyle(el), text)
+    if (found.length > before) { if (seen.has(found[before].colors)) found.pop(); else seen.add(found[before].colors) }
   }
   return found
 }
@@ -237,17 +258,20 @@ const report = {
   failures,
   layoutIssues,
   controlIssues,
+  menuIssues,
   accessibility,
 }
 writeFileSync(reportPath, JSON.stringify(report, null, 2) + '\n')
-console.log(`Browser audit: ${accessibility.length}/${routes.length} routes; axe violations ${JSON.stringify(counts)}; 320px layout issues ${layoutIssues.length}; route failures ${failures.length}.`)
-console.log(`Control contrast: ${controlPagesChecked} pages in dark and light mode; ${controlIssues.length} control(s) below WCAG AA.`)
+console.log(`Browser audit: ${accessibility.length}/${routes.length} routes; axe violations ${JSON.stringify(counts)}; layout issues at 320px and 1280px ${layoutIssues.length}; route failures ${failures.length}.`)
+console.log(`Contrast: the controls and text of ${controlPagesChecked} pages in dark and light mode; ${controlIssues.length} below WCAG AA.`)
+console.log(`Site menu: ${menuIssues.length} problem(s) across its bar, two-pane and phone layouts.`)
 console.log(`Visual QA screenshots and full accessibility report: ${reportPath}`)
-if (failures.length || layoutIssues.length || counts.critical > 0 || controlIssues.length || controlPagesChecked === 0) {
+if (failures.length || layoutIssues.length || counts.critical > 0 || controlIssues.length || controlPagesChecked === 0 || menuIssues.length) {
   for (const issue of failures) console.error(`BROWSER VERIFY FAILED: ${issue.route}: ${issue.issue}`)
-  for (const issue of layoutIssues) console.error(`MOBILE LAYOUT ISSUE: ${issue.route}: ${JSON.stringify(issue)}`)
-  for (const c of controlIssues) console.error(`CONTROL CONTRAST: ${c.route} (${c.scheme ?? 'load'}): ${c.issue ?? `${c.control} is ${c.ratio}:1, needs ${c.need}:1 (${c.colors})`}`)
-  if (controlPagesChecked === 0) console.error('CONTROL CONTRAST: no pages were checked')
+  for (const issue of layoutIssues) console.error(`LAYOUT ISSUE: ${issue.route}: ${JSON.stringify(issue)}`)
+  for (const c of controlIssues) console.error(`CONTRAST: ${c.route} (${c.scheme ?? 'load'}): ${c.issue ?? `${c.control} is ${c.ratio}:1, needs ${c.need}:1 (${c.colors})`}`)
+  for (const m of menuIssues) console.error(`SITE MENU: ${m}`)
+  if (controlPagesChecked === 0) console.error('CONTRAST: no pages were checked')
   if (counts.critical > 0) console.error(`ACCESSIBILITY: ${counts.critical} critical axe violation group(s); see ${reportPath}`)
   process.exitCode = 1
 } else if (counts.serious > 0) {

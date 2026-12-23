@@ -1,0 +1,25 @@
+# Town Board Resolution 2025-837, October 7, 2025, from the Town Board agenda packet, page 169 of 293.
+# Source: https://riverheadny.portal.civicclerk.com/
+# Text extracted with pdftotext; kept so web/scripts/verify-train-station.mjs can check what the page says.
+
+[page 169]
+WHEREAS, in furtherance of the goals stated in the Town's 2020 Transit Oriented
+Development Plan, the Town of Riverhead wishes to facilitate a new residential development in
+the TOD Overlay Zoning District to facilitate the revitalization of the district and to create new
+homeownership opportunities, and
+WHEREAS, the County of Suffolk has indicated a willingness to transfer the ownership
+of the property known as 246 Griffing Avenue to the Town of Riverhead for the purpose of
+creating the aforementioned residential development at not cost to the Town; and
+WHEREAS, Georgica Green Ventures, LLC was the winner of 2.75M in NYS
+Downtown Revitalization Initiative funds for the aforementioned project and has provided the
+Town with a draft letter of intent which will allow the project to move forward.
+NOW THEREFORE BE IT RESOLVED, that the Supervisor is hereby authorized to
+execute the Letter of Intent with Georgica Green Ventures, LLC in substantially the same form
+as annexed hereto;
+
+[page 169]
+RESULT: Adopted
+MOVER: Councilwoman Joann Waski
+SECONDER: Councilman Kenneth Rothwell
+AYES: Tim Hubbard, Kenneth Rothwell, Robert Kern, Denise Merrifield, Joann Waski
+NAYS: None

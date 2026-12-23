@@ -9,9 +9,11 @@
 //   meeting the Town has posted), and the newest pages (lib/site-pages.ts
 //   NEW_PAGES), each a real page;
 // - the 2027 glance: the adopted totals, levy and rate against 2026;
-// - the four paths: every link is a page that was built.
+// - the nine topics (lib/home-facts.ts): each figure is worked out again, and the
+//   page it links to must state it too.
 import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
+import { AUDITED_GENERAL_FUND } from '../lib/audits.ts'
 
 const root = process.cwd()
 const fail = (m) => { console.error(`HOME VERIFY FAILED: ${m}`); process.exitCode = 1 }
@@ -55,7 +57,8 @@ if (latest.voteSource === 'minutes') shows(`${latest.total} resolution${latest.t
 // in for today until the browser reads its clock. Only a meeting the Town has
 // posted may link to /meetings/, whose timeline lists posted meetings alone. A
 // date that is only on the Board's calendar, or none at all, points to the
-// Town's schedule instead.
+// Town's schedule instead. A date with a posted meeting, even one already held,
+// is not calendar-only: the card must never say it has no agenda.
 const schedule = json('public/data/meetings/upcoming.json')
 const nextDd = html.match(/<dt>Next Board meeting<\/dt>\s*<dd>([\s\S]*?)<\/dd>/)?.[1]
 if (nextDd === undefined) fail('the home page has no "Next Board meeting" entry')
@@ -63,7 +66,8 @@ else {
   const nextText = nextDd.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ')
   const today = schedule.generatedAt
   const posted = schedule.meetings.some((m) => m.startDateTime.slice(0, 10) >= today)
-  const calendarDay = (schedule.officialScheduleDates ?? []).filter((d) => d >= today).sort()[0]
+  const postedDays = new Set([...schedule.meetings, ...(schedule.recent ?? [])].map((m) => m.startDateTime.slice(0, 10)))
+  const calendarDay = (schedule.officialScheduleDates ?? []).filter((d) => d >= today && !postedDays.has(d)).sort()[0]
   const toMeetings = /href="[^"]*\/meetings\/"/.test(nextDd)
   if (posted) {
     if (!toMeetings || !nextText.includes('Agenda and timeline')) fail('a posted next meeting should link to its agenda and timeline on /meetings/')
@@ -78,13 +82,16 @@ else {
 }
 const sitePages = readFileSync(join(root, 'lib/site-pages.ts'), 'utf8')
 const newBlock = sitePages.match(/export const NEW_PAGES[^=]*=\s*\[([\s\S]*?)\n\]/)?.[1] ?? ''
-const newPages = [...newBlock.matchAll(/path: '([^']+)', label: '([^']+)', added: '(\d{4}-\d{2}-\d{2})'/g)].map((m) => ({ path: m[1], label: m[2], added: m[3] }))
-if (newPages.length === 0) fail('NEW_PAGES in lib/site-pages.ts is empty or could not be read')
+const newPages = [...newBlock.matchAll(/path: '([^']+)', label: '([^']+)', about: '([^']+)', added: '(\d{4}-\d{2}-\d{2})'/g)].map((m) => ({ path: m[1], label: m[2], about: m[3], added: m[4] }))
+if (newPages.length === 0 || newPages.length !== (newBlock.match(/path:/g) ?? []).length) fail('NEW_PAGES in lib/site-pages.ts is empty, or has an entry that could not be read')
 newPages.forEach((p, i) => {
   if ((sitePages.match(new RegExp(`path: '${p.path.replace(/\//g, '\\/')}'`, 'g')) ?? []).length < 2) fail(`NEW_PAGES lists ${p.path}, which is not in SITE_PAGES`)
   if (!existsSync(join(root, 'out', p.path, 'index.html'))) fail(`NEW_PAGES lists ${p.path}, which was not built`)
   if (i > 0 && p.added > newPages[i - 1].added) fail('NEW_PAGES is not newest first')
+  if (p.about.length > 90) fail(`NEW_PAGES: the line for ${p.path} is ${p.about.length} characters; the home page has room for 90`)
 })
+
+if ((Date.parse(schedule.generatedAt.slice(0, 10)) - Date.parse(newPages[0]?.added ?? '')) / 86_400_000 <= 60) for (const p of newPages.slice(0, 2)) shows(p.about, `what ${p.path} is about, in full`)
 
 // The 2027 glance, once the budget is adopted.
 const adopted = stages.years['2027']?.adopted
@@ -94,10 +101,42 @@ if (adopted?.townWide) {
   shows(`${(w.levy / w.priorLevy - 1) * 100 >= 0 ? 'up' : 'down'} ${Math.abs((w.levy / w.priorLevy - 1) * 100).toFixed(2)}% from 2026`, "the levy's change")
 }
 
-// The four paths.
-const paths = readFileSync(join(root, 'app/page.tsx'), 'utf8').match(/const paths = \[([\s\S]*?)\n\] as const/)?.[1] ?? ''
-const links = [...paths.matchAll(/\['[^']+', '(\/[^']*)'\]/g)].map((m) => m[1])
-if (links.length < 8) fail(`only ${links.length} links found in the home page's paths`)
-for (const href of links) if (!existsSync(join(root, 'out', href, 'index.html'))) fail(`a home-page path links ${href}, which was not built`)
+// The nine topics: each leads with a figure worked out again here, and the page it links to states the same figure.
+const builtText = (path) => readFileSync(join(root, 'out', path, 'index.html'), 'utf8').replace(/<script[\s\S]*?<\/script>|<!-- -->/g, '').replace(/<[^>]+>/g, ' ').replace(/&#x27;|&apos;/g, "'").replace(/\s+/g, ' ')
+const million = (n) => `$${(n / 1e6).toFixed(1)} million`
+const pay = json('public/data/payroll/summary.json').yearSummaries.at(-1)
+const votes = json('public/data/vote-agreement.json')
+const parcels = json('public/data/geo/riverhead-preserved-farmland.json').features
+const acres = parcels.reduce((n, f) => n + f.properties.acres, 0)
+const race = json('public/data/board-elections.json').priorElections.find((e) => e.year === 2025).races.find((r) => r.office === 'Supervisor')
+const [won, lost] = [race.winners[0].votes, race.runnersUp[0].votes]
+const savings = AUDITED_GENERAL_FUND[2025].classes.Unassigned
+const savingsShare = (savings / json('public/data/history/general-fund.json').rows.find((r) => r.year === 2026).appropriations) * 100
+const tentative = stages.years['2027'].tentative.townWide.levy
+const num = (n) => Math.round(n).toLocaleString('en-US')
+// figure: how the topic must open. alsoSays: the rest of what it claims. proof: the same figure as its own page writes it. share: the bar.
+const facts = {
+  taxes: { figure: usd(roll.oneFamilyHomes.median), alsoSays: [], proof: usd(roll.oneFamilyHomes.median) },
+  ...(adopted?.townWide && adopted.townWide.levy !== tentative ? { budget: { figure: usd(Math.abs(adopted.townWide.levy - tentative)), alsoSays: [adopted.townWide.levy < tentative ? 'landed below' : 'landed above'], proof: usd(Math.abs(adopted.townWide.levy - tentative)) } } : {}),
+  finances: { figure: million(savings), alsoSays: ['at the end of 2025, as audited', `${savingsShare.toFixed(1)}% of a year’s budget`, 'floor is 15%'], proof: usd(savings), share: savingsShare },
+  spending: { figure: /\d+%/, alsoSays: [], proof: (f, says) => `${f} ${says.match(/^of everything in the \d{4} adopted budget/)?.[0]}` },
+  pay: { figure: million(pay.totalGross), alsoSays: [`the ${num(pay.headcount)} people on the Town’s ${pay.year} payroll`, `Overtime was ${million(pay.totalOvertime)}`], proof: usd(pay.totalGross), share: (pay.totalOvertime / pay.totalGross) * 100 },
+  board: { figure: num(votes.contested.length), alsoSays: [`of ${num(votes.resolutions)} resolutions since January 2025`], proof: `the Board voted on ${num(votes.resolutions)} resolutions at ${votes.meetings} meetings, and did not agree on ${votes.contested.length} of them`, share: (votes.contested.length / votes.resolutions) * 100 },
+  land: { figure: `${num(acres)} acres`, alsoSays: [], proof: (f, says) => `${f} of preserved farmland in Riverhead, on ${parcels.length} parcels: ${says.match(/about \d+% of the Town/)?.[0]}` },
+  elections: { figure: `${num(won - lost)} votes`, alsoSays: [`${num(won)} to ${num(lost)}`], proof: `${num(won)} to ${num(lost)}: a ${won - lost}-vote margin that held through a full manual recount` },
+  help: { figure: num(json('public/data/meta.json').datasets.searchEntries), alsoSays: [] },
+}
+const topics = [...html.matchAll(/<li id="([a-z]+)" data-topic="\1">([\s\S]*?)<\/li>/g)].map((m) => ({ key: m[1], body: m[2], figure: m[2].match(/<strong>([^<]+)<\/strong>/)?.[1], says: (m[2].match(/<\/strong>([\s\S]*?)<\/p>/)?.[1] ?? '').trim(), href: m[2].match(/<div class="home-topic-links"><a href="[^"]*?(\/[a-z0-9-]+\/)"/)?.[1], bar: m[2].match(/class="home-share"[^>]*><span style="width:([\d.]+)%/)?.[1] }))
+if (topics.length !== 9) fail(`${topics.length} topics on the home page, not the menu's nine`)
+for (const t of topics) {
+  const f = facts[t.key]
+  if (!f) { if (t.figure) fail(`the “${t.key}” topic states ${t.figure}, which this check does not know`); continue }
+  if (typeof f.figure === 'string' ? t.figure !== f.figure : !f.figure.test(t.figure ?? '')) fail(`the “${t.key}” topic opens with ${t.figure}; the data says ${f.figure}`)
+  for (const part of f.alsoSays) if (!t.says.includes(part)) fail(`the “${t.key}” topic should say “${part}”; it says “${t.says}”`)
+  if (!t.href || !existsSync(join(root, 'out', t.href, 'index.html'))) { fail(`the “${t.key}” topic links ${t.href}, which was not built`); continue }
+  const proof = typeof f.proof === 'function' ? f.proof(t.figure, t.says) : f.proof
+  if (proof && !builtText(t.href).replace(/ (?=[,.:;])/g, '').includes(proof)) fail(`the “${t.key}” topic links ${t.href}, which does not say “${proof}”`)
+  if (f.share !== undefined && Math.abs(Number(t.bar) - Math.max(f.share, 1)) > 0.01) fail(`the “${t.key}” bar is drawn at ${t.bar}%, not ${f.share.toFixed(2)}%`)
+}
 
-if (!process.exitCode) console.log(`Home: the typical-home tax, its change and fund split, the ${latest.slug} meeting, ${newPages.length} new pages, the 2027 glance and ${links.length} path links match the data.`)
+if (!process.exitCode) console.log(`Home: the typical-home tax, its change and fund split, the ${latest.slug} meeting, ${newPages.length} new pages, the 2027 glance and the nine topics' figures match the data and the pages they link to.`)

@@ -1,0 +1,12 @@
+# Town Board Resolution 2026-587, June 16, 2026, from the Town Board agenda packet, page 183 of 415.
+# Source: https://riverheadny.portal.civicclerk.com/
+# Text extracted with pdftotext; kept so web/scripts/verify-train-station.mjs can check what the page says. The tax map number is left out.
+
+[page 183]
+WHEREAS, the Riverhead Water District Capital Project #82328, authorized under Town Board Resolution # 2023-641, for the preparation of a map and plan for an analysis of projected water demands at Railroad Avenue, Riverhead, NY,
+
+[page 183]
+is considered complete.
+
+[page 183]
+RESOLVED, that the Town Board authorizes the Finance Department to close Capital Project #82328;

@@ -406,7 +406,7 @@ export default function BuyoutPage() {
                 <span style={{ fontWeight: 800, color: 'var(--rbl-title)', flex: 1, fontSize: 13.5 }}>{r.rank}</span>
                 <span style={{ color: 'var(--rbl-text-muted)', fontSize: 12.5 }}>{r.count} {r.count === 1 ? 'position' : 'positions'}</span>
                 <span style={{ fontWeight: 800, color: r.isOfficer ? 'var(--rbl-success)' : 'var(--rbl-text-strong)', fontSize: 13.5, minWidth: 92, textAlign: 'right' }}>{usd(r.top)}</span>
-                {r.isOfficer && <span style={{ background: 'var(--rbl-fill-success)', color: 'white', fontSize: 10.5, fontWeight: 900, padding: '2px 8px', borderRadius: 999, whiteSpace: 'nowrap' }}>rookie hired here · {usd(analysis.policeChain!.officerEntryStep)}</span>}
+                {r.isOfficer && <span style={{ background: 'var(--rbl-fill-success)', color: 'var(--rbl-on-fill)', fontSize: 12, fontWeight: 900, padding: '2px 8px', borderRadius: 999, whiteSpace: 'nowrap' }}>rookie hired here · {usd(analysis.policeChain!.officerEntryStep)}</span>}
               </div>
             ))}
           </div>

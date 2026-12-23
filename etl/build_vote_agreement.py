@@ -42,6 +42,7 @@ def main() -> int:
     pairs: dict[tuple[str, str], list[int]] = defaultdict(lambda: [0, 0])  # [both voted, same vote]
     rows = []
     total = 0
+    voted_at: list[str] = []  # July 24, 2025's minutes don't say how anyone voted
     for f in files:
         m = json.loads(f.read_text(encoding="utf-8"))
         for person in m.get("roster", []):
@@ -52,6 +53,8 @@ def main() -> int:
             if not votes:
                 continue
             total += 1
+            if f.stem not in voted_at:
+                voted_at.append(f.stem)
             for who, v in votes.items():
                 if v in tally[who]:
                     tally[who][v] += 1
@@ -64,16 +67,16 @@ def main() -> int:
                     pairs[(a, b)][1] += votes[a] == votes[b]
     members = sorted(names, key=lambda k: (min(served[k]), k))
     out = {
-        "from": files[0].stem if files else None,
-        "to": files[-1].stem if files else None,
-        "meetings": len(files),
+        "from": voted_at[0] if voted_at else None,
+        "to": voted_at[-1] if voted_at else None,
+        "meetings": len(voted_at),
         "resolutions": total,
         "members": [{"last": k, "name": names[k], "first": min(served[k]), "last_meeting": max(served[k]), "votes": tally[k]} for k in members],
         "pairs": [{"a": a, "b": b, "both": n, "same": same} for (a, b), (n, same) in sorted(pairs.items())],
         "contested": rows,
     }
     OUT.write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
-    print(f"  vote agreement: {len(rows)} contested of {total} resolutions at {len(files)} meetings")
+    print(f"  vote agreement: {len(rows)} contested of {total} resolutions at {len(voted_at)} meetings")
     return 0
 
 

@@ -62,6 +62,10 @@ jobs:
           print(f"Supplement {latest}: {len(current['lines'])} lines; reconciliation gap {reconciliation['gap']}; passed")
           PY
           python etl/test_meeting_records.py
+          python etl/test_parse_meetings.py
+          python etl/test_board_attendance.py
+          python etl/test_office_terms.py
+          python etl/test_past_minutes.py
           python etl/test_salary_names.py
           python etl/test_fiscal_impact.py
           python etl/test_transcribe_meetings.py

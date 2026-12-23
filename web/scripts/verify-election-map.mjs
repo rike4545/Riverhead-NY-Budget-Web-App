@@ -8,7 +8,11 @@
 //   - the 2026 Supervisor figures match lib/election-results-2026.ts, district
 //     by district;
 //   - the built page draws 22 districts, states the leads worked out here, and
-//     gives the certified 2025 totals beside the unofficial count.
+//     gives the certified 2025 totals beside the unofficial count;
+//   - Hochul's and Harris's shares, and the districts where Halpin ran ahead of
+//     each, are the record's. A ticket is found by surname, because the results
+//     site changes how it writes one: from December 15, 2026 the page read
+//     Hochul's 46.3% as 0.0%.
 
 import { existsSync, readFileSync } from 'node:fs'
 import { isAbsolute, relative, resolve, sep } from 'node:path'
@@ -137,6 +141,19 @@ else {
   for (const t of turnout) if (!new RegExp(`${t.year}\\s*:\\s*${num(t.votesCast)} votes`).test(text)) fail(`the ${t.year} turnout figures are not on the page`)
   const pres = data.elections.flatMap((e) => e.contests).find((c) => c.key === 'president-2024')
   for (const c of pres.candidates.filter((x) => x.name !== 'Write-in')) if (!text.includes(num(c.votes))) fail(`the 2024 President total ${num(c.votes)} is not on the page`)
+  const contest = (key) => data.elections.flatMap((e) => e.contests).find((c) => c.key === key)
+  const aheadOf = (key, surname) => {
+    const c = contest(key), them = c.candidates.filter((x) => x.name.split(/[\s/]+/).includes(surname))
+    if (them.length !== 1) { fail(`${key} has ${them.length} candidates named ${surname}`); return { votes: 0, share: '', ahead: 0 } }
+    const part = (k, ed, name) => (k.districts[ed].votes[name] ?? 0) / k.districts[ed].total
+    return { votes: them[0].votes, share: `${((them[0].votes / c.total) * 100).toFixed(1)}%`, ahead: eds.filter((ed) => part(sup26, ed, 'Jerome Halpin') > part(c, ed, them[0].name)).length }
+  }
+  const hochul = aheadOf('governor-2026', 'Hochul'), harris = aheadOf('president-2024', 'Harris')
+  const sentences = text.replace(/ (?=[,.:;])/g, '')
+  const says = (s) => { if (!sentences.includes(s)) fail(`the page should say “${s}”`) }
+  says(`Governor Hochul took ${hochul.share} of the vote for Governor on the same ballots: Halpin ran ahead of her in ${w(hochul.ahead)} of the 22 districts`)
+  says(`to ${num(hochul.votes)}, yet Halpin won the Town`)
+  says(`ran ahead of Harris's share in ${w(harris.ahead)} of the 22 districts`)
 }
 
 if (!process.exitCode) console.log(`Election map verified: 22 districts, ${data.elections.reduce((n, e) => n + e.contests.length, 0)} contests in ${data.elections.length} elections, ${history.length} Supervisor races since 2013, ${turnout.length} years of turnout, 2026 Supervisor matches the site's record.`)

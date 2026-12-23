@@ -182,7 +182,7 @@ export default function FiscalImpactTable({ resolutions, meetingRecord, voteDeta
                       <StatedAmounts amounts={r.statedAmounts} />
                     </td>
                     <td style={{ ...td, textAlign: 'center', whiteSpace: 'nowrap' }}>
-                      <span style={{ background: townNo ? 'var(--rbl-surface-3)' : '#e0f2fe', color: townNo ? 'var(--rbl-text-body)' : 'var(--rbl-info-text)', fontWeight: 800, fontSize: 11.5, padding: '2px 9px', borderRadius: 999 }}>
+                      <span style={{ background: townNo ? 'var(--rbl-surface-3)' : 'var(--rbl-info-bg)', color: townNo ? 'var(--rbl-text-body)' : 'var(--rbl-info-text)', fontWeight: 800, fontSize: 11.5, padding: '2px 9px', borderRadius: 999 }}>
                         {townNo ? 'No impact' : 'Impact'}
                       </span>
                       <div style={{ fontSize: 10.5, color: 'var(--rbl-text-muted)', marginTop: 2 }}>{r.townTreatment === 'absorbed' ? 'absorbed' : ''}</div>

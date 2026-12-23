@@ -65,7 +65,8 @@ export default function PatternBookPage() {
         </ol>
         <p style={{ ...help, margin: 0 }}>
           The 2024 plan’s recommendation is tracked on the <a href={`${base}/comprehensive-plan/`} style={link}>Comprehensive Plan tracker</a>, and
-          the hotel on the <a href={`${base}/town-square/`} style={link}>Town Square page</a>.
+          the hotel on the <a href={`${base}/town-square/`} style={link}>Town Square page</a>. The Town’s plan for homes by the station has{' '}
+          <a href={`${base}/train-station/`} style={link}>its own page</a> too.
         </p>
       </section>
 

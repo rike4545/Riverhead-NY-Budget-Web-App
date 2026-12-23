@@ -13,6 +13,7 @@
 //    those ballots and for the 2026 vote for Governor.
 //  - The Town's audited financial statements (the September 1, 2026 meeting
 //    packet), for the four-year terms of the Town Clerk and Receiver of Taxes.
+//  - public/data/office-terms.json, for who holds each seat and until when.
 //  - RiverheadLOCAL's 2023 reporting, for who was elected in November 2023 to the
 //    Clerk, Receiver, Assessor and Justice seats: the County's own 2023 results
 //    page could not be read from this site's build (it refuses automated access).
@@ -156,11 +157,11 @@ export const ON_BALLOT_2027: Seat[] = [
 export const seatCount = ON_BALLOT_2027.reduce((t, s) => t + s.count, 0)
 
 export const NOT_ON_BALLOT_2027: { office: string; why: string }[] = [
-  { office: 'Supervisor', why: 'Elected November 3, 2026, for two years.' },
+  { office: 'Supervisor', why: 'Jerry Halpin was elected November 3, 2026, for two years through December 31, 2028. The County still marks that count unofficial.' },
   { office: 'Town Council, the other two seats', why: 'Bob Kern and Kenneth Rothwell were elected in November 2025, for terms through December 31, 2028.' },
-  { office: 'Superintendent of Highways', why: 'Elected in November 2025.' },
-  { office: 'Assessor, the third seat', why: 'Elected in November 2025.' },
-  { office: 'Town Justice, the other seat', why: 'Elected in even-numbered years.' },
+  { office: 'Superintendent of Highways', why: 'Michael Zaleski was elected in November 2025, for a term through December 31, 2028.' },
+  { office: 'Assessor, the third seat', why: 'Laverne Tennenberg was elected in November 2025, for a term through December 31, 2028.' },
+  { office: 'Town Justice, the other seat', why: 'Sean Walter was elected in November 2024, for four years through December 31, 2028. This seat is filled in even-numbered years.' },
 ]
 
 // ---------------------------------------------------------------------------

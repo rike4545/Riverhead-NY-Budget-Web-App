@@ -126,8 +126,8 @@ function OfficialSection({ official, matches }: { official: CampaignOfficial; ma
 
   return (
     <div style={{
-      background: hasMatches ? '#fffbf0' : 'var(--rbl-surface-2)',
-      border: `1px solid ${hasMatches ? '#e8c97a' : 'var(--rbl-border-subtle)'}`,
+      background: hasMatches ? 'var(--rbl-note-bg)' : 'var(--rbl-surface-2)',
+      border: `1px solid ${hasMatches ? 'var(--rbl-note-border)' : 'var(--rbl-border-subtle)'}`,
       borderRadius: 10,
       padding: '12px 14px',
     }}>

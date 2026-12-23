@@ -1,0 +1,20 @@
+# Transit Oriented Development Plan for the Railroad Avenue Urban Renewal Area, Town of Riverhead, prepared by Nelson, Pope & Voorhis, October 2020.
+# Source: https://www.townofriverheadny.gov/DocumentCenter/View/466
+# Text extracted with pdftotext; kept so web/scripts/verify-train-station.mjs can check what the page says.
+
+[page 8 of 32]
+The Town of Riverhead Urban Renewal Plan for the Railroad Street Corridor was adopted on April 1, 1997.
+The urban renewal area included Railroad Street (aka Railroad Avenue), Cedar Street, and Court Street, as
+well as segments of Osborn Avenue and Griffing Avenue. The Railroad Street Urban Renewal Area
+included approximately 31.6 acres (41
+parcels) and was characterized by
+predominantly commercial uses, with
+some examples of vacant,
+institutional, and residential
+properties. The primary goals of the
+Plan were to reduce blight and
+stimulate economic
+
+[page 28 of 32]
+increase in 413 apartments units, 35,700 SF of office space, 26,400 SF of retail space and 8,800 SF
+of restaurant space

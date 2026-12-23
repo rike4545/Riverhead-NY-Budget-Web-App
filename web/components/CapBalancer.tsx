@@ -42,7 +42,7 @@ export default function CapBalancer({ levy2026, predictedLevy, allowedLevy, appr
           <div style={{ color: 'var(--rbl-text-muted)', fontSize: 13.5, fontWeight: 700 }}>Resulting 2027 levy</div>
           <div style={{ fontSize: 34, fontWeight: 900, color: 'var(--rbl-title)', lineHeight: 1.1, margin: '2px 0 6px' }}>{usd(newLevy)}</div>
           <div style={{ fontSize: 18, fontWeight: 800, color: col }}>{newPct >= 0 ? '+' : ''}{newPct.toFixed(1)}% vs 2026</div>
-          <div style={{ marginTop: 12, padding: '10px 12px', borderRadius: 10, background: col, color: 'white', fontWeight: 800, fontSize: 14.5 }}>
+          <div style={{ marginTop: 12, padding: '10px 12px', borderRadius: 10, background: col, color: 'var(--rbl-on-fill)', fontWeight: 800, fontSize: 14.5 }}>
             {under
               ? `✓ Under the ~${capPct}% cap: no override needed`
               : `✗ Still over the cap by ${usd(remaining)}`}

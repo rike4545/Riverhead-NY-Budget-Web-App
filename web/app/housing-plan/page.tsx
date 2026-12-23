@@ -101,9 +101,8 @@ export default function HousingPlanPage() {
             <div
               key={s.step}
               style={{
-                border: '1px solid var(--rbl-border-subtle)', borderRadius: 12, padding: '12px 14px',
+                border: `1px solid ${s.votersDecide ? 'var(--rbl-gold-border)' : 'var(--rbl-border-subtle)'}`, borderRadius: 12, padding: '12px 14px',
                 background: s.votersDecide ? 'var(--rbl-warn-bg)' : 'var(--rbl-surface-2)',
-                borderLeft: s.votersDecide ? '5px solid var(--rbl-gold-border)' : '5px solid var(--rbl-border-strong)',
               }}
             >
               <div style={{ display: 'flex', alignItems: 'baseline', gap: 8, flexWrap: 'wrap' }}>
@@ -111,8 +110,8 @@ export default function HousingPlanPage() {
                 <strong style={{ color: 'var(--rbl-title)', fontSize: 15 }}>{s.title}</strong>
                 {confidenceBadge(s.confidence)}
                 {s.votersDecide && (
-                  <span style={{ fontSize: 10.5, fontWeight: 900, letterSpacing: 0.3, padding: '2px 7px', borderRadius: 999, background: 'var(--rbl-fill-gold)', color: 'var(--rbl-on-gold)' }}>
-                    VOTERS DECIDE
+                  <span style={{ fontSize: 12.5, fontWeight: 700, padding: '2px 9px', borderRadius: 999, background: 'var(--rbl-fill-gold)', color: 'var(--rbl-on-gold)' }}>
+                    Voters decide
                   </span>
                 )}
               </div>

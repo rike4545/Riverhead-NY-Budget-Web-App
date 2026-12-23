@@ -393,7 +393,7 @@ function PartyCommitteesSection({
         <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: 14, marginTop: 12 }}>
 
           {/* Contribution rules for constituted committees */}
-          <div style={{ background: '#f5f3ff', border: '1px solid var(--rbl-violet-border)', borderRadius: 10, padding: 12 }}>
+          <div style={{ background: 'var(--rbl-violet-bg)', border: '1px solid var(--rbl-violet-border)', borderRadius: 10, padding: 12 }}>
             <div style={{ fontSize: 13, fontWeight: 800, color: 'var(--rbl-violet-strong)', marginBottom: 8 }}>
               Constituted committee contribution rules
             </div>
@@ -841,7 +841,7 @@ function PetroCelliWatch({
 
       {hasHits && (
         <>
-          <div style={{ fontSize: 13, fontWeight: 700, color: '#c2700a', marginBottom: 6 }}>
+          <div style={{ fontSize: 13, fontWeight: 700, color: 'var(--rbl-warn)', marginBottom: 6 }}>
             {usd(total)} matched across {contributions!.length} contribution{contributions!.length === 1 ? '' : 's'}
           </div>
 
@@ -1219,8 +1219,8 @@ function CandidateFamilyWatch({
   const businessContribs  = hasHits ? contributions!.filter((c) => !isCommitteeContrib(c) && isBusinessContrib(c)) : []
   const individualContribs = hasHits ? contributions!.filter((c) => !isCommitteeContrib(c) && !isBusinessContrib(c)) : []
 
-  const borderColor = hasHits ? '#0369a1' : clear ? 'var(--rbl-success)' : 'var(--rbl-series-slate)'
-  const bgColor = hasHits ? '#f0f9ff' : clear ? '#f0fdf4' : 'var(--rbl-surface-2)'
+  const borderColor = hasHits ? 'var(--rbl-accent-border)' : clear ? 'var(--rbl-success)' : 'var(--rbl-series-slate)'
+  const bgColor = hasHits ? 'var(--rbl-sky-bg)' : clear ? 'var(--rbl-success-bg)' : 'var(--rbl-surface-2)'
 
   const groupsIndividual = individualContribs.length > 0 ? groupByDonorAndYear(individualContribs) : []
 
@@ -1349,7 +1349,7 @@ function CandidateFamilyWatch({
                 style={{
                   marginTop: 6,
                   padding: '10px 12px',
-                  background: '#e0f2fe',
+                  background: 'var(--rbl-sky-bg)',
                   borderRadius: 8,
                   border: '1px solid var(--rbl-sky-border)',
                 }}
@@ -1465,7 +1465,7 @@ function CandidateFamilyWatch({
                 <div style={{ fontSize: 13, color: 'var(--rbl-text-muted)', marginTop: 4, lineHeight: 1.4, fontStyle: 'italic' }}>
                   Primary and general elections are separate limits under § 14-114(1). This analysis groups by election year as reported in the filing; it cannot distinguish primary vs. general election
                   within the same year. Each year is checked against that year&apos;s Town of Riverhead limits in the{' '}
-                  <a href={riverheadContributionLimits.sourceUrl} target="_blank" rel="noopener noreferrer" style={{ color: '#0369a1' }}>Suffolk County Board of Elections&apos; index</a>{' '}
+                  <a href={riverheadContributionLimits.sourceUrl} target="_blank" rel="noopener noreferrer" style={{ color: 'var(--rbl-link)' }}>Suffolk County Board of Elections&apos; index</a>{' '}
                   ({riverheadContributionLimits.asOfYear}: {limitUsd(SUFFOLK_TOWN_LIMIT_PER_ELECTION)} general, {limitUsd(SUFFOLK_TOWN_PRIMARY_LIMIT)} primary). The County sets them every year from voter counts; a year the site holds no index for is not checked.
                 </div>
               </div>

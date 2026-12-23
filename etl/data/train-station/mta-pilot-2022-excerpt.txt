@@ -1,0 +1,15 @@
+# MTA First- and Last-Mile Toolkit: Riverhead, NY Pilot Report, November 2022.
+# Source: https://www.townofriverheadny.gov/DocumentCenter/View/459
+# Text extracted with pdftotext; kept so web/scripts/verify-train-station.mjs can check what the page says.
+
+[page 19]
+The total cost of infrastructure improvements is estimated to be $695,000 and includes 2.6 miles of
+Class II bike lanes, 10 miles of Class III bike lanes, four new bike lockers, and five new bike racks.
+
+[page 19]
+If the Town were to invest $695,000 in parking instead it
+would only provide for an 12-20 spot parking garage (costs estimated at $35,000-$60,000/space).
+
+[page 19]
+Approximately $695,000 would be needed to build over 12.5 miles of bike lanes and enhanced bike
+storage.

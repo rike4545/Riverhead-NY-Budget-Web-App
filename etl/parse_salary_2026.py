@@ -58,6 +58,11 @@ HDR_NOISE = re.compile(r"ANNUAL SALARY|^EMPLOYEE\b|FISCAL IMPACT|LEGISLATION|THE
 # inherited the last heading above it and filed 36 highway workers under
 # Transportation Administration.
 RESOLUTION_START = re.compile(r"^TB Resolution \d{4}-\d+")
+# The Sewer/Scavenger schedule prints its names on one page and its titles and
+# salaries on the next, as two lists. Read a line at a time, "Maintenance
+# Mechanic II $ 56,748.57" is a person named "Mechanic, Maintenance", so the
+# schedule is left out, as it is for 2025, and the dataset's note says so.
+NAMELESS_SCHEDULE = re.compile(r"^SETS SALARIES OF SEWER/SCAVENGER")
 
 
 def clean(s):
@@ -165,11 +170,22 @@ def enrich_with_actual(records):
             rec["actualGross"] = a["g"]
 
 
-def write_authorized_2026(r26, r25):
-    """Emit a standalone 2026 authorized-salary dataset (same shape as 2025)."""
+def main_jobs(rows, name, pay):
+    """Each person's main job: the largest of the salaries printed under their name."""
+    best = {}
+    for r in rows:
+        k = key(name(r))
+        if k not in best or pay(r) > pay(best[k]):
+            best[k] = r
+    return best
+
+
+def write_authorized_2026(rows, r25):
+    """Emit a standalone 2026 authorized-salary dataset (same shape as 2025):
+    every row of the schedules, so a second post or a stipend has its own."""
     recs = []
-    for name, a in r26.items():
-        b = r25.get(key(name))
+    for a in rows:
+        b = r25.get(key(a["name"]))
         recs.append({
             "name": a["name"], "grade": a["grade"], "title": a["title"],
             "department": a["department"], "group": b["group"] if b else "New in 2026",
@@ -200,14 +216,22 @@ def write_authorized_2026(r26, r25):
 
 
 def parse_2026():
+    """Every salary row in the schedules, in print order. A person can have two:
+    the Town Clerk is also the Registrar, and some have a stipend. Keyed by name,
+    the second replaced the first, and the Chief's salary read $6,000."""
     dept = ""
-    rows = {}
+    nameless = False
+    rows = []
     for raw in SRC.read_text(encoding="utf-8", errors="ignore").split("\n"):
         line = raw.strip()
         if not line:
             continue
         if RESOLUTION_START.match(line):
-            dept = ""
+            dept, nameless = "", False
+            continue
+        if NAMELESS_SCHEDULE.match(line):
+            nameless = True
+        if nameless:
             continue
         if is_heading(line):
             dept = dept_name(line)
@@ -218,24 +242,19 @@ def parse_2026():
         if not parsed:
             continue
         name, grade, title, annual = parsed
-        rows[name] = {"name": name, "grade": grade, "title": title, "department": dept, "annual2026": annual}
+        rows.append({"name": name, "grade": grade, "title": title, "department": dept, "annual2026": annual})
     return rows
 
 
 def build():
-    r26 = parse_2026()
+    rows26 = parse_2026()
     sal25 = json.loads(SAL25.read_text())
-    r25 = {}
-    for rec in sal25["records"]:
-        if rec["isStipend"]:
-            continue
-        r25.setdefault(key(rec["name"]), rec)
-
-    k26 = {key(n): v for n, v in r26.items()}
+    # A raise compares one main job with the other, not whichever row came last.
+    r25 = main_jobs([r for r in sal25["records"] if not r["isStipend"]], lambda r: r["name"], lambda r: r["annual"])
+    r26 = main_jobs(rows26, lambda r: r["name"], lambda r: r["annual2026"])
 
     records = []
-    for k, a in r26.items():
-        kk = key(k)
+    for kk, a in r26.items():
         b = r25.get(kk)
         rec = {
             "name": a["name"],
@@ -289,10 +308,10 @@ def build():
         "records": sorted(records, key=lambda r: r["annual2026"], reverse=True),
     }
     (OUT / "comparison-2025-2026.json").write_text(json.dumps(payload, separators=(",", ":")))
-    n26, tot26 = write_authorized_2026(r26, r25)
+    n26, tot26 = write_authorized_2026(rows26, r25)
     print(f"authorized-2026.json: {n26} positions, ${tot26:,.0f} total base")
 
-    print(f"2026 positions: {len(records)} | matched to 2025: {len(matched)} | raised: {len(raised)} | promotions: {len(promotions)}")
+    print(f"2026 people: {len(records)} | matched to 2025: {len(matched)} | raised: {len(raised)} | promotions: {len(promotions)}")
     print(f"avg raise ${summary['avgRaise']:,.0f} | median {summary['medianRaisePct']}% | total ${summary['totalRaise']:,.0f}")
     print("Biggest changes 2025 -> 2026:")
     for r in raises_sorted[:8]:

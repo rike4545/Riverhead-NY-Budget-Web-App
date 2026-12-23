@@ -17,7 +17,7 @@ export default function AnswersPage() {
       subtitle={`${answerCount} questions residents ask, each answered with a real number and a link to the page that shows the work. Nothing here is new analysis: it is the same figures the rest of the site publishes, arranged the way you would ask for them.`}
     >
       <section style={{ background: 'var(--rbl-fill-brand)', color: 'white', borderRadius: 16, padding: '20px 22px', marginBottom: 18 }}>
-        <h2 style={{ fontSize: 23, margin: '4px 0 6px' }}>Start with the question, not the spreadsheet.</h2>
+        <h2 style={{ fontSize: 23, margin: '4px 0 6px', color: 'inherit' }}>Start with the question, not the spreadsheet.</h2>
         <p style={{ margin: '0 0 14px', color: '#cbdcec', lineHeight: 1.5, maxWidth: 760 }}>
           If your question is already answered below, jump straight to it. If you need a specific record, use Search Everything: it searches the underlying budget, payroll, votes, funds, and financial documents.
         </p>

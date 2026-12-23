@@ -1,0 +1,29 @@
+# Town Board Resolution 2026-668, July 7, 2026, and its public notice, from the Town Board agenda packet, pages 214 and 216.
+# Source: https://riverheadny.portal.civicclerk.com/
+# Text extracted with pdftotext; kept so web/scripts/verify-train-station.mjs can check what the page says.
+
+[page 214]
+WHEREAS, a technical assistance grant was awarded to the Town of Riverhead, through
+Empire State Development (ESD) and the Long Island Forward Housing Program (LIFHP), to
+develop a Request for Proposals; and
+WHEREAS, the Town of Riverhead seeks proposals for the purpose of selecting a
+qualified Selected Developer to design and implement a housing-led, owner-oriented, mixed-use
+redevelopment of the Town-owned parking lot adjacent to the LIRR station; and
+WHEREAS, the Town Purchasing Agent has reviewed the specifications and wishes to
+publish and post a Request for Proposals to support the development of mixed-use housing for
+the Railroad Street TOD Redevelopment;
+
+[page 214]
+RESULT: Adopted
+MOVER: Councilman Kenneth Rothwell
+SECONDER: Councilman Robert Kern
+AYES: Jerry Halpin, Kenneth Rothwell, Robert Kern, Denise Merrifield, Joann Waski
+NAYS: None
+
+[page 216]
+TAKE NOTICE, that electronic responses will be received by the Town of Riverhead by August
+24, 2026 NO LATER THAN 3:00 PM.
+
+[page 216]
+The Town retains the right to postpone or cancel the RFP if the Town determines, in its sole
+discretion, that the best interests of the Town will be served thereby.

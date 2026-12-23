@@ -1,0 +1,16 @@
+# Blueprint for Riverhead Landing: A Vision Plan for Downtown Riverhead, for the Riverhead Business Improvement District, Gary Jacquemin, architect, June 1995 (posted by the Town as "Vision Plan").
+# Source: https://www.townofriverheadny.gov/DocumentCenter/View/508
+# The document is a scan; these lines were read from it with OCR and by eye, kept so web/scripts/verify-train-station.mjs can check what the page says.
+
+[title page]
+June 1995
+
+[PDF page 6, a later action list in the Town's copy: "Action plan for the Railroad Avenue urban improvement project"]
+1. Approve Urban Renewal Plan to establish basis for revitalization 4/97
+8. Provide parking to address needs of courts, library, historical society and railroad station
+
+[page 12, proposed special districts: Transportation Center]
+Restoration of Long Island Railroad station
+Multi-level parking facility
+Regional bus terminal
+Taxi stand and waiting area

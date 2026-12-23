@@ -123,7 +123,7 @@
       "id": "payroll/purchasing-power",
       "web": "payroll/purchasing-power.json",
       "ios": "purchasing-power.json",
-      "sha256": "98bd8839fc5583f23397ab39af079885d2436b49a3128c30ca704c8c31973cc6",
+      "sha256": "1ec84d6b51142b5705f5b3f10b9037957f161eaea6e5273fabb8e43ee2977ba4",
       "android": "payroll/purchasing-power.json",
       "note": "Each 2026 authorized salary against the first salary on file for the same person, carried forward by the New York-area CPI-U (etl/build_purchasing_power.py). iOS reads it for the Purchasing Power view."
     },
@@ -131,7 +131,7 @@
       "id": "salary/peer-title-pay",
       "web": "salary/peer-title-pay.json",
       "ios": "peer-title-pay.json",
-      "sha256": "0c6572d1d0253e1164bbfe6973be18e15aa7ab38ed722cba82103eb0edf79b74",
+      "sha256": "e351354a723a3754fffd8cd9edecc91a1d84d02ed2937f44ef713a42aa6d3212",
       "android": "salary/peer-title-pay.json",
       "note": "The same job title in Riverhead, Southampton and Southold in 2022, 2024 and 2026, from each town's own salary records (etl/build_peer_title_pay.py). iOS reads it for the Purchasing Power view."
     },
@@ -142,6 +142,28 @@
       "sha256": "386562bf42178dcdda8851518e395014b1ef2c08245352f6eec1c353eeb98e0d",
       "android": "assessment-roll-2026.json",
       "note": "Town-wide totals from the 2026 assessment rolls. The apps' home screens take the typical one-family home from it (the final roll's median market value at its uniform percentage, rounded to $100), as the website's home page and /tax-bill/ do."
+    },
+    {
+      "id": "office-terms",
+      "web": "office-terms.json",
+      "ios": "BudgetHistory/office-terms.json",
+      "android": "office-terms.json",
+      "sha256": "afdfa390dc0eb194e80a8e765ac00a19564d93bcfdb1fcde3332b6017560ccac",
+      "note": "Every elected Town office, who holds it and until when, entered by hand with its sources. Both apps read it for the scorecard and their officials and elections screens."
+    },
+    {
+      "id": "geo/riverhead-outline",
+      "web": "geo/riverhead-outline.json",
+      "ios": "BudgetHistory/riverhead-outline.json",
+      "sha256": "08373dc4acccaaf7dbfeeb09f2ec29363b08dfaa684e48d6a9efedeba693e1dd",
+      "note": "The Town's outline from the County's election districts, as one SVG path. iOS draws it behind its headings and on its home screen."
+    },
+    {
+      "id": "geo/riverhead-farmland-shape",
+      "web": "geo/riverhead-farmland-shape.json",
+      "ios": "BudgetHistory/riverhead-farmland-shape.json",
+      "sha256": "73f66ddec5f0f67a0807de16961f8536f66dd3a1e2e5b9a75b01addf010d4458",
+      "note": "The Town's preserved farmland, drawn to the same box as the outline. iOS shows it in green on its home screen's map."
     }
   ]
 }
