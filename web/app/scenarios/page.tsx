@@ -14,7 +14,7 @@ const usd = (n: number) => new Intl.NumberFormat('en-US', { style: 'currency', c
 export const metadata = {
   title: 'What-if scenarios: balance the 2027 budget under the tax cap',
   description:
-    'Interactive: close the ~$2.3M gap between predicted 2027 spending and what the tax cap allows, using your own mix of spending trims, buyout savings, new revenue, and reserves, plus grounded scenarios on the surplus, the buyout, and debt.',
+    'Interactive: close the ~$2.3M gap this site predicted in September between 2027 spending and what the tax cap allows, using your own mix of spending trims, buyout savings, new revenue, and reserves, plus grounded scenarios on the surplus, the buyout, and debt.',
 }
 
 const cg = p.capGap
@@ -38,7 +38,7 @@ const grounded = [
 
 export default function ScenariosPage() {
   return (
-    <PageShell title="What-if scenarios" subtitle="Play out choices the Town could make: starting with the big one for next year: can it fund services without blowing past the tax cap? These are illustrations for thinking, not Town policy.">
+    <PageShell title="What-if scenarios" subtitle="Play out the choices behind a Town budget, starting with 2027’s: could it fund services without going past the tax cap? These are illustrations for thinking, not Town policy.">
       <TentativeReleased adoptedNote={`The sliders below start from this site’s September model and a ${cg.capBasePct}% line, not from the adopted budget: they show choices the Board had, not what it did.`}>
         The sliders below still start from the forecast and a {cg.capBasePct}% line.
         {statedLimitPct !== null && (() => {
@@ -47,8 +47,8 @@ export default function ScenariosPage() {
         })()}
       </TentativeReleased>
       <PlainCallout title="Start with the 2027 squeeze">
-        Our line-by-line model predicts 2027 spending rises about <strong>{p.totals.pct}%</strong>, which pushes the tax
-        levy roughly <strong>{cg.predictedLevyPct}%</strong>: over the ~{cg.capBasePct}% cap by about <strong>{usd(cg.gap)}</strong>.
+        In September our line-by-line model predicted 2027 spending rising about <strong>{p.totals.pct}%</strong>, which pushed the tax
+        levy up roughly <strong>{cg.predictedLevyPct}%</strong>: over the ~{cg.capBasePct}% cap by about <strong>{usd(cg.gap)}</strong>.
         The tool below lets you try to close that gap yourself. Drag the sliders and watch whether you land under the cap.
       </PlainCallout>
 

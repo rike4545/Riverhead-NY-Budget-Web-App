@@ -14,11 +14,13 @@ import prediction from '../public/data/budget-2027-prediction-september.json'
 import { AUDITED_GENERAL_FUND } from './audits'
 import { unassignedFundBalanceAfr } from './reserve-policy'
 import { overrideStreak, yearsPhrase } from './budget-adoption'
-import { released2027, changePhrase } from './tentative-2027'
+import { adopted2027, changePhrase } from './tentative-2027'
 
 const gf25 = AUDITED_GENERAL_FUND[2025]
 const usd0 = (n: number) => n.toLocaleString('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 })
 const millions = (n: number) => `$${(n / 1e6).toFixed(1)}M`
+
+const plan2027 = adopted2027?.generalFund ?? null
 
 /** The cap gap, as prose: "$2.32M". Derived so it can't drift from the projection. */
 const capGapM = `$${(prediction.capGap.gap / 1_000_000).toFixed(2)}M`
@@ -54,7 +56,7 @@ export const budgetConcepts: BudgetConcept[] = [
     plain:
       'Reserve draws, asset sales, settlements, and one-off grants help exactly once. Payroll, benefits, insurance, and routine services come back every single year. Balancing a recurring cost with one-time money works this year and rebuilds the same hole next year, with growth on top. State law lets a town carry over a “reasonable amount” of fund balance and spend it mid-year, but only when actual and expected revenues plus that carryover exceed what the budget assumed.',
     riverhead:
-      'Riverhead’s unassigned fund balance could erase the entire projected 2027 tax-cap gap on paper. It would also be spent, and the gap would return in 2028, which is why the plan leans on recurring trims and the retirement incentive instead, and reserves one-time money for the residual.',
+      `Before the 2027 budget was released, this site’s September model projected a levy ${capGapM} over a 2% increase. The ${millions(gf25.classes.Unassigned)} of unassigned General Fund balance (2025 audit) could have covered all of that on paper, once. The money would then be spent, and the same cost would be back in 2028.${plan2027 && plan2027.fundBalance !== null ? ` The budget the Board adopted for 2027 uses ${usd0(plan2027.fundBalance)} of General Fund savings${plan2027.fundBalancePrior !== null ? `; the 2026 budget planned on ${usd0(plan2027.fundBalancePrior)}` : ''}.` : ''}`,
     ask: 'Which part of this plan disappears after one year, and which costs still remain?',
     cite: 'Chapter 528 of the Laws of 2000',
   },
@@ -64,7 +66,7 @@ export const budgetConcepts: BudgetConcept[] = [
     plain:
       'New York limits how much a town can raise its property-tax levy each year: the lesser of 2% or the rate of inflation, with adjustments for tax-base growth and certain exclusions. The Board can legally exceed it, but only by adopting an override local law first, in public, with a 60% vote of the governing body. The cap is a guardrail with a documented exit, not a hard ceiling. One step is easy to miss: the Town’s chief fiscal officer must file a tax-cap form with the State Comptroller *before* the budget is adopted, so the levy limit is on record with the State ahead of the vote.',
     riverhead:
-      `Riverhead adopted override laws for the ${yearsPhrase(overrideStreak)} budgets. ${released2027?.townWide && released2027.statedLimitPct !== null && released2027.withinStatedLimit ? `In the 2027 Tentative the town-wide levy is ${changePhrase(released2027.townWide.levyPct, 2)} 2026, which the Supervisor’s letter says is within the ${released2027.statedLimitPct}% limit; the Board can still change it before adopting.` : `On current trends the 2027 levy pierces the cap again by about ${capGapM}.`} The question worth asking isn’t only whether an override happens, but whether a cap-compliant version of the budget was ever shown alongside it.`,
+      `Riverhead adopted override laws for the ${yearsPhrase(overrideStreak)} budgets. ${adopted2027?.townWide && adopted2027.statedLimitPct !== null && adopted2027.withinStatedLimit ? `In the 2027 budget the Board adopted, the town-wide levy is ${changePhrase(adopted2027.townWide.levyPct, 2)} 2026, inside the ${adopted2027.statedLimitPct}% limit the Supervisor’s letter gives, and the meeting records show no override vote for 2027.` : `On September’s trends the 2027 levy would have pierced the cap again by about ${capGapM}.`} The question worth asking isn’t only whether an override happens, but whether a cap-compliant version of the budget was ever shown alongside it.`,
     ask: 'What would this budget look like under the cap, what specifically does the override fund, and what levy limit did the Town file with the Comptroller before adoption night?',
     cite: 'General Municipal Law §3-c (enacted 2011, effective for fiscal years beginning 2012)',
   },

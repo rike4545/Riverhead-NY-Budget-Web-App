@@ -4,9 +4,10 @@ import ManagementSalaryHistory from '../../components/ManagementSalaryHistory'
 import {
   affectedPositions, resolution984, appointmentResolutions, scheduleRate, scheduleRateCount,
   nyshipIndividualMonthly, restoring25PercentOnFour, twentyPercentAcross22,
-  raises2023, limits, sources,
+  raises2023, limits, sources, buyback2026,
 } from '../../lib/management-compensation'
 
+const base = process.env.NEXT_PUBLIC_BASE_PATH || ''
 const usd = (n: number) => new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(n)
 const card = { background: 'var(--rbl-surface)', border: '1px solid var(--rbl-border-subtle)', borderRadius: 16, padding: 20 } as const
 const th = { padding: '8px 10px' } as const
@@ -134,11 +135,19 @@ export default function ManagementCompensationPage() {
           Neither is a floor, and the reason cuts both ways. The individual rate is the cheapest enrollment tier and
           the resolution covers dental and vision on top of medical, so a position that is enrolled is understated
           here. But a position that waives Town coverage &mdash; on a spouse&apos;s plan, say &mdash; costs the Town
-          nothing and is still counted. Read both as what the policy is worth if every position is enrolled; the Town
+          only the yearly payment for declining it (below) and is still counted. Read both as what the policy is worth if every position is enrolled; the Town
           publishes no enrollment by position, so neither correction can be made. The second figure takes its premium,
           position count and rate from this site&apos;s 2027 reduction analysis by import, so the two pages cannot
           quote different numbers &mdash; and the direction is worth noticing: the Town is being asked to consider
           introducing a contribution for twenty-two positions, having removed one from four.
+        </p>
+        <p style={{ color: 'var(--rbl-text-body)', fontSize: 14.5, lineHeight: 1.6, margin: '12px 0 0' }}>
+          <strong>Since then:</strong> on December 1, 2026 the Board gave department heads and other management or
+          non-union staff the CSEA contract&apos;s payment for declining the Town&apos;s coverage for at least a year:{' '}
+          {buyback2026.payments.map((p, i) => `${i ? (i === buyback2026.payments.length - 1 ? ' and ' : ', ') : ''}${usd(p.amount)} for going ${p.change}`).join('')}.
+          It applies from {buyback2026.effective}, and it too never appears on a salary line. The vote was {buyback2026.vote}{' '}
+          (<a href={`${base}/meetings/?meeting=${buyback2026.adopted}&q=${buyback2026.number}`} style={{ color: 'var(--rbl-link)', fontWeight: 600 }}>Resolution {buyback2026.number}</a>).
+          Its cost statement gives no amount.
         </p>
       </section>
 

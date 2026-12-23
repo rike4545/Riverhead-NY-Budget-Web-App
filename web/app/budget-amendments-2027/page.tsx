@@ -8,6 +8,7 @@ import { stageDoc } from '../../lib/budget-stages'
 import { AUDIT_2025 } from '../../lib/audits'
 import { RESERVE_YEAR, reserveYearAudited, unassignedFundBalance } from '../../lib/reserve-policy'
 import { LETTER_2027, READ_BY_HAND } from '../../lib/tentative-letters'
+import { supervisorRaceStands } from '../../lib/election-results-2026'
 import taxBill from '../../public/data/tax-bill.json'
 
 /** The hearing date, once the minutes show it was held. */
@@ -39,7 +40,7 @@ const SECTIONS = [
   ['savings', 'What happens to savings'],
   ['tax-bill', 'What it means for a tax bill'],
   ['status', 'Where this stands'],
-  ['race', 'How it bears on the supervisor’s race'],
+  ['race', 'How it bore on the supervisor’s race'],
   ['questions', 'Questions residents may want to ask'],
   ['method', 'How this page was made'],
   ['sources', 'Sources'],
@@ -160,7 +161,7 @@ export default function BudgetAmendmentsPage() {
         <article className="tcl-article">
           <Section id="glance" title="At a glance">
             <Table
-              caption={`The 2027 Tentative’s Summary (PDF p. 8) beside the Tentative with all six amendments. The amended figures are this site’s arithmetic from the resolutions (packet ${pages([AMENDMENTS[0].page, 598])}); the Town has not published totals for the six.`}
+              caption={`The 2027 Tentative’s Summary (PDF p. 8) beside the Tentative with all six amendments. The amended figures are this site’s arithmetic from the resolutions (packet ${pages([AMENDMENTS[0].page, 598])}); the Town’s own Preliminary Budget later matched them.`}
               head={['Measure', '2027 Tentative', 'With the six amendments']}
               rows={[
                 ['Town-wide property tax levy', `${usd(tw.before)}, up ${tw.pctBefore.toFixed(2)}% from 2026’s ${usd(tw.prior)}`, `${usd(tw.after)}, up ${tw.pctAfter.toFixed(2)}%`],
@@ -170,7 +171,7 @@ export default function BudgetAmendmentsPage() {
                 ['Spending, all funds', usd(fx.totals.appropriationsBefore), usd(fx.totals.appropriationsBefore + fx.totals.appropriationsChange)],
                 ['General Fund savings counted as income', usd(gf.before!.fundBalance), usd(gf.after!.fundBalance)],
                 ['Equipment to be bought later from savings', 'None', `${usd(fx.deferred.total)}, by separate votes in 2027`],
-                ['Town-wide tax rate per $1,000 of assessed value', tw.rateBefore.toFixed(3), tw.rateAfter === null ? '—' : `about ${tw.rateAfter.toFixed(2)}, this site’s estimate`],
+                ['Town-wide tax rate per $1,000 of assessed value', tw.rateBefore.toFixed(3), adoptedBook?.townWide ? `${adoptedBook.townWide.rate.toFixed(3)}, in the adopted budget` : tw.rateAfter === null ? '—' : `about ${tw.rateAfter.toFixed(2)}, this site’s estimate`],
               ]}
             />
             <figure aria-labelledby="amendment-impact-title" style={{ margin: '18px 0 22px', padding: 16, border: '1px solid var(--rbl-border-subtle)', borderRadius: 14, background: 'var(--rbl-surface-2)' }}>
@@ -202,7 +203,7 @@ export default function BudgetAmendmentsPage() {
                 </div>
               </div>
               <p style={{ margin: '12px 0 0', color: 'var(--rbl-text-muted)', fontSize: 12.5, lineHeight: 1.45 }}>
-                Calculated from the six resolutions and the Tentative’s Summary. The Town has not published a consolidated amendment total.
+                Calculated from the six resolutions and the Tentative’s Summary.
                 {fx.confirmation ? (
                   <>
                     {' '}The Town’s own{' '}
@@ -291,7 +292,7 @@ export default function BudgetAmendmentsPage() {
                   less. The Town collected{' '}
                   {words(generalFundInterest.rows.filter((r) => r.year >= 2023).map((r) => `${usd(r.collected ?? 0)} in ${r.year}`))}, and{' '}
                   {usd(generalFundInterest.firstHalf2026 ?? 0)} in the first half of 2026. The Tentative estimates {usd(gfInterest.before ?? 0)} for 2027;
-                  Amendment #3 would make it {usd(gfInterest.after ?? 0)}.
+                  Amendment #3 made it {usd(gfInterest.after ?? 0)}.
                 </P>
                 <P>
                   {ARTICLE.outlet} reports Rothwell’s figure: “{ARTICLE.reported.earnings}” The General Fund’s collections for{' '}
@@ -336,18 +337,18 @@ export default function BudgetAmendmentsPage() {
 
           <Section id="savings" title="What happens to savings">
             <P>
-              Amendment #3 would count {usd(-gf.fundBalance)} less of the General Fund’s savings as income in 2027: {usd(gf.after!.fundBalance)}{' '}
+              Amendment #3 counts {usd(-gf.fundBalance)} less of the General Fund’s savings as income in 2027: {usd(gf.after!.fundBalance)}{' '}
               instead of {usd(gf.before!.fundBalance)}.
             </P>
             <P>
               Amendments #1 and #5 take {usd(fx.deferred.total)} of equipment out of the budget: {words(fx.deferred.lines.map((l) => `${usd(l.amount)} of ${l.name.toLowerCase().replace(/^b&g/, 'buildings and grounds')}`))}.
-              Both say the purchases would instead be “funded with … fund balance via the submission of separate Town Board resolutions in
-              2027.” The purchases would still be made, paid from savings by votes of their own during the year rather than through the levy.
+              Both say the purchases will instead be “funded with … fund balance via the submission of separate Town Board resolutions in
+              2027.” So the purchases can still be made, paid from savings by votes of their own during the year rather than through the levy.
               In {ARTICLE.outlet}’s words, “{ARTICLE.reported.financing}”
             </P>
             <P>
               {NEWSDAY_ARTICLE.outlet} describes it differently: “{NEWSDAY_ARTICLE.reported.equipment}” The equipment is still General Fund
-              equipment; what changes is that the levy no longer pays for it and savings would, by separate votes. Of Amendment #6 it says,
+              equipment; what changed is that the levy no longer pays for it and savings would, by separate votes. Of Amendment #6 it says,
               “{NEWSDAY_ARTICLE.reported.highwayTransfer}” There is no separate equipment fund: Amendment #6 cuts the Highway Fund’s own
               equipment line by {usd(dentalHighway.amount)} and moves it to that fund’s health insurance. On the equipment, it reports: “
               {NEWSDAY_ARTICLE.reported.annually}” If so, the same purchases would come back in later budgets.
@@ -378,7 +379,7 @@ export default function BudgetAmendmentsPage() {
 
           <Section id="tax-bill" title="What it means for a tax bill">
             <Table
-              caption="Dollars per $1,000 of assessed value. The 2026 and Tentative rates are the Tentative Summary’s. The amended rates are this site’s estimate: each fund’s Tentative rate scaled by its change in levy, since the amendments change no assessment. The Town sets the final rates on the final roll."
+              caption="Dollars per $1,000 of assessed value. The 2026 and Tentative rates are the Tentative Summary’s. The amended rates are this site’s estimate: each fund’s Tentative rate scaled by its change in levy, since the amendments change no assessment. The budget the Board adopted prints the rates it set."
               head={['Fund', '2026', '2027 Tentative', 'With the six, estimated']}
               rows={[
                 ...tw.rates.map((r) => [r.name, r.prior === null ? '—' : r.prior.toFixed(3), r.before === null ? '—' : r.before.toFixed(3), r.after === null ? '—' : r.after.toFixed(3)]),
@@ -433,9 +434,9 @@ export default function BudgetAmendmentsPage() {
                     })}
                   />
                   <P>
-                    At the median sale price, the Tentative would add about {usd(taxAt(medianSalePrice, tw.rateBefore) - taxAt(medianSalePrice, tw.ratePrior))}
-                    a year in town-wide taxes; with the six amendments, about {usd(taxAt(medianSalePrice, tw.rateAfter ?? tw.rateBefore) - taxAt(medianSalePrice, tw.ratePrior))}.
-                    The amendments reduce the estimated increase, but do not eliminate it. These are not complete property-tax bills: school, county and special-district
+                    At the median sale price, the Tentative would have added about {usd(taxAt(medianSalePrice, tw.rateBefore) - taxAt(medianSalePrice, tw.ratePrior))}
+                    a year in town-wide taxes; with the six amendments, it is about {usd(taxAt(medianSalePrice, tw.rateAfter ?? tw.rateBefore) - taxAt(medianSalePrice, tw.ratePrior))}.
+                    The amendments made the increase smaller, but did not remove it. These are not complete property-tax bills: school, county and special-district
                     taxes are outside this comparison, and individual assessments and exemptions vary.
                   </P>
                 </>
@@ -456,7 +457,9 @@ export default function BudgetAmendmentsPage() {
               Supervisor Halpin is listed as an aye only on {words(halpinYes.map((v) => `Amendment #${v.n}`))}, the street lighting
               amendment. He voted on the other resolutions before and after them that night. The packet’s vote record has lines only for ayes and
               nays, so it does not show how he was recorded on the other {count(VOTES.length - halpinYes.length)}. {VOTE_ARTICLE.outlet} reports:
-              “{VOTE_ARTICLE.reported.abstained} {VOTE_ARTICLE.reported.lighting}” The minutes, which are not out yet, will be the Town’s record.
+              “{VOTE_ARTICLE.reported.abstained} {VOTE_ARTICLE.reported.lighting}” The Town’s{' '}
+              <a href={`${base}/meetings/?meeting=2026-10-20&q=2026-935`} style={link}>minutes</a>, posted since, record him as abstaining on those{' '}
+              {count(VOTES.length - halpinYes.length)}.
             </P>
             <P>
               The article gives each side’s reasons. Halpin: “{VOTE_ARTICLE.reported.halpinMotive},” and “{VOTE_ARTICLE.reported.halpinRisk}.” On
@@ -500,8 +503,8 @@ export default function BudgetAmendmentsPage() {
               budget was adopted, would not appear in it.
             </P>
             <P>
-              {ARTICLE.outlet} reports that Rothwell said {ARTICLE.reported.developed}. “{ARTICLE.reported.support}” Rothwell is challenging Supervisor
-              Halpin in the November 3 election. The article says “{ARTICLE.reported.noResponse}”
+              {ARTICLE.outlet} reports that Rothwell said {ARTICLE.reported.developed}. “{ARTICLE.reported.support}” Rothwell was running against
+              Supervisor Halpin in the November 3 election. The article says “{ARTICLE.reported.noResponse}”
             </P>
             <P>
               Rothwell said “{ARTICLE.reported.services}”. The resolutions cut no position or program line. They do take money from Highway
@@ -510,12 +513,13 @@ export default function BudgetAmendmentsPage() {
             </P>
           </Section>
 
-          <Section id="race" title="How it bears on the supervisor’s race">
+          <Section id="race" title="How it bore on the supervisor’s race">
             <P>
-              This is a reading of how each side could use the amendments, weighed evenly, as on this site’s{' '}
-              <a href={`${base}/candidate-cost-benefit/`} style={link}>candidate cost-benefit</a> page. It is not a prediction, and the site
+              The election was held on November 3. {supervisorRaceStands} What follows was written in October, before the vote: how each side
+              could use the amendments, weighed evenly, as on this site’s{' '}
+              <a href={`${base}/candidate-cost-benefit/`} style={link}>candidate cost-benefit</a> page. It was not a prediction, and the site
               supports no candidate. Supervisor Halpin, on the {OUTLOOK.partyLabel.replace(/, not enrolled in a party$/, '')} and not enrolled in a
-              party, faces a Board of {count(OUTLOOK.board.length)} Republican council members, one of whom, Rothwell, is running against him.
+              party, faced a Board of {count(OUTLOOK.board.length)} Republican council members, one of whom, Rothwell, was running against him.
             </P>
             <H3>For Rothwell, the challenger</H3>
             <ul style={list}>
@@ -529,7 +533,7 @@ export default function BudgetAmendmentsPage() {
                 {usd(fx.deferred.total)} on buying equipment from savings later, which critics can call a change of financing rather than a saving:
                 the article itself says so of the equipment.{lastYear?.override && lastYear.adoption.date && <> He voted for the 2026 budget, which raised
                 the town-wide levy {tw.priorYearPct.toFixed(2)}% with a tax-cap override (each {lastYear.adoption.vote}, {longDate(lastYear.adoption.date)}),
-                and now says “{ARTICLE.reported.lastYear}”.</>} If he wins, he would be Supervisor in 2027, the year the new estimates are tested.
+                and now says “{ARTICLE.reported.lastYear}”.</>} The new estimates are tested in 2027, whoever is Supervisor.
               </Li>
             </ul>
             <H3>For Halpin, the incumbent</H3>
@@ -555,6 +559,7 @@ export default function BudgetAmendmentsPage() {
               legislative aide. He said his style is “{SUPERVISOR_STAFF.report.quote},” {SUPERVISOR_STAFF.report.outlet} reported the day before he
               took office. The Board acknowledged all three unanimously on{' '}
               {SUPERVISOR_STAFF.date} (Resolutions {SUPERVISOR_STAFF.resolutions[0].number} to {SUPERVISOR_STAFF.resolutions[SUPERVISOR_STAFF.resolutions.length - 1].number}).
+              The chief of staff has since resigned, effective November 20, 2026 (Resolution 2026-1048).
             </P>
             <P>
               The site’s editor reports that the staff of the Supervisor’s office are {SUPERVISOR_STAFF.editorReportsParty}, the party of the council
@@ -589,11 +594,10 @@ export default function BudgetAmendmentsPage() {
             <ul style={{ margin: 0, paddingLeft: 22, display: 'grid', gap: 8, maxWidth: '72ch' }}>
               {gfInterest && <Li>What interest rate and cash balance does the {usd(gfInterest.after ?? 0)} General Fund interest estimate assume?</Li>}
               {fees && <Li>Building inspection fees came to {usd(fees.firstHalf2026 ?? 0)} in the first half of 2026. What does the Building Department expect for 2027?</Li>}
-              <Li>Which purchases would come back as separate resolutions using savings, when, and for how much? Will the Board list them with the adopted budget?</Li>
+              <Li>Which purchases will come back as separate resolutions using savings, when, and for how much?</Li>
               <Li>What change in CSEA dental plans is the {usd(dentalTotal)} for, and what happens to the money if the change does not happen?</Li>
-              <Li>How would the Highway Department cover the {usd(dentalHighway.amount)} taken from its equipment budget and the {usd(snowLine.cut)} taken from snow removal?</Li>
-              <Li>Does the Preliminary Budget show each amendment’s effect, and the equipment to be bought later from savings?</Li>
-              <Li>Will the Board keep all six when it adopts the budget, and will the Supervisor vote for the adopted budget?</Li>
+              <Li>How will the Highway Department cover the {usd(dentalHighway.amount)} taken from its equipment budget and the {usd(snowLine.cut)} taken from snow removal?</Li>
+              <Li>Where does the adopted budget list the equipment to be bought later from savings?</Li>
             </ul>
           </Section>
 
@@ -660,7 +664,7 @@ export default function BudgetAmendmentsPage() {
   function amendmentNote(n: number): ReactNode {
     if (n === 1) {
       const [bg, fire, refuse] = ['A01-1-1625-240-000-00000', 'A01-3-3410-240-000-00000', 'A01-8-8160-280-000-00000'].map(account)
-      return <>It would leave {usd(bg?.after ?? 0)} for buildings and grounds equipment and {usd(fire?.after ?? 0)} for fire marshal equipment. Refuse vehicles, a line new in 2027, would get {refuse?.after ? usd(refuse.after) : 'nothing'}.</>
+      return <>It leaves {usd(bg?.after ?? 0)} for buildings and grounds equipment and {usd(fire?.after ?? 0)} for fire marshal equipment. Refuse vehicles, a line new in 2027, gets {refuse?.after ? usd(refuse.after) : 'nothing'}.</>
     }
     if (n === 3) return <>The three estimates rise by {usd(sum(AMENDMENTS[2].lines.filter((l) => l.side === 'from').map((l) => l.amount)))} in all (see <a href="#revenue" style={link}>the higher revenue estimates</a>).</>
     if (n === 4 && snow) {
@@ -669,7 +673,7 @@ export default function BudgetAmendmentsPage() {
     }
     if (n === 5) {
       const eq = account('SL1-5-5182-240-000-00000')
-      return <>Street lighting equipment would get {eq?.after ? usd(eq.after) : 'nothing'}; the Tentative proposed {usd(eq?.before ?? 0)}.</>
+      return <>Street lighting equipment gets {eq?.after ? usd(eq.after) : 'nothing'}; the Tentative proposed {usd(eq?.before ?? 0)}.</>
     }
     if (n === 6) {
       return <>The {usd(dentalTotal)} goes to health insurance lines in {count(dentalFunds.length)} funds, paid for by {usd(dentalFeeLine.amount)} more in expected building inspection fees, {usd(dentalInterest)} more in expected interest in {count(dentalDistricts)} districts and {usd(dentalHighway.amount)} less for Highway equipment.</>

@@ -2,7 +2,7 @@ import PageShell from '../../components/PageShell'
 import PlainCallout from '../../components/PlainCallout'
 import RecordTrail from '../../components/RecordTrail'
 import {
-  resolution, officers, costHistory, perOfficer, positions,
+  resolution, officers, costHistory, perOfficer, positions, recordConflict, packetWithResults,
   fundingPaths, theBind, whatWouldSettleIt, sources, notLawYet, unenactedPaths, whoElseHasThisArgument,
   countyProgram, nobodyPublishesTheMoney,
 } from '../../lib/school-resource-officers'
@@ -52,10 +52,20 @@ export default function SchoolResourceOfficersPage() {
             <em>{resolution.title}</em>
           </p>
           <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 10 }}>
-            <Chip label={`Vote: ${resolution.tag ?? (resolution.adopted ? 'adopted' : 'not adopted')}`} tone="warn" />
+            <Chip label={recordConflict ? 'Tabled, 5–0' : `Vote: ${resolution.tag ?? (resolution.adopted ? 'adopted' : 'not adopted')}`} tone="warn" />
             <Chip label={`Town says: fiscal impact ${resolution.townFiscalImpact}`} tone="info" />
             <Chip label={`Treatment: ${resolution.townTreatment}`} tone="plain" />
           </div>
+          {recordConflict && (
+            <p data-record-conflict style={{ color: 'var(--rbl-text-body)', fontSize: 14.5, lineHeight: 1.6, margin: '0 0 10px' }}>
+              <strong>The Town’s own records disagree about this vote.</strong> The{' '}
+              <a href={packetWithResults} target="_blank" rel="noreferrer" style={{ color: 'var(--rbl-link)', fontWeight: 700 }}>agenda packet it reposted with results</a>{' '}
+              says “{recordConflict.packet}”, and in the Town’s video all five members answer “Yes, to table.” The{' '}
+              <a href={`${base}/meetings/?meeting=2026-09-15&q=2026-856`} style={{ color: 'var(--rbl-link)', fontWeight: 700 }}>minutes</a>, posted
+              October 7, list it as adopted unanimously. This page follows the packet and the video. The meeting records
+              through December 15 show no later vote on the renewal.
+            </p>
+          )}
           <p style={{ color: 'var(--rbl-text-muted)', fontSize: 13.2, lineHeight: 1.55, margin: 0 }}>
             The Town answered <strong>Yes</strong> on its own fiscal-impact statement and called the cost{' '}
             <strong>absorbed by the existing budget</strong>. Absorbed is doing a lot of work there: the money comes out of

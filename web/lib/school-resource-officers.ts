@@ -2,10 +2,15 @@
 // coming back to the Town.
 //
 // On September 15, 2026 the Town Board tabled the renewal of the agreement that
-// puts two police officers in Riverhead Central School District buildings. The
-// resolution is in this site's own record as 2026-856, and the vote is recorded
-// as tabled rather than adopted, which is why it appears here at all: the Board
-// did not decline the program, it declined to sign this version of the deal.
+// puts two police officers in Riverhead Central School District buildings
+// (Resolution 2026-856). The Board did not decline the program, it declined to
+// sign this version of the deal.
+//
+// THE TOWN'S RECORDS DISAGREE ON THE VOTE. The agenda packet it reposted with
+// results says "Tabled", and the video has all five members voting "yes, to
+// table". The minutes posted October 7, 2026 print "ADOPTED [UNANIMOUS]". The
+// page follows the packet and the video, and says so (recordConflict, from
+// etl/reconcile_meeting_sources.py).
 //
 // WHAT THE ARGUMENT IS ABOUT. Not whether to have SROs — every member said they
 // want them. It is about which taxpayer pays, and the structural problem is that
@@ -20,6 +25,7 @@
 // each source actually funds, sourced, so the argument is about the same facts.
 
 import fiscalIndex from '../public/data/meetings/fiscal-index.json'
+import september15 from '../public/data/meetings/2026-09-15.json'
 import { policeDistrict } from './police-crime'
 
 type Res = {
@@ -57,6 +63,13 @@ export const resolution = (() => {
   }
   return null
 })()
+
+/** Both outcomes the Town prints for this vote, while its minutes and its packet disagree. */
+export const recordConflict =
+  (september15.resolutions as { number: string | null; recordConflict?: { minutes: string; packet: string } }[])
+    .find((r) => r.number === resolution?.number)?.recordConflict ?? null
+/** The packet with results the Town posted the day after the meeting. */
+export const packetWithResults = september15.officialRecord.votePacket.portalUrl
 
 export const officers = 2
 
@@ -199,7 +212,7 @@ export const enactedPaths = fundingPaths.filter((f) => f.enacted)
 export const unenactedPaths = fundingPaths.filter((f) => !f.enacted)
 
 export const notLawYet =
-  'Neither state bill is law. A703 has sat in the Assembly Education Committee since January 2025 and S9336 in the Senate Education Committee since March 2026; neither has passed a chamber, and neither has been signed. That matters for a budget decision being made now: whatever they would do if enacted, they fund nothing in the 2026–27 school year, and a Board weighing who pays this year cannot count on either.'
+  'Neither state bill is law. A703 has sat in the Assembly Education Committee since January 2025 and S9336 in the Senate Education Committee since March 2026; neither has passed a chamber, and neither has been signed. That matters for deciding who pays: whatever they would do if enacted, they fund nothing in the 2026–27 school year, so neither can be counted on for it.'
 
 /**
  * The part that reframes Riverhead's argument.

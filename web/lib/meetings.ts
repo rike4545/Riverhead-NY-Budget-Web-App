@@ -69,6 +69,8 @@ export type Resolution = {
   votes: Record<string, Vote>
   officialDocumentVerified?: boolean
   officialDocumentFileIds?: Array<number | string>
+  /** Set when the Town's minutes and its agenda packet print different outcomes, each in its own words. */
+  recordConflict?: { minutes: string; packet: string }
 }
 
 // 'Unaffiliated': not enrolled in a party. Supervisor Halpin runs on the

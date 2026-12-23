@@ -33,7 +33,8 @@ const gfUnassigned = `$${(AUDITED_GENERAL_FUND[2025].classes.Unassigned / 1e6).t
 // Heart of Riverhead forum (RiverheadLOCAL, Oct. 22, 2026), with no cost or
 // funding source. The figures for that plank, each from the Town's records:
 //  - budget lines from the 2027 Budget Supplement (2026 adopted, 2027 Tentative,
-//    2025 actuals and 2026 spending through June 30): A01-1-1480 Public
+//    2025 actuals and 2026 spending through June 30); the budget the Board
+//    adopted keeps the same 2027 figures on each of them: A01-1-1480 Public
 //    Information & Services, $3,100 in 2026 and $0 in 2027 with no salary line
 //    funded; A06-7-7020-440 Rec Adm - Public Relations, $8,000 in 2026 and $0 in
 //    2027; A01-1-1220-102 Super - Pers Svcs - Part Time, $20,000 in 2026 and
@@ -84,7 +85,7 @@ export const supervisorRace2026 = {
   seats: 1,
   electionDate: 'November 3, 2026',
   ballotNote:
-    'The Supervisor is the only Town seat on the November 2026 ballot. The winner of the 2025 race is serving a one-year term: New York’s move to even-year local elections cut the two-year term short, and the 2026 winner serves two years (Riverhead News-Review, Feb. 2026). Council members Kern and Rothwell won three-year terms in 2025 (through 2028); Waski and Merrifield are up in 2027, for a one-time three-year term (Association of Towns). Under NY Town Law the Supervisor prepares the tentative budget and the Council adopts it, so whoever wins still has to work with the current Republican Council majority.',
+    'The Supervisor was the only Town seat on the November 2026 ballot. The winner of the 2025 race is serving a one-year term: New York’s move to even-year local elections cut the two-year term short, and the 2026 winner serves two years (Riverhead News-Review, Feb. 2026). Council members Kern and Rothwell won three-year terms in 2025 (through 2028); Waski and Merrifield are up in 2027, for a one-time three-year term (Association of Towns). Under NY Town Law the Supervisor prepares the tentative budget and the Council adopts it, so the winner still has to work with the current Republican Council majority.',
   disclaimer:
     'This is analysis of each candidate’s stated positions, weighed evenly. Costs and benefits are estimates tied to the Town’s own figures, not campaign estimates or predictions of what will actually be proposed. Every plank is shown with both a benefit and a cost.',
 }
@@ -107,11 +108,13 @@ export const candidates2026: Candidate[] = [
       {
         proposal: 'Keep a tight lid on Town spending.',
         benefit:
-          `Directly attacks the ~${capGapM} by which this site’s forecast had the 2027 levy above a 2% increase. The app already identifies ~$2.1M in firm, individually-sourced recurring trims, so “hold the line” is not an empty slogan here; the line items exist.`,
+          `Directly attacks the ~${capGapM} by which this site’s forecast had the 2027 levy above a 2% increase. This site identifies ~$2.1M in firm, individually-sourced recurring trims, so “hold the line” is not an empty slogan here; the line items exist.`,
         cost:
           'Most of the budget base is personnel and mandated costs (pension, debt service, insurance) a spending freeze can’t touch. Real restraint means audits, held vacancies, and deferred equipment/capital, each of which trades a dollar saved for a service or a delayed repair.',
         tradeoff:
-          (adoptedAsPreliminary(2027) ? 'The two largest cost drivers, the PBA and SOA contracts, expire 12/31/2026; On November 17, 2026 the Board approved 2027–2030 stipulations for both: 3.75% a year, plus $500 in 2027 (Resolutions 2026-1020 and 2026-1021).' : 'The two largest cost drivers, the PBA and SOA contracts, expire 12/31/2026 and settle through binding arbitration, not a Supervisor’s pen.') + ' Much of the 2027 payroll pressure is locked until those settle.',
+          adoptedAsPreliminary(2027)
+            ? 'The two largest cost drivers, the PBA and SOA contracts, are now set through 2030: on November 17, 2026 the Board approved raises of 3.75% a year, plus $500 in 2027, for both (Resolutions 2026-1020 and 2026-1021). A Supervisor can’t trim those alone.'
+            : 'The two largest cost drivers, the PBA and SOA contracts, expire 12/31/2026 and settle through binding arbitration, not a Supervisor’s pen. Much of the 2027 payroll pressure is locked until those settle.',
         anchor: { label: 'The 2027 spending-reduction package', href: '/spending-reduction-2027/' },
       },
       {
@@ -147,12 +150,12 @@ export const candidates2026: Candidate[] = [
       {
         proposal: 'Hire a public relations employee to publicize Town activities and local attractions.',
         benefit:
-          `Residents would hear about meetings, services and events from the Town itself, and visitors about what Riverhead offers. The Town already has a budget unit for this work, Public Information & Services (A1480), but it budgets no salary there. The 2027 Tentative also cuts that unit’s $${PR.a1480_2026.toLocaleString('en-US')} for equipment and services to $0, and cuts Recreation’s $${PR.recPublicRelations2026.toLocaleString('en-US')} public relations line to $0.`,
+          `Residents would hear about meetings, services and events from the Town itself, and visitors about what Riverhead offers. The Town already has a budget unit for this work, Public Information & Services (A1480), but it budgets no salary there. The 2027 budget also cuts that unit’s $${PR.a1480_2026.toLocaleString('en-US')} for equipment and services to $0, and cuts Recreation’s $${PR.recPublicRelations2026.toLocaleString('en-US')} public relations line to $0.`,
         cost:
           `About ${usd(prHireTotal)} a year for a full-time hire, an estimate. That is pay of ${usd(prPay2027)} in 2027, plus Social Security and Medicare (7.65%), State retirement (${(PR.ersRate * 100).toFixed(1)}%, the average employer rate) and single health coverage (${usd(PR.healthMonthly * 12)}). The pay is the 2026 salary for the Town’s Community Development Program Analyst (${usd(PR.comparablePay2026)}), raised by the CSEA contract’s 2027 terms. Family coverage would cost more.`,
         tradeoff:
           `No budget line covers a full-time hire. The Supervisor’s part-time pay line has $${PR.supervisorPartTime.toLocaleString('en-US')} budgeted for 2026 and again for 2027, and spent nothing in 2025 or the first half of 2026. That could pay for part-time help without raising the budget. A full-time job would need about ${usd(prHireTotal - PR.supervisorPartTime)} more each year, from the levy or a cut elsewhere. Fund balance is one-time money, so it should not pay a salary. The Board, not the Supervisor, creates the position and adopts the budget.`,
-        anchor: { label: 'The 2027 Tentative Budget, line by line', href: '/funds/' },
+        anchor: { label: 'The 2027 budget, line by line', href: '/funds/' },
       },
     ],
     sources: 'votejerryhalpin.com; Riverhead News-Review (Feb. 2026); RiverheadLOCAL (Nov. 25, 2025; Oct. 22, 2026, the public relations hire); the Town’s 2027 Budget Supplement and 2026 salary resolution.',
@@ -243,7 +246,7 @@ export const synthesis = {
 // practices (GFOA/OSC), framed as considerations, not endorsements.
 export const neutralView = {
   intro:
-    `Set the campaigns aside. Riverhead has overridden the tax cap for ${countWord(overrideStreak.length)} budgets in a row, ${yearsPhrase(overrideStreak)}, including a 7.89% levy increase in 2025. When a town has to override the cap that often, the issue is usually structural, not a single bad year: recurring costs are outgrowing recurring revenue, and the gap is being closed late, at adoption, rather than planned for. Here is how that is normally addressed, independent of who wins.`,
+    `Set the campaigns aside. Riverhead overrode the tax cap for ${countWord(overrideStreak.length)} budgets in a row, ${yearsPhrase(overrideStreak)}, including a 7.89% levy increase in 2025. When a town overrides the cap that often, the issue is usually structural, not a single bad year: recurring costs are outgrowing recurring revenue, and the gap is being closed late, at adoption, rather than planned for. Here is how that is normally addressed, whoever holds the office.`,
   history: [
     '2025 adopted budget: ~7.89% tax-levy increase.',
     `Tax-cap override laws adopted for the ${yearsPhrase(overrideStreak)} budgets.`,
@@ -281,7 +284,7 @@ export const neutralView = {
     {
       title: 'Go at the real cost drivers, with the data',
       detail:
-        'The 2026 retirement incentive, police-overtime normalization, and the audited line-item increases in the Budget Supplement are where the recurring dollars are. Prepare early and with comparables for the PBA/SOA arbitrations expiring 12/31/2026: that is the largest single driver and it is decided by an arbitrator, not the budget.',
+        'The 2026 retirement incentive, police-overtime normalization, and the audited line-item increases in the Budget Supplement are where the recurring dollars are. The police contracts are the largest single driver. The Board approved 2027–2030 terms for the PBA and SOA on November 17, 2026, so the next chance to change them is the round after that: prepare early, and with comparables.',
     },
     {
       title: 'Diversify revenue, but don’t bank it early',

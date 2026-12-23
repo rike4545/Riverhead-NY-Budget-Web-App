@@ -35,10 +35,10 @@ const NUMBER_WORDS = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven
 const q = (k: keyof typeof CARRYOVER_QUOTES) => CARRYOVER_QUOTES[k].text
 
 export const metadata = {
-  title: 'Zero or 1%: what a smaller 2027 tax increase would take',
+  title: 'Zero or 1%: what a smaller 2027 tax increase would have taken',
   description:
-    `The 2027 Tentative raises Riverhead’s town-wide property tax levy ${summary.tentativePct.toFixed(2)}%, and six amendments the Town Board adopted on October 20 would make it ${summary.amendedPct.toFixed(2)}%. ` +
-    `A 1% increase would need ${usd(summary.oneBeyond)} more than the amendments find, and no increase ${usd(summary.zeroBeyond)} more. Where it could come from, and what each would cost.`,
+    `The Supervisor proposed raising Riverhead’s town-wide property tax levy ${summary.tentativePct.toFixed(2)}% for 2027, and the Town Board’s six amendments made it ${summary.amendedPct.toFixed(2)}%. ` +
+    `A 1% increase would have needed ${usd(summary.oneBeyond)} more than the amendments found, and no increase ${usd(summary.zeroBeyond)} more. Where it could have come from, and what each would have cost.`,
 }
 
 const SECTIONS = [
@@ -59,7 +59,7 @@ export default function ZeroPercent2027Page() {
   return (
     <PageShell
       title="Zero or 1% for 2027"
-      subtitle={`The 2027 Tentative raises Riverhead’s town-wide property tax levy ${summary.tentativePct.toFixed(2)}%. This is what a 1% increase, or none at all, would take.`}
+      subtitle={`The Supervisor proposed raising Riverhead’s town-wide property tax levy ${summary.tentativePct.toFixed(2)}% for 2027, and the Board adopted ${summary.amendedPct.toFixed(2)}%. This is what a 1% increase, or none at all, would have taken.`}
     >
       <PlainCallout
         tips={[
@@ -68,8 +68,8 @@ export default function ZeroPercent2027Page() {
           { label: 'Savings', text: '“fund balance”: money left from earlier years. A budget can count some of it as income. It is one-time money.' },
         ]}
       >
-        The 2027 Tentative raises the town-wide levy by {usd(summary.tentativeRise)}, or {summary.tentativePct.toFixed(2)}%. {adoptedAsPreliminary(2027) ? 'The six amendments the Board adopted cut' : 'Six amendments before the Town Board would cut'}{' '}
-        the increase to {usd(summary.amendedRise)}, or {summary.amendedPct.toFixed(2)}%{adoptedAsPreliminary(2027) ? ', the levy adopted on November 17, 2026' : ''}. A 1% increase would take{' '}
+        The Supervisor’s 2027 Tentative raised the town-wide levy by {usd(summary.tentativeRise)}, or {summary.tentativePct.toFixed(2)}%. {adoptedAsPreliminary(2027) ? 'The six amendments the Board adopted cut' : 'Six amendments before the Town Board would cut'}{' '}
+        the increase to {usd(summary.amendedRise)}, or {summary.amendedPct.toFixed(2)}%{adoptedAsPreliminary(2027) ? ', the levy adopted on November 17, 2026' : ''}. This page is the October question of whether it could be lower still. A 1% increase would take{' '}
         <strong>{usd(summary.oneBeyond)}</strong> more than the amendments find. No increase would mean finding all{' '}
         <strong>{usd(summary.zeroBeyond)}</strong> of it. Budgeting interest at the pace the Town is collecting it covers most of the first. The second leans on savings. A middle course of{' '}
         {middle[0].pct}% to {middle[1].pct}% would need no more savings than the amendments use, and keep the tax cap’s carryover. On the Supervisor’s{' '}
@@ -113,7 +113,7 @@ export default function ZeroPercent2027Page() {
             <P>
               The General Fund carries {usd(gf.tentative - gf.prior)} of the Tentative’s {usd(summary.tentativeRise)} increase, Highway{' '}
               {usd(hw.tentative - hw.prior)} and Street Lighting {usd(sl.tentative - sl.prior)}. The amendments change only the General Fund and Street
-              Lighting levies, and would take Street Lighting’s below 2026’s.
+              Lighting levies, and take Street Lighting’s below 2026’s.
             </P>
             <Table
               caption="Each fund’s levy, from the Summaries and, with the amendments, from the six resolutions."
@@ -123,8 +123,8 @@ export default function ZeroPercent2027Page() {
             <P>
               No increase would still lower the example home’s town tax a little. The levy would be spread over more assessed value: the Tentative’s
               levy rises {summary.tentativePct.toFixed(2)}% but its rate only {(tentative.ratePct ?? 0).toFixed(2)}%, a tax base about{' '}
-              {baseGrowthPct.toFixed(2)}% larger. The Town sets the final rates on the final assessment roll when it adopts the budget,
-              so the rates for the last three levels are estimates. The <a href={`${base}/budget-amendments-2027/`} style={link}>amendments page</a> sets
+              {baseGrowthPct.toFixed(2)}% larger. The adopted budget prints the rate the Town set for the levy with the amendments;
+              the rates for the last three levels here are this site’s estimates. The <a href={`${base}/budget-amendments-2027/`} style={link}>amendments page</a> sets
               out each of the six, and the <a href={`${base}/tentative-2027/`} style={link}>2027 Tentative page</a> the budget as proposed.
             </P>
           </Section>
@@ -366,8 +366,8 @@ export default function ZeroPercent2027Page() {
             <P>
               Between 1% and the amendments’ {summary.amendedPct.toFixed(2)}%, an increase of {middle[0].pct}% to {middle[1].pct}% would raise{' '}
               {usd(middle[1].belowTentative)} to {usd(middle[0].belowTentative)} less than the Tentative, more than the amendments’{' '}
-              {usd(levelOf('amended').belowTentative)}, without the risks of going lower. This is a suggestion from this site’s arithmetic, for
-              residents to put to the Board; the Town has not proposed it.
+              {usd(levelOf('amended').belowTentative)}, without the risks of going lower. This was a suggestion from this site’s arithmetic in
+              October. The Town did not propose it, and the Board adopted the amendments’ {summary.amendedPct.toFixed(2)}%.
             </P>
             <P>
               <span data-middle-thresholds>

@@ -51,3 +51,11 @@ export const supervisorResult2026 = {
     note: 'RiverheadLOCAL reported a margin of 626 votes (and, in one place, 6,153 for Rothwell). The County page shows 6,152 and a margin of 627.',
   },
 } as const
+
+const [first, second] = supervisorResult2026.candidates
+/**
+ * Where the race stands, for pages that only mention it. Unofficial until the
+ * Board of Elections certifies the count: change this sentence with the figures.
+ */
+export const supervisorRaceStands =
+  `${first.name} leads the County’s unofficial count, ${first.votes.toLocaleString('en-US')} votes to ${second.votes.toLocaleString('en-US')}, for a two-year term from January 1, 2027.`

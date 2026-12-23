@@ -5,7 +5,7 @@ import ColumnChart from '../../components/charts/ColumnChart'
 import {
   actions, budgetYear, claims, CODE_SETTLEMENTS, currentYear, electionLawCase, firstYear, groups, kindLabel, lastActualYear,
   legalAdopted, legalAllYears, legalProposed, legalTotal, legalYtd, OUTSIDE_COUNSEL, outsideAllYears, outsideByYear, outsideCurrent,
-  outsideOverYears, proposalLabel, SELF_INSURANCE, years,
+  outsideAdded, outsideOverYears, proposalLabel, SELF_INSURANCE, years,
 } from '../../lib/legal-costs'
 import { supplementSource } from '../../lib/supplement'
 
@@ -53,6 +53,7 @@ export default function LegalCostsPage() {
         than its budget in {overShare} since {firstBudgetYear}. In {last} it cost <strong>{usd(lastRow.actual)}</strong> against a{' '}
         {usd(lastRow.budget)} budget. By June 30, {currentYear} it had already spent <strong>{usd(outsideCurrent.spentByJune30)}</strong>,
         more than the whole year&apos;s budget, and the {budgetYear} {proposalLabel} budgets {usd(outsideCurrent.proposed)} again.
+        The Board has since added {usd(outsideAdded.reduce((s, a) => s + a.amount, 0))} to the {currentYear} line.
       </PlainCallout>
 
       <section style={{ ...card, display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(170px, 1fr))', gap: 12 }} aria-label="Key figures">
@@ -67,7 +68,10 @@ export default function LegalCostsPage() {
         <p style={prose}>
           The Town Attorney&apos;s office hires law firms and special counsel for cases and work its own staff does not take on, such as
           tax certiorari cases, appeals and litigation with other governments. All of it is paid from one account, {OUTSIDE_COUNSEL}.
-          The budget has stayed at {usd(outsideCurrent.budget)} since 2022 while the cost has not.
+          The budget has stayed at {usd(outsideCurrent.budget)} since 2022 while the cost has not. For {currentYear} the Board added{' '}
+          {outsideAdded.map((a, i) => (
+            <span key={a.number}>{i ? ' and ' : ''}{usd(a.amount)} from {a.from} on {longDate(a.date)} (<a href={`${base}/meetings/?meeting=${a.date}&q=${a.number}`} style={link}>Resolution {a.number}</a>)</span>
+          ))}.
         </p>
         <BudgetBars
           title={`Town Attorney, outside legal services, ${firstBudgetYear}–${currentYear}`}

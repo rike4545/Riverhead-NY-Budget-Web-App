@@ -63,7 +63,7 @@ KIND_LABEL = {
 EXCLUDE_TITLE = re.compile(
     r"notice to bidders|publish and post|request for proposals? for|issuance of a request|\brejects?\b"
     r"|license|lease|intermunicipal|memorandum|accept funds|grant|polling place|runway use"
-    r"|town employee|\bCSEA\b|\bPBA\b|\bAFSCME\b|application|\bapply\b|letter of intent|donation|budget adjustment"
+    r"|town employee|employment (?:contract|agreement)|\bCSEA\b|\bPBA\b|\bAFSCME\b|application|\bapply\b|letter of intent|donation|budget adjustment"
     # Agreements with other governments, which as often bring money in as send it out.
     r"|county of suffolk|suffolk county|new york state|\bNYS\b|state of new york|U\.?S\.? department|town of brookhaven"
     r"|school district|board of elections|office for the aging|long island power authority|\bLIPA\b",
@@ -293,13 +293,29 @@ def amount_of(body: str) -> dict:
     return {"amount": None, "basis": "none", "quote": None}
 
 
+# The end of a RESOLVED clause: a semicolon, "and be it further", or a period before
+# a capital, unless the period closes an initial or an abbreviation ("John M. Smith",
+# "P.W. Grosser", "Tink & E. Co., Inc. v. Town").
+ABBREVIATION = r"(?<!\b[A-Z])" + "".join(rf"(?<!\b{w})" for w in (
+    "Inc", "Co", "Corp", "Ltd", "No", "St", "Mr", "Ms", "Mrs", "Dr", "Jr", "Sr", "Esq", "v"))
+RESOLVED_CLAUSE = re.compile(rf"RESOLVED.*?(?:;|(?=,?\s+and\s+(?:be it|it be)\s+further)|{ABBREVIATION}\.\s+(?=[A-Z][a-z])|$)")
+
+
 def awarded_clause(body: str) -> str | None:
     """The RESOLVED clause that makes the award, extension or approval."""
     text = flat(body.split("THE VOTE")[0])
-    for m in re.finditer(r"RESOLVED.*?(?:;|\.\s+(?=[A-Z][a-z])|$)", text):
+    for m in RESOLVED_CLAUSE.finditer(text):
         clause = m.group(0).strip(" ;")
         if pa.BOILERPLATE.search(clause):
             continue
+        # "... to the bidder indicated below: NAME, STREET, TOWN until May 1, 2027":
+        # the address block is not part of the sentence, and a bidder may be a
+        # person at home. The term that follows it is kept, after an ellipsis.
+        block = BLOCK_START.search(clause)
+        if block and ":" in clause[block.end():]:
+            cut = clause.index(":", block.end())
+            term = re.search(r"\b(?:until|through) [A-Z][a-z]+ \d{1,2}, \d{4}$", clause[cut:].strip())
+            clause = clause[:cut] + (f" … {term.group(0)}" if term else "")
         return CONTACT.sub("", clause).strip()[:420]
     return None
 

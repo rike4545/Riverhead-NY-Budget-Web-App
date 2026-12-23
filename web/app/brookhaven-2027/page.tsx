@@ -74,7 +74,7 @@ export default function BrookhavenComparisonPage() {
           { label: 'Read from a scan', text: 'Brookhaven’s copy has no text layer, so its figures were read from the page images and checked by adding up its own tables.' },
         ]}
       >
-        Brookhaven, Suffolk’s largest town, proposes to spend {usd(bh.spending)} in 2027
+        Brookhaven, Suffolk’s largest town, proposed to spend {usd(bh.spending)} in 2027
         {ratio !== null && <>, about {count(Math.round(ratio))} times Riverhead’s {usd(rh.spending)}</>}. The biggest difference is not size.
         Brookhaven’s Tentative balances every fund but one sewer district without dipping into savings, and its Supervisor puts the
         levy increase at {pct(BROOKHAVEN_STATED.levyAdjustmentPct, 2)}. Riverhead’s uses {usd(rh.savingsUsed)} of savings, most of it in

@@ -7,7 +7,7 @@ import PreliminaryUpdate from '../../components/PreliminaryUpdate'
 import PlainCallout from '../../components/PlainCallout'
 import SupplementFindings from '../../components/SupplementFindings'
 import {
-  YEAR, PRIOR, projection, released, tentative, adoptedPrior, fundComparison, headline, spendingSentence,
+  YEAR, PRIOR, projection, released, tentative, adoptedPrior, adopted2027, fundComparison, headline, spendingSentence,
   stability, unchangedYears, requestHistory, supplement2027, limits,
 } from '../../lib/tentative-2027'
 import { READ_BY_HAND, LETTER_2027 } from '../../lib/tentative-letters'
@@ -36,9 +36,11 @@ const CALENDAR: [string, string, string][] = [
   ['Sept 24', 'Town Clerk presents the Tentative at a special meeting: no public comment period', 'Town notice, Sept 2026'],
   ['Sept 30', 'Deadline to file the Tentative with the Town Clerk', 'Town Law §106(2)'],
   ['Oct 5', 'Deadline to present it to the Town Board', 'Town Law §106(3)'],
+  ['Oct 20', 'The Board adopted six amendments', 'Resolutions 2026-935 to 2026-940'],
   ['Nov 3', 'General election', ''],
-  ['Nov 5', 'Deadline for the public hearing on the Preliminary budget', 'Town Law §108'],
-  ['Nov 20', 'Deadline to adopt; if the Board does not, the Preliminary becomes the budget', 'Town Law §109'],
+  ['Nov 5', 'Public hearing on the Preliminary budget, held on the last day allowed', 'Town Law §108'],
+  ['Nov 17', 'The Board adopted the budget, 5–0', 'Resolution 2026-995'],
+  ['Nov 20', 'Deadline to adopt; if a Board does not, the Preliminary becomes the budget', 'Town Law §109'],
 ]
 
 export default function Tentative2027Page() {
@@ -54,11 +56,15 @@ export default function Tentative2027Page() {
         tips={[
           { label: 'A Tentative is a proposal', text: 'it appropriates nothing. Only the budget the Board adopts by Nov 20 creates the authority to spend (Town Law §109).' },
           { label: 'Who prepares it', text: 'the budget officer: the Supervisor, or someone the Supervisor appoints to serve at the Supervisor’s pleasure (Town Law §103).' },
-          { label: 'Where to be heard', text: 'the Sept 24 presentation has no public comment period. The public hearing is on the Preliminary budget, by Nov 5.' },
+          { label: 'What happened next', text: 'the Board amended it on Oct 20, held the public hearing on Nov 5 and adopted the budget on Nov 17, 2026, 5–0.' },
         ]}
       >
         {released ? (
-          <>The Town’s {YEAR} Tentative has been published and is compared below with the projection this site made before it existed.</>
+          <>
+            This page compares the Supervisor’s {YEAR} Tentative, published September 24, with the projection this site made
+            before it existed. The Board has since changed it and adopted the budget: see{' '}
+            <a href={`${base}/what-changed/`} style={{ color: 'var(--rbl-link)', fontWeight: 700 }}>what changes in {YEAR}</a>.
+          </>
         ) : (
           <>
             The Town Clerk presents the {YEAR} Tentative on <strong>September 24</strong>. This page compares it with the
@@ -81,7 +87,7 @@ export default function Tentative2027Page() {
 
       <div className="rbl-budget-status" role="status">
         <span className={released ? 'rbl-budget-status-dot is-live' : 'rbl-budget-status-dot'} aria-hidden="true" />
-        <span><strong>{released ? '2027 Tentative published' : 'Projection view'}</strong> · {released ? 'Town document compared with the site’s pre-publication projection' : 'The Town document has not yet been incorporated; no tentative figures are implied'}</span>
+        <span><strong>{adopted2027 ? 'Superseded: the Board adopted the 2027 budget on November 17, 2026' : released ? '2027 Tentative published' : 'Projection view'}</strong> · {released ? 'Town document compared with the site’s pre-publication projection' : 'The Town document has not yet been incorporated; no tentative figures are implied'}</span>
         <a href={`${base}/budget-amendments-2027/`}>Review budget amendments <span aria-hidden="true">→</span></a>
       </div>
 
@@ -372,7 +378,7 @@ function LetterSection({ h }: { h: Headline }) {
           ? `None of the ${h.districts.length} levies in the Summary rises by more than ${h.statedLimitPct}%. The town-wide levy rises ${pct2(h.townWide?.levyPct ?? null)} and the total with the special districts ${pct2(h.levyPct)}${flat.length ? `; the ${joinNames(flat.map((d) => d.name))} levy is unchanged` : ''}.`
           : `The ${h.steepestDistrict?.name}’s levy rises ${h.steepestDistrict?.pct.toFixed(2)}%, more than the ${h.statedLimitPct}% the letter gives.`,
         `How the Town reached ${h.statedLimitPct}% isn’t published. The State’s growth factor for ${YEAR} is ${projection.referencePct}%; the formula also adjusts for tax-base growth, PILOT payments, carryover and exclusions, and the Town files the result with the State Comptroller.`,
-        'If the letter’s limit is right, the proposal as written needs no override vote. The Board would need one only to adopt a levy above it.',
+        'If the letter’s limit is right, the proposal needed no override vote, and the meeting records show none for 2027.',
       ].join(' '),
       href: { path: '/tax-cap/', label: 'How the tax cap works' },
     })
@@ -464,6 +470,7 @@ function InflationAndReserves({ h }: { h: Headline }) {
   const uses = operations.expenditures + operations.transfersOut
   const scenarios = tw ? [
     { label: 'Tentative', levy: tw.levy },
+    ...(adopted2027?.townWide ? [{ label: 'Adopted November 17', levy: adopted2027.townWide.levy }] : []),
     ...[2, 1, 0].map(rate => ({ label: rate + '% increase', levy: Math.round(tw.priorLevy * (1 + rate / 100)) })),
   ] : []
   const body = { color: 'var(--rbl-text-body)', fontSize: 14, lineHeight: 1.65 }
@@ -483,13 +490,14 @@ function InflationAndReserves({ h }: { h: Headline }) {
       <p style={body}>At December 31, 2025, the audited General Fund balance was {usd(audit.total)}: assigned balance was {usd(assigned)} and unassigned balance was {usd(unassigned)}. Together, {usd(assigned + unassigned)} equals {((assigned + unassigned) / uses * 100).toFixed(1)}% of audited 2025 expenditures and transfers out ({usd(uses)}). Unassigned alone equals {(unassigned / uses * 100).toFixed(1)}%. This denominator includes transfers; it is not an exact measure of regular operating expenditures.</p>
       <p style={body}>The unaudited Annual Financial Report reported $29,671,084 unassigned, compared with the audit’s {usd(unassigned)}. This analysis uses the audited figures, consistent with the site’s <a href={`${base}/annual-report/`}>Annual Report comparison</a>.</p>
       <p style={body}>These are historical accounting balances, not a current cash surplus available for 2027. Assigned funds include {usd(audit.assigned.subsequentYearsBudget)} already appropriated for 2026. The Town must reconcile 2026 results, existing appropriations, commitments and cash-flow needs before identifying any additional amount available.</p>
-      {h.generalFund?.fundBalance != null && <p style={body}>The 2027 Tentative already proposes using <strong>{usd(h.generalFund.fundBalance)}</strong> of General Fund balance. Any further draw would be additional to that proposal.</p>}
+      {h.generalFund?.fundBalance != null && <p style={body}>The 2027 Tentative proposed using <strong>{usd(h.generalFund.fundBalance)}</strong> of General Fund balance.{adopted2027?.generalFund?.fundBalance != null && <> The budget the Board adopted uses <strong>{usd(adopted2027.generalFund.fundBalance)}</strong>.</>} Any further draw would be on top of that.</p>}
       <p style={body}>Source: <a href={audit.source.url}>{audit.source.title}</a>, packet page {audit.source.page} (fund balance; printed page {audit.source.printedPage}) and packet page {operations.page} (operations). Comparison: <a href="https://townofriverheadny.gov/DocumentCenter/View/3513/2025-Annual-Financial-Report">unaudited 2025 Annual Financial Report</a>, printed page 7.</p>
       <p style={body}><a href="https://www.gfoa.org/materials/fund-balance-guidelines-for-the-general-fund">GFOA guidance</a> sets a minimum of two months of regular General Fund operating revenues or expenditures, approximately 16.7%, subject to local risks. It is a floor, not a ceiling or a finding that everything above it is excess. A reserve policy should justify the target, permitted uses and replenishment plan.</p>
 
       {tw && <>
         <h3 style={{ color: 'var(--rbl-title)' }}>Could the town-wide levy increase be smaller?</h3>
-        <p style={body}>Freezing the levy at {usd(tw.priorLevy)} would require <strong>{usd(tw.levy - tw.priorLevy)}</strong> less levy funding than the Tentative. These scenarios hold proposed spending and all other financing constant. The difference must be met with spending reductions, supportable additional revenues, legally available fund balance, or a combination.</p>
+        {adopted2027?.townWide && <p style={body}>The Board made it smaller: the budget it adopted has a town-wide levy of <strong>{usd(adopted2027.townWide.levy)}</strong>, up {pct2(adopted2027.townWide.levyPct)}, not {pct2(tw.levyPct)}. The options below were worked out from the Tentative.</p>}
+        <p style={body}>Freezing the levy at {usd(tw.priorLevy)} would have required <strong>{usd(tw.levy - tw.priorLevy)}</strong> less levy funding than the Tentative. These scenarios hold proposed spending and all other financing constant. The difference would have to be met with spending reductions, supportable additional revenues, legally available fund balance, or a combination.</p>
         <div role="region" aria-label="Town-wide levy scenarios" tabIndex={0} style={{ overflowX: 'auto' }}>
           <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 13 }}>
             <caption style={{ textAlign: 'left', marginBottom: 8 }}>Illustrative alternatives for General Fund, Highway and Street Lighting combined</caption>

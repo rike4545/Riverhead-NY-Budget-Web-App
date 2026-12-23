@@ -137,6 +137,13 @@ export const actions: LegalAction[] = [
   { date: '2026-08-04', number: '2026-760', kind: 'settled', text: 'Settles United Riverhead Terminal’s tax grievance case against the Board of Assessors.' },
   { date: '2026-11-05', number: '2026-970', kind: 'claims', text: 'Moves $225,000 to cover “additional general liability insurance claims incurred during the current fiscal year,” $205,700 of it from the workers’ compensation claims account.' },
   { date: '2026-11-05', number: '2026-980', kind: 'cpf', text: 'Tables, 5–0, the $400-an-hour retainer for regional Community Preservation Fund counsel.' },
+  { date: '2026-12-15', number: '2026-1122', kind: 'counsel', text: 'Authorizes special counsel to appeal the November 25, 2026 decision that dismissed the cannabis lawsuit above, which Riverhead brought with Southampton and Brookhaven.' },
+]
+
+/** Money the Board added to the outside-counsel line for the current year's legal fees, each a “Budget Transfer for 2026 Legal Fees”. */
+export const outsideAdded = [
+  { date: '2026-08-18', number: '2026-765', amount: 280_000, from: 'General Fund savings' },
+  { date: '2026-12-15', number: '2026-1073', amount: 60_000, from: 'the retirement line' },
 ]
 
 /** 2025-133, 2025-160, 2025-208, 2025-262, 2025-348 and 2025-726. */

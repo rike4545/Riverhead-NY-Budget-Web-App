@@ -27,7 +27,9 @@ CI's browser check (`scripts/verify-browser.mjs`) measures the contrast of every
 
 ## Open questions / deferred
 - The County had not certified the November 3, 2026 count by December 22. When it does: `lib/election-results-2026.ts`, `office-terms.json`, `board-elections.json` and both apps.
-- Out of date on the site: `/supervisor-promises/` still opens as if the November 3 election and the 2027 budget were ahead; `/budget-accuracy/` calls the 2027 budget "now before the Board"; the search summaries of `/tax-bill/` and `/taxpayer-impact/` still say 2026 (`lib/site-pages.ts`); `/contracts/` stops at the December 1 meeting (rerun `etl/build_contract_awards.py`).
+- The Town's minutes list Resolution 2026-856 (school resource officers, September 15) as adopted; its agenda packet with results and its video say tabled. `etl/reconcile_meeting_sources.py` marks such a vote `recordConflict` and the site shows both. If the Clerk corrects the minutes, the mark goes on the next sync; then simplify `/school-resource-officers/`.
+- `/contracts/` is not rebuilt by the meeting sync: rerun `etl/build_contract_awards.py` after new meetings (last run: December 15's).
+- A seven-year reconciliation of the Capital Projects Fund (2019 to 2025) and a three-year outlook are feasible from what is on file: the State annual reports and the audits print the fund each year. The 2021 audit is a scan, and spending by project needs the Town's project ledger.
 - Watch for a Board vote or hearing on paid parking (`agent-topics.json` lists it).
 - Add a dark-mode pass of the axe rules to `scripts/verify-browser.mjs` (contrast is already measured in both modes).
 - Figures the UNSLOP detector flagged as `invented-stat` (11 hits in `web/app` and `web/components`) need source checks.
@@ -35,6 +37,6 @@ CI's browser check (`scripts/verify-browser.mjs`) measures the contrast of every
 - Render-blocking CSS (70 to 140 ms), legacy JavaScript (about 12 KiB) and Google Analytics main-thread cost: product and analytics decisions.
 
 ## Pick up here
-No feature work is half done. Start with the out-of-date pages listed above, then the County's certified count when it comes.
+No feature work is half done. Next: the County's certified count when it comes, and the capital fund reconciliation if the owner wants it.
 
 _Last updated: 2026-12-23_

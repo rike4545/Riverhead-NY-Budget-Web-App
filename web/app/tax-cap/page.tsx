@@ -4,7 +4,8 @@ import PageShell from '../../components/PageShell'
 import { stageDoc } from '../../lib/budget-stages'
 import PlainCallout from '../../components/PlainCallout'
 import TentativeReleased from '../../components/TentativeReleased'
-import { released2027, gapPhrase, statedLimitPct } from '../../lib/tentative-2027'
+import { adopted2027, released2027, gapPhrase, statedLimitPct } from '../../lib/tentative-2027'
+import { overrideStreak, yearsPhrase } from '../../lib/budget-adoption'
 import ProvenanceLine from '../../components/ProvenanceLine'
 import ColumnChart from '../../components/charts/ColumnChart'
 import StatusStrip from '../../components/charts/StatusStrip'
@@ -180,21 +181,29 @@ export default function TaxCapPage() {
           <p data-tentative-levy style={{ color: 'var(--rbl-text-strong)', lineHeight: 1.6 }}>
             {released2027.statedLimitPct !== null && released2027.townWide ? (
               <>
-                The Town’s 2027 Tentative proposes a town-wide levy of <strong>{usd(released2027.townWide.levy)}</strong>, up{' '}
+                The Supervisor’s 2027 Tentative proposed a town-wide levy of <strong>{usd(released2027.townWide.levy)}</strong>, up{' '}
                 {released2027.townWide.levyPct?.toFixed(2)}%, and {usd(released2027.levy)} with the special districts, up{' '}
                 {released2027.levyPct?.toFixed(2)}%. The Supervisor’s letter says every taxing district is{' '}
                 <strong>within the tax cap limit of {released2027.statedLimitPct}%</strong>
                 {released2027.withinStatedLimit ? ', and no district’s levy in the budget rises by more than that' : ', but not every district’s levy in the budget is'}.
                 The letter doesn’t give the limit in dollars or show how it was reached; that is in the Town’s filing with the
-                State Comptroller. If the {released2027.statedLimitPct}% is right, the proposal as written needs no override vote.{' '}
+                State Comptroller. If the {released2027.statedLimitPct}% is right, the proposal needed no override vote.{' '}
               </>
             ) : (
               <>
-                The Town’s 2027 Tentative proposes a levy of <strong>{usd(released2027.levy)}</strong>, {gapPhrase(released2027.levyVsReference)} a 2% increase
+                The Supervisor’s 2027 Tentative proposed a levy of <strong>{usd(released2027.levy)}</strong>, {gapPhrase(released2027.levyVsReference)} a 2% increase
                 on 2026. Whether that is within the legal limit depends on the figure the Town files, which the budget does not print.{' '}
               </>
             )}
             <a href={`${base}/tentative-2027/`} style={{ color: 'var(--rbl-link)', fontWeight: 800 }}>The Tentative against the forecast →</a>
+          </p>
+        )}
+        {adopted2027?.townWide && (
+          <p data-adopted-levy style={{ color: 'var(--rbl-text-strong)', lineHeight: 1.6 }}>
+            The budget the Board adopted on November 17, 2026 raises less: a town-wide levy of{' '}
+            <strong>{usd(adopted2027.townWide.levy)}</strong>, up {adopted2027.townWide.levyPct?.toFixed(2)}%, and{' '}
+            {usd(adopted2027.levy)} with the special districts, up {adopted2027.levyPct?.toFixed(2)}%. The meeting records show no
+            vote to override the cap for 2027, after override laws for the {yearsPhrase(overrideStreak)} budgets.
           </p>
         )}
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}><a href={`${base}/tax-cap-letter/`} style={pillLink}>The supervisors’ October letter, checked →</a><a href={`${base}/predict-2027/`} style={pillLink}>Open 2027 scenarios →</a><a href={OSC_2027} target="_blank" rel="noreferrer" style={pillLink}>OSC 2027 announcement ↗</a><a href={`${base}/sources/#osc-guidance`} style={pillLink}>Authority sources →</a></div>

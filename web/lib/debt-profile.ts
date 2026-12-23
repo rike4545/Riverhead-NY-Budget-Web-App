@@ -281,7 +281,7 @@ export const debtProfile = {
 // things the Town's own record shows happening after the shutter closed, and
 // they matter because both notes reached their maturity dates during 2026.
 export const sinceBalanceSheet = {
-  asOf: 'October 21, 2026',
+  asOf: 'December 15, 2026',
   events: [
     {
       date: 'March 18, 2025',
@@ -330,6 +330,12 @@ export const sinceBalanceSheet = {
       what: 'Resolution 2026-833: bond resolution for a new ambulance building, up to $8,100,000',
       why: 'The building at 1111 Osborne Avenue has an estimated maximum cost of $14,100,000. The plan of financing includes “$6,000,000 provided by Riverhead Volunteer Ambulance Corp, as Lessee, from private funding secured by Lessee,” and the rest, not to exceed $8,100,000, from Town bonds, with the lease “providing for payment of amounts from the Lessee to the Lessor sufficient to pay debt service on the bonds.” Authorized, not yet issued.',
       source: 'Town Board meeting of September 1, 2026: adopted unanimously. The terms are from the hearing notice in that meeting’s agenda packet.',
+    },
+    {
+      date: 'December 1, 2026',
+      what: 'Resolution 2026-1027: the ambulance building’s construction budget, with $8,100,000 of bond proceeds',
+      why: 'The Board budgeted the $14,100,000 project, $481,624 of it for a sewer connection, “to be funded by $6,000,000 of private donations and $8,100,000 to be financed through the issuance of bonds.” The bonds are now in the budget. The meeting records do not say whether any have been sold.',
+      source: 'Town Board meeting of December 1, 2026: adopted unanimously.',
     },
   ],
   caveat:

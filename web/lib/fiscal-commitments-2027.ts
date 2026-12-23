@@ -493,13 +493,13 @@ const zeroYearMustFind = Math.round(prediction.levyEstimate.levy2027 - predictio
 const capGap = prediction.capGap.gap
 
 export const effectOnOptions = {
-  headline: 'What this leaves for the 2027 choices',
+  headline: 'What this did to the 2027 choices, and leaves for 2028',
   zeroYearMustFind,
   capGap,
   coverageBefore: openingSurplusAbovePolicy / zeroYearMustFind,
   coverageAfter: remainingHeadroomCeiling / zeroYearMustFind,
   body:
-    `The options page prices a zero-percent year against the surplus above the Town’s 15% policy floor, the money its fund balance policy says may be used to reduce the next year’s property taxes. On the audited opening position that surplus covers the freeze several times over, which makes a reserve-funded freeze look almost costless. Netting only the draws already on the record cuts it by ${Math.round(reductionPct)}%, and ${drawCounts.unpriced} further adopted draws carry no published amount, so the real figure is lower again. The freeze is still affordable out of surplus. It is not as comfortably affordable as an un-netted number implies, and the difference is the whole point of reading the resolutions.`,
+    `The options above price a zero-percent year for 2027 against the surplus above the Town’s 15% policy floor, the money its fund balance policy says may be used to reduce the next year’s property taxes. On the audited opening position that surplus covered the freeze several times over, which made a reserve-funded freeze look almost costless. Netting only the draws already on the record cuts it by ${Math.round(reductionPct)}%, and ${drawCounts.unpriced} further adopted draws carry no published amount, so the real figure is lower again. A freeze was still affordable out of surplus, though not as comfortably as an un-netted number implies. The Board did not choose one, and what is left is what the 2028 budget can look to.`,
   caution:
     'This cuts both ways and the page should not pretend otherwise. The Town Square paydown is carried here at the $1,874,218 the Town booked against fund balance, and it is due back: resolution 2026-762 says the fund balance will be reimbursed once the sale closes, and the developer owes $2,493,750 by March 14, 2027 under an obligation the agreement calls “absolute and unconditional.” Money advanced against a contracted receipt is not the same as money spent. Treating every draw as permanently gone would overstate the problem exactly as ignoring them understates it.',
 }

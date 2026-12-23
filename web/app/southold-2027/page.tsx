@@ -203,7 +203,7 @@ export default function SoutholdComparisonPage() {
               known only when the year closes. <a href={`${base}/reserves/`} style={link}>Riverhead’s reserves</a>.
             </P>
 
-            <H3>Both stay within the tax cap this year</H3>
+            <H3>Both stay within the tax cap for 2027</H3>
             <P>
               Southold’s Supervisor writes of the cap: “{quote('benchmark')}” and “{quote('cap')}” Its property tax for the four funds rises{' '}
               {pct(sh.main.levyPct, 2)}. {SOUTHOLD_NEWS.outlet} reports that Southold’s 2026 budget also {SOUTHOLD_NEWS.capHistory.y2026}, after its
@@ -228,7 +228,7 @@ export default function SoutholdComparisonPage() {
               <span data-estimates>
                 Southold estimates its General Fund’s interest for 2027 at {usd(sh.estimates.interest.estimate)}, {pct(interestShare.southold ?? 0, 0)}{' '}
                 of the {usd(sh.estimates.interest.collected2025)} it collected in 2025. Riverhead’s Tentative estimates {usd(rh.estimates.interest.estimate ?? 0)},{' '}
-                {pct(interestShare.riverhead ?? 0, 0)} of its {usd(rh.estimates.interest.collected2025 ?? 0)}; the amendments would make it{' '}
+                {pct(interestShare.riverhead ?? 0, 0)} of its {usd(rh.estimates.interest.collected2025 ?? 0)}; the amendments made it{' '}
                 {usd(rh.estimates.interest.amended ?? 0)}, {pct(interestShare.amended ?? 0, 0)}. On mortgage tax, Southold estimates{' '}
                 {usd(sh.estimates.mortgageTax.estimate)}, {pct(mortgageShare.southold ?? 0, 0)} of the {usd(sh.estimates.mortgageTax.collected2025)} it
                 collected in 2025, and Riverhead {usd(rh.estimates.mortgageTax.estimate ?? 0)}, {pct(mortgageShare.riverhead ?? 0, 0)} of its{' '}

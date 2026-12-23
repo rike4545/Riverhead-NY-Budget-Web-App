@@ -5,7 +5,7 @@ import {
   ARTICLE, SCSA_STATEMENT, PATCH_REPORT, ASKS, HALPIN, SMYTH, OWN_TEST, RESPONSES, OTHER_TOWNS, STATE, LAW,
   TENTATIVE_2027, BENEFIT_LINES_2027, BENEFIT_LINES_PAGE, benefitGrowth2027, REFUSE_2027, COMPLETE_PROPOSAL, QUESTIONS,
 } from '../../lib/tax-cap-letter'
-import { tentative, adoptedPrior } from '../../lib/tentative-2027'
+import { adopted2027, tentative, adoptedPrior } from '../../lib/tentative-2027'
 import { READ_BY_HAND, LETTER_2027 } from '../../lib/tentative-letters'
 import { RECORD } from '../../lib/budget-adoption'
 import { AUDITED_GENERAL_FUND, AUDITED_OPERATIONS } from '../../lib/audits'
@@ -14,6 +14,7 @@ import {
 } from '../../lib/reserve-availability'
 import { appropriations as gfAppropriations2026, policyMinimumPercent } from '../../lib/reserve-policy'
 import { resolution984 } from '../../lib/management-compensation'
+import adoptedLines from '../../public/data/budget-2027-preliminary-lines.json'
 
 export const metadata = {
   title: 'The supervisors’ tax-cap letter, checked',
@@ -24,6 +25,13 @@ export const metadata = {
 const base = process.env.NEXT_PUBLIC_BASE_PATH || ''
 const usd = (n: number) => `${n < 0 ? '−' : ''}$${Math.round(Math.abs(n)).toLocaleString('en-US')}`
 const pct = (n: number, d = 1) => `${n.toFixed(d)}%`
+
+// The five benefit lines in the budget the Board adopted: the Preliminary, unchanged (Resolution 2026-995).
+const adoptedBenefitGrowth2027 = BENEFIT_LINES_2027.reduce((sum, l) => {
+  const line = adoptedLines.lines.find((x) => x.account === l.account)
+  if (!line) throw new Error(`tax-cap-letter: ${l.account} is not in budget-2027-preliminary-lines.json`)
+  return sum + (line.preliminary - l.adopted2026)
+}, 0)
 
 const SECTIONS = [
   ['asked', 'What the supervisors asked'],
@@ -101,6 +109,7 @@ export default function TaxCapLetterPage() {
               Riverhead’s own figures show the pressure. The audited General Fund spent {usd(benefits24)} on employee benefits in 2024 and {usd(benefits25)} in 2025, up {pct(((benefits25 - benefits24) / benefits24) * 100)} in a year. In the 2027 Tentative, the General Fund’s five pension and health-insurance lines grow by {usd(benefitGrowth2027)}
               {gfLevyChange != null && <>. The whole General Fund levy rises {usd(gfLevyChange)}. On their own, those five lines take up about the entire increase</>}.
               {gfRevenueChange != null && <> The levy is not the General Fund’s only source, though: its other revenues rise {usd(gfRevenueChange)} in the Tentative, more than the levy does.</>}
+              {adopted2027?.generalFund?.levyOverPrior != null && <span data-adopted-benefits> In the budget the Board adopted on November 17, the five lines grow {usd(adoptedBenefitGrowth2027)} and the General Fund levy {usd(adopted2027.generalFund.levyOverPrior)}.</span>}
             </P>
             <Table
               caption={`General Fund pension and health-insurance lines, 2026 adopted against the 2027 Tentative (Tentative PDF p. ${BENEFIT_LINES_PAGE})`}
@@ -180,13 +189,13 @@ export default function TaxCapLetterPage() {
               head={['What was said', 'What the record shows']}
               rows={[
                 [`“${SMYTH.impossible}” (Huntington’s Supervisor)`, `That is Huntington’s claim. Riverhead’s Supervisor says its 2027 Tentative is within the cap: “${READ_BY_HAND[2027].taxCap}”`],
-                ['“the arbitrary 2% tax cap”', `The 2% is one factor in a formula. A town’s limit can differ from it, because the formula also adjusts for growth in the tax base and other items. Riverhead’s limit for 2027 is ${statedLimit ?? '—'}%, according to the Supervisor’s letter.${townWidePct != null ? ` The Tentative’s town-wide levy rises ${pct(townWidePct, 2)}.` : ''}`],
+                ['“the arbitrary 2% tax cap”', `The 2% is one factor in a formula. A town’s limit can differ from it, because the formula also adjusts for growth in the tax base and other items. Riverhead’s limit for 2027 is ${statedLimit ?? '—'}%, according to the Supervisor’s letter.${townWidePct != null ? ` The Tentative’s town-wide levy rises ${pct(townWidePct, 2)}${adopted2027?.townWide?.levyPct != null ? `, and the adopted budget’s ${pct(adopted2027.townWide.levyPct, 2)}` : ''}.` : ''}`],
                 ['“costs we do not control” (Islip’s Supervisor)', `Some are local choices. In December 2025 Riverhead made health premiums fully employer-paid for four management titles, and the Supervisor’s letter says the 2027 retirement incentive saves the General Fund ${usd(LETTER_2027.retirementIncentive.savings)}.`],
                 ['The supervisors’ own test', `Their statement says residents should know “which expenses were locally discretionary, which were externally imposed.” Neither account shows the letter doing that for any town.`],
               ]}
             />
             <P>
-              The timing also matters. The appeal was made as towns prepared their 2027 budgets, which Riverhead had to adopt by November 20 (<a href={LAW.townLaw109.url} style={link}>{LAW.townLaw109.label}</a>). The Legislature assembles each January (<a href={LAW.constitution.url} style={link}>{LAW.constitution.label}</a>), so in the normal course no change could reach a 2027 tax bill. Whatever comes of the letter, this year’s budget rests on choices the Board makes now.
+              The timing also matters. The appeal was made as towns prepared their 2027 budgets, which Riverhead had to adopt by November 20 (<a href={LAW.townLaw109.url} style={link}>{LAW.townLaw109.label}</a>). The Legislature assembles each January (<a href={LAW.constitution.url} style={link}>{LAW.constitution.label}</a>), so in the normal course no change could reach a 2027 tax bill. Whatever comes of the letter, the 2027 budget rested on choices the Board made for itself.
             </P>
           </Section>
 

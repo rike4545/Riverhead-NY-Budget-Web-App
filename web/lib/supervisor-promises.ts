@@ -1,10 +1,10 @@
 // The Supervisor's own commitments and claims, against the Town's own records.
 //
-// WHAT THIS IS. Supervisor Jerry Halpin took office in January 2026 and is on
+// WHAT THIS IS. Supervisor Jerry Halpin took office in January 2026 and was on
 // the November 3, 2026 ballot for a two-year term. The 2027 Tentative Budget,
-// presented September 24, is the first budget prepared under him -- the 2026
-// budget was his predecessor's, adopted the month he won. So it is the first
-// document that can be measured against what he said he would do. This module
+// presented September 24, was the first budget prepared under him -- the 2026
+// budget was his predecessor's, adopted the month he won. So it was the first
+// document that could be measured against what he said he would do. This module
 // quotes what he and his campaign have said, and checks it against records the
 // Town itself publishes.
 //
@@ -16,15 +16,16 @@
 // /candidate-cost-benefit/ rather than here -- but he sits on the Board, and
 // every vote cited below shows the full roll call, his included.
 //
-// ONE VOTE OF FIVE. The Supervisor prepares the Tentative; the Board adopts
-// the budget, by November 20 -- after the election. Four of the five members
-// are Republicans, the challenger among them; the Supervisor is not enrolled
+// ONE VOTE OF FIVE. The Supervisor prepares the Tentative; the Board amended it
+// on October 20 and adopted the budget on November 17. Four of the five members
+// are Republicans, his opponent among them; the Supervisor is not enrolled
 // in a party. An outcome is attributed to whoever the roll call shows carried
 // it, not to the office.
 
 import { stageDoc, operatingAppropriations, TRANSFER_FUNDED } from './budget-stages'
-import { projection, requestHistory, stability, unchangedYears, statedLimitPct } from './tentative-2027'
+import { projection, requestHistory, stability, unchangedYears, statedLimitPct, adopted2027 } from './tentative-2027'
 import { outcome as incentiveOutcome } from './buyout-2026'
+import { INCENTIVE_PAYOUTS } from './police-stipulations-2027'
 import requestsJson from '../public/data/budget-supplement/requests-by-year.json'
 import {
   restoring25PercentOnFour, nyshipIndividualMonthly, eligiblePositionsModeled, resolution984, contributionRemovedByResolution984,
@@ -263,6 +264,11 @@ export const tests: Test[] = [
   },
 ]
 
+/** The adopted budget's town-wide levy growth, once its book is parsed; the tables above measure his proposal. */
+const adoptedLevyPct = pct(adopted2027?.townWide?.levyPct ?? null)
+/** Resolution 2026-996: General Fund savings moved to cover the ten incentive retirees' severance, payroll tax included. */
+const payouts = usd(INCENTIVE_PAYOUTS.fromFundBalance)
+
 // ── What he committed to ─────────────────────────────────────────────────────
 export type Commitment = {
   text: string
@@ -485,20 +491,22 @@ export const claims: Claim[] = [
     claim: 'Offered a retirement incentive to PBA, SOA and CSEA workers, expected to reduce 2027 taxes by approximately 1%.',
     status: released && incentiveShareOfLevy !== null ? 'partly' : 'supported',
     summary: released && incentiveShareOfLevy !== null
-      ? `Partly. The incentive was offered and approved 5–0. ${spelledOut(incentiveOutcome.took.total)} employees took it, and his 2027 proposal counts ${usd(incentiveOutcome.savings2027)} of General Fund savings from it, about ${incentiveShareOfLevy}% of the proposed town-wide levy, so “approximately 1%” is fair. But the proposal still raises the town-wide levy ${pct(townWide.growth2027)}, about as much as the tax cap allows. The saving keeps the increase from being larger; it doesn’t bring taxes down.`
+      ? `Partly. The incentive was offered and approved 5–0. ${spelledOut(incentiveOutcome.took.total)} employees took it, and his 2027 proposal counts ${usd(incentiveOutcome.savings2027)} of General Fund savings from it, about ${incentiveShareOfLevy}% of the proposed town-wide levy, so “approximately 1%” is fair. But the proposal still raised the town-wide levy ${pct(townWide.growth2027)}, about as much as the tax cap allows${adoptedLevyPct ? `, and the budget the Board adopted raises it ${adoptedLevyPct}` : ''}. The saving keeps the increase from being larger; it doesn’t bring taxes down.`
       : released
       ? `Yes, the incentive was offered and approved 5–0. ${spelledOut(incentiveOutcome.took.total)} employees took it, and his 2027 proposal counts ${usd(incentiveOutcome.savings2027)} of General Fund savings from it.`
       : 'Yes, the incentive was offered and approved 5–0. The tax savings are the Town’s estimate until we know how many people take it.',
     finding: released
-      ? `The 2026 Voluntary Retirement Incentive was open to 53 employees: 29 in the CSEA union, 18 police officers (PBA) and 6 police supervisors (SOA). In July the Town estimated it would save $500,000 to $800,000. His letter in the 2027 proposal says ${incentiveOutcome.took.csea} CSEA members and ${incentiveOutcome.took.pba} PBA members took it, and it budgets ${usd(incentiveOutcome.savings2027)} of General Fund savings for 2027: ${usd(incentiveOutcome.salariesAndPayrollTaxes)} less in salaries and payroll taxes and ${usd(incentiveOutcome.retirementContributions)} less in State retirement contributions, partly offset by higher retiree health insurance. The Town expects to refill every job that opens up.${incentiveShareOfLevy !== null && townWide.y2027Tentative !== null ? ` The saving is ${incentiveShareOfLevy}% of the proposed town-wide levy of ${usd(townWide.y2027Tentative)}${incentiveShareOfGfLevy !== null ? ` and ${incentiveShareOfGfLevy}% of the General Fund’s` : ''}.` : ''}${gfLevyGrowth2027 !== null ? ` Even so, the General Fund levy in the proposal rises ${gfLevyGrowth2027.toFixed(2)}%${townWide.growth2027 !== null ? ` and the town-wide levy ${pct(townWide.growth2027)}` : ''}${statedLimitPct !== null ? `, against the ${statedLimitPct}% the cap allows this year` : ''}.` : ''} The incentive’s own payments, $12,500 to each CSEA member and $1,000 per year of service plus up to 30 sick days to each police officer, fall in 2026; the three resolutions state no cost for them.`
+      ? `The 2026 Voluntary Retirement Incentive was open to 53 employees: 29 in the CSEA union, 18 police officers (PBA) and 6 police supervisors (SOA). In July the Town estimated it would save $500,000 to $800,000. His letter in the 2027 proposal says ${incentiveOutcome.took.csea} CSEA members and ${incentiveOutcome.took.pba} PBA members took it, and it budgets ${usd(incentiveOutcome.savings2027)} of General Fund savings for 2027: ${usd(incentiveOutcome.salariesAndPayrollTaxes)} less in salaries and payroll taxes and ${usd(incentiveOutcome.retirementContributions)} less in State retirement contributions, partly offset by higher retiree health insurance. The Town expects to refill every job that opens up.${incentiveShareOfLevy !== null && townWide.y2027Tentative !== null ? ` The saving is ${incentiveShareOfLevy}% of the proposed town-wide levy of ${usd(townWide.y2027Tentative)}${incentiveShareOfGfLevy !== null ? ` and ${incentiveShareOfGfLevy}% of the General Fund’s` : ''}.` : ''}${gfLevyGrowth2027 !== null ? ` Even so, the General Fund levy in the proposal rises ${gfLevyGrowth2027.toFixed(2)}%${townWide.growth2027 !== null ? ` and the town-wide levy ${pct(townWide.growth2027)}` : ''}${statedLimitPct !== null ? `, against the ${statedLimitPct}% limit his letter gives for 2027` : ''}.` : ''} The incentive pays $12,500 to each CSEA member, and $1,000 per year of service plus up to 30 sick days to each police officer. The three resolutions state no cost for those payments. On November 17 the Board moved ${payouts} from General Fund savings to cover the ten retirees’ severance (Resolution 2026-996); it doesn’t say how much of that is the incentive itself.`
       : 'The 2026 Voluntary Retirement Incentive is open to 53 employees: 29 in the CSEA union, 18 police officers (PBA) and 6 police supervisors (SOA). The Town estimates it will save $500,000 to $800,000. Retirements are due by October 1, and the Town expects to refill every job that opens up. The savings stay an estimate until we know how many people take it.',
     votes: [
       { resolution: '2026-678', date: 'July 7, 2026', action: 'Approve the incentive agreement with CSEA', result: 'Adopted, unanimous', halpin: 'Aye', mover: 'Merrifield' },
       { resolution: '2026-679', date: 'July 7, 2026', action: 'Approve the incentive agreement with the SOA', result: 'Adopted, unanimous', halpin: 'Aye', mover: 'Waski' },
       { resolution: '2026-680', date: 'July 7, 2026', action: 'Approve the incentive agreement with the PBA', result: 'Adopted, unanimous', halpin: 'Aye', mover: 'Rothwell' },
+      { resolution: '2026-996', date: 'Nov. 17, 2026', action: `Move ${payouts} from General Fund savings to pay the retirees’ severance`, result: 'Adopted, unanimous', halpin: 'Aye', mover: 'Kern' },
     ],
     records: [
       'TB Resolutions 2026-678, 2026-679 and 2026-680, July 7, 2026',
+      'TB Resolution 2026-996, Nov. 17, 2026, and its fiscal impact statement',
       'RiverheadLOCAL, July 9, 2026, quoting the Financial Administrator',
       ...(released ? [incentiveOutcome.source.title] : []),
     ],
@@ -506,17 +514,17 @@ export const claims: Claim[] = [
   {
     claim: 'These items were not part of the 2026 budget, and we completed them without going over budget.',
     status: 'partly',
-    summary: 'Partly. They weren’t in the 2026 budget, as he says. But the bond payoff didn’t fit inside it: the Board added $7.3 million from savings to the 2026 budget to pay for it.',
+    summary: `Partly. They weren’t in the 2026 budget, as he says. But two of the three didn’t fit inside it: the Board added $7.3 million from savings to pay off the bonds, and ${payouts} from savings for the retirees’ severance.`,
     finding:
-      'The sentence follows his office pay cut, the bond payoff and the retirement incentive. None of the three was in the 2026 budget, which was adopted before he took office. The bond payoff came from savings: Resolution 2026-642 added $7,212,941 from the Community Preservation Fund’s savings and $92,059 from the Vail-Leavitt Music Hall sale to the 2026 budget and spent them on the bonds. A budget change like that is legal and common, but it means the money came from savings rather than from room inside the adopted budget. The retirement incentive’s one-time payments fall in 2026. The three resolutions approving it state no cost, and we found no budget change for the payments, so the records don’t show how they were covered. A later item on his list follows the same pattern: the electronic permitting system, below, is to be “paid from the Town’s General Fund balance.”',
-    records: ['TB Resolution 2026-642, July 7, 2026, and its fiscal impact statement', 'TB Resolutions 2026-678, 2026-679 and 2026-680, July 7, 2026', 'TB Resolution 2026-909, Oct. 6, 2026'],
+      `The sentence follows his office pay cut, the bond payoff and the retirement incentive. None of the three was in the 2026 budget, which was adopted before he took office. The bond payoff came from savings: Resolution 2026-642 added $7,212,941 from the Community Preservation Fund’s savings and $92,059 from the Vail-Leavitt Music Hall sale to the 2026 budget and spent them on the bonds. A budget change like that is legal and common, but it means the money came from savings rather than from room inside the adopted budget. The retirement incentive followed the same pattern: on November 17 the Board added ${payouts} from General Fund savings to the 2026 budget for the ten retirees’ severance (Resolution 2026-996). So does a later item on his list: the electronic permitting system, below, is to be “paid from the Town’s General Fund balance.”`,
+    records: ['TB Resolution 2026-642, July 7, 2026, and its fiscal impact statement', 'TB Resolutions 2026-678, 2026-679 and 2026-680, July 7, 2026', 'TB Resolution 2026-996, Nov. 17, 2026, and its fiscal impact statement', 'TB Resolution 2026-909, Oct. 6, 2026'],
   },
   {
     claim: 'Repaired bulkheads and beach stairs without impacting the budget: none of it in the 2026 budget.',
     status: 'partly',
     summary: 'Partly. The bulkhead was paid for with money already set aside, not new taxes. We found no record of the beach stairs.',
     finding:
-      'The bulkhead is in the records. Resolution 2026-361 paid for the Meetinghouse Creek Road bulkhead with $113,613 the Town had already set aside from community-benefit payments. It wasn’t in the 2026 budget and didn’t raise taxes, but it is still Town money. We found no resolution or agenda item about beach stairs in any 2026 meeting through October 6. Small repairs don’t always need a Board vote, so that doesn’t mean they weren’t done; it means the records can’t confirm it.',
+      'The bulkhead is in the records. Resolution 2026-361 paid for the Meetinghouse Creek Road bulkhead with $113,613 the Town had already set aside from community-benefit payments. It wasn’t in the 2026 budget and didn’t raise taxes, but it is still Town money. We found no resolution or agenda item about beach stairs in any 2026 meeting through December 15. Small repairs don’t always need a Board vote, so that doesn’t mean they weren’t done; it means the records can’t confirm it.',
     votes: [{ resolution: '2026-361', date: 'Apr. 21, 2026', action: 'Pay for the Meetinghouse Creek Road bulkhead from money set aside', result: 'Adopted, unanimous', halpin: 'Aye', mover: 'Kern' }],
     records: ['TB Resolution 2026-361, fiscal impact statement'],
   },
@@ -525,7 +533,7 @@ export const claims: Claim[] = [
     status: 'partly',
     summary: 'Partly substantiated at most. The records show opposing RVAC budget adjustments and an $80,000 fund-balance draw, but do not document a $450,000 shortfall being fully closed.',
     finding:
-      'The published records do not establish that a $450,000 shortfall was fully closed. The original 2026 adopted budget set the RVAC contract line at $1,274,924. Resolution 2026-156 moved $100,000 out of that line into other Ambulance District lines; the Town’s 2027 Budget Supplement reflects the revised RVAC line at $1,174,924 and the other three lines increased by $20,000, $30,000 and $50,000. Resolution 2026-470 then added $99,322 back to RVAC, using $19,322 from the vehicle line and $80,000 from Ambulance District fund balance. The calculated line after those two resolutions is $1,274,246—$678 below the original adopted amount, not a net $199,322 increase. Separately, Resolution 2026-842 appropriated $45,000 from district fund balance for temporary Armory repairs. These are Ambulance District adjustments, not General Fund funding, and they do not document the full $450,000 claim. The Town’s 2027 Budget Supplement reports $350,298 of RVAC-line expenditures through June 30, 2026 and a negative $205,790.24 year-to-date figure on the medical-billing revenue line; the latter requires ledger reconciliation. We searched the 2026 agenda packets through October 6 and found no record tying the remainder of the claimed $450,000 to a documented correction. Separately, the 2025 audit reports shortfalls of $692,688 in the Recreation Program Fund and $73,185 in the Police Athletic League Fund at the end of 2025, which it expected to be closed in 2026. The 2026 audit will show whether they were.',
+      'The published records do not establish that a $450,000 shortfall was fully closed. The original 2026 adopted budget set the RVAC contract line at $1,274,924. Resolution 2026-156 moved $100,000 out of that line into other Ambulance District lines; the Town’s 2027 Budget Supplement reflects the revised RVAC line at $1,174,924 and the other three lines increased by $20,000, $30,000 and $50,000. Resolution 2026-470 then added $99,322 back to RVAC, using $19,322 from the vehicle line and $80,000 from Ambulance District fund balance. The calculated line after those two resolutions is $1,274,246—$678 below the original adopted amount, not a net $199,322 increase. Separately, Resolution 2026-842 appropriated $45,000 from district fund balance for temporary Armory repairs. These are Ambulance District adjustments, not General Fund funding, and they do not document the full $450,000 claim. The Town’s 2027 Budget Supplement reports $350,298 of RVAC-line expenditures through June 30, 2026 and a negative $205,790.24 year-to-date figure on the medical-billing revenue line; the latter requires ledger reconciliation. We searched the 2026 agenda packets through December 15 and found no record tying the remainder of the claimed $450,000 to a documented correction. Separately, the 2025 audit reports shortfalls of $692,688 in the Recreation Program Fund and $73,185 in the Police Athletic League Fund at the end of 2025, which it expected to be closed in 2026. The 2026 audit will show whether they were.',
     votes: [
       { resolution: '2026-156', date: 'Feb. 18, 2026', action: 'Move $100,000 out of the RVAC line into other Ambulance District lines to correct budget-line amounts', result: 'Adopted, unanimous', halpin: 'Aye', mover: 'Kern' },
       { resolution: '2026-470', date: 'May 20, 2026', action: 'Add $99,322 back to RVAC’s line, funded by a $19,322 reduction to the vehicle line and $80,000 from district fund balance', result: 'Adopted 4–0, Kern absent', halpin: 'Aye', mover: 'Rothwell', ayes: 'Halpin, Rothwell, Merrifield, Waski' },
@@ -536,7 +544,7 @@ export const claims: Claim[] = [
       'TB Resolution 2025-944, the 2026 Ambulance District budget (Nov. 18, 2025), and 2023-932, the RVAC agreement',
       '2027 Budget Supplement (2026 YTD through June 30, 2026), compared with the original 2026 Adopted Budget',
       '2025 audited financial statements (TB Resolution 2026-834, Sept. 1, 2026)',
-      'Every 2026 agenda packet through Oct. 6, 2026',
+      'Every 2026 agenda packet through Dec. 15, 2026',
     ],
     documents: [
       { label: 'Agenda packet, Resolution 2026-156 (p. 98)', url: 'https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=11718,plainText=false)', date: 'Feb. 18, 2026' },
@@ -588,7 +596,7 @@ export const claims: Claim[] = [
       { resolution: '2026-400', date: 'Apr. 21, 2026', action: 'Ratify an appraisal of part of the Nassau County 4-H Camp on Sound Avenue', result: 'Adopted, unanimous', halpin: 'Aye', mover: 'Rothwell' },
       { resolution: '2026-677', date: 'July 7, 2026', action: 'Add to the landscape architects’ agreement for the East End Arts buildings', result: 'Adopted, unanimous', halpin: 'Aye', mover: 'Kern' },
     ],
-    records: ['TB Resolutions 2026-400 (Apr. 21, 2026) and 2026-677 (July 7, 2026)', 'Master Developer Agreement, executed Aug. 19, 2025, Exhibit I', 'Every 2026 Town Board meeting through Oct. 6, 2026'],
+    records: ['TB Resolutions 2026-400 (Apr. 21, 2026) and 2026-677 (July 7, 2026)', 'Master Developer Agreement, executed Aug. 19, 2025, Exhibit I', 'Every 2026 Town Board meeting through Dec. 15, 2026'],
   },
 ]
 
@@ -605,7 +613,7 @@ export type Lever = {
   whoActs: string
   record: string[]
   worth: string | null
-  testId?: string // a measure in `tests` that the 2027 Tentative fills in
+  testId?: string // the measure in `tests` that reads it from the 2027 Tentative
   link?: { label: string; path: string }
   sources: string[]
 }
@@ -640,24 +648,25 @@ export const levers: Lever[] = [
     lever: 'Choose his own senior staff',
     whoActs: 'The Supervisor appoints the Deputy Supervisor and his office staff; the Board formally acknowledges each appointment.',
     record: [
-      'He kept both senior staff members from his predecessors. The Deputy Supervisor has held the job since 2020, under Supervisors Aguiar and Hubbard (Resolution 2020-130). The Town Budget Officer, who is also his Chief of Staff, has held the job since July 2022 (Resolution 2022-491). The Board acknowledged both on January 6 (Resolutions 2026-59 and 2026-60).',
+      'He kept both senior staff members from his predecessors. The Deputy Supervisor has held the job since 2020, under Supervisors Aguiar and Hubbard (Resolution 2020-130). The Town Budget Officer, who was also his Chief of Staff, had held the job since July 2022 (Resolution 2022-491). The Board acknowledged both on January 6 (Resolutions 2026-59 and 2026-60).',
+      'The Town Budget Officer has since resigned, effective November 20, 2026 (Resolution 2026-1048, December 1). The records through December 15 name no one new in the job.',
       `His one new hire is a Legislative Aide (Resolution 2026-58), who fills the office’s Secretary job. The 2026 pay list has the same ${word(officeStaff.length)} staff jobs in the office as 2025, so the office didn’t grow.`,
-      'Keeping them gives a one-year term some continuity, since both have worked on the last four budgets. It also means his first budget comes from the same office that produced his predecessors’.',
+      'Keeping them gave a one-year term some continuity, since both had worked on the last four budgets. It also meant his first budget came from the same office that produced his predecessors’.',
     ],
     worth: null,
-    sources: ['Authorized salary schedules, 2022–2026', '2020–2025 Town payroll', 'TB Resolutions 2024-35 and 2024-36 (citing 2020-130 and 2022-491)', 'TB Resolutions 2026-58, 2026-59, 2026-60'],
+    sources: ['Authorized salary schedules, 2022–2026', '2020–2025 Town payroll', 'TB Resolutions 2024-35 and 2024-36 (citing 2020-130 and 2022-491)', 'TB Resolutions 2026-58, 2026-59, 2026-60 and 2026-1048'],
   },
   {
     id: 'health-share',
     lever: 'Have employees pay at least 15% of their health insurance',
-    whoActs: 'The Board decides, by resolution, for elected officials and non-union managers. For union members the share is set by contract. The police unions’ contracts (PBA and SOA) end in 2026, so the new contracts are the chance to change it.',
+    whoActs: 'The Board decides, by resolution, for elected officials and non-union managers. For union members the share is set by contract. The Board approved new terms with the police unions (PBA and SOA) for 2027 to 2030 on November 17, 2026. The agenda packet attached only their pay tables, so the records don’t show whether the health insurance share changed.',
     record: [
       `On ${new Date(resolution984.adopted + 'T12:00:00').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}, before he took office, the Board voted unanimously to stop charging four appointed jobs their 25% share of medical, dental and vision insurance (Resolution ${resolution984.number}). Two of them are the Deputy Supervisor and the Chief of Staff, and the resolution calls it a change “in lieu of merit increases.” The 2026 pay list then raised both by ${ratePct}, the same raise it gave ${sameRateCount} other positions off the union pay scale.`,
-      'No resolution passed in 2026 sets or restores an employee share.',
+      'No resolution passed in 2026 through December 15 sets or restores an employee share. On December 1 the Board gave managers and other non-union staff the same payment CSEA members get for declining the Town’s coverage, $1,800 to $4,500 a year (Resolution 2026-1062).',
     ],
     worth: `About ${usd(round100(fifteenPercentAcrossModeled))} a year at 15% across the ${eligiblePositionsModeled} senior-staff and elected positions we model, and about ${usd(round100(restoring25PercentOnFour))} for bringing back the 25% share on the four jobs alone. Both use the lowest State health plan (NYSHIP) rate, for one person, assuming everyone is enrolled. A 15% share for union members would save more, depending on what each contract charges now, which the budget doesn’t show.`,
     link: { label: 'Management Pay', path: '/management-compensation/' },
-    sources: [`TB Resolution ${resolution984.number}, Dec. 16, 2025`, 'NYSHIP Empire Plan participating-agency rate'],
+    sources: [`TB Resolution ${resolution984.number}, Dec. 16, 2025`, 'TB Resolutions 2026-1020 and 2026-1021, Nov. 17, 2026, and 2026-1062, Dec. 1, 2026', 'NYSHIP Empire Plan participating-agency rate'],
   },
   {
     id: 'fund-balance-policy',
@@ -695,10 +704,10 @@ export const prudence = {
   framing:
     'Our scorecard, above, answers the narrower question: how much of the restraint he promised shows up in his budget, scored the same way as the three before it. Whether it’s smart politics is for voters to judge. What the records can do is set the choices in his budget next to what he said he would do. He named the tension himself before taking office: “Our workers want to be paid better and our taxpayers want to have a lessened tax burden” (East End Beacon). Those two goals can pull against each other. Using savings to hold taxes down can be good politics in an election year and a problem for the 2028 budget. Raising taxes to pay for ongoing costs can be sound finance and costly at the polls.',
   considerations: [
-    `${stageDoc(2027, 'adopted') ? 'His budget was a proposal, not the final word. The Board amended it on October 20 and adopted it on November 17, after the November 3 election; four of its five members are Republicans, including his opponent.' : 'His budget is a proposal, not the final word. The Board adopts the budget by November 20, after the November 3 election, and four of its five members are Republicans, including his opponent.'} In the ${stability.length} years we’ve checked, the Board adopted the proposal unchanged ${unchangedYears.length} times and never moved total spending by more than ${largestMove.toFixed(2)}%, so the September 24 proposal usually becomes the budget. His opponent says this one may not: after the meeting Councilman Rothwell told the Riverhead News-Review the Board would go through it item by item and “could probably, at this point, present our own budget to review at a lesser impact.”`,
+    `${stageDoc(2027, 'adopted') ? 'His budget was a proposal, not the final word. The Board amended it on October 20 and adopted it on November 17, after the November 3 election; four of its five members are Republicans, including his opponent.' : 'His budget is a proposal, not the final word. The Board adopts the budget by November 20, after the November 3 election, and four of its five members are Republicans, including his opponent.'} In the ${stability.length} years we’ve checked, the Board adopted the proposal unchanged ${unchangedYears.length} times and never moved total spending by more than ${largestMove.toFixed(2)}%, so a proposal usually becomes the budget.${adoptedLevyPct ? ` This one changed more on the tax side: the town-wide levy increase went from ${pct(townWide.growth2027)} to ${adoptedLevyPct}.` : ''} After the September meeting Councilman Rothwell had told the Riverhead News-Review the Board would go through it item by item and “could probably, at this point, present our own budget to review at a lesser impact.”`,
     stageDoc(2027, 'adopted')
       ? 'Some of the 2027 pressure is outside any Supervisor’s control. The police unions’ (PBA and SOA) contracts ended in 2026; on November 17, 2026 the Board approved new 2027–2030 stipulations raising pay 3.75% a year, plus $500 in 2027 (Resolutions 2026-1020 and 2026-1021). The July 7 agreements with both unions set up the retirement incentive, not new contracts. Pension and health costs are set by the State and by insurers.'
       : 'Some of the 2027 pressure is outside any Supervisor’s control. The police unions’ contracts (PBA and SOA) end in 2026, and no one knows yet what the new ones will cost. The July 7 agreements with both unions set up the retirement incentive, not new contracts. Pension and health costs are set by the State and by insurers.',
-    'The 2026 budget he inherited raised town-wide taxes by the same measure he campaigned against, and it was adopted the month he won. The 2027 proposal is the first one that’s his.',
+    'The 2026 budget he inherited raised town-wide taxes by the same measure he campaigned against, and it was adopted the month he won. The 2027 proposal was the first one that was his.',
   ],
 }

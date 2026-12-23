@@ -40,7 +40,7 @@ export default function CandidateWatchPage() {
   return (
     <PageShell
       title="2026 Candidate Watch"
-      subtitle="Who was on the November 3 ballot for Riverhead Town office, with each candidate's campaign links and, in their own words, what they're running on."
+      subtitle="Who was on the November 3, 2026 ballot for Riverhead Town office, with each candidate's campaign links and, in their own words, what they ran on."
     >
       <UnofficialElectionResult />
       <div style={{ ...card, marginBottom: 18, background: 'var(--rbl-teal-bg)' }}>
@@ -90,7 +90,7 @@ export default function CandidateWatchPage() {
 
                   <div style={{ padding: '0 20px 16px' }}>
                     <p style={{ color: 'var(--rbl-text-body)', fontSize: 14, lineHeight: 1.55, margin: '0 0 12px' }}>{c.background}</p>
-                    <div style={{ color: 'var(--rbl-title)', fontWeight: 800, fontSize: 13, marginBottom: 6 }}>What they say they'll do</div>
+                    <div style={{ color: 'var(--rbl-title)', fontWeight: 800, fontSize: 13, marginBottom: 6 }}>What they said they&apos;d do</div>
                     <ul style={{ color: 'var(--rbl-text-strong)', fontSize: 14, lineHeight: 1.5, margin: 0, paddingLeft: 18, display: 'grid', gap: 4 }}>
                       {c.platform.map((pl) => (
                         <li key={pl}>{pl}</li>
@@ -112,7 +112,7 @@ export default function CandidateWatchPage() {
         <h3 style={{ marginTop: 0, color: 'var(--rbl-title)' }}>Key dates</h3>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(150px,1fr))', gap: 12 }}>
           <DateItem label="Primary (held)" value={cal.primary} />
-          <DateItem label="General election" value={cal.generalElection} highlight />
+          <DateItem label="General election (held)" value={cal.generalElection} highlight />
           <DateItem label="Filing: major parties" value={cal.filingDeadlineMajorParties} />
           <DateItem label="Filing: independents" value={cal.filingDeadlineIndependents} />
           <DateItem label="Filing: other parties" value={cal.filingDeadlineOtherParties} />
@@ -120,7 +120,7 @@ export default function CandidateWatchPage() {
       </section>
 
       <div style={{ background: 'var(--rbl-warn-bg)', border: '1px solid var(--rbl-warn-border)', borderColor: 'var(--rbl-warn-border)', borderRadius: 12, padding: '14px 16px', color: 'var(--rbl-warn-strong)', fontSize: 14, lineHeight: 1.6 }}>
-        <strong>Only the Supervisor seat is on this ballot.</strong> {data.noRaceNote}
+        <strong>Only the Supervisor seat was on that ballot.</strong> {data.noRaceNote}
       </div>
     </PageShell>
   )

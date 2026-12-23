@@ -88,7 +88,7 @@ export default function ComprehensivePlanPage() {
       >
         The Town Board adopted the plan on <strong>{longDate(plan.adopted.date)}</strong> (Resolution {plan.adopted.resolution}, unanimously).
         Of the {total} recommendations tracked here, <strong>{count('done')} became law</strong>, {count('partial')} became law in part, and{' '}
-        {count('related')} saw a related law that does not say it carries out the plan. {count('underway')} are under way.{' '}
+        {count('related')} saw a related law that does not say it carries out the plan. {count('underway')} {count('underway') === 1 ? 'is' : 'are'} under way.{' '}
         <strong>{count('none')} show no Town Board action</strong> in the records this site searched.
       </PlainCallout>
 
@@ -154,8 +154,8 @@ export default function ComprehensivePlanPage() {
         <ul style={{ ...prose, paddingLeft: 18 }}>
           <li>The industrial and TDR changes, which most affect what can be built in Calverton, moved fastest. Several housing and
             design recommendations, such as the downtown cap study, the Pattern Book and the hospital district, show no action two years on.</li>
-          <li>Some later laws touch topics the plan covers (accessory dwelling units, the outlet district, the Community Benefit District)
-            but do not say they carry it out. Residents cannot tell from the resolution alone whether they follow the plan’s advice.</li>
+          <li>Some later laws touch topics the plan covers (accessory dwelling units, the outlet district, the Community Benefit District,
+            shared parking) but do not say they carry it out. Residents cannot tell from the resolution alone whether they follow the plan’s advice.</li>
           <li>The plan says “The Town should continue to monitor progress of recommendations to ensure the plan’s objectives are being
             met.” This site found no progress report on the plan among the Town Board’s resolutions.</li>
         </ul>

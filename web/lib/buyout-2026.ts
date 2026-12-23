@@ -97,8 +97,8 @@ export const buyout2026: Buyout2026 = {
     },
   ],
   caveats: [
-    'The total cost depends on how many eligible employees actually elected to retire. The election deadline (September 1, 2026) has passed, so the set of people who opted in is now fixed, but the latest effective retirement date is October 1, 2026, so the Board may still be accepting resolutions. See “Who actually went” above: that count is current as of the last published meeting, not final, and it is a ceiling on participation, because accepting a retirement is not proof the retiree elected the incentive.',
-    'The ratification resolutions themselves state no direct fiscal impact; the incentive payouts and any replacement-hiring decisions are handled through the operating budget.',
+    'The Town says ten of the 53 eligible employees took it: three CSEA members and seven PBA members. The Board’s votes to accept retirements, under “Who actually went” above, are a ceiling on participation, because accepting a retirement is not proof the retiree elected the incentive.',
+    'The ratification resolutions state no direct fiscal impact. The payouts came later, from General Fund savings: Resolution 2026-996, adopted November 17, 2026. It gives one total for the ten retirees’ severance and doesn’t say how much of it is the incentive itself.',
     'Retirement-benefit eligibility (ERS tier / PFRS 20-year) is set by New York State, not the Town; the incentive only adds the lump-sum payments described above.',
   ],
 }
@@ -107,7 +107,8 @@ export const buyout2026: Buyout2026 = {
  * Who took it, and what the 2027 budget counts, from Supervisor Halpin's letter
  * in the 2027 Tentative (pp. 2-3, a scanned page read by hand). The letter
  * gives the count by union and a net 2027 General Fund saving; it does not give
- * the one-time cost of the incentive payments, which fall in 2026.
+ * the one-time cost of the payouts, which Resolution 2026-996 does (lib/
+ * police-stipulations-2027.ts, INCENTIVE_PAYOUTS).
  */
 export const outcome = (() => {
   const r = LETTER_2027.retirementIncentive

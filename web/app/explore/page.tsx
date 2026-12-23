@@ -13,7 +13,9 @@ import buyout from '../../public/data/buyout-analysis.json'
 import { debtProfile, opebLiability } from '../../lib/debt-profile'
 import { medianPerMile, riverhead as riverheadRoads, riverheadRankPhrase } from '../../lib/road-spending'
 import prediction from '../../public/data/budget-2027-prediction-september.json'
-import { released2027, changePhrase, gapPhrase } from '../../lib/tentative-2027'
+import { adopted2027, released2027, changePhrase } from '../../lib/tentative-2027'
+import { outcome as buyoutOutcome } from '../../lib/buyout-2026'
+import { countWord, overrideStreak } from '../../lib/budget-adoption'
 
 const base = process.env.NEXT_PUBLIC_BASE_PATH || ''
 const usd0 = (n: number) => new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(n)
@@ -39,6 +41,9 @@ const pay = payrollSummary.yearSummaries[payrollSummary.yearSummaries.length - 1
 const gfBalance = AUDIT_2025.generalFund.ending
 const gfSurplus = AUDIT_2025.generalFund.netChange
 const votes = meetingsIndex.totals
+// The newest 2027 budget the site has read: the adopted one once it is parsed.
+const budget2027 = adopted2027 ?? released2027
+const levy2027 = budget2027?.townWide ?? null
 
 type Stop = {
   n: number; kicker: string; title: string; body: ReactNode
@@ -106,24 +111,22 @@ const stops: Stop[] = [
     href: `${base}/meetings/`, cta: 'See the votes',
   },
   {
-    n: 11, kicker: 'On the table now', title: 'The retirement buyout & the tax override', accent: 'var(--rbl-warn)',
-    body: <>Two live issues shape the next budget: a 2026 early-retirement buyout offered to as many as <b>{buyout.eligibility.totalCount}</b> eligible employees (and what it really saves once you account for promotion chains and retiree healthcare), and the Town’s pattern of overriding the state tax cap. Both are worked through in detail.</>,
-    stats: [{ label: 'Buyout-eligible', value: String(buyout.eligibility.totalCount) }],
+    n: 11, kicker: 'What shaped the 2027 budget', title: 'The retirement buyout & the tax cap', accent: 'var(--rbl-warn)',
+    body: <>Two things shaped it. The Town offered an early-retirement buyout to as many as <b>{buyout.eligibility.totalCount}</b> eligible employees in 2026; <b>{buyoutOutcome.took.total}</b> took it, and the Supervisor’s proposal counted <b>{usd0(buyoutOutcome.savings2027)}</b> of savings from it. And after overriding the State tax cap for {countWord(overrideStreak.length)} budgets in a row, the Board adopted 2027 with no override vote on record.</>,
+    stats: [{ label: 'Buyout-eligible', value: String(buyout.eligibility.totalCount) }, { label: 'Took it', value: String(buyoutOutcome.took.total) }],
     href: `${base}/buyout/`, cta: 'Dig into the buyout',
   },
   {
-    n: 12, kicker: 'What is coming', title: 'Next year is already tight', accent: 'var(--rbl-warn)',
-    body: <>Carried forward on contracts the Town has already signed, this site’s forecast had the 2027 levy growing about <b>{prediction.capGap.predictedLevyPct}%</b>, roughly <b>{usd0(prediction.capGap.gap)}</b> more than a 2% increase. Add the retiree-health promise the Town has not funded, and the picture is that today&apos;s decisions are mostly next year&apos;s obligations. Debt service, at least, falls from here.
-      {released2027 && (released2027.townWide && released2027.statedLimitPct !== null
-        ? <> The Town’s own 2027 Tentative is now out: it proposes a town-wide levy <b>{changePhrase(released2027.townWide.levyPct, 2)} 2026</b>, which the Supervisor’s letter says is within the Town’s <b>{released2027.statedLimitPct}%</b> tax cap limit.</>
-        : <> The Town’s own 2027 Tentative is now out: it proposes a levy <b>{changePhrase(released2027.levyPct)} 2026</b>, {gapPhrase(released2027.levyVsReference)} a 2% increase.</>)}</>,
+    n: 12, kicker: 'What is coming', title: 'Next year, and the bills after it', accent: 'var(--rbl-warn)',
+    body: <>Carried forward on contracts the Town had already signed, this site’s September forecast had the 2027 levy growing about <b>{prediction.capGap.predictedLevyPct}%</b>, roughly <b>{usd0(prediction.capGap.gap)}</b> more than a 2% increase.
+      {adopted2027?.townWide && <> The budget the Board adopted on November 17 has the town-wide levy <b>{changePhrase(adopted2027.townWide.levyPct, 2)} 2026</b>{released2027?.townWide && <>, after the Supervisor proposed {released2027.townWide.levyPct?.toFixed(2)}%</>}.</>}
+      {' '}The pressure doesn’t end there. With the retiree-health promise the Town has not funded, today&apos;s decisions are mostly later years&apos; obligations. Debt service, at least, falls from here.</>,
     stats: [
       { label: '2027 forecast above a 2% rise', value: M(prediction.capGap.gap) },
-      ...(released2027 && released2027.townWide?.levyPct != null ? [{ label: '2027 Tentative town-wide levy', value: `${released2027.townWide.levyPct > 0 ? '+' : ''}${released2027.townWide.levyPct.toFixed(2)}%` }]
-        : released2027 && released2027.levyPct !== null ? [{ label: '2027 Tentative levy change', value: `${released2027.levyPct > 0 ? '+' : ''}${released2027.levyPct.toFixed(1)}%` }] : []),
+      ...(levy2027?.levyPct != null ? [{ label: `2027 ${adopted2027 ? 'adopted' : 'Tentative'} town-wide levy`, value: `${levy2027.levyPct > 0 ? '+' : ''}${levy2027.levyPct.toFixed(2)}%` }] : []),
       { label: 'Unfunded retiree health', value: M(opebLiability.latestGovernmental) },
     ],
-    href: released2027 ? `${base}/tentative-2027/` : `${base}/predict-2027/`, cta: released2027 ? 'The Tentative against the forecast' : 'See the 2027 projection',
+    href: `${base}/what-changed/`, cta: 'See what changes in 2027',
   },
   {
     n: 13, kicker: 'Go deeper', title: 'Search it, or take the raw data', accent: 'var(--rbl-series-teal)',

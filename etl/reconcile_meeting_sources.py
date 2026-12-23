@@ -10,6 +10,9 @@ Outputs:
 * each resolution/docket item gains ``officialDocumentVerified`` and the
   matching CivicClerk resolution-file IDs when a separately published official
   resolution source contains that exact resolution number;
+* a resolution whose Minutes and Agenda Packet record different outcomes gains
+  ``recordConflict`` with both, in their own words. The published vote stays
+  the Minutes'; the website shows the reader both;
 * index.json gains compact official-record status fields;
 * official-sources.json exposes a safe aggregate audit view for the website.
 
@@ -22,8 +25,11 @@ unchanged.
 from __future__ import annotations
 
 import json
+import re
 from datetime import date
 from pathlib import Path
+
+from vote_packet_parser import parse_result
 
 ROOT = Path(__file__).resolve().parent.parent
 ETL = ROOT / "etl/data/meetings"
@@ -69,6 +75,47 @@ def safe_resolution_source(record: dict) -> dict:
         )
         if record.get(key) is not None
     }
+
+
+# A numbered resolution's heading, and the result printed under its "THE VOTE".
+PACKET_HEADING = re.compile(r"\b(?:TB|CDA) Resolution (20\d{2}-\d{1,4})\b")
+PACKET_RESULT = re.compile(r"THE VOTE\s*\n\s*RESULT:[ \t]*(\S[^\n]*)")
+
+
+def packet_results(text: str) -> dict[str, str]:
+    """Each numbered resolution's result as the Agenda Packet prints it.
+
+    A packet posted before the meeting prints an empty RESULT, which is skipped.
+    """
+    headings = [(m.start(), m.group(1)) for m in PACKET_HEADING.finditer(text)]
+    found: dict[str, str] = {}
+    for match in PACKET_RESULT.finditer(text):
+        above = [number for start, number in headings if start < match.start()]
+        if above and not match.group(1).startswith("MOVER"):
+            found.setdefault(above[-1], match.group(1).strip())
+    return found
+
+
+def outcome(result: str) -> str | None:
+    """'adopted', 'tabled' (or withdrawn) or 'failed'; None when no outcome is printed."""
+    if not re.search(r"ADOPTED|CARRIED|TABLED|WITHDRAWN|POSTPON|DEFEATED|FAILED|UNANIMOUS|\[\d", result or "", re.I):
+        return None
+    adopted, _, _, tag = parse_result(result)
+    return tag if tag in ("tabled", "failed") else "adopted" if adopted or "CARRIED" in result.upper() else "failed"
+
+
+def mark_record_conflicts(items: list[dict], packet_text: str) -> list[str]:
+    """Note each resolution whose Minutes and packet print different outcomes."""
+    printed = packet_results(packet_text) if packet_text else {}
+    conflicts = []
+    for item in items:
+        item.pop("recordConflict", None)
+        packet = printed.get(item.get("number") or "")
+        ours, theirs = outcome(item.get("result") or ""), outcome(packet or "")
+        if ours and theirs and ours != theirs:
+            item["recordConflict"] = {"minutes": item["result"], "packet": packet}
+            conflicts.append(item["number"])
+    return conflicts
 
 
 def historical_vote_detail_omitted(slug: str, minutes: dict | None) -> bool:
@@ -143,6 +190,12 @@ def reconcile() -> None:
         vote_source_kind = meeting.get("voteSource")
         if not vote_source_kind and meeting.get("resolutions") and (minutes or {}).get("hasVoteSummary"):
             vote_source_kind = "minutes"
+        if vote_source_kind == "minutes":
+            packet_path = ETL / f"{slug}-vote-packet.txt"
+            packet_text = packet_path.read_text(encoding="utf-8", errors="ignore") if packet_path.exists() else ""
+            for number in mark_record_conflicts(items, packet_text):
+                print(f"  {slug} {number}: the Minutes and the Agenda Packet record different outcomes")
+
         vote_source = None
         if vote_source_kind == "agenda-packet":
             vote_source = safe_vote_packet(vote_packet)

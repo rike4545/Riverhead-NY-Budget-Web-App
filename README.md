@@ -661,6 +661,20 @@ from other projects.
   taking 111 East Main Street by eminent domain.
 - **Board attendance** counted only 2025 and 2026 at first, and called those the
   years each member had served. It now counts every term since 2015.
+- **Pages that stopped before the votes.** About thirty pages still treated the
+  November 3 election, the 2027 budget or the police contracts as undecided, or
+  missed a later vote. They now say what happened, and the forecast page's
+  scorecard (`/predict-2027`) sets the September model beside the Tentative and
+  the adopted budget.
+- **Contract quotations** (`/contracts`). Two stopped at an initial ("an
+  Agreement with P.W.") and six ran on into the vendor's address. Both are
+  fixed, and the list now covers the December 15 meeting.
+- **Comprehensive Plan tracker.** Hamlet design read "Under way" because of a
+  hearing that was only about parking. It now reads "No action found", and the
+  shared-parking rule the Board adopted on December 15 has its own entry.
+- **One vote the Town records two ways.** The minutes of September 15 list the
+  school resource officer agreement as adopted. The agenda packet with results
+  and the Town's video say it was tabled. The site now shows both.
 
 #### Also this month
 - **The former armory** (`/armory`): the Governor signed the law on December 19
@@ -672,6 +686,8 @@ from other projects.
   (`/community-preservation-fund`) the Comptroller's audit of the fund.
 - **Elected officials and their terms** (`/town-history`) covers all 13 elected
   officials, from one file of terms with its sources.
+- **Legal costs** (`/legal-costs`): the $340,000 the Board added for outside
+  lawyers in 2026, and the appeal in the Town's cannabis lawsuit.
 
 ### November 2026
 
