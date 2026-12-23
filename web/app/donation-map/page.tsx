@@ -16,7 +16,7 @@ const longDate = (iso: string) => new Date(`${iso.slice(0, 10)}T12:00:00`).toLoc
 
 export const metadata = {
   title: 'Donation map: where Riverhead campaign money comes from',
-  description: 'Where each Riverhead Town Board candidate’s and party committee’s itemized contributions came from, by ZIP code, from the State Board of Elections’ filings.',
+  description: 'Where the itemized contributions to Riverhead’s elected officials, recent former Board members and party committees came from, by ZIP code, from the State Board of Elections’ filings.',
 }
 
 /** Share of a committee's itemized money, all years, from the ZIP codes that reach into the Town. */
@@ -34,7 +34,7 @@ export default function DonationMapPage() {
   return (
     <PageShell
       title="Donation map"
-      subtitle="Where each Town Board candidate's and party committee's itemized contributions came from, by ZIP code."
+      subtitle="Where the itemized contributions to Riverhead’s elected officials, recent former Board members and party committees came from, by ZIP code."
     >
       <PlainCallout
         tips={[
@@ -43,7 +43,7 @@ export default function DonationMapPage() {
           { label: 'ZIP codes cross town lines', text: 'Wading River (11792), Calverton (11933) and Manorville (11949) reach into Brookhaven, and Riverhead’s own 11901 takes in Flanders and Riverside across the river in Southampton, so “reach into Riverhead” includes some money from outside the Town.' },
         ]}
       >
-        Of the {shares.length} committees, {shares[0].label} raised the largest share of its itemized money from ZIP codes that reach
+        Of the {shares.length} people and party committees here, {shares[0].label} raised the largest share of its itemized money from ZIP codes that reach
         into Riverhead, <strong>{pct(shares[0].share)}</strong>, and {shares[shares.length - 1].label} the smallest,{' '}
         <strong>{pct(shares[shares.length - 1].share)}</strong>, all years together. Choose a committee and a year below.
       </PlainCallout>
@@ -64,7 +64,7 @@ export default function DonationMapPage() {
 
       <section id="local-share" aria-labelledby="local-share-heading" style={card}>
         <h2 id="local-share-heading" style={h2}>How much came from Riverhead ZIP codes</h2>
-        <p style={prose}>Each committee&apos;s itemized money, {donationWindow[0]} to {donationWindow[1]}, from the ZIP codes that reach into the Town.</p>
+        <p style={prose}>The share of each one&apos;s itemized money, {donationWindow[0]} to {donationWindow[1]}, that came from the ZIP codes that reach into the Town. A few raised very little, so one gift can move their share a long way.</p>
         <ul style={{ listStyle: 'none', padding: 0, margin: 0, maxWidth: 640 }}>
           {shares.map((s) => (
             <li key={s.label} style={{ marginBottom: 8 }}>
@@ -87,6 +87,10 @@ export default function DonationMapPage() {
             for the committees on the <a href={`${base}/campaign-finance/`} style={link}>Campaign finance</a> page. Each committee&apos;s total
             here equals the &ldquo;direct contributions&rdquo; on its card there. Updated {longDate(donationsFetchedOn)}; refreshed with the
             campaign-finance data by <code>etl/build_donation_map.py</code>.
+          </li>
+          <li>
+            Years are the year of the report, as the State files it. A gift made late in one year is often in the next January&apos;s report,
+            and counts in that report&apos;s year.
           </li>
           <li>
             ZIP codes are as filed. A ZIP code entered wrongly on a filing stays as entered, and its place name is the one most often written

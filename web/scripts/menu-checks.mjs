@@ -13,7 +13,10 @@ export async function checkMenu(browser, site, axeUrl) {
     const is = (ok, what) => { if (!ok) problems.push(`${name}: ${what}`) }
     page.on('pageerror', (e) => problems.push(`${name}: ${String(e).slice(0, 200)}`))
     try {
-      await page.goto(`${site}${PAGE}`, { waitUntil: 'networkidle' })
+      await page.goto(`${site}${PAGE}`, { waitUntil: 'networkidle', timeout: 30000 })
+      // The page is drawn before React takes charge of its buttons, and a click in between is lost. On a busy
+      // machine that gap can outlast the network, so wait until the menu and the page's topic button both work.
+      await page.waitForFunction(() => ['.nav-root button', '.rbl-topic-link'].every((s) => Object.keys(document.querySelector(s) ?? {}).some((k) => k.startsWith('__reactProps'))), null, { timeout: 30000 })
       await body(page, is)
     } catch (error) { problems.push(`${name}: ${String(error).split('\n').slice(0, 2).join(' ').slice(0, 260)}`) }
     await context.close()

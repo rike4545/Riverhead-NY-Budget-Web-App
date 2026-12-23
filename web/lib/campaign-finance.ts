@@ -5,16 +5,36 @@
 import { riverheadPopulation } from './population'
 import { fetchJSON } from './fetch-errors'
 
+/** The most rows data.ny.gov returns for one request. Without a $limit it sends 1,000 and says nothing about the rest. */
+const ROW_LIMIT = 50000
+
+/** A request to one of the State's datasets, always for every row it will send. */
+export const openDataURL = (dataset: string, params: Record<string, string>) =>
+  `https://data.ny.gov/resource/${dataset}.json?${new URLSearchParams({ ...params, $limit: String(ROW_LIMIT) })}`
+
+/** The rows of one request. A result as long as the limit may have been cut short, so it is an error, never an answer. */
+export async function fetchOpenData<T>(url: string): Promise<T[]> {
+  const rows = await fetchJSON<T[]>(url, 'state')
+  if (rows.length >= ROW_LIMIT) throw new Error(`data.ny.gov returned ${rows.length} rows, as many as one request allows, so some may be missing`)
+  return rows
+}
+
 export type CampaignFilerRef = { committeeName: string; filerID: string }
+
+/** Where a row belongs on /campaign-finance/: the Town Board, the other elected offices, a party committee, or someone who has left the Board. */
+export type CampaignGroup = 'board' | 'office' | 'party' | 'former'
 
 export type CampaignOfficial = {
   name: string
+  group: CampaignGroup
+  /** The office held now, "Former Supervisor (2020–2023)" for someone who has left, or "Town party committee". */
   office: string
+  /** Earlier years on the Town Board, for someone who now holds another office: "council member 2008–2019". */
+  earlier: string | null
   termStarts: string | null
   termEnds: string | null
   nextElection: string | null
   currentlyServing: boolean
-  committeeName: string
   filerIDs: CampaignFilerRef[]
   note: string
   seedRaised: number | null
@@ -36,14 +56,13 @@ export type CampaignOfficial = {
   seedCycleRaised?: number | null
   seedCycleItems?: number | null
   photoUrl?: string | null
-  isPartyCommittee?: boolean
   /** Annual base salary the official is actually drawing. */
   salary?: number | null
   /** Budgeted / position salary if different from salary (e.g. voluntary reduction). */
   salaryBudgeted?: number | null
   /** Short note explaining a salary difference, e.g. "voluntarily reduced". */
   salaryNote?: string | null
-  /** Length of the elected term in years (2 for Supervisor, 4 for Council). */
+  /** Length of the current term in years. */
   termYears?: number | null
   /** The term won at the last election, when it has not started yet; "unofficial" until the County certifies the count. */
   nextTermStarts?: string | null
@@ -89,7 +108,7 @@ export type CampaignSnapshot = {
   directContributions: number
   /** Schedule G from committees that are not this official's own. */
   transfersIn: number
-  /** Schedule G between this official's own committees: counted where first raised, not again. */
+  /** Schedule G from this official's own other or earlier committee: money moved, not newly raised. */
   internalTransfers: number
   /** Schedule D: goods and services given instead of money. */
   inKind: number
@@ -178,18 +197,30 @@ const SCOTT_POINTE_PEOPLE: [string, string][] = [
   ['grant', 'anderson'],
 ]
 
-// Per-official candidate self-name and known family-name sets.
-// Mirrors candidateSelfNames() and candidateFamilyNames() in the iOS app.
+// Each official's own name as filings spell it, to recognize a candidate's own money. There is no
+// list of relatives: family are only the donors a filing itself marks "Candidate Family Member".
+// Mirrors candidateSelfNames() in the iOS app.
 export const CANDIDATE_SELF_NAMES: Record<string, string[]> = {
   'Honorable Jerome Halpin': ['jerome halpin', 'jerry halpin'],
   'Kenneth Rothwell': ['kenneth rothwell', 'kenneth t rothwell', 'ken rothwell'],
   'Joann Waski': ['joann waski', 'joann spanburgh-waski', 'joann spanburgh waski', 'joann spanburgh'],
   'Robert "Bob" Kern': ['robert kern', 'bob kern'],
   'Denise Merrifield': ['denise merrifield', 'denise m merrifield', 'denise m. merrifield'],
-  // Former officials
+  // The other elected offices
+  'James Wooten': ['james wooten', 'james m wooten', 'james m. wooten'],
+  'Laurie Zaneski': ['laurie zaneski', 'laurie a zaneski'],
+  'Michael Zaleski': ['michael zaleski', 'mike zaleski', 'michael t zaleski'],
+  'Laverne Tennenberg': ['laverne tennenberg'],
+  'Meredith Lipinsky': ['meredith lipinsky', 'meredith b lipinsky'],
+  'Lori Hulse': ['lori hulse', 'lori m hulse', 'lori m. hulse'],
+  'Sean Walter': ['sean walter', 'sean m walter', 'sean m. walter'],
+  // Former Board members
   'Tim Hubbard': ['tim hubbard', 'timothy hubbard'],
-  'Jodi Giglio': ['jodi giglio', 'jodi a giglio'],
   'Yvette Aguiar': ['yvette aguiar'],
+  // Not "Frank Beyrodt" alone: Frank Beyrodt Sr. is a donor too.
+  'Frank Beyrodt Jr.': ['frank beyrodt jr', 'frank beyrodt jr.'],
+  'Catherine Kent': ['catherine kent'],
+  'Jodi Giglio': ['jodi giglio', 'jodi a giglio'],
   'Laura Jens-Smith': ['laura jens-smith', 'laura jens smith'],
 }
 
@@ -297,7 +328,7 @@ export type AllWatchResults = {
  *   - Petrocelli project-interest
  *   - Scott's Pointe / Island Water Park project-interest
  *   - Sandy Pond Links, LLC project-interest
- *   - Candidate self-funding and known family-name financing
+ *   - Candidate self-funding, and family members the filing names as such
  *
  * Returns results bucketed by official name for each watch type.
  */
@@ -315,25 +346,16 @@ export async function fetchAllWatchContributions(
   const inClause = allFilerIDs.map((id) => `'${id}'`).join(',')
   const years = Array.from({ length: endYear - startYear + 1 }, (_, i) => `'${startYear + i}'`).join(',')
 
-  const url =
-    `https://data.ny.gov/resource/4j2b-6a2j.json?` +
-    new URLSearchParams({
-      '$select': 'filer_id,flng_ent_name,flng_ent_first_name,flng_ent_last_name,flng_ent_add1,org_amt,sched_date,filing_sched_abbrev,cntrbr_type_desc,election_year',
-      '$where': `filer_id in (${inClause}) and election_year in(${years}) and filing_sched_abbrev in('A','B','C')`,
-      '$limit': '5000',
-      '$order': 'sched_date DESC',
-    }).toString()
+  const url = openDataURL('4j2b-6a2j', {
+    '$select': 'filer_id,flng_ent_name,flng_ent_first_name,flng_ent_last_name,flng_ent_add1,org_amt,sched_date,filing_sched_abbrev,cntrbr_type_desc,election_year',
+    '$where': `filer_id in (${inClause}) and election_year in(${years}) and filing_sched_abbrev in('A','B','C')`,
+    '$order': 'sched_date DESC',
+  })
 
-  const rows = (await fetchSocrataRows(url)) as unknown as ItemizedRow[]
+  const rows = await fetchOpenData<ItemizedRow>(url)
 
   const filerToOfficial: Record<string, string> = {}
-  const filerToCurrentlyServing: Record<string, boolean> = {}
-  for (const official of officials) {
-    for (const ref of official.filerIDs) {
-      filerToOfficial[ref.filerID] = official.name
-      filerToCurrentlyServing[ref.filerID] = official.currentlyServing
-    }
-  }
+  for (const official of officials) for (const ref of official.filerIDs) filerToOfficial[ref.filerID] = official.name
 
   const petrocelli: Record<string, WatchContribution[]> = {}
   const scottPointe: Record<string, WatchContribution[]> = {}
@@ -346,14 +368,9 @@ export async function fetchAllWatchContributions(
     candidateFamily[o.name] = []
   }
 
-  const endYearStr = String(endYear)
   for (const row of rows) {
     const name = filerToOfficial[row.filer_id]
     if (!name) continue
-    // Former officials cannot have current-year filings — exclude them to avoid
-    // misleading "clear" results that imply an active 2026 scan.
-    const isServing = filerToCurrentlyServing[row.filer_id] ?? true
-    if (!isServing && row.election_year === endYearStr) continue
     if (isPetroCelliRow(row)) petrocelli[name].push(toWatchContribution(row))
     if (isScottPointeRow(row)) scottPointe[name].push(toWatchContribution(row))
     if (isSandyPondRow(row)) sandyPond[name].push(toWatchContribution(row))
@@ -429,18 +446,15 @@ export async function fetchFilingHistory(
   const inClause = allFilerIDs.map((id) => `'${id}'`).join(',')
   const years = yearsClause(startYear, endYear)
 
-  const url =
-    `https://data.ny.gov/resource/e9ss-239a.json?` +
-    new URLSearchParams({
-      '$select':
-        'filer_id,election_year,filing_desc,r_amend,filing_cat_desc,election_type,sum(org_amt) as amount,count(*) as row_count,max(sched_date) as last_activity',
-      '$where': `filer_id in (${inClause}) and election_year in(${years})`,
-      '$group': 'filer_id,election_year,filing_desc,r_amend,filing_cat_desc,election_type',
-      '$order': 'election_year DESC, last_activity DESC',
-      '$limit': '2000',
-    }).toString()
+  const url = openDataURL('e9ss-239a', {
+    '$select':
+      'filer_id,election_year,filing_desc,r_amend,filing_cat_desc,election_type,sum(org_amt) as amount,count(*) as row_count,max(sched_date) as last_activity',
+    '$where': `filer_id in (${inClause}) and election_year in(${years})`,
+    '$group': 'filer_id,election_year,filing_desc,r_amend,filing_cat_desc,election_type',
+    '$order': 'election_year DESC, last_activity DESC',
+  })
 
-  const rows = (await fetchSocrataRows(url)) as unknown as SocrataFilingRow[]
+  const rows = await fetchOpenData<SocrataFilingRow>(url)
 
   const committeeNameByFiler: Record<string, string> = {}
   for (const official of officials) {
@@ -579,17 +593,14 @@ export async function fetchElectionReportRows(officials: CampaignOfficial[]): Pr
   const ids = Array.from(new Set(officials.flatMap((o) => o.filerIDs.map((f) => f.filerID))))
   if (ids.length === 0) return []
   const quoted = (values: string[]) => values.map((v) => `'${v}'`).join(',')
-  const url =
-    `https://data.ny.gov/resource/e9ss-239a.json?` +
-    new URLSearchParams({
-      '$select': 'filer_id,filing_desc,r_amend,filing_sched_abbrev,sum(org_amt) as amount,count(*) as row_count,min(sched_date) as first_date,max(sched_date) as last_date',
-      '$where': `filer_id in(${quoted(ids)}) and election_year='${GENERAL_2026.electionYear}' and filing_desc in(${quoted(GENERAL_2026_REPORTS.map((r) => r.name))})`,
-      '$group': 'filer_id,filing_desc,r_amend,filing_sched_abbrev',
-      '$limit': '5000',
-    }).toString()
-  const raw = (await fetchSocrataRows(url)) as unknown as {
-    filer_id: string; filing_desc?: string; r_amend?: string; filing_sched_abbrev?: string; amount?: string; row_count?: string; first_date?: string; last_date?: string
-  }[]
+  const url = openDataURL('e9ss-239a', {
+    '$select': 'filer_id,filing_desc,r_amend,filing_sched_abbrev,sum(org_amt) as amount,sum(owed_amt) as still_owed,count(*) as row_count,min(sched_date) as first_date,max(sched_date) as last_date',
+    '$where': `filer_id in(${quoted(ids)}) and election_year='${GENERAL_2026.electionYear}' and filing_desc in(${quoted(GENERAL_2026_REPORTS.map((r) => r.name))})`,
+    '$group': 'filer_id,filing_desc,r_amend,filing_sched_abbrev',
+  })
+  const raw = await fetchOpenData<{
+    filer_id: string; filing_desc?: string; r_amend?: string; filing_sched_abbrev?: string; amount?: string; still_owed?: string; row_count?: string; first_date?: string; last_date?: string
+  }>(url)
   return raw
     .filter((r) => r.filing_desc && r.filing_sched_abbrev)
     .map((r) => ({
@@ -597,7 +608,8 @@ export async function fetchElectionReportRows(officials: CampaignOfficial[]): Pr
       report: r.filing_desc as string,
       amended: (r.r_amend ?? '').toUpperCase() === 'Y',
       schedule: r.filing_sched_abbrev as string,
-      amount: Math.round((parseFloat(r.amount ?? '0') || 0) * 100) / 100,
+      // Schedule N's amount is what is still owed, not what each loan or bill first came to.
+      amount: Math.round((parseFloat((r.filing_sched_abbrev === 'N' ? r.still_owed : r.amount) ?? '0') || 0) * 100) / 100,
       rows: parseInt(r.row_count ?? '0', 10) || 0,
       firstDate: r.first_date?.slice(0, 10) ?? null,
       lastDate: r.last_date?.slice(0, 10) ?? null,
@@ -671,7 +683,10 @@ export type TransferSenderRow = { filer_id: string; flng_ent_name?: string; flng
 
 const normalizeName = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, '')
 
-/** Transfers into an official's committees from one of their own other committees, matched by name. */
+/**
+ * Transfers into these committees from one with the same official's, or the same, committee name: money
+ * moved, not newly raised. The same rule as etl/build_campaign_totals.py, internal_transfers.
+ */
 export function internalTransfers(rows: TransferSenderRow[], ownCommitteeNames: string[]): number {
   const own = new Set(ownCommitteeNames.map(normalizeName))
   const sender = (r: TransferSenderRow) => r.flng_ent_name || `${r.flng_ent_first_name ?? ''} ${r.flng_ent_last_name ?? ''}`
@@ -679,7 +694,7 @@ export function internalTransfers(rows: TransferSenderRow[], ownCommitteeNames: 
 }
 
 /** One committee's rows from data.ny.gov grouped by report and schedule. */
-export type ReportScheduleRow = { filer_id: string; election_year?: string; filing_desc?: string; filing_sched_abbrev?: string; amount?: string }
+export type ReportScheduleRow = { filer_id: string; election_year?: string; filing_desc?: string; filing_sched_abbrev?: string; amount?: string; still_owed?: string }
 
 // The reports of one election year in the order they are filed; one not named here (Off Cycle,
 // a special election's) sorts after the July Periodic. The same order as etl/build_campaign_totals.py.
@@ -689,13 +704,13 @@ const reportRank = (r: ReportScheduleRow) => {
   return Number(r.election_year ?? 0) * 100 + (i >= 0 ? i : REPORT_ORDER.indexOf('July Periodic') + 0.5)
 }
 
-/** What a committee (or one official's committees) still owed in its latest report: Schedule N there, summed. */
+/** What a committee (or one official's committees) still owed in its latest report: Schedule N's owed amounts there, summed. */
 export function owedFromReports(rows: ReportScheduleRow[]): { amount: number; report: string } | null {
   const reported = rows.filter((r) => r.election_year && r.filing_desc && r.filing_sched_abbrev)
   if (reported.length === 0) return null
   const latest = Math.max(...reported.map(reportRank))
   const inLatest = reported.filter((r) => reportRank(r) === latest)
-  const amount = Math.round(inLatest.filter((r) => r.filing_sched_abbrev === 'N').reduce((s, r) => s + (parseFloat(r.amount ?? '0') || 0), 0) * 100) / 100
+  const amount = Math.round(inLatest.filter((r) => r.filing_sched_abbrev === 'N').reduce((s, r) => s + (parseFloat(r.still_owed ?? '0') || 0), 0) * 100) / 100
   return { amount, report: `${inLatest[0].election_year} ${inLatest[0].filing_desc}` }
 }
 
@@ -711,9 +726,6 @@ function yearsClause(startYear: number, endYear: number): string {
   return years.join(',')
 }
 
-async function fetchSocrataRows(url: string): Promise<SocrataAggRow[]> {
-  return fetchJSON<SocrataAggRow[]>(url, 'state')
-}
 
 export async function fetchCampaignSnapshots(
   officials: CampaignOfficial[],
@@ -725,79 +737,63 @@ export async function fetchCampaignSnapshots(
   const inClause = allFilerIDs.map((id) => `'${id}'`).join(',')
   const years = yearsClause(startYear, endYear)
 
-  const raisedURL =
-    `https://data.ny.gov/resource/4j2b-6a2j.json?` +
-    new URLSearchParams({
-      '$select': 'filer_id,filing_sched_abbrev,sum(org_amt) as amount,max(sched_date) as last_reported',
-      '$where': `filer_id in (${inClause}) and election_year in(${years}) and filing_sched_abbrev in('A','B','C','G')`,
-      '$group': 'filer_id,filing_sched_abbrev',
-    }).toString()
+  const raisedURL = openDataURL('4j2b-6a2j', {
+    '$select': 'filer_id,filing_sched_abbrev,sum(org_amt) as amount,max(sched_date) as last_reported',
+    '$where': `filer_id in (${inClause}) and election_year in(${years}) and filing_sched_abbrev in('A','B','C','G')`,
+    '$group': 'filer_id,filing_sched_abbrev',
+  })
 
-  const latestYearURL =
-    `https://data.ny.gov/resource/e9ss-239a.json?` +
-    new URLSearchParams({
-      '$select':
-        'filer_id,election_year,filing_sched_abbrev,sum(org_amt) as amount,max(sched_date) as last_reported,count(*) as row_count',
-      '$where': `filer_id in (${inClause}) and election_year in(${years})`,
-      '$group': 'filer_id,election_year,filing_sched_abbrev',
-    }).toString()
+  const latestYearURL = openDataURL('e9ss-239a', {
+    '$select':
+      'filer_id,election_year,filing_sched_abbrev,sum(org_amt) as amount,max(sched_date) as last_reported,count(*) as row_count',
+    '$where': `filer_id in (${inClause}) and election_year in(${years})`,
+    '$group': 'filer_id,election_year,filing_sched_abbrev',
+  })
 
   // Full window here (not scoped to endYear) — grouped by election_year too, so both the
   // current-cycle breakdown AND the by-year historical breakdown can come from one query.
-  const typeBreakdownURL =
-    `https://data.ny.gov/resource/4j2b-6a2j.json?` +
-    new URLSearchParams({
-      '$select': 'filer_id,election_year,cntrbr_type_desc,sum(org_amt) as amount,count(*) as row_count',
-      '$where': `filer_id in (${inClause}) and election_year in(${years}) and filing_sched_abbrev in('A','B','C')`,
-      '$group': 'filer_id,election_year,cntrbr_type_desc',
-    }).toString()
+  const typeBreakdownURL = openDataURL('4j2b-6a2j', {
+    '$select': 'filer_id,election_year,cntrbr_type_desc,sum(org_amt) as amount,count(*) as row_count',
+    '$where': `filer_id in (${inClause}) and election_year in(${years}) and filing_sched_abbrev in('A','B','C')`,
+    '$group': 'filer_id,election_year,cntrbr_type_desc',
+  })
 
   // Schedule I = Loans Received (new money that period, safe to sum across years). Neither this
   // nor schedule N below exist in the itemized-contributions dataset (4j2b-6a2j) for these
   // filers — both must hit e9ss-239a, the per-filing aggregate dataset.
-  const loanReceivedURL =
-    `https://data.ny.gov/resource/e9ss-239a.json?` +
-    new URLSearchParams({
-      '$select': 'filer_id,sum(org_amt) as amount',
-      '$where': `filer_id in (${inClause}) and election_year in(${years}) and filing_sched_abbrev='I'`,
-      '$group': 'filer_id',
-    }).toString()
+  const loanReceivedURL = openDataURL('e9ss-239a', {
+    '$select': 'filer_id,sum(org_amt) as amount',
+    '$where': `filer_id in (${inClause}) and election_year in(${years}) and filing_sched_abbrev='I'`,
+    '$group': 'filer_id',
+  })
 
   // Schedule N = Outstanding Liabilities/Loans. Every report repeats the loans and bills still
   // open, one row each, so the balance is the sum of N in the committee's latest report: not a
   // sum across reports, and not the largest single row. Every report is listed, N or not, so a
   // latest report with nothing owed reads as zero. owedFromReports does the arithmetic, the same
   // as etl/build_campaign_totals.py.
-  const outstandingLoanURL =
-    `https://data.ny.gov/resource/e9ss-239a.json?` +
-    new URLSearchParams({
-      '$select': 'filer_id,election_year,filing_desc,filing_sched_abbrev,sum(org_amt) as amount',
-      '$where': `filer_id in (${inClause}) and election_year in(${years})`,
-      '$group': 'filer_id,election_year,filing_desc,filing_sched_abbrev',
-      '$limit': '50000',
-    }).toString()
+  const outstandingLoanURL = openDataURL('e9ss-239a', {
+    '$select': 'filer_id,election_year,filing_desc,filing_sched_abbrev,sum(org_amt) as amount,sum(owed_amt) as still_owed',
+    '$where': `filer_id in (${inClause}) and election_year in(${years})`,
+    '$group': 'filer_id,election_year,filing_desc,filing_sched_abbrev',
+  })
 
   // Schedule G by who sent it, so money moved between one official's own committees (an old one
   // and a new one the card combines) is not counted a second time. The same rule as
   // etl/build_campaign_totals.py, internal_transfers.
-  const transfersBySenderURL =
-    `https://data.ny.gov/resource/e9ss-239a.json?` +
-    new URLSearchParams({
-      '$select': 'filer_id,flng_ent_name,flng_ent_first_name,flng_ent_last_name,sum(org_amt) as amount',
-      '$where': `filer_id in (${inClause}) and election_year in(${years}) and filing_sched_abbrev='G'`,
-      '$group': 'filer_id,flng_ent_name,flng_ent_first_name,flng_ent_last_name',
-      '$limit': '50000',
-    }).toString()
+  const transfersBySenderURL = openDataURL('e9ss-239a', {
+    '$select': 'filer_id,flng_ent_name,flng_ent_first_name,flng_ent_last_name,sum(org_amt) as amount',
+    '$where': `filer_id in (${inClause}) and election_year in(${years}) and filing_sched_abbrev='G'`,
+    '$group': 'filer_id,flng_ent_name,flng_ent_first_name,flng_ent_last_name',
+  })
 
   const [raisedRows, latestYearRows, typeBreakdownRows, loanReceivedRows, outstandingLoanRows, transferSenderRows] = await Promise.all([
-    fetchSocrataRows(raisedURL),
-    fetchSocrataRows(latestYearURL),
-    fetchSocrataRows(typeBreakdownURL) as unknown as Promise<
-      { filer_id: string; election_year?: string; cntrbr_type_desc?: string; amount?: string; row_count?: string }[]
-    >,
-    fetchSocrataRows(loanReceivedURL) as unknown as Promise<{ filer_id: string; amount?: string }[]>,
-    fetchSocrataRows(outstandingLoanURL) as unknown as Promise<ReportScheduleRow[]>,
-    fetchSocrataRows(transfersBySenderURL) as unknown as Promise<TransferSenderRow[]>,
+    fetchOpenData<SocrataAggRow>(raisedURL),
+    fetchOpenData<SocrataAggRow>(latestYearURL),
+    fetchOpenData<{ filer_id: string; election_year?: string; cntrbr_type_desc?: string; amount?: string; row_count?: string }>(typeBreakdownURL),
+    fetchOpenData<{ filer_id: string; amount?: string }>(loanReceivedURL),
+    fetchOpenData<ReportScheduleRow>(outstandingLoanURL),
+    fetchOpenData<TransferSenderRow>(transfersBySenderURL),
   ])
 
   const directByFiler: Record<string, number> = {}

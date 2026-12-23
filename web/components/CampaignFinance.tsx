@@ -1,7 +1,7 @@
 'use client'
 
-import { useState } from 'react'
-import { AlertTriangle, CircleCheck, CircleDollarSign, Search } from 'lucide-react'
+import { useId, useState } from 'react'
+import { AlertTriangle, ChevronRight, CircleCheck, CircleDollarSign, Search } from 'lucide-react'
 import {
   buildCandidateSummary,
   CANDIDATE_SELF_NAMES,
@@ -68,11 +68,14 @@ export default function CampaignFinance({
   officials,
   startYear,
   endYear,
+  filerOpen,
   generalReports,
 }: {
   officials: CampaignOfficial[]
   startYear: number
   endYear: number
+  /** Whether each committee is open on the State's list (lib/campaign-filers.ts). */
+  filerOpen: Record<string, boolean>
   /** The stored 2026 General Election report rows (web/public/data/campaign-finance-2026-general.json). */
   generalReports: { fetchedOn: string; rows: ElectionReportRow[] }
 }) {
@@ -109,6 +112,8 @@ export default function CampaignFinance({
       setFailure(err)
     }
   }
+
+  const shared: SharedCardProps = { snapshots, filingsByOfficial, filerOpen, startYear, endYear }
 
   return (
     <div>
@@ -153,407 +158,247 @@ export default function CampaignFinance({
       />
 
       <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: 14 }}>
-        {officials.filter((o) => o.currentlyServing && !o.isPartyCommittee).map((official) => {
-          const live = snapshots?.[official.name]
-          const latestYear = live?.latestYear
-          const days = daysToElection(official.nextElection)
-          // Before Refresh, the cycle figures are the stored ones (etl/build_campaign_totals.py), from the same schedules.
-          const currentCycleRaised = live
-            ? live.contributorTypeBreakdown.reduce((sum, t) => sum + t.amount, 0)
-            : official.seedCycleRaised ?? null
-          const cycleItems = live ? live.donorCount : official.seedCycleItems ?? null
-          const perResident = currentCycleRaised != null ? currentCycleRaised / RIVERHEAD_POPULATION : null
+        {officials.filter((o) => o.group === 'board').map((o) => <CommitteeCard key={o.name} official={o} {...shared} />)}
 
-          return (
-            <article key={official.name} style={{ ...card, borderColor: official.currentlyServing ? 'var(--rbl-accent-border)' : 'var(--rbl-text-muted)' }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap' }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-                  {official.photoUrl && (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img
-                      src={official.photoUrl}
-                      alt={official.name}
-                      width={48}
-                      height={48}
-                      style={{ borderRadius: '50%', objectFit: 'cover', flexShrink: 0 }}
-                      onError={hideBrokenImage}
-                    />
-                  )}
-                  <div>
-                    <strong style={{ fontSize: 16, color: 'var(--rbl-title)' }}>{official.name}</strong>
-                    <div style={{ color: 'var(--rbl-text-muted)', fontSize: 13 }}>{official.office}</div>
-                  </div>
-                </div>
-                <span
-                  style={{
-                    background: official.currentlyServing ? 'var(--rbl-info-bg)' : 'var(--rbl-surface-3)',
-                    color: official.currentlyServing ? 'var(--rbl-accent)' : 'var(--rbl-text-body)',
-                    border: `1px solid ${official.currentlyServing ? 'var(--rbl-info-border)' : 'var(--rbl-border-subtle)'}`,
-                    borderRadius: 999,
-                    padding: '3px 10px',
-                    fontSize: 13,
-                    fontWeight: 800,
-                    height: 'fit-content',
-                  }}
-                >
-                  {official.currentlyServing ? 'Currently serving' : 'No longer serving'}
-                </span>
-              </div>
+        <CardGroup label="Other elected offices" about="Town Clerk, Receiver of Taxes, Superintendent of Highways, Assessors and Town Justices" officials={officials.filter((o) => o.group === 'office')} shared={shared} />
+        <CardGroup label="Party committees" about="Republican and Democratic" officials={officials.filter((o) => o.group === 'party')} shared={shared}>
+          <PartyCommitteeRules />
+        </CardGroup>
+        <CardGroup label="Former officials" about="everyone who has left the Town Board since 2019" officials={officials.filter((o) => o.group === 'former')} shared={shared} />
+      </div>
+    </div>
+  )
+}
 
-              {/* Term, next election & salary */}
-              {(official.termStarts || official.salary) && (
-                <div style={{ marginTop: 10, display: 'flex', flexWrap: 'wrap', gap: '6px 20px', fontSize: 13, color: 'var(--rbl-text-body)', lineHeight: 1.5 }}>
-                  {official.termYears && (
-                    <span style={{ fontWeight: 700, color: 'var(--rbl-title)' }}>
-                      {official.termYears}-year term
-                    </span>
-                  )}
-                  {official.termStarts && official.termEnds && (
-                    <span>
-                      {fmtDate(official.termStarts)} – {fmtDate(official.termEnds)}
-                    </span>
-                  )}
-                  {official.nextTermStarts && official.nextTermEnds && (
-                    <span>
-                      Next term: <strong>{fmtDate(official.nextTermStarts)} – {fmtDate(official.nextTermEnds)}</strong>
-                      {official.nextTermYears ? ` (${official.nextTermYears} years` : ' ('}
-                      {official.nextTermStatus === 'unofficial' ? `${official.nextTermYears ? '; ' : ''}unofficial result, not yet certified)` : official.nextTermYears ? ')' : ''}
-                    </span>
-                  )}
-                  {official.nextElection && (
-                    <span>
-                      {days != null && days < 0 ? 'Election held' : 'Next election'}: <strong>{fmtDate(official.nextElection)}</strong>
-                      {days != null && days > 0 ? ` (${days} day${days === 1 ? '' : 's'})` : days === 0 ? ' (today)' : ''}
-                    </span>
-                  )}
-                  {official.salary != null && (
-                    <span>
-                      Salary: <strong>{usd(official.salary)}/yr</strong>
-                      {official.salaryNote && (
-                        <span style={{ color: 'var(--rbl-text-muted)', fontStyle: 'italic', marginLeft: 4 }}>— {official.salaryNote}</span>
-                      )}
-                    </span>
-                  )}
-                </div>
-              )}
+type SharedCardProps = {
+  snapshots: Record<string, CampaignSnapshot> | null
+  filingsByOfficial: Record<string, FilingEvent[]> | null
+  filerOpen: Record<string, boolean>
+  startYear: number
+  endYear: number
+}
 
-              {live && (
-                <div style={{ marginTop: 12, background: 'var(--rbl-info-bg)', border: '1px solid var(--rbl-info-border)', borderRadius: 10, padding: 12, fontSize: 13.5, color: 'var(--rbl-title)', lineHeight: 1.5 }}>
-                  {buildCandidateSummary(official, live, endYear)}
-                </div>
-              )}
-
-              <KeyFigures official={official} live={live} startYear={startYear} endYear={endYear} />
-
-              <CardMore fetched={!!snapshots}>
-                <MoreFigures
-                  official={official}
-                  live={live}
-                  extra={[
-                    {
-                      label: days != null && days < 0 ? 'Election' : 'Days to next election',
-                      value: days == null ? '—' : days > 0 ? `${days} day${days === 1 ? '' : 's'}` : days === 0 ? 'Today' : `Held ${fmtDate(official.nextElection as string)}`,
-                    },
-                    {
-                      label: 'Avg. itemized contribution',
-                      value: currentCycleRaised != null && cycleItems ? `${usd(currentCycleRaised / cycleItems)} (${cycleItems} contribution${cycleItems === 1 ? '' : 's'})` : '—',
-                    },
-                    { label: 'Raised / resident', value: perResident != null ? `$${perResident.toFixed(2)}` : '—' },
-                  ]}
-                />
-
-                {live && live.contributorTypeBreakdown.length > 0 && (
-                  <div style={{ marginTop: 12, borderTop: '1px solid var(--rbl-border-subtle)', paddingTop: 10 }}>
-                    <div style={{ fontSize: 13.5, fontWeight: 700, color: 'var(--rbl-title)', marginBottom: 6 }}>
-                      Who&rsquo;s giving
-                    </div>
-                    <div style={{ display: 'grid', gap: 4 }}>
-                      {live.contributorTypeBreakdown.map((bucket) => (
-                        <div key={bucket.type} style={{ display: 'flex', justifyContent: 'space-between', fontSize: 13, color: 'var(--rbl-text-strong)' }}>
-                          <span>
-                            {bucket.type} ({bucket.donorCount})
-                          </span>
-                          <strong style={{ color: 'var(--rbl-title)' }}>{usd(bucket.amount)}</strong>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                )}
-
-                {live && live.historicalByYear.length > 0 && <YearBreakdownList years={live.historicalByYear} />}
-
-                <div style={{ marginTop: 12, borderTop: '1px solid var(--rbl-border-subtle)', paddingTop: 10 }}>
-                  <div style={{ fontSize: 13.5, fontWeight: 700, color: 'var(--rbl-title)' }}>
-                    {endYear} filing activity
-                  </div>
-                  {latestYear ? (
-                    <div style={{ color: 'var(--rbl-success-strong)', fontSize: 13, marginTop: 4 }}>
-                      {usd(latestYear.filingAmount)} across {latestYear.rowCount} row(s), schedules {latestYear.schedules || 'none'}
-                      {latestYear.lastReported ? ` · latest ${dateOnly(latestYear.lastReported)}` : ''}
-                    </div>
-                  ) : snapshots ? (
-                    <div style={{ color: 'var(--rbl-warn)', fontSize: 13, marginTop: 4 }}>No {endYear} filings found yet for this committee.</div>
-                  ) : (
-                    <div style={{ color: 'var(--rbl-text-muted)', fontSize: 13, marginTop: 4 }}>
-                      Tap &ldquo;Refresh from NY Open Data&rdquo; to check {endYear} activity.
-                    </div>
-                  )}
-                </div>
-
-                <CampaignFilingsList filings={filingsByOfficial?.[official.name] ?? null} endYear={endYear} hasFetched={!!filingsByOfficial} />
-
-                <PetroCelliWatch
-                  contributions={live?.petrocelliContributions ?? null}
-                  hasFetched={!!snapshots}
-                  currentlyServing={official.currentlyServing}
-                  endYear={endYear}
-                />
-                <ScottPointeWatch
-                  contributions={live?.scottPointeContributions ?? null}
-                  hasFetched={!!snapshots}
-                  currentlyServing={official.currentlyServing}
-                  endYear={endYear}
-                />
-                <SandyPondWatch
-                  contributions={live?.sandyPondContributions ?? null}
-                  hasFetched={!!snapshots}
-                  currentlyServing={official.currentlyServing}
-                  endYear={endYear}
-                />
-                {!official.isPartyCommittee && (
-                  <CandidateFamilyWatch
-                    contributions={live?.candidateFamilyContributions ?? null}
-                    hasFetched={!!snapshots}
-                    currentlyServing={official.currentlyServing}
-                    endYear={endYear}
-                    selfNames={CANDIDATE_SELF_NAMES[official.name] ?? []}
-                  />
-                )}
-
-                <div style={{ color: 'var(--rbl-text-muted)', fontSize: 13, marginTop: 10 }}>{official.note}</div>
-              </CardMore>
-            </article>
-          )
-        })}
-
-        {officials.some((o) => o.isPartyCommittee) && (
-          <PartyCommitteesSection officials={officials} snapshots={snapshots} filingsByOfficial={filingsByOfficial} startYear={startYear} endYear={endYear} />
-        )}
-
-        {officials.some((o) => !o.currentlyServing) && (
-          <FormerOfficialsSection officials={officials} snapshots={snapshots} filingsByOfficial={filingsByOfficial} startYear={startYear} endYear={endYear} />
+/** Cards folded under one heading, for everyone but the Town Board. */
+function CardGroup({ label, about, officials, shared, children }: { label: string; about: string; officials: CampaignOfficial[]; shared: SharedCardProps; children?: React.ReactNode }) {
+  const [open, setOpen] = useState(false)
+  const id = useId()
+  if (officials.length === 0) return null
+  return (
+    <div style={{ marginTop: 8 }}>
+      <button
+        type="button"
+        aria-expanded={open}
+        aria-controls={id}
+        onClick={() => setOpen((v) => !v)}
+        style={{
+          width: '100%', cursor: 'pointer', color: 'var(--rbl-accent)', padding: '10px 14px', minHeight: 44,
+          background: 'var(--rbl-surface-3)', border: '1px solid var(--rbl-border-subtle)', borderRadius: 10,
+          display: 'flex', alignItems: 'center', gap: 8, textAlign: 'left',
+        }}
+      >
+        <ChevronRight size={16} strokeWidth={2.25} aria-hidden="true" className="rbl-chevron" data-open={open || undefined} style={{ flexShrink: 0 }} />
+        <span style={{ lineHeight: 1.4 }}>
+          <span style={{ fontWeight: 700, fontSize: 14.5 }}>{label} ({officials.length})</span>{' '}
+          <span style={{ fontSize: 13, color: 'var(--rbl-text-muted)' }}>{about}</span>
+        </span>
+      </button>
+      <div id={id} hidden={!open}>
+        {open && (
+          <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: 14, marginTop: 12 }}>
+            {children}
+            {officials.map((o) => <CommitteeCard key={o.name} official={o} {...shared} />)}
+          </div>
         )}
       </div>
     </div>
   )
 }
 
-function PartyCommitteesSection({
-  officials,
-  snapshots,
-  filingsByOfficial,
-  startYear,
-  endYear,
-}: {
-  officials: CampaignOfficial[]
-  snapshots: Record<string, CampaignSnapshot> | null
-  filingsByOfficial: Record<string, FilingEvent[]> | null
-  startYear: number
-  endYear: number
-}) {
-  const [open, setOpen] = useState(false)
-  const committees = officials.filter((o) => o.isPartyCommittee)
-
+function PartyCommitteeRules() {
+  const line = { fontSize: 13, color: 'var(--rbl-violet-strong)', lineHeight: 1.5 } as const
   return (
-    <div style={{ marginTop: 8 }}>
-      <button
-        onClick={() => setOpen((v) => !v)}
-        style={{
-          width: '100%',
-          cursor: 'pointer',
-          fontWeight: 800,
-          fontSize: 14,
-          color: 'var(--rbl-accent)',
-          padding: '10px 14px',
-          background: 'var(--rbl-surface-3)',
-          border: '1px solid var(--rbl-border-subtle)',
-          borderRadius: 10,
-          display: 'flex',
-          alignItems: 'center',
-          gap: 8,
-          textAlign: 'left',
-        }}
-      >
-        <span style={{ fontSize: 13, transition: 'transform 0.15s', transform: open ? 'rotate(90deg)' : 'rotate(0deg)', display: 'inline-block' }}>▶</span>
-        Party committees ({committees.length})
-        <span style={{ fontWeight: 400, fontSize: 13, color: 'var(--rbl-text-muted)', marginLeft: 4 }}>— Republican &amp; Democratic funding records</span>
-      </button>
-
-      {open && (
-        <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: 14, marginTop: 12 }}>
-
-          {/* Contribution rules for constituted committees */}
-          <div style={{ background: 'var(--rbl-violet-bg)', border: '1px solid var(--rbl-violet-border)', borderRadius: 10, padding: 12 }}>
-            <div style={{ fontSize: 13, fontWeight: 800, color: 'var(--rbl-violet-strong)', marginBottom: 8 }}>
-              Constituted committee contribution rules
-            </div>
-            <div style={{ display: 'grid', gap: 5 }}>
-              <div style={{ fontSize: 13, color: 'var(--rbl-violet-strong)', lineHeight: 1.5 }}>
-                <strong>Individual:</strong> Up to $117,300 per calendar year to any constituted committee.
-              </div>
-              <div style={{ fontSize: 13, color: 'var(--rbl-violet-strong)', lineHeight: 1.5 }}>
-                <strong>Corporate:</strong> Corporations face a separate $5,000 aggregate limit per calendar year across <em>all</em> NY political contributions statewide: this does not override individual per-committee limits.
-              </div>
-              <div style={{ fontSize: 13, color: 'var(--rbl-violet-strong)', lineHeight: 1.5 }}>
-                <strong>Housekeeping:</strong> No contribution limits for funds designated toward housekeeping expenses. Only constituted committees may maintain a housekeeping fund for headquarters upkeep.
-              </div>
-              <div style={{ fontSize: 13, color: 'var(--rbl-violet)', marginTop: 2, fontStyle: 'italic', lineHeight: 1.4 }}>
-                Source: Suffolk County Board of Elections, Campaign Contribution Limit Index for 2026; NCSL 2025–26 State Limits on Contributions to Candidates. Note: corporations may also contribute to candidate committees subject to the same per-candidate limits as individuals, but face a $5,000 statewide aggregate cap across all NY political contributions per calendar year under § 14-116.
-              </div>
-            </div>
-          </div>
-
-          {committees.map((official) => {
-            const live = snapshots?.[official.name]
-
-            return (
-              <article key={official.name} style={{ background: 'var(--rbl-surface)', border: '1px solid var(--rbl-border-subtle)', borderRadius: 16, padding: 18 }}>
-                <div>
-                  <strong style={{ fontSize: 16, color: 'var(--rbl-text-body)' }}>{official.name}</strong>
-                  <div style={{ color: 'var(--rbl-text-muted)', fontSize: 13 }}>{official.office}</div>
-                </div>
-
-                <KeyFigures official={official} live={live} startYear={startYear} endYear={endYear} />
-
-                <CardMore fetched={!!snapshots}>
-                  <MoreFigures official={official} live={live} />
-
-                  <CampaignFilingsList filings={filingsByOfficial?.[official.name] ?? null} endYear={endYear} hasFetched={!!filingsByOfficial} />
-
-                  <PetroCelliWatch contributions={live?.petrocelliContributions ?? null} hasFetched={!!snapshots} currentlyServing={true} endYear={endYear} />
-                  <ScottPointeWatch contributions={live?.scottPointeContributions ?? null} hasFetched={!!snapshots} currentlyServing={true} endYear={endYear} />
-                  <SandyPondWatch contributions={live?.sandyPondContributions ?? null} hasFetched={!!snapshots} currentlyServing={true} endYear={endYear} />
-
-                  <div style={{ color: 'var(--rbl-text-muted)', fontSize: 13, marginTop: 10 }}>{official.note}</div>
-                </CardMore>
-              </article>
-            )
-          })}
+    <div style={{ background: 'var(--rbl-violet-bg)', border: '1px solid var(--rbl-violet-border)', borderRadius: 10, padding: 12 }}>
+      <div style={{ fontSize: 13, fontWeight: 800, color: 'var(--rbl-violet-strong)', marginBottom: 8 }}>
+        Constituted committee contribution rules
+      </div>
+      <div style={{ display: 'grid', gap: 5 }}>
+        <div style={line}>
+          <strong>Individual:</strong> Up to $117,300 per calendar year to any constituted committee.
         </div>
-      )}
+        <div style={line}>
+          <strong>Corporate:</strong> Corporations face a separate $5,000 aggregate limit per calendar year across <em>all</em> NY political contributions statewide: this does not override individual per-committee limits.
+        </div>
+        <div style={line}>
+          <strong>Housekeeping:</strong> No contribution limits for funds designated toward housekeeping expenses. Only constituted committees may maintain a housekeeping fund for headquarters upkeep.
+        </div>
+        <div style={{ fontSize: 13, color: 'var(--rbl-violet)', marginTop: 2, fontStyle: 'italic', lineHeight: 1.4 }}>
+          Source: Suffolk County Board of Elections, Campaign Contribution Limit Index for 2026; NCSL 2025–26 State Limits on Contributions to Candidates. Note: corporations may also contribute to candidate committees subject to the same per-candidate limits as individuals, but face a $5,000 statewide aggregate cap across all NY political contributions per calendar year under § 14-116.
+        </div>
+      </div>
     </div>
   )
 }
 
-function FormerOfficialsSection({
-  officials,
-  snapshots,
-  filingsByOfficial,
-  startYear,
-  endYear,
-}: {
-  officials: CampaignOfficial[]
-  snapshots: Record<string, CampaignSnapshot> | null
-  filingsByOfficial: Record<string, FilingEvent[]> | null
-  startYear: number
-  endYear: number
-}) {
-  const [open, setOpen] = useState(false)
-  const former = officials.filter((o) => !o.currentlyServing)
+/** One person's, or one party's, committees: who they are, the four leading figures, then the rest folded. */
+function CommitteeCard({ official, snapshots, filingsByOfficial, filerOpen, startYear, endYear }: { official: CampaignOfficial } & SharedCardProps) {
+  const live = snapshots?.[official.name]
+  const fetched = !!snapshots
+  const person = official.group !== 'party'
+  const serving = person && official.currentlyServing
+  const latestYear = live?.latestYear
+  const days = daysToElection(official.nextElection)
+  // Before Refresh, the cycle figures are the stored ones (etl/build_campaign_totals.py), from the same schedules.
+  const currentCycleRaised = live ? live.contributorTypeBreakdown.reduce((sum, t) => sum + t.amount, 0) : official.seedCycleRaised ?? null
+  const cycleItems = live ? live.donorCount : official.seedCycleItems ?? null
+  const perResident = currentCycleRaised != null ? currentCycleRaised / RIVERHEAD_POPULATION : null
 
   return (
-    <div style={{ marginTop: 8 }}>
-      <button
-        onClick={() => setOpen((v) => !v)}
-        style={{
-          width: '100%',
-          cursor: 'pointer',
-          fontWeight: 800,
-          fontSize: 14,
-          color: 'var(--rbl-accent)',
-          padding: '10px 14px',
-          background: 'var(--rbl-surface-3)',
-          border: '1px solid var(--rbl-border-subtle)',
-          borderRadius: 10,
-          display: 'flex',
-          alignItems: 'center',
-          gap: 8,
-          textAlign: 'left',
-        }}
-      >
-        <span style={{ fontSize: 13, transition: 'transform 0.15s', transform: open ? 'rotate(90deg)' : 'rotate(0deg)', display: 'inline-block' }}>▶</span>
-        Former officials ({former.length})
-        <span style={{ fontWeight: 400, fontSize: 13, color: 'var(--rbl-text-muted)', marginLeft: 4 }}>— historical campaign-finance records</span>
-      </button>
+    <article style={{ ...card, borderColor: serving ? 'var(--rbl-accent-border)' : 'var(--rbl-border-subtle)' }}>
+      <div style={{ display: 'flex', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+          {official.photoUrl && (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={official.photoUrl} alt={official.name} width={48} height={48} style={{ borderRadius: '50%', objectFit: 'cover', flexShrink: 0 }} onError={hideBrokenImage} />
+          )}
+          <div>
+            <strong style={{ fontSize: 16, color: 'var(--rbl-title)' }}>{official.name}</strong>
+            <div style={{ color: 'var(--rbl-text-muted)', fontSize: 13 }}>{official.office}{official.earlier && ` (${official.earlier})`}</div>
+          </div>
+        </div>
+        {person && (
+          <span
+            style={{
+              background: serving ? 'var(--rbl-info-bg)' : 'var(--rbl-surface-3)',
+              color: serving ? 'var(--rbl-accent)' : 'var(--rbl-text-body)',
+              border: `1px solid ${serving ? 'var(--rbl-info-border)' : 'var(--rbl-border-subtle)'}`,
+              borderRadius: 999, padding: '3px 10px', fontSize: 13, fontWeight: 800, height: 'fit-content',
+            }}
+          >
+            {serving ? 'Currently serving' : 'No longer serving'}
+          </span>
+        )}
+      </div>
 
-      {open && (
-        <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: 14, marginTop: 12 }}>
-          {former.map((official) => {
-            const live = snapshots?.[official.name]
+      {/* Term, next election & salary */}
+      {(official.termStarts || official.salary) && (
+        <div style={{ marginTop: 10, display: 'flex', flexWrap: 'wrap', gap: '6px 20px', fontSize: 13, color: 'var(--rbl-text-body)', lineHeight: 1.5 }}>
+          {official.termYears && <span style={{ fontWeight: 700, color: 'var(--rbl-title)' }}>{official.termYears}-year term</span>}
+          {official.termStarts && official.termEnds && <span>{fmtDate(official.termStarts)} – {fmtDate(official.termEnds)}</span>}
+          {official.nextTermStarts && official.nextTermEnds && (
+            <span>
+              Next term: <strong>{fmtDate(official.nextTermStarts)} – {fmtDate(official.nextTermEnds)}</strong>
+              {official.nextTermYears ? ` (${official.nextTermYears} years` : ' ('}
+              {official.nextTermStatus === 'unofficial' ? `${official.nextTermYears ? '; ' : ''}unofficial result, not yet certified)` : official.nextTermYears ? ')' : ''}
+            </span>
+          )}
+          {official.nextElection && (
+            <span>
+              {days != null && days < 0 ? 'Election held' : 'Next election'}: <strong>{fmtDate(official.nextElection)}</strong>
+              {days != null && days > 0 ? ` (${days} day${days === 1 ? '' : 's'})` : days === 0 ? ' (today)' : ''}
+            </span>
+          )}
+          {official.salary != null && (
+            <span>
+              Salary: <strong>{usd(official.salary)}/yr</strong>
+              {official.salaryNote && <span style={{ color: 'var(--rbl-text-muted)', fontStyle: 'italic', marginLeft: 4 }}>({official.salaryNote})</span>}
+            </span>
+          )}
+        </div>
+      )}
 
-            return (
-              <article key={official.name} style={{ background: 'var(--rbl-surface)', border: '1px solid var(--rbl-border-subtle)', borderRadius: 16, padding: 18 }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap' }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-                    {official.photoUrl && (
-                      // eslint-disable-next-line @next/next/no-img-element
-                      <img src={official.photoUrl} alt={official.name} width={48} height={48} style={{ borderRadius: '50%', objectFit: 'cover', flexShrink: 0 }} onError={hideBrokenImage} />
-                    )}
-                    <div>
-                      <strong style={{ fontSize: 16, color: 'var(--rbl-text-body)' }}>{official.name}</strong>
-                      <div style={{ color: 'var(--rbl-text-muted)', fontSize: 13 }}>{official.office}</div>
-                    </div>
-                  </div>
-                  <span style={{ background: 'var(--rbl-surface-3)', color: 'var(--rbl-text-body)', border: '1px solid var(--rbl-border-subtle)', borderRadius: 999, padding: '3px 10px', fontSize: 13, fontWeight: 800, height: 'fit-content' }}>
-                    No longer serving
-                  </span>
+      {official.filerIDs.length === 0 ? (
+        <p style={{ margin: '12px 0 0', color: 'var(--rbl-text-body)', fontSize: 14.5, lineHeight: 1.55 }}>{official.note}</p>
+      ) : (
+        <>
+          {live && person && (
+            <div style={{ marginTop: 12, background: serving ? 'var(--rbl-info-bg)' : 'var(--rbl-surface-3)', border: `1px solid ${serving ? 'var(--rbl-info-border)' : 'var(--rbl-border-subtle)'}`, borderRadius: 10, padding: 12, fontSize: 13.5, color: serving ? 'var(--rbl-title)' : 'var(--rbl-text-body)', lineHeight: 1.5 }}>
+              {buildCandidateSummary(official, live, endYear)}
+            </div>
+          )}
+
+          <KeyFigures official={official} live={live} startYear={startYear} endYear={endYear} />
+
+          <CardMore fetched={fetched}>
+            <MoreFigures
+              official={official}
+              live={live}
+              extra={serving ? [
+                {
+                  label: days != null && days < 0 ? 'Election' : 'Days to next election',
+                  value: days == null ? '—' : days > 0 ? `${days} day${days === 1 ? '' : 's'}` : days === 0 ? 'Today' : `Held ${fmtDate(official.nextElection as string)}`,
+                },
+                {
+                  label: 'Avg. itemized contribution',
+                  value: currentCycleRaised != null && cycleItems ? `${usd(currentCycleRaised / cycleItems)} (${cycleItems} contribution${cycleItems === 1 ? '' : 's'})` : '—',
+                },
+                { label: 'Raised / resident', value: perResident != null ? `$${perResident.toFixed(2)}` : '—' },
+              ] : []}
+            />
+
+            {live && person && live.contributorTypeBreakdown.length > 0 && (
+              <div style={{ marginTop: 12, borderTop: '1px solid var(--rbl-border-subtle)', paddingTop: 10 }}>
+                <div style={{ fontSize: 13.5, fontWeight: 700, color: 'var(--rbl-title)', marginBottom: 6 }}>
+                  Who&rsquo;s giving
                 </div>
+                <div style={{ display: 'grid', gap: 4 }}>
+                  {live.contributorTypeBreakdown.map((bucket) => (
+                    <div key={bucket.type} style={{ display: 'flex', justifyContent: 'space-between', fontSize: 13, color: 'var(--rbl-text-strong)' }}>
+                      <span>
+                        {bucket.type} ({bucket.donorCount})
+                      </span>
+                      <strong style={{ color: 'var(--rbl-title)' }}>{usd(bucket.amount)}</strong>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
 
-                {live && (
-                  <div style={{ marginTop: 12, background: 'var(--rbl-surface-3)', border: '1px solid var(--rbl-border-subtle)', borderRadius: 10, padding: 12, fontSize: 13.5, color: 'var(--rbl-text-body)', lineHeight: 1.5 }}>
-                    {buildCandidateSummary(official, live, endYear)}
+            {live && person && live.historicalByYear.length > 0 && <YearBreakdownList years={live.historicalByYear} />}
+
+            {serving && (
+              <div style={{ marginTop: 12, borderTop: '1px solid var(--rbl-border-subtle)', paddingTop: 10 }}>
+                <div style={{ fontSize: 13.5, fontWeight: 700, color: 'var(--rbl-title)' }}>
+                  {endYear} filing activity
+                </div>
+                {latestYear ? (
+                  <div style={{ color: 'var(--rbl-success-strong)', fontSize: 13, marginTop: 4 }}>
+                    {usd(latestYear.filingAmount)} across {latestYear.rowCount} row(s), schedules {latestYear.schedules || 'none'}
+                    {latestYear.lastReported ? ` · latest ${dateOnly(latestYear.lastReported)}` : ''}
+                  </div>
+                ) : fetched ? (
+                  <div style={{ color: 'var(--rbl-warn)', fontSize: 13, marginTop: 4 }}>No {endYear} filings found yet for this committee.</div>
+                ) : (
+                  <div style={{ color: 'var(--rbl-text-muted)', fontSize: 13, marginTop: 4 }}>
+                    Tap &ldquo;Refresh from NY Open Data&rdquo; to check {endYear} activity.
                   </div>
                 )}
+              </div>
+            )}
 
-                <KeyFigures official={official} live={live} startYear={startYear} endYear={endYear} />
+            <CampaignFilingsList filings={filingsByOfficial?.[official.name] ?? null} endYear={endYear} hasFetched={!!filingsByOfficial} />
 
-                <CardMore fetched={!!snapshots}>
-                  <MoreFigures official={official} live={live} />
+            <PetroCelliWatch contributions={live?.petrocelliContributions ?? null} hasFetched={fetched} endYear={endYear} />
+            <ScottPointeWatch contributions={live?.scottPointeContributions ?? null} hasFetched={fetched} endYear={endYear} />
+            <SandyPondWatch contributions={live?.sandyPondContributions ?? null} hasFetched={fetched} endYear={endYear} />
+            {person && (
+              <CandidateFamilyWatch contributions={live?.candidateFamilyContributions ?? null} hasFetched={fetched} endYear={endYear} selfNames={CANDIDATE_SELF_NAMES[official.name] ?? []} />
+            )}
 
-                  {live && live.contributorTypeBreakdown.length > 0 && (
-                    <div style={{ marginTop: 12, borderTop: '1px solid var(--rbl-border-subtle)', paddingTop: 10 }}>
-                      <div style={{ fontSize: 13.5, fontWeight: 700, color: 'var(--rbl-text-body)', marginBottom: 6 }}>Who&rsquo;s giving</div>
-                      <div style={{ display: 'grid', gap: 4 }}>
-                        {live.contributorTypeBreakdown.map((bucket) => (
-                          <div key={bucket.type} style={{ display: 'flex', justifyContent: 'space-between', fontSize: 13, color: 'var(--rbl-text-strong)' }}>
-                            <span>{bucket.type} ({bucket.donorCount})</span>
-                            <strong style={{ color: 'var(--rbl-text-body)' }}>{usd(bucket.amount)}</strong>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-                  )}
-
-                  {live && live.historicalByYear.length > 0 && <YearBreakdownList years={live.historicalByYear} />}
-
-                  <CampaignFilingsList filings={filingsByOfficial?.[official.name] ?? null} endYear={endYear} hasFetched={!!filingsByOfficial} />
-
-                  <PetroCelliWatch contributions={live?.petrocelliContributions ?? null} hasFetched={!!snapshots} currentlyServing={false} endYear={endYear} />
-                  <ScottPointeWatch contributions={live?.scottPointeContributions ?? null} hasFetched={!!snapshots} currentlyServing={false} endYear={endYear} />
-                  <SandyPondWatch contributions={live?.sandyPondContributions ?? null} hasFetched={!!snapshots} currentlyServing={false} endYear={endYear} />
-                  <CandidateFamilyWatch contributions={live?.candidateFamilyContributions ?? null} hasFetched={!!snapshots} currentlyServing={false} endYear={endYear} selfNames={CANDIDATE_SELF_NAMES[official.name] ?? []} />
-
-                  <div style={{ color: 'var(--rbl-text-muted)', fontSize: 13, marginTop: 10 }}>{official.note}</div>
-                </CardMore>
-              </article>
-            )
-          })}
-        </div>
+            <div style={{ marginTop: 12, borderTop: '1px solid var(--rbl-border-subtle)', paddingTop: 10, color: 'var(--rbl-text-body)', fontSize: 13.5, lineHeight: 1.55 }}>
+              <div style={{ fontWeight: 700, color: 'var(--rbl-title)' }}>On the State&rsquo;s list</div>
+              <ul style={{ margin: '4px 0 8px', paddingLeft: 18 }}>
+                {official.filerIDs.map((f) => (
+                  <li key={f.filerID}>{f.committeeName}, filer {f.filerID}{f.filerID in filerOpen && `, ${filerOpen[f.filerID] ? 'open' : 'closed'}`}</li>
+                ))}
+              </ul>
+              {official.note}
+            </div>
+          </CardMore>
+        </>
       )}
-    </div>
+    </article>
   )
 }
-
 
 function CampaignFilingsList({ filings, endYear, hasFetched }: { filings: FilingEvent[] | null; endYear: number; hasFetched: boolean }) {
   if (!hasFetched) return null
@@ -611,8 +456,11 @@ function CampaignFilingsList({ filings, endYear, hasFetched }: { filings: Filing
 function YearBreakdownList({ years }: { years: YearBreakdown[] }) {
   return (
     <div style={{ marginTop: 12, borderTop: '1px solid var(--rbl-border-subtle)', paddingTop: 10 }}>
-      <div style={{ fontSize: 13.5, fontWeight: 700, color: 'var(--rbl-title)', marginBottom: 6 }}>
-        Direct contributions by year
+      <div style={{ fontSize: 13.5, fontWeight: 700, color: 'var(--rbl-title)', marginBottom: 2 }}>
+        Direct contributions by year of the report
+      </div>
+      <div style={{ fontSize: 13, color: 'var(--rbl-text-muted)', marginBottom: 6 }}>
+        A gift made late in one year is often in the next January&apos;s report, and counts in that report&apos;s year.
       </div>
       <div style={{ display: 'grid', gap: 4 }}>
         {years.map((year) => (
@@ -623,8 +471,9 @@ function YearBreakdownList({ years }: { years: YearBreakdown[] }) {
             </summary>
             <div style={{ marginTop: 6, paddingLeft: 4, display: 'grid', gap: 3 }}>
               <div style={{ fontSize: 13, color: 'var(--rbl-text-muted)' }}>
-                {year.donorCount} donor{year.donorCount === 1 ? '' : 's'}
-                {year.avgDonationPerDonor != null ? `, avg ${usd(year.avgDonationPerDonor)}` : ''}
+                {/* Itemized contributions, not people: one donor who gives twice is two. */}
+                {year.donorCount} contribution{year.donorCount === 1 ? '' : 's'}
+                {year.avgDonationPerDonor != null ? `, averaging ${usd(year.avgDonationPerDonor)}` : ''}
               </div>
               {year.typeBreakdown.map((bucket) => (
                 <div key={bucket.type} style={{ display: 'flex', justifyContent: 'space-between', fontSize: 13, color: 'var(--rbl-text-body)' }}>
@@ -647,8 +496,8 @@ function YearBreakdownList({ years }: { years: YearBreakdown[] }) {
 // Mirrors petrocelliDisclosureNote(for:) in CouncilScorecardView.swift.
 // ---------------------------------------------------------------------------
 
-const petrocelliScopeNote = (endYear: number, currentlyServing: boolean) =>
-  `Scope (2005–${currentlyServing ? endYear : endYear - 1}): this is a corporate/project-interest watch, not candidate immediate-family support. ` +
+const petrocelliScopeNote = (endYear: number) =>
+  `Scope (2005–${endYear}): this is a corporate/project-interest watch, not candidate immediate-family support. ` +
   'It matches any donor field containing "Petrocelli": covering J. Petrocelli Development Associates, ' +
   'J. Petrocelli Contracting, J. Petrocelli Construction, J. Petrocelli Development Inc, ' +
   'J. Petrocelli Cellars LLC, J. Petrocelli Wine Cellars LLC, J. Petrocelli Riverhead Town Square LLC, ' +
@@ -782,12 +631,10 @@ function EthicsAnalysisPanel({
 function PetroCelliWatch({
   contributions,
   hasFetched,
-  currentlyServing,
   endYear,
 }: {
   contributions: WatchContribution[] | null
   hasFetched: boolean
-  currentlyServing: boolean
   endYear: number
 }) {
   if (!hasFetched) return null
@@ -835,7 +682,7 @@ function PetroCelliWatch({
       {clear && (
         <div style={{ fontSize: 13, color: 'var(--rbl-success-strong)' }}>
           No Petrocelli-named individual, related business, Hp East End Riverhead LLC, or known venue/entity donor
-          rows were found in NY Open Data for this committee across the 2005–{currentlyServing ? endYear : endYear - 1} filing window.
+          rows were found in NY Open Data for this committee across the 2005–{endYear} filing window.
         </div>
       )}
 
@@ -878,7 +725,7 @@ function PetroCelliWatch({
               lineHeight: 1.5,
             }}
           >
-            {petrocelliScopeNote(endYear, currentlyServing)}
+            {petrocelliScopeNote(endYear)}
           </div>
 
           <EthicsAnalysisPanel contributions={contributions!} accentColor="#92400e" watchLabel="Petrocelli" relatedEntities />
@@ -896,8 +743,8 @@ function PetroCelliWatch({
 // Scott's Pointe / Island Water Park Project-Interest Watch
 // ---------------------------------------------------------------------------
 
-const scottPointeScopeNote = (endYear: number, currentlyServing: boolean) =>
-  `Scope (2005–${currentlyServing ? endYear : endYear - 1}): project-interest watch for the Scott's Pointe / Island Water Park development proposal. ` +
+const scottPointeScopeNote = (endYear: number) =>
+  `Scope (2005–${endYear}): project-interest watch for the Scott's Pointe / Island Water Park development proposal. ` +
   "Matches entity terms (Scott's Pointe, Scotts Pointe, Island Water Park Corp, Island Water Sports, Lake View Grill) " +
   'and named individuals (Eric Scott, Claudia Scott, Cody Scott, Jake Scott, Ken Myers, Grant Anderson) from public filings. ' +
   'These matches are transparency context, not proof of coordination or quid pro quo.'
@@ -905,12 +752,10 @@ const scottPointeScopeNote = (endYear: number, currentlyServing: boolean) =>
 function ScottPointeWatch({
   contributions,
   hasFetched,
-  currentlyServing,
   endYear,
 }: {
   contributions: WatchContribution[] | null
   hasFetched: boolean
-  currentlyServing: boolean
   endYear: number
 }) {
   if (!hasFetched) return null
@@ -956,7 +801,7 @@ function ScottPointeWatch({
       {clear && (
         <div style={{ fontSize: 13, color: 'var(--rbl-success-strong)' }}>
           No Scott&rsquo;s Pointe entities, Island Water Park Corp, or known individual donors (Eric, Claudia, Cody, Jake Scott; Ken Myers; Grant Anderson)
-          were found in NY Open Data for this committee across the 2005–{currentlyServing ? endYear : endYear - 1} filing window.
+          were found in NY Open Data for this committee across the 2005–{endYear} filing window.
         </div>
       )}
 
@@ -982,7 +827,7 @@ function ScottPointeWatch({
             ))}
           </div>
 
-          <div style={{ fontSize: 13, color: 'var(--rbl-text-muted)', marginBottom: 6, lineHeight: 1.5 }}>{scottPointeScopeNote(endYear, currentlyServing)}</div>
+          <div style={{ fontSize: 13, color: 'var(--rbl-text-muted)', marginBottom: 6, lineHeight: 1.5 }}>{scottPointeScopeNote(endYear)}</div>
 
           <EthicsAnalysisPanel contributions={contributions!} accentColor="#5b21b6" watchLabel="Scott's Pointe / Island Water Park" relatedEntities />
           <div style={{ fontSize: 13, color: 'var(--rbl-text-muted)', marginTop: 6, lineHeight: 1.4, fontStyle: 'italic' }}>
@@ -999,8 +844,8 @@ function ScottPointeWatch({
 // Sandy Pond Links Project-Interest Watch
 // ---------------------------------------------------------------------------
 
-const sandyPondScopeNote = (endYear: number, currentlyServing: boolean) =>
-  `Scope (2005–${currentlyServing ? endYear : endYear - 1}): project-interest watch for Sandy Pond Links, LLC, the golf course at 1495 and 1521 Roanoke Avenue. ` +
+const sandyPondScopeNote = (endYear: number) =>
+  `Scope (2005–${endYear}): project-interest watch for Sandy Pond Links, LLC, the golf course at 1495 and 1521 Roanoke Avenue. ` +
   'The Town Board granted it a special permit (Resolutions 2025-189 and 2025-392) and a Chapter 229 permit (2025-893), and put Water District money into its hydrant and water service (2025-898, 2026-155). ' +
   'Matches the LLC’s name and any contributor address at either Roanoke Avenue number. ' +
   'These matches are transparency context, not proof of coordination or quid pro quo.'
@@ -1008,12 +853,10 @@ const sandyPondScopeNote = (endYear: number, currentlyServing: boolean) =>
 function SandyPondWatch({
   contributions,
   hasFetched,
-  currentlyServing,
   endYear,
 }: {
   contributions: WatchContribution[] | null
   hasFetched: boolean
-  currentlyServing: boolean
   endYear: number
 }) {
   if (!hasFetched) return null
@@ -1051,7 +894,7 @@ function SandyPondWatch({
       {clear && (
         <div style={{ fontSize: 13, color: 'var(--rbl-success-strong)' }}>
           No contribution from Sandy Pond Links, LLC, or from a contributor at 1495 or 1521 Roanoke Avenue, was found in NY Open Data
-          for this committee across the 2005–{currentlyServing ? endYear : endYear - 1} filing window.
+          for this committee across the 2005–{endYear} filing window.
         </div>
       )}
 
@@ -1080,7 +923,7 @@ function SandyPondWatch({
       )}
 
       {contributions !== null && (
-        <div style={{ fontSize: 13, color: 'var(--rbl-text-muted)', marginTop: 6, lineHeight: 1.5 }}>{sandyPondScopeNote(endYear, currentlyServing)}</div>
+        <div style={{ fontSize: 13, color: 'var(--rbl-text-muted)', marginTop: 6, lineHeight: 1.5 }}>{sandyPondScopeNote(endYear)}</div>
       )}
     </div>
   )
@@ -1090,8 +933,8 @@ function SandyPondWatch({
 // Candidate & Family Financing Watch
 // ---------------------------------------------------------------------------
 
-const candidateFamilyScopeNote = (endYear: number, currentlyServing: boolean) =>
-  `Scope (2005–${currentlyServing ? endYear : endYear - 1}): candidate self-funding, family members the filing names as such, cross-campaign committee donations, and business-entity contributors (LLC, partnership, sole proprietorship, association). ` +
+const candidateFamilyScopeNote = (endYear: number) =>
+  `Scope (2005–${endYear}): candidate self-funding, family members the filing names as such, cross-campaign committee donations, and business-entity contributors (LLC, partnership, sole proprietorship, association). ` +
   'Matches the contributor type the filing gives ("Candidate/Candidate Spouse", "Candidate Family Member", committee-type donors, and business-entity types), ' +
   "and the candidate's own name. Someone is counted as family only when the filing says so; a shared surname is not enough. " +
   'All contributions shown are legal under NY Election Law but relevant to understanding who finances a committee. ' +
@@ -1199,13 +1042,11 @@ function isBusinessContrib(c: WatchContribution): boolean {
 function CandidateFamilyWatch({
   contributions,
   hasFetched,
-  currentlyServing,
   endYear,
   selfNames = [],
 }: {
   contributions: WatchContribution[] | null
   hasFetched: boolean
-  currentlyServing: boolean
   endYear: number
   selfNames?: string[]
 }) {
@@ -1257,7 +1098,7 @@ function CandidateFamilyWatch({
 
       {clear && (
         <div style={{ fontSize: 13, color: 'var(--rbl-success-strong)' }}>
-          No candidate self-funding, known immediate-family donor rows, or PAC/committee contributors were found in NY Open Data for this committee across the 2005–{currentlyServing ? endYear : endYear - 1} filing window.
+          No candidate self-funding, known immediate-family donor rows, or PAC/committee contributors were found in NY Open Data for this committee across the 2005–{endYear} filing window.
         </div>
       )}
 
@@ -1472,7 +1313,7 @@ function CandidateFamilyWatch({
             </div>
           )}
 
-          <div style={{ fontSize: 13, color: 'var(--rbl-text-muted)', marginTop: 8, marginBottom: 4, lineHeight: 1.5 }}>{candidateFamilyScopeNote(endYear, currentlyServing)}</div>
+          <div style={{ fontSize: 13, color: 'var(--rbl-text-muted)', marginTop: 8, marginBottom: 4, lineHeight: 1.5 }}>{candidateFamilyScopeNote(endYear)}</div>
 
           <div style={{ fontSize: 13, color: 'var(--rbl-text-body)', fontStyle: 'italic', lineHeight: 1.5 }}>
             Candidate self-loans, family gifts, and PAC contributions are lawful under NY Election Law. This watch surfaces them for
@@ -1515,7 +1356,7 @@ function CardMore({ fetched, children }: { fetched: boolean; children: React.Rea
   )
 }
 
-/** One committee's figures: live after Refresh, otherwise the stored ones (etl/build_campaign_totals.py). */
+/** One card's figures: live after Refresh, otherwise the stored ones (etl/build_campaign_totals.py). */
 function figuresOf(official: CampaignOfficial, live: CampaignSnapshot | undefined) {
   return live
     ? {
@@ -1562,7 +1403,7 @@ function MoreFigures({ official, live, extra = [] }: { official: CampaignOfficia
       </div>
       {f.internal ? (
         <div style={{ color: 'var(--rbl-text-muted)', fontSize: 13, marginTop: 6, lineHeight: 1.5 }}>
-          {usd(f.internal)} moved between this official&apos;s own committees is counted once, where it was first raised, not again as a transfer.
+          Not counted as raised: {usd(f.internal)} that moved in from this {official.group === 'party' ? 'committee' : 'official'}&rsquo;s own other or earlier committee.
         </div>
       ) : null}
     </>

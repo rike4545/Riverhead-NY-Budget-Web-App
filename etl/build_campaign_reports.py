@@ -80,8 +80,8 @@ def filer_ids(officials: dict) -> list[str]:
 def query_url(ids: list[str]) -> str:
     quoted = lambda values: ",".join(f"'{v}'" for v in values)
     params = {
-        "$select": "filer_id,filing_desc,r_amend,filing_sched_abbrev,sum(org_amt) as amount,count(*) as row_count,"
-                   "min(sched_date) as first_date,max(sched_date) as last_date",
+        "$select": "filer_id,filing_desc,r_amend,filing_sched_abbrev,sum(org_amt) as amount,sum(owed_amt) as still_owed,"
+                   "count(*) as row_count,min(sched_date) as first_date,max(sched_date) as last_date",
         "$where": f"filer_id in({quoted(ids)}) and election_year='{ELECTION_YEAR}' and filing_desc in({quoted(REPORTS)})",
         "$group": "filer_id,filing_desc,r_amend,filing_sched_abbrev",
         "$order": "filer_id,filing_desc,filing_sched_abbrev",
@@ -93,7 +93,8 @@ def query_url(ids: list[str]) -> str:
 def normalize(raw: list[dict]) -> list[dict]:
     """One row per committee, report and schedule, in a stable order.
 
-    Amounts are rounded to cents. A report the State shows as amended keeps
+    Amounts are rounded to cents; Schedule N's is what is still owed, not what
+    each loan or bill first came to. A report the State shows as amended keeps
     that flag; the bulk data carries one version of each report.
     """
     rows = []
@@ -105,7 +106,7 @@ def normalize(raw: list[dict]) -> list[dict]:
             "report": r["filing_desc"],
             "amended": (r.get("r_amend") or "").upper() == "Y",
             "schedule": r["filing_sched_abbrev"],
-            "amount": round(float(r.get("amount") or 0), 2),
+            "amount": round(float(r.get("still_owed" if r["filing_sched_abbrev"] == "N" else "amount") or 0), 2),
             "rows": int(r.get("row_count") or 0),
             "firstDate": (r.get("first_date") or "")[:10] or None,
             "lastDate": (r.get("last_date") or "")[:10] or None,
@@ -128,7 +129,8 @@ def main() -> int:
         return 0
     rows = normalize(raw)
     published = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else None
-    if published and published.get("rows") == rows:
+    # A committee added to the page may have filed nothing here, but the file still has to say it was asked about.
+    if published and published.get("rows") == rows and published.get("filerIDs") == ids:
         print(f"  {OUT.relative_to(ROOT)}: no change in the State's data")
         return 0
     out = {

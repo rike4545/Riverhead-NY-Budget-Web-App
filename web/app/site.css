@@ -164,6 +164,9 @@ main code{overflow-wrap:anywhere}
 @media(max-width:560px){.rbl-narrow-hide{display:none}}
 /* A stacked row led by a row heading: the heading takes its own line, level with the labels under it. */
 @media(max-width:560px){.rbl-stack th[scope=row]{display:block;padding:4px 0!important;border-bottom:0!important;text-align:left!important}}
+/* The committee table (components/CampaignSummaryTable.tsx) is long: on a phone each row is a name and six small figures, three to a line, instead of six lines. */
+@media(max-width:560px){.rbl-cf tr.rbl-cf-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 10px;padding:10px 0}.rbl-cf tr.rbl-cf-row th[scope=row],.rbl-cf tr.rbl-cf-row td[colspan]{grid-column:1/-1;padding:0!important}.rbl-cf tr.rbl-cf-row td{display:block;border:0;text-align:left!important;white-space:normal!important}.rbl-cf .rbl-cf-nothing{display:none!important}.rbl-cf tr.rbl-cf-row td::before{display:block;font-size:12.5px;line-height:1.3}.rbl-cf th[scope=colgroup]{display:block;padding:14px 0 2px!important}}
+.rbl-chevron{transition:transform .15s}.rbl-chevron[data-open]{transform:rotate(90deg)}@media (prefers-reduced-motion:reduce){.rbl-chevron{transition:none}}
 /* The 2027 budget's three-stage table (components/PreliminaryUpdate.tsx): wide on a desktop, one card per figure on a phone, its row heading on top. */
 .stage-table{min-width:700px}@media(max-width:560px){.stage-table{min-width:0}.stage-table th[scope=row]{display:block;padding:4px 0!important;font-weight:800!important}}
 /* A stacked cell that holds prose (a quotation, a resolution's clauses) takes the full width on a phone, its label above it, rather than a narrow right-aligned column. */
@@ -648,6 +651,8 @@ summary{min-height:24px}input[type=range]{min-height:24px}
 .rbl-page-content :where(table){border-collapse:separate;border-spacing:0}
 .rbl-page-content :where(thead th){background:var(--rbl-surface-2)}
 .rbl-page-content :where(tbody tr+tr td){border-top:1px solid var(--rbl-border-subtle)}
+/* A row's heading gets the same line as the cells beside it. On a phone the stacked layouts draw their own. */
+@media(min-width:561px){.rbl-page-content :where(tbody tr+tr th[scope=row]){border-top:1px solid var(--rbl-border-subtle)}}
 .rbl-page-content :where(button,input,select,textarea){max-width:100%}
 .rbl-page-content :where(img,svg,canvas){max-width:100%}
 @media(max-width:640px){

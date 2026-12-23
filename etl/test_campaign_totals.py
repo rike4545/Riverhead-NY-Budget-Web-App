@@ -11,9 +11,12 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import build_campaign_totals as ct  # noqa: E402
 
 
-def row(year, report, schedule, amount, n=1, last="2026-01-01"):
-    return {"election_year": str(year), "filing_desc": report, "filing_sched_abbrev": schedule,
-            "amount": str(amount), "row_count": str(n), "last_date": f"{last}T00:00:00.000"}
+def row(year, report, schedule, amount, n=1, last="2026-01-01", still_owed=None):
+    r = {"election_year": str(year), "filing_desc": report, "filing_sched_abbrev": schedule,
+         "amount": str(amount), "row_count": str(n), "last_date": f"{last}T00:00:00.000"}
+    if schedule == "N":
+        r["still_owed"] = str(amount if still_owed is None else still_owed)
+    return r
 
 
 class TotalsTest(unittest.TestCase):
@@ -48,6 +51,11 @@ class TotalsTest(unittest.TestCase):
         rows = [r for r in self.ROWS if not (r["filing_desc"] == "11-Day Pre-General" and r["filing_sched_abbrev"] == "N")]
         self.assertEqual(ct.totals(rows, 2026)["owed"], 0)
 
+    def test_owed_is_what_is_still_owed_not_what_was_first_borrowed(self):
+        # Friends of Laura Jens-Smith, 2021: two $5,000 lines, one of them forgiven.
+        rows = [row(2021, "Off Cycle", "N", 10000, 2, still_owed=5000)]
+        self.assertEqual(ct.totals(rows, 2026)["owed"], 5000)
+
     def test_loans_received_and_this_cycle(self):
         t = ct.totals(self.ROWS, 2026)
         self.assertEqual(t["loansReceived"], 600)
@@ -72,6 +80,10 @@ class InternalTransfersTest(unittest.TestCase):
             {"flng_ent_first_name": "Tim", "flng_ent_last_name": "Hubbard", "amount": "50"},
         ]
         self.assertEqual(ct.internal_transfers(rows, ["Tim Hubbard for Supervisor", "Friends of Tim Hubbard"]), 7686.52)
+
+    def test_money_from_an_earlier_committee_of_the_same_name_is_not_new(self):
+        rows = [{"flng_ent_name": "Friends Of Laverne Tennenberg", "amount": "5986.11"}]
+        self.assertEqual(ct.internal_transfers(rows, ["Friends of Laverne Tennenberg"]), 5986.11)
 
     def test_internal_transfers_are_not_counted_as_raised(self):
         rows = [row(2025, "July Periodic", "A", 1000), row(2025, "July Periodic", "G", 900),

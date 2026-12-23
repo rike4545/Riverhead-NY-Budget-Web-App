@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, type ReactNode } from 'react'
+import { ChevronRight } from 'lucide-react'
 import { fetchEmployeeDonorMatches, type EmployeeDonorMatch } from '../lib/employee-donors'
 import type { CampaignOfficial } from '../lib/campaign-finance'
 import LoadError from './LoadError'
@@ -38,9 +39,12 @@ export default function EmployeeDonorWatch({ officials, startYear, endYear }: { 
     else byOfficial.set(m.officialName, [m])
   }
 
-  const current = officials.filter((o) => o.currentlyServing && !o.isPartyCommittee)
-  const partyCommittees = officials.filter((o) => o.isPartyCommittee)
-  const former = officials.filter((o) => !o.currentlyServing)
+  const current = officials.filter((o) => o.group === 'board')
+  const folded = [
+    { label: 'Other elected offices', suffix: 'Clerk, Receiver, Highways, Assessors, Justices', people: officials.filter((o) => o.group === 'office' && o.filerIDs.length > 0) },
+    { label: 'Party committees', suffix: 'Republican and Democratic', people: officials.filter((o) => o.group === 'party') },
+    { label: 'Former officials', suffix: 'left the Board since 2019', people: officials.filter((o) => o.group === 'former') },
+  ].filter((g) => g.people.length > 0)
 
   return (
     <section style={card}>
@@ -88,21 +92,13 @@ export default function EmployeeDonorWatch({ officials, startYear, endYear }: { 
               <OfficialSection key={official.name} official={official} matches={byOfficial.get(official.name) ?? []} />
             ))}
 
-            {partyCommittees.length > 0 && (
-              <CollapsedGroup label={`Party committees (${partyCommittees.length})`} suffix="Republican & Democratic">
-                {partyCommittees.map((official) => (
+            {folded.map((g) => (
+              <CollapsedGroup key={g.label} label={`${g.label} (${g.people.length})`} suffix={g.suffix}>
+                {g.people.map((official) => (
                   <OfficialSection key={official.name} official={official} matches={byOfficial.get(official.name) ?? []} />
                 ))}
               </CollapsedGroup>
-            )}
-
-            {former.length > 0 && (
-              <CollapsedGroup label={`Former officials (${former.length})`} suffix="historical records">
-                {former.map((official) => (
-                  <OfficialSection key={official.name} official={official} matches={byOfficial.get(official.name) ?? []} />
-                ))}
-              </CollapsedGroup>
-            )}
+            ))}
           </div>
         </>
       )}
@@ -211,16 +207,17 @@ function CollapsedGroup({ label, suffix, children }: { label: string; suffix: st
   return (
     <div>
       <button
+        type="button"
+        aria-expanded={open}
         onClick={() => setOpen((v) => !v)}
         style={{
-          width: '100%', cursor: 'pointer', fontWeight: 800, fontSize: 13, color: 'var(--rbl-accent)',
+          width: '100%', cursor: 'pointer', fontSize: 13, color: 'var(--rbl-accent)',
           padding: '8px 12px', background: 'var(--rbl-surface-3)', border: '1px solid var(--rbl-border-subtle)', borderRadius: 8,
           display: 'flex', alignItems: 'center', gap: 6, textAlign: 'left',
         }}
       >
-        <span style={{ fontSize: 13, transition: 'transform 0.15s', transform: open ? 'rotate(90deg)' : 'rotate(0deg)', display: 'inline-block' }}>▶</span>
-        {label}
-        <span style={{ fontWeight: 400, fontSize: 13, color: 'var(--rbl-text-muted)', marginLeft: 2 }}>— {suffix}</span>
+        <ChevronRight size={15} strokeWidth={2.25} aria-hidden="true" className="rbl-chevron" data-open={open || undefined} style={{ flexShrink: 0 }} />
+        <span><span style={{ fontWeight: 700 }}>{label}</span> <span style={{ color: 'var(--rbl-text-muted)' }}>{suffix}</span></span>
       </button>
       {open && <div style={{ display: 'grid', gap: 6, marginTop: 8 }}>{children}</div>}
     </div>

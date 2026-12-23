@@ -78,19 +78,16 @@ class Terms(unittest.TestCase):
         used |= {OFFICE["evenYear"]["source"], OFFICE["inOffice"]["source"]}
         self.assertEqual(used, set(OFFICE["sources"]))
 
-    def test_it_agrees_with_the_campaign_finance_page(self):
+    def test_the_campaign_finance_page_types_no_terms_and_misses_no_one(self):
+        # The page once typed them and said Yvette Aguiar was Supervisor from 2012, not 2020.
         finance = json.loads((DATA / "campaign-finance.json").read_text(encoding="utf-8"))
-        checked = 0
+        people = [o for o in finance["officials"] if not o.get("isPartyCommittee")]
         for o in finance["officials"]:
-            if not o.get("termStarts"):
-                continue
-            last = o["name"].split()[-1]
-            mine = {(t["starts"], t["ends"]) for t in TERMS if t["last"] == last}
-            self.assertIn((o["termStarts"], o["termEnds"]), mine, last)
-            if o.get("nextTermStarts"):
-                self.assertIn((o["nextTermStarts"], o["nextTermEnds"]), mine, last)
-            checked += 1
-        self.assertGreaterEqual(checked, 5)
+            self.assertFalse({k for k in o if k.lower().startswith(("term", "nextterm", "nextelection", "currentlyserving"))}, o["name"])
+        known = {t["last"] for t in TERMS}
+        self.assertLessEqual({o["last"] for o in people}, known)
+        for on in ("2026-12-23", "2027-06-30"):
+            self.assertLessEqual({t["last"] for t in TERMS if t["starts"] <= on <= t["ends"]}, {o["last"] for o in people}, on)
 
     def test_it_agrees_with_the_history_page(self):
         history = json.loads((DATA / "town-history.json").read_text(encoding="utf-8"))
