@@ -1,0 +1,76 @@
+Records behind the /cannabis/ page, read December 23, 2026. Each part names where it came from. Short quotations only; "..." marks words left out.
+The Board's votes are in web/public/data/meetings and etl/data/past-minutes, and the Town's cannabis tax is in its State report and budgets; scripts/verify-cannabis.mjs reads those directly.
+
+NEW YORK CANNABIS LAW, SECTION 131 (local opt-out; municipal control and preemption)
+https://www.nysenate.gov/legislation/laws/CAN/131
+  A town could bar retail licenses by a local law adopted "on or before the later of December thirty-first, two thousand twenty-one" ... "No local law may be adopted after the later of" those dates.
+  Towns "may pass local laws and regulations governing the time, place and manner of the operation" of licensed shops, unless the rule makes operation "unreasonably impracticable as determined by the board."
+  Otherwise towns "are hereby preempted from adopting any law, rule, ordinance"
+
+NEW YORK CANNABIS LAW, SECTION 72 (retail dispensary license)
+https://www.nysenate.gov/legislation/laws/CAN/72
+  "located on the same street and within five hundred feet of a building containing a school."
+  "located on the same street and within two hundred feet of a building exclusively occupied as a house of worship."
+
+NEW YORK TAX LAW, SECTIONS 493 AND 496-B
+https://www.nysenate.gov/legislation/laws/TAX/493
+  "a tax of nine percent of the amount charged" on the retail sale; and "at the rate of four percent of the amount charged by such person for such adult-use cannabis product."
+https://www.nysenate.gov/legislation/laws/TAX/496-B
+  "Such counties shall be entitled to retain twenty-five percent of the monies so distributed."
+  "shall distribute the remaining seventy-five percent of such monies to the towns, villages, and cities"
+
+RIVERHEADLOCAL, JULY 7, 2021
+https://riverheadlocal.com/2021/07/07/riverheads-proposed-ban-on-retail-marijuana-sales-fails/
+  Council Member Tim Hubbard: "If we don't allow it, the black market is going to thrive in the Town of Riverhead."
+  Council Member Frank Beyrodt: "We can control this business in our town"
+
+RIVERHEADLOCAL, NOVEMBER 3, 2022
+https://riverheadlocal.com/2022/11/03/retail-marijuana-zoning-rules-adopted-in-riverhead-over-town-supervisors-opposition/
+  "The board voted 4-1 to adopt the code, with Supervisor Yvette Aguiar casting the lone dissenting vote, arguing that it will be invalidated by the state"
+  "Riverhead is one of four towns on Long Island that did not opt out of retail sales of marijuana last year."
+  "a minimum distance of 1,000 feet from schools, day care facilities, residential uses and libraries" ... "they cannot be located within 2,500 feet of another marijuana business."
+
+RIVERHEADLOCAL, AUGUST 5 AND 20, 2025
+https://riverheadlocal.com/2025/08/05/riverhead-considers-one-year-moratorium-on-cannabis-dispensaries-following-court-ruling/
+https://riverheadlocal.com/2025/08/20/supporters-opponents-clash-over-riverheads-proposed-cannabis-moratorium/
+  A resident: "They bring increased traffic, late night activity, the risk of crime and, most dangerously, they normalize marijuana use, especially when it comes to our youth."
+  "the town has already agreed in a separate court case not to adopt it — or any changes to its cannabis laws — until that case is resolved."
+
+RIVERHEADLOCAL, OCTOBER 14, 2025
+https://riverheadlocal.com/2025/10/14/riverheads-key-cannabis-code-restrictions-are-pre-empted-by-state-law-a-suffolk-judge-and-state-regulators-agree/
+  The State's opinion called key parts of the code and the proposed moratorium "unreasonably impracticable" and preempted by state law.
+  Towns may set rules on "hours of operation, visual or architectural integrity if a cannabis business' location is in a historic district, parking, traffic control, odor, noise and distance requirements"
+
+RIVERHEAD NEWS-REVIEW, NOVEMBER 2025
+https://riverheadnewsreview.timesreview.com/2025/11/129654/cannabis-cash-to-help-pave-wading-river-park-lot/
+  "Riverhead collects 75% of the 4% local cannabis sales tax, with the remaining 25% going to Suffolk County. Combined with a 9% state excise tax, cannabis purchases are taxed at 13% total"
+
+RIVERHEADLOCAL, APRIL 20, 2026
+https://riverheadlocal.com/2026/04/20/officials-treatment-providers-warn-of-dangers-of-cannabis-use/
+  "CDC guidance says about 3 in 10 people who use cannabis develop cannabis use disorder, with higher risk among those who start young and those who use more frequently."
+  "The CDC says cannabis can impair coordination, judgment, memory and reaction time"
+  "there is still no marijuana equivalent of a Breathalyzer"
+  "sheriff's deputies made nearly 30 arrests for drugged driving last year"
+
+RIVERHEADLOCAL, AUGUST 3, 17 AND SEPTEMBER 9, 2026
+https://riverheadlocal.com/2026/08/03/2026-08-03-riverhead-cannabis-setback-zoning-appeals-court/
+https://riverheadlocal.com/2026/08/17/riverhead-faces-new-lawsuit-over-cannabis-zoning-setback/
+  "The court held that the local rule is preempted by state law because New York's Cannabis Law already sets the applicable school-distance standard"
+  "the Appellate Division upheld the town's residential setback rules"
+  "The status of Riverhead's 2,500-foot separation rule between cannabis dispensaries, another contested issue, remains unresolved by the appellate court."
+  "State regulations generally require 1,000 feet between retail dispensaries in municipalities the size of Riverhead."
+  1086 Old Country Road "formerly occupied by Aboff's Paints"; the two sites "are about 1,845 feet apart"
+
+RIVERHEAD NEWS-REVIEW, AUGUST 2026
+https://riverheadnewsreview.timesreview.com/2026/08/136373/riverhead-loses-bid-to-block-cannabis-dispensary-near-high-school-appeals-court-blocks-another/
+  "Strain Stars on Old Country Road and Beleaf in Calverton have operated since late 2024. Planet Nugg is preparing to open a 4,000-square-foot dispensary at 720 Main Road in Aquebogue after the Planning Board approved its site plan last August."
+  1086 Old Country Road is "about 733 feet from Riverhead High School"; Tink "sought to open in a former bank building"
+https://riverheadnewsreview.timesreview.com/2026/08/136872/canna-planet-acquires-beleaf-cannabis-dispensary-in-calverton/
+  Beleaf's manager said it has operated "quietly and without issue"; Canna Planet takes over "this fall."
+
+RIVERHEADLOCAL, DECEMBER 16, 2026
+https://riverheadlocal.com/2026/12/16/riverhead-authorizes-appeal-in-cannabis-zoning-case/
+  "State Supreme Court Justice Richard M. Platkin dismissed the lawsuit Nov. 25" ... "the towns lacked legal capacity to bring the challenges"
+  "Riverhead, Southampton and Brookhaven sued the state in February"
+  "Riverhead relied on its ability to regulate cannabis businesses locally when it chose not to prohibit them."
+  "up to $475 an hour"
