@@ -1,4 +1,5 @@
 name,title_2025,title_2026,group,annual_2025,annual_2026,raise,raise_pct,promoted
+"Frost, Edward",Chief,Chief,Police,224030.0,237471.8,13441.8,6.0,False
 "Willsey, Danielle",Captain,Captain,Police,203190.0,215381.4,12191.4,6.0,False
 "Clements, Brian",Lieutenant,Lieutenant,Police,187652.65,201531.81,13879.16,7.4,False
 "Devereaux, Jonathan",Lieutenant,Lieutenant,Police,187652.65,201531.81,13879.16,7.4,False
@@ -23,13 +24,13 @@ name,title_2025,title_2026,group,annual_2025,annual_2026,raise,raise_pct,promote
 "Prudenti, Annemarie",Deputy Town Attorney,Deputy Town Attorney,General Fund,158094.6,171435.81,13341.21,8.4,False
 "DiPaola, Jeanette",Chief Accountant,Chief Accountant,General Fund,165600.0,171023.4,5423.4,3.3,False
 "Hogan, Daniel",Detective Grade III,Detective Grade II,Police,157376.43,170754.31,13377.88,8.5,True
-"Dist, Wastewater",,Super,New in 2026,,167305.5,,,
 "Carrieri, Michael",Detective Grade III,Detective Grade III,Police,157376.43,163860.84,6484.41,4.1,False
 "Evans, Sean",Detective Grade III,Detective Grade III,Police,157376.43,163860.84,6484.41,4.1,False
 "Perez, Byron",Detective Grade III,Detective Grade III,Police,157376.43,163860.84,6484.41,4.1,False
 "Testa, Kenneth",Town Engineer,Town Engineer,General Fund,156978.0,162119.03,5141.03,3.3,False
 "Kreymborg, Henry",Network and Systems Administrator,Network and Systems Coordinator,General Fund,131188.43,160076.25,28887.82,22.0,True
 "Flynn, John",Asst Water Dist Superintendent Type I B,Asst Water Dist Superintendent Type I B,Water District,151671.75,156639.0,4967.25,3.3,False
+"Thomas, Dawn",Community Dev Admin,Community Dev Admin,General Fund,149086.3,153968.87,4882.57,3.3,False
 "Adla, Taleb",,Police Officer,New in 2026,,152900.66,,,
 "Anderson, Peter",Police Officer,Police Officer,Police,130911.08,152900.66,21989.58,16.8,False
 "Bianco, William",Police Officer,Police Officer,Police,146683.57,152900.66,6217.09,4.2,False
@@ -96,7 +97,6 @@ name,title_2025,title_2026,group,annual_2025,annual_2026,raise,raise_pct,promote
 "Stevens, William",Police Officer,Police Officer,Police,99366.11,120567.07,21200.96,21.3,False
 "Bergman, Gregory",Senior Planner,Senior Planner,General Fund,107223.19,115299.34,8076.15,7.5,False
 "Smith, Andrew",Chief Fire Marshal,Chief Fire Marshal,General Fund,107223.19,112344.89,5121.7,4.8,False
-"Wastewater, Assistant",,Dist. Super,New in 2026,,111020.63,,,
 "Tennenberg, Laverne","Assessor, Chairperson","Assessor, Chairperson",Elected Officials,107154.0,110663.0,3509.0,3.3,False
 "Halpin, Jerry",,Town Supervisor,New in 2026,,110000.0,,,
 "Montella, Michael",Senior Accountant,Principal Accountant,General Fund,91292.24,108438.75,17146.51,18.8,True
@@ -121,6 +121,7 @@ name,title_2025,title_2026,group,annual_2025,annual_2026,raise,raise_pct,promote
 "Hulse, Lori",Town Justice,Town Justice,Elected Officials,93800.0,96872.0,3072.0,3.3,False
 "Walter, Sean",Town Justice,Town Justice,Elected Officials,93800.0,96872.0,3072.0,3.3,False
 "Buckner, Nicole",Town Investigator,Town Investigator,General Fund,91542.81,96262.97,4720.16,5.2,False
+"Wooten, James",Town Clerk,Town Clerk,Elected Officials,93038.0,96085.0,3047.0,3.3,False
 "Brown, Dana",Assessor,Assessor,Elected Officials,93038.0,96085.0,3047.0,3.3,False
 "Lipinsky, Meredith",Assessor,Assessor,Elected Officials,93038.0,96085.0,3047.0,3.3,False
 "Zaneski, Laurie",Receiver of Taxes,Receiver of Taxes,Elected Officials,93038.0,96085.0,3047.0,3.3,False
@@ -128,6 +129,7 @@ name,title_2025,title_2026,group,annual_2025,annual_2026,raise,raise_pct,promote
 "Eastwood, Colleen",Recreation Supervisor,Recreation Supervisor,General Fund,88386.35,93572.32,5185.97,5.9,False
 "Occhiogrosso, Karen",Paralegal,Paralegal,General Fund,88821.18,93312.4,4491.22,5.1,False
 "McKay, Steven",Grounds Maintenance Supervisor,Grounds Maintenance Supervisor,General Fund,88531.79,92645.21,4113.42,4.6,False
+"DeFilippis, Theresa",Network and Systems Specialist II,Network and Systems Specialist II,General Fund,88177.26,92566.32,4389.06,5.0,False
 "Keller, Daniel",Sr. Water Treatment Plant Operator Type I B,Sr. Water Treatment Plant Operator Type I B,Water District,88234.7,92355.7,4121.0,4.7,False
 "Dick, Andrew",Heavy Equipment Operator,Deputy Highway Superintendent,Highway,69804.44,92147.0,22342.56,32.0,True
 "Blackmore, Melissa",,Accountant,New in 2026,,92097.61,,,
@@ -135,8 +137,6 @@ name,title_2025,title_2026,group,annual_2025,annual_2026,raise,raise_pct,promote
 "Thompson, Daniel",Housing Inspector,Housing Inspector,General Fund,86855.33,91136.79,4281.46,4.9,False
 "Striplin-Tio, Ashley",Town Personnel Officer,Town Personnel Officer,General Fund,85042.5,90409.52,5367.02,6.3,False
 "Hubbard, Jason",Sr Water Trt. Plant Operator IIB,Sr Water Trt. Plant Operator IIB,Water District,86053.0,90116.87,4063.87,4.7,False
-"Waste, Sr",,Water Trmt Plant Operator IIIA,New in 2026,,89403.16,,,
-"Tmt, Wastewater",,Plant Oper II,New in 2026,,88287.3,,,
 "Buczynski, Julia",Police Officer,Police Officer,Police,67821.14,88233.47,20412.33,30.1,False
 "Doscinski, Brett",Police Officer,Police Officer,Police,67821.14,88233.47,20412.33,30.1,False
 "Lazar, Anthony",Police Officer,Police Officer,Police,67821.14,88233.47,20412.33,30.1,False
@@ -154,8 +154,10 @@ name,title_2025,title_2026,group,annual_2025,annual_2026,raise,raise_pct,promote
 "Godzieba, Benjamin",Water District Maintenance Crew Leader,Water District Maintenance Crew Leader,Water District,78655.91,85008.16,6352.25,8.1,False
 "Mottern, Joan",Administrative Assistant (HWY),Administrative Assistant (HWY),General Fund,80712.13,84870.72,4158.59,5.2,False
 "Kellar, John",Water Treatment Plant Operator Type II B,Water Treatment Plant Operator Type II B,Water District,80767.93,84717.96,3950.03,4.9,False
-"Del Vecchio, Carol",Sub-Registrar,Senior Account Clerk,General Fund,500.0,83917.87,83417.87,16683.6,True
+"Merker, William",Maintenance Mechanic III,Maintenance Mechanic III,Street Lighting,72493.18,83981.59,11488.41,15.8,False
+"Del Vecchio, Carol",Senior Account Clerk,Senior Account Clerk,General Fund,80029.96,83917.87,3887.91,4.9,False
 "Inghingolo, Michael",Building Inspector,Building Inspector,General Fund,79349.72,83562.23,4212.51,5.3,False
+"Smith, James",Maintenance Mechanic III,Maintenance Mechanic III,Street Lighting,74661.61,81595.29,6933.68,9.3,False
 "Sulzer, Scott",Maintenance Mechanic III,Maintenance Mechanic III,General Fund,78275.65,81341.16,3065.51,3.9,False
 "Triebwasser, Anna",GIS Technician III,GIS Technician III,General Fund,70522.18,81311.2,10789.02,15.3,False
 "Schandel, Ashley",Asst Recreation Program Coordinator,Assistant Superintendent of Recreatiob,General Fund,70338.27,81000.0,10661.73,15.2,True
@@ -168,7 +170,6 @@ name,title_2025,title_2026,group,annual_2025,annual_2026,raise,raise_pct,promote
 "Danowski, Marisa",Office Assistant,Site Plan Reviewer,General Fund,43606.46,78734.86,35128.4,80.6,True
 "Rutt, Joseph",,Junior Civil Engineer,New in 2026,,78734.86,,,
 "Ayala, Juan",Maintenance Mechanic II,Maintenance Mechanic II,General Fund,74780.54,78501.24,3720.7,5.0,False
-"Wastewater, Sr.",,Treatment Plant Operator 3A,New in 2026,,77225.45,,,
 "Marshak, Dionne",Personnel Assistant,Personnel Assistant,General Fund,72726.48,77173.77,4447.29,6.1,False
 "Wulffraat, Lisa",Account Clerk,Account Clerk,General Fund,73083.04,76832.03,3748.99,5.1,False
 "Schwarz, Christopher",Electrical Inspector,Electrical Inspector,General Fund,72729.06,76809.16,4080.1,5.6,False
@@ -187,7 +188,6 @@ name,title_2025,title_2026,group,annual_2025,annual_2026,raise,raise_pct,promote
 "Tedesco, Robert",Heavy Equipment Operator,Heavy Equipment Operator,Highway,67671.82,73858.21,6186.39,9.1,False
 "Witt, Jeffrey",Heavy Equipment Operator,Construction Equipment Operator,Highway,67671.82,73858.21,6186.39,9.1,True
 "Kornafel, Cheryl",Account Clerk,Account Clerk,General Fund,70724.19,73638.68,2914.49,4.1,False
-"Account, Senior",,Clerk,New in 2026,,73550.41,,,
 "Popino, Donald",,Harbormaster I,New in 2026,,73432.62,,,
 "Palmer, Jordan",,Fire Marshal I,New in 2026,,73432.62,,,
 "Keller, Elizabeth",Community Relations Specialist,Community Development Program Analyst,General Fund,68639.77,73430.8,4791.03,7.0,True
@@ -238,7 +238,6 @@ name,title_2025,title_2026,group,annual_2025,annual_2026,raise,raise_pct,promote
 "Enaya, Mahmoud",,Auto Mechanic II,New in 2026,,63646.82,,,
 "Davis, Keith",Automotive Equipment Operator,Automotive Equipment Operator,Highway,60217.68,63637.66,3419.98,5.7,False
 "Baird, Kim",Public Safety Dispatcher I,Public Safety Dispatcher I,General Fund,57014.02,63286.51,6272.49,11.0,False
-"Trt, Wastewater",,Plnt Operator Trainee,New in 2026,,63271.37,,,
 "Behr, Cheryl",Account Clerk,Account Clerk,General Fund,59608.87,62967.96,3359.09,5.6,False
 "Bowe, Howard",Groundskeeper I,Groundskeeper I,General Fund,59506.49,62868.95,3362.46,5.7,False
 "Waskowiak, Lauren",Justice Court Clerk,Senior Justice Court Clerk,General Fund,59141.38,62549.29,3407.91,5.8,True
@@ -268,17 +267,15 @@ name,title_2025,title_2026,group,annual_2025,annual_2026,raise,raise_pct,promote
 "Blackmore, Andrew",Maintenance Mechanic II,Maintenance Mechanic II,General Fund,55587.0,58923.83,3336.83,6.0,False
 "Colon, Michael",Maintenance Mechanic II,Maintenance Mechanic II,General Fund,55587.0,58923.83,3336.83,6.0,False
 "Mabanta, Kristen",Justice Court Clerk,Justice Court Clerk,General Fund,55465.32,58778.07,3312.75,6.0,False
-"Treatment, Wastewater",,Plant Operator Trainee,New in 2026,,58734.15,,,
 "Calderon, Christopher",,Water Treatment Plant Operator Trainee,New in 2026,,58734.15,,,
 "LaRocco, Paul",,Water Treatment Plant Operator Trainee,New in 2026,,58734.15,,,
-"LeCann, Vanessa",Deputy Registrar,Deputy Town Clerk,General Fund,1000.0,58661.49,57661.49,5766.1,True
+"LeCann, Vanessa",Deputy Town Clerk,Deputy Town Clerk,General Fund,55000.0,58661.49,3661.49,6.7,False
 "Guerra, Joseph",,Automotive Equipment Operator,New in 2026,,58628.32,,,
 "Deon, Ryan",,Automotive Equipment Operator,New in 2026,,58628.32,,,
 "Franks, Matthew",,Automotive Equipment Operator,New in 2026,,58628.32,,,
 "McGarrity, Brian",,Automotive Equipment Operator,New in 2026,,58628.32,,,
 "Sostre, Steven",,Automotive Equipment Operator,New in 2026,,58628.32,,,
 "Urbinati, Frank",,Automotive Equipment Operator,New in 2026,,58628.32,,,
-"Mechanic, Maintenance",,II,New in 2026,,58198.74,,,
 "Avelar Gonzalez, Yenci",Justice Court Clerk- Spanish Speaking,Justice Court Clerk- Spanish Speaking,General Fund,54086.01,57371.18,3285.17,6.1,False
 "Biancospino, Kathleen",Justice Court Clerk,Justice Court Clerk,General Fund,54086.01,57371.18,3285.17,6.1,False
 "Sostre, Angelo",Automotive Equipment Operator,Automotive Equipment Operator,General Fund,53201.81,57197.08,3995.27,7.5,False
@@ -312,7 +309,6 @@ name,title_2025,title_2026,group,annual_2025,annual_2026,raise,raise_pct,promote
 "Giordano, Nancy",Cook,Cook,General Fund,42661.2,45535.24,2874.04,6.7,False
 "Prevette, Dominique",,Office Assistant,New in 2026,,44853.07,,,
 "Sullivan, Maria",,Office Assistant,New in 2026,,44853.07,,,
-"Thomas, Dawn",Community Dev Admin,Stipend,General Fund,149086.3,20000.0,-129086.3,-86.6,True
 "Densieski, Edward",Member-Chair,Member-Chair,Boards,14400.0,14400.0,0.0,0.0,False
 "Hogan, John",Member-Vice Chair,Member-Vice Chair,Boards,11750.0,11750.0,0.0,0.0,False
 "Baier, Joseph H",Member,Member,Boards,10800.0,10800.0,0.0,0.0,False
@@ -324,11 +320,6 @@ name,title_2025,title_2026,group,annual_2025,annual_2026,raise,raise_pct,promote
 "Barnes, Leroy",Member,Member,Boards,7200.0,7200.0,0.0,0.0,False
 "Porchia, John",,Member,New in 2026,,7200.0,,,
 "Zaweski, Daniel",Member,Member,Boards,7200.0,7200.0,0.0,0.0,False
-"Frost, Edward",Chief,Emergency Services Coordinator,Police,224030.0,6000.0,-218030.0,-97.3,True
-"Wooten, James",Town Clerk,Registrar of Vital Statistics,Elected Officials,93038.0,5000.0,-88038.0,-94.6,True
-"DeFilippis, Theresa",Network and Systems Specialist II,Stipend,General Fund,88177.26,3000.0,-85177.26,-96.6,True
-"Merker, William",Maintenance Mechanic III,License Stipend,Street Lighting,72493.18,3000.0,-69493.18,-95.9,True
-"Smith, James",Maintenance Mechanic III,License Stipend,Street Lighting,74661.61,3000.0,-71661.61,-96.0,True
 "Sokoloski, Roy",Member- Chair,Member- Chair,Boards,3000.0,3000.0,0.0,0.0,False
 "McNeill, John",Board Member,Board Member,Boards,3000.0,3000.0,0.0,0.0,False
 "Ariizumi, Hideaki",Board Member,Board Member,Boards,3000.0,3000.0,0.0,0.0,False
