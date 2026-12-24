@@ -8,6 +8,16 @@ input,textarea{caret-color:var(--rbl-focus)}
 /* Text fields take the page's colours in both modes. Under color-scheme: dark the browser paints a field with no colours of its own a neutral gray (#3b3b3b) that sits outside the palette, as the search and payroll boxes did. :where() keeps this rule at zero specificity, so a field that sets its own colours, inline or by class, keeps them. */
 :where(input:not([type=checkbox],[type=radio],[type=range],[type=color],[type=file],[type=button],[type=submit],[type=reset],[type=image]),select,textarea){background-color:var(--rbl-surface);color:var(--rbl-text)}
 :where(input,textarea)::placeholder{color:var(--rbl-text-muted);opacity:1}
+/* A field's edge shows a reader where to type, so it keeps 3:1 against the page around it (WCAG 1.4.11). Many fields set a paler one inline, hence !important. */
+.rbl-page-content :is(input:not([type=checkbox],[type=radio],[type=range],[type=color],[type=file],[type=button],[type=submit],[type=reset],[type=image]),select,textarea){border-color:var(--rbl-field-edge)!important}
+/* A row of a grid is no wider than the page. Without this, one wide table or line of figures pushes every row past the edge of a phone, or of a page zoomed to 400% (WCAG 1.4.10). */
+.rbl-page-content :is([style*="display:grid"],[style*="display: grid"])>*{min-width:0}
+/* A box that scrolls sideways holds its own hidden words. Placed against the page instead, the ones in a table's last columns made it wider than a phone. */
+.rbl-page-content :is([style*="overflow-x:"],[style*="overflow:auto"],[style*="overflow: auto"]){position:relative}
+/* A dated list: the date beside its words, or above them on a phone, where side by side left the words a column 64px wide. */
+.rbl-dated{display:grid;grid-template-columns:150px minmax(0,1fr);gap:2px 14px;align-items:baseline}
+.rbl-dated.is-rail{grid-template-columns:110px minmax(0,1fr);align-items:start}.rbl-dated.is-rail>:first-child{text-align:right}
+@media(max-width:539px){.rbl-dated,.rbl-dated.is-rail{grid-template-columns:minmax(0,1fr)}.rbl-dated.is-rail>:first-child{text-align:left}}
 /* One focus ring for the whole site, in the link blue; controls on the navy masthead carry rbl-on-dark and get the light ring. */
 :focus-visible{outline:3px solid var(--rbl-focus);outline-offset:2px}
 .rbl-on-dark:focus-visible{outline-color:var(--rbl-focus-on-dark)}
@@ -52,6 +62,13 @@ main code{overflow-wrap:anywhere}
 .rbl-fig-table.is-wide tbody th{display:block;padding:0;border:0;font-weight:600}
 .rbl-fig-table.is-wide td{display:flex;justify-content:space-between;padding:2px 0;border:0}
 .rbl-fig-table.is-wide td::before{content:attr(data-label);color:var(--rbl-text-muted)}
+}
+@container (max-width:430px){
+.rbl-fig-table.is-widest thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+.rbl-fig-table.is-widest tr{display:block;padding:6px 0;border-bottom:1px solid var(--rbl-border-subtle)}
+.rbl-fig-table.is-widest tbody th{display:block;padding:0;border:0;font-weight:600}
+.rbl-fig-table.is-widest td{display:flex;justify-content:space-between;padding:2px 0;border:0}
+.rbl-fig-table.is-widest td::before{content:attr(data-label);color:var(--rbl-text-muted)}
 }
 /* A count that is not final is hatched, in a legend and on a bar. */
 .is-hatched{background:repeating-linear-gradient(135deg,var(--c) 0 3px,transparent 3px 6px)!important;box-shadow:inset 0 0 0 1.5px var(--c)}
@@ -215,6 +232,36 @@ main code{overflow-wrap:anywhere}
 .rbl-park-answer strong{display:block;margin:2px 0 6px;color:var(--rbl-title);font-size:clamp(26px,6vw,32px);line-height:1.15}
 .rbl-park-answer p{margin:0;font-size:16px;line-height:1.5}
 @media(forced-colors:active){.rbl-pick.is-on,.rbl-park-map .rbl-lot.is-on{outline:3px solid Highlight}}
+
+/* Vacant homes (/housing-vacancy/, components/VacancyCompare.tsx): what to compare Riverhead with, and its bars. */
+.rbl-choose{min-width:0;margin:0 0 20px;padding:0;border:0}
+.rbl-choose legend{margin:0 0 8px;padding:0;color:var(--rbl-text-strong);font-size:16px;font-weight:700}
+.rbl-vacant{display:grid;gap:4px}
+.rbl-vacant>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 12px;padding:7px 10px;border-radius:10px;color:var(--rbl-text-strong);font-size:15px;font-weight:600;line-height:1.35}
+.rbl-vacant strong{font-weight:700;font-variant-numeric:tabular-nums}
+.rbl-vacant .is-us{background:var(--rbl-surface-3);color:var(--rbl-title);font-weight:800}
+.rbl-vacant .is-us strong{font-weight:800}
+.rbl-vacant [role=img]{grid-column:1/-1;display:flex;gap:2px;height:16px;border-radius:5px;overflow:hidden}
+.rbl-vacant i{flex:none;height:100%;min-width:2px;border-radius:2px}
+@media(forced-colors:active){.rbl-vacant i{forced-color-adjust:none}}
+
+/* What to fix on the Town's website (/town-website/, components/FixList.tsx): each fault with its fix beside it. */
+.fix-picks{display:flex;flex-wrap:wrap;gap:8px}
+button.rbl-pick{cursor:pointer;font-family:inherit}
+.fix-scores{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin:0}
+.fix-scores>div{display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:4px;padding:14px;border:1px solid var(--rbl-border-subtle);border-radius:12px}
+.fix-scores dt{color:var(--rbl-text-body);font-size:15px;line-height:1.45}
+.fix-scores dd{margin:0;color:var(--rbl-title);font-size:28px;font-weight:800;line-height:1.15}
+.fix-count{margin:12px 0 0;color:var(--rbl-text-muted);font-size:14.5px}
+.fix-list{margin:6px 0 0;padding:0;list-style:none}
+.fix-list>li{display:grid;grid-template-columns:minmax(0,1fr);gap:8px 36px;padding:18px 0;border-top:1px solid var(--rbl-border-subtle)}
+.fix-list :is(h3,.fix-foot){grid-column:1/-1}
+.fix-list h3{margin:0;color:var(--rbl-title);font-size:18px;line-height:1.3}
+.fix-list h4{margin:0 0 2px;color:var(--rbl-text-strong);font-size:14.5px;font-weight:700}
+.fix-list p{margin:0;color:var(--rbl-text-body);font-size:16px;line-height:1.55}
+.fix-list .fix-foot{display:flex;flex-wrap:wrap;gap:4px 20px;color:var(--rbl-text-muted);font-size:14px}
+.fix-foot a{color:var(--rbl-link);font-weight:600}
+@media(min-width:760px){.fix-list>li{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* Its two lists, the case for and the case against, and its numbered steps. */
 .rbl-sides{display:grid;gap:16px 28px}@media(min-width:860px){.rbl-sides{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .rbl-steps{display:grid;gap:16px;margin:0;padding:0;list-style:none;counter-reset:step}
@@ -525,6 +572,7 @@ summary{min-height:24px}input[type=range]{min-height:24px}
 .home-search{display:flex;align-items:center;position:relative;max-width:560px;margin:24px 0 0}
 .home-search svg{position:absolute;left:16px;color:var(--rbl-text-muted);pointer-events:none}
 .home-search input{flex:1;min-width:0;height:54px;padding:0 112px 0 48px;border:1px solid transparent;border-radius:14px;background:var(--rbl-surface);color:var(--rbl-text);font-size:17px}
+[data-theme=dark] .home-search input{border-color:var(--rbl-field-edge)}
 .home-search button{position:absolute;right:6px;height:42px;padding:0 18px;border:0;border-radius:10px;background:var(--rbl-primary);color:var(--rbl-on-fill);font-size:16px;font-weight:700;cursor:pointer}
 .home-search button:hover{background:var(--rbl-primary-hover)}
 .home-hero :is(a,input,button):focus-visible{outline-color:var(--rbl-focus-on-dark)}
@@ -605,7 +653,7 @@ summary{min-height:24px}input[type=range]{min-height:24px}
 .home-townhall dl>div{position:relative;min-height:58px;padding-left:70px}
 .home-townhall dt{color:var(--rbl-title);font-size:16px;font-weight:700}
 .home-townhall dd{margin:2px 0 0;color:var(--rbl-text-body);font-size:16px;line-height:1.5}
-.home-day{display:grid;place-items:center;align-content:center;position:absolute;top:2px;left:0;width:54px;height:56px;overflow:hidden;border:1px solid var(--tp-line);border-radius:10px;background:var(--rbl-surface);color:var(--rbl-title);font-size:23px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+.home-day{display:grid;place-items:center;align-content:center;position:absolute;top:2px;left:0;width:54px;min-height:56px;overflow:hidden;border:1px solid var(--tp-line);border-radius:10px;background:var(--rbl-surface);color:var(--rbl-title);font-size:23px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
 .home-day small{align-self:start;width:54px;margin:-1px 0 6px;padding:4px 0 3px;background:var(--tp-band);color:var(--tp-ink);font-size:13px;font-weight:700;text-align:center}
 .home-day svg{color:var(--tp-mark)}
 .home-townhall ul{display:grid;gap:8px;margin:0;padding:0;list-style:none}

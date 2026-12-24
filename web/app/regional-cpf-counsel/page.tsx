@@ -73,7 +73,7 @@ export default function RegionalCpfCounselPage() {
         <h2 id="timeline-heading" style={h2}>How it got here</h2>
         <ol style={{ listStyle: 'none', padding: 0, margin: 0 }}>
           {timeline.map((t) => (
-            <li key={t.date} style={{ padding: '10px 0', borderTop: '1px solid var(--rbl-border-subtle)', display: 'grid', gridTemplateColumns: 'minmax(104px, 170px) 1fr', gap: 12 }}>
+            <li key={t.date} className="rbl-dated" style={{ padding: '10px 0', borderTop: '1px solid var(--rbl-border-subtle)' }}>
               <span style={{ color: 'var(--rbl-text-muted)', fontSize: 14.5, fontWeight: 600 }}>{longDate(t.date)}</span>
               <span style={{ color: 'var(--rbl-text-body)', fontSize: 15.5, lineHeight: 1.55 }}>{t.text}</span>
             </li>

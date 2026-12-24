@@ -57,6 +57,7 @@ export default function BudgetAccuracyOutliers({
         {TABS.map((t) => (
           <button
             key={t.key}
+            aria-pressed={tab === t.key}
             onClick={() => setTab(t.key)}
             style={{
               cursor: 'pointer', borderRadius: 999, padding: '6px 13px', fontSize: 13, fontWeight: 700,

@@ -120,7 +120,7 @@ export default function SalaryRaises({ link }: { link?: PayrollLink }) {
 
       {/* Table */}
       <section style={card}>
-        <div style={{ color: 'var(--rbl-text-body)', fontWeight: 700, marginBottom: 10, fontSize: 14 }}>Showing {Math.min(limit, rows.length)} of {rows.length}</div>
+        <div role="status" style={{ color: 'var(--rbl-text-body)', fontWeight: 700, marginBottom: 10, fontSize: 14 }}>Showing {Math.min(limit, rows.length)} of {rows.length}</div>
         <div style={{ overflowX: 'auto' }}>
           <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 13.5 }}>
             <thead>

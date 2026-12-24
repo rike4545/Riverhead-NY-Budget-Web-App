@@ -32,7 +32,7 @@ export default function MeetingDollars({ bars, title, lede, source }: { bars: Me
     >
       <div className="rbl-picks" role="group" aria-label="Pick a meeting">
         {bars.map((b) => (
-          <button key={b.slug} type="button" aria-pressed={b.slug === m.slug} aria-label={`${b.long}: ${money(b.dollars)}`} onClick={() => setSlug(b.slug)}>
+          <button key={b.slug} type="button" aria-pressed={b.slug === m.slug} onClick={() => setSlug(b.slug)}>
             <span className="rbl-picks-plot">
               <span className="rbl-col-value" style={{ bottom: `${(b.dollars / max) * 100}%` }}>{shortMoney(b.dollars)}</span>
               <span className="rbl-col-bar" style={{ bottom: 0, height: `max(2px, ${(b.dollars / max) * 100}%)`, '--c': 'var(--rbl-series-blue)' } as React.CSSProperties} />

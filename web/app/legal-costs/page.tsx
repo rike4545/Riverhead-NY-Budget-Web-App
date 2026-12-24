@@ -186,7 +186,7 @@ export default function LegalCostsPage() {
         </p>
         <ul style={{ listStyle: 'none', padding: 0, margin: 0 }}>
           {actions.map((a) => (
-            <li key={a.number} style={{ padding: '10px 0', borderTop: '1px solid var(--rbl-border-subtle)', display: 'grid', gridTemplateColumns: 'minmax(120px, 160px) 1fr', gap: 12 }}>
+            <li key={a.number} className="rbl-dated" style={{ padding: '10px 0', borderTop: '1px solid var(--rbl-border-subtle)' }}>
               <span style={{ color: 'var(--rbl-text-muted)', fontSize: 14 }}>
                 {longDate(a.date)}
                 <span style={{ display: 'block', fontSize: 13 }}>{kindLabel[a.kind]}</span>

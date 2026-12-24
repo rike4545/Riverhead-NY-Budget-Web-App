@@ -253,7 +253,16 @@ on the home page.
 - WCAG 2.2 AA is the target (`.claude/references/accessibility-baseline.md`):
   text contrast at least 4.5:1, a visible focus ring, and tap targets at least
   24 by 24 pixels unless the link sits in a line of text.
-  `web/scripts/audit-targets.mjs` measures the targets.
+  `web/scripts/audit-targets.mjs` measures the targets, and
+  `web/scripts/a11y-checks.mjs` holds every page to the rest on each pull request.
+- What no tool catches, so check it by hand on a new control: a button that shows
+  which choice is picked says so too (`aria-pressed`); a count that changes as a
+  reader filters is a `role="status"`; a field's outline is at least 3:1
+  (`--rbl-field-edge` does this for every field in a page); a chart has its
+  figures in a table or beside it; and a pop-up can be read in dark mode, stays
+  open under the pointer and closes with Escape (`InfoTip`, `Term`).
+- `/accessibility/` tells readers what the site does and where it falls short.
+  Change it when either changes.
 - Interface words follow `.claude/references/ux-writing.md`. A link says where
   it goes; a button says what it does. When live data fails to load, say what
   happened, why if known, and what is still on the page, and offer to try

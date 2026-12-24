@@ -97,7 +97,7 @@ export default function ElectionLawCasePage() {
         <h3 style={{ marginTop: 0, color: 'var(--rbl-title)' }}>Timeline</h3>
         <div style={{ display: 'grid', gap: 12 }}>
           {c.timeline.map((t) => (
-            <div key={t.date} style={{ display: 'grid', gridTemplateColumns: '150px 1fr', gap: 12, alignItems: 'baseline' }}>
+            <div key={t.date} className="rbl-dated">
               <span style={{ color: 'var(--rbl-accent)', fontWeight: 800, fontSize: 13 }}>{t.date}</span>
               <span style={{ color: 'var(--rbl-text-strong)', fontSize: 14, lineHeight: 1.5 }}>{t.text}</span>
             </div>

@@ -156,7 +156,7 @@ export default function MeetingVotes() {
           <section style={{ ...card, display: 'flex', gap: 10, flexWrap: 'wrap', alignItems: 'center' }}>
             <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
               {(['all', 'contested', 'tabled'] as const).map((f) => (
-                <button key={f} onClick={() => setFilter(f)} style={{ padding: '8px 13px', borderRadius: 9, border: '1px solid', cursor: 'pointer', fontWeight: 800, fontSize: 13.5, borderColor: filter === f ? 'var(--rbl-accent-border)' : 'var(--rbl-border-strong)', background: filter === f ? 'var(--rbl-fill-accent)' : 'var(--rbl-surface)', color: filter === f ? 'white' : 'var(--rbl-text-strong)' }}>
+                <button key={f} aria-pressed={filter === f} onClick={() => setFilter(f)} style={{ padding: '8px 13px', borderRadius: 9, border: '1px solid', cursor: 'pointer', fontWeight: 800, fontSize: 13.5, borderColor: filter === f ? 'var(--rbl-accent-border)' : 'var(--rbl-border-strong)', background: filter === f ? 'var(--rbl-fill-accent)' : 'var(--rbl-surface)', color: filter === f ? 'white' : 'var(--rbl-text-strong)' }}>
                   {f === 'all' ? `All (${meeting.stats.total})` : f === 'contested' ? `Contested (${meeting.stats.contested})` : `Tabled (${meeting.stats.tabled})`}
                 </button>
               ))}
@@ -191,7 +191,7 @@ function ResolutionRow({ r, shortName, rosterOrder }: { r: Resolution; shortName
 }
 
 function ViewToggle({ view, setView }: { view: 'meetings' | 'members'; setView: (v: 'meetings' | 'members') => void }) {
-  return <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>{([['meetings', 'By meeting', 'Every vote, one meeting at a time'], ['members', 'By member', 'Each member’s career record, dissents & abstentions']] as const).map(([v, title, sub]) => <button key={v} onClick={() => setView(v)} style={{ flex: '1 1 240px', textAlign: 'left', cursor: 'pointer', borderRadius: 12, padding: '12px 16px', border: '1px solid', borderColor: view === v ? 'var(--rbl-accent-border)' : 'var(--rbl-border-strong)', background: view === v ? 'var(--rbl-fill-accent)' : 'var(--rbl-surface)', color: view === v ? 'white' : 'var(--rbl-text-strong)', boxShadow: view === v ? '0 10px 24px rgba(31,95,143,.22)' : 'none' }}><div style={{ fontWeight: 900, fontSize: 16 }}>{title}</div><div style={{ fontSize: 12.5, opacity: 0.85 }}>{sub}</div></button>)}</div>
+  return <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>{([['meetings', 'By meeting', 'Every vote, one meeting at a time'], ['members', 'By member', 'Each member’s career record, dissents & abstentions']] as const).map(([v, title, sub]) => <button key={v} aria-pressed={view === v} onClick={() => setView(v)} style={{ flex: '1 1 240px', textAlign: 'left', cursor: 'pointer', borderRadius: 12, padding: '12px 16px', border: '1px solid', borderColor: view === v ? 'var(--rbl-accent-border)' : 'var(--rbl-border-strong)', background: view === v ? 'var(--rbl-fill-accent)' : 'var(--rbl-surface)', color: view === v ? 'white' : 'var(--rbl-text-strong)', boxShadow: view === v ? '0 10px 24px rgba(31,95,143,.22)' : 'none' }}><div style={{ fontWeight: 900, fontSize: 16 }}>{title}</div><div style={{ fontSize: 12.5, opacity: 0.85 }}>{sub}</div></button>)}</div>
 }
 
 function MembersPanel({ openMeeting }: { openMeeting: (slug: string) => void }) {

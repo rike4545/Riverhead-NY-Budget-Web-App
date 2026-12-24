@@ -75,7 +75,7 @@ export default function AuthorizedSalary({ link }: { link?: PayrollLink }) {
       <section style={{ ...card, display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
         <span style={{ fontWeight: 800, color: 'var(--rbl-text-strong)' }}>Salary year:</span>
         {([2025, 2026] as const).map((y) => (
-          <button key={y} onClick={() => { setYear(y); setGroup('all'); setLimit(100) }} style={{
+          <button key={y} aria-pressed={year === y} onClick={() => { setYear(y); setGroup('all'); setLimit(100) }} style={{
             padding: '8px 16px', borderRadius: 9, border: '1px solid', cursor: 'pointer', fontWeight: 800, fontSize: 14,
             borderColor: year === y ? 'var(--rbl-accent-border)' : 'var(--rbl-border-strong)', background: year === y ? 'var(--rbl-fill-accent)' : 'var(--rbl-surface)', color: year === y ? 'white' : 'var(--rbl-text-strong)',
           }}>{y}</button>
@@ -130,7 +130,7 @@ export default function AuthorizedSalary({ link }: { link?: PayrollLink }) {
 
       {/* table */}
       <section style={card}>
-        <div style={{ color: 'var(--rbl-text-body)', fontWeight: 700, marginBottom: 10, fontSize: 14 }}>
+        <div role="status" style={{ color: 'var(--rbl-text-body)', fontWeight: 700, marginBottom: 10, fontSize: 14 }}>
           Showing {Math.min(limit, rows.length).toLocaleString('en-US')} of {rows.length.toLocaleString('en-US')} positions · authorized base in view: {usd(totalAuth)}
         </div>
         <div style={{ overflowX: 'auto' }}>

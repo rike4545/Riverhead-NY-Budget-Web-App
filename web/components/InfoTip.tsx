@@ -1,6 +1,6 @@
 'use client'
 
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useId, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 
 // A hover/focus/tap definition popover for table headers and inline labels.
@@ -13,7 +13,10 @@ import { createPortal } from 'react-dom'
 //
 // Opens on mouse enter and on keyboard focus, toggles on click so touch
 // devices (which get no hover) can still reach it, and closes on Escape,
-// scroll, or pointer-away.
+// scroll, or pointer-away. The pointer can cross onto the popover, which stays
+// open under it: someone reading at high zoom has to follow the words with the
+// mouse (WCAG 1.4.13). While it is open the button is described by it, so a
+// screen reader reads it out even though it sits at the end of the page.
 //
 // Rendered via a portal straight to <body> rather than inline, so it escapes the
 // #rbl-shell wrapper that carries the text-zoom scaling (layout.tsx). Inside that
@@ -38,6 +41,8 @@ export default function InfoTip({
   const [open, setOpen] = useState(false)
   const [pos, setPos] = useState<{ top: number; left: number } | null>(null)
   const triggerRef = useRef<HTMLButtonElement>(null)
+  const id = useId()
+  const leaving = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
 
   const place = useCallback(() => {
     const el = triggerRef.current
@@ -50,8 +55,11 @@ export default function InfoTip({
     setPos({ top: r.bottom + 6, left })
   }, [align])
 
-  const show = useCallback(() => { place(); setOpen(true) }, [place])
-  const hide = useCallback(() => setOpen(false), [])
+  const show = useCallback(() => { clearTimeout(leaving.current); place(); setOpen(true) }, [place])
+  const hide = useCallback(() => { clearTimeout(leaving.current); setOpen(false) }, [])
+  // Long enough to cross the gap between the button and the popover.
+  const leave = useCallback(() => { clearTimeout(leaving.current); leaving.current = setTimeout(() => setOpen(false), 220) }, [])
+  useEffect(() => () => clearTimeout(leaving.current), [])
 
   useEffect(() => {
     if (!open) return
@@ -73,7 +81,7 @@ export default function InfoTip({
     <span
       style={{ position: 'relative', display: 'inline-flex', alignItems: 'center', gap: 3 }}
       onMouseEnter={show}
-      onMouseLeave={hide}
+      onMouseLeave={leave}
     >
       {label}
       <button
@@ -81,6 +89,7 @@ export default function InfoTip({
         type="button"
         aria-label={`What counts as ${heading}?`}
         aria-expanded={open}
+        aria-describedby={open ? id : undefined}
         onClick={(e) => { e.stopPropagation(); open ? hide() : show() }}
         onFocus={show}
         onBlur={hide}
@@ -103,20 +112,23 @@ export default function InfoTip({
 
       {open && pos && typeof document !== 'undefined' && createPortal(
         <span
+          id={id}
           role="tooltip"
+          onMouseEnter={() => clearTimeout(leaving.current)}
+          onMouseLeave={leave}
           style={{
             position: 'fixed', top: pos.top, left: pos.left, width: WIDTH, zIndex: 60,
             background: '#0f2740', color: '#e6eef6', padding: '11px 13px', borderRadius: 10,
             fontSize: 13, fontWeight: 400,
             lineHeight: 1.5, textAlign: 'left', textTransform: 'none', letterSpacing: 0,
-            whiteSpace: 'normal', pointerEvents: 'none',
+            whiteSpace: 'normal',
             // Matches the page's own text-zoom level (see DisplaySettings.tsx) — this
             // node sits outside the zoomed wrapper, so it wouldn't otherwise scale with it.
             zoom: document.documentElement.getAttribute('data-zoom') === '130' ? 1.3
               : document.documentElement.getAttribute('data-zoom') === '115' ? 1.15 : 1,
           }}
         >
-          <strong style={{ display: 'block', color: 'var(--rbl-surface)', marginBottom: 5, fontSize: 13.5 }}>{heading}</strong>
+          <strong style={{ display: 'block', color: '#ffffff', marginBottom: 5, fontSize: 13.5 }}>{heading}</strong>
           {children}
         </span>,
         document.body,

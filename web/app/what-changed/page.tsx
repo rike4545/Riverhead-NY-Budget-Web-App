@@ -169,7 +169,7 @@ function AdoptedChange() {
         <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 14 }}>
           <thead>
             <tr>
-              {['', '2025 adopted', '2026 adopted', 'Change'].map((h) => <th key={h} style={{ ...cell, textAlign: h ? 'right' : 'left', color: 'var(--rbl-text-muted)', fontSize: 12 }}>{h}</th>)}
+              {['', '2025 adopted', '2026 adopted', 'Change'].map((h) => <th key={h} style={{ ...cell, textAlign: h ? 'right' : 'left', color: 'var(--rbl-text-muted)', fontSize: 12 }}>{h || <span className="rbl-sr-only">Figure</span>}</th>)}
             </tr>
           </thead>
           <tbody>

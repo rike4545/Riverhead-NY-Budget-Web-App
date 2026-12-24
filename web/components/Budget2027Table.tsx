@@ -58,15 +58,15 @@ export default function Budget2027Table() {
   return (
     <div style={{ display: 'grid', gap: 12 }}>
       <section style={{ ...card, display: 'flex', gap: 10, flexWrap: 'wrap', alignItems: 'center' }}>
-        <select value={fund} onChange={(e) => { setFund(e.target.value); setLimit(60) }} style={sel}>
+        <select aria-label="Fund" value={fund} onChange={(e) => { setFund(e.target.value); setLimit(60) }} style={sel}>
           <option value="all">All funds</option>
           {funds.map((f) => <option key={f.code} value={f.code}>{f.name}</option>)}
         </select>
-        <select value={cat} onChange={(e) => { setCat(e.target.value); setLimit(60) }} style={sel}>
+        <select aria-label="Category" value={cat} onChange={(e) => { setCat(e.target.value); setLimit(60) }} style={sel}>
           <option value="all">All categories</option>
           {cats.map((c) => <option key={c} value={c}>{c}</option>)}
         </select>
-        <select value={sort} onChange={(e) => setSort(e.target.value as Sort)} style={sel}>
+        <select aria-label="Sort the lines" value={sort} onChange={(e) => setSort(e.target.value as Sort)} style={sel}>
           <option value="delta">Sort: Biggest change</option>
           <option value="v2027">Sort: 2027 predicted</option>
           <option value="pct">Sort: % change</option>
@@ -77,7 +77,7 @@ export default function Budget2027Table() {
       </section>
 
       <section style={card}>
-        <div style={{ color: 'var(--rbl-text-body)', fontWeight: 700, marginBottom: 10, fontSize: 14 }}>
+        <div role="status" style={{ color: 'var(--rbl-text-body)', fontWeight: 700, marginBottom: 10, fontSize: 14 }}>
           {rows.length.toLocaleString('en-US')} line items · {usd(totals.v2026)} → <span style={{ color: 'var(--rbl-title)' }}>{usd(totals.v2027)}</span> predicted
         </div>
         <div style={{ overflowX: 'auto' }}>

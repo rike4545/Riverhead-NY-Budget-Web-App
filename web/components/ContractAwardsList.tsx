@@ -59,7 +59,7 @@ export default function ContractAwardsList({ awards, kinds }: { awards: Contract
             <span>{a.result ? (a.adopted === false ? a.result : a.result.replace(/\s*\[UNANIMOUS\]/i, ', unanimous').replace(/^ADOPTED/i, 'Adopted')) : 'Result not in the meeting record'}</span>
           </div>
           <h3 style={{ margin: '6px 0 8px', fontSize: 16, lineHeight: 1.35, color: 'var(--rbl-title)' }}>{a.title}</h3>
-          <dl style={{ display: 'grid', gridTemplateColumns: 'minmax(0,110px) minmax(0,1fr)', gap: '4px 12px', margin: 0, fontSize: 14, lineHeight: 1.5 }}>
+          <dl style={{ display: 'grid', gridTemplateColumns: 'min(110px, 30%) minmax(0,1fr)', gap: '4px 12px', margin: 0, fontSize: 14, lineHeight: 1.5 }}>
             <dt style={{ color: 'var(--rbl-text-muted)' }}>Vendor</dt>
             <dd style={{ margin: 0, color: 'var(--rbl-text-strong)' }}>
               {a.vendors.length ? (

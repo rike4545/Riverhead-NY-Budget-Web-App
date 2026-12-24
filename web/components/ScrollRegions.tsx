@@ -37,7 +37,13 @@ function update() {
       el.setAttribute(MARK, '')
       el.tabIndex = 0
       if (!el.hasAttribute('role')) el.setAttribute('role', 'region')
-      if (!el.hasAttribute('aria-label') && !el.hasAttribute('aria-labelledby')) el.setAttribute('aria-label', `${nameFor(el)} (scrolls sideways)`)
+      if (!el.hasAttribute('aria-label') && !el.hasAttribute('aria-labelledby')) {
+        // Two tables under one heading would share a name, and a screen reader's list couldn't tell them apart.
+        const name = nameFor(el), taken = (n: string) => document.querySelector(`[aria-label="${CSS.escape(n)}"]`) !== null
+        let label = `${name} (scrolls sideways)`
+        for (let i = 2; taken(label); i++) label = `${name}, table ${i} (scrolls sideways)`
+        el.setAttribute('aria-label', label)
+      }
     } else if (!scrolls && marked) {
       el.removeAttribute(MARK)
       el.removeAttribute('tabindex')

@@ -1,7 +1,10 @@
 // Browser-level responsive and accessibility smoke tests for the static export.
-// The W3C checker validates markup; this pass checks the rendered experience at
-// phone and desktop widths and runs axe against representative resident workflows.
+// The W3C checker validates markup; this pass checks the rendered experience:
+// the main pages load at phone and desktop widths, every page meets WCAG 2.2 AA
+// as far as a browser can tell (a11y-checks.mjs), and each part that moves or
+// answers the reader does what it says (the other *-checks.mjs files).
 import { createServer } from 'node:http'
+import { allPages, checkAccessibility } from './a11y-checks.mjs'
 import { checkAppearance } from './appearance-checks.mjs'
 import { checkCampaign } from './campaign-checks.mjs'
 import { checkHolidays } from './holiday-checks.mjs'
@@ -10,7 +13,7 @@ import { checkMenu } from './menu-checks.mjs'
 import { steady } from './steady.mjs'
 import { checkWaking } from './wake-checks.mjs'
 import { checkWeather } from './weather-checks.mjs'
-import { createReadStream, existsSync, mkdirSync, readdirSync, statSync, writeFileSync } from 'node:fs'
+import { createReadStream, existsSync, mkdirSync, statSync, writeFileSync } from 'node:fs'
 import { extname, join, resolve, sep } from 'node:path'
 import { createRequire } from 'node:module'
 
@@ -29,8 +32,7 @@ const routes = [
 const screenshotRoutes = new Set(['/', '/what-changed/', '/reserves/', '/budget-amendments-2027/'])
 const failures = []
 const layoutIssues = []
-const accessibility = []
-const controlIssues = []
+let accessibility = { problems: [], pages: 0, popups: 0, report: [] }
 const menuIssues = []
 const holidayIssues = []
 let homePhotos = { problems: [], measured: 0, photos: 0 }
@@ -38,7 +40,6 @@ let waking = { problems: [], pages: 0 }
 let campaign = { problems: [], panels: 0 }
 let appearance = { problems: [], cases: 0 }
 let weather = { problems: [], measured: 0 }
-let controlPagesChecked = 0
 const mime = {
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8',
   '.css': 'text/css; charset=utf-8', '.json': 'application/json; charset=utf-8',
@@ -105,20 +106,6 @@ try {
       if (!structure.hasMain) failures.push({ route, issue: 'main landmark is missing' })
       if (structure.width > structure.viewport + 2 || structure.bodyWidth > structure.viewport + 2) failures.push({ route, issue: `horizontal overflow at ${structure.viewport}px (document ${structure.width}px, body ${structure.bodyWidth}px)` })
 
-      await page.addScriptTag({ url: `${origin}${basePath}/__audit/axe.min.js` })
-      const result = await page.evaluate(async () => window.axe.run(document, {
-        runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'] },
-      }))
-      accessibility.push({
-        route,
-        violations: result.violations.map((v) => ({
-          id: v.id, impact: v.impact, help: v.help, helpUrl: v.helpUrl,
-          nodes: v.nodes.slice(0, 12).map((n) => ({ target: n.target, html: n.html.slice(0, 240), summary: n.failureSummary })),
-          totalNodes: v.nodes.length,
-        })),
-        passes: result.passes.length,
-        incomplete: result.incomplete.length,
-      })
       if (screenshotRoutes.has(route)) {
         const name = route === '/' ? 'home' : route.replaceAll('/', '')
         await page.screenshot({ path: join(snapshots, `${name}-desktop.png`), fullPage: true })
@@ -151,54 +138,8 @@ try {
     }
   }
 
-  // Controls in both colour schemes, on every page. axe above runs in light
-  // mode only and reports contrast as a warning, so a button whose text fades
-  // into its fill in dark mode (white on a fill that turns light there) went
-  // unnoticed. This measures each button, picker and button-styled link against
-  // the colour behind it and fails below WCAG AA (4.5:1, or 3:1 for large text).
-  // It measures headings, paragraphs, list items and table cells the same way: a
-  // navy heading on a navy panel had been on /answers/ unseen. In the same visit
-  // it fails a page that scrolls sideways at 1280px.
-  const pages = []
-  const walk = (dir, rel) => {
-    for (const name of readdirSync(dir)) {
-      const full = join(dir, name)
-      if (statSync(full).isDirectory()) { if (!['_next', 'data', 'downloads', 'browser-snapshots'].includes(name)) walk(full, `${rel}${name}/`) }
-      else if (name === 'index.html') pages.push(`/${rel}`)
-    }
-  }
-  walk(out, '')
-  const themed = await browser.newContext({ viewport: { width: 1280, height: 900 }, deviceScaleFactor: 1, colorScheme: 'dark', reducedMotion: 'reduce' })
-  await steady(themed)
-  const queue = [...pages.sort()]
-  const checkRoute = async (route) => {
-    const tab = await themed.newPage()
-    tab.setDefaultTimeout(15000)
-    try {
-      await tab.goto(`${origin}${basePath}${route}`, { waitUntil: 'networkidle', timeout: 30000 }).catch(() => tab.waitForLoadState('load'))
-      const width = await tab.evaluate(() => document.documentElement.scrollWidth)
-      if (width > 1281) layoutIssues.push({ route, issue: `scrolls sideways at 1280px (${width}px wide)` })
-      for (const scheme of ['dark', 'light']) {
-        if (scheme === 'light') {
-          await tab.emulateMedia({ colorScheme: 'light' })
-          const switched = await tab.waitForFunction(() => document.documentElement.getAttribute('data-theme') === 'light', null, { timeout: 3000 }).then(() => true, () => false)
-          if (!switched) { controlIssues.push({ route, scheme, issue: 'the page did not switch to light mode' }); continue }
-        }
-        // Then the same in Riverhead's colors, the scheme a reader can pick in Display settings.
-        for (const colors of [null, 'riverhead']) {
-          await tab.evaluate((colors) => { if (colors) document.documentElement.setAttribute('data-colors', colors); else document.documentElement.removeAttribute('data-colors') }, colors)
-          for (const c of await tab.evaluate(measureContrast)) controlIssues.push({ route, scheme: colors ? `${scheme}, Riverhead’s colors` : scheme, ...c })
-        }
-      }
-    } catch (error) {
-      controlIssues.push({ route, issue: String(error).slice(0, 300) })
-    } finally {
-      await tab.close()
-    }
-  }
-  await Promise.all(Array.from({ length: 4 }, async () => { while (queue.length) await checkRoute(queue.shift()) }))
-  controlPagesChecked = pages.length
-  await themed.close()
+  // Every page, in light and dark, at laptop and phone width: axe, contrast, field outlines, focus, width; and the pop-ups.
+  accessibility = await checkAccessibility(browser, `${origin}${basePath}`, allPages(out))
 
   // The site menu, driven by mouse and keyboard in each of its layouts.
   menuIssues.push(...await checkMenu(browser, `${origin}${basePath}`, `${origin}${basePath}/__audit/axe.min.js`))
@@ -219,76 +160,14 @@ try {
   await new Promise((resolveClose) => server.close(resolveClose))
 }
 
-// Runs in the page. Returns the controls and the text below WCAG AA contrast.
-function measureContrast() {
-  document.querySelectorAll('details').forEach((d) => { d.open = true })
-  const parse = (s) => {
-    let m = s && s.match(/^rgba?\(([\d.]+),\s*([\d.]+),\s*([\d.]+)(?:,\s*([\d.]+))?\)$/)
-    if (m) return { r: +m[1], g: +m[2], b: +m[3], a: m[4] === undefined ? 1 : +m[4] }
-    m = s && s.match(/^color\(srgb ([\d.]+) ([\d.]+) ([\d.]+)(?: \/ ([\d.]+))?\)$/)
-    if (m) return { r: m[1] * 255, g: m[2] * 255, b: m[3] * 255, a: m[4] === undefined ? 1 : +m[4] }
-    return null
-  }
-  const over = (top, bottom) => ({ r: top.r * top.a + bottom.r * (1 - top.a), g: top.g * top.a + bottom.g * (1 - top.a), b: top.b * top.a + bottom.b * (1 - top.a), a: 1 })
-  const luminance = (c) => { const f = (v) => { v /= 255; return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4 }; return 0.2126 * f(c.r) + 0.7152 * f(c.g) + 0.0722 * f(c.b) }
-  const contrast = (a, b) => { const x = luminance(a), y = luminance(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05) }
-  const behind = (el) => {
-    const layers = []
-    for (let e = el; e; e = e.parentElement) {
-      const cs = getComputedStyle(e)
-      let c = parse(cs.backgroundColor)
-      if (cs.backgroundImage.includes('gradient')) { const stop = cs.backgroundImage.match(/rgba?\([^)]*\)/); if (stop) c = parse(stop[0]) }
-      if (c && c.a > 0) { layers.push(c); if (c.a >= 1) break }
-    }
-    let base = layers.length && layers[layers.length - 1].a >= 1 ? layers.pop() : { r: 255, g: 255, b: 255, a: 1 }
-    for (let i = layers.length - 1; i >= 0; i--) base = over(layers[i], base)
-    return base
-  }
-  const hex = (c) => '#' + [c.r, c.g, c.b].map((v) => Math.round(v).toString(16).padStart(2, '0')).join('')
-  const found = []
-  const measure = (el, cs, text) => {
-    const bg = behind(el)
-    let fg = parse(cs.color)
-    if (!fg) return
-    if (fg.a < 1) fg = over(fg, bg)
-    const size = parseFloat(cs.fontSize), weight = parseInt(cs.fontWeight, 10)
-    const need = size >= 24 || (size >= 18.66 && weight >= 700) ? 3 : 4.5
-    const ratio = contrast(fg, bg)
-    if (ratio < need) found.push({ control: `${el.tagName.toLowerCase()} “${text.slice(0, 50)}”`, ratio: +ratio.toFixed(2), need, colors: `${hex(fg)} on ${hex(bg)}` })
-  }
-  for (const el of document.querySelectorAll('button, [role="button"], input[type="button"], input[type="submit"], input[type="reset"], select, a, summary')) {
-    const box = el.getBoundingClientRect()
-    const cs = getComputedStyle(el)
-    if (box.width < 2 || box.height < 2 || cs.visibility === 'hidden' || el.disabled || el.getAttribute('aria-disabled') === 'true') continue
-    const tag = el.tagName.toLowerCase()
-    const own = parse(cs.backgroundColor)
-    const styled = (own && own.a > 0) || cs.backgroundImage.includes('gradient') || (parseFloat(cs.borderTopWidth) >= 1 && cs.borderTopStyle !== 'none' && parseFloat(cs.borderTopLeftRadius) > 0)
-    if ((tag === 'a' || tag === 'summary') && !styled) continue
-    const text = (el.innerText || el.value || '').trim().replace(/\s+/g, ' ')
-    if (text) measure(el, cs, text)
-  }
-  // Text, once for each element that holds some itself. One faint column is one finding, not one for every row.
-  const seen = new Set(found.map((f) => f.colors))
-  for (const el of document.querySelectorAll('main :is(h1,h2,h3,h4,p,li,dt,dd,th,td,caption,figcaption,label,small,strong,span,a,summary), footer :is(p,a,span)')) {
-    const text = [...el.childNodes].filter((n) => n.nodeType === 3).map((n) => n.textContent).join(' ').trim().replace(/\s+/g, ' ')
-    if (!text || el.closest('button, select, svg, .rbl-sr-only') || !el.checkVisibility({ visibilityProperty: true, opacityProperty: true })) continue
-    const before = found.length
-    measure(el, getComputedStyle(el), text)
-    if (found.length > before) { if (seen.has(found[before].colors)) found.pop(); else seen.add(found[before].colors) }
-  }
-  return found
-}
-
-const counts = { critical: 0, serious: 0, moderate: 0, minor: 0 }
-for (const page of accessibility) for (const violation of page.violations) counts[violation.impact ?? 'minor']++
 const report = {
   generatedAt: new Date().toISOString(),
-  standard: 'axe-core WCAG 2.0/2.1/2.2 A and AA tags',
+  standard: 'axe-core WCAG 2.0/2.1/2.2 A and AA tags, and this site’s own measurements (scripts/a11y-checks.mjs)',
   routes,
-  summary: { routesAudited: accessibility.length, violationsByImpact: counts, layoutIssues: layoutIssues.length, failures: failures.length, controlPagesChecked, controlIssues: controlIssues.length },
+  summary: { pagesAudited: accessibility.pages, accessibilityIssues: accessibility.problems.length, layoutIssues: layoutIssues.length, failures: failures.length },
   failures,
   layoutIssues,
-  controlIssues,
+  accessibilityIssues: accessibility.problems,
   menuIssues,
   holidayIssues,
   homePhotoIssues: homePhotos.problems,
@@ -296,11 +175,11 @@ const report = {
   campaignIssues: campaign.problems,
   appearanceIssues: appearance.problems,
   weatherIssues: weather.problems,
-  accessibility,
+  accessibility: accessibility.report,
 }
 writeFileSync(reportPath, JSON.stringify(report, null, 2) + '\n')
-console.log(`Browser audit: ${accessibility.length}/${routes.length} routes; axe violations ${JSON.stringify(counts)}; layout issues at 320px and 1280px ${layoutIssues.length}; route failures ${failures.length}.`)
-console.log(`Contrast: the controls and text of ${controlPagesChecked} pages in dark and light mode, each in both color schemes; ${controlIssues.length} below WCAG AA.`)
+console.log(`Main pages: ${routes.length} opened at 1280px and 320px; ${failures.length} failure(s), ${layoutIssues.length} layout issue(s).`)
+console.log(`Accessibility: ${accessibility.problems.length} problem(s) on ${accessibility.pages} pages in light and dark, at laptop and phone width, and ${accessibility.popups} pop-ups.`)
 console.log(`Site menu: ${menuIssues.length} problem(s) across its bar, two-pane and phone layouts.`)
 console.log(`Easter eggs: ${holidayIssues.length} problem(s) with the holidays, in season and out, and the Tomcat.`)
 console.log(`Home page photos: ${homePhotos.problems.length} problem(s) with ${homePhotos.measured} lines of words over ${homePhotos.photos} photos.`)
@@ -309,10 +188,12 @@ console.log(`Campaign page: ${campaign.problems.length} problem(s) with ${campai
 console.log(`Appearance: ${appearance.problems.length} problem(s) in ${appearance.cases} cases by day, by night and as the sun sets.`)
 console.log(`Weather: ${weather.problems.length} problem(s) with ${weather.measured} lines of words in front of it.`)
 console.log(`Visual QA screenshots and full accessibility report: ${reportPath}`)
-if (failures.length || layoutIssues.length || counts.critical > 0 || controlIssues.length || controlPagesChecked === 0 || menuIssues.length || holidayIssues.length || homePhotos.problems.length || homePhotos.measured === 0 || waking.problems.length || waking.pages === 0 || campaign.problems.length || appearance.problems.length || appearance.cases === 0 || weather.problems.length || weather.measured === 0) {
+if (failures.length || layoutIssues.length || accessibility.problems.length || accessibility.pages === 0 || accessibility.popups === 0 || menuIssues.length || holidayIssues.length || homePhotos.problems.length || homePhotos.measured === 0 || waking.problems.length || waking.pages === 0 || campaign.problems.length || appearance.problems.length || appearance.cases === 0 || weather.problems.length || weather.measured === 0) {
   for (const issue of failures) console.error(`BROWSER VERIFY FAILED: ${issue.route}: ${issue.issue}`)
   for (const issue of layoutIssues) console.error(`LAYOUT ISSUE: ${issue.route}: ${JSON.stringify(issue)}`)
-  for (const c of controlIssues) console.error(`CONTRAST: ${c.route} (${c.scheme ?? 'load'}): ${c.issue ?? `${c.control} is ${c.ratio}:1, needs ${c.need}:1 (${c.colors})`}`)
+  for (const a of accessibility.problems) console.error(`ACCESSIBILITY: ${a}`)
+  if (accessibility.pages === 0) console.error('ACCESSIBILITY: no pages were checked')
+  if (accessibility.popups === 0) console.error('ACCESSIBILITY: no pop-ups were opened')
   for (const m of menuIssues) console.error(`SITE MENU: ${m}`)
   for (const h of holidayIssues) console.error(`HOLIDAYS: ${h}`)
   for (const p of homePhotos.problems) console.error(`HOME PHOTOS: ${p}`)
@@ -324,11 +205,7 @@ if (failures.length || layoutIssues.length || counts.critical > 0 || controlIssu
   if (appearance.cases === 0) console.error('APPEARANCE: no cases were tried')
   for (const w of weather.problems) console.error(`WEATHER: ${w}`)
   if (weather.measured === 0) console.error('WEATHER: no words were measured')
-  if (controlPagesChecked === 0) console.error('CONTRAST: no pages were checked')
-  if (counts.critical > 0) console.error(`ACCESSIBILITY: ${counts.critical} critical axe violation group(s); see ${reportPath}`)
   process.exitCode = 1
-} else if (counts.serious > 0) {
-  console.warn(`Accessibility review needed: ${counts.serious} serious axe violation group(s); see the uploaded report. Critical issues and 320px overflow fail this check.`)
 } else {
-  console.log('Browser smoke tests passed: core routes load, expose a main landmark, and fit a 320px viewport; no critical axe violations.')
+  console.log('Every browser check passed.')
 }

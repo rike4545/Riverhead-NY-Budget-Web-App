@@ -16,6 +16,7 @@ export default function ExperienceFooter() {
           <p className="rbl-foot-links">
             <a href={`${base}/sources/`}>Where the information comes from →</a>
             <a href={`${base}/data-quality/`}>When the information was updated →</a>
+            <a href={`${base}/accessibility/`}>Accessibility →</a>
             <a href="https://ko-fi.com/riker" rel="noopener">Support this independent site on Ko-fi →</a>
             <a href={`${base}${HIDDEN_PAGE}`} className="rbl-foot-leaf" title="A page that isn’t in the menu" aria-label="A page that isn’t in the menu"><Leaf size={16} aria-hidden="true" /></a>
           </p>

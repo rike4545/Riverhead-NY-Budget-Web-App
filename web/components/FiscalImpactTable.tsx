@@ -129,7 +129,7 @@ export default function FiscalImpactTable({ resolutions, meetingRecord, voteDeta
       <section style={{ ...card, display: 'flex', gap: 10, flexWrap: 'wrap', alignItems: 'center' }}>
         <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
           {([['all', `All ${resolutions.length}`], ['corrections', `Corrections (${correctionCount})`], ...(moneyCount > 0 ? [['money', `Has a dollar figure (${moneyCount})`] as const] : []), ...(statedCount > 0 ? [['stated', `Resolution states a cost (${statedCount})`] as const] : []), ...(accountCount > 0 ? [['accounts', `Names a budget account (${accountCount})`] as const] : [])] as const).map(([v, label]) => (
-            <button key={v} onClick={() => setView(v)} style={{
+            <button key={v} aria-pressed={view === v} onClick={() => setView(v)} style={{
               padding: '8px 13px', borderRadius: 9, border: '1px solid', cursor: 'pointer', fontWeight: 800, fontSize: 13.5,
               borderColor: view === v ? 'var(--rbl-accent-border)' : 'var(--rbl-border-strong)', background: view === v ? 'var(--rbl-fill-accent)' : 'var(--rbl-surface)', color: view === v ? 'white' : 'var(--rbl-text-strong)',
             }}>{label}</button>
@@ -140,7 +140,7 @@ export default function FiscalImpactTable({ resolutions, meetingRecord, voteDeta
       </section>
 
       <section style={card}>
-        <div style={{ color: 'var(--rbl-text-body)', fontWeight: 700, marginBottom: 8, fontSize: 14 }}>{rows.length} resolutions</div>
+        <div role="status" style={{ color: 'var(--rbl-text-body)', fontWeight: 700, marginBottom: 8, fontSize: 14 }}>{rows.length} resolutions</div>
         <div style={{ overflowX: 'auto' }}>
           <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 13.5 }}>
             <thead>
