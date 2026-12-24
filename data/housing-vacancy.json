@@ -1,0 +1,579 @@
+{
+ "note": "Built by etl/build_housing_vacancy.py from U.S. Census Bureau tables. Do not edit by hand.",
+ "fetched": "2026-12-24",
+ "survey": {
+  "source": "U.S. Census Bureau, American Community Survey, 2020–2024 five-year estimates, tables B25002 and B25004",
+  "years": "2020–2024",
+  "suffolk": {
+   "name": "Suffolk County",
+   "homes": 580772,
+   "homesMargin": 234,
+   "vacant": 68207,
+   "vacantMargin": 1649,
+   "seasonal": 44136,
+   "seasonalMargin": 955,
+   "market": 12177,
+   "marketMargin": 1035,
+   "other": 11874,
+   "otherMargin": 957,
+   "migrant": 20,
+   "migrantMargin": 22,
+   "sold": 4604,
+   "soldMargin": 620,
+   "percent": {
+    "vacant": 11.7,
+    "seasonal": 7.6,
+    "market": 2.1,
+    "other": 2.0,
+    "migrant": 0.0
+   },
+   "percentMargin": {
+    "vacant": 0.3,
+    "seasonal": 0.2,
+    "market": 0.2,
+    "other": 0.2,
+    "migrant": 0.0
+   }
+  },
+  "towns": [
+   {
+    "name": "Shelter Island",
+    "homes": 3440,
+    "homesMargin": 300,
+    "vacant": 2059,
+    "vacantMargin": 192,
+    "seasonal": 1946,
+    "seasonalMargin": 209,
+    "market": 14,
+    "marketMargin": 33,
+    "other": 99,
+    "otherMargin": 80,
+    "migrant": 0,
+    "migrantMargin": 14,
+    "sold": 0,
+    "soldMargin": 14,
+    "percent": {
+     "vacant": 59.9,
+     "seasonal": 56.6,
+     "market": 0.4,
+     "other": 2.9,
+     "migrant": 0.0
+    },
+    "percentMargin": {
+     "vacant": 2.0,
+     "seasonal": 3.5,
+     "market": 1.0,
+     "other": 2.3,
+     "migrant": 0.4
+    }
+   },
+   {
+    "name": "East Hampton",
+    "homes": 22562,
+    "homesMargin": 323,
+    "vacant": 11311,
+    "vacantMargin": 304,
+    "seasonal": 10611,
+    "seasonalMargin": 347,
+    "market": 306,
+    "marketMargin": 154,
+    "other": 394,
+    "otherMargin": 152,
+    "migrant": 0,
+    "migrantMargin": 25,
+    "sold": 122,
+    "soldMargin": 115,
+    "percent": {
+     "vacant": 50.1,
+     "seasonal": 47.0,
+     "market": 1.4,
+     "other": 1.7,
+     "migrant": 0.0
+    },
+    "percentMargin": {
+     "vacant": 1.1,
+     "seasonal": 1.4,
+     "market": 0.7,
+     "other": 0.7,
+     "migrant": 0.1
+    }
+   },
+   {
+    "name": "Southampton",
+    "homes": 46089,
+    "homesMargin": 637,
+    "vacant": 19513,
+    "vacantMargin": 498,
+    "seasonal": 18346,
+    "seasonalMargin": 540,
+    "market": 553,
+    "marketMargin": 211,
+    "other": 594,
+    "otherMargin": 174,
+    "migrant": 20,
+    "migrantMargin": 22,
+    "sold": 214,
+    "soldMargin": 148,
+    "percent": {
+     "vacant": 42.3,
+     "seasonal": 39.8,
+     "market": 1.2,
+     "other": 1.3,
+     "migrant": 0.0
+    },
+    "percentMargin": {
+     "vacant": 0.9,
+     "seasonal": 1.0,
+     "market": 0.5,
+     "other": 0.4,
+     "migrant": 0.0
+    }
+   },
+   {
+    "name": "Southold",
+    "homes": 15564,
+    "homesMargin": 421,
+    "vacant": 5768,
+    "vacantMargin": 366,
+    "seasonal": 4682,
+    "seasonalMargin": 367,
+    "market": 600,
+    "marketMargin": 217,
+    "other": 486,
+    "otherMargin": 173,
+    "migrant": 0,
+    "migrantMargin": 25,
+    "sold": 169,
+    "soldMargin": 117,
+    "percent": {
+     "vacant": 37.1,
+     "seasonal": 30.1,
+     "market": 3.9,
+     "other": 3.1,
+     "migrant": 0.0
+    },
+    "percentMargin": {
+     "vacant": 2.1,
+     "seasonal": 2.2,
+     "market": 1.4,
+     "other": 1.1,
+     "migrant": 0.2
+    }
+   },
+   {
+    "name": "Riverhead",
+    "homes": 16498,
+    "homesMargin": 537,
+    "vacant": 2296,
+    "vacantMargin": 354,
+    "seasonal": 1150,
+    "seasonalMargin": 218,
+    "market": 694,
+    "marketMargin": 280,
+    "other": 452,
+    "otherMargin": 210,
+    "migrant": 0,
+    "migrantMargin": 29,
+    "sold": 412,
+    "soldMargin": 226,
+    "percent": {
+     "vacant": 13.9,
+     "seasonal": 7.0,
+     "market": 4.2,
+     "other": 2.7,
+     "migrant": 0.0
+    },
+    "percentMargin": {
+     "vacant": 2.1,
+     "seasonal": 1.3,
+     "market": 1.7,
+     "other": 1.3,
+     "migrant": 0.2
+    }
+   },
+   {
+    "name": "Brookhaven",
+    "homes": 179374,
+    "homesMargin": 1649,
+    "vacant": 12853,
+    "vacantMargin": 1056,
+    "seasonal": 3818,
+    "seasonalMargin": 463,
+    "market": 5415,
+    "marketMargin": 654,
+    "other": 3620,
+    "otherMargin": 648,
+    "migrant": 0,
+    "migrantMargin": 32,
+    "sold": 2612,
+    "soldMargin": 451,
+    "percent": {
+     "vacant": 7.2,
+     "seasonal": 2.1,
+     "market": 3.0,
+     "other": 2.0,
+     "migrant": 0.0
+    },
+    "percentMargin": {
+     "vacant": 0.6,
+     "seasonal": 0.3,
+     "market": 0.4,
+     "other": 0.4,
+     "migrant": 0.0
+    }
+   },
+   {
+    "name": "Islip",
+    "homes": 109533,
+    "homesMargin": 1498,
+    "vacant": 7328,
+    "vacantMargin": 625,
+    "seasonal": 2834,
+    "seasonalMargin": 283,
+    "market": 2361,
+    "marketMargin": 409,
+    "other": 2133,
+    "otherMargin": 348,
+    "migrant": 0,
+    "migrantMargin": 32,
+    "sold": 534,
+    "soldMargin": 190,
+    "percent": {
+     "vacant": 6.7,
+     "seasonal": 2.6,
+     "market": 2.2,
+     "other": 1.9,
+     "migrant": 0.0
+    },
+    "percentMargin": {
+     "vacant": 0.6,
+     "seasonal": 0.3,
+     "market": 0.4,
+     "other": 0.3,
+     "migrant": 0.0
+    }
+   },
+   {
+    "name": "Babylon",
+    "homes": 72583,
+    "homesMargin": 1200,
+    "vacant": 3498,
+    "vacantMargin": 531,
+    "seasonal": 385,
+    "seasonalMargin": 166,
+    "market": 1321,
+    "marketMargin": 315,
+    "other": 1792,
+    "otherMargin": 409,
+    "migrant": 0,
+    "migrantMargin": 32,
+    "sold": 260,
+    "soldMargin": 137,
+    "percent": {
+     "vacant": 4.8,
+     "seasonal": 0.5,
+     "market": 1.8,
+     "other": 2.5,
+     "migrant": 0.0
+    },
+    "percentMargin": {
+     "vacant": 0.7,
+     "seasonal": 0.2,
+     "market": 0.4,
+     "other": 0.6,
+     "migrant": 0.0
+    }
+   },
+   {
+    "name": "Huntington",
+    "homes": 73982,
+    "homesMargin": 1036,
+    "vacant": 2440,
+    "vacantMargin": 407,
+    "seasonal": 243,
+    "seasonalMargin": 111,
+    "market": 505,
+    "marketMargin": 184,
+    "other": 1692,
+    "otherMargin": 338,
+    "migrant": 0,
+    "migrantMargin": 32,
+    "sold": 78,
+    "soldMargin": 77,
+    "percent": {
+     "vacant": 3.3,
+     "seasonal": 0.3,
+     "market": 0.7,
+     "other": 2.3,
+     "migrant": 0.0
+    },
+    "percentMargin": {
+     "vacant": 0.5,
+     "seasonal": 0.1,
+     "market": 0.2,
+     "other": 0.5,
+     "migrant": 0.0
+    }
+   },
+   {
+    "name": "Smithtown",
+    "homes": 40714,
+    "homesMargin": 764,
+    "vacant": 1103,
+    "vacantMargin": 280,
+    "seasonal": 107,
+    "seasonalMargin": 64,
+    "market": 405,
+    "marketMargin": 193,
+    "other": 591,
+    "otherMargin": 205,
+    "migrant": 0,
+    "migrantMargin": 32,
+    "sold": 203,
+    "soldMargin": 86,
+    "percent": {
+     "vacant": 2.7,
+     "seasonal": 0.3,
+     "market": 1.0,
+     "other": 1.5,
+     "migrant": 0.0
+    },
+    "percentMargin": {
+     "vacant": 0.7,
+     "seasonal": 0.2,
+     "market": 0.5,
+     "other": 0.5,
+     "migrant": 0.1
+    }
+   }
+  ]
+ },
+ "riverhead": [
+  {
+   "years": "2010–2014",
+   "homes": 15301,
+   "homesMargin": 629,
+   "vacant": 2616,
+   "vacantMargin": 415,
+   "seasonal": 1833,
+   "seasonalMargin": 317,
+   "market": 542,
+   "marketMargin": 237,
+   "other": 241,
+   "otherMargin": 143,
+   "migrant": 0,
+   "migrantMargin": 24,
+   "sold": 312,
+   "soldMargin": 185,
+   "percent": {
+    "vacant": 17.1,
+    "seasonal": 12.0,
+    "market": 3.5,
+    "other": 1.6,
+    "migrant": 0.0
+   },
+   "percentMargin": {
+    "vacant": 2.6,
+    "seasonal": 2.0,
+    "market": 1.5,
+    "other": 0.9,
+    "migrant": 0.2
+   }
+  },
+  {
+   "years": "2015–2019",
+   "homes": 16483,
+   "homesMargin": 673,
+   "vacant": 3507,
+   "vacantMargin": 431,
+   "seasonal": 2455,
+   "seasonalMargin": 365,
+   "market": 610,
+   "marketMargin": 248,
+   "other": 442,
+   "otherMargin": 173,
+   "migrant": 0,
+   "migrantMargin": 25,
+   "sold": 108,
+   "soldMargin": 105,
+   "percent": {
+    "vacant": 21.3,
+    "seasonal": 14.9,
+    "market": 3.7,
+    "other": 2.7,
+    "migrant": 0.0
+   },
+   "percentMargin": {
+    "vacant": 2.5,
+    "seasonal": 2.1,
+    "market": 1.5,
+    "other": 1.0,
+    "migrant": 0.2
+   }
+  },
+  {
+   "years": "2020–2024",
+   "homes": 16498,
+   "homesMargin": 537,
+   "vacant": 2296,
+   "vacantMargin": 354,
+   "seasonal": 1150,
+   "seasonalMargin": 218,
+   "market": 694,
+   "marketMargin": 280,
+   "other": 452,
+   "otherMargin": 210,
+   "migrant": 0,
+   "migrantMargin": 29,
+   "sold": 412,
+   "soldMargin": 226,
+   "percent": {
+    "vacant": 13.9,
+    "seasonal": 7.0,
+    "market": 4.2,
+    "other": 2.7,
+    "migrant": 0.0
+   },
+   "percentMargin": {
+    "vacant": 2.1,
+    "seasonal": 1.3,
+    "market": 1.7,
+    "other": 1.3,
+    "migrant": 0.2
+   }
+  }
+ ],
+ "count": {
+  "source": "U.S. Census Bureau, 2020 Census, Demographic and Housing Characteristics, tables H3 and H5",
+  "day": "April 1, 2020",
+  "riverhead": {
+   "homes": 16310,
+   "vacant": 2431,
+   "seasonal": 1735,
+   "market": 464,
+   "other": 225,
+   "migrant": 7,
+   "percent": {
+    "vacant": 14.9,
+    "seasonal": 10.6,
+    "market": 2.8,
+    "other": 1.4,
+    "migrant": 0.0
+   }
+  },
+  "hamlets": [
+   {
+    "name": "Jamesport",
+    "homes": 1126,
+    "vacant": 437,
+    "seasonal": 393,
+    "market": 34,
+    "other": 10,
+    "migrant": 0,
+    "percent": {
+     "vacant": 38.8,
+     "seasonal": 34.9,
+     "market": 3.0,
+     "other": 0.9,
+     "migrant": 0.0
+    }
+   },
+   {
+    "name": "Baiting Hollow",
+    "homes": 1656,
+    "vacant": 575,
+    "seasonal": 504,
+    "market": 56,
+    "other": 15,
+    "migrant": 0,
+    "percent": {
+     "vacant": 34.7,
+     "seasonal": 30.4,
+     "market": 3.4,
+     "other": 0.9,
+     "migrant": 0.0
+    }
+   },
+   {
+    "name": "Northville",
+    "homes": 813,
+    "vacant": 193,
+    "seasonal": 162,
+    "market": 12,
+    "other": 19,
+    "migrant": 0,
+    "percent": {
+     "vacant": 23.7,
+     "seasonal": 19.9,
+     "market": 1.5,
+     "other": 2.3,
+     "migrant": 0.0
+    }
+   },
+   {
+    "name": "Aquebogue",
+    "homes": 1164,
+    "vacant": 195,
+    "seasonal": 137,
+    "market": 35,
+    "other": 23,
+    "migrant": 0,
+    "percent": {
+     "vacant": 16.8,
+     "seasonal": 11.8,
+     "market": 3.0,
+     "other": 2.0,
+     "migrant": 0.0
+    }
+   },
+   {
+    "name": "Wading River",
+    "homes": 3223,
+    "vacant": 434,
+    "seasonal": 322,
+    "market": 71,
+    "other": 41,
+    "migrant": 0,
+    "percent": {
+     "vacant": 13.5,
+     "seasonal": 10.0,
+     "market": 2.2,
+     "other": 1.3,
+     "migrant": 0.0
+    }
+   },
+   {
+    "name": "Calverton",
+    "homes": 3016,
+    "vacant": 237,
+    "seasonal": 84,
+    "market": 102,
+    "other": 46,
+    "migrant": 5,
+    "percent": {
+     "vacant": 7.9,
+     "seasonal": 2.8,
+     "market": 3.4,
+     "other": 1.5,
+     "migrant": 0.2
+    }
+   },
+   {
+    "name": "Riverhead",
+    "homes": 5763,
+    "vacant": 398,
+    "seasonal": 151,
+    "market": 158,
+    "other": 87,
+    "migrant": 2,
+    "percent": {
+     "vacant": 6.9,
+     "seasonal": 2.6,
+     "market": 2.7,
+     "other": 1.5,
+     "migrant": 0.0
+    }
+   }
+  ]
+ }
+}

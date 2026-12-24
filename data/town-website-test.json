@@ -1,0 +1,1557 @@
+{
+ "note": "What the tests behind /town-website/ found on the night of December 23 to 24, 2026 (the times are UTC). axe-core 4.10.3, WCAG 2.0 and 2.1 A and AA rules, in Chromium, on a laptop-sized and a phone-sized window, opened 11 seconds or more apart. Shares and counts on the page come from here.",
+ "pages": [
+  {
+   "url": "https://www.townofriverheadny.gov/",
+   "status": 200,
+   "opened": "2026-12-24T04:41:29Z",
+   "title": "Riverhead, NY | Official Website",
+   "lang": "en",
+   "documentLinks": {
+    "switchedOff": 37,
+    "cannotConvert": 3,
+    "on": 0
+   },
+   "faults": [
+    {
+     "rule": "color-contrast",
+     "criterion": "1.4.3",
+     "places": 1,
+     "code": "<a href=\"/MyAccount\" class=\"button\" id=\"loggedOutToolbarSignInButton\">Website Sign In</a>"
+    }
+   ],
+   "phoneFaults": [
+    {
+     "rule": "aria-required-children",
+     "places": 1,
+     "code": "<a class=\"nav-btn\" id=\"nav-open-btn\" href=\"#nav\" aria-haspopup=\"true\" role=\"menu\">Menu</a>"
+    },
+    {
+     "rule": "link-name",
+     "places": 1,
+     "code": "<a class=\"nav-btn\" id=\"nav-open-btn\" href=\"#nav\" aria-haspopup=\"true\" role=\"menu\">Menu</a>"
+    }
+   ],
+   "widthAt320": 320
+  },
+  {
+   "url": "https://www.townofriverheadny.gov/site/accessibility",
+   "status": 200,
+   "opened": "2026-12-24T04:52:20Z",
+   "title": "Site • Riverhead, NY • CivicEngage",
+   "lang": "en",
+   "documentLinks": {
+    "switchedOff": 0,
+    "cannotConvert": 1,
+    "on": 0
+   },
+   "faults": [
+    {
+     "rule": "color-contrast",
+     "criterion": "1.4.3",
+     "places": 1,
+     "code": "<a href=\"/MyAccount\" class=\"button\" id=\"loggedOutToolbarSignInButton\">Website Sign In</a>"
+    }
+   ],
+   "phoneFaults": [],
+   "widthAt320": 320
+  },
+  {
+   "url": "https://www.townofriverheadny.gov/101/Services",
+   "status": 200,
+   "opened": "2026-12-24T04:42:04Z",
+   "title": "Services | Riverhead, NY",
+   "lang": "en",
+   "documentLinks": {
+    "switchedOff": 13,
+    "cannotConvert": 2,
+    "on": 0
+   },
+   "faults": [
+    {
+     "rule": "color-contrast",
+     "criterion": "1.4.3",
+     "places": 1,
+     "code": "<a href=\"/MyAccount\" class=\"button\" id=\"loggedOutToolbarSignInButton\">Website Sign In</a>"
+    }
+   ],
+   "phoneFaults": [
+    {
+     "rule": "aria-required-children",
+     "places": 1,
+     "code": "<a class=\"nav-btn\" id=\"nav-open-btn\" href=\"#nav\" aria-haspopup=\"true\" role=\"menu\">Menu</a>"
+    },
+    {
+     "rule": "link-name",
+     "places": 1,
+     "code": "<a class=\"nav-btn\" id=\"nav-open-btn\" href=\"#nav\" aria-haspopup=\"true\" role=\"menu\">Menu</a>"
+    }
+   ],
+   "widthAt320": 320
+  },
+  {
+   "url": "https://www.townofriverheadny.gov/31/Departments",
+   "status": 200,
+   "opened": "2026-12-24T04:42:22Z",
+   "title": "Departments | Riverhead, NY",
+   "lang": "en",
+   "documentLinks": {
+    "switchedOff": 22,
+    "cannotConvert": 4,
+    "on": 0
+   },
+   "faults": [
+    {
+     "rule": "color-contrast",
+     "criterion": "1.4.3",
+     "places": 1,
+     "code": "<a href=\"/MyAccount\" class=\"button\" id=\"loggedOutToolbarSignInButton\">Website Sign In</a>"
+    }
+   ],
+   "phoneFaults": [
+    {
+     "rule": "aria-required-children",
+     "places": 1,
+     "code": "<a class=\"nav-btn\" id=\"nav-open-btn\" href=\"#nav\" aria-haspopup=\"true\" role=\"menu\">Menu</a>"
+    },
+    {
+     "rule": "link-name",
+     "places": 1,
+     "code": "<a class=\"nav-btn\" id=\"nav-open-btn\" href=\"#nav\" aria-haspopup=\"true\" role=\"menu\">Menu</a>"
+    }
+   ],
+   "widthAt320": 320
+  },
+  {
+   "url": "https://www.townofriverheadny.gov/9/How-Do-I",
+   "status": 200,
+   "opened": "2026-12-24T04:42:45Z",
+   "title": "How Do I... | Riverhead, NY",
+   "lang": "en",
+   "documentLinks": {
+    "switchedOff": 27,
+    "cannotConvert": 2,
+    "on": 0
+   },
+   "faults": [
+    {
+     "rule": "color-contrast",
+     "criterion": "1.4.3",
+     "places": 1,
+     "code": "<a href=\"/MyAccount\" class=\"button\" id=\"loggedOutToolbarSignInButton\">Website Sign In</a>"
+    }
+   ],
+   "phoneFaults": [
+    {
+     "rule": "aria-required-children",
+     "places": 1,
+     "code": "<a class=\"nav-btn\" id=\"nav-open-btn\" href=\"#nav\" aria-haspopup=\"true\" role=\"menu\">Menu</a>"
+    },
+    {
+     "rule": "link-name",
+     "places": 1,
+     "code": "<a class=\"nav-btn\" id=\"nav-open-btn\" href=\"#nav\" aria-haspopup=\"true\" role=\"menu\">Menu</a>"
+    }
+   ],
+   "widthAt320": 320
+  },
+  {
+   "url": "https://www.townofriverheadny.gov/27/Government",
+   "status": 200,
+   "opened": "2026-12-24T04:43:06Z",
+   "title": "Government | Riverhead, NY",
+   "lang": "en",
+   "documentLinks": {
+    "switchedOff": 12,
+    "cannotConvert": 2,
+    "on": 0
+   },
+   "faults": [
+    {
+     "rule": "color-contrast",
+     "criterion": "1.4.3",
+     "places": 1,
+     "code": "<a href=\"/MyAccount\" class=\"button\" id=\"loggedOutToolbarSignInButton\">Website Sign In</a>"
+    }
+   ],
+   "phoneFaults": [
+    {
+     "rule": "aria-required-children",
+     "places": 1,
+     "code": "<a class=\"nav-btn\" id=\"nav-open-btn\" href=\"#nav\" aria-haspopup=\"true\" role=\"menu\">Menu</a>"
+    },
+    {
+     "rule": "link-name",
+     "places": 1,
+     "code": "<a class=\"nav-btn\" id=\"nav-open-btn\" href=\"#nav\" aria-haspopup=\"true\" role=\"menu\">Menu</a>"
+    }
+   ],
+   "widthAt320": 320
+  },
+  {
+   "url": "https://www.townofriverheadny.gov/129/Agendas-Minutes",
+   "status": 200,
+   "opened": "2026-12-24T04:43:26Z",
+   "title": "Agendas & Minutes | Riverhead, NY",
+   "lang": "en",
+   "documentLinks": {
+    "switchedOff": 21,
+    "cannotConvert": 2,
+    "on": 0
+   },
+   "faults": [
+    {
+     "rule": "color-contrast",
+     "criterion": "1.4.3",
+     "places": 2,
+     "code": "<a href=\"/MyAccount\" class=\"button\" id=\"loggedOutToolbarSignInButton\">Website Sign In</a>"
+    }
+   ],
+   "phoneFaults": [
+    {
+     "rule": "aria-required-children",
+     "places": 1,
+     "code": "<a class=\"nav-btn\" id=\"nav-open-btn\" href=\"#nav\" aria-haspopup=\"true\" role=\"menu\">Menu</a>"
+    },
+    {
+     "rule": "link-name",
+     "places": 1,
+     "code": "<a class=\"nav-btn\" id=\"nav-open-btn\" href=\"#nav\" aria-haspopup=\"true\" role=\"menu\">Menu</a>"
+    }
+   ],
+   "widthAt320": 320
+  },
+  {
+   "url": "https://www.townofriverheadny.gov/213/Downtown-Revitalization-Projects",
+   "status": 200,
+   "opened": "2026-12-24T04:43:51Z",
+   "title": "Downtown Revitalization Projects | Riverhead, NY",
+   "lang": "en",
+   "documentLinks": {
+    "switchedOff": 23,
+    "cannotConvert": 2,
+    "on": 0
+   },
+   "faults": [
+    {
+     "rule": "color-contrast",
+     "criterion": "1.4.3",
+     "places": 1,
+     "code": "<a href=\"/MyAccount\" class=\"button\" id=\"loggedOutToolbarSignInButton\">Website Sign In</a>"
+    }
+   ],
+   "phoneFaults": [
+    {
+     "rule": "aria-required-children",
+     "places": 1,
+     "code": "<a class=\"nav-btn\" id=\"nav-open-btn\" href=\"#nav\" aria-haspopup=\"true\" role=\"menu\">Menu</a>"
+    },
+    {
+     "rule": "link-name",
+     "places": 1,
+     "code": "<a class=\"nav-btn\" id=\"nav-open-btn\" href=\"#nav\" aria-haspopup=\"true\" role=\"menu\">Menu</a>"
+    }
+   ],
+   "widthAt320": 320
+  },
+  {
+   "url": "https://www.townofriverheadny.gov/164/Online-Payments-Services",
+   "status": 200,
+   "opened": "2026-12-24T04:44:12Z",
+   "title": "Online Payments & Services | Riverhead, NY",
+   "lang": "en",
+   "documentLinks": {
+    "switchedOff": 13,
+    "cannotConvert": 2,
+    "on": 0
+   },
+   "faults": [
+    {
+     "rule": "color-contrast",
+     "criterion": "1.4.3",
+     "places": 1,
+     "code": "<a href=\"/MyAccount\" class=\"button\" id=\"loggedOutToolbarSignInButton\">Website Sign In</a>"
+    }
+   ],
+   "phoneFaults": [
+    {
+     "rule": "aria-required-children",
+     "places": 1,
+     "code": "<a class=\"nav-btn\" id=\"nav-open-btn\" href=\"#nav\" aria-haspopup=\"true\" role=\"menu\">Menu</a>"
+    },
+    {
+     "rule": "link-name",
+     "places": 1,
+     "code": "<a class=\"nav-btn\" id=\"nav-open-btn\" href=\"#nav\" aria-haspopup=\"true\" role=\"menu\">Menu</a>"
+    }
+   ],
+   "widthAt320": 320
+  },
+  {
+   "url": "https://www.townofriverheadny.gov/Jobs.aspx",
+   "status": 200,
+   "opened": "2026-12-24T04:44:33Z",
+   "title": "Jobs • Riverhead, NY • CivicEngage",
+   "lang": "en",
+   "documentLinks": {
+    "switchedOff": 13,
+    "cannotConvert": 2,
+    "on": 0
+   },
+   "faults": [
+    {
+     "rule": "color-contrast",
+     "criterion": "1.4.3",
+     "places": 1,
+     "code": "<a href=\"/MyAccount\" class=\"button\" id=\"loggedOutToolbarSignInButton\">Website Sign In</a>"
+    }
+   ],
+   "phoneFaults": [
+    {
+     "rule": "aria-required-children",
+     "places": 1,
+     "code": "<a class=\"nav-btn\" id=\"nav-open-btn\" href=\"#nav\" aria-haspopup=\"true\" role=\"menu\">Menu</a>"
+    },
+    {
+     "rule": "link-name",
+     "places": 1,
+     "code": "<a class=\"nav-btn\" id=\"nav-open-btn\" href=\"#nav\" aria-haspopup=\"true\" role=\"menu\">Menu</a>"
+    }
+   ],
+   "widthAt320": 320
+  },
+  {
+   "url": "https://www.townofriverheadny.gov/502/Document-Form-Center",
+   "status": 200,
+   "opened": "2026-12-24T04:44:55Z",
+   "title": "Document & Form Center | Riverhead, NY",
+   "lang": "en",
+   "documentLinks": {
+    "switchedOff": 13,
+    "cannotConvert": 2,
+    "on": 0
+   },
+   "faults": [
+    {
+     "rule": "color-contrast",
+     "criterion": "1.4.3",
+     "places": 1,
+     "code": "<a href=\"/MyAccount\" class=\"button\" id=\"loggedOutToolbarSignInButton\">Website Sign In</a>"
+    }
+   ],
+   "phoneFaults": [
+    {
+     "rule": "aria-required-children",
+     "places": 1,
+     "code": "<a class=\"nav-btn\" id=\"nav-open-btn\" href=\"#nav\" aria-haspopup=\"true\" role=\"menu\">Menu</a>"
+    },
+    {
+     "rule": "link-name",
+     "places": 1,
+     "code": "<a class=\"nav-btn\" id=\"nav-open-btn\" href=\"#nav\" aria-haspopup=\"true\" role=\"menu\">Menu</a>"
+    }
+   ],
+   "widthAt320": 320
+  },
+  {
+   "url": "https://www.townofriverheadny.gov/246/Media-Clips",
+   "status": 200,
+   "opened": "2026-12-24T04:45:13Z",
+   "title": "Social Media Platforms & Live Streams | Riverhead, NY",
+   "lang": "en",
+   "documentLinks": {
+    "switchedOff": 12,
+    "cannotConvert": 2,
+    "on": 0
+   },
+   "faults": [
+    {
+     "rule": "color-contrast",
+     "criterion": "1.4.3",
+     "places": 1,
+     "code": "<a href=\"/MyAccount\" class=\"button\" id=\"loggedOutToolbarSignInButton\">Website Sign In</a>"
+    },
+    {
+     "rule": "frame-title",
+     "criterion": "4.1.2",
+     "places": 1,
+     "code": "<iframe src=\"https://videoplayer.telvue.com/player/BjiipOg61Ac-YpNM5RFZy8f49fIMR7Kq/stream/1025?showtabssearch=false&show_title_description_"
+    }
+   ],
+   "phoneFaults": [
+    {
+     "rule": "aria-required-children",
+     "places": 1,
+     "code": "<a class=\"nav-btn\" id=\"nav-open-btn\" href=\"#nav\" aria-haspopup=\"true\" role=\"menu\">Menu</a>"
+    },
+    {
+     "rule": "link-name",
+     "places": 1,
+     "code": "<a class=\"nav-btn\" id=\"nav-open-btn\" href=\"#nav\" aria-haspopup=\"true\" role=\"menu\">Menu</a>"
+    }
+   ],
+   "widthAt320": 320
+  },
+  {
+   "url": "https://www.townofriverheadny.gov/244/Town-Board",
+   "status": 200,
+   "opened": "2026-12-24T04:45:34Z",
+   "title": "Town Board | Riverhead, NY",
+   "lang": "en",
+   "documentLinks": {
+    "switchedOff": 12,
+    "cannotConvert": 2,
+    "on": 0
+   },
+   "faults": [
+    {
+     "rule": "color-contrast",
+     "criterion": "1.4.3",
+     "places": 1,
+     "code": "<a href=\"/MyAccount\" class=\"button\" id=\"loggedOutToolbarSignInButton\">Website Sign In</a>"
+    }
+   ],
+   "phoneFaults": [
+    {
+     "rule": "aria-required-children",
+     "places": 1,
+     "code": "<a class=\"nav-btn\" id=\"nav-open-btn\" href=\"#nav\" aria-haspopup=\"true\" role=\"menu\">Menu</a>"
+    },
+    {
+     "rule": "link-name",
+     "places": 1,
+     "code": "<a class=\"nav-btn\" id=\"nav-open-btn\" href=\"#nav\" aria-haspopup=\"true\" role=\"menu\">Menu</a>"
+    }
+   ],
+   "widthAt320": 320
+  },
+  {
+   "url": "https://www.townofriverheadny.gov/456/Riverhead-America-250",
+   "status": 200,
+   "opened": "2026-12-24T04:45:51Z",
+   "title": "Riverhead America 250 | Riverhead, NY",
+   "lang": "en",
+   "documentLinks": {
+    "switchedOff": 17,
+    "cannotConvert": 2,
+    "on": 0
+   },
+   "faults": [
+    {
+     "rule": "color-contrast",
+     "criterion": "1.4.3",
+     "places": 1,
+     "code": "<a href=\"/MyAccount\" class=\"button\" id=\"loggedOutToolbarSignInButton\">Website Sign In</a>"
+    }
+   ],
+   "phoneFaults": [
+    {
+     "rule": "aria-required-children",
+     "places": 1,
+     "code": "<a class=\"nav-btn\" id=\"nav-open-btn\" href=\"#nav\" aria-haspopup=\"true\" role=\"menu\">Menu</a>"
+    },
+    {
+     "rule": "link-name",
+     "places": 1,
+     "code": "<a class=\"nav-btn\" id=\"nav-open-btn\" href=\"#nav\" aria-haspopup=\"true\" role=\"menu\">Menu</a>"
+    }
+   ],
+   "widthAt320": 320
+  },
+  {
+   "url": "https://www.townofriverheadny.gov/184/Town-Clerk",
+   "status": 200,
+   "opened": "2026-12-24T04:46:09Z",
+   "title": "Town Clerk | Riverhead, NY",
+   "lang": "en",
+   "documentLinks": {
+    "switchedOff": 24,
+    "cannotConvert": 3,
+    "on": 0
+   },
+   "faults": [
+    {
+     "rule": "color-contrast",
+     "criterion": "1.4.3",
+     "places": 1,
+     "code": "<a href=\"/MyAccount\" class=\"button\" id=\"loggedOutToolbarSignInButton\">Website Sign In</a>"
+    }
+   ],
+   "phoneFaults": [
+    {
+     "rule": "aria-required-children",
+     "places": 1,
+     "code": "<a class=\"nav-btn\" id=\"nav-open-btn\" href=\"#nav\" aria-haspopup=\"true\" role=\"menu\">Menu</a>"
+    },
+    {
+     "rule": "link-name",
+     "places": 1,
+     "code": "<a class=\"nav-btn\" id=\"nav-open-btn\" href=\"#nav\" aria-haspopup=\"true\" role=\"menu\">Menu</a>"
+    }
+   ],
+   "widthAt320": 320
+  },
+  {
+   "url": "https://www.townofriverheadny.gov/204/Assessor",
+   "status": 200,
+   "opened": "2026-12-24T04:46:26Z",
+   "title": "Assessor | Riverhead, NY",
+   "lang": "en",
+   "documentLinks": {
+    "switchedOff": 14,
+    "cannotConvert": 2,
+    "on": 0
+   },
+   "faults": [
+    {
+     "rule": "color-contrast",
+     "criterion": "1.4.3",
+     "places": 1,
+     "code": "<a href=\"/MyAccount\" class=\"button\" id=\"loggedOutToolbarSignInButton\">Website Sign In</a>"
+    }
+   ],
+   "phoneFaults": [
+    {
+     "rule": "aria-required-children",
+     "places": 1,
+     "code": "<a class=\"nav-btn\" id=\"nav-open-btn\" href=\"#nav\" aria-haspopup=\"true\" role=\"menu\">Menu</a>"
+    },
+    {
+     "rule": "link-name",
+     "places": 1,
+     "code": "<a class=\"nav-btn\" id=\"nav-open-btn\" href=\"#nav\" aria-haspopup=\"true\" role=\"menu\">Menu</a>"
+    }
+   ],
+   "widthAt320": 320
+  },
+  {
+   "url": "https://www.townofriverheadny.gov/Water-District-12/Paperless-Water-Billing-55",
+   "status": 404,
+   "opened": "2026-12-24T04:46:43Z",
+   "title": "Custom404 • Riverhead, NY • CivicEngage",
+   "lang": "en",
+   "documentLinks": {
+    "switchedOff": 12,
+    "cannotConvert": 2,
+    "on": 0
+   },
+   "faults": [],
+   "phoneFaults": [
+    {
+     "rule": "aria-required-children",
+     "places": 1,
+     "code": "<a class=\"nav-btn\" id=\"nav-open-btn\" href=\"#nav\" aria-haspopup=\"true\" role=\"menu\" style=\"right: 0px; bottom: auto;\">Menu</a>"
+    },
+    {
+     "rule": "link-name",
+     "places": 1,
+     "code": "<a class=\"nav-btn\" id=\"nav-open-btn\" href=\"#nav\" aria-haspopup=\"true\" role=\"menu\" style=\"right: 0px; bottom: auto;\">Menu</a>"
+    }
+   ],
+   "widthAt320": 320
+  },
+  {
+   "url": "https://www.townofriverheadny.gov/187/Senior-Citizen-Programs",
+   "status": 200,
+   "opened": "2026-12-24T04:46:59Z",
+   "title": "Senior Citizen Programs | Riverhead, NY",
+   "lang": "en",
+   "documentLinks": {
+    "switchedOff": 16,
+    "cannotConvert": 4,
+    "on": 0
+   },
+   "faults": [
+    {
+     "rule": "color-contrast",
+     "criterion": "1.4.3",
+     "places": 1,
+     "code": "<a href=\"/MyAccount\" class=\"button\" id=\"loggedOutToolbarSignInButton\">Website Sign In</a>"
+    }
+   ],
+   "phoneFaults": [
+    {
+     "rule": "aria-required-children",
+     "places": 1,
+     "code": "<a class=\"nav-btn\" id=\"nav-open-btn\" href=\"#nav\" aria-haspopup=\"true\" role=\"menu\">Menu</a>"
+    },
+    {
+     "rule": "link-name",
+     "places": 1,
+     "code": "<a class=\"nav-btn\" id=\"nav-open-btn\" href=\"#nav\" aria-haspopup=\"true\" role=\"menu\">Menu</a>"
+    }
+   ],
+   "widthAt320": 320
+  },
+  {
+   "url": "https://www.townofriverheadny.gov/list.aspx",
+   "status": 200,
+   "opened": "2026-12-24T04:47:17Z",
+   "title": "Notify Me • Riverhead, NY • CivicEngage",
+   "lang": "en",
+   "documentLinks": {
+    "switchedOff": 12,
+    "cannotConvert": 2,
+    "on": 0
+   },
+   "faults": [
+    {
+     "rule": "color-contrast",
+     "criterion": "1.4.3",
+     "places": 1,
+     "code": "<a href=\"/MyAccount\" class=\"button\" id=\"loggedOutToolbarSignInButton\">Website Sign In</a>"
+    }
+   ],
+   "phoneFaults": [
+    {
+     "rule": "aria-required-children",
+     "places": 1,
+     "code": "<a class=\"nav-btn\" id=\"nav-open-btn\" href=\"#nav\" aria-haspopup=\"true\" role=\"menu\">Menu</a>"
+    },
+    {
+     "rule": "link-name",
+     "places": 1,
+     "code": "<a class=\"nav-btn\" id=\"nav-open-btn\" href=\"#nav\" aria-haspopup=\"true\" role=\"menu\">Menu</a>"
+    }
+   ],
+   "widthAt320": 320
+  },
+  {
+   "url": "https://www.townofriverheadny.gov/462/Channel-22---Live-Streams-and-Video-Arch",
+   "status": 200,
+   "opened": "2026-12-24T04:47:35Z",
+   "title": "Channel 22 - Live Streams and Video Archive | Riverhead, NY",
+   "lang": "en",
+   "documentLinks": {
+    "switchedOff": 12,
+    "cannotConvert": 2,
+    "on": 0
+   },
+   "faults": [
+    {
+     "rule": "color-contrast",
+     "criterion": "1.4.3",
+     "places": 1,
+     "code": "<a href=\"/MyAccount\" class=\"button\" id=\"loggedOutToolbarSignInButton\">Website Sign In</a>"
+    },
+    {
+     "rule": "frame-title",
+     "criterion": "4.1.2",
+     "places": 1,
+     "code": "<iframe src=\"https://videoplayer.telvue.com/player/BjiipOg61Ac-YpNM5RFZy8f49fIMR7Kq/stream/1025?showtabssearch=false&show_title_description_"
+    }
+   ],
+   "phoneFaults": [
+    {
+     "rule": "aria-required-children",
+     "places": 1,
+     "code": "<a class=\"nav-btn\" id=\"nav-open-btn\" href=\"#nav\" aria-haspopup=\"true\" role=\"menu\">Menu</a>"
+    },
+    {
+     "rule": "link-name",
+     "places": 1,
+     "code": "<a class=\"nav-btn\" id=\"nav-open-btn\" href=\"#nav\" aria-haspopup=\"true\" role=\"menu\">Menu</a>"
+    }
+   ],
+   "widthAt320": 320
+  },
+  {
+   "url": "https://www.townofriverheadny.gov/452/Maps-Geographic-Information-System-GIS",
+   "status": 200,
+   "opened": "2026-12-24T04:47:52Z",
+   "title": "Maps / Geographic Information System (GIS) | Riverhead, NY",
+   "lang": "en",
+   "documentLinks": {
+    "switchedOff": 12,
+    "cannotConvert": 2,
+    "on": 0
+   },
+   "faults": [
+    {
+     "rule": "aria-prohibited-attr",
+     "criterion": "4.1.2",
+     "places": 1,
+     "code": "<a target=\"_blank\" class=\"\" rel=\"noopener\" aria-label=\" Opens in new window\"></a>"
+    },
+    {
+     "rule": "color-contrast",
+     "criterion": "1.4.3",
+     "places": 1,
+     "code": "<a href=\"/MyAccount\" class=\"button\" id=\"loggedOutToolbarSignInButton\">Website Sign In</a>"
+    }
+   ],
+   "phoneFaults": [
+    {
+     "rule": "aria-required-children",
+     "places": 1,
+     "code": "<a class=\"nav-btn\" id=\"nav-open-btn\" href=\"#nav\" aria-haspopup=\"true\" role=\"menu\">Menu</a>"
+    },
+    {
+     "rule": "link-name",
+     "places": 1,
+     "code": "<a class=\"nav-btn\" id=\"nav-open-btn\" href=\"#nav\" aria-haspopup=\"true\" role=\"menu\">Menu</a>"
+    }
+   ],
+   "widthAt320": 320
+  },
+  {
+   "url": "https://www.townofriverheadny.gov/186/Sewer-District",
+   "status": 200,
+   "opened": "2026-12-24T04:48:10Z",
+   "title": "Sewer District | Riverhead, NY",
+   "lang": "en",
+   "documentLinks": {
+    "switchedOff": 37,
+    "cannotConvert": 4,
+    "on": 0
+   },
+   "faults": [
+    {
+     "rule": "color-contrast",
+     "criterion": "1.4.3",
+     "places": 1,
+     "code": "<a href=\"/MyAccount\" class=\"button\" id=\"loggedOutToolbarSignInButton\">Website Sign In</a>"
+    }
+   ],
+   "phoneFaults": [
+    {
+     "rule": "aria-required-children",
+     "places": 1,
+     "code": "<a class=\"nav-btn\" id=\"nav-open-btn\" href=\"#nav\" aria-haspopup=\"true\" role=\"menu\">Menu</a>"
+    },
+    {
+     "rule": "link-name",
+     "places": 1,
+     "code": "<a class=\"nav-btn\" id=\"nav-open-btn\" href=\"#nav\" aria-haspopup=\"true\" role=\"menu\">Menu</a>"
+    }
+   ],
+   "widthAt320": 320
+  },
+  {
+   "url": "https://www.townofriverheadny.gov/Directory.aspx",
+   "status": 200,
+   "opened": "2026-12-24T04:52:38Z",
+   "title": "Staff Directory • Riverhead, NY • CivicEngage",
+   "lang": "en",
+   "documentLinks": {
+    "switchedOff": 0,
+    "cannotConvert": 0,
+    "on": 0
+   },
+   "faults": [
+    {
+     "rule": "color-contrast",
+     "criterion": "1.4.3",
+     "places": 1,
+     "code": "<a href=\"/MyAccount\" class=\"button\" id=\"loggedOutToolbarSignInButton\">Website Sign In</a>"
+    }
+   ],
+   "phoneFaults": [
+    {
+     "rule": "aria-hidden-focus",
+     "places": 1,
+     "code": "<ol id=\"mainNavMenu\" data-parent=\"1\" class=\"rootNavMenu\" role=\"menu\" aria-hidden=\"true\">"
+    },
+    {
+     "rule": "aria-required-children",
+     "places": 2,
+     "code": "<a class=\"nav-btn\" id=\"nav-open-btn\" href=\"#nav\" aria-haspopup=\"true\" role=\"menu\">Menu</a>"
+    },
+    {
+     "rule": "aria-required-parent",
+     "places": 1,
+     "code": "<button class=\"nav-link position-relative\" id=\"nav-people-tab\" data-bs-toggle=\"pill\" data-bs-target=\"#nav-people\" type=\"button\" role=\"tab\" a"
+    },
+    {
+     "rule": "link-name",
+     "places": 1,
+     "code": "<a class=\"nav-btn\" id=\"nav-open-btn\" href=\"#nav\" aria-haspopup=\"true\" role=\"menu\">Menu</a>"
+    },
+    {
+     "rule": "listitem",
+     "places": 1,
+     "code": "<li class=\"nav-item pb-2\">"
+    }
+   ],
+   "widthAt320": 320
+  },
+  {
+   "url": "https://www.townofriverheadny.gov/282/Town-Board-Meeting-Schedule",
+   "status": 200,
+   "opened": "2026-12-24T04:48:46Z",
+   "title": "Town Board Meeting Schedule | Riverhead, NY",
+   "lang": "en",
+   "documentLinks": {
+    "switchedOff": 13,
+    "cannotConvert": 2,
+    "on": 0
+   },
+   "faults": [
+    {
+     "rule": "color-contrast",
+     "criterion": "1.4.3",
+     "places": 4,
+     "code": "<a href=\"/MyAccount\" class=\"button\" id=\"loggedOutToolbarSignInButton\">Website Sign In</a>"
+    }
+   ],
+   "phoneFaults": [
+    {
+     "rule": "aria-required-children",
+     "places": 1,
+     "code": "<a class=\"nav-btn\" id=\"nav-open-btn\" href=\"#nav\" aria-haspopup=\"true\" role=\"menu\">Menu</a>"
+    },
+    {
+     "rule": "link-name",
+     "places": 1,
+     "code": "<a class=\"nav-btn\" id=\"nav-open-btn\" href=\"#nav\" aria-haspopup=\"true\" role=\"menu\">Menu</a>"
+    }
+   ],
+   "widthAt320": 320
+  },
+  {
+   "url": "https://www.townofriverheadny.gov/FormCenter/Engineering-13/Street-Light-Problem-56",
+   "status": 200,
+   "opened": "2026-12-24T04:49:04Z",
+   "title": "Form Center • Street Light Problem • Riverhead, NY",
+   "lang": "en",
+   "documentLinks": {
+    "switchedOff": 12,
+    "cannotConvert": 2,
+    "on": 0
+   },
+   "faults": [
+    {
+     "rule": "color-contrast",
+     "criterion": "1.4.3",
+     "places": 1,
+     "code": "<a href=\"/MyAccount\" class=\"button\" id=\"loggedOutToolbarSignInButton\">Website Sign In</a>"
+    }
+   ],
+   "phoneFaults": [
+    {
+     "rule": "aria-required-children",
+     "places": 1,
+     "code": "<a class=\"nav-btn\" id=\"nav-open-btn\" href=\"#nav\" aria-haspopup=\"true\" role=\"menu\">Menu</a>"
+    },
+    {
+     "rule": "link-name",
+     "places": 1,
+     "code": "<a class=\"nav-btn\" id=\"nav-open-btn\" href=\"#nav\" aria-haspopup=\"true\" role=\"menu\">Menu</a>"
+    }
+   ],
+   "widthAt320": 320
+  },
+  {
+   "url": "https://www.townofriverheadny.gov/AlertCenter.aspx",
+   "status": 200,
+   "opened": "2026-12-24T04:49:21Z",
+   "title": "Alert Center • Riverhead, NY • CivicEngage",
+   "lang": "en",
+   "documentLinks": {
+    "switchedOff": 12,
+    "cannotConvert": 2,
+    "on": 0
+   },
+   "faults": [
+    {
+     "rule": "color-contrast",
+     "criterion": "1.4.3",
+     "places": 1,
+     "code": "<a href=\"/MyAccount\" class=\"button\" id=\"loggedOutToolbarSignInButton\">Website Sign In</a>"
+    }
+   ],
+   "phoneFaults": [
+    {
+     "rule": "aria-required-children",
+     "places": 1,
+     "code": "<a class=\"nav-btn\" id=\"nav-open-btn\" href=\"#nav\" aria-haspopup=\"true\" role=\"menu\">Menu</a>"
+    },
+    {
+     "rule": "link-name",
+     "places": 1,
+     "code": "<a class=\"nav-btn\" id=\"nav-open-btn\" href=\"#nav\" aria-haspopup=\"true\" role=\"menu\">Menu</a>"
+    }
+   ],
+   "widthAt320": 320
+  },
+  {
+   "url": "https://www.townofriverheadny.gov/QuickLinks.aspx?CID=15",
+   "status": 200,
+   "opened": "2026-12-24T04:52:57Z",
+   "title": "Quick Links • Helpful Links • Riverhead, NY",
+   "lang": "en",
+   "documentLinks": {
+    "switchedOff": 0,
+    "cannotConvert": 0,
+    "on": 0
+   },
+   "faults": [
+    {
+     "rule": "color-contrast",
+     "criterion": "1.4.3",
+     "places": 1,
+     "code": "<a href=\"/AlertCenter/#pagecontent21\" id=\"1_lnkMobile\" class=\"mobileAlertbarLink\">Merry Christmas - Click for Details</a>"
+    }
+   ],
+   "phoneFaults": [],
+   "widthAt320": 320
+  },
+  {
+   "url": "https://www.townofriverheadny.gov/QuickLinks.aspx?CID=16",
+   "status": 200,
+   "opened": "2026-12-24T04:53:13Z",
+   "title": "Quick Links • Site Links • Riverhead, NY",
+   "lang": "en",
+   "documentLinks": {
+    "switchedOff": 0,
+    "cannotConvert": 0,
+    "on": 0
+   },
+   "faults": [
+    {
+     "rule": "color-contrast",
+     "criterion": "1.4.3",
+     "places": 1,
+     "code": "<a href=\"/AlertCenter/#pagecontent21\" id=\"1_lnkMobile\" class=\"mobileAlertbarLink\">Merry Christmas - Click for Details</a>"
+    }
+   ],
+   "phoneFaults": [],
+   "widthAt320": 320
+  },
+  {
+   "url": "https://www.townofriverheadny.gov/sitemap",
+   "status": 200,
+   "opened": "2026-12-24T04:53:28Z",
+   "title": "Site Map • Riverhead, NY • CivicEngage",
+   "lang": "en",
+   "documentLinks": {
+    "switchedOff": 0,
+    "cannotConvert": 0,
+    "on": 0
+   },
+   "faults": [
+    {
+     "rule": "color-contrast",
+     "criterion": "1.4.3",
+     "places": 1,
+     "code": "<a href=\"/MyAccount\" class=\"button\" id=\"loggedOutToolbarSignInButton\">Website Sign In</a>"
+    }
+   ],
+   "phoneFaults": [
+    {
+     "rule": "aria-hidden-focus",
+     "places": 1,
+     "code": "<ol id=\"mainNavMenu\" data-parent=\"1\" class=\"rootNavMenu\" role=\"menu\" aria-hidden=\"true\">"
+    },
+    {
+     "rule": "aria-required-children",
+     "places": 1,
+     "code": "<a class=\"nav-btn\" id=\"nav-open-btn\" href=\"#nav\" aria-haspopup=\"true\" role=\"menu\">Menu</a>"
+    },
+    {
+     "rule": "link-name",
+     "places": 1,
+     "code": "<a class=\"nav-btn\" id=\"nav-open-btn\" href=\"#nav\" aria-haspopup=\"true\" role=\"menu\">Menu</a>"
+    }
+   ],
+   "widthAt320": 320
+  },
+  {
+   "url": "https://www.townofriverheadny.gov/copyright",
+   "status": 200,
+   "opened": "2026-12-24T04:53:48Z",
+   "title": "Pages • Riverhead, NY • CivicEngage",
+   "lang": "en",
+   "documentLinks": {
+    "switchedOff": 0,
+    "cannotConvert": 0,
+    "on": 0
+   },
+   "faults": [
+    {
+     "rule": "color-contrast",
+     "criterion": "1.4.3",
+     "places": 1,
+     "code": "<a href=\"/MyAccount\" class=\"button\" id=\"loggedOutToolbarSignInButton\">Website Sign In</a>"
+    }
+   ],
+   "phoneFaults": [
+    {
+     "rule": "aria-required-children",
+     "places": 1,
+     "code": "<a class=\"nav-btn\" id=\"nav-open-btn\" href=\"#nav\" aria-haspopup=\"true\" role=\"menu\">Menu</a>"
+    },
+    {
+     "rule": "link-name",
+     "places": 1,
+     "code": "<a class=\"nav-btn\" id=\"nav-open-btn\" href=\"#nav\" aria-haspopup=\"true\" role=\"menu\">Menu</a>"
+    }
+   ],
+   "widthAt320": 320
+  },
+  {
+   "url": "https://www.townofriverheadny.gov/site/privacy",
+   "status": 200,
+   "opened": "2026-12-24T04:54:04Z",
+   "title": "Site • Riverhead, NY • CivicEngage",
+   "lang": "en",
+   "documentLinks": {
+    "switchedOff": 0,
+    "cannotConvert": 1,
+    "on": 0
+   },
+   "faults": [],
+   "phoneFaults": [],
+   "widthAt320": 320
+  },
+  {
+   "url": "https://www.townofriverheadny.gov/453/Americans-with-Disabilities-Act-ADA-and-",
+   "status": 200,
+   "opened": "2026-12-24T05:01:21Z",
+   "title": "Americans with Disabilities Act (ADA) and Civil Rights Law (Title VI) | Riverhead, NY",
+   "lang": "en",
+   "documentLinks": {
+    "switchedOff": 14,
+    "cannotConvert": 2,
+    "on": 0
+   },
+   "faults": [
+    {
+     "rule": "color-contrast",
+     "criterion": "1.4.3",
+     "places": 1,
+     "code": "<a href=\"/MyAccount\" class=\"button\" id=\"loggedOutToolbarSignInButton\">Website Sign In</a>"
+    }
+   ],
+   "phoneFaults": [
+    {
+     "rule": "aria-required-children",
+     "places": 1,
+     "code": "<a class=\"nav-btn\" id=\"nav-open-btn\" href=\"#nav\" aria-haspopup=\"true\" role=\"menu\">Menu</a>"
+    },
+    {
+     "rule": "link-name",
+     "places": 1,
+     "code": "<a class=\"nav-btn\" id=\"nav-open-btn\" href=\"#nav\" aria-haspopup=\"true\" role=\"menu\">Menu</a>"
+    }
+   ],
+   "widthAt320": 320
+  },
+  {
+   "url": "https://www.townofriverheadny.gov/484/Disability-Advisory-Committee",
+   "status": 200,
+   "opened": "2026-12-24T05:01:42Z",
+   "title": "Disability Advisory Committee | Riverhead, NY",
+   "lang": "en",
+   "documentLinks": {
+    "switchedOff": 12,
+    "cannotConvert": 2,
+    "on": 0
+   },
+   "faults": [
+    {
+     "rule": "color-contrast",
+     "criterion": "1.4.3",
+     "places": 1,
+     "code": "<a href=\"/MyAccount\" class=\"button\" id=\"loggedOutToolbarSignInButton\">Website Sign In</a>"
+    }
+   ],
+   "phoneFaults": [
+    {
+     "rule": "aria-required-children",
+     "places": 1,
+     "code": "<a class=\"nav-btn\" id=\"nav-open-btn\" href=\"#nav\" aria-haspopup=\"true\" role=\"menu\">Menu</a>"
+    },
+    {
+     "rule": "link-name",
+     "places": 1,
+     "code": "<a class=\"nav-btn\" id=\"nav-open-btn\" href=\"#nav\" aria-haspopup=\"true\" role=\"menu\">Menu</a>"
+    }
+   ],
+   "widthAt320": 320
+  },
+  {
+   "url": "https://www.townofriverheadny.gov/166/Disabled-Resident-Resources",
+   "status": 200,
+   "opened": "2026-12-24T05:02:02Z",
+   "title": "Disabled Resident Resources | Riverhead, NY",
+   "lang": "en",
+   "documentLinks": {
+    "switchedOff": 13,
+    "cannotConvert": 2,
+    "on": 0
+   },
+   "faults": [
+    {
+     "rule": "color-contrast",
+     "criterion": "1.4.3",
+     "places": 1,
+     "code": "<a href=\"/MyAccount\" class=\"button\" id=\"loggedOutToolbarSignInButton\">Website Sign In</a>"
+    }
+   ],
+   "phoneFaults": [
+    {
+     "rule": "aria-required-children",
+     "places": 1,
+     "code": "<a class=\"nav-btn\" id=\"nav-open-btn\" href=\"#nav\" aria-haspopup=\"true\" role=\"menu\">Menu</a>"
+    },
+    {
+     "rule": "link-name",
+     "places": 1,
+     "code": "<a class=\"nav-btn\" id=\"nav-open-btn\" href=\"#nav\" aria-haspopup=\"true\" role=\"menu\">Menu</a>"
+    }
+   ],
+   "widthAt320": 320
+  }
+ ],
+ "services": [
+  {
+   "url": "https://tax.egov.basgov.com/riverhead/Search/Search",
+   "status": 200,
+   "opened": "2026-12-24T05:01:21Z",
+   "title": "Search",
+   "lang": "",
+   "faults": [
+    {
+     "rule": "color-contrast",
+     "criterion": "1.4.3",
+     "places": 9,
+     "code": "<a class=\"nav-link\" href=\"/riverhead/Search/Search\">Search</a>"
+    },
+    {
+     "rule": "html-has-lang",
+     "criterion": "3.1.1",
+     "places": 1,
+     "code": "<html>"
+    },
+    {
+     "rule": "image-alt",
+     "criterion": "1.1.1",
+     "places": 1,
+     "code": "<img src=\"/Images/RiverheadLogo.png\">"
+    },
+    {
+     "rule": "list",
+     "criterion": "1.3.1",
+     "places": 1,
+     "code": "<ul class=\"list-group list-group-flush\">"
+    },
+    {
+     "rule": "select-name",
+     "criterion": "4.1.2",
+     "places": 1,
+     "code": "<select class=\"form-control\" data-val=\"true\" data-val-number=\"The field SelectedSearchCollection_ID must be a number.\" data-val-required=\"Th"
+    }
+   ],
+   "phoneFaults": [],
+   "widthAt320": 360
+  },
+  {
+   "url": "https://wipp.edmundsgovtech.cloud/home?wippId=RVRH",
+   "status": 200,
+   "opened": "2026-12-24T05:01:36Z",
+   "title": "WIPP",
+   "lang": "en",
+   "faults": [],
+   "phoneFaults": [],
+   "widthAt320": 320
+  },
+  {
+   "url": "https://www.parkingticketassist.com/riverhead/index.jsp",
+   "status": 200,
+   "opened": "2026-12-24T05:01:49Z",
+   "title": "Parking Ticket Assist - FBS Justice Solutions",
+   "lang": "",
+   "faults": [
+    {
+     "rule": "color-contrast",
+     "criterion": "1.4.3",
+     "places": 6,
+     "code": "<h2>Pay or dispute your parking tickets online. <br>Secure. Convenient. Easy.</h2>"
+    },
+    {
+     "rule": "html-has-lang",
+     "criterion": "3.1.1",
+     "places": 1,
+     "code": "<html>"
+    }
+   ],
+   "phoneFaults": [],
+   "widthAt320": 320
+  },
+  {
+   "url": "https://townofriverheadny.nextrequest.com/",
+   "status": 200,
+   "opened": "2026-12-24T05:02:03Z",
+   "title": "Freedom of Information Law (FOIL)NextRequest - Modern FOIA & Public Records Request Software",
+   "lang": "en",
+   "faults": [],
+   "phoneFaults": [],
+   "widthAt320": 320
+  },
+  {
+   "url": "https://app.govoutreach.com/riverheadtownny/public/permits",
+   "status": 200,
+   "opened": "2026-12-24T05:02:20Z",
+   "title": "Town of Riverhead Permits",
+   "lang": "en",
+   "faults": [],
+   "phoneFaults": [],
+   "widthAt320": 320
+  },
+  {
+   "url": "https://riverheadny.portal.civicclerk.com/",
+   "status": 200,
+   "opened": "2026-12-24T05:02:36Z",
+   "title": "Events • Agendas & Minutes • CivicClerk",
+   "lang": "en",
+   "faults": [
+    {
+     "rule": "color-contrast",
+     "criterion": "1.4.3",
+     "places": 1,
+     "code": "<span style=\"color: rgb(44, 130, 201);\">Live Stream and Video Archives</span>"
+    }
+   ],
+   "phoneFaults": [],
+   "widthAt320": 320
+  },
+  {
+   "url": "https://ecode360.com/RI0508",
+   "status": 403,
+   "opened": "2026-12-24T05:02:54Z",
+   "title": "Just a moment...",
+   "lang": "en-us",
+   "faults": [
+    {
+     "rule": "meta-refresh",
+     "criterion": "2.2.1",
+     "places": 1,
+     "code": "<meta http-equiv=\"refresh\" content=\"360\">"
+    }
+   ],
+   "phoneFaults": [],
+   "widthAt320": 320
+  }
+ ],
+ "slideshow": {
+  "changesAtSeconds": [
+   4.1,
+   12.7,
+   21.8,
+   31
+  ],
+  "slides": 5,
+  "pauseButton": false
+ },
+ "phoneMenuButton": "<a class=\"nav-btn\" id=\"nav-open-btn\" href=\"#nav\" aria-haspopup=\"true\" role=\"menu\">Menu</a>",
+ "boardPhotos": [
+  "1.06.halpin",
+  "Kenneth Rothwell",
+  "Joann Waski",
+  "Robert Kern",
+  "Denise Merrifield"
+ ],
+ "streetLightForm": [
+  [
+   "First Name",
+   ""
+  ],
+  [
+   "Last Name",
+   ""
+  ],
+  [
+   "Address",
+   ""
+  ],
+  [
+   "Address Line 2",
+   ""
+  ],
+  [
+   "City",
+   ""
+  ],
+  [
+   "State",
+   ""
+  ],
+  [
+   "Zip Code",
+   ""
+  ],
+  [
+   "Contact Number",
+   ""
+  ],
+  [
+   "Email Address",
+   "off"
+  ]
+ ],
+ "documents": [
+  {
+   "num": "3356",
+   "link": "Beware of fraudulent emails impersonating Town Boards. Read on...",
+   "pages": 2,
+   "tagged": true,
+   "lang": "EN-US",
+   "title": "",
+   "letters": 1812,
+   "pagesWithNoText": 0,
+   "fields": 0,
+   "figures": [
+    3,
+    0
+   ],
+   "made": "D:20260226175157-05'00'",
+   "url": "https://www.townofriverheadny.gov/DocumentCenter/View/3356/Phishing-Emails-Public-Notice"
+  },
+  {
+   "num": "2201",
+   "link": "CH 255 Special Event Permit",
+   "pages": 7,
+   "tagged": true,
+   "lang": "EN-US",
+   "title": "TOWN OF RIVERHEAD",
+   "letters": 12776,
+   "pagesWithNoText": 1,
+   "fields": 0,
+   "figures": [
+    8,
+    0
+   ],
+   "made": "D:20240731155302-04'00'",
+   "url": "https://www.townofriverheadny.gov/DocumentCenter/View/2201/TOR-SpecialEventApplication"
+  },
+  {
+   "num": "2202",
+   "link": "Seniors Meals On Wheels",
+   "pages": 8,
+   "tagged": false,
+   "lang": "",
+   "title": "",
+   "letters": 9583,
+   "pagesWithNoText": 0,
+   "fields": 0,
+   "figures": [
+    0,
+    0
+   ],
+   "made": "D:20191119110649-08'00'",
+   "url": "https://www.townofriverheadny.gov/DocumentCenter/View/2202/TOR-Meals-on-Wheels-Program"
+  },
+  {
+   "num": "2788",
+   "link": "2026/27 Final Roll (PDF)",
+   "pages": 4621,
+   "tagged": false,
+   "lang": "",
+   "title": "Microsoft Word - RPS150P1FinalRollRev2026",
+   "letters": 12617391,
+   "pagesWithNoText": 0,
+   "fields": 0,
+   "figures": [
+    0,
+    0
+   ],
+   "made": "D:20260917134857-04'00'",
+   "url": "https://www.townofriverheadny.gov/DocumentCenter/View/2788/202627-Final-Roll-PDF"
+  },
+  {
+   "num": "453",
+   "link": "Code Complaint Form",
+   "pages": 1,
+   "tagged": true,
+   "lang": "",
+   "title": "TOWN OF RIVERHEAD",
+   "letters": 2648,
+   "pagesWithNoText": 0,
+   "fields": 0,
+   "figures": [
+    0,
+    0
+   ],
+   "made": "D:20070330102125-04'00'",
+   "url": "https://www.townofriverheadny.gov/DocumentCenter/View/453"
+  },
+  {
+   "num": "4276",
+   "link": "picture: news flash town seal",
+   "pages": 4,
+   "tagged": true,
+   "lang": "",
+   "title": "",
+   "letters": 1426,
+   "pagesWithNoText": 2,
+   "fields": 0,
+   "figures": [
+    0,
+    0
+   ],
+   "made": "D:20261223175201-05'00'",
+   "url": "https://www.townofriverheadny.gov/DocumentCenter/View/4276/12-23-26---State-of-Emergency---Coastal-Storm-w-SOE-2026-WE4-Declaration"
+  },
+  {
+   "num": "4273",
+   "link": "picture: Storm and Flood Weather Advisory",
+   "pages": 1,
+   "tagged": true,
+   "lang": "en-US",
+   "title": "Town of Riverhead",
+   "letters": 1258,
+   "pagesWithNoText": 0,
+   "fields": 0,
+   "figures": [
+    0,
+    0
+   ],
+   "made": "D:20261223152847-05'00'",
+   "url": "https://www.townofriverheadny.gov/DocumentCenter/View/4273/Weather-advisory-12-23-2026--4"
+  },
+  {
+   "num": "4260",
+   "link": "picture: news flash town seal",
+   "pages": 1,
+   "tagged": true,
+   "lang": "en",
+   "title": "",
+   "letters": 812,
+   "pagesWithNoText": 0,
+   "fields": 0,
+   "figures": [
+    0,
+    0
+   ],
+   "made": "D:20261218165645-05'00'",
+   "url": "https://www.townofriverheadny.gov/DocumentCenter/View/4260"
+  },
+  {
+   "num": "4259",
+   "link": "picture: news flash town seal",
+   "pages": 2,
+   "tagged": true,
+   "lang": "en",
+   "title": "",
+   "letters": 1780,
+   "pagesWithNoText": 0,
+   "fields": 0,
+   "figures": [
+    0,
+    0
+   ],
+   "made": "D:20261218155703-05'00'",
+   "url": "https://www.townofriverheadny.gov/DocumentCenter/View/4259"
+  },
+  {
+   "num": "4235",
+   "link": "picture: news flash police patch",
+   "pages": 19,
+   "tagged": false,
+   "lang": "",
+   "title": "",
+   "letters": 83788,
+   "pagesWithNoText": 0,
+   "fields": 0,
+   "figures": [
+    0,
+    0
+   ],
+   "made": "D:20240522145450",
+   "url": "https://www.townofriverheadny.gov/DocumentCenter/View/4235/Incidents-Between-121-and-1215-PDF"
+  },
+  {
+   "num": "4232",
+   "link": "picture: Closed Forest Trail Warning Sign",
+   "pages": 1,
+   "tagged": false,
+   "lang": "",
+   "title": "",
+   "letters": 562,
+   "pagesWithNoText": 0,
+   "fields": 0,
+   "figures": [
+    0,
+    0
+   ],
+   "made": "D:20261123174000",
+   "url": "https://www.townofriverheadny.gov/DocumentCenter/View/4232/SAFETY-ADVISORY-EPCAL-TRAIL--1751-Sound-Ave-Calverton-CLOSED-Shotgun-Hunting-2027"
+  },
+  {
+   "num": "4215",
+   "link": "picture: news flash town seal",
+   "pages": 2,
+   "tagged": true,
+   "lang": "en",
+   "title": "",
+   "letters": 2670,
+   "pagesWithNoText": 0,
+   "fields": 0,
+   "figures": [
+    0,
+    0
+   ],
+   "made": "D:20261211151945-05'00'",
+   "url": "https://www.townofriverheadny.gov/DocumentCenter/View/4215/12-15-26-Notice-of-TB-and-CDA-Meeting-with-1-Public-Hearing"
+  },
+  {
+   "num": "4036",
+   "link": "picture: bow hunting",
+   "pages": 1,
+   "tagged": true,
+   "lang": "EN-US",
+   "title": "THIS IS YOUR PRESENTATION TITLE",
+   "letters": 324,
+   "pagesWithNoText": 0,
+   "fields": 0,
+   "figures": [
+    8,
+    1
+   ],
+   "made": "D:20261208101323-05'00'",
+   "url": "https://www.townofriverheadny.gov/DocumentCenter/View/4036/bow-hunting-Safety-advisory-2026"
+  },
+  {
+   "num": "3861",
+   "link": "picture: Clothes Bin",
+   "pages": 1,
+   "tagged": true,
+   "lang": "EN-US",
+   "title": "",
+   "letters": 751,
+   "pagesWithNoText": 0,
+   "fields": 0,
+   "figures": [
+    3,
+    2
+   ],
+   "made": "D:20260901123120-04'00'",
+   "url": "https://www.townofriverheadny.gov/DocumentCenter/View/3861/Town-of-Riverhead-Flyer-Clothes-Bin-English-2026-05"
+  },
+  {
+   "num": "3156",
+   "link": "picture: Agricultural - Farm - Land",
+   "pages": 1,
+   "tagged": false,
+   "lang": "",
+   "title": "Microsoft Word - Land Preservation Application - FPC",
+   "letters": 1408,
+   "pagesWithNoText": 0,
+   "fields": 0,
+   "figures": [
+    0,
+    0
+   ],
+   "made": "D:20260120100616-05'00'",
+   "url": "https://www.townofriverheadny.gov/DocumentCenter/View/3156/Land-Preservation-Application---FPC"
+  }
+ ],
+ "recordings": {
+  "source": "https://riverheadny.portal.civicclerk.com/, the portal’s own event records",
+  "meetings": 57,
+  "from": "2025-01-07",
+  "to": "2026-12-15",
+  "withCaptionFile": 0
+ }
+}
