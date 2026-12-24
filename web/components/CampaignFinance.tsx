@@ -151,14 +151,14 @@ export default function CampaignFinance({
       )}
 
       {lastUpdated && (
-        <div style={{ marginBottom: 12, color: 'var(--rbl-text-muted)', fontSize: 13 }}>Filings last updated: {lastUpdated.toLocaleString()}</div>
+        <div style={{ marginBottom: 12, color: 'var(--rbl-text-muted)', fontSize: 13 }}>Filings last updated: {lastUpdated.toLocaleString('en-US')}</div>
       )}
 
       <GeneralElectionReports
         officials={officials}
         rows={liveGeneralRows ?? generalReports.rows}
         asOf={liveGeneralRows && lastUpdated ? lastUpdated.toISOString().slice(0, 10) : generalReports.fetchedOn}
-        liveAt={liveGeneralRows && lastUpdated ? lastUpdated.toLocaleString() : undefined}
+        liveAt={liveGeneralRows && lastUpdated ? lastUpdated.toLocaleString('en-US') : undefined}
       />
 
       <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: 14 }}>

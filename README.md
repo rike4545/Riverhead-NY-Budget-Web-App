@@ -522,7 +522,9 @@ Analytics, projections, AI-generated explanations, and scenario modeling are inf
 - Browser checks with Playwright and axe-core on every pull request: accessibility
   rules on the main pages, the contrast of every page's text and buttons in light
   and dark mode, and layout on phones and desktops, with screenshots kept for
-  review. `web/scripts/audit-targets.mjs` measures tap targets when run by hand.
+  review. They also open every page as a reader on a later day, in another time
+  zone and language, would. `web/scripts/audit-targets.mjs` measures tap targets
+  when run by hand.
 - Three ready-made research packets (ZIP), each with its list of sources and a
   checksum for every file.
 

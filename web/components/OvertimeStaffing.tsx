@@ -106,7 +106,7 @@ export default function OvertimeStaffing(p: OvertimeStaffingProps) {
         <p style={{ color: 'var(--rbl-success-strong)', fontSize: 14.5, lineHeight: 1.65, margin: 0 }}>
           The obvious test is to flag any officer whose overtime exceeds{' '}
           <strong>{p.individual.threshold}× their base salary</strong>. Across all{' '}
-          {p.individual.recordsChecked.toLocaleString()} sworn pay records on file, that test flags{' '}
+          {p.individual.recordsChecked.toLocaleString('en-US')} sworn pay records on file, that test flags{' '}
           <strong>{p.individual.countOverThreshold}</strong> people. The highest individual ratio ever recorded is{' '}
           <strong>{pct(p.individual.highestRatio)}</strong> of base ({p.individual.highestRatioTitle || 'sworn officer'},{' '}
           {p.individual.highestRatioYear}), and only {p.individual.countOverHalfBase} record

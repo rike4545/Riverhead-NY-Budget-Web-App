@@ -82,8 +82,8 @@ export default function EmployeeDonorWatch({ officials, startYear, endYear }: { 
       {matches && (
         <>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))', gap: 10, marginTop: 14 }}>
-            <Stat label="Matched contributions" value={matches.length.toLocaleString()} />
-            <Stat label="Distinct employees" value={distinctEmployees.toLocaleString()} />
+            <Stat label="Matched contributions" value={matches.length.toLocaleString('en-US')} />
+            <Stat label="Distinct employees" value={distinctEmployees.toLocaleString('en-US')} />
             <Stat label="Total matched dollars" value={usd(total)} />
           </div>
 

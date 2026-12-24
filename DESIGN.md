@@ -256,6 +256,11 @@ on the home page.
   happened, why if known, and what is still on the page, and offer to try
   again (`web/components/LoadError.tsx`). Never show a status code or a raw
   error on its own.
+- A page is built once and read for days, by people anywhere. Anything worked
+  out from today's date waits until the page has loaded (`useEffect`), and
+  numbers and dates name their style: `toLocaleString('en-US')`. Otherwise the
+  browser's words differ from the built ones and React draws the page twice.
+  `web/scripts/wake-checks.mjs` opens every page 400 days on, in Tokyo, in German.
 
 ## On a phone
 

@@ -180,7 +180,7 @@ export default function PayrollExplorer({ link }: { link?: PayrollLink }) {
             ? 'Loading employee records…'
             : loadError
               ? 'Could not load the employee records: check your connection and reload.'
-              : `Showing ${Math.min(limit, filtered.length).toLocaleString()} of ${filtered.length.toLocaleString()} employees`}
+              : `Showing ${Math.min(limit, filtered.length).toLocaleString('en-US')} of ${filtered.length.toLocaleString('en-US')} employees`}
         </div>
         <div style={{ overflowX: 'auto' }}>
           <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 13.5 }}>
@@ -269,14 +269,14 @@ export default function PayrollExplorer({ link }: { link?: PayrollLink }) {
       <section style={{ ...card, display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(160px,1fr))', gap: 12 }}>
         <Stat
           label={year === 'all' ? `Current Employees (${latest})` : `Employees ${year}`}
-          value={totals.headcount.toLocaleString()}
-          sub={year === 'all' ? `of ${totals.allTimeCount.toLocaleString()} people paid since ${payrollYears[0]}` : 'actually paid that year'}
+          value={totals.headcount.toLocaleString('en-US')}
+          sub={year === 'all' ? `of ${totals.allTimeCount.toLocaleString('en-US')} people paid since ${payrollYears[0]}` : 'actually paid that year'}
         />
         {year === 'all' && (
           <Stat
             label={`Former Employees (before ${latest})`}
-            value={totals.formerCount.toLocaleString()}
-            sub={`left, retired, or otherwise stopped appearing before ${latest} · ${totals.recordCount.toLocaleString()} employee-year records total`}
+            value={totals.formerCount.toLocaleString('en-US')}
+            sub={`left, retired, or otherwise stopped appearing before ${latest} · ${totals.recordCount.toLocaleString('en-US')} employee-year records total`}
           />
         )}
         <Stat label="Total Gross Pay" value={usd(totals.gross)} accent />
