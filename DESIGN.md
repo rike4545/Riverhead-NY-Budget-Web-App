@@ -93,6 +93,23 @@ white: most fills turn light in dark mode, and white text on them can't be read.
 bands, not buttons. `web/scripts/verify-browser.mjs`, run on every pull request,
 checks the contrast of every page's controls in both modes.
 
+### Riverhead's colors
+
+A reader can swap the brand colours for the Town seal's: navy `#003b84`, green `#008b70`
+and gold `#ffd300`, read from the seal on the Town's website. The rules are in
+`web/app/site.css`, for light and dark mode, and `web/components/DisplaySettings.tsx`
+sets `data-colors="riverhead"` on `<html>`.
+
+- It changes only tokens, so a screen built from them follows without extra work.
+- The navy is the masthead, titles and buttons. The green is the accent, darker where it
+  is text. The gold is a fill, a focus ring or a line, never text on a light ground.
+- Topics share three hues (blue, green and gold), arranged so that neighbours differ.
+- Charts, maps and status colours keep their own. They carry meaning.
+- It is a reader's choice and never the default: this site is not the Town's and must not
+  look like it. Never use the seal itself or the flag.
+- `web/scripts/verify-colors.mjs` measures its pairings, and `verify-browser.mjs` measures
+  every page in it.
+
 ### Topic colours
 
 Each of the menu's nine topics has one hue. It colours the band behind a page's
@@ -133,6 +150,18 @@ title band in the topic's colour and in the footer. The home page draws it large
 with the Town's preserved farmland in green, and says so in a caption. It is the
 real shape from a public record, so don't redraw, tilt or crop it for effect, and
 don't put it inside a card.
+
+### Photos of Riverhead
+
+The home page's banner is the one place with photos (`web/components/HomePhotos.tsx`).
+They are real places in the Town, and a reader can turn them off.
+
+- Only a photo we may use: public domain, openly licensed, or the owner's own. Each has a
+  caption with the place, who took it and when.
+- The brand colour tints it, so the words over it meet 4.5 to 1 on its brightest spot.
+  `web/scripts/home-photo-checks.mjs` measures that on the page, for every photo.
+- One a day, changed only by the reader. Nothing slides or fades by itself.
+- Nowhere else. A page of figures has no picture behind it.
 
 ## Charts
 
@@ -249,8 +278,32 @@ icon, the same everywhere (`components/TopicIcon.tsx`). No emoji and no Unicode 
 ## Do not add
 
 Anything the brief does not ask for: extra banners, badges, rows of statistics,
-promo cards, gradients, glass, confetti, photos or decorative illustrations.
+promo cards, gradients, glass, confetti, decorative illustrations, or photos anywhere but
+the home page's banner.
 When a page feels empty, the fix is a clearer sentence, not more chrome.
+
+### The easter eggs
+
+The exceptions are the decorations behind `/festive` (`components/Festive.tsx`) and the
+F-14 behind `/tomcat` (`components/Flyby.tsx`), because no one sees them without asking.
+They keep to these rules:
+
+- Nothing goes up by itself, no page mentions them, and no page loads them until a
+  reader types a command or, during a holiday, reaches the footer.
+- Decorations hang from the masthead and around a search box. They never cover words, never
+  take a click, and clear away while the masthead follows a reader up the page.
+- Everything stops within five seconds. Decorations then hold still, and the plane is gone.
+  Under reduced motion nothing moves at all.
+- A note says what it is, when it falls and how to take it down.
+- They are drawn flat, in their own colours, with no emoji and no confetti, and no
+  flag that could be a country's.
+- Solemn days are treated as solemn. Yom Kippur is one still candle and Memorial Day is
+  poppies that don't move, and the footer offers neither. Jewish fast days and days of
+  mourning are left out.
+- A community's greeting says only what a linked source says about it here, in its own
+  words where it has them, marked with the language.
+- Kwanzaa's symbols appear only by themselves. The people who set out the holiday ask that
+  they not be mixed with others (officialkwanzaawebsite.org).
 
 ## How a change is checked
 

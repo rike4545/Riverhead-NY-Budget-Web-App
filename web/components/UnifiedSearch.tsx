@@ -370,7 +370,7 @@ export default function UnifiedSearch() {
         {mode === 'find' ? (
           <>
             <label htmlFor="site-search" style={fieldLabel}>Search for a name, a topic or a meeting date</label>
-            <input id="site-search" value={q} onFocus={ensureIndex} onChange={(e) => { setQ(e.target.value); setLimit(50) }} style={{ width: '100%', padding: 14, borderRadius: 10, border: '1px solid var(--rbl-border)', fontSize: 16, boxSizing: 'border-box' }} />
+            <div className="rbl-search-field"><input id="site-search" value={q} onFocus={ensureIndex} onChange={(e) => { setQ(e.target.value); setLimit(50) }} style={{ width: '100%', padding: 14, borderRadius: 10, border: '1px solid var(--rbl-border)', fontSize: 16, boxSizing: 'border-box' }} /></div>
             {/* Before anything is typed, the examples are one tap away; they used to appear only after a search found nothing. */}
             {!hasQuery && status !== 'error' && <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center', marginTop: 12 }}><span style={muted}>Try</span>{EXAMPLES.map((ex) => <button key={ex} type="button" onClick={() => { setQ(ex); setLimit(50) }} style={exampleChip}>{ex}</button>)}</div>}
             {status === 'error' && <LoadError what="The search couldn’t load its index." still="The menu still lists every page on the site." error={toSourceError(indexError)} onRetry={ensureIndex} />}
@@ -381,7 +381,7 @@ export default function UnifiedSearch() {
         ) : (
           <>
             <label htmlFor="site-ask" style={fieldLabel}>Ask a question in a sentence</label>
-            <textarea id="site-ask" value={q} onFocus={() => { ensureIndex(); loadAnswers() }} onChange={(e) => setQ(e.target.value)} onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); if (!busy) runAsk() } }} rows={2} style={{ width: '100%', padding: 14, borderRadius: 10, border: '1px solid var(--rbl-border)', fontSize: 16, lineHeight: 1.5, boxSizing: 'border-box', resize: 'vertical', fontFamily: 'inherit' }} />
+            <div className="rbl-search-field"><textarea id="site-ask" value={q} onFocus={() => { ensureIndex(); loadAnswers() }} onChange={(e) => setQ(e.target.value)} onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); if (!busy) runAsk() } }} rows={2} style={{ width: '100%', padding: 14, borderRadius: 10, border: '1px solid var(--rbl-border)', fontSize: 16, lineHeight: 1.5, boxSizing: 'border-box', resize: 'vertical', fontFamily: 'inherit' }} /></div>
             <div style={{ display: 'flex', gap: '8px 16px', alignItems: 'center', flexWrap: 'wrap', marginTop: 12 }}>
               {busy
                 ? <button type="button" onClick={stopAsk} style={{ display: 'inline-flex', alignItems: 'center', gap: 6, padding: '10px 18px', borderRadius: 10, border: '1px solid var(--rbl-border-strong)', background: 'var(--rbl-surface)', color: 'var(--rbl-title)', fontWeight: 600, fontSize: 15, cursor: 'pointer' }}><Square size={14} strokeWidth={2.25} aria-hidden /> Stop</button>

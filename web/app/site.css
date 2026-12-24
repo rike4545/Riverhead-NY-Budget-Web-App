@@ -516,7 +516,7 @@ summary::-webkit-details-marker{display:none}
 summary{min-height:24px}input[type=range]{min-height:24px}
 
 /* Home page (app/page.tsx). */
-.home-hero{padding:clamp(30px,4.4vw,56px) 0 clamp(92px,9vw,116px);background:var(--rbl-fill-brand);color:#d7e7f4}
+.home-hero{position:relative;isolation:isolate;padding:clamp(30px,4.4vw,56px) 0 clamp(92px,9vw,116px);background:var(--rbl-fill-brand);color:#d7e7f4}
 .home-hero .rbl-wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:26px 52px;align-items:center}
 .home-hero h1{margin:0 0 14px;color:#fff;font-size:clamp(33px,3.6vw,46px);font-weight:700;line-height:1.06;letter-spacing:-.03em;text-wrap:balance}
 .home-hero-text>p{max-width:58ch;margin:0;font-size:clamp(16.5px,1.5vw,18.5px);line-height:1.6}
@@ -535,10 +535,30 @@ summary{min-height:24px}input[type=range]{min-height:24px}
 .home-map-farms{fill:#7dbb8f}
 .home-map-edge{fill:none;stroke:#bcd6ea;stroke-width:3}
 .home-map figcaption{margin-top:8px;font-size:14px;line-height:1.5}
-.home-map figcaption a{color:#a9dcb6;font-weight:600;text-decoration:none}
+.home-map figcaption a{color:#bfeccb;font-weight:600;text-decoration:none}
 .home-map figcaption a:hover{text-decoration:underline}
 @media(min-width:900px){.home-hero .rbl-wrap{grid-template-columns:minmax(0,1.08fr) minmax(0,1fr)}}
 @media(max-width:899px){.home-map{max-width:560px}.home-map figcaption{margin-top:4px}}
+/* A photo of Riverhead behind the banner (components/HomePhotos.tsx). The banner's color tints it, so the photo keeps its detail and its brightest spot stays dark enough for words at 4.5 to 1. More of the color lies behind the words, and the solid color is underneath for the moment before a photo arrives. scripts/home-photo-checks.mjs measures all of it on the page. */
+.home-photos{position:absolute;z-index:-1;inset:0;overflow:hidden;background:var(--rbl-fill-brand)}
+.home-photos::before,.home-photos::after{content:"";position:absolute;z-index:1;inset:0}
+.home-photos::before{background:color-mix(in srgb,var(--rbl-fill-brand) 55%,#fff);mix-blend-mode:multiply}
+.home-photos::after{background:linear-gradient(90deg,color-mix(in srgb,var(--rbl-fill-brand) 56%,transparent) 20%,transparent 60%)}
+@media(max-width:899px){.home-photos::after{background:color-mix(in srgb,var(--rbl-fill-brand) 46%,transparent)}}
+.home-photos img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.home-photos picture,.home-captions li{display:none}
+:root:not([data-photo]) :is(.home-photos,.home-captions)>:first-child,:root[data-photo="0"] :is(.home-photos,.home-captions)>:nth-child(1),:root[data-photo="1"] :is(.home-photos,.home-captions)>:nth-child(2),:root[data-photo="2"] :is(.home-photos,.home-captions)>:nth-child(3),:root[data-photo="3"] :is(.home-photos,.home-captions)>:nth-child(4),:root[data-photo="4"] :is(.home-photos,.home-captions)>:nth-child(5),:root[data-photo="5"] :is(.home-photos,.home-captions)>:nth-child(6),:root[data-photo="6"] :is(.home-photos,.home-captions)>:nth-child(7),:root[data-photo="7"] :is(.home-photos,.home-captions)>:nth-child(8){display:block}
+:root[data-photos=off] :is(.home-photos,.home-captions,.home-next,.home-when-on),:root:not([data-photos=off]) .home-when-off{display:none}
+.home-credit{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;grid-column:1/-1;font-size:14px;line-height:1.45}
+.home-captions{flex:0 1 auto;margin:0 6px 0 0;padding:0;list-style:none}
+.home-captions a{color:inherit}
+.home-credit button>span{display:inline-flex;align-items:center;gap:6px}
+.home-credit button{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:4px 11px;border:1px solid rgb(255 255 255/.34);border-radius:9px;background:color-mix(in srgb,var(--rbl-fill-brand) 78%,transparent);color:#fff;font:inherit;font-weight:600;cursor:pointer}
+.home-credit button:hover{background:var(--rbl-fill-brand);border-color:rgb(255 255 255/.6)}
+:root:not([data-photos=off]) .home-map-land{fill:color-mix(in srgb,var(--rbl-fill-brand) 72%,transparent)}
+@media (forced-colors:active){.home-photos{display:none}}
+@media (scripting:none){.home-credit button{display:none}}
+@media print{.home-photos,.home-credit{display:none}}
 .home-page{padding-bottom:clamp(20px,3vw,36px)}
 .home-now{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;position:relative;margin:-68px 0 16px}
 @media(min-width:1000px){.home-now{grid-template-columns:minmax(0,1.62fr) minmax(0,1fr)}}
@@ -690,3 +710,86 @@ summary{min-height:24px}input[type=range]{min-height:24px}
   html.eff-quality-printing #eff-quality-report { border: 0 !important; border-radius: 0 !important; padding: 0 !important; margin: 0 !important; }
 }
 
+/* Display settings (components/DisplaySettings.tsx), opened by the Aa button in the masthead. */
+.display-panel{position:absolute;z-index:60;right:0;top:calc(100% + 9px);box-sizing:border-box;width:232px;max-height:calc(100dvh/var(--rbl-zoom,1) - 76px);overflow-y:auto;padding:4px 10px 8px;border:1px solid var(--rbl-border);border-radius:12px;background:var(--rbl-surface);color:var(--rbl-text);box-shadow:0 18px 44px rgb(15 35 55/.18)}
+.display-group{padding:7px 0 8px}
+.display-group+.display-group{border-top:1px solid var(--rbl-border-subtle)}
+.display-group>p{margin:0;padding:0 4px 5px;color:var(--rbl-text-muted);font-size:13.5px;font-weight:650}
+.display-group>div{display:grid;gap:2px}
+.display-group button{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:36px;padding:7px 10px;border:0;border-radius:8px;background:none;color:var(--rbl-text-strong);font:inherit;font-size:14.5px;font-weight:500;text-align:left;cursor:pointer}
+.display-group button:hover{background:var(--rbl-surface-3)}
+.display-group button[aria-pressed=true]{background:var(--rbl-info-bg);font-weight:700}
+.display-group button>span{display:inline-flex;align-items:center;gap:9px}
+.display-group>[data-across]{grid-auto-flow:column;grid-auto-columns:1fr;gap:4px}
+.display-group>[data-across] button{justify-content:center;padding:7px 4px;border:1px solid var(--rbl-border)}
+.display-group>[data-across] button[aria-pressed=true]{border-color:var(--rbl-accent-border)}
+.display-group>small{display:block;padding:5px 4px 0;color:var(--rbl-text-muted);font-size:13px;line-height:1.4}
+/* Riverhead's colors (components/DisplaySettings.tsx, and "Riverhead's colors" in DESIGN.md): the navy, green and gold of the Town seal, for a reader who picks them. Everything drawn from a token follows. Charts, maps and the warning colors keep their own, because those carry meaning. The nine topics share the seal's three colors, so no two neighbors match. scripts/verify-colors.mjs measures these. */
+:root[data-colors=riverhead]{--rbl-bg:#eff4f9;--rbl-page:#eff4f9;--rbl-title:#003b84;--rbl-accent:#00725c;--rbl-accent-border:#008b70;--rbl-link:#0b57c4;--rbl-gold:#ffd300;--rbl-gold-border:#d9b200;--rbl-header-a:#003b84;--rbl-header-b:#0a4f9e;--rbl-page-accent:#008b70;--rbl-shadow:rgba(0,59,132,.08);--rbl-fill-brand:#003b84;--rbl-fill-accent:#00785f;--rbl-fill-gold:#ffd300;--rbl-on-gold:#00244f;--rbl-primary:#003b84;--rbl-primary-hover:#002a5f;--rbl-info-text:#0a3266;--rbl-info-bg:#ebf2fc;--rbl-info-border:#b7cff0;--rbl-cta-bg:#ffd300;--rbl-cta-fg:#00244f;--rbl-focus:#0b57c4;--rbl-focus-on-dark:#ffd300;--rbl-selection:#cdebe3;--rbl-selection-text:#00244f;--rbl-mark:#ffe46b;--rbl-logo-fg:#003b84;--tp-band:#eaf0f7;--tp-line:#c9d6e6;--tp-mark:#5b7ba3;--tp-ink:#2b4a72}
+[data-colors=riverhead] .rbl-mast{box-shadow:inset 0 -3px #ffd300}
+[data-colors=riverhead] :is([data-topic=taxes],[data-topic=board],[data-topic=elections]){--tp-band:#e4eefc;--tp-line:#b7cff0;--tp-mark:#1f66bf;--tp-ink:#003b84}
+[data-colors=riverhead] :is([data-topic=finances],[data-topic=pay],[data-topic=land]){--tp-band:#def4ee;--tp-line:#a6dccd;--tp-mark:#008b70;--tp-ink:#005a48}
+[data-colors=riverhead] :is([data-topic=budget],[data-topic=spending]){--tp-band:#fff5cc;--tp-line:#ecd573;--tp-mark:#9c7600;--tp-ink:#594300}
+[data-colors=riverhead] [data-topic=help]{--tp-band:#eaf0f7;--tp-line:#c9d6e6;--tp-mark:#5b7ba3;--tp-ink:#2b4a72}
+:root[data-colors=riverhead][data-theme=dark]{--rbl-bg:#0f1826;--rbl-page:#0a1220;--rbl-title:#dce9fc;--rbl-accent:#5fcdb5;--rbl-accent-border:#3aa78f;--rbl-link:#9cc4ff;--rbl-gold:#ffdb3d;--rbl-gold-border:#b89a1e;--rbl-header-a:#002d66;--rbl-header-b:#00418f;--rbl-page-accent:#4dbfa6;--rbl-shadow:rgba(0,0,0,.28);--rbl-fill-brand:#002d66;--rbl-fill-accent:#1f7f69;--rbl-fill-gold:#c9a518;--rbl-on-gold:#1d1700;--rbl-on-fill:#00244f;--rbl-primary:#8ab8f7;--rbl-primary-hover:#abcdfb;--rbl-info-text:#cfe1fb;--rbl-info-bg:#12294a;--rbl-info-border:#2d568f;--rbl-cta-bg:#ffd300;--rbl-cta-fg:#00244f;--rbl-focus:#ffd84a;--rbl-focus-on-dark:#ffd84a;--rbl-selection:#0d4a92;--rbl-selection-text:#fffbe6;--rbl-mark:#6b5600;--rbl-logo-fg:#003b84;--tp-band:#1c2635;--tp-line:#364559;--tp-mark:#93a9c6;--tp-ink:#c9d7ea}
+[data-colors=riverhead][data-theme=dark] :is([data-topic=taxes],[data-topic=board],[data-topic=elections]){--tp-band:#122543;--tp-line:#294b7c;--tp-mark:#7db0f2;--tp-ink:#bcd6fb}
+[data-colors=riverhead][data-theme=dark] :is([data-topic=finances],[data-topic=pay],[data-topic=land]){--tp-band:#0e2b26;--tp-line:#1c5146;--tp-mark:#45bda2;--tp-ink:#a0e0d0}
+[data-colors=riverhead][data-theme=dark] :is([data-topic=budget],[data-topic=spending]){--tp-band:#2c250b;--tp-line:#584a14;--tp-mark:#d9b52a;--tp-ink:#f3de8f}
+[data-colors=riverhead][data-theme=dark] [data-topic=help]{--tp-band:#1c2635;--tp-line:#364559;--tp-mark:#93a9c6;--tp-ink:#c9d7ea}
+/* Holiday decorations (components/Festive.tsx, and "The holiday easter egg" in DESIGN.md): up only when a reader asks for them. They let clicks through, clear away while the masthead is following the reader up a page, and hold still after a few seconds. */
+.rbl-search-field{position:relative}
+/* Room for them above and below each box, so they never sit on words. */
+.home-search:has(.fest-wrap){margin-top:34px}
+.home-search:has(.fest-wrap)+.home-tries{margin-top:21px}
+.rbl-search-field:has(.fest-wrap){margin:19px 0 21px}
+.nav-finder:has(.fest-wrap){padding-top:28px;padding-bottom:20px}
+/* Behind the masthead's own panels, which open over the same edge. */
+.fest-garland{position:absolute;z-index:-1;top:100%;left:0;right:0;height:0;pointer-events:none;transition:opacity .15s}
+.rbl-mast[data-pinned] .fest-garland{opacity:0}
+.fest-wrap{position:absolute;inset:-5px;pointer-events:none}
+:is(.fest-garland,.fest-wrap)>svg{position:absolute;top:0;left:0;transform:none;overflow:visible}
+.fest-glow{opacity:.26}
+.fest-flame{transform-box:fill-box;transform-origin:50% 100%}
+.fest-item{animation:fest-in .42s calc(var(--i)*16ms) ease-out backwards}
+.fest-lit{animation:fest-twinkle 1.1s calc(1.1s + var(--i)*25ms) ease-in-out 2}
+.fest-glow{animation:fest-glow 1.1s calc(1.1s + var(--i)*25ms) ease-in-out 2}
+.fest-flame{animation:fest-flicker .9s calc(.7s + var(--i)*25ms) ease-in-out 3}
+[data-still] :is(.fest-item,.fest-lit,.fest-glow,.fest-flame){animation:none}
+@keyframes fest-in{from{opacity:0;transform:translateY(-7px)}}
+@keyframes fest-twinkle{50%{opacity:.5}}
+@keyframes fest-glow{50%{opacity:.05}}
+@keyframes fest-flicker{30%{transform:scale(.93,1.08)}65%{transform:scale(1.06,.93)}}
+.fest-note{position:fixed;z-index:60;right:16px;bottom:16px;box-sizing:border-box;width:min(372px,calc(100vw/var(--rbl-zoom,1) - 32px));max-height:min(calc(100dvh/var(--rbl-zoom,1) - 32px),max(300px,66dvh/var(--rbl-zoom,1)));overflow-y:auto;padding:16px 18px 18px;border:1px solid var(--rbl-border);border-radius:16px;background:var(--rbl-surface);color:var(--rbl-text-body);box-shadow:0 12px 34px rgb(16 42 64/.2);font-size:15px;line-height:1.5}
+.fest-note[hidden]{display:none}
+.fest-note p{margin:0 0 8px}
+.fest-note p:first-child{margin-right:30px}
+.fest-note strong{display:block;margin-bottom:2px;color:var(--rbl-title);font-size:17px;line-height:1.35}
+.fest-note a{color:var(--rbl-link);font-weight:600}
+.fest-note [lang]{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+.fest-tongues{display:flex;flex-wrap:wrap;gap:1px 13px;margin:0 0 9px;padding:0;list-style:none;color:var(--rbl-text-strong);font-size:14px;font-weight:600}
+.fest-note kbd{padding:1px 6px;border:1px solid var(--rbl-border);border-radius:6px;background:var(--rbl-surface-2);color:var(--rbl-text-strong);font:inherit;font-weight:600}
+.fest-note>div{display:flex;flex-wrap:wrap;align-items:end;gap:10px;margin-top:12px}
+.fest-note label{flex:1 1 232px;min-width:0;color:var(--rbl-text-muted);font-size:13.5px;font-weight:600}
+.fest-note select{display:block;width:100%;min-height:44px;margin-top:3px;padding:6px 10px;border:1px solid var(--rbl-text-muted);border-radius:10px;background:var(--rbl-surface);color:var(--rbl-text);font:inherit;font-size:15px;font-weight:400}
+.fest-down{min-height:44px;padding:8px 14px;border:0;border-radius:10px;background:var(--rbl-primary);color:var(--rbl-on-fill);font:inherit;font-weight:700;cursor:pointer}
+.fest-down:hover{background:var(--rbl-primary-hover)}
+.fest-hide{position:absolute;top:8px;right:8px;display:grid;place-items:center;width:36px;height:36px;padding:0;border:0;border-radius:9px;background:none;color:var(--rbl-text-muted);cursor:pointer}
+.fest-hide:hover{background:var(--rbl-surface-3)}
+.rbl-foot-fest{display:inline-flex;align-items:center;justify-content:center;min-width:28px;min-height:28px;margin:0 -6px;padding:0 6px;border:0;border-radius:8px;background:none;color:#fff;cursor:pointer}
+.rbl-foot-fest[aria-pressed=true]{background:rgb(255 255 255/.16)}
+/* The Tomcat flyby (components/Flyby.tsx). It crosses under the masthead and sweeps its wings back from 20 to 68 degrees as it goes. */
+.fly{position:fixed;z-index:55;inset:0;overflow:hidden;pointer-events:none}
+.fly-path{position:absolute;top:clamp(92px,17vh,190px);left:0;width:clamp(118px,15vw,196px);animation:fly-over 3.7s cubic-bezier(.5,.06,.86,.62) both}
+.fly-path>svg{position:relative;display:block;width:100%;transform:rotate(-5deg)}
+.fly-path>i{position:absolute;top:50%;right:78%;width:70vw;height:15%;margin-top:-1%;border:solid #9db4c8;border-width:3px 0;-webkit-mask:linear-gradient(270deg,#000,transparent);mask:linear-gradient(270deg,#000,transparent);transform-origin:100% 50%;transform:rotate(-5deg);animation:fly-trail 3.7s ease-in both}
+.fly-wing{transform-origin:-4px -27px}
+.fly .fly-wing{animation:fly-sweep 1.5s 1s cubic-bezier(.4,0,.3,1) both}
+.fly-burn{opacity:0}
+.fly .fly-burn{animation:fly-burn .5s 1.5s ease-out both}
+.fly-still{display:block;width:148px;margin:2px auto 8px}
+@keyframes fly-over{from{transform:translate(-110%,34px)}to{transform:translate(calc(100vw/var(--rbl-zoom,1) + 90%),-26px)}}
+@keyframes fly-sweep{to{transform:rotate(-48deg)}}
+@keyframes fly-burn{to{opacity:1}}
+@keyframes fly-trail{from,30%{opacity:0}60%{opacity:.8}to{opacity:.65}}
+@media (prefers-reduced-motion:reduce){.fly,.fly-again{display:none}.fest-garland{transition:none}:is(.fest-item,.fest-lit,.fest-glow,.fest-flame){animation:none}}
+@media print{.fest-garland,.fest-wrap,.fest-note,.fly{display:none}}

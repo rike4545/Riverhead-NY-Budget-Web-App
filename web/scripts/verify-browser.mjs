@@ -2,6 +2,8 @@
 // The W3C checker validates markup; this pass checks the rendered experience at
 // phone and desktop widths and runs axe against representative resident workflows.
 import { createServer } from 'node:http'
+import { checkHolidays } from './holiday-checks.mjs'
+import { checkHomePhotos } from './home-photo-checks.mjs'
 import { checkMenu } from './menu-checks.mjs'
 import { createReadStream, existsSync, mkdirSync, readdirSync, statSync, writeFileSync } from 'node:fs'
 import { extname, join, resolve, sep } from 'node:path'
@@ -25,6 +27,8 @@ const layoutIssues = []
 const accessibility = []
 const controlIssues = []
 const menuIssues = []
+const holidayIssues = []
+let homePhotos = { problems: [], measured: 0, photos: 0 }
 let controlPagesChecked = 0
 const mime = {
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8',
@@ -169,7 +173,11 @@ try {
           const switched = await tab.waitForFunction(() => document.documentElement.getAttribute('data-theme') === 'light', null, { timeout: 3000 }).then(() => true, () => false)
           if (!switched) { controlIssues.push({ route, scheme, issue: 'the page did not switch to light mode' }); continue }
         }
-        for (const c of await tab.evaluate(measureContrast)) controlIssues.push({ route, scheme, ...c })
+        // Then the same in Riverhead's colors, the scheme a reader can pick in Display settings.
+        for (const colors of [null, 'riverhead']) {
+          await tab.evaluate((colors) => { if (colors) document.documentElement.setAttribute('data-colors', colors); else document.documentElement.removeAttribute('data-colors') }, colors)
+          for (const c of await tab.evaluate(measureContrast)) controlIssues.push({ route, scheme: colors ? `${scheme}, Riverhead’s colors` : scheme, ...c })
+        }
       }
     } catch (error) {
       controlIssues.push({ route, issue: String(error).slice(0, 300) })
@@ -183,6 +191,10 @@ try {
 
   // The site menu, driven by mouse and keyboard in each of its layouts.
   menuIssues.push(...await checkMenu(browser, `${origin}${basePath}`, `${origin}${basePath}/__audit/axe.min.js`))
+  // The easter eggs: the holidays, on days that are and are not, and the Tomcat.
+  holidayIssues.push(...await checkHolidays(browser, `${origin}${basePath}`, `${origin}${basePath}/__audit/axe.min.js`))
+  // The photos of Riverhead behind the top of the home page: the words over each one, and the switches.
+  homePhotos = await checkHomePhotos(browser, `${origin}${basePath}`)
 } finally {
   await browser.close()
   await new Promise((resolveClose) => server.close(resolveClose))
@@ -259,18 +271,25 @@ const report = {
   layoutIssues,
   controlIssues,
   menuIssues,
+  holidayIssues,
+  homePhotoIssues: homePhotos.problems,
   accessibility,
 }
 writeFileSync(reportPath, JSON.stringify(report, null, 2) + '\n')
 console.log(`Browser audit: ${accessibility.length}/${routes.length} routes; axe violations ${JSON.stringify(counts)}; layout issues at 320px and 1280px ${layoutIssues.length}; route failures ${failures.length}.`)
-console.log(`Contrast: the controls and text of ${controlPagesChecked} pages in dark and light mode; ${controlIssues.length} below WCAG AA.`)
+console.log(`Contrast: the controls and text of ${controlPagesChecked} pages in dark and light mode, each in both color schemes; ${controlIssues.length} below WCAG AA.`)
 console.log(`Site menu: ${menuIssues.length} problem(s) across its bar, two-pane and phone layouts.`)
+console.log(`Easter eggs: ${holidayIssues.length} problem(s) with the holidays, in season and out, and the Tomcat.`)
+console.log(`Home page photos: ${homePhotos.problems.length} problem(s) with ${homePhotos.measured} lines of words over ${homePhotos.photos} photos.`)
 console.log(`Visual QA screenshots and full accessibility report: ${reportPath}`)
-if (failures.length || layoutIssues.length || counts.critical > 0 || controlIssues.length || controlPagesChecked === 0 || menuIssues.length) {
+if (failures.length || layoutIssues.length || counts.critical > 0 || controlIssues.length || controlPagesChecked === 0 || menuIssues.length || holidayIssues.length || homePhotos.problems.length || homePhotos.measured === 0) {
   for (const issue of failures) console.error(`BROWSER VERIFY FAILED: ${issue.route}: ${issue.issue}`)
   for (const issue of layoutIssues) console.error(`LAYOUT ISSUE: ${issue.route}: ${JSON.stringify(issue)}`)
   for (const c of controlIssues) console.error(`CONTRAST: ${c.route} (${c.scheme ?? 'load'}): ${c.issue ?? `${c.control} is ${c.ratio}:1, needs ${c.need}:1 (${c.colors})`}`)
   for (const m of menuIssues) console.error(`SITE MENU: ${m}`)
+  for (const h of holidayIssues) console.error(`HOLIDAYS: ${h}`)
+  for (const p of homePhotos.problems) console.error(`HOME PHOTOS: ${p}`)
+  if (homePhotos.measured === 0) console.error('HOME PHOTOS: no words were measured')
   if (controlPagesChecked === 0) console.error('CONTRAST: no pages were checked')
   if (counts.critical > 0) console.error(`ACCESSIBILITY: ${counts.critical} critical axe violation group(s); see ${reportPath}`)
   process.exitCode = 1
