@@ -68,10 +68,11 @@ export async function checkWeather(browser, site, only = /./) {
     const c = getComputedStyle(el), each = (v) => v.split(', ').map((t) => (t.endsWith('ms') ? parseFloat(t) : parseFloat(t) * 1000)), [length, delay, times] = [each(c.animationDuration), each(c.animationDelay), c.animationIterationCount.split(', ').map(Number)]
     return c.animationName === 'none' ? [0] : c.animationName.split(', ').map((_, i) => delay[i % delay.length] + length[i % length.length] * times[i % times.length])
   })))
-  /** The top of the page with the weather and without it, compared point by point. */
+  /** The top of the page with the weather and without it, compared point by point. The words are left out of both: on some machines, GitHub's among them, the browser smooths their edges another way once nothing is drawn behind them, and that would count as weather. */
   const slight = async (p, is, root, what) => {
     const clip = await p.evaluate((r) => { const b = document.querySelector(r).getBoundingClientRect(); return { x: 0, y: Math.round(b.top), width: innerWidth, height: Math.round(Math.min(b.height, innerHeight - b.top)) } }, root), shot = async () => (await p.screenshot({ clip })).toString('base64')
-    const on = await shot(), hide = await p.addStyleTag({ content: '.wx{display:none!important}' }), off = await shot(); await hide.evaluate((e) => e.remove())
+    const words = await p.addStyleTag({ content: '*{color:transparent!important;text-decoration-color:transparent!important}' }), on = await shot(), hide = await p.addStyleTag({ content: '.wx{display:none!important}' }), off = await shot()
+    for (const style of [words, hide]) await style.evaluate((e) => e.remove())
     const [strength, area] = await tool.evaluate(changed, [on, off]); is(strength > 0, `${what} does not show`); is(strength <= SLIGHT.strength && area <= SLIGHT.area, `${what} changes the top of the page by ${strength.toFixed(2)}% over ${area.toFixed(1)}% of it, more than ${SLIGHT.strength}% and ${SLIGHT.area}%`)
   }
   /** Measures the words at the top of the page over whatever is behind them, once it has stopped. */
