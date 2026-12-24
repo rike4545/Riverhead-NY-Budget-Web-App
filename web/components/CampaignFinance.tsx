@@ -1,6 +1,6 @@
 'use client'
 
-import { useId, useState } from 'react'
+import { useEffect, useId, useState } from 'react'
 import { AlertTriangle, ChevronRight, CircleCheck, CircleDollarSign, Search } from 'lucide-react'
 import {
   buildCandidateSummary,
@@ -38,11 +38,8 @@ function fmtDate(iso: string | null): string | null {
   return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
 }
 
-function daysToElection(nextElection: string | null): number | null {
-  if (!nextElection) return null
-  const ms = new Date(`${nextElection}T00:00:00`).getTime() - new Date(new Date().toDateString()).getTime()
-  return Math.round(ms / (1000 * 60 * 60 * 24))
-}
+/** Whole days from one day to another, each written as 2028-11-07. */
+const daysBetween = (from: string, to: string) => Math.round((Date.parse(to) - Date.parse(from)) / 86_400_000)
 
 // "2026" / "2025" / "Prior" — the two most recent years on their own, everything else lumped.
 function yearBucket(electionYear: string, endYear: number): string {
@@ -70,10 +67,13 @@ export default function CampaignFinance({
   endYear,
   filerOpen,
   generalReports,
+  builtOn,
 }: {
   officials: CampaignOfficial[]
   startYear: number
   endYear: number
+  /** The day this page was built, as 2026-12-24 (BUILT in lib/office-terms.ts). */
+  builtOn: string
   /** Whether each committee is open on the State's list (lib/campaign-filers.ts). */
   filerOpen: Record<string, boolean>
   /** The stored 2026 General Election report rows (web/public/data/campaign-finance-2026-general.json). */
@@ -85,6 +85,10 @@ export default function CampaignFinance({
   const [status, setStatus] = useState<'idle' | 'loading' | 'error'>('idle')
   const [lastUpdated, setLastUpdated] = useState<Date | null>(null)
   const [failure, setFailure] = useState<unknown>(null)
+  // Today in Riverhead, once the page has loaded. The page is built on one day and read on others. Asking for today's date
+  // any sooner would give different words from the built page, and React would throw that away and draw all of it again.
+  const [today, setToday] = useState<string | null>(null)
+  useEffect(() => setToday(new Date().toLocaleDateString('en-CA', { timeZone: 'America/New_York' })), [])
 
   async function refresh() {
     setStatus('loading')
@@ -113,7 +117,7 @@ export default function CampaignFinance({
     }
   }
 
-  const shared: SharedCardProps = { snapshots, filingsByOfficial, filerOpen, startYear, endYear }
+  const shared: SharedCardProps = { snapshots, filingsByOfficial, filerOpen, startYear, endYear, builtOn, today }
 
   return (
     <div>
@@ -176,6 +180,8 @@ type SharedCardProps = {
   filerOpen: Record<string, boolean>
   startYear: number
   endYear: number
+  builtOn: string
+  today: string | null
 }
 
 /** Cards folded under one heading, for everyone but the Town Board. */
@@ -240,13 +246,17 @@ function PartyCommitteeRules() {
 }
 
 /** One person's, or one party's, committees: who they are, the four leading figures, then the rest folded. */
-function CommitteeCard({ official, snapshots, filingsByOfficial, filerOpen, startYear, endYear }: { official: CampaignOfficial } & SharedCardProps) {
+function CommitteeCard({ official, snapshots, filingsByOfficial, filerOpen, startYear, endYear, builtOn, today }: { official: CampaignOfficial } & SharedCardProps) {
   const live = snapshots?.[official.name]
   const fetched = !!snapshots
   const person = official.group !== 'party'
   const serving = person && official.currentlyServing
   const latestYear = live?.latestYear
-  const days = daysToElection(official.nextElection)
+  // The built page says whether an election is still to come. It leaves the count of days to the browser, because a count
+  // built into it would be old the next day.
+  const days = official.nextElection ? daysBetween(today ?? builtOn, official.nextElection) : null
+  const held = days != null && days < 0
+  const count = !today || days == null || held ? null : days === 0 ? 'today' : `${days} day${days === 1 ? '' : 's'}`
   // Before Refresh, the cycle figures are the stored ones (etl/build_campaign_totals.py), from the same schedules.
   const currentCycleRaised = live ? live.contributorTypeBreakdown.reduce((sum, t) => sum + t.amount, 0) : official.seedCycleRaised ?? null
   const cycleItems = live ? live.donorCount : official.seedCycleItems ?? null
@@ -293,8 +303,8 @@ function CommitteeCard({ official, snapshots, filingsByOfficial, filerOpen, star
           )}
           {official.nextElection && (
             <span>
-              {days != null && days < 0 ? 'Election held' : 'Next election'}: <strong>{fmtDate(official.nextElection)}</strong>
-              {days != null && days > 0 ? ` (${days} day${days === 1 ? '' : 's'})` : days === 0 ? ' (today)' : ''}
+              {held ? 'Election held' : 'Next election'}: <strong>{fmtDate(official.nextElection)}</strong>
+              {count && ` (${count})`}
             </span>
           )}
           {official.salary != null && (
@@ -312,7 +322,7 @@ function CommitteeCard({ official, snapshots, filingsByOfficial, filerOpen, star
         <>
           {live && person && (
             <div style={{ marginTop: 12, background: serving ? 'var(--rbl-info-bg)' : 'var(--rbl-surface-3)', border: `1px solid ${serving ? 'var(--rbl-info-border)' : 'var(--rbl-border-subtle)'}`, borderRadius: 10, padding: 12, fontSize: 13.5, color: serving ? 'var(--rbl-title)' : 'var(--rbl-text-body)', lineHeight: 1.5 }}>
-              {buildCandidateSummary(official, live, endYear)}
+              {buildCandidateSummary(official, live, endYear, days)}
             </div>
           )}
 
@@ -324,8 +334,8 @@ function CommitteeCard({ official, snapshots, filingsByOfficial, filerOpen, star
               live={live}
               extra={serving ? [
                 {
-                  label: days != null && days < 0 ? 'Election' : 'Days to next election',
-                  value: days == null ? '—' : days > 0 ? `${days} day${days === 1 ? '' : 's'}` : days === 0 ? 'Today' : `Held ${fmtDate(official.nextElection as string)}`,
+                  label: held ? 'Election' : 'Days to next election',
+                  value: held ? `Held ${fmtDate(official.nextElection)}` : count === 'today' ? 'Today' : count ?? '—',
                 },
                 {
                   label: 'Avg. itemized contribution',

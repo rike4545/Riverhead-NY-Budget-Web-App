@@ -636,14 +636,14 @@ const summaryUsd = (n: number) => new Intl.NumberFormat('en-US', { style: 'curre
  * A deterministic, template-based summary of a candidate's fundraising -- not an
  * LLM-generated take. Every clause restates a number already shown elsewhere on the
  * card, so nothing here can say something the underlying data doesn't support.
+ * `days` is the card's own count to the next election.
  */
-export function buildCandidateSummary(official: CampaignOfficial, snapshot: CampaignSnapshot, endYear: number): string {
+export function buildCandidateSummary(official: CampaignOfficial, snapshot: CampaignSnapshot, endYear: number, days: number | null): string {
   const shortName = official.name.replace('Honorable ', '')
   const cycleRaised = snapshot.contributorTypeBreakdown.reduce((sum, t) => sum + t.amount, 0)
   const donorCount = snapshot.donorCount
 
   let electionClause = ''
-  const days = daysToElectionFor(official.nextElection)
   if (days != null) {
     if (days > 0) electionClause = `, with ${days} day${days === 1 ? '' : 's'} until the election`
     else if (days === 0) electionClause = ', with the election today'
@@ -712,12 +712,6 @@ export function owedFromReports(rows: ReportScheduleRow[]): { amount: number; re
   const inLatest = reported.filter((r) => reportRank(r) === latest)
   const amount = Math.round(inLatest.filter((r) => r.filing_sched_abbrev === 'N').reduce((s, r) => s + (parseFloat(r.still_owed ?? '0') || 0), 0) * 100) / 100
   return { amount, report: `${inLatest[0].election_year} ${inLatest[0].filing_desc}` }
-}
-
-function daysToElectionFor(nextElection: string | null): number | null {
-  if (!nextElection) return null
-  const ms = new Date(`${nextElection}T00:00:00`).getTime() - new Date(new Date().toDateString()).getTime()
-  return Math.round(ms / (1000 * 60 * 60 * 24))
 }
 
 function yearsClause(startYear: number, endYear: number): string {

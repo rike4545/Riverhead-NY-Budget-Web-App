@@ -8,6 +8,7 @@ import CampaignSummaryTable from '../../components/CampaignSummaryTable'
 import OpenCommittees from '../../components/OpenCommittees'
 import { filerOpen } from '../../lib/campaign-filers'
 import { campaignFacts, campaignOfficials, totalsSource } from '../../lib/campaign-officials'
+import { BUILT } from '../../lib/office-terms'
 import general2026 from '../../public/data/campaign-finance-2026-general.json'
 
 const base = process.env.NEXT_PUBLIC_BASE_PATH || ''
@@ -89,6 +90,7 @@ export default function CampaignFinancePage() {
           endYear={campaignFacts.endYear}
           filerOpen={filerOpen}
           generalReports={general2026}
+          builtOn={BUILT}
         />
       </section>
 
