@@ -1,0 +1,56 @@
+Records behind the /town-website/ page, read December 24, 2026. Each part names where it came from. Short quotations only; "..." marks words left out. What the tests found is in web/public/data/town-website-test.json.
+
+U.S. DEPARTMENT OF JUSTICE, FACT SHEET: NEW RULE ON THE ACCESSIBILITY OF WEB CONTENT AND MOBILE APPS PROVIDED BY STATE AND LOCAL GOVERNMENTS
+https://www.ada.gov/resources/2024-03-08-web-rule/
+  "The Web Content Accessibility Guidelines (WCAG) Version 2.1, Level AA is the technical standard for state and local governments' web content and mobile apps."
+  Table: "0 to 49,999 persons April 26, 2028"; "Special district governments April 26, 2028"; "50,000 or more persons April 26, 2027"
+  "For most governments, this is a number you can find in the 2020 data from the U.S. Census Bureau."
+  "Example: Many state or local governments post content on their websites that is developed by an outside technology company, like calendars, scheduling tools, maps, reservations systems, and payment systems. This content would not fall under the exception, and it would usually need to meet WCAG 2.1, Level AA"
+  "Documents that are currently being used to apply for, access, or participate in a state or local government's services, programs, or activities do not fall under the exception even if the documents were posted before the date the government has to comply with the rule."
+  Archived content, all four points: "created before the date"; "kept only for reference, research, or recordkeeping"; "kept in a special area for archived content"; "has not been changed since it was archived"
+  "A state's web page with information about a park has text with a color contrast ratio that is 4.45:1. ... But that very small difference in color contrast ratio probably would not change whether most people with vision disabilities could read the text"
+  "The ADA requires that state and local governments have to provide individuals with disabilities with effective communication, reasonable modifications, and an equal opportunity to participate in or benefit from their services, programs, and activities."
+  "One toll-free number connects you to the center in your region: 800-949-4232"
+  The dates come from an interim final rule published April 20, 2026.
+
+U.S. CENSUS BUREAU, 2020 CENSUS: Riverhead town, 35,902 people (web/public/data/community.json)
+
+TOWN OF RIVERHEAD, WEBSITE ACCESSIBILITY
+https://www.townofriverheadny.gov/site/accessibility
+  "If you use assistive technology (such as a Braille reader, or a screen reader) and the format of any material on this website interferes with your ability to access information, please contact us."
+  "please indicate the nature of your accessibility problem, the preferred format in which to receive the material, the web address of the requested material, and your contact information"
+  "We work to comply with Section 508 as well as WCAG 2.0 A and AA referring to website accessibility standards."
+
+TOWN OF RIVERHEAD, AMERICANS WITH DISABILITIES ACT (ADA) AND CIVIL RIGHTS LAW (TITLE VI)
+https://www.townofriverheadny.gov/453/Americans-with-Disabilities-Act-ADA-and-
+  The Town Board has appointed a deputy town attorney "as the Town's ADA and Title VI Coordinator." Phone: 631-727-3200 Ext. 651. The page links a "TOR Title VI and ADA Complaint Form_Fillable".
+
+TOWN OF RIVERHEAD, DISABILITY ADVISORY COMMITTEE
+https://www.townofriverheadny.gov/484/Disability-Advisory-Committee
+  "1st Wednesday of the month, every 3 months (subject to change) 5:00pm in the Town Board Room"
+TOWN OF RIVERHEAD, DISABLED RESIDENT RESOURCES
+https://www.townofriverheadny.gov/166/Disabled-Resident-Resources
+  "Members of the Committee meet on the third Wednesday of each month at 2 pm in Town Hall"
+
+TOWN OF RIVERHEAD, STATE OF EMERGENCY NOTICE, DECEMBER 23, 2026 (four pages: a typed press release, then a picture of the signed order)
+https://www.townofriverheadny.gov/DocumentCenter/View/4276/12-23-26---State-of-Emergency---Coastal-Storm-w-SOE-2026-WE4-Declaration
+  Page 1, typed: "All park facilities are closed and four-wheel drive access to the town beaches is suspended until the State of Emergency is extinguished." The typed pages say nothing about parking on the road.
+  Page 4, a picture, copied out by eye: "That no parking shall be permitted on either side of any roadway during this storm emergency declaration"
+
+TOWN OF RIVERHEAD, HOME PAGE
+https://www.townofriverheadny.gov/
+  The alert bar read "MERRY CHRISTMAS" beside a picture named alertBarBlink.svg, a red light that blinks without stopping.
+  "Paperless Water Billing" links to https://www.townofriverheadny.gov/Water-District-12/Paperless-Water-Billing-55, which answers: "We're sorry, but there is not a web page matching your entry."
+
+TELVUE, THE PLAYER FOR CHANNEL 22'S LIVE STREAM
+https://videoplayer.telvue.com/player/BjiipOg61Ac-YpNM5RFZy8f49fIMR7Kq/stream/1025
+  Its page hides the captions button: "div.jw-icon-cc { display: none; }"
+
+DOCACCESS, "POWERED BY CIVICPLUS"
+https://docaccess.com/
+  "DocAccess turns the documents on your website into accessible PDFs and HTML that works with a screen reader and reads well on a phone."
+  Its script is on the Town's pages. It marked every document link we saw "disabled" or "unprocessable".
+
+W3C WEB ACCESSIBILITY INITIATIVE, CAPTIONS/SUBTITLES
+https://www.w3.org/WAI/media/av/captions/
+  "Automatically-generated captions do not meet user needs or accessibility requirements, unless they are confirmed to be fully accurate."
