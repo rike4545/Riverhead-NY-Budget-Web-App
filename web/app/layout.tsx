@@ -5,6 +5,7 @@ import './site.css'
 import Festive from '../components/Festive'
 import ScrollRegions from '../components/ScrollRegions'
 import Weather from '../components/Weather'
+import { inAppleApp } from '../lib/display'
 import { PHOTOS } from '../lib/riverhead-photos'
 import { isDark, sunTimes } from '../lib/sun'
 
@@ -194,7 +195,7 @@ const TREND_CSS = `
 // Puts a reader's choices back before the first paint, and works out light or dark from the sun (lib/sun.ts, whose two functions
 // go in as text). The home page's photo changes each night at 5:00 UTC, which is midnight in New York in winter. The photos
 // start off for a reader who has asked their browser to save data or for more contrast.
-const PREFS_INIT = `try{var d=document.documentElement,g=function(k){try{return localStorage.getItem(k)}catch(e){return null}},p=g('rbl-theme');if(p!=='light'&&p!=='dark')p='auto';d.setAttribute('data-theme-preference',p);d.setAttribute('data-theme',(${isDark.toString()})(p,Date.now(),${sunTimes.toString()})?'dark':'light');var t=g('tc');if(t)d.setAttribute('data-tc',t);var z=g('rbl-zoom');if(z==='115'||z==='130')d.setAttribute('data-zoom',z);if(g('rbl-colors')==='riverhead')d.setAttribute('data-colors','riverhead');d.setAttribute('data-photo',Math.floor((Date.now()-18e6)/864e5)%${PHOTOS.length});var h=g('rbl-photos');var n=navigator.connection;if(h==='off'||(h!=='on'&&((n&&n.saveData)||window.matchMedia('(prefers-contrast: more)').matches)))d.setAttribute('data-photos','off')}catch(e){}`
+const PREFS_INIT = `try{var d=document.documentElement,g=function(k){try{return localStorage.getItem(k)}catch(e){return null}},p=g('rbl-theme');if(p!=='light'&&p!=='dark')p='auto';d.setAttribute('data-theme-preference',p);d.setAttribute('data-theme',(${isDark.toString()})(p,Date.now(),${sunTimes.toString()})?'dark':'light');var t=g('tc');if(t)d.setAttribute('data-tc',t);var z=g('rbl-zoom');if(z==='115'||z==='130')d.setAttribute('data-zoom',z);if(g('rbl-colors')==='riverhead')d.setAttribute('data-colors','riverhead');d.setAttribute('data-photo',Math.floor((Date.now()-18e6)/864e5)%${PHOTOS.length});var n=navigator.connection,less=(n&&n.saveData)||window.matchMedia('(prefers-contrast: more)').matches;['photos','weather'].forEach(function(k){var h=g('rbl-'+k);if(h==='off'||(h!=='on'&&less))d.setAttribute('data-'+k,'off')});if((${inAppleApp.toString()})())d.setAttribute('data-weather','off')}catch(e){}`
 
 // Google Analytics remains enabled for aggregate site-usage measurement.
 const GA_MEASUREMENT_ID = 'G-756F97BXEG'

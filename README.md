@@ -34,7 +34,7 @@ number and see where it came from.
 | See how your district voted, and who funds campaigns | [Election map](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/election-map/) · [Campaign finance](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/campaign-finance/) |
 | Read the original documents, or ask for one that isn't published | [Original documents](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/sources/) · [Records the Town has not published](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/records/) |
 
-The site menu sorts 107 pages into nine topics: **Taxes**, **2027 budget**,
+The site menu sorts 108 pages into nine topics: **Taxes**, **2027 budget**,
 **Finances**, **Spending**, **Pay and staff**, **Town Board**, **Land and
 projects**, **Elections** and **Help**. Each topic has its own colour, in the
 menu, behind its pages' titles and in both apps. The menu's search finds a page
@@ -293,6 +293,7 @@ file, `web/lib/site-menu.ts`.
 - [Fiscal impact statement helper](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/fiscal-impact-helper/): for Town staff preparing a Board resolution: pick the department and the accounts, check that the entries balance, and print the Town's form filled in.
 - [Resolution builder](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/resolution-builder/): for Town staff drafting a resolution in the Town's own layout. It checks for blanks and for a budget table that doesn't balance, prints, copies and downloads a Word file, and keeps the draft in that browser only.
 - [Know your rights (ICE)](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/know-your-rights/): your rights if immigration agents come to your home, your job or your car, New York's 2026 protections, and Long Island phone numbers.
+- [Weather and warnings](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/weather/): the National Weather Service's warnings for Riverhead, what each could do and what to do about it, then the weather now, the next twelve hours, the week ahead and the water, asked for when the page opens. Also what snow costs the Town. The line under the weather at the top of every page leads here.
 
 To find the checks that cover a page, look for its address in the scripts, for
 example `grep -l "downtown-parking" web/scripts/verify-*.mjs`. Many pages built
@@ -435,8 +436,12 @@ The **Aa** button at the top of every page changes how the site looks on your de
   sun or a clear night, whichever the National Weather Service last saw at Gabreski
   Airport, about five miles from downtown Riverhead. If that report is old, it uses the one
   from Brookhaven Airport. Your browser asks [api.weather.gov](https://api.weather.gov/)
-  itself, at most every 15 minutes, and nothing is drawn when there is no recent report. It
-  stops moving within five seconds. The setting gives the report, the time and the station.
+  itself, at most every 15 minutes, and nothing is drawn when there is no recent report. The
+  drawing is pale and stays to the right of a page's title. It moves on the first page of a
+  visit, for less than three seconds, and is still after that. The line under it gives the
+  weather, or the most serious warning, and leads to
+  [Weather and warnings](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/weather/).
+  The setting gives the report, the time and the station, and turns both off.
 - **Holiday decorations**: on or off, with today's holiday or the next one. These and the
   weather start off for the same readers as the photos.
 
@@ -533,7 +538,7 @@ Analytics, projections, AI-generated explanations, and scenario modeling are inf
 - A Python 3.12 pipeline (PyMuPDF, pypdf, pandas, Beautiful Soup) that parses
   Town PDFs and reconciles them against the official Summary pages.
 - Live queries in the browser to New York State's open campaign-finance data
-  (data.ny.gov).
+  (data.ny.gov) and to the National Weather Service (api.weather.gov).
 - A Content-Security-Policy on every page that lets only the site's own scripts
   and Google Analytics run, added after the build (`web/scripts/add-csp.mjs`,
   checked by `verify-csp.mjs`).
@@ -545,7 +550,7 @@ Analytics, projections, AI-generated explanations, and scenario modeling are inf
   phone width: axe's rules, the contrast of all text and buttons, field outlines,
   a visible keyboard focus, and nothing past the edge at 320px. The others open
   every page as a reader on a later day, in another time zone and language, would,
-  and work the menu, the campaign page, the weather and the holidays.
+  and work the menu, the campaign page, the weather, the weather page and the holidays.
   `web/scripts/audit-targets.mjs` measures tap targets when run by hand.
 - Three ready-made research packets (ZIP), each with its list of sources and a
   checksum for every file.

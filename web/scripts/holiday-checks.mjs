@@ -103,7 +103,7 @@ export async function checkHolidays(browser, site, axeUrl) {
     is(await staysDown(p) && !await drawings(p), 'they go up'); await p.locator('.display-settings-trigger').click(); await setting(p).getByRole('button', { name: 'On' }).click(); is(await goesUp(p), 'they cannot be turned on')
   })
   run('Christmas by itself, under reduced motion, on a phone', '2026-12-25', '/', { auto: true, reducedMotion: 'reduce', viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true }, async (p, is) => {
-    is(await goesUp(p) && await longest(p) === 0, 'something moves, or nothing goes up'); is(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'the page scrolls sideways')
+    is(await goesUp(p) && await longest(p) === 0, 'something moves, or nothing goes up'); is(await p.evaluate(() => document.documentElement.scrollWidth) <= p.viewportSize().width, 'the page scrolls sideways')
   })
 
   run('in the menu’s search on December 23', '2026-12-23', PAGE, {}, async (p, is, open) => {

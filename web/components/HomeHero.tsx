@@ -4,6 +4,7 @@ import farmland from '../public/data/geo/riverhead-farmland-shape.json'
 import { base } from '../lib/site-menu'
 import { HomePhotoCredit, HomePhotos } from './HomePhotos'
 import { TOWN_VIEWBOX, townOutline } from './TownShape'
+import WeatherLink from './WeatherLink'
 
 // The home page's banner: what the site is, a search, and the Town itself. The
 // map is the County's own outline and preserved farmland, drawn by
@@ -35,7 +36,7 @@ export default function HomeHero() {
               <path className="home-map-edge" d={townOutline} />
             </svg>
           </div>
-          <figcaption>The Town of Riverhead, from County maps. <a href={`${base}/preserved-land/`}>The green is preserved farmland →</a></figcaption>
+          <figcaption><WeatherLink /> The Town of Riverhead, from County maps. <a href={`${base}/preserved-land/`}>The green is preserved farmland →</a></figcaption>
         </figure>
         <HomePhotoCredit />
       </div>

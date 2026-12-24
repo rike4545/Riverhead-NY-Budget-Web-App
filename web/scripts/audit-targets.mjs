@@ -17,6 +17,7 @@
 import { createServer } from 'node:http'
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs'
 import { extname, join, relative } from 'node:path'
+import { weatherService } from './weather-service.mjs'
 
 const args = process.argv.slice(2)
 const width = Number(args[args.indexOf('--width') + 1]) || 390
@@ -78,6 +79,7 @@ function failingTargets() {
 
 const browser = await chromium.launch()
 const page = await browser.newPage({ viewport: { width, height: 900 } })
+await weatherService(page, Date.now()) // so /weather/ is measured full, and no one asks the real Service
 const list = only.length ? only.map((p) => (p.startsWith('/') ? p : `/${p}`)) : [...pages(OUT)].filter((p) => !p.startsWith('/_'))
 let failures = 0
 for (const p of list.sort()) {

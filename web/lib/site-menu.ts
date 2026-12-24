@@ -118,7 +118,7 @@ export const GROUPS: Topic[] = [
       ['Original documents', `${base}/sources/`], ['Downloads', `${base}/downloads/`], ['How to check a figure', `${base}/evidence/`], ['Data quality and freshness', `${base}/data-quality/`], ['Records the Town has not published', `${base}/records/`],
     ] },
     { title: 'Tools and rights', links: [
-      ['Fiscal impact statement helper', `${base}/fiscal-impact-helper/`], ['Resolution builder', `${base}/resolution-builder/`], ['Know your rights (ICE)', `${base}/know-your-rights/`],
+      ['Fiscal impact statement helper', `${base}/fiscal-impact-helper/`], ['Resolution builder', `${base}/resolution-builder/`], ['Know your rights (ICE)', `${base}/know-your-rights/`], ['Weather and warnings', `${base}/weather/`],
     ] },
   ] },
 ]

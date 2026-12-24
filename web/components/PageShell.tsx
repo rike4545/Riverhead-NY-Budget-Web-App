@@ -5,6 +5,7 @@ import ExperienceFooter from './ExperienceFooter'
 import OnThisPage from './OnThisPage'
 import TopicScope, { TopicEnd, TopicLink } from './TopicScope'
 import TownShape from './TownShape'
+import WeatherLink from './WeatherLink'
 import { base } from '../lib/site-menu'
 
 type Props = {
@@ -15,12 +16,14 @@ type Props = {
   hero?: React.ReactNode
   /** Show an "On this page" list of the page's sections (for long pages). */
   contents?: boolean
+  /** The page asks for its figures when it opens, so the date of the site's own data says nothing about them. */
+  live?: boolean
 }
 
 // Every page's frame: the masthead, a title band in the colour of the page's
 // topic, the page, the topic's other pages, and the footer. The styles are in
 // site.css, "Page frame".
-export default function PageShell({ title, subtitle, children, hero, contents = false }: Props) {
+export default function PageShell({ title, subtitle, children, hero, contents = false, live = false }: Props) {
   return (
     <TopicScope>
       <a href="#main" className="rbl-skip">Skip to content</a>
@@ -50,8 +53,8 @@ export default function PageShell({ title, subtitle, children, hero, contents = 
                 <TopicLink />
                 {contents && <OnThisPage />}
               </div>
-              <div className="rbl-page-notes"><DisclaimerBanner /></div>
-              <TownShape className="rbl-page-town" />
+              <div className="rbl-page-notes"><DisclaimerBanner dated={!live} /></div>
+              <div className="rbl-page-side"><TownShape className="rbl-page-town" /><WeatherLink /></div>
             </div>
           </header>
         )}

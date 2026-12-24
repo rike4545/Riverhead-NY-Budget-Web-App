@@ -13,6 +13,7 @@ import { checkMenu } from './menu-checks.mjs'
 import { steady } from './steady.mjs'
 import { checkWaking } from './wake-checks.mjs'
 import { checkWeather } from './weather-checks.mjs'
+import { checkWeatherPage } from './weather-page-checks.mjs'
 import { createReadStream, existsSync, mkdirSync, statSync, writeFileSync } from 'node:fs'
 import { extname, join, resolve, sep } from 'node:path'
 import { createRequire } from 'node:module'
@@ -40,6 +41,7 @@ let waking = { problems: [], pages: 0 }
 let campaign = { problems: [], panels: 0 }
 let appearance = { problems: [], cases: 0 }
 let weather = { problems: [], measured: 0 }
+let weatherPage = { problems: [], cases: 0 }
 const mime = {
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8',
   '.css': 'text/css; charset=utf-8', '.json': 'application/json; charset=utf-8',
@@ -153,8 +155,10 @@ try {
   campaign = await checkCampaign(browser, `${origin}${basePath}`)
   // Light and dark as the sun rises and sets, and as a reader chooses.
   appearance = await checkAppearance(browser, `${origin}${basePath}`)
-  // Riverhead's weather: the words in front of every kind, and what happens when the Weather Service is slow, silent or down.
+  // Riverhead's weather: how little it shows, the words in front of it, the line under it, and what happens when the Weather Service is silent.
   weather = await checkWeather(browser, `${origin}${basePath}`)
+  // The page that line leads to, in a storm, on a quiet day and when an answer doesn't come.
+  weatherPage = await checkWeatherPage(browser, `${origin}${basePath}`)
 } finally {
   await browser.close()
   await new Promise((resolveClose) => server.close(resolveClose))
@@ -175,6 +179,7 @@ const report = {
   campaignIssues: campaign.problems,
   appearanceIssues: appearance.problems,
   weatherIssues: weather.problems,
+  weatherPageIssues: weatherPage.problems,
   accessibility: accessibility.report,
 }
 writeFileSync(reportPath, JSON.stringify(report, null, 2) + '\n')
@@ -186,9 +191,10 @@ console.log(`Home page photos: ${homePhotos.problems.length} problem(s) with ${h
 console.log(`Waking up: ${waking.problems.length} problem(s) with ${waking.pages} pages opened on a later day, in another time zone and language.`)
 console.log(`Campaign page: ${campaign.problems.length} problem(s) with ${campaign.panels} people's panels, their donors and years.`)
 console.log(`Appearance: ${appearance.problems.length} problem(s) in ${appearance.cases} cases by day, by night and as the sun sets.`)
-console.log(`Weather: ${weather.problems.length} problem(s) with ${weather.measured} lines of words in front of it.`)
+console.log(`Weather: ${weather.problems.length} problem(s) with how much it shows, ${weather.measured} lines of words in front of it, and the line under it.`)
+console.log(`Weather page: ${weatherPage.problems.length} problem(s) in ${weatherPage.cases} kinds of day and of trouble.`)
 console.log(`Visual QA screenshots and full accessibility report: ${reportPath}`)
-if (failures.length || layoutIssues.length || accessibility.problems.length || accessibility.pages === 0 || accessibility.popups === 0 || menuIssues.length || holidayIssues.length || homePhotos.problems.length || homePhotos.measured === 0 || waking.problems.length || waking.pages === 0 || campaign.problems.length || appearance.problems.length || appearance.cases === 0 || weather.problems.length || weather.measured === 0) {
+if (failures.length || layoutIssues.length || accessibility.problems.length || accessibility.pages === 0 || accessibility.popups === 0 || menuIssues.length || holidayIssues.length || homePhotos.problems.length || homePhotos.measured === 0 || waking.problems.length || waking.pages === 0 || campaign.problems.length || appearance.problems.length || appearance.cases === 0 || weather.problems.length || weather.measured === 0 || weatherPage.problems.length || weatherPage.cases === 0) {
   for (const issue of failures) console.error(`BROWSER VERIFY FAILED: ${issue.route}: ${issue.issue}`)
   for (const issue of layoutIssues) console.error(`LAYOUT ISSUE: ${issue.route}: ${JSON.stringify(issue)}`)
   for (const a of accessibility.problems) console.error(`ACCESSIBILITY: ${a}`)
@@ -205,6 +211,8 @@ if (failures.length || layoutIssues.length || accessibility.problems.length || a
   if (appearance.cases === 0) console.error('APPEARANCE: no cases were tried')
   for (const w of weather.problems) console.error(`WEATHER: ${w}`)
   if (weather.measured === 0) console.error('WEATHER: no words were measured')
+  for (const w of weatherPage.problems) console.error(`WEATHER PAGE: ${w}`)
+  if (weatherPage.cases === 0) console.error('WEATHER PAGE: no cases were tried')
   process.exitCode = 1
 } else {
   console.log('Every browser check passed.')

@@ -385,7 +385,7 @@ button.rbl-pick{cursor:pointer;font-family:inherit}
 .rbl-fresh::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--rbl-success)}
 .rbl-fresh[data-tone=warn]::before{background:var(--rbl-warn)}
 .rbl-fresh[data-tone=danger]::before{background:var(--rbl-danger)}
-.rbl-page-town{grid-area:town;align-self:start;width:100%;fill:var(--tp-line);fill-opacity:.55;stroke:var(--tp-mark);stroke-width:3;stroke-linejoin:round}
+.rbl-page-town{grid-area:town;display:block;align-self:start;width:100%;fill:var(--tp-line);fill-opacity:.55;stroke:var(--tp-mark);stroke-width:3;stroke-linejoin:round}
 /* On this page (components/OnThisPage.tsx): a list that floats over the page, so opening it moves nothing. */
 .rbl-on-this-page ol{position:absolute;z-index:5;top:calc(100% + 8px);left:0;box-sizing:border-box;width:max-content;min-width:100%;max-width:460px;max-height:440px;overflow-y:auto;margin:0;padding:10px 20px 12px 40px;border:1px solid var(--rbl-border);border-radius:14px;background:var(--rbl-surface);box-shadow:0 18px 44px rgb(15 35 55/.18);color:var(--rbl-text-muted);font-size:16px}
 .rbl-on-this-page li a{display:block;padding:7px 0;color:var(--rbl-title);font-weight:600;line-height:1.4;text-decoration:none}
@@ -393,7 +393,7 @@ button.rbl-pick{cursor:pointer;font-family:inherit}
 .rbl-on-this-page [open] summary svg{transform:rotate(180deg)}
 @media(max-width:640px){
 .rbl-page-header{margin-bottom:20px}
-.rbl-page-header>.rbl-wrap{grid-template:"title title" auto "intro intro" auto "tools tools" auto "notes town" auto/minmax(0,1fr) min(max(0px,(100% - 303px)*999),112px,100% - 243px)}
+.rbl-page-header>.rbl-wrap{grid-template:"title title" auto "intro intro" auto "tools tools" auto "notes town" auto "weather weather" auto/minmax(0,1fr) min(max(0px,(100% - 303px)*999),112px,100% - 243px)}
 .rbl-page-header :is(h1,p){margin-right:0}
 .rbl-page-tools{margin-right:0}
 .rbl-page-notes{flex-direction:column;align-items:flex-start;gap:4px;margin:12px 12px 0 0}
@@ -580,7 +580,7 @@ summary{min-height:24px}input[type=range]{min-height:24px}
 .home-tries span{white-space:nowrap}
 .home-tries a{display:inline-block;padding:2px 0;color:#fff;font-weight:600}
 .home-map{margin:0}
-.home-map svg{display:block;width:100%;height:auto;stroke-linejoin:round}
+.home-map-sky>svg{display:block;width:100%;height:auto;stroke-linejoin:round}
 .home-map-land{fill:rgb(255 255 255/.09)}
 .home-map-farms{fill:#7dbb8f}
 .home-map-edge{fill:none;stroke:#bcd6ea;stroke-width:3}
@@ -970,40 +970,128 @@ ul.cf-text{padding-left:20px}
 @keyframes fly-sweep{to{transform:rotate(-48deg)}}
 @keyframes fly-burn{to{opacity:1}}
 @keyframes fly-trail{from,30%{opacity:0}60%{opacity:.8}to{opacity:.65}}
-/* Riverhead's weather (components/WeatherScene.tsx). At the top of a page it is under every word, so its colors are held close to the ground's, and it is fainter still behind the words on the left. On the home page it is over the map of the Town, where there are none, and fades out before the caption. All of it holds still within five seconds: rain and snow fall by whole tiles, slow down, and end where they are drawn. */
+/* Riverhead's weather (components/WeatherScene.tsx): something to notice once, not to watch. It keeps to the right of a page's title, in colors close to the ground's, and fades out before most of the words. On the home page it is over the map of the Town, where there are none. On the first page of a visit it moves for less than three seconds, slows down and stops; on every other page it is still from the start. scripts/weather-checks.mjs holds it to that, and to how strongly it may show. */
 .rbl-page-header:has(>.wx){position:relative;isolation:isolate}
-.wx{--wx-cloud:var(--tp-line);--wx-veil:.62;--wx-drop:color-mix(in srgb,var(--tp-mark) 34%,transparent);--wx-flake:color-mix(in srgb,var(--tp-mark) 40%,transparent);--wx-sun:#f0c75e;--wx-moon:#b9c6d6;position:absolute;z-index:-1;inset:0;overflow:hidden;pointer-events:none;-webkit-mask:linear-gradient(90deg,rgb(0 0 0/.42) 42%,#000 68%);mask:linear-gradient(90deg,rgb(0 0 0/.42) 42%,#000 68%)}
-@media(max-width:899px){.wx{-webkit-mask:linear-gradient(rgb(0 0 0/.55),rgb(0 0 0/.55));mask:linear-gradient(rgb(0 0 0/.55),rgb(0 0 0/.55))}.rbl-page-header>.wx[data-night] :is(.wx-moon,.wx-star,.wx-bolt){opacity:.3}}
+.wx{--wx-cloud:var(--tp-line);--wx-veil:.5;--wx-drop:color-mix(in srgb,var(--tp-mark) 26%,transparent);--wx-flake:color-mix(in srgb,var(--tp-mark) 32%,transparent);--wx-sun:#f0c75e;--wx-moon:#b9c6d6;position:absolute;z-index:-1;inset:0;overflow:hidden;pointer-events:none;-webkit-mask:linear-gradient(90deg,transparent 46%,#000 72%);mask:linear-gradient(90deg,transparent 46%,#000 72%);animation:wx-in .6s ease-out}
+@media(max-width:899px){.wx{-webkit-mask:linear-gradient(90deg,transparent 30%,rgb(0 0 0/.6) 80%);mask:linear-gradient(90deg,transparent 30%,rgb(0 0 0/.6) 80%)}.rbl-page-header>.wx[data-night] :is(.wx-moon,.wx-star,.wx-bolt){opacity:.3}}
 .home-map-sky{position:relative}
-.home-map-sky .wx{--wx-cloud:#d6e4f0;--wx-veil:.32;--wx-drop:rgb(226 238 248/.6);--wx-flake:rgb(255 255 255/.8);--wx-moon:#dbe6f1;z-index:0;inset:-16px -14px 0;-webkit-mask:linear-gradient(90deg,transparent,#000 12% 88%,transparent),linear-gradient(#000 78%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,#000 12% 88%,transparent),linear-gradient(#000 78%,transparent);mask-composite:intersect}
-@media(min-width:900px){.home-map-sky .wx{inset:-76px -40px 0}}
-.home-map-sky .wx :is(.wx-sun,.wx-moon,.wx-star){opacity:.95}
+.home-map-sky .wx{--wx-cloud:#d6e4f0;--wx-veil:.2;--wx-drop:rgb(226 238 248/.34);--wx-flake:rgb(255 255 255/.5);--wx-moon:#dbe6f1;z-index:0;inset:-12px -14px 0;-webkit-mask:linear-gradient(90deg,transparent,#000 14% 88%,transparent),linear-gradient(#000 60%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,#000 14% 88%,transparent),linear-gradient(#000 60%,transparent);mask-composite:intersect}
+@media(min-width:900px){.home-map-sky .wx{inset:-40px -40px 0}}
 .wx svg{position:absolute;overflow:visible}
 .wx-sky{inset:0;width:100%;height:100%}
-.wx-clouds{fill:var(--wx-cloud);opacity:var(--wx-veil);animation:wx-drift 4.8s cubic-bezier(.2,.6,.4,1)}
-.wx-sun{fill:var(--wx-sun);stroke:var(--wx-sun);stroke-width:4;stroke-linecap:round;opacity:.62;animation:wx-turn 4.8s cubic-bezier(.2,.6,.4,1)}
-.wx-moon,.wx-star{fill:var(--wx-moon)}
-.wx-moon{opacity:.7}
-.wx-star{opacity:.75;animation:wx-star 1.4s calc(var(--i)*170ms) ease-in-out backwards}
-.wx-bolt{fill:var(--wx-sun);opacity:.75}
+.wx-clouds{fill:var(--wx-cloud);opacity:var(--wx-veil)}
+.wx-sun{fill:var(--wx-sun);stroke:var(--wx-sun);stroke-width:4;stroke-linecap:round;opacity:.5}
+.wx-moon,.wx-star{fill:var(--wx-moon);opacity:.55}
+.wx-bolt{fill:var(--wx-sun);opacity:.55}
 .wx-lean{position:absolute;inset:-30% -24%;transform:rotate(var(--wx-lean))}
-.wx-lean>svg{top:var(--wx-tile);left:0;width:100%;height:calc(100% - var(--wx-tile));will-change:transform}
-.wx-rain path{stroke:var(--wx-drop);stroke-width:1.7;stroke-linecap:round}
-.wx-rain{animation:wx-fall .46s linear 7,wx-fall .92s 3.22s cubic-bezier(.33,.67,.66,1)}
-.wx-snow{fill:var(--wx-flake);animation:wx-fall 4.8s cubic-bezier(.2,.55,.45,1)}
-.wx-snow[data-near="1"]{opacity:.75}
-.wx-fog>i{position:absolute;height:18px;border-radius:9px;background:var(--wx-cloud);opacity:var(--wx-veil);animation:wx-drift 4.8s cubic-bezier(.2,.6,.4,1)}
-.wx-fog>i:nth-child(1){top:9%;left:3%;width:36%}
-.wx-fog>i:nth-child(2){top:20%;left:50%;width:54%}
-.wx-fog>i:nth-child(3){top:41%;left:-6%;width:44%}
-.wx-fog>i:nth-child(4){top:55%;left:44%;width:47%}
-.wx-fog>i:nth-child(5){top:78%;left:66%;width:40%}
+.wx-lean>svg{top:var(--wx-tile);left:0;width:100%;height:calc(100% - var(--wx-tile))}
+.wx-rain path{stroke:var(--wx-drop);stroke-width:1.5;stroke-linecap:round}
+.wx-snow{fill:var(--wx-flake)}
+.wx-fog>i{position:absolute;height:10px;border-radius:5px;background:var(--wx-cloud);opacity:var(--wx-veil)}
+.wx-fog>i:nth-child(1){top:18%;left:66%;width:26%}
+.wx-fog>i:nth-child(2){top:44%;left:74%;width:30%}
+.wx[data-moves] :is(.wx-clouds,.wx-fog>i){animation:wx-drift 2.8s cubic-bezier(.2,.6,.4,1)}
+.wx[data-moves] .wx-rain{animation:wx-fall .8s linear,wx-fall 1.6s .8s cubic-bezier(.33,.67,.66,1)}
+.wx[data-moves] .wx-snow{animation:wx-settle 2.8s cubic-bezier(.2,.55,.45,1)}
+@keyframes wx-in{from{opacity:0}}
 @keyframes wx-fall{from{transform:translateY(var(--wx-tile))}}
+@keyframes wx-settle{from{transform:translateY(-110px)}}
 @keyframes wx-drift{from{transform:translateX(var(--wx-drift))}}
-@keyframes wx-turn{from{transform:rotate(-46deg)}}
-@keyframes wx-star{from{opacity:0}}
-@media (prefers-reduced-motion:reduce){.wx *{animation:none!important}}
+@media (prefers-reduced-motion:reduce){.wx,.wx *{animation:none!important}}
 @media (forced-colors:active){.wx{display:none}}
-@media print{.wx{display:none}}
+@media print{.wx,.rbl-weather-link{display:none}}
+/* The line under it (components/WeatherLink.tsx): under the Town in a page's title band, and under the map on the home page. */
+.rbl-page-side{grid-area:town}
+.rbl-weather-link{display:flex;align-items:center;gap:6px;width:fit-content;min-height:24px;color:var(--tp-ink);font-size:14px;font-weight:600;line-height:1.4;text-decoration:none}
+.rbl-weather-link:hover{text-decoration:underline;text-underline-offset:3px}
+.rbl-weather-link svg{flex:none}
+.rbl-page-side .rbl-weather-link{margin-top:6px}
+@media(max-width:640px){.rbl-page-side{display:contents}.rbl-page-side .rbl-weather-link{grid-area:weather;margin-top:8px}}
+:root[data-weather=off] .rbl-weather-link{display:none}
+/* The weather page (components/RiverheadWeather.tsx). */
+.nws-card{box-sizing:border-box;min-width:0;margin-bottom:16px;padding:20px;border:1px solid var(--rbl-border-subtle);border-radius:16px;background:var(--rbl-surface)}
+.nws-card>h2{margin:0 0 10px;color:var(--rbl-title);font-size:21px}
+.nws-card p{max-width:75ch;margin:0 0 10px;color:var(--rbl-text-body);font-size:16px;line-height:1.6}
+.nws-card a{color:var(--rbl-link);font-weight:600}
+.nws-card>:last-child{margin-bottom:0}
+.nws-card .nws-note{color:var(--rbl-text-muted);font-size:14px;line-height:1.5}
+.nws-card .nws-asking{min-height:120px;color:var(--rbl-text-muted)}
+.nws-links{display:grid;gap:4px;align-content:start;margin:0;padding:0;list-style:none;color:var(--rbl-text-body);font-size:15px;line-height:1.6}
+@media(min-width:900px){.nws-from{display:grid;grid-template-columns:minmax(0,75ch) minmax(0,1fr);gap:0 48px}.nws-from>h2{grid-column:1/-1}.nws-pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 16px;align-items:start}}
+.nws-sign{flex:none;color:var(--tp-ink)}
+.nws-alerts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px;margin:0 0 16px;padding:0;list-style:none}
+.nws-alerts>li{--ink:var(--rbl-info-text);padding:16px 18px;border:1px solid var(--rbl-info-border);border-radius:14px;background:var(--rbl-info-bg);color:var(--rbl-text)}
+.nws-alerts>[data-kind=watch]{--ink:var(--rbl-warn-strong);border-color:var(--rbl-warn-border);background:var(--rbl-warn-bg)}
+.nws-alerts>[data-kind=warning]{--ink:var(--rbl-danger-strong);border-color:var(--rbl-danger-border);background:var(--rbl-danger-bg)}
+.nws-alerts h3{display:flex;align-items:center;gap:8px;margin:0;color:var(--ink);font-size:17.5px;line-height:1.3}
+.nws-alerts :is(h3,summary) svg{flex:none}
+.nws-alerts p{margin:0 0 8px;color:inherit;font-size:15.5px;line-height:1.5}
+.nws-alerts .nws-when{margin-bottom:8px;color:var(--ink);font-weight:600}
+.nws-alerts summary{display:inline-flex;align-items:center;gap:5px;min-height:24px;color:var(--ink);font-size:14.5px;font-weight:600;list-style:none;cursor:pointer}
+.nws-alerts summary:hover{text-decoration:underline;text-underline-offset:3px}
+:is(.nws-alerts,.nws-week) [open]>summary>svg:last-child{transform:rotate(180deg)}
+.nws-alerts details p{margin-top:8px;font-size:14.5px}
+.nws-alerts[data-lines]{grid-template-columns:minmax(0,1fr);gap:8px;margin-bottom:12px}
+.nws-alerts[data-lines]>li{padding:10px 14px}
+.nws-alerts[data-lines] summary{display:flex;gap:9px;font-size:15.5px;font-weight:400;line-height:1.4}
+.nws-alerts[data-lines] summary>span{flex:1}
+.nws-alerts[data-lines] summary strong{display:block}
+.nws-now{display:grid;margin-bottom:10px}
+.nws-now>p:first-child{display:flex;align-items:center;gap:14px;margin:0;color:var(--rbl-title);font-size:46px;font-weight:700;line-height:1.1;letter-spacing:-.03em}
+.nws-now>p:nth-child(2){margin:4px 0 12px;font-size:17px;font-weight:600}
+.nws-now dl{display:grid;margin:0}
+.nws-now dl>div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 16px;padding:7px 0;border-top:1px solid var(--rbl-border-subtle);font-size:15.5px}
+.nws-now dt{color:var(--rbl-text-muted)}
+.nws-now dd{margin:0;color:var(--rbl-text);font-weight:600;text-align:right}
+@media(min-width:900px){
+.nws-now{grid-template-columns:minmax(210px,auto) minmax(0,1fr);gap:0 40px}
+.nws-now dl{grid-area:1/2/span 2;grid-auto-flow:column;grid-auto-columns:auto;justify-content:start;align-content:center;gap:0 34px}
+.nws-now dl>div{display:block;padding:2px 0 2px 16px;border-top:0;border-left:1px solid var(--rbl-border)}
+.nws-now dd{font-size:16.5px;text-align:left}
+}
+.nws-hours{width:100%;border-collapse:collapse;color:var(--rbl-text-body);font-size:15px;line-height:1.35}
+.nws-hours :is(th,td){padding:7px 6px 7px 0;border-top:1px solid var(--rbl-border-subtle);text-align:left;font-weight:400}
+.nws-hours thead th{border:0;background:none;color:var(--rbl-text-muted);font-size:14px}
+.nws-hours tbody th{color:var(--rbl-title);font-weight:600;white-space:nowrap}
+.nws-hours :is(th,td):nth-child(n+3){padding:7px 0 7px 6px;text-align:right}
+/* On its side, an hour is a column: the table is a grid that fills one column at a time, so what each row holds lines up. */
+@media(min-width:900px){
+.nws-hours{display:grid;grid-auto-flow:column;grid-template-rows:auto auto auto auto auto;grid-template-columns:auto;grid-auto-columns:minmax(0,1fr)}
+.nws-hours :is(thead,tbody,tr){display:contents}
+.nws-hours :is(tbody th,tbody td,td:nth-child(n+3)){padding:5px 4px;border:0;text-align:center}
+.nws-hours :is(thead th,thead th:nth-child(n+3)){padding:5px 14px 5px 0;text-align:left}
+.nws-hours thead th:nth-child(2){align-self:center}
+.nws-hours tbody tr>*{border-left:1px solid var(--rbl-border-subtle)}
+.nws-hours td:nth-child(2){font-size:13.5px}
+.nws-hours td:nth-child(2) svg{display:block;margin:2px auto 3px}
+.nws-hours td:nth-child(3){color:var(--rbl-title);font-size:18px;font-weight:700}
+.nws-hours td:nth-child(5){font-size:14px}
+}
+.nws-week{margin-bottom:12px}
+.nws-week>details+details{border-top:1px solid var(--rbl-border-subtle)}
+.nws-week summary{display:grid;grid-template-columns:9.5rem minmax(0,1.5fr) 3rem minmax(0,1fr) 18px;align-items:center;gap:2px 20px;padding:11px 0;list-style:none;cursor:pointer}
+.nws-week summary:hover h3{text-decoration:underline;text-underline-offset:3px}
+.nws-week h3{margin:0;font-size:16.5px;line-height:1.3}
+.nws-week summary>span{color:var(--rbl-text-body);font-size:15.5px;line-height:1.35}
+.nws-week summary>svg{color:var(--rbl-text-muted)}
+.nws-words{display:flex;align-items:center;gap:9px}
+.nws-week .nws-chance{text-align:right}
+.nws-degrees{display:grid;grid-template-columns:2.2rem minmax(0,1fr) 2.2rem;align-items:center;gap:10px}
+.nws-degrees>span:first-child{text-align:right}
+.nws-degrees>span:last-child{color:var(--rbl-title);font-weight:700}
+.nws-degrees>i{position:relative;height:6px;border-radius:3px;background:var(--rbl-track)}
+.nws-degrees b{position:absolute;inset:0 calc((1 - var(--to))*(100% - 6px)) 0 calc(var(--from)*(100% - 6px));border-radius:3px;background:var(--tp-mark)}
+.nws-week details>p{max-width:80ch;margin:0 0 10px;font-size:15.5px}
+@media(max-width:899px){.nws-hours .nws-sign{margin-right:4px;vertical-align:-4px}}
+@media(max-width:640px){
+.nws-card{padding:16px}
+.nws-hours .nws-sign{display:none}
+.nws-week summary{grid-template-columns:minmax(0,1fr) minmax(5rem,32%) 2.6rem 18px;gap:3px 8px}
+.nws-week h3{grid-area:1/1}
+.nws-week .nws-words{grid-area:2/1/auto/3}
+.nws-week .nws-chance{grid-area:2/3}
+.nws-week .nws-degrees{grid-area:1/2/auto/4;grid-template-columns:auto minmax(0,1fr) auto}
+.nws-week summary>svg{grid-area:1/4/span 2}
+}
 @media (prefers-reduced-motion:reduce){.fly,.fly-again{display:none}.fest-garland{transition:none}:is(.fest-item,.fest-lit,.fest-glow,.fest-flame){animation:none}}
 @media print{.fest-garland,.fest-wrap,.fest-note,.fly{display:none}}

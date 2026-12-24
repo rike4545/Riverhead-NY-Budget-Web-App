@@ -332,18 +332,27 @@ Holiday decorations (`components/Festive.tsx`) and the F-14 behind `/tomcat`
 ### Riverhead's weather
 
 The top of each page shows the weather in Riverhead (`components/Weather.tsx`), from the
-National Weather Service's latest report. It keeps to these rules:
+National Weather Service's latest report, with a line under it that leads to `/weather/`
+(`components/WeatherLink.tsx`). It is there to be noticed once and then forgotten:
 
 - It is a real report or nothing. A blank or old one draws nothing, and no page says so
   except Display settings, which gives the words, the time and the station.
-- It is never over a word. Behind a page's title it stays close to the ground's color,
-  fainter on the left where the words are, and every word in front of it meets 4.5 to 1. On
-  the home page it is over the map of the Town, where there are no words.
-- It slows down and holds still within five seconds, and does not move at all under reduced
+- It is slight. A few pale shapes, close to the ground's color, to the right of the title
+  and gone before most of the words. No weather changes the top of a page by more than
+  0.45% on average or over more than 6% of it, which `web/scripts/weather-checks.mjs`
+  measures. Fog is not drawn through rain.
+- Every word in front of it meets 4.5 to 1. On the home page it is over the map of the
+  Town, where there are no words.
+- It moves only on the first page of a visit, slows down and stops in less than three
+  seconds. On every other page it is still from the start, and it never moves under reduced
   motion. Nothing flashes: lightning is a drawing.
+- The line under it is one short line from the start, so nothing moves when the news comes:
+  the weather, or the most serious warning on land and how many more. It has no color of its
+  own, only a small mark for a warning. When the warnings can't be asked for it doesn't
+  mention them.
 - It is flat, in the topic's own tokens, so it follows dark mode and Riverhead's colors.
-- It is off for readers who save data or ask for more contrast, and never in the iPhone
-  app's web view.
+- It and the line are off for readers who save data or ask for more contrast, and never in
+  the iPhone app's web view.
 
 ## How a change is checked
 

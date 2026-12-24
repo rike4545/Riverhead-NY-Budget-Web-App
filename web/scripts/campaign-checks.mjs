@@ -119,7 +119,7 @@ export async function checkCampaign(browser, site) {
     const [top, bottom, opens, ends, next] = await at()
     is(await panel(p).isVisible() && opens >= bottom - 1 && next >= ends - 1, 'the panel does not open under the name, before the next one')
     is(top >= 0 && top < 300, `the tapped name is ${Math.round(top)}px down the screen`)
-    is(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'the page scrolls sideways with a panel open')
+    is(await p.evaluate(() => document.documentElement.scrollWidth) <= p.viewportSize().width, 'the page scrolls sideways with a panel open')
     await row(p, 'Joann Waski').click(); is(await panel(p).isHidden() && await row(p, 'Joann Waski').getAttribute('aria-expanded') === 'false', 'tapping the name again does not close it')
   })
   await visit('a link to a person, by keyboard', {}, async (p, is) => {

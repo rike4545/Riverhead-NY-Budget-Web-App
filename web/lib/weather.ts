@@ -1,11 +1,12 @@
-// The weather in Riverhead now, for the drawing behind the top of each page (components/Weather.tsx). It is the National
-// Weather Service's latest observation (api.weather.gov, public data that needs no key) from the closest station, Gabreski
-// Airport, about five miles from downtown Riverhead, or from the next closest when that one is out of date. Nothing is
-// guessed: without a recent observation there is no weather. scripts/verify-weather.mjs tests how one is read.
-// Some observations are blank, so the newest of the last few that says something is used.
+// The weather in Riverhead now, for the drawing at the top of each page (components/Weather.tsx) and the line under it
+// (components/WeatherLink.tsx). It is the National Weather Service's latest observation (api.weather.gov, public data that
+// needs no key) from the closest station, or from the next closest when that one is out of date. Nothing is guessed: without a
+// recent observation there is no weather. scripts/verify-weather.mjs tests how one is read. Some observations are blank, so the
+// newest of the last few that says something is used. Warnings are asked for at the same time (lib/nws.ts).
 
 const MINUTE = 60_000
-const STATIONS = [['KFOK', 'Gabreski Airport'], ['KHWV', 'Brookhaven Airport']] as const
+/** The two closest stations, and how far each is from downtown Riverhead. */
+export const STATIONS = [['KFOK', 'Gabreski Airport', 'about 5 miles'], ['KHWV', 'Brookhaven Airport', 'about 13 miles']] as const
 /** A station reports at least once an hour, so one older than this has stopped. */
 const TOO_OLD = 150 * MINUTE
 /** How long to wait before asking again. The Service's own answers are good for five minutes. */
@@ -71,24 +72,34 @@ export function skyFrom(o: Observation, station: string, now: number): Sky | nul
 
 // The last one seen is kept until the tab closes, so the next page can draw it at once.
 const KEPT = 'rbl-sky'
-type Kept = { sky: Sky | null; asked: number }
+type Kept = {
+  sky: Sky | null
+  /** The warnings, watches and advisories on land, the most serious first, or null when they couldn't be asked for. */
+  warned: { event: string; until: number }[] | null
+  asked: number
+}
 let last: Kept | null = null
 export function lastSky(): Kept | null {
   if (!last) try { last = JSON.parse(sessionStorage.getItem(KEPT) ?? 'null') } catch { /* no storage: asked for on each page */ }
   return last && last.sky && Date.now() - last.sky.at >= TOO_OLD ? { ...last, sky: null } : last
 }
 
-/** Asks the closest station, then the next. An answer that doesn't come, or makes no sense, is no weather: this is decoration, so it says nothing about it. */
-export async function askForSky(): Promise<Kept> {
-  let sky: Sky | null = null
+/** Asks the closest station, then the next. An answer that doesn't come, or makes no sense, is no weather. */
+async function askStations(): Promise<Sky | null> {
   for (const [id, name] of STATIONS) {
     try {
       const answer = await fetch(`https://api.weather.gov/stations/${id}/observations?limit=5`, { signal: AbortSignal.timeout(8000) })
-      if (answer.ok) for (const { properties } of (await answer.json()).features as { properties: Observation }[]) if ((sky = skyFrom(properties, name, Date.now()))) break
+      if (answer.ok) for (const { properties } of (await answer.json()).features as { properties: Observation }[]) { const sky = skyFrom(properties, name, Date.now()); if (sky) return sky }
     } catch { /* on to the next one */ }
-    if (sky) break
   }
-  last = { sky, asked: Date.now() }
+  return null
+}
+const askForWarnings = () => import('./nws').then(({ askForAlerts }) => askForAlerts()).then((all) => all.filter((a) => !a.waters.length).map(({ event, until }) => ({ event, until })), () => null)
+
+/** Asks for the sky and the warnings. This is one line and a decoration, so it says nothing about an answer that doesn't come; the weather page does. */
+export async function askForSky(): Promise<Kept> {
+  const [sky, warned] = await Promise.all([askStations(), askForWarnings()])
+  last = { sky, warned, asked: Date.now() }
   try { sessionStorage.setItem(KEPT, JSON.stringify(last)) } catch { /* asked for again on the next page */ }
   return last
 }
