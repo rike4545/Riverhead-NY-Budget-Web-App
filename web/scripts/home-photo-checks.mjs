@@ -54,6 +54,7 @@ export async function checkHomePhotos(browser, site) {
       if (contrast) await page.emulateMedia({ contrast })
       if (missing) await page.route(/\/photos\//, (route) => route.abort())
       await page.goto(`${site}/`, { waitUntil: 'networkidle', timeout: 30000 })
+      await page.evaluate(() => new Promise((done) => requestAnimationFrame(() => setTimeout(done, 250)))) // time for a photo that should not be fetched to be
       await body(page, is, fetched)
     } catch (error) { problems.push(`${name}: ${String(error).split('\n')[0].slice(0, 240)}`) }
     await context.close()
@@ -71,6 +72,8 @@ export async function checkHomePhotos(browser, site) {
   }
   /** Shows each photo in turn and measures the words over it. */
   const measure = (name, options, saved) => open(name, options, saved, async (page, is, fetched) => {
+    // A lazy image is asked for once the page is laid out, which on a busy machine can be after the network goes quiet.
+    await page.waitForFunction(() => [...document.querySelectorAll('.home-photos img')].some((i) => i.getBoundingClientRect().width > 0 && i.complete && i.naturalWidth > 0))
     is(fetched.length === 1, `${fetched.length} photos are fetched at first (${fetched.join(', ')}), not one`)
     await page.addStyleTag({ content: BARE })
     for (let n = 0; n < PHOTOS.length; n++) {
