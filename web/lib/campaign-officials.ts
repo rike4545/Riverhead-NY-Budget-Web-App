@@ -9,28 +9,15 @@
 //                                 etl/build_campaign_totals.py on every data refresh
 //
 // The refresh never rewrites the hand-typed file, and a hand edit never touches a
-// figure. Each card shows the stored figures until a visitor presses Refresh.
+// figure. Someone's panel shows the stored figures until a reader asks for the live ones.
 
 import facts from '../public/data/campaign-finance.json'
 import totalsJson from '../public/data/campaign-finance-totals.json'
-import type { CampaignFilerRef, CampaignOfficial } from './campaign-finance'
+import type { CampaignFigures, CampaignFilerRef, CampaignOfficial } from './campaign-finance'
 import { BUILT, OFFICES, TERMS, ballotDay, boardYearsText, inOffice, longDate, nextTerm, termYears, type Term } from './office-terms'
 
-export type CommitteeTotals = {
-  filerIDs: string[]
-  raised: number
-  directContributions: number
-  transfersIn: number
-  internalTransfers: number
-  inKind: number
-  refunds: number
-  lastContribution: string | null
-  loansReceived: number
-  owed: number
-  owedReport: string | null
-  cycleRaised: number
-  cycleItems: number
-}
+/** One row of campaign-finance-totals.json: the figures, the committees they cover, and a subtotal the page has no use for. */
+type CommitteeTotals = CampaignFigures & { filerIDs: string[]; directContributions: number }
 
 const totals = totalsJson as unknown as {
   source: { label: string; url: string }
@@ -100,24 +87,9 @@ export const campaignOfficials: CampaignOfficial[] = (facts.officials as Facts[]
   const base = { ...typed, ...standing(o) }
   const t = totals.committees[o.name]
   // A committee the totals file does not cover yet, or someone with no committee, shows no stored figures rather than wrong ones.
-  if (!t || t.filerIDs.join() !== o.filerIDs.map((f) => f.filerID).join()) {
-    return { ...base, seedRaised: null, seedDirectContributions: null, seedTransfersIn: null, seedLastReported: null }
-  }
-  return {
-    ...base,
-    seedRaised: t.raised,
-    seedDirectContributions: t.directContributions,
-    seedTransfersIn: t.transfersIn,
-    seedInternalTransfers: t.internalTransfers,
-    seedInKind: t.inKind,
-    seedRefunds: t.refunds,
-    seedLastReported: t.lastContribution,
-    seedLoansReceived: t.loansReceived,
-    seedOwed: t.owed,
-    seedOwedReport: t.owedReport,
-    seedCycleRaised: t.cycleRaised,
-    seedCycleItems: t.cycleItems,
-  }
+  if (!t || t.filerIDs.join() !== o.filerIDs.map((f) => f.filerID).join()) return { ...base, figures: null }
+  const { filerIDs: _ids, directContributions: _direct, ...figures } = t
+  return { ...base, figures }
 })
 
 export const campaignFacts = { title: facts.title, intro: facts.intro, startYear: facts.campaignFilingStartYear, endYear: facts.campaignFilingEndYear }

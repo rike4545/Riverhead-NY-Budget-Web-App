@@ -10,6 +10,8 @@ export type BarRow = {
   color?: string
   /** Draws the row in the accent color and bolds it — for "this is us". */
   highlight?: boolean
+  /** A count that isn't final: the bar is hatched. */
+  pending?: boolean
 }
 
 /**
@@ -63,7 +65,7 @@ export default function BarRows({
                 role="img"
                 aria-label={`${r.label}: ${r.display ?? format(r.value)}`}
               >
-                <div style={{ width: `${pct}%`, height: '100%', background: fill, borderRadius: 5, transition: 'width .45s ease' }} />
+                <div className={r.pending ? 'is-hatched' : undefined} style={{ width: `${pct}%`, height: '100%', background: fill, '--c': fill, borderRadius: 5, transition: 'width .45s ease' } as React.CSSProperties} />
               </div>
               {r.note && (
                 <div style={{ color: 'var(--rbl-text-muted)', fontSize: 12, marginTop: 4 }}>{r.note}</div>

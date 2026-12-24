@@ -66,7 +66,7 @@ if (!existsSync(built)) fail('out/campaign-finance/index.html is missing; run th
 else {
   const text = readFileSync(built, 'utf8').replace(/<script[\s\S]*?<\/script>|<!-- -->/g, '').replace(/<[^>]+>/g, ' ')
     .replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#x27;/g, "'").replace(/\s+/g, ' ')
-  const table = text.slice(text.indexOf('Every committee at a glance', text.indexOf('Itemized money each') - 60), text.indexOf('Anyone who raises money for a Town race'))
+  const table = text.slice(text.indexOf('Itemized money each committee reported to the State'), text.indexOf('Anyone who raises money for a Town race'))
   // The years each former member served, worked out here from the terms.
   const years = (last, office) => {
     const mine = started.filter((t) => t.last === last && t.office === office)
@@ -80,7 +80,7 @@ else {
     const at = table.indexOf(` ${name} `)
     if (at < 0) { fail(`the summary table does not list ${name}`); continue }
     const row = table.slice(at, at + 420)
-    if (o.filerIDs.length === 0 && !row.includes("No committee on the State’s list")) fail(`${name}'s row does not say there is no committee`)
+    if (o.filerIDs.length === 0 && !row.includes('No committee on the State’s list')) fail(`${name}'s row does not say there is no committee`)
     if (serving.some((t) => t.last === o.last && BOARD.includes(t.office))) continue
     for (const [office, word] of [['supervisor', 'Supervisor'], ['council', 'council member']]) {
       if (!started.some((t) => t.last === o.last && t.office === office)) continue
@@ -88,7 +88,7 @@ else {
       if (!new RegExp(`${word} \\(?${want}\\)?`).test(row)) fail(`${name}'s row does not say ${word} ${want}: “${row.slice(0, 150)}…”`)
     }
   }
-  const section = text.slice(text.indexOf('Anyone who raises money for a Town race'), text.indexOf('The 2026 election reports, then a card'))
+  const section = text.slice(text.indexOf('Anyone who raises money for a Town race'), text.indexOf('This checks the names on the Town'))
   const committees = open.filter((f) => f.kind === 'committee')
   if (!section.includes(`${committees.length} open committees`) || !section.includes(`${open.length - committees.length} open candidate records`)) fail('the page does not give the number of open committees and candidate records')
   for (const f of open) if (!section.includes(f.name)) fail(`the page does not list the open entry ${f.name}`)

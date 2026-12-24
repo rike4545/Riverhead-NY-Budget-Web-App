@@ -6,12 +6,10 @@ the 32-Day and 11-Day Pre-General reports and the 27-Day Post-General report.
 data.ny.gov publishes every itemized transaction in them (dataset e9ss-239a),
 labelled by `filing_desc` ("11-Day Pre-General") and by schedule (A to R). This
 groups those transactions by committee, report and schedule, so the page can
-show each report's contributions, spending and transfers without the visitor
-pressing Refresh.
+show each report's contributions, spending and transfers.
 
 Writes web/public/data/campaign-finance-2026-general.json. The page sums the
-schedules itself (lib/campaign-finance.ts, summarizeElectionReports), so the
-live refresh and this file go through the same arithmetic.
+schedules itself (lib/campaign-finance.ts, summarizeElectionReports).
 
 The bulk data has no row for a report with nothing itemized ("No Activity"),
 and no unitemized totals, so a committee missing from a report here may still

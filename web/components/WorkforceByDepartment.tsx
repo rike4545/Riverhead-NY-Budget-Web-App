@@ -88,9 +88,9 @@ export default function WorkforceByDepartment() {
     <div>
       <section style={{ ...card, display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(150px,1fr))', gap: 12, marginBottom: 16 }}>
         <Stat label={`Departments (${latestYear})`} value={String(departments.filter((d) => d.latest > 0).length)} />
-        <Stat label={`Staff placed (${latestYear})`} value={totalLatest.toLocaleString()} accent />
+        <Stat label={`Staff placed (${latestYear})`} value={totalLatest.toLocaleString('en-US')} accent />
         <Stat label="Years reported" value={`${years[0]}–${latestYear}`} />
-        <Stat label={`Regular staff hired ${churnYears[0] - 1}–${latestYear}`} value={townHired.toLocaleString()} sub={`${townLeft.toLocaleString()} left the Town; seasonal and part-time excluded`} green />
+        <Stat label={`Regular staff hired ${churnYears[0] - 1}–${latestYear}`} value={townHired.toLocaleString('en-US')} sub={`${townLeft.toLocaleString('en-US')} left the Town; seasonal and part-time excluded`} green />
       </section>
 
       <section style={{ ...card }}>
@@ -116,7 +116,7 @@ export default function WorkforceByDepartment() {
             staffed through 2024 and not in 2025. Saying the span here is
             cheaper than leaving a reader to reconcile 66 against 65. */}
         <div style={{ color: 'var(--rbl-text-body)', fontWeight: 700, marginBottom: 8, fontSize: 14 }}>
-          Showing {rows.length.toLocaleString()} of {departments.length.toLocaleString()} departments
+          Showing {rows.length.toLocaleString('en-US')} of {departments.length.toLocaleString('en-US')} departments
           <span style={{ fontWeight: 400, color: 'var(--rbl-text-muted)' }}>
             {' '}— every department staffed in any year {years[0]}–{latestYear}
             {retired > 0 && `, which is ${retired} more than the ${latestYear} count above`}
@@ -147,7 +147,7 @@ export default function WorkforceByDepartment() {
 
         <p style={{ color: 'var(--rbl-text-muted)', fontSize: 12, marginTop: 12, marginBottom: 0, lineHeight: 1.5 }}>
           {data.departmentNote} {data.churnNote} Counts are distinct employees paid in that department that year, so they add up to
-          the Town&apos;s payroll headcount: {totalLatest.toLocaleString()} in {latestYear}. The titles listed under
+          the Town&apos;s payroll headcount: {totalLatest.toLocaleString('en-US')} in {latestYear}. The titles listed under
           a department do not, for two reasons: the same title can sit in several departments, and a few people each
           year carry a department but no title at all. Where that happens the shortfall is shown on its own{' '}
           <em>no title recorded</em> line rather than left to look like an arithmetic error. Source:{' '}

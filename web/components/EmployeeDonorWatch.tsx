@@ -1,13 +1,11 @@
 'use client'
 
-import { useState, type ReactNode } from 'react'
-import { ChevronRight } from 'lucide-react'
+import { useState } from 'react'
 import { fetchEmployeeDonorMatches, type EmployeeDonorMatch } from '../lib/employee-donors'
 import type { CampaignOfficial } from '../lib/campaign-finance'
 import LoadError from './LoadError'
 
 const usd = (n: number) => new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(n)
-const card = { background: 'var(--rbl-surface)', border: '1px solid var(--rbl-border-subtle)', borderRadius: 16, padding: 18 } as const
 const th = { padding: '8px 10px', fontWeight: 800, fontSize: 13 } as const
 const td = { padding: '8px 10px' } as const
 
@@ -39,35 +37,18 @@ export default function EmployeeDonorWatch({ officials, startYear, endYear }: { 
     else byOfficial.set(m.officialName, [m])
   }
 
-  const current = officials.filter((o) => o.group === 'board')
-  const folded = [
-    { label: 'Other elected offices', suffix: 'Clerk, Receiver, Highways, Assessors, Justices', people: officials.filter((o) => o.group === 'office' && o.filerIDs.length > 0) },
-    { label: 'Party committees', suffix: 'Republican and Democratic', people: officials.filter((o) => o.group === 'party') },
-    { label: 'Former officials', suffix: 'left the Board since 2019', people: officials.filter((o) => o.group === 'former') },
-  ].filter((g) => g.people.length > 0)
+  const found = officials.filter((o) => byOfficial.has(o.name)), none = officials.filter((o) => o.filerIDs.length > 0 && !byOfficial.has(o.name))
+  const nameOf = (o: CampaignOfficial) => o.name.replace(/^Honorable /, '')
 
   return (
-    <section style={card}>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: 12 }}>
-        <div>
-          <h3 style={{ margin: 0, color: 'var(--rbl-title)' }}>Town employee donors</h3>
-          <p style={{ margin: '4px 0 0', color: 'var(--rbl-text-muted)', fontSize: 13, maxWidth: 560, lineHeight: 1.5 }}>
-            Cross-references Town payroll employees against individual campaign donors to the committees above. Matched by
-            name only: this is disclosure context, not an accusation. Modest personal donations from Town employees to
-            sitting or former officials are common and legal.
-          </p>
-        </div>
-        <button
-          onClick={check}
-          disabled={status === 'loading'}
-          style={{
-            background: 'var(--rbl-fill-accent)', color: 'white', opacity: status === 'loading' ? 0.6 : 1, border: 'none', borderRadius: 10,
-            padding: '10px 16px', fontWeight: 800, cursor: status === 'loading' ? 'default' : 'pointer', whiteSpace: 'nowrap',
-          }}
-        >
-          {status === 'loading' ? 'Checking…' : 'Check for employee donors'}
-        </button>
-      </div>
+    <>
+      <p>
+        This checks the names on the Town&rsquo;s payroll against the people who gave to the committees on this page. It goes by name alone, so a
+        match is a lead to check and not proof of who gave. Town employees may give to campaigns, and modest gifts are common.
+      </p>
+      <button type="button" className="cf-button" onClick={check} disabled={status === 'loading'}>
+        {status === 'loading' ? 'Checking…' : matches ? 'Check again' : 'Check for employee donors'}
+      </button>
 
       {status === 'error' && (
         <LoadError
@@ -80,34 +61,21 @@ export default function EmployeeDonorWatch({ officials, startYear, endYear }: { 
       )}
 
       {matches && (
-        <>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))', gap: 10, marginTop: 14 }}>
-            <Stat label="Matched contributions" value={matches.length.toLocaleString()} />
-            <Stat label="Distinct employees" value={distinctEmployees.toLocaleString()} />
-            <Stat label="Total matched dollars" value={usd(total)} />
+        <div role="status">
+          <p>
+            <strong>{matches.length.toLocaleString('en-US')} gifts</strong> match the names of {distinctEmployees.toLocaleString('en-US')} employees, {usd(total)} in all.
+            {none.length > 0 && ` No matches for ${none.map(nameOf).join(', ')}.`}
+          </p>
+          <div style={{ display: 'grid', gap: 8 }}>
+            {found.map((official) => <OfficialSection key={official.name} official={official} matches={byOfficial.get(official.name)!} />)}
           </div>
-
-          <div style={{ marginTop: 14, display: 'grid', gap: 8 }}>
-            {current.map((official) => (
-              <OfficialSection key={official.name} official={official} matches={byOfficial.get(official.name) ?? []} />
-            ))}
-
-            {folded.map((g) => (
-              <CollapsedGroup key={g.label} label={`${g.label} (${g.people.length})`} suffix={g.suffix}>
-                {g.people.map((official) => (
-                  <OfficialSection key={official.name} official={official} matches={byOfficial.get(official.name) ?? []} />
-                ))}
-              </CollapsedGroup>
-            ))}
-          </div>
-        </>
+        </div>
       )}
-    </section>
+    </>
   )
 }
 
 function OfficialSection({ official, matches }: { official: CampaignOfficial; matches: EmployeeDonorMatch[] }) {
-  const hasMatches = matches.length > 0
   const total = matches.reduce((s, m) => s + m.amount, 0)
   const distinctEmployees = new Set(matches.map((m) => m.employeeName)).size
 
@@ -121,31 +89,8 @@ function OfficialSection({ official, matches }: { official: CampaignOfficial; ma
   const years = Array.from(byYear.keys()).sort((a, b) => b.localeCompare(a))
 
   return (
-    <div style={{
-      background: hasMatches ? 'var(--rbl-note-bg)' : 'var(--rbl-surface-2)',
-      border: `1px solid ${hasMatches ? 'var(--rbl-note-border)' : 'var(--rbl-border-subtle)'}`,
-      borderRadius: 10,
-      padding: '12px 14px',
-    }}>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: 8 }}>
-        <div>
-          <strong style={{ fontSize: 14, color: 'var(--rbl-title)' }}>{official.name}</strong>
-          <div style={{ color: 'var(--rbl-text-muted)', fontSize: 13, marginTop: 2 }}>
-            {official.filerIDs.map((f) => f.committeeName).join(' · ')}
-          </div>
-        </div>
-        {hasMatches ? (
-          <span style={{ fontSize: 13, fontWeight: 800, color: 'var(--rbl-warn)', background: 'var(--rbl-warn-bg)', border: '1px solid var(--rbl-warn-border)', borderRadius: 999, padding: '2px 8px', whiteSpace: 'nowrap' }}>
-            {matches.length} {matches.length === 1 ? 'match' : 'matches'} · {distinctEmployees} employee{distinctEmployees === 1 ? '' : 's'} · {usd(total)}
-          </span>
-        ) : (
-          <span style={{ fontSize: 13, fontWeight: 700, color: 'var(--rbl-success-strong)', background: 'var(--rbl-success-bg)', border: '1px solid var(--rbl-success-border)', borderRadius: 999, padding: '2px 8px' }}>
-            ✓ No matches
-          </span>
-        )}
-      </div>
-
-      {hasMatches && (
+    <details className="cf-how">
+      <summary>{official.name.replace(/^Honorable /, '')}: {matches.length} {matches.length === 1 ? 'gift' : 'gifts'} from {distinctEmployees} employee{distinctEmployees === 1 ? '' : 's'}, {usd(total)}</summary>
         <div style={{ marginTop: 10, display: 'grid', gap: 6 }}>
           {years.map((year) => {
             const yearMatches = byYear.get(year)!
@@ -163,10 +108,10 @@ function OfficialSection({ official, matches }: { official: CampaignOfficial; ma
                   <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 13 }}>
                     <thead>
                       <tr style={{ textAlign: 'left', color: 'var(--rbl-text-muted)', borderBottom: '2px solid var(--rbl-border-subtle)' }}>
-                        <th style={th}>Employee</th>
-                        <th style={th}>Filing</th>
-                        <th style={{ ...th, textAlign: 'right' }}>Amount</th>
-                        <th style={th}>Date</th>
+                        <th scope="col" style={th}>Employee</th>
+                        <th scope="col" style={th}>Filing</th>
+                        <th scope="col" style={{ ...th, textAlign: 'right' }}>Amount</th>
+                        <th scope="col" style={th}>Date</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -197,38 +142,6 @@ function OfficialSection({ official, matches }: { official: CampaignOfficial; ma
             )
           })}
         </div>
-      )}
-    </div>
-  )
-}
-
-function CollapsedGroup({ label, suffix, children }: { label: string; suffix: string; children: ReactNode }) {
-  const [open, setOpen] = useState(false)
-  return (
-    <div>
-      <button
-        type="button"
-        aria-expanded={open}
-        onClick={() => setOpen((v) => !v)}
-        style={{
-          width: '100%', cursor: 'pointer', fontSize: 13, color: 'var(--rbl-accent)',
-          padding: '8px 12px', background: 'var(--rbl-surface-3)', border: '1px solid var(--rbl-border-subtle)', borderRadius: 8,
-          display: 'flex', alignItems: 'center', gap: 6, textAlign: 'left',
-        }}
-      >
-        <ChevronRight size={15} strokeWidth={2.25} aria-hidden="true" className="rbl-chevron" data-open={open || undefined} style={{ flexShrink: 0 }} />
-        <span><span style={{ fontWeight: 700 }}>{label}</span> <span style={{ color: 'var(--rbl-text-muted)' }}>{suffix}</span></span>
-      </button>
-      {open && <div style={{ display: 'grid', gap: 6, marginTop: 8 }}>{children}</div>}
-    </div>
-  )
-}
-
-function Stat({ label, value }: { label: string; value: string }) {
-  return (
-    <div style={{ background: 'var(--rbl-surface-2)', borderRadius: 10, padding: 10 }}>
-      <div style={{ color: 'var(--rbl-text-muted)', fontSize: 13, fontWeight: 700 }}>{label}</div>
-      <div style={{ fontWeight: 800, marginTop: 2, color: 'var(--rbl-title)' }}>{value}</div>
-    </div>
+    </details>
   )
 }

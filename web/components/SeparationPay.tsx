@@ -125,7 +125,7 @@ export default function SeparationPay(p: SeparationPayProps) {
         </p>
 
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(185px,1fr))', gap: 10, marginBottom: 16 }}>
-          <Stat label="Separations examined" value={p.summary.separations.toLocaleString()} />
+          <Stat label="Separations examined" value={p.summary.separations.toLocaleString('en-US')} />
           <Stat label="Final-year pay above career average" value={usd(p.summary.totalExcess)} accent />
           <Stat label="Median separation year" value={usd(p.summary.medianFinalYearResidual)} />
           <Stat label="Largest single final year" value={usd(p.summary.largestFinalYearResidual)} />

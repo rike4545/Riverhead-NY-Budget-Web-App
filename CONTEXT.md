@@ -16,6 +16,7 @@ Keep it under ~40 lines. Update it at the end of every working session. This rep
 - All three repos are under CC BY 4.0 since November 11, 2026.
 - `/festive` in a search box puts up holiday decorations and `/tomcat` flies an F-14 (`components/Festive.tsx`, rules in `DESIGN.md`). Both are ignored inside the iPhone app's web view, because Apple's rules bar hidden features, and neither app has a native copy.
 - Riverhead's colors (Display settings) are the Town seal's, read from the Town's website. No resolution found so far names exact shades. The home page's photos are the USDA's 2024 aerial ones, in the public domain (`lib/riverhead-photos.ts`). Both are website only; neither app has them.
+- `/campaign-finance/` shows one person at a time (`components/CampaignExplorer.tsx`). Donors and years are read live from the State for that person only. People who gave are added up and not named, except the candidate, relatives a filing marks and anyone whose name matches a Town project (`lib/campaign-donors.ts`). The Town's $1,000 rule there was read in the IDA's copy of the ethics code, because ecode360 refuses automated reading: check it by hand if the code changes.
 - Never link grummanpark.org: the domain now belongs to a gambling site.
 - Pressed color-swatch text uses `--rbl-on-fill` (white in light mode, navy in dark) so it meets contrast in both themes.
 
@@ -26,7 +27,7 @@ cd web && npm install && npx tsc --noEmit && npm run verify:quiet
 ```
 Expected: every ETL test passes and verify reports no failures (a subset of `quality-gate.yml`, which also rebuilds ETL data, verifies authority sources and runs browser accessibility checks). Meeting-record steps are in `CLAUDE.md`.
 Tap targets: `node scripts/audit-targets.mjs --width 390`, then `--width 1280` (from `web/`).
-CI's browser check (`scripts/verify-browser.mjs`) measures the contrast of every page's controls and text in light and dark mode and in both color schemes, the words over each home page photo, and sideways scroll at 1280px. Its axe rules run in light mode, on 11 pages.
+CI's browser check (`scripts/verify-browser.mjs`) measures the contrast of every page's controls and text in light and dark mode and in both color schemes, the words over each home page photo, and sideways scroll at 1280px. It opens every page 400 days on, in Tokyo, in German (`wake-checks.mjs`), and works `/campaign-finance/` with made-up filings (`campaign-checks.mjs`). Its axe rules run in light mode, on 11 pages.
 
 ## Open questions / deferred
 - The County had not certified the November 3, 2026 count by December 22. When it does: `lib/election-results-2026.ts`, `office-terms.json`, `board-elections.json` and both apps.
@@ -35,7 +36,7 @@ CI's browser check (`scripts/verify-browser.mjs`) measures the contrast of every
 - `/capital-spending/`: spending for every project needs the Town's ledger (the request is on the page). Add 2026 to `lib/capital-spending.ts` when its audit is accepted. The 2021 audit is a scan; its cited pages are kept as OCR text in `etl/data/audits`.
 - `/three-year-outlook/` starts from the adopted 2027 budget. Move its base year when the 2028 budget is adopted, and its pension rates each September.
 - `/woodspring-hotel/`: no vote or hearing as of December 23, 2026. Update after the Planning Board's recommendation or any Town Board action (`agent-topics.json` lists it).
-- `/campaign-finance/`: Denise Merrifield's new committee (filer 602664) had nothing itemized on December 23, 2026. When `build_campaign_filers.py` finds a new committee it opens an issue: decide whether it goes on a card (`campaign-finance.json`). No section yet on what the two police unions' committees give. January's periodic reports come under 2027: once they are in, raise the last year (2026) in `campaign-finance.json` (`campaignFilingEndYear`) and in both apps (`CouncilScorecardView.swift`, `ScorecardRepository.kt`).
+- `/campaign-finance/`: Denise Merrifield's new committee (filer 602664) had nothing itemized on December 23, 2026. When `build_campaign_filers.py` finds a new committee it opens an issue: decide whether to add it to someone's committees (`campaign-finance.json`). No section yet on what the two police unions' committees give. January's periodic reports come under 2027: once they are in, raise the last year (2026) in `campaign-finance.json` (`campaignFilingEndYear`) and in both apps (`CouncilScorecardView.swift`, `ScorecardRepository.kt`).
 - `/cannabis/` is left out of the menu on purpose (`HIDDEN_PAGE` in `lib/site-menu.ts`). It stays off the apps' menus: Apple's rules bar hidden features. Update it after the appeal or the 2,500-foot case.
 - `/social-security/` quotes the 2026 Trustees Report. The next report is due in 2027.
 - Watch for a Board vote or hearing on paid parking (`agent-topics.json` lists it).
@@ -45,6 +46,6 @@ CI's browser check (`scripts/verify-browser.mjs`) measures the contrast of every
 - Render-blocking CSS (70 to 140 ms), legacy JavaScript (about 12 KiB) and Google Analytics main-thread cost: product and analytics decisions.
 
 ## Pick up here
-Review and merge PR #262 (website only): holiday easter eggs with season's greetings and federal holidays, the F-14, Riverhead's colors and the home page's photos. Next: the County's certified count when it comes, and the first scheduled check for new campaign committees (December 28).
+Review and merge PR #263 (the campaign finance page, one person at a time; the election countdown; pages that were drawn twice) and iOS PR #100 (the same countdown, a day short every afternoon). Next: the County's certified count when it comes, and the first scheduled check for new campaign committees (December 28).
 
-_Last updated: 2026-12-23_
+_Last updated: 2026-12-24_

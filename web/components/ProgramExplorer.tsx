@@ -114,7 +114,7 @@ export default function ProgramExplorer({ series, people, base }: { series: Prog
         <Stat label="Cost of services" value={money(t.fullCost[year])} note={`${series.programs.length} programs, ${t.staff[year]} staff`} change={change(t.fullCost)} />
         <Stat label="Earned back in fees" value={money(t.earned[year])} note={`${((t.earned[year] / t.fullCost[year]) * 100).toFixed(0)}% recovery`} change={change(t.earned)} tone="teal" />
         <Stat label="Not covered by fees" value={money(t.net[year])} note="carried by taxes and general revenue" change={change(t.net)} tone="accent" />
-        <Stat label="Per resident, services" value={usd(series.perResident.programs[year])} note={`${people.population.toLocaleString()} residents`} change={change(series.perResident.programs, usd)} />
+        <Stat label="Per resident, services" value={usd(series.perResident.programs[year])} note={`${people.population.toLocaleString('en-US')} residents`} change={change(series.perResident.programs, usd)} />
         <Stat label="Per household, all in" value={usd(series.perHousehold.everything[year])} note={`${series.perHousehold.shareOfMedianIncome[year].toFixed(1)}% of median income`} change={change(series.perHousehold.everything, usd)} tone="gold" />
       </div>
 
@@ -358,8 +358,8 @@ function PerPerson({ series, year, compare, people, base }: { series: ProgramSer
     <section style={{ ...card, marginBottom: 18 }}>
       <h2 style={{ marginTop: 0, marginBottom: 4, color: 'var(--rbl-title)', fontSize: 24 }}>What {y.title} costs per person, and per household</h2>
       <p style={{ color: 'var(--rbl-text-strong)', fontSize: 15, lineHeight: 1.6, marginTop: 0 }}>
-        Riverhead has <strong>{people.population.toLocaleString()}</strong> residents living in{' '}
-        <strong>{people.households.toLocaleString()}</strong> households, with a median household income of{' '}
+        Riverhead has <strong>{people.population.toLocaleString('en-US')}</strong> residents living in{' '}
+        <strong>{people.households.toLocaleString('en-US')}</strong> households, with a median household income of{' '}
         <strong>{usd(people.medianHouseholdIncome)}</strong>. Spread the Town&apos;s net cost across them and you get the
         scale of Town government relative to the people in it. The same counts divide every year, so a change here is the
         budget&apos;s change and nothing else.

@@ -88,7 +88,7 @@ export default function MeetingVotes() {
           ))}
         </select>
         <span style={{ color: 'var(--rbl-text-muted)', fontSize: 13 }}>
-          {meetingsIndex.totals.meetings} meetings · {meetingsIndex.totals.votes.toLocaleString()} votes on record
+          {meetingsIndex.totals.meetings} meetings · {meetingsIndex.totals.votes.toLocaleString('en-US')} votes on record
         </span>
       </section>
 
@@ -211,7 +211,7 @@ function VotedList({ label, items, openMeeting, color }: { label: string; items:
 }
 
 function Chip({ label, value, color, strong }: { label: string; value: number; color: string; strong?: boolean }) {
-  return <span style={{ background: 'var(--rbl-surface-2)', border: '1px solid var(--rbl-border-subtle)', borderRadius: 999, padding: '5px 12px', fontSize: 13, fontWeight: strong ? 900 : 700, color: strong ? color : 'var(--rbl-text-strong)' }}><span style={{ display: 'inline-block', width: 9, height: 9, borderRadius: 9, background: color, marginRight: 6 }} />{label}: {value.toLocaleString()}</span>
+  return <span style={{ background: 'var(--rbl-surface-2)', border: '1px solid var(--rbl-border-subtle)', borderRadius: 999, padding: '5px 12px', fontSize: 13, fontWeight: strong ? 900 : 700, color: strong ? color : 'var(--rbl-text-strong)' }}><span style={{ display: 'inline-block', width: 9, height: 9, borderRadius: 9, background: color, marginRight: 6 }} />{label}: {value.toLocaleString('en-US')}</span>
 }
 
 // Neutral for anything that is not D or R. The chip used to give every

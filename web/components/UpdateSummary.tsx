@@ -44,7 +44,7 @@ export default function UpdateSummary() {
         Site data last refreshed {meta.generatedAtDisplay}
         {meta.datasets.latestMeeting ? ` · Board records through ${meta.datasets.latestMeeting}` : ''}
         {payroll ? ` · payroll through ${payroll}` : ''}
-        {meta.datasets.searchEntries ? ` · ${meta.datasets.searchEntries.toLocaleString()} searchable public records` : ''}
+        {meta.datasets.searchEntries ? ` · ${meta.datasets.searchEntries.toLocaleString('en-US')} searchable public records` : ''}
       </p>
       <a href={`${base}/data-quality/`} title="See the update date and source status for each dataset">See data update details →</a>
     </section>

@@ -87,7 +87,7 @@ export default function AuthorizedSalary({ link }: { link?: PayrollLink }) {
       {loadError && <LoadingCard label="Could not load the salary data: check your connection and reload." />}
 
       <section style={{ ...card, display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(160px,1fr))', gap: 12 }}>
-        <Stat label={`Positions (${year})`} value={data.count.toLocaleString()} />
+        <Stat label={`Positions (${year})`} value={data.count.toLocaleString('en-US')} />
         <Stat label="Total authorized base" value={usd(data.totalAuthorized)} accent />
         <Stat label="Matched to actual pay" value={`${matchedCount} of ${data.count}`} />
         <Stat label="Actual pay year" value={actualYear ? String(actualYear) : '—'} />
@@ -131,7 +131,7 @@ export default function AuthorizedSalary({ link }: { link?: PayrollLink }) {
       {/* table */}
       <section style={card}>
         <div style={{ color: 'var(--rbl-text-body)', fontWeight: 700, marginBottom: 10, fontSize: 14 }}>
-          Showing {Math.min(limit, rows.length).toLocaleString()} of {rows.length.toLocaleString()} positions · authorized base in view: {usd(totalAuth)}
+          Showing {Math.min(limit, rows.length).toLocaleString('en-US')} of {rows.length.toLocaleString('en-US')} positions · authorized base in view: {usd(totalAuth)}
         </div>
         <div style={{ overflowX: 'auto' }}>
           <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 13.5 }}>

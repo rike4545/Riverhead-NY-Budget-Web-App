@@ -96,7 +96,7 @@ export default function DataQualityPage() {
               </div>
               <div style={{ marginTop: 6, color: 'var(--rbl-text-body)', fontSize: 12.5, lineHeight: 1.45 }}>{f.note}</div>
               <div style={{ marginTop: 5, color: 'var(--rbl-text-muted)', fontSize: 12.5, lineHeight: 1.45 }}>{d.cadence}</div>
-              {typeof d.records === 'number' && <div style={{ marginTop: 7, color: 'var(--rbl-text-muted)', fontSize: 12.5 }}>{d.records.toLocaleString()} indexed records</div>}
+              {typeof d.records === 'number' && <div style={{ marginTop: 7, color: 'var(--rbl-text-muted)', fontSize: 12.5 }}>{d.records.toLocaleString('en-US')} indexed records</div>}
               {d.format && <div style={{ marginTop: 5, color: 'var(--rbl-text-muted)', fontSize: 12.5 }}>Search format: {d.format}{d.bytes ? ` · ${(d.bytes / 1_000_000).toFixed(2)} MB total shards` : ''}</div>}
             </article>
           )

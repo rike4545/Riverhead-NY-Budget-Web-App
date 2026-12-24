@@ -30,7 +30,7 @@ type TitleRow = {
 const hrRange = (lo: number, hi: number) =>
   lo === hi ? `$${lo.toFixed(4)}/hr` : `$${lo.toFixed(4)}–$${hi.toFixed(4)}/hr`
 const yrRange = (lo: number, hi: number) =>
-  lo === hi ? `$${lo.toLocaleString()}/yr` : `$${lo.toLocaleString()}–$${hi.toLocaleString()}/yr`
+  lo === hi ? `$${lo.toLocaleString('en-US')}/yr` : `$${lo.toLocaleString('en-US')}–$${hi.toLocaleString('en-US')}/yr`
 
 const data = titlesData as unknown as { years: number[]; note: string; titleChurnYears?: number[]; churnNote?: string; source: { title: string; url: string }; titles: TitleRow[] }
 const titleChurnYears = data.titleChurnYears ?? []
@@ -73,7 +73,7 @@ export default function WorkforceByTitle() {
     <div>
       <section style={{ ...card, display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(150px,1fr))', gap: 12, marginBottom: 16 }}>
         <Stat label={`Distinct titles (${latestYear})`} value={String(data.titles.filter((t) => t.latest > 0).length)} />
-        <Stat label={`Employees titled (${latestYear})`} value={totalLatest.toLocaleString()} accent />
+        <Stat label={`Employees titled (${latestYear})`} value={totalLatest.toLocaleString('en-US')} accent />
         <Stat label="Years covered" value={`${years[0]}–${latestYear}`} />
         <Stat label="Biggest gain" value={topDelta(data.titles, 'gain')} sub="net positions added" green />
       </section>
@@ -96,7 +96,7 @@ export default function WorkforceByTitle() {
         </div>
 
         <div style={{ color: 'var(--rbl-text-body)', fontWeight: 700, marginBottom: 8, fontSize: 14 }}>
-          Showing {rows.length.toLocaleString()} of {data.titles.length.toLocaleString()} titles
+          Showing {rows.length.toLocaleString('en-US')} of {data.titles.length.toLocaleString('en-US')} titles
         </div>
 
         <div style={{ overflowX: 'auto' }}>

@@ -1,32 +1,17 @@
-// The reports committees file around the November 3, 2026 General Election:
-// the 32-Day and 11-Day Pre-General and the 27-Day Post-General. Shown from the
-// stored copy (etl/build_campaign_reports.py) until Refresh replaces it with the
-// same rows fetched live.
+// The reports committees file around the November 3, 2026 General Election: the 32-Day and 11-Day Pre-General and the 27-Day
+// Post-General, from the copy etl/build_campaign_reports.py stores. Shown folded in the race's card (CampaignRace.tsx).
 
-import {
-  GENERAL_2026,
-  GENERAL_2026_REPORTS,
-  summarizeElectionReports,
-  type CampaignOfficial,
-  type ElectionReportRow,
-} from '../lib/campaign-finance'
+import { GENERAL_2026_REPORTS, summarizeElectionReports, type CampaignOfficial, type ElectionReportRow } from '../lib/campaign-finance'
 
 const usd = (n: number) => new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(n)
 const longDate = (iso: string) => new Date(`${iso}T12:00:00`).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })
 const cell = { padding: '7px 10px', textAlign: 'left', verticalAlign: 'top', lineHeight: 1.45 } as const
 
-export default function GeneralElectionReports({
-  officials,
-  rows,
-  asOf,
-  liveAt,
-}: {
+export default function GeneralElectionReports({ officials, rows, asOf }: {
   officials: CampaignOfficial[]
   rows: ElectionReportRow[]
   /** The day the rows were fetched, as an ISO date. */
   asOf: string
-  /** When Refresh fetched them, for display; absent for the stored copy. */
-  liveAt?: string
 }) {
   const summaries = summarizeElectionReports(rows, officials)
   // The candidates are the Board members whose committees filed these reports: the Supervisor's post was
@@ -36,33 +21,21 @@ export default function GeneralElectionReports({
   const onBallot = officials.filter((o) => o.group === 'board' && o.filerIDs.some((f) => filers.has(f.filerID)))
 
   return (
-    <section
-      id="general-2026-reports"
-      aria-labelledby="general-2026-reports-h"
-      style={{ background: 'var(--rbl-surface)', border: '1px solid var(--rbl-border-subtle)', borderRadius: 16, padding: 18, marginBottom: 14, scrollMarginTop: 20 }}
-    >
-      <h3 id="general-2026-reports-h" style={{ margin: 0, fontSize: 18, color: 'var(--rbl-title)' }}>
-        2026 General Election reports (November 3, 2026)
-      </h3>
-      <p style={{ margin: '6px 0 0', color: 'var(--rbl-text-body)', fontSize: 14, lineHeight: 1.55, maxWidth: '75ch' }}>
+    <>
+      <p style={{ margin: '8px 0 0', color: 'var(--rbl-text-body)', fontSize: 14, lineHeight: 1.55 }}>
         Committees in a general election file three reports with the State: 32 days and 11 days before the election, and 27 days after.
         On the ballot from this page: {onBallot.map((o) => o.name.replace(/^Honorable /, '')).join(' and ')}. The two town party committees are shown too.
-        {liveAt ? ` Fetched live from data.ny.gov ${liveAt}.` : ` Stored copy from data.ny.gov, ${longDate(asOf)}; Refresh fetches it live.`}
+        From data.ny.gov, as of {longDate(asOf)}.
       </p>
-
-      <details style={{ marginTop: 10 }}>
-        <summary style={{ cursor: 'pointer', color: 'var(--rbl-link)', fontWeight: 600, fontSize: 14.5, minHeight: 24, padding: '4px 0' }}>
-          Show the {GENERAL_2026_REPORTS.length} reports, committee by committee
-        </summary>
 
       {GENERAL_2026_REPORTS.map((report) => {
         const filed = summaries.filter((s) => s.report === report.name)
         return (
           <div key={report.name} style={{ marginTop: 16 }}>
-            <h4 style={{ margin: 0, fontSize: 15.5, color: 'var(--rbl-title)' }}>
+            <h3 style={{ margin: 0, fontSize: 15.5, color: 'var(--rbl-title)' }}>
               {report.name} report
               {report.alsoListedAs && <span style={{ fontWeight: 400, color: 'var(--rbl-text-muted)' }}> (may be listed as &ldquo;{report.alsoListedAs}&rdquo;)</span>}
-            </h4>
+            </h3>
             <div style={{ fontSize: 13, color: 'var(--rbl-text-muted)', marginTop: 2 }}>
               Covers activity through {longDate(report.periodEnds)}; due {longDate(report.due)}.
             </div>
@@ -119,7 +92,6 @@ export default function GeneralElectionReports({
         Contributions or loans over $1,000 received after October 19 and before the election are reported separately within 24 hours (Election Law §14-108) and are not in these reports.
         Source: <a href="https://data.ny.gov/Transparency/Campaign-Finance-Disclosure-Reports-Data-Beginning/e9ss-239a" style={{ color: 'var(--rbl-link)', fontWeight: 600 }}>Campaign Finance Disclosure Reports Data, data.ny.gov</a>.
       </p>
-      </details>
-    </section>
+    </>
   )
 }

@@ -216,6 +216,9 @@ more than two boxes deep.
 - Data that belongs with a heading, such as a fund code, a meeting's status or
   a date, goes after it or in it, not above it.
 - Long pages get an "On this page" list, beside the topic button: pass `contents` to `PageShell` and it lists the page's section headings (`components/OnThisPage.tsx`). A page with its own layout can build one by hand, as `/tax-cap-letter/` does.
+- A page with a lot to look up leads with the one thing most readers came for, and folds the rest in one list
+  (`components/Fold.tsx`). Each closed line gives its section's main fact, so a reader can often skip opening it.
+  `/campaign-finance/` is the example: pick a person, then their panel, then the list.
 - Unofficial material stays labelled, in words: "Tentative", "forecast",
   "calculated", "machine transcript".
 
@@ -256,6 +259,11 @@ on the home page.
   happened, why if known, and what is still on the page, and offer to try
   again (`web/components/LoadError.tsx`). Never show a status code or a raw
   error on its own.
+- A page is built once and read for days, by people anywhere. Anything worked
+  out from today's date waits until the page has loaded (`useEffect`), and
+  numbers and dates name their style: `toLocaleString('en-US')`. Otherwise the
+  browser's words differ from the built ones and React draws the page twice.
+  `web/scripts/wake-checks.mjs` opens every page 400 days on, in Tokyo, in German.
 
 ## On a phone
 

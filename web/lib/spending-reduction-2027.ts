@@ -65,7 +65,7 @@ export const personnelPolicyItems: SpendingReductionItem[] = [
     id: 'overtime',
     title: 'Police Uniform OT recovery target',
     amount: overtimeControlSavings,
-    source: `2024 actual ($${Math.round(policeUniformOTActual2024).toLocaleString()}) against a 2024 budget of $${Math.round(policeUniformOTBudget2024).toLocaleString()}; the line has been budgeted at $${Math.round(policeUniformOTBudget2025).toLocaleString()} since 2025`,
+    source: `2024 actual ($${Math.round(policeUniformOTActual2024).toLocaleString('en-US')}) against a 2024 budget of $${Math.round(policeUniformOTBudget2024).toLocaleString('en-US')}; the line has been budgeted at $${Math.round(policeUniformOTBudget2025).toLocaleString('en-US')} since 2025`,
     rationale: "Southampton's 2026 adopted Police OT is $13,069.50/officer for 113 officers; at that regional rate Riverhead's ~100 officers would need about $1,306,950, meaning most of the variance is likely real coverage need, not scheduling waste. Zero OT isn't realistic, so this targets only the residual above that peer benchmark.",
   },
   {

@@ -11,9 +11,11 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import build_campaign_totals as ct  # noqa: E402
 
 
-def row(year, report, schedule, amount, n=1, last="2026-01-01", still_owed=None):
+def row(year, report, schedule, amount, n=1, last="2026-01-01", still_owed=None, kind=None):
     r = {"election_year": str(year), "filing_desc": report, "filing_sched_abbrev": schedule,
          "amount": str(amount), "row_count": str(n), "last_date": f"{last}T00:00:00.000"}
+    if kind:
+        r["cntrbr_type_desc"] = kind
     if schedule == "N":
         r["still_owed"] = str(amount if still_owed is None else still_owed)
     return r
@@ -66,6 +68,51 @@ class TotalsTest(unittest.TestCase):
         keys = [ct.report_key(row(2026, d, "A", 0)) for d in ("January Periodic", "July Periodic", "32-Day Pre-General", "27-Day Post-General")]
         self.assertEqual(keys, sorted(keys))
         self.assertLess(ct.report_key(row(2025, "27-Day Post-General", "A", 0)), ct.report_key(row(2026, "January Periodic", "A", 0)))
+
+    def test_who_gave_adds_up_to_the_contributions(self):
+        rows = [
+            row(2025, "July Periodic", "A", 1000, 10, kind="Individual"),
+            row(2025, "July Periodic", "A", 60, 2, kind="Unitemized"),
+            row(2025, "July Periodic", "A", 40),  # no type and no name: small gifts, reported together
+            row(2025, "July Periodic", "A", 300, kind="Candidate/Candidate Spouse"),
+            row(2025, "July Periodic", "A", 200, kind="Candidate Family Member"),
+            row(2025, "July Periodic", "A", 500, kind="Partnership including LLPs"),
+            row(2025, "July Periodic", "A", 50, kind="Sole Proprietorship"),
+            row(2026, "July Periodic", "B", 2500, 3),  # corporations never have a type
+            row(2026, "July Periodic", "C", 700, kind="Political Action Committee (PAC)"),
+            row(2026, "July Periodic", "C", 90),
+            row(2026, "July Periodic", "G", 150),  # a transfer, counted on its own
+            row(2026, "July Periodic", "F", 999),  # money spent
+        ]
+        t = ct.totals(rows, 2026)
+        self.assertEqual(t["givers"], {"people": 1100, "family": 500, "corporations": 2500, "groups": 1340})
+        self.assertEqual(sum(t["givers"].values()), t["directContributions"])
+
+    def test_the_candidates_own_money_is_theirs_however_it_is_filed(self):
+        for official, first, last in (("Sean Walter", "Sean", "Walter"), ("Sean Walter", "SEAN M", "WALTER"), ('Robert "Bob" Kern', "Bob", "Kern"),
+                                      ('Robert "Bob" Kern', "Robert", "Kern"), ("Tim Hubbard", "Timothy", "Hubbard"), ("Honorable Jerome Halpin", "Jerome", "Halpin"),
+                                      ("Laura Jens-Smith", "Laura", "Jens Smith"), ("Frank Beyrodt Jr.", "Frank", "Beyrodt Jr")):
+            self.assertTrue(ct.is_own_name(official, first, last), (official, first, last))
+        for official, first, last in (("Sean Walter", "Pat", "Walter"), ("Sean Walter", "Sean", "Walters"), ("Frank Beyrodt Jr.", "Frank", "Beyrodt Sr"),
+                                      ("Frank Beyrodt Jr.", "Frank", "Beyrodt"), ("Tim Hubbard", "T", "Hubbard"), ("Tim Hubbard", None, None),
+                                      ("Riverhead Republican Committee", "Riverhead", "Committee")):
+            self.assertFalse(ct.is_own_name(official, first, last), (official, first, last))
+        gifts = [{"flng_ent_first_name": "Sean", "flng_ent_last_name": "Walter", "amount": "1300"},
+                 {"flng_ent_first_name": "Pat", "flng_ent_last_name": "Walter", "amount": "2025"}]
+        self.assertEqual(ct.own_gifts(gifts, "Sean Walter"), 1300)
+        rows = [row(2010, "July Periodic", "A", 5000, 20, kind="Individual"), row(2010, "July Periodic", "A", 525, 5, kind="Candidate Family Member")]
+        t = ct.totals(rows, 2026, own=1300)
+        self.assertEqual((t["givers"]["people"], t["givers"]["family"], t["raised"]), (3700, 1825, 5525))
+
+    def test_the_search_for_own_gifts_covers_every_spelling_of_a_last_name(self):
+        where = urllib.parse.parse_qs(urllib.parse.urlsplit(ct.own_gifts_url(["154927"], ["Jens-Smith", "Kern"], 2005, 2026)).query)["$where"][0]
+        self.assertIn("like 'JENS%' or upper(flng_ent_last_name) like 'KERN%'", where)
+        self.assertIn("cntrbr_type_desc='Individual'", where)
+
+    def test_the_query_asks_who_gave(self):
+        query = urllib.parse.parse_qs(urllib.parse.urlsplit(ct.query_url(["154927"], 2005, 2026)).query)
+        self.assertIn("cntrbr_type_desc", query["$select"][0])
+        self.assertIn("cntrbr_type_desc", query["$group"][0])
 
     def test_no_rows(self):
         t = ct.totals([], 2026)

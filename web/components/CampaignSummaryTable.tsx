@@ -1,11 +1,11 @@
 import type { CampaignGroup, CampaignOfficial } from '../lib/campaign-finance'
 
 // Everyone on /campaign-finance/ side by side, from the stored figures
-// (lib/campaign-officials.ts), so a reader can compare them before opening a card.
+// (lib/campaign-officials.ts), folded under "Compare every committee".
 // On a phone each row is a name and six small figures, three to a line (site.css, .rbl-cf).
 
 const usd = (n: number) => new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(n)
-const money = (n: number | null | undefined) => (n == null ? '—' : n > 0 ? usd(n) : '$0')
+const money = (n: number) => (n > 0 ? usd(n) : '$0')
 const longDate = (iso: string | null) =>
   iso ? new Date(`${iso.slice(0, 10)}T12:00:00`).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : '—'
 
@@ -40,12 +40,10 @@ export default function CampaignSummaryTable({
   ]
 
   return (
-    <section id="at-a-glance" aria-labelledby="at-a-glance-heading" style={{ marginBottom: 28, scrollMarginTop: 20 }}>
-      <h2 id="at-a-glance-heading" style={{ margin: '0 0 6px', color: 'var(--rbl-title)', fontSize: 22 }}>Every committee at a glance</h2>
-      <p style={{ margin: '0 0 10px', color: 'var(--rbl-text-body)', fontSize: 15, lineHeight: 1.6, maxWidth: '75ch' }}>
+    <>
+      <p>
         Itemized money each committee reported to the State. &ldquo;Raised&rdquo; is contributions plus transfers from other
         committees. It leaves out in-kind gifts, and money that moved in from someone&rsquo;s own other or earlier committee.
-        Each card below has the detail, and Refresh there pulls the latest filings.
       </p>
       <table className="rbl-stack rbl-cf" style={{ width: '100%', borderCollapse: 'collapse', fontSize: 14.5 }}>
         <caption style={{ textAlign: 'left', color: 'var(--rbl-text-muted)', fontSize: 13, padding: '0 0 6px' }}>
@@ -71,21 +69,21 @@ export default function CampaignSummaryTable({
                     {committeesOf(o) && <span style={small}>{committeesOf(o)}</span>}
                   </span>
                 </th>
-                {o.filerIDs.length === 0 ? (
+                {!o.figures ? (
                   <td colSpan={columns.length} style={{ ...cell, textAlign: 'right', color: 'var(--rbl-text-muted)' }}>No committee on the State&rsquo;s list</td>
                 ) : (
                   <>
-                    <td data-label={columns[0][1]} style={{ ...num, fontWeight: 700, color: 'var(--rbl-title)' }}>{money(o.seedRaised)}</td>
-                    <td data-label={columns[1][1]} style={num}>{money(o.seedCycleRaised)}</td>
-                    <td data-label={columns[2][1]} style={num}>{money(o.seedRefunds)}</td>
-                    <td data-label={columns[3][1]} style={num}>{money(o.seedLoansReceived)}</td>
+                    <td data-label={columns[0][1]} style={{ ...num, fontWeight: 700, color: 'var(--rbl-title)' }}>{money(o.figures.raised)}</td>
+                    <td data-label={columns[1][1]} style={num}>{money(o.figures.cycleRaised)}</td>
+                    <td data-label={columns[2][1]} style={num}>{money(o.figures.refunds)}</td>
+                    <td data-label={columns[3][1]} style={num}>{money(o.figures.loansReceived)}</td>
                     <td data-label={columns[4][1]} style={num}>
                       <span>
-                        {money(o.seedOwed)}
-                        {o.seedOwedReport && <span className={o.seedOwed ? undefined : 'rbl-cf-nothing'} style={small}>{o.seedOwedReport}</span>}
+                        {money(o.figures.owed)}
+                        {o.figures.owedReport && <span className={o.figures.owed ? undefined : 'rbl-cf-nothing'} style={small}>{o.figures.owedReport}</span>}
                       </span>
                     </td>
-                    <td data-label={columns[5][1]} style={num}>{longDate(o.seedLastReported)}</td>
+                    <td data-label={columns[5][1]} style={num}>{longDate(o.figures.lastContribution)}</td>
                   </>
                 )}
               </tr>
@@ -93,6 +91,6 @@ export default function CampaignSummaryTable({
           </tbody>
         ))}
       </table>
-    </section>
+    </>
   )
 }

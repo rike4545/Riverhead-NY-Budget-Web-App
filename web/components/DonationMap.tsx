@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 
 // Where one committee's itemized contributions came from, by ZIP code. Pick a
 // committee and a year (or every year), then point at, tap or tab to a ZIP code
@@ -28,6 +28,11 @@ export default function DonationMap({
   height: number
 }) {
   const [name, setName] = useState(committees[0].name)
+  // /donation-map/?who=Kenneth%20Rothwell, from that person's panel on /campaign-finance/
+  useEffect(() => {
+    const who = new URLSearchParams(window.location.search).get('who')
+    if (committees.some((c) => c.name === who)) setName(who!)
+  }, [committees])
   const committee = committees.find((c) => c.name === name) ?? committees[0]
   const [period, setPeriod] = useState('all')
   const [active, setActive] = useState<string | null>(null)
