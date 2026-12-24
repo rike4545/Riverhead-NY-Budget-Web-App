@@ -272,7 +272,7 @@ file, `web/lib/site-menu.ts`.
 - [Start here](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/guide/): a plain-English guide to every tool, and a 30-second budget primer.
 - [Guided tour](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/explore/): thirteen stops, from "what is the budget?" to the raw data.
 - [Questions residents ask](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/answers/): 24 questions, each with a real figure and a link to the page that shows the work.
-- [Accessibility of this site](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/accessibility/): what the site does to work for people with disabilities, what a reader can change, what still falls short, and how to report something that doesn't work.
+- [Accessibility of this site](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/accessibility/): what the site does to work for people with disabilities, what a reader can change, what still falls short, and how to report something that doesn't work: with the form or the email address on [the support page](https://rb98.xyz/index.html#support), and no account.
 
 **Explained**
 

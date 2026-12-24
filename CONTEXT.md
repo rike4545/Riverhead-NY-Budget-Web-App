@@ -6,6 +6,7 @@ Keep it under ~40 lines. Update it at the end of every working session. This rep
 ## Current focus
 - Riverhead Budget Live: Town budgets, taxes, payroll and Board decisions in plain English, traced to official records.
 - Live since December 23, 2026 (PR #256, with Android PR #68 and iOS PR #94): the nine-topic menu, the new look, Board attendance since 2015, terms of office, and pages on downtown parking, a communications plan and the train station. `DESIGN.md` has the look's rules.
+- Live since December 24, 2026 (PR #264, with Android PR #74 and iOS PR #102): dark mode by the sun, decorations by themselves, Riverhead's weather and `/weather/`, every page held to WCAG 2.2 AA, and pages on vacant homes, the Town's website and this site's accessibility.
 
 ## Decisions locked
 - 2027 budget adoption reflected (PR #224).
@@ -43,7 +44,7 @@ CI's browser check (`scripts/verify-browser.mjs`) holds every page to WCAG 2.2 A
 - `/campaign-finance/`: Denise Merrifield's new committee (filer 602664) had nothing itemized on December 23, 2026. When `build_campaign_filers.py` finds a new committee it opens an issue: decide whether to add it to someone's committees (`campaign-finance.json`). No section yet on what the two police unions' committees give. January's periodic reports come under 2027: once they are in, raise the last year (2026) in `campaign-finance.json` (`campaignFilingEndYear`) and in both apps (`CouncilScorecardView.swift`, `ScorecardRepository.kt`).
 - `/cannabis/` is left out of the menu on purpose (`HIDDEN_PAGE` in `lib/site-menu.ts`). It stays off the apps' menus: Apple's rules bar hidden features. Update it after the appeal or the 2,500-foot case.
 - `/housing-vacancy/`: when the Census Bureau releases the 2021–2025 five-year survey, add 2025 to `YEARS`, run the script with `--fetch` and reread the page.
-- `/town-website/`: test again after the Town changes its site, and before April 2028. No one who uses a screen reader has tested our own site yet, and GitHub is the only way to report a problem with it.
+- `/town-website/`: test again after the Town changes its site, and before April 2028. No one who uses a screen reader has tested our own site yet. Accessibility problems with the site or either app are reported at https://rb98.xyz/index.html#support: use that address wherever accessibility contact information appears.
 - `/social-security/` quotes the 2026 Trustees Report. The next report is due in 2027.
 - Watch for a Board vote or hearing on paid parking (`agent-topics.json` lists it).
 - Figures the UNSLOP detector flagged as `invented-stat` (11 hits in `web/app` and `web/components`) need source checks.
@@ -51,6 +52,6 @@ CI's browser check (`scripts/verify-browser.mjs`) holds every page to WCAG 2.2 A
 - Render-blocking CSS (70 to 140 ms), legacy JavaScript (about 12 KiB) and Google Analytics main-thread cost: product and analytics decisions.
 
 ## Pick up here
-Review and merge the open pull request: dark mode by the sun, decorations by themselves, Riverhead's weather and the weather page, every page held to WCAG 2.2 AA, and the pages on vacant homes, the Town's website and this site's accessibility. Then the two apps' pull requests. Next: the County's certified count when it comes, and the first scheduled check for new campaign committees (December 28).
+Review and merge the open pull request, which sends accessibility reports to the support page instead of GitHub, then the same change in each app. Next: the County's certified count when it comes, and the first scheduled check for new campaign committees (December 28).
 
 _Last updated: 2026-12-24_
