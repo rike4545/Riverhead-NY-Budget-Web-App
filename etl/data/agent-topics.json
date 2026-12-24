@@ -18,6 +18,8 @@
     { "id": "communications-plan", "pages": ["/communications-plan/"], "phrases": ["public information officer", "communications director", "communications coordinator", "communications specialist", "communications officer", "director of communications", "newsletter", "public relations"] },
     { "id": "woodspring-hotel", "pages": ["/woodspring-hotel/"], "phrases": ["woodspring", "ladder court", "2009 old country"] },
     { "id": "cannabis", "pages": ["/cannabis/"], "phrases": ["cannabis", "dispensary"] },
-    { "id": "capital-spending", "pages": ["/capital-spending/", "/three-year-outlook/"], "phrases": ["audited financial statements"] }
+    { "id": "capital-spending", "pages": ["/capital-spending/", "/three-year-outlook/"], "phrases": ["audited financial statements"] },
+    { "id": "housing-vacancy", "pages": ["/housing-vacancy/"], "phrases": ["blighted property", "rental dwelling unit", "transient rental", "short-term rental", "vacant building"] },
+    { "id": "town-website", "pages": ["/town-website/"], "phrases": ["civicplus", "civicclerk", "telvue", "docaccess", "closed caption", "website accessib", "website maintenance"] }
   ]
 }

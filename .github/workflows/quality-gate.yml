@@ -74,6 +74,7 @@ jobs:
           python etl/test_campaign_filers.py
           python etl/test_election_map.py
           python etl/test_donation_map.py
+          python etl/test_housing_vacancy.py
           python etl/test_new_views.py
           python etl/test_assessment_roll.py
           python etl/test_grants.py

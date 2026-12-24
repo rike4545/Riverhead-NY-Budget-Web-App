@@ -34,7 +34,7 @@ number and see where it came from.
 | See how your district voted, and who funds campaigns | [Election map](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/election-map/) · [Campaign finance](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/campaign-finance/) |
 | Read the original documents, or ask for one that isn't published | [Original documents](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/sources/) · [Records the Town has not published](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/records/) |
 
-The site menu sorts 104 pages into nine topics: **Taxes**, **2027 budget**,
+The site menu sorts 107 pages into nine topics: **Taxes**, **2027 budget**,
 **Finances**, **Spending**, **Pay and staff**, **Town Board**, **Land and
 projects**, **Elections** and **Help**. Each topic has its own colour, in the
 menu, behind its pages' titles and in both apps. The menu's search finds a page
@@ -50,7 +50,7 @@ page](#every-page) below says what each one covers.
 - **Every figure traces to an official record.** Pages quote the Town's
   budgets, audits, minutes and agenda packets, and link to them. Where a record
   is missing, the figure is left blank and the page says why.
-- **The build checks itself.** More than 90 scripts in `web/scripts/verify-*.mjs`
+- **The build checks itself.** More than 100 scripts in `web/scripts/verify-*.mjs`
   compare the built pages with their records: dollar figures, votes, quotes,
   links and data freshness. A misread number they catch fails the build instead
   of reaching a page.
@@ -214,6 +214,7 @@ file, `web/lib/site-menu.ts`.
 - [A 90-day communications plan](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/communications-plan/): this site's own proposal for making Town news regular and easy to find, beside what the Town does now: its newsletter, news page, email alerts and the budget lines for public information since 2019.
 - [Open Meetings Law](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/open-meetings/): what the law requires of the Town Board and the Town's other boards, how the Board's own rules compare, what the records show, and what residents can do.
 - [Officials on social media](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/official-social-media/): when an official's account counts as the government speaking, after the Supreme Court's 2024 ruling, and what a blocked resident can do.
+- [Is the Town's website accessible?](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/town-website/): a federal rule gives Riverhead until April 26, 2028 to make its website work for people with disabilities. What a test of 33 of its pages, 15 documents and 57 meeting recordings found in December 2026, how to fix each fault, and who can. The [test results](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/data/town-website-test.json) are there to download.
 
 ### Land and projects
 
@@ -237,6 +238,7 @@ file, `web/lib/site-menu.ts`.
 - [Comprehensive Plan tracker](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/comprehensive-plan/): the main recommendations of the 2024 plan, each checked against Town Board resolutions: what became law, what is under way and what shows no action.
 - [2003 and 2024 plans compared](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/comprehensive-plans/): the two long-range plans side by side, subject by subject, in their own words.
 - [Community Housing Plan](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/housing-plan/): the State law that lets the five Peconic Bay towns set up a community housing fund, why Riverhead has none, and what one might raise.
+- [Vacant homes in Riverhead](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/housing-vacancy/): the State Comptroller's December 2026 report on vacant housing stops at the county line. The same figures for Riverhead, its hamlets and the other Suffolk towns, worked out from the same Census tables, and what the Town can do about empty homes.
 
 **Open space**
 
@@ -270,6 +272,7 @@ file, `web/lib/site-menu.ts`.
 - [Start here](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/guide/): a plain-English guide to every tool, and a 30-second budget primer.
 - [Guided tour](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/explore/): thirteen stops, from "what is the budget?" to the raw data.
 - [Questions residents ask](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/answers/): 24 questions, each with a real figure and a link to the page that shows the work.
+- [Accessibility of this site](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/accessibility/): what the site does to work for people with disabilities, what a reader can change, what still falls short, and how to report something that doesn't work.
 
 **Explained**
 
@@ -536,12 +539,14 @@ Analytics, projections, AI-generated explanations, and scenario modeling are inf
   checked by `verify-csp.mjs`).
 - Checks on the built site (`web/scripts/verify-*.mjs`) that hold its pages,
   figures, quotations, shared data files and source dates to their records.
-- Browser checks with Playwright and axe-core on every pull request: accessibility
-  rules on the main pages, the contrast of every page's text and buttons in light
-  and dark mode, and layout on phones and desktops, with screenshots kept for
-  review. They also open every page as a reader on a later day, in another time
-  zone and language, would. `web/scripts/audit-targets.mjs` measures tap targets
-  when run by hand.
+- Browser checks with Playwright and axe-core on every pull request, with
+  screenshots kept for review. `web/scripts/a11y-checks.mjs` holds every page to
+  WCAG 2.2 AA as far as a browser can tell, in light and dark mode, at laptop and
+  phone width: axe's rules, the contrast of all text and buttons, field outlines,
+  a visible keyboard focus, and nothing past the edge at 320px. The others open
+  every page as a reader on a later day, in another time zone and language, would,
+  and work the menu, the campaign page, the weather and the holidays.
+  `web/scripts/audit-targets.mjs` measures tap targets when run by hand.
 - Three ready-made research packets (ZIP), each with its list of sources and a
   checksum for every file.
 
