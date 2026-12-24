@@ -28,6 +28,8 @@ export const ALLOWED = {
   openai: ['https://api.openai.com'],
   // Campaign finance filings read live from the State's open data (lib/campaign-finance.ts).
   stateData: ['https://data.ny.gov'],
+  // Riverhead's weather, from the National Weather Service (lib/weather.ts).
+  weather: ['https://api.weather.gov'],
 }
 
 export function policy(hashes) {
@@ -38,7 +40,7 @@ export function policy(hashes) {
     "style-src 'self' 'unsafe-inline'",
     `img-src 'self' data: ${[...ALLOWED.analytics, ...ALLOWED.townImages].join(' ')}`,
     "font-src 'self'",
-    `connect-src 'self' ${[...ALLOWED.analytics, ...ALLOWED.openai, ...ALLOWED.stateData].join(' ')}`,
+    `connect-src 'self' ${[...ALLOWED.analytics, ...ALLOWED.openai, ...ALLOWED.stateData, ...ALLOWED.weather].join(' ')}`,
     "object-src 'none'",
     "base-uri 'self'",
     "form-action 'self'",

@@ -4,6 +4,7 @@ import localFont from 'next/font/local'
 import './site.css'
 import Festive from '../components/Festive'
 import ScrollRegions from '../components/ScrollRegions'
+import Weather from '../components/Weather'
 import { PHOTOS } from '../lib/riverhead-photos'
 import { isDark, sunTimes } from '../lib/sun'
 
@@ -203,7 +204,7 @@ gtag('config', '${GA_MEASUREMENT_ID}');`
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className={sourceSans.variable}>
+    <html lang="en" className={sourceSans.variable} suppressHydrationWarning>{/* PREFS_INIT adds to it before React arrives */}
       <head>
         <meta name="color-scheme" content="light dark" />
         <style dangerouslySetInnerHTML={{ __html: THEME_CSS }} />
@@ -214,7 +215,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <script dangerouslySetInnerHTML={{ __html: GA_INIT }} />
       </head>
       <body>
-        <div id="rbl-shell" style={{ background: 'var(--rbl-page)' }}>{children}<Festive /></div>
+        <div id="rbl-shell" style={{ background: 'var(--rbl-page)' }}>{children}<Weather /><Festive /></div>
         <ScrollRegions />
       </body>
     </html>

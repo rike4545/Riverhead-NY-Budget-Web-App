@@ -2,21 +2,29 @@
 
 import { useEffect, useState, type ReactNode } from 'react'
 import { Check, Image as ImageIcon, ImageOff, Moon, Sun, SunMoon } from 'lucide-react'
-import { allowDecorations, chooseColors, chooseTheme, colorsNow, decorationsOn, inAppleApp, onDisplayChange, onTurn, photosOn, showPhotos, showTheme, themeNow, turnTheme, type Colors, type Theme } from '../lib/display'
+import { chooseColors, chooseTheme, colorsNow, decorations, inAppleApp, onDisplayChange, onTurn, photosOn, showPhotos, showTheme, themeNow, turnTheme, weather, type Colors, type Theme } from '../lib/display'
 import { isoOf, nextUp, onItsOwn } from '../lib/holidays'
 import { nextSun, sunTimes } from '../lib/sun'
+import { lastSky } from '../lib/weather'
 
 type Zoom = '100' | '115' | '130'
 const zoomNow = (): Zoom => { const zoom = document.documentElement.getAttribute('data-zoom'); return zoom === '115' || zoom === '130' ? zoom : '100' }
 const DARK = '(prefers-color-scheme: dark)'
+
+/** A time of day in Riverhead. */
+const clock = (t: number) => new Date(t).toLocaleTimeString('en-US', { timeZone: 'America/New_York', hour: 'numeric', minute: '2-digit' })
 
 /** What Automatic goes by just now, and what changes it next. */
 function themeNote() {
   if (inAppleApp()) return 'Automatic matches the app.'
   if (window.matchMedia(DARK).matches) return 'Your device is set to dark, so Automatic is too.'
   const now = Date.now(), [rise, set] = sunTimes(now), day = now >= rise && now < set
-  const time = new Date(day ? set : nextSun(now)).toLocaleTimeString('en-US', { timeZone: 'America/New_York', hour: 'numeric', minute: '2-digit' })
-  return day ? `Automatic turns dark at sunset in Riverhead, ${time}.` : `Automatic turns light at sunrise in Riverhead, ${time}.`
+  return day ? `Automatic turns dark at sunset in Riverhead, ${clock(set)}.` : `Automatic turns light at sunrise in Riverhead, ${clock(nextSun(now))}.`
+}
+/** What the weather is, and who says so. */
+function weatherNote() {
+  const sky = lastSky()?.sky
+  return sky ? `${sky.words}${sky.degrees === null ? '' : `, ${sky.degrees}°F`} at ${clock(sky.at)}, from the National Weather Service at ${sky.station}.` : 'The National Weather Service has no recent report.'
 }
 /** Which holiday it is, or which is next. */
 function decorationsNote() {
@@ -50,7 +58,7 @@ const PHOTOS: Option<Switch>[] = [
   { value: 'on', label: 'On', sign: <ImageIcon aria-hidden="true" size={16} /> },
   { value: 'off', label: 'Off', sign: <ImageOff aria-hidden="true" size={16} /> },
 ]
-const DECORATIONS: Option<Switch>[] = [{ value: 'on', label: 'On' }, { value: 'off', label: 'Off' }]
+const ON_OFF: Option<Switch>[] = [{ value: 'on', label: 'On' }, { value: 'off', label: 'Off' }]
 
 /** One setting. `across` puts its choices side by side, for short labels. */
 function Choices<T extends string>({ title, note, options, value, onPick, across }: { title: string; note?: string; options: Option<T>[]; value: T; onPick: (value: T) => void; across?: boolean }) {
@@ -98,8 +106,13 @@ export default function DisplaySettings() {
         <Choices title="Colors" note="Riverhead’s are the Town seal’s navy, green and gold." options={COLORS} value={loaded ? colorsNow() : 'standard'} onPick={pick(chooseColors)} />
         <Choices across title="Text size" options={ZOOMS} value={loaded ? zoomNow() : '100'} onPick={pick(chooseZoom)} />
         <Choices across title="Home page photos" options={PHOTOS} value={!loaded || photosOn() ? 'on' : 'off'} onPick={(next) => showPhotos(next === 'on')} />
-        {/* The iPhone app has none (components/Festive.tsx). */}
-        {!(loaded && inAppleApp()) && <Choices across title="Holiday decorations" note={loaded && decorationsOn() ? decorationsNote() : undefined} options={DECORATIONS} value={!loaded || decorationsOn() ? 'on' : 'off'} onPick={(next) => allowDecorations(next === 'on')} />}
+        {/* The iPhone app has neither (components/Festive.tsx, components/Weather.tsx). */}
+        {!(loaded && inAppleApp()) && (
+          <>
+            <Choices across title="Riverhead’s weather" note={loaded && weather.on() ? weatherNote() : undefined} options={ON_OFF} value={!loaded || weather.on() ? 'on' : 'off'} onPick={(next) => weather.allow(next === 'on')} />
+            <Choices across title="Holiday decorations" note={loaded && decorations.on() ? decorationsNote() : undefined} options={ON_OFF} value={!loaded || decorations.on() ? 'on' : 'off'} onPick={(next) => decorations.allow(next === 'on')} />
+          </>
+        )}
       </div>
     </details>
   )

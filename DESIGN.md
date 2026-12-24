@@ -287,13 +287,13 @@ icon, the same everywhere (`components/TopicIcon.tsx`). No emoji and no Unicode 
 
 Anything the brief does not ask for: extra banners, badges, rows of statistics,
 promo cards, gradients, glass, confetti, decorative illustrations, or photos anywhere but
-the home page's banner.
+the home page's banner. The two exceptions below were asked for, and each has its rules.
 When a page feels empty, the fix is a clearer sentence, not more chrome.
 
 ### Holiday decorations and the easter eggs
 
-The exceptions are the holiday decorations (`components/Festive.tsx`) and the F-14 behind
-`/tomcat` (`components/Flyby.tsx`). They keep to these rules:
+Holiday decorations (`components/Festive.tsx`) and the F-14 behind `/tomcat`
+(`components/Flyby.tsx`) keep to these rules:
 
 - On a holiday's own days a string of shapes goes up along the masthead by itself
   (`onItsOwn` in `web/lib/holidays.ts`): Christmas and New Year's from the day before, a
@@ -319,6 +319,22 @@ The exceptions are the holiday decorations (`components/Festive.tsx`) and the F-
   words where it has them, marked with the language.
 - Kwanzaa's symbols appear only by themselves. The people who set out the holiday ask that
   they not be mixed with others (officialkwanzaawebsite.org).
+
+### Riverhead's weather
+
+The top of each page shows the weather in Riverhead (`components/Weather.tsx`), from the
+National Weather Service's latest report. It keeps to these rules:
+
+- It is a real report or nothing. A blank or old one draws nothing, and no page says so
+  except Display settings, which gives the words, the time and the station.
+- It is never over a word. Behind a page's title it stays close to the ground's color,
+  fainter on the left where the words are, and every word in front of it meets 4.5 to 1. On
+  the home page it is over the map of the Town, where there are no words.
+- It slows down and holds still within five seconds, and does not move at all under reduced
+  motion. Nothing flashes: lightning is a drawing.
+- It is flat, in the topic's own tokens, so it follows dark mode and Riverhead's colors.
+- It is off for readers who save data or ask for more contrast, and never in the iPhone
+  app's web view.
 
 ## How a change is checked
 

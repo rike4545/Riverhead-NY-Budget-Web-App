@@ -28,11 +28,13 @@ export default function HomeHero() {
           <p className="home-tries">Try {TRY.map((q, i) => <Fragment key={q}>{i > 0 && ' '}<span><a href={`${base}/search/?q=${encodeURIComponent(q)}`}>{q}</a>{i < TRY.length - 1 && ','}</span></Fragment>)}</p>
         </div>
         <figure className="home-map">
-          <svg viewBox={TOWN_VIEWBOX} role="img" aria-label="Map of the Town of Riverhead with its preserved farmland in green, most of it in the center and east of the Town">
-            <path className="home-map-land" d={townOutline} />
-            <path className="home-map-farms" d={farmland.path} />
-            <path className="home-map-edge" d={townOutline} />
-          </svg>
+          <div className="home-map-sky">{/* Riverhead's weather goes over the map (components/Weather.tsx). */}
+            <svg viewBox={TOWN_VIEWBOX} role="img" aria-label="Map of the Town of Riverhead with its preserved farmland in green, most of it in the center and east of the Town">
+              <path className="home-map-land" d={townOutline} />
+              <path className="home-map-farms" d={farmland.path} />
+              <path className="home-map-edge" d={townOutline} />
+            </svg>
+          </div>
           <figcaption>The Town of Riverhead, from County maps. <a href={`${base}/preserved-land/`}>The green is preserved farmland →</a></figcaption>
         </figure>
         <HomePhotoCredit />

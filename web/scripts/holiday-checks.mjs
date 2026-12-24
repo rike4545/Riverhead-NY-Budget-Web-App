@@ -2,6 +2,8 @@
 // eggs in the search boxes, /festive and the Tomcat flyby, on days that are and are not holidays.
 // verify-browser.mjs runs this on every pull request; to run it alone against a server already serving the built site:
 //   node scripts/holiday-checks.mjs http://localhost:4319/Riverhead-NY-Budget-Web-App
+import { plain } from './steady.mjs'
+
 const PAGE = '/top-earners/', NEXT = '/reserves/'
 
 export async function checkHolidays(browser, site, axeUrl) {
@@ -12,7 +14,7 @@ export async function checkHolidays(browser, site, axeUrl) {
     const context = await browser.newContext({ deviceScaleFactor: 1, viewport: { width: 1280, height: 760 }, ...options })
     const page = await context.newPage(), when = new Date(day.includes('T') ? day : `${day}T19:00:00Z`)
     if (contrast) await page.emulateMedia({ contrast })
-    if (!auto) await context.addInitScript(() => { if (!localStorage.getItem('rbl-decorations')) localStorage.setItem('rbl-decorations', 'off') })
+    await plain(context, auto && 'rbl-decorations')
     if (saveData) await context.addInitScript(() => Object.defineProperty(navigator, 'connection', { value: { saveData: true } }))
     page.setDefaultTimeout(8000)
     const is = (ok, what) => { if (!ok) problems.push(`${name}: ${what}`) }

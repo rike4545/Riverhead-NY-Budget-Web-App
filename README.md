@@ -428,8 +428,14 @@ The **Aa** button at the top of every page changes how the site looks on your de
   from July and October 2024, and are in the public domain. Each has a caption. Turned
   off, none is downloaded. They start off for anyone whose browser asks to save data or
   for more contrast.
-- **Holiday decorations**: on or off, with today's holiday or the next one. They start off
-  for the same readers as the photos.
+- **Riverhead's weather**: on or off. The top of each page shows rain, snow, fog, clouds,
+  sun or a clear night, whichever the National Weather Service last saw at Gabreski
+  Airport, about five miles from downtown Riverhead. If that report is old, it uses the one
+  from Brookhaven Airport. Your browser asks [api.weather.gov](https://api.weather.gov/)
+  itself, at most every 15 minutes, and nothing is drawn when there is no recent report. It
+  stops moving within five seconds. The setting gives the report, the time and the station.
+- **Holiday decorations**: on or off, with today's holiday or the next one. These and the
+  weather start off for the same readers as the photos.
 
 To add a photo of your own, follow the note at the top of `web/lib/riverhead-photos.ts`.
 

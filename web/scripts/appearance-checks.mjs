@@ -4,6 +4,7 @@
 //   node scripts/appearance-checks.mjs http://localhost:4319/Riverhead-NY-Budget-Web-App
 import { readFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
+import { plain } from './steady.mjs'
 
 const require = createRequire(import.meta.url)
 const axe = readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8')
@@ -18,6 +19,7 @@ export async function checkAppearance(browser, site) {
     const { flows, blocked, saved, ...rest } = options, context = await browser.newContext({ deviceScaleFactor: 1, viewport: { width: 1280, height: 900 }, reducedMotion: 'reduce', ...rest })
     const is = (ok, what) => { if (!ok) problems.push(`${name}: ${what}`) }
     if (flows) await context.clock.install({ time: new Date(when) }); else await context.clock.setFixedTime(new Date(when))
+    if (!blocked) await plain(context); else await context.route(/api\.weather\.gov/, (route) => route.abort())
     await context.addInitScript(([blocked, saved]) => {
       // What the page is when its first words can be drawn: any later is a flash of the wrong one.
       new MutationObserver((_, seen) => { if (document.body) { window.atFirst = document.documentElement.getAttribute('data-theme'); seen.disconnect() } }).observe(document, { childList: true, subtree: true })

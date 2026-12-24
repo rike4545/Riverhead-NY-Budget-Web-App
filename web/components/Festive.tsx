@@ -1,7 +1,7 @@
 'use client'
 
 import { lazy, Suspense, useEffect, useRef, useState } from 'react'
-import { allowDecorations, decorationsOn, inAppleApp, onDisplayChange, onTurn } from '../lib/display'
+import { decorations, inAppleApp, onDisplayChange, onTurn } from '../lib/display'
 import { commandOf, holiday, inSeason, onItsOwn, onNow, today, type HolidayKey } from '../lib/holidays'
 
 // Holiday decorations. On a holiday's own days a string of shapes goes up along the masthead by itself (onItsOwn in
@@ -57,7 +57,7 @@ export default function Festive() {
   /** What the calendar puts up, or takes down when its day is over. It leaves alone what a reader has chosen. */
   const look = () => {
     if (now.current?.asked || down.current) return
-    const key = (decorationsOn() && onItsOwn(Date.now())?.key) || null
+    const key = (decorations.on() && onItsOwn(Date.now())?.key) || null
     if (key === (now.current?.key ?? null)) return
     show(key && { key, asked: false, fresh: recall(SEEN) !== key })
     if (key) remember(SEEN, key)
@@ -71,8 +71,8 @@ export default function Festive() {
   /** The footer's icon. Taking down what the calendar put up turns that off for good, or they would be back on the next page. */
   const toggle = () => {
     if (now.current?.asked) put(null)
-    else if (now.current) allowDecorations(false)
-    else { if (!decorationsOn()) allowDecorations(true); festive() }
+    else if (now.current) decorations.allow(false)
+    else { if (!decorations.on()) decorations.allow(true); festive() }
   }
   /** Decorations that are up stay up, but their note makes way for the plane's. */
   const fly = () => { now.current = now.current && { ...now.current, fresh: false }; setUp(now.current); setFlight((n) => n + 1) }
@@ -95,7 +95,7 @@ export default function Festive() {
     const stopTurn = onTurn(look)
     const stopChange = onDisplayChange((what) => {
       if (what !== 'decorations') return
-      if (!decorationsOn()) show(null) // turned off, everything comes down
+      if (!decorations.on()) show(null) // turned off, everything comes down
       if (!now.current) remember(ASKED, null)
       down.current = false // and turned on, the calendar starts again
       look()

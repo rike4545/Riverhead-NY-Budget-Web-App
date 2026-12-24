@@ -922,5 +922,40 @@ ul.cf-text{padding-left:20px}
 @keyframes fly-sweep{to{transform:rotate(-48deg)}}
 @keyframes fly-burn{to{opacity:1}}
 @keyframes fly-trail{from,30%{opacity:0}60%{opacity:.8}to{opacity:.65}}
+/* Riverhead's weather (components/WeatherScene.tsx). At the top of a page it is under every word, so its colors are held close to the ground's, and it is fainter still behind the words on the left. On the home page it is over the map of the Town, where there are none, and fades out before the caption. All of it holds still within five seconds: rain and snow fall by whole tiles, slow down, and end where they are drawn. */
+.rbl-page-header:has(>.wx){position:relative;isolation:isolate}
+.wx{--wx-cloud:var(--tp-line);--wx-veil:.62;--wx-drop:color-mix(in srgb,var(--tp-mark) 34%,transparent);--wx-flake:color-mix(in srgb,var(--tp-mark) 40%,transparent);--wx-sun:#f0c75e;--wx-moon:#b9c6d6;position:absolute;z-index:-1;inset:0;overflow:hidden;pointer-events:none;-webkit-mask:linear-gradient(90deg,rgb(0 0 0/.42) 42%,#000 68%);mask:linear-gradient(90deg,rgb(0 0 0/.42) 42%,#000 68%)}
+@media(max-width:899px){.wx{-webkit-mask:linear-gradient(rgb(0 0 0/.55),rgb(0 0 0/.55));mask:linear-gradient(rgb(0 0 0/.55),rgb(0 0 0/.55))}.rbl-page-header>.wx[data-night] :is(.wx-moon,.wx-star,.wx-bolt){opacity:.3}}
+.home-map-sky{position:relative}
+.home-map-sky .wx{--wx-cloud:#d6e4f0;--wx-veil:.32;--wx-drop:rgb(226 238 248/.6);--wx-flake:rgb(255 255 255/.8);--wx-moon:#dbe6f1;z-index:0;inset:-16px -14px 0;-webkit-mask:linear-gradient(90deg,transparent,#000 12% 88%,transparent),linear-gradient(#000 78%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,#000 12% 88%,transparent),linear-gradient(#000 78%,transparent);mask-composite:intersect}
+@media(min-width:900px){.home-map-sky .wx{inset:-76px -40px 0}}
+.home-map-sky .wx :is(.wx-sun,.wx-moon,.wx-star){opacity:.95}
+.wx svg{position:absolute;overflow:visible}
+.wx-sky{inset:0;width:100%;height:100%}
+.wx-clouds{fill:var(--wx-cloud);opacity:var(--wx-veil);animation:wx-drift 4.8s cubic-bezier(.2,.6,.4,1)}
+.wx-sun{fill:var(--wx-sun);stroke:var(--wx-sun);stroke-width:4;stroke-linecap:round;opacity:.62;animation:wx-turn 4.8s cubic-bezier(.2,.6,.4,1)}
+.wx-moon,.wx-star{fill:var(--wx-moon)}
+.wx-moon{opacity:.7}
+.wx-star{opacity:.75;animation:wx-star 1.4s calc(var(--i)*170ms) ease-in-out backwards}
+.wx-bolt{fill:var(--wx-sun);opacity:.75}
+.wx-lean{position:absolute;inset:-30% -24%;transform:rotate(var(--wx-lean))}
+.wx-lean>svg{top:var(--wx-tile);left:0;width:100%;height:calc(100% - var(--wx-tile));will-change:transform}
+.wx-rain path{stroke:var(--wx-drop);stroke-width:1.7;stroke-linecap:round}
+.wx-rain{animation:wx-fall .46s linear 7,wx-fall .92s 3.22s cubic-bezier(.33,.67,.66,1)}
+.wx-snow{fill:var(--wx-flake);animation:wx-fall 4.8s cubic-bezier(.2,.55,.45,1)}
+.wx-snow[data-near="1"]{opacity:.75}
+.wx-fog>i{position:absolute;height:18px;border-radius:9px;background:var(--wx-cloud);opacity:var(--wx-veil);animation:wx-drift 4.8s cubic-bezier(.2,.6,.4,1)}
+.wx-fog>i:nth-child(1){top:9%;left:3%;width:36%}
+.wx-fog>i:nth-child(2){top:20%;left:50%;width:54%}
+.wx-fog>i:nth-child(3){top:41%;left:-6%;width:44%}
+.wx-fog>i:nth-child(4){top:55%;left:44%;width:47%}
+.wx-fog>i:nth-child(5){top:78%;left:66%;width:40%}
+@keyframes wx-fall{from{transform:translateY(var(--wx-tile))}}
+@keyframes wx-drift{from{transform:translateX(var(--wx-drift))}}
+@keyframes wx-turn{from{transform:rotate(-46deg)}}
+@keyframes wx-star{from{opacity:0}}
+@media (prefers-reduced-motion:reduce){.wx *{animation:none!important}}
+@media (forced-colors:active){.wx{display:none}}
+@media print{.wx{display:none}}
 @media (prefers-reduced-motion:reduce){.fly,.fly-again{display:none}.fest-garland{transition:none}:is(.fest-item,.fest-lit,.fest-glow,.fest-flame){animation:none}}
 @media print{.fest-garland,.fest-wrap,.fest-note,.fly{display:none}}

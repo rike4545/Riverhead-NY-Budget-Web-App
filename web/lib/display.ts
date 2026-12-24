@@ -12,13 +12,14 @@ function keep(name: string, value: string | null) {
   try { if (value === null) localStorage.removeItem(name); else localStorage.setItem(name, value) } catch { /* no storage: it lasts for this page */ }
 }
 
-/** Calls back when the photos or the decorations are turned on or off anywhere on the page. Returns how to stop. */
-export function onDisplayChange(told: (what: 'photos' | 'decorations') => void) {
+type Change = 'photos' | 'decorations' | 'weather' | 'sky'
+/** Calls back when the photos, the decorations or the weather are turned on or off anywhere on the page, or a new report of the sky comes. Returns how to stop. */
+export function onDisplayChange(told: (what: Change) => void) {
   const hear = (e: Event) => told((e as CustomEvent).detail)
   window.addEventListener(CHANGED, hear)
   return () => window.removeEventListener(CHANGED, hear)
 }
-const announce = (what: 'photos' | 'decorations') => window.dispatchEvent(new CustomEvent(CHANGED, { detail: what }))
+export const announce = (what: Change) => window.dispatchEvent(new CustomEvent(CHANGED, { detail: what }))
 
 /**
  * Calls back when the light changes in Riverhead (sunrise, sunset), once an hour in case a new day has begun, and when a
@@ -51,7 +52,7 @@ export function chooseTheme(theme: Theme) {
 /** The change that comes with the sun while someone is reading. It fades, unless they have asked for less motion. */
 export function turnTheme() {
   if ((html().getAttribute('data-theme') === 'dark') === isDark(themeNow(), Date.now(), sunTimes)) return
-  if (document.startViewTransition && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) document.startViewTransition(showTheme)
+  if (document.startViewTransition && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) document.startViewTransition(showTheme).ready.catch(() => {}) // skipped, in a tab that is hidden: the change is made all the same
   else showTheme()
 }
 
@@ -70,13 +71,19 @@ export function showPhotos(on: boolean) {
   announce('photos')
 }
 
-/** Whether holiday decorations may go up by themselves (components/Festive.tsx): unless a reader turns them off, or asks to save data or for more contrast. */
-export function decorationsOn() {
-  const choice = html().getAttribute('data-decorations') ?? kept('rbl-decorations'), { connection } = navigator as Navigator & { connection?: { saveData?: boolean } }
-  return choice ? choice === 'on' : !connection?.saveData && !window.matchMedia('(prefers-contrast: more)').matches
-}
-export function allowDecorations(on: boolean) {
-  html().setAttribute('data-decorations', on ? 'on' : 'off') // for this page, if there is no storage
-  keep('rbl-decorations', on ? 'on' : 'off')
-  announce('decorations')
-}
+/** Something that only decorates a page, and that a reader can turn off. It starts off for anyone who asks to save data or for more contrast. */
+const extra = (name: 'decorations' | 'weather') => ({
+  on() {
+    const choice = html().getAttribute(`data-${name}`) ?? kept(`rbl-${name}`), { connection } = navigator as Navigator & { connection?: { saveData?: boolean } }
+    return choice ? choice === 'on' : !connection?.saveData && !window.matchMedia('(prefers-contrast: more)').matches
+  },
+  allow(on: boolean) {
+    html().setAttribute(`data-${name}`, on ? 'on' : 'off') // for this page, if there is no storage
+    keep(`rbl-${name}`, on ? 'on' : 'off')
+    announce(name)
+  },
+})
+/** Whether holiday decorations may go up by themselves (components/Festive.tsx). */
+export const decorations = extra('decorations')
+/** Whether Riverhead's weather is drawn behind the top of the page (components/Weather.tsx). */
+export const weather = extra('weather')
