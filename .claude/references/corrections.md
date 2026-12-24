@@ -56,6 +56,13 @@ copy.
   in both modes. (2026-12-18: in dark mode the home page's "Search the records"
   button read 1.24:1, white on near-white, and the map view buttons 1.99:1.)
 
+- Keep decoration slight from the start: a few shapes close to the ground's color,
+  away from the words, still after the first page of a visit.
+  `web/scripts/weather-checks.mjs` holds the weather to a limit; give any new
+  decoration one too. (2026-12-24: the first weather drawing covered up to 12% of
+  the top of a page and moved on every page, and the owner asked for one that isn't
+  too distracting.)
+
 ## Merging
 
 - When the owner says "merge", carry each pull request through to merged in the

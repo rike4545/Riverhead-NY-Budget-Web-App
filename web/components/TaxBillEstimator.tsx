@@ -263,7 +263,7 @@ function MoneyField({ id, label, value, onChange, hint, children }: {
   return (
     <div>
       <label htmlFor={id} style={{ display: 'block', fontWeight: 700, color: 'var(--rbl-title)', fontSize: 14.5, marginBottom: 6 }}>{label}</label>
-      <div style={{ display: 'flex', alignItems: 'center', border: '1px solid var(--rbl-border)', borderRadius: 8, background: 'var(--rbl-surface)', maxWidth: 260 }}>
+      <div style={{ display: 'flex', alignItems: 'center', border: '1px solid var(--rbl-field-edge)', borderRadius: 8, background: 'var(--rbl-surface)', maxWidth: 260 }}>
         <span aria-hidden="true" style={{ padding: '0 4px 0 12px', color: 'var(--rbl-text-muted)', fontWeight: 600 }}>$</span>
         <input
           id={id}

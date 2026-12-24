@@ -74,6 +74,7 @@ jobs:
           python etl/test_campaign_filers.py
           python etl/test_election_map.py
           python etl/test_donation_map.py
+          python etl/test_housing_vacancy.py
           python etl/test_new_views.py
           python etl/test_assessment_roll.py
           python etl/test_grants.py
@@ -111,7 +112,7 @@ jobs:
 
       - name: Install pinned browser-audit dependencies
         working-directory: web
-        run: npm install --no-save --no-audit --no-fund --package-lock=false playwright@1.65.0 axe-core@4.10.3
+        run: npm install --no-save --no-audit --no-fund --package-lock=false playwright@1.65.0 axe-core@4.13.0
 
       - name: Install Chromium for browser checks
         working-directory: web

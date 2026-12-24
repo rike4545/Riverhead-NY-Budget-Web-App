@@ -175,7 +175,7 @@ export default function PayrollExplorer({ link }: { link?: PayrollLink }) {
           <strong>Tip:</strong> click any employee row to expand a full breakdown of how their gross pay is built:
           base + overtime + each addition (longevity, holiday, stipends, buy-outs, retro) adds up to the total.
         </div>
-        <div style={{ color: 'var(--rbl-text-body)', fontWeight: 700, marginBottom: 10, fontSize: 14 }}>
+        <div role="status" style={{ color: 'var(--rbl-text-body)', fontWeight: 700, marginBottom: 10, fontSize: 14 }}>
           {loading
             ? 'Loading employee records…'
             : loadError
@@ -207,7 +207,7 @@ export default function PayrollExplorer({ link }: { link?: PayrollLink }) {
                   label="Gross Pay" column="gross" sort={sort} onSort={sortBy} align="right"
                   tip={{ heading: 'Gross Pay', body: 'Base pay + overtime + other pay: the total actually paid out for the year, before taxes and deductions. This is what the Town spent on that person, not their take-home.' }}
                 />
-                <th style={th} aria-label="expand" />
+                <th style={th}><span className="rbl-sr-only">Details</span></th>
               </tr>
             </thead>
             <tbody>
@@ -429,7 +429,7 @@ function OtherPayTip({ rows }: { rows: PayrollRecord[] }) {
           {parts.map((p) => (
             <span key={p.label} style={{ display: 'flex', justifyContent: 'space-between', gap: 10, padding: '1.5px 0' }}>
               <span style={{ color: '#b9cbdc' }}>{p.label}</span>
-              <span style={{ color: 'var(--rbl-surface)', fontWeight: 700, whiteSpace: 'nowrap' }}>
+              <span style={{ color: '#ffffff', fontWeight: 700, whiteSpace: 'nowrap' }}>
                 {total > 0 ? `${Math.round((p.amount / total) * 100)}%` : '—'}
               </span>
             </span>
@@ -437,7 +437,7 @@ function OtherPayTip({ rows }: { rows: PayrollRecord[] }) {
         </span>
       )}
       <span style={{ display: 'block', marginTop: 8, paddingTop: 7, borderTop: '1px solid rgba(255,255,255,.16)', color: '#cbd9e6' }}>
-        <strong style={{ color: 'var(--rbl-surface)' }}>“Leave &amp; termination buy-outs” is mixed.</strong> It holds sick and
+        <strong style={{ color: '#ffffff' }}>“Leave &amp; termination buy-outs” is mixed.</strong> It holds sick and
         vacation buy-backs, the accrued leave the Town owes, together with severance and health-insurance opt-out
         buy-backs, which are not leave at all. In 2023 sick and vacation buy-backs were about 44% of that line.
       </span>

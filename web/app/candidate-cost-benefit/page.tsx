@@ -51,7 +51,7 @@ export default function CandidateCostBenefitPage() {
       <section style={{ ...card, marginTop: 16 }}>
         <h2 style={{ margin: '0 0 8px', color: 'var(--rbl-title)', fontSize: 18 }}>Where the two platforms converge, and where they diverge</h2>
         <SubList title="What they share" items={synthesis.common} color="var(--rbl-success-strong)" />
-        <SubList title="Where they differ" items={synthesis.divergence} color="#b45309" />
+        <SubList title="Where they differ" items={synthesis.divergence} color="var(--rbl-warn)" />
         <div style={{ background: 'var(--rbl-violet-bg)', border: '1px solid var(--rbl-violet-border)', borderRadius: 10, padding: '12px 14px', marginTop: 12 }}>
           <strong style={{ color: 'var(--rbl-violet-strong)' }}>The honest scorecard:</strong>{' '}
           <span style={{ color: 'var(--rbl-text-strong)', fontSize: 14.5, lineHeight: 1.6 }}>{synthesis.unnamedCost}</span>

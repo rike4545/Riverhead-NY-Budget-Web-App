@@ -31,7 +31,7 @@ export default function BuyoutEligible({ employees }: { employees: EligibleEmplo
       <section style={{ ...card, display: 'flex', gap: 10, flexWrap: 'wrap', alignItems: 'center' }}>
         <div style={{ display: 'flex', gap: 6 }}>
           {(['all', 'CSEA', 'Police'] as const).map((p) => (
-            <button key={p} onClick={() => setProgram(p)} style={{
+            <button key={p} aria-pressed={program === p} onClick={() => setProgram(p)} style={{
               padding: '8px 13px', borderRadius: 9, border: '1px solid', cursor: 'pointer', fontWeight: 800, fontSize: 13.5,
               borderColor: program === p ? 'var(--rbl-accent-border)' : 'var(--rbl-border-strong)', background: program === p ? 'var(--rbl-fill-accent)' : 'var(--rbl-surface)', color: program === p ? 'white' : 'var(--rbl-text-strong)',
             }}>{p === 'all' ? `All (${employees.length})` : p === 'CSEA' ? `CSEA (${counts.CSEA})` : `Police (${counts.Police})`}</button>

@@ -115,7 +115,7 @@ export default function WorkforceByDepartment() {
             longer than the latest-year count in the stat above: P/T Police was
             staffed through 2024 and not in 2025. Saying the span here is
             cheaper than leaving a reader to reconcile 66 against 65. */}
-        <div style={{ color: 'var(--rbl-text-body)', fontWeight: 700, marginBottom: 8, fontSize: 14 }}>
+        <div role="status" style={{ color: 'var(--rbl-text-body)', fontWeight: 700, marginBottom: 8, fontSize: 14 }}>
           Showing {rows.length.toLocaleString('en-US')} of {departments.length.toLocaleString('en-US')} departments
           <span style={{ fontWeight: 400, color: 'var(--rbl-text-muted)' }}>
             {' '}— every department staffed in any year {years[0]}–{latestYear}
@@ -200,7 +200,7 @@ function FragmentRow({ d, isOpen, maxLatest, query, onToggle }: { d: DeptRow; is
                     Titles in {d.department}
                   </th>
                   {years.map((y) => <th key={y} className={narrowHide(y)} style={{ ...th, fontSize: 11.5 }}>{y}</th>)}
-                  <th style={{ ...th, fontSize: 11.5 }} />
+                  <td />
                 </tr>
               </thead>
               <tbody>

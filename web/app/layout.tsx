@@ -4,7 +4,10 @@ import localFont from 'next/font/local'
 import './site.css'
 import Festive from '../components/Festive'
 import ScrollRegions from '../components/ScrollRegions'
+import Weather from '../components/Weather'
+import { inAppleApp } from '../lib/display'
 import { PHOTOS } from '../lib/riverhead-photos'
+import { isDark, sunTimes } from '../lib/sun'
 
 // Source Sans 3, self-hosted: the Latin subset of the variable font, upright and
 // italic (SIL Open Font License, app/fonts/OFL.txt). Its figures are tabular by
@@ -135,6 +138,7 @@ const LIGHT_TOKENS = `
   --rbl-cta-fg:#08263c;
   --rbl-on-series:#ffffff;
   --rbl-focus:#2563eb;
+  --rbl-field-edge:#748599;
   --rbl-focus-on-dark:#38bdf8;
   --rbl-selection:#cfe8fb;
   --rbl-selection-text:#102f49;
@@ -166,7 +170,7 @@ const DARK_TOKENS = `
   --rbl-map-other-1:#4c4028;--rbl-map-other-2:#80652e;--rbl-map-other-3:#b18b3e;--rbl-map-other-4:#e2c477;
   --rbl-map-seq-1:#1d403d;--rbl-map-seq-2:#28665e;--rbl-map-seq-3:#39988a;--rbl-map-seq-4:#5bc5b3;--rbl-map-seq-5:#a1e3d8;--rbl-on-map-seq-3:#0b1a2a;
   --rbl-map-neutral:#344252;--rbl-map-edge:#182534;--rbl-logo-bg:#ffffff;--rbl-logo-fg:#1d405d;--rbl-on-gold:#211a0b;
-  --rbl-cta-bg:#38bdf8;--rbl-cta-fg:#08263c;--rbl-on-series:#0b1a2a;--rbl-focus:#8abaff;--rbl-focus-on-dark:#b8ddf7;
+  --rbl-cta-bg:#38bdf8;--rbl-cta-fg:#08263c;--rbl-on-series:#0b1a2a;--rbl-focus:#8abaff;--rbl-field-edge:#7a90a6;--rbl-focus-on-dark:#b8ddf7;
   --rbl-selection:#294c69;--rbl-selection-text:#eff8ff;--rbl-mark:#66521f;--rbl-scrollbar:#53677b;--tc-red:#fb8585;--tc-green:#6ee7a0;
   color-scheme:dark;
 `
@@ -188,9 +192,10 @@ const TREND_CSS = `
 :root[data-tc="green-up"]{--inc:var(--tc-green);--dec:var(--tc-red)}
 `
 
-// Puts a reader's choices back before the first paint. The home page's photo changes each night at 5:00 UTC, which is
-// midnight in New York in winter. The photos start off for a reader who has asked their browser to save data or for more contrast.
-const PREFS_INIT = `try{var d=document.documentElement;var p=localStorage.getItem('rbl-theme');if(p!=='light'&&p!=='dark')p='system';var m=window.matchMedia('(prefers-color-scheme: dark)');d.setAttribute('data-theme-preference',p);d.setAttribute('data-theme',p==='system'?(m.matches?'dark':'light'):p);var t=localStorage.getItem('tc');if(t)d.setAttribute('data-tc',t);var z=localStorage.getItem('rbl-zoom');if(z==='115'||z==='130')d.setAttribute('data-zoom',z);if(localStorage.getItem('rbl-colors')==='riverhead')d.setAttribute('data-colors','riverhead');d.setAttribute('data-photo',Math.floor((Date.now()-18e6)/864e5)%${PHOTOS.length});var h=localStorage.getItem('rbl-photos');var n=navigator.connection;if(h==='off'||(h!=='on'&&((n&&n.saveData)||window.matchMedia('(prefers-contrast: more)').matches)))d.setAttribute('data-photos','off')}catch(e){}`
+// Puts a reader's choices back before the first paint, and works out light or dark from the sun (lib/sun.ts, whose two functions
+// go in as text). The home page's photo changes each night at 5:00 UTC, which is midnight in New York in winter. The photos
+// start off for a reader who has asked their browser to save data or for more contrast.
+const PREFS_INIT = `try{var d=document.documentElement,g=function(k){try{return localStorage.getItem(k)}catch(e){return null}},p=g('rbl-theme');if(p!=='light'&&p!=='dark')p='auto';d.setAttribute('data-theme-preference',p);d.setAttribute('data-theme',(${isDark.toString()})(p,Date.now(),${sunTimes.toString()})?'dark':'light');var t=g('tc');if(t)d.setAttribute('data-tc',t);var z=g('rbl-zoom');if(z==='115'||z==='130')d.setAttribute('data-zoom',z);if(g('rbl-colors')==='riverhead')d.setAttribute('data-colors','riverhead');d.setAttribute('data-photo',Math.floor((Date.now()-18e6)/864e5)%${PHOTOS.length});var n=navigator.connection,less=(n&&n.saveData)||window.matchMedia('(prefers-contrast: more)').matches;['photos','weather'].forEach(function(k){var h=g('rbl-'+k);if(h==='off'||(h!=='on'&&less))d.setAttribute('data-'+k,'off')});if((${inAppleApp.toString()})())d.setAttribute('data-weather','off')}catch(e){}`
 
 // Google Analytics remains enabled for aggregate site-usage measurement.
 const GA_MEASUREMENT_ID = 'G-756F97BXEG'
@@ -201,7 +206,7 @@ gtag('config', '${GA_MEASUREMENT_ID}');`
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className={sourceSans.variable}>
+    <html lang="en" className={sourceSans.variable} suppressHydrationWarning>{/* PREFS_INIT adds to it before React arrives */}
       <head>
         <meta name="color-scheme" content="light dark" />
         <style dangerouslySetInnerHTML={{ __html: THEME_CSS }} />
@@ -212,7 +217,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <script dangerouslySetInnerHTML={{ __html: GA_INIT }} />
       </head>
       <body>
-        <div id="rbl-shell" style={{ background: 'var(--rbl-page)' }}>{children}<Festive /></div>
+        <div id="rbl-shell" style={{ background: 'var(--rbl-page)' }}>{children}<Weather /><Festive /></div>
         <ScrollRegions />
       </body>
     </html>

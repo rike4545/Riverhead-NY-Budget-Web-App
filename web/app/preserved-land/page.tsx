@@ -54,7 +54,7 @@ export default function PreservedLandPage() {
         <ul style={{ listStyle: 'none', padding: 0, margin: 0, maxWidth: 640 }}>
           {holderAcres.map((h) => (
             <li key={h.holder} style={{ marginBottom: 8 }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8, fontSize: 15, color: 'var(--rbl-text-body)' }}>
+              <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', gap: '0 8px', fontSize: 15, color: 'var(--rbl-text-body)' }}>
                 <span>{h.holder === 'Other' ? 'Other: private and not-for-profit easements, subdivision reserves' : h.holder}</span>
                 <span style={{ fontWeight: 600, whiteSpace: 'nowrap' }}>{acres(h.acres)} acres · {h.parcels} parcels</span>
               </div>

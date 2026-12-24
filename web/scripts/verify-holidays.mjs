@@ -1,11 +1,12 @@
-// The easter eggs in the search boxes: /festive and /tomcat (lib/holidays.ts, lib/holiday-notes.ts, components/Festive.tsx,
-// FestiveDecorations.tsx, festive-shapes.tsx and Flyby.tsx).
+// The holiday decorations, and the easter eggs in the search boxes, /festive and /tomcat (lib/holidays.ts, lib/holiday-notes.ts,
+// components/Festive.tsx, FestiveDecorations.tsx, festive-shapes.tsx and Flyby.tsx).
 // - the Jewish holidays' dates are Hebcal's, the federal ones the Office of Personnel Management's, and Diwali's Drik Panchang's;
+// - the right one goes up by itself at the right hour, each on its own days, and none on a solemn day;
 // - /festive has something to put up on every day of five years, and each season starts and ends when it should;
 // - a command needs its slash and belongs to one holiday, and the README lists them all;
 // - every holiday has a greeting, a drawing and an icon, and every fact in a note links its source;
 // - every ancestry the Census data lists, with a language of its own, is greeted in it;
-// - it stays a surprise and costs nothing until it is wanted: no built page mentions it or loads the drawings.
+// - the commands stay a surprise, and the drawings cost nothing until they are wanted: no built page mentions or loads them.
 // How it behaves is tested in a browser by scripts/holiday-checks.mjs, which verify-browser.mjs runs.
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs'
 import { createRequire } from 'node:module'
@@ -77,6 +78,34 @@ for (const [day, want] of [
   ['2026-06-19', 'juneteenth'], ['2026-06-20', ''], ['2026-07-04', 'independence-day'], ['2026-07-05', ''], ['2027-07-05', 'independence-day'], ['2026-09-20', 'yom-kippur'], ['2026-10-02', 'sukkot'], ['2026-10-03', 'simchat-torah'],
   ['2027-10-11', 'yom-kippur columbus-day'], ['2026-11-06', 'diwali'], ['2026-11-10', 'diwali veterans-day'], ['2026-11-26', 'thanksgiving'], ['2028-01-01', 'new-year kwanzaa hanukkah christmas greetings'],
 ]) if (on(day) !== want) fail(`on ${day}: “${on(day)}”, not “${want}”`)
+// ── What goes up by itself, by the clock in Riverhead ──
+const itself = (when) => H.onItsOwn(Date.parse(when))?.key ?? ''
+for (const [when, want] of [
+  ['2026-07-15T12:00-04:00', ''], ['2026-07-03T12:00-04:00', ''], ['2026-07-04T00:01-04:00', 'independence-day'], ['2026-07-04T23:59-04:00', 'independence-day'], ['2026-07-05T00:01-04:00', ''],
+  // A Jewish holiday runs from sundown to sundown: 4:23 on the first night of Hanukkah, 2026.
+  ['2026-12-04T16:00-05:00', 'greetings'], ['2026-12-04T16:40-05:00', 'hanukkah'], ['2026-12-05T00:30-05:00', 'hanukkah'], ['2026-12-12T16:00-05:00', 'hanukkah'], ['2026-12-12T16:40-05:00', 'greetings'],
+  ['2026-04-01T18:00-04:00', ''], ['2026-04-01T19:40-04:00', 'passover'], ['2026-04-09T18:00-04:00', 'passover'], ['2026-04-09T19:40-04:00', ''],
+  // After midnight in summer, before the sun's own midnight, it is still the day the calendar says.
+  ['2026-05-24T00:20-04:00', ''], ['2026-05-23T00:20-04:00', 'shavuot'],
+  // December: each holiday on its own days, and the greeting for everyone between them.
+  ['2026-11-30T23:59-05:00', ''], ['2026-12-01T00:01-05:00', 'greetings'], ['2026-12-23T12:00-05:00', 'greetings'], ['2026-12-24T12:00-05:00', 'christmas'], ['2026-12-25T12:00-05:00', 'christmas'], ['2026-12-26T12:00-05:00', 'kwanzaa'],
+  ['2026-12-31T12:00-05:00', 'new-year'], ['2027-01-01T12:00-05:00', 'new-year'], ['2027-01-02T12:00-05:00', 'greetings'], ['2027-01-08T00:01-05:00', ''],
+  // Hanukkah and Kwanzaa together, in 2027, take turns. Christmas and New Year's, a day each, come first.
+  ['2027-12-24T18:00-05:00', 'christmas'], ['2027-12-26T12:00-05:00', 'kwanzaa'], ['2027-12-27T12:00-05:00', 'hanukkah'], ['2027-12-28T12:00-05:00', 'kwanzaa'], ['2027-12-29T12:00-05:00', 'hanukkah'], ['2027-12-31T12:00-05:00', 'new-year'],
+  // Solemn days: nothing, even when another holiday falls on one, as Columbus Day does in 2027.
+  ['2026-05-25T12:00-04:00', ''], ['2026-09-20T20:00-04:00', ''], ['2026-09-21T12:00-04:00', ''], ['2027-10-11T12:00-04:00', ''], ['2027-10-11T20:00-04:00', 'columbus-day'],
+]) if (itself(when) !== want) fail(`at ${when}, “${itself(when)}” goes up by itself, not “${want}”`)
+for (const [when, key, day] of [['2026-07-15T12:00-04:00', 'labor-day', '2026-09-07'], ['2026-05-25T12:00-04:00', 'juneteenth', '2026-06-19'], ['2026-11-28T12:00-05:00', 'greetings', '2026-12-01'], ['2026-09-21T12:00-04:00', 'sukkot', '2026-09-26']]) {
+  const [next, on] = H.nextUp(Date.parse(when)); if (next.key !== key || H.isoOf(on) !== day) fail(`after ${when} the next is ${next.key} on ${H.isoOf(on)}, not ${key} on ${day}`)
+}
+// Over ten years every holiday that is not solemn has its turn, and the three with no season are never up by themselves.
+const turns = new Map()
+for (let d = H.dayOf('2026-01-01'); d <= H.dayOf('2035-12-31'); d++) { const h = H.onItsOwn(H.middayOf(d)); if (h) turns.set(h.key, (turns.get(h.key) ?? new Set()).add(H.yearOf(d))) }
+for (const h of H.HOLIDAYS) {
+  const years = turns.get(h.key)?.size ?? 0, never = h.solemn || !h.season
+  if (never ? years > 0 : years < 9) fail(`${h.key} goes up by itself in ${years} of ten years`)
+}
+
 for (let d = H.dayOf('2026-01-01'); d <= H.dayOf('2030-12-31'); d++) {
   if (!H.inSeason(d).length) fail(`/festive has nothing to put up on ${H.isoOf(d)}`)
   for (const h of H.HOLIDAYS) if (/undefined|NaN|Invalid/.test(N.when(h, d))) fail(`${h.key} on ${H.isoOf(d)}: ${N.when(h, d)}`)

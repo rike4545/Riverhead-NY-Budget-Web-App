@@ -1,23 +1,30 @@
 'use client'
 
 import { lazy, Suspense, useEffect, useRef, useState } from 'react'
-import { commandOf, holiday, inSeason, onNow, today, type HolidayKey } from '../lib/holidays'
+import { decorations, inAppleApp, onDisplayChange, onTurn } from '../lib/display'
+import { commandOf, holiday, inSeason, onItsOwn, onNow, today, type HolidayKey } from '../lib/holidays'
 
-// A small surprise, left out of the site's help on purpose. Type /festive in the search and press Return: the command
-// disappears, and decorations for the holiday that is on go up around the search box and along the masthead. They stay
-// up from page to page until the tab closes, or until /festive takes them down. Each holiday also has its own command
-// (lib/holidays.ts). While one is on, an icon beside the footer's leaf does the same without any typing. And /tomcat
-// flies an F-14 over the page, for the ones Grumman finished and tested at Calverton.
+// Holiday decorations. On a holiday's own days a string of shapes goes up along the masthead by itself (onItsOwn in
+// lib/holidays.ts), with no note, unless a reader has turned that off in Display settings. While a holiday is on, an icon
+// beside the footer's leaf takes them down or puts them up.
 //
-// This part is on every page, so it only listens. The drawings are fetched when they are wanted: when a reader types a
-// command, or, while a holiday is on, reaches the footer.
+// The rest is a small surprise, left out of the site's help on purpose. Type /festive in the search and press Return: the
+// command disappears, the decorations go around the search box too, and a note says what they are. Those stay up from page
+// to page until the tab closes, or until /festive takes them down. Each holiday also has its own command. And /tomcat flies
+// an F-14 over the page, for the ones Grumman finished and tested at Calverton.
+//
+// This part is on every page, so it only listens and looks at the calendar. The drawings are fetched when they are wanted:
+// once the page is idle on a holiday, when a reader types a command, or when they reach the footer in a holiday's season.
+//
+// None of it happens in the iPhone app, which shows these pages in its own web view: Apple's rules bar hidden features.
 const Decorations = lazy(() => import('./FestiveDecorations'))
 const Flyby = lazy(() => import('./Flyby'))
-const SAVED = 'rbl-festive'
 
-// The iPhone app shows these pages in its own web view, and Apple's rules bar hidden features in an app. Every real
-// browser on Apple's engine names Safari in its user agent, and a web view does not.
-const inAppleApp = () => /AppleWebKit/.test(navigator.userAgent) && !/Safari\//.test(navigator.userAgent)
+// What lasts until the tab closes: the holiday a reader put up, or "none" once they have taken one down, and the last one
+// the calendar put up, so it moves into place only once.
+const ASKED = 'rbl-festive', SEEN = 'rbl-festive-seen'
+const recall = (name: string) => { try { return sessionStorage.getItem(name) } catch { return null } }
+const remember = (name: string, value: string | null) => { try { if (value === null) sessionStorage.removeItem(name); else sessionStorage.setItem(name, value) } catch { /* no storage: it lasts for this page */ } }
 
 type Field = HTMLInputElement | HTMLTextAreaElement
 /** Empties a search box the way typing would, so a React box forgets the command too. */
@@ -26,8 +33,8 @@ function empty(field: Field) {
   field.dispatchEvent(new Event('input', { bubbles: true }))
 }
 
-/** `fresh` is true when a reader has just put them up, and false when they are still up from the page before. */
-type Up = { key: HolidayKey; fresh: boolean } | null
+/** `asked` is true when a reader put them up, and false when the calendar did. `fresh` is true when they are new, and false when they are still up from the page before. */
+type Up = { key: HolidayKey; asked: boolean; fresh: boolean } | null
 
 export default function Festive() {
   const [up, setUp] = useState<Up>(null)
@@ -35,20 +42,38 @@ export default function Festive() {
   /** Which flight of the Tomcat this is, or 0 when none is. */
   const [flight, setFlight] = useState(0)
   const now = useRef<Up>(null)
+  /** Whether a reader has taken some down in this tab, so the calendar leaves it alone. */
+  const down = useRef(false)
   const field = useRef<Field | null>(null)
 
+  const show = (next: Up) => { now.current = next; setUp(next) }
+  /** What a reader puts up, or takes down. */
   const put = (key: HolidayKey | null) => {
     setFlight(0) // one note at a time
-    now.current = key && { key, fresh: true }
-    setUp(now.current)
-    try { if (key) sessionStorage.setItem(SAVED, key); else sessionStorage.removeItem(SAVED) } catch { /* no storage: they last for this page */ }
+    down.current = !key
+    show(key && { key, asked: true, fresh: true })
+    remember(ASKED, key ?? 'none')
+  }
+  /** What the calendar puts up, or takes down when its day is over. It leaves alone what a reader has chosen. */
+  const look = () => {
+    if (now.current?.asked || down.current) return
+    const key = (decorations.on() && onItsOwn(Date.now())?.key) || null
+    if (key === (now.current?.key ?? null)) return
+    show(key && { key, asked: false, fresh: recall(SEEN) !== key })
+    if (key) remember(SEEN, key)
   }
   /** What /festive does next: puts up what is in season, then the next one if holidays overlap, then takes them down. */
   const next = (from: HolidayKey | null): HolidayKey | null => {
     const keys = inSeason(today()).map((h) => h.key)
     return from ? (keys.includes(from) ? keys[keys.indexOf(from) + 1] ?? null : null) : keys[0]
   }
-  const festive = () => put(next(now.current?.key ?? null))
+  const festive = () => put(next(now.current?.asked ? now.current.key : null))
+  /** The footer's icon. Taking down what the calendar put up turns that off for good, or they would be back on the next page. */
+  const toggle = () => {
+    if (now.current?.asked) put(null)
+    else if (now.current) decorations.allow(false)
+    else { if (!decorations.on()) decorations.allow(true); festive() }
+  }
   /** Decorations that are up stay up, but their note makes way for the plane's. */
   const fly = () => { now.current = now.current && { ...now.current, fresh: false }; setUp(now.current); setFlight((n) => n + 1) }
   /** When the note closes, the keyboard goes back to the search box, or, if that is in a menu that has closed, to the footer's icon or the button that opens the menu. */
@@ -60,10 +85,21 @@ export default function Festive() {
 
   useEffect(() => {
     if (inAppleApp()) return
-    let saved: string | null = null
-    try { saved = sessionStorage.getItem(SAVED) } catch { /* no storage */ }
-    const kept = holiday(saved)
-    if (kept) { now.current = { key: kept.key, fresh: false }; setUp(now.current) }
+    const asked = recall(ASKED), kept = holiday(asked)
+    down.current = asked === 'none'
+    if (kept) show({ key: kept.key, asked: true, fresh: false })
+    // The calendar waits until the page has finished its own work, so a holiday never slows one down.
+    let gone = false
+    const start = () => { if (!gone) look() }
+    if (window.requestIdleCallback) window.requestIdleCallback(start, { timeout: 2000 }); else setTimeout(start, 200)
+    const stopTurn = onTurn(look)
+    const stopChange = onDisplayChange((what) => {
+      if (what !== 'decorations') return
+      if (!decorations.on()) show(null) // turned off, everything comes down
+      if (!now.current) remember(ASKED, null)
+      down.current = false // and turned on, the calendar starts again
+      look()
+    })
 
     /** Runs the command in a search box, if that is what is in it. */
     const run = (at: EventTarget | null) => {
@@ -72,7 +108,7 @@ export default function Festive() {
       if (!command) return false
       field.current = at
       empty(at)
-      if (command === 'tomcat') fly(); else if (command === 'festive') festive(); else put(now.current?.key === command ? null : command)
+      if (command === 'tomcat') fly(); else if (command === 'festive') festive(); else put(now.current?.asked && now.current.key === command ? null : command)
       if (matchMedia('(pointer: coarse)').matches) at.blur() // puts a phone's keyboard away, so the lights can be seen
       return true
     }
@@ -85,7 +121,7 @@ export default function Festive() {
     const on = onNow(today()).find((h) => !h.solemn), footer = document.querySelector('.rbl-foot')
     const reached = new IntersectionObserver((seen) => { if (seen.some((s) => s.isIntersecting)) { reached.disconnect(); setSeason(on!.key) } }, { rootMargin: '300px' })
     if (on && footer) reached.observe(footer)
-    return () => { window.removeEventListener('keydown', onKey, true); window.removeEventListener('submit', onSubmit, true); reached.disconnect() }
+    return () => { gone = true; stopTurn(); stopChange(); window.removeEventListener('keydown', onKey, true); window.removeEventListener('submit', onSubmit, true); reached.disconnect() }
   }, [])
 
   if (!up && !season && !flight) return null
@@ -95,11 +131,12 @@ export default function Festive() {
         {(up || season) && (
           <Decorations
             up={up?.key ?? null}
+            asked={up?.asked ?? false}
             fresh={up?.fresh ?? false}
             season={season}
             next={up && next(up.key)}
             onPick={put}
-            onToggle={festive}
+            onToggle={toggle}
             onDown={() => put(null)}
             onClose={back}
           />

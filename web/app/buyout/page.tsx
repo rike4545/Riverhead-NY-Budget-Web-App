@@ -399,10 +399,10 @@ export default function BuyoutPage() {
           <div style={{ display: 'grid', gap: 4, marginBottom: 16 }}>
             {analysis.policeChain.ladder.map((r) => (
               <div key={r.rank} style={{
-                display: 'flex', alignItems: 'center', gap: 10, padding: '7px 12px', borderRadius: 8,
+                display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '4px 10px', padding: '7px 12px', borderRadius: 8,
                 background: r.isOfficer ? 'var(--rbl-success-bg)' : 'var(--rbl-surface-2)', border: `1px solid ${r.isOfficer ? 'var(--rbl-success-border)' : 'var(--rbl-border-subtle)'}`,
               }}>
-                <span style={{ fontWeight: 800, color: 'var(--rbl-title)', flex: 1, fontSize: 13.5 }}>{r.rank}</span>
+                <span style={{ fontWeight: 800, color: 'var(--rbl-title)', flex: '1 1 5rem', fontSize: 13.5 }}>{r.rank}</span>
                 <span style={{ color: 'var(--rbl-text-muted)', fontSize: 12.5 }}>{r.count} {r.count === 1 ? 'position' : 'positions'}</span>
                 <span style={{ fontWeight: 800, color: r.isOfficer ? 'var(--rbl-success)' : 'var(--rbl-text-strong)', fontSize: 13.5, minWidth: 92, textAlign: 'right' }}>{usd(r.top)}</span>
                 {r.isOfficer && <span style={{ background: 'var(--rbl-fill-success)', color: 'var(--rbl-on-fill)', fontSize: 12, fontWeight: 900, padding: '2px 8px', borderRadius: 999, whiteSpace: 'nowrap' }}>rookie hired here · {usd(analysis.policeChain!.officerEntryStep)}</span>}
@@ -594,7 +594,7 @@ export default function BuyoutPage() {
           <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 13.5 }}>
             <thead>
               <tr style={{ textAlign: 'left', color: 'var(--rbl-text-muted)', borderBottom: '2px solid var(--rbl-border-subtle)' }}>
-                <th style={th}></th>
+                <th style={th}><span className="rbl-sr-only">Term</span></th>
                 <th style={th}>2019 program</th>
                 <th style={th}>2026 program</th>
               </tr>

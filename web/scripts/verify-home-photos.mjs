@@ -49,7 +49,7 @@ else {
     if (!text.includes(`<li>${p.place}. <a href="${p.source}">${p.by}</a>`)) fail(`the built home page does not say what ${p.file} shows and who took it`)
   }
   for (const img of html.match(/<img [^>]*\/photos\/[^>]*>/g) ?? []) if (!img.includes('loading="lazy"') || !img.includes('alt=""')) fail(`a photo would be fetched before it is needed, or read out as if it were more than a background: ${img.slice(0, 120)}`)
-  if (!html.slice(0, html.indexOf('</head>')).includes("localStorage.getItem('rbl-photos')") || !html.includes(`%${PHOTOS.length})`)) fail('the built page cannot hold the photos back, or pick the day’s, before it is drawn')
+  if (!html.slice(0, html.indexOf('</head>')).includes("['photos','weather'].forEach(function(k){var h=g('rbl-'+k)") || !html.includes(`%${PHOTOS.length})`)) fail('the built page cannot hold the photos back, or pick the day’s, before it is drawn')
   if (/<html[^>]*data-photos/.test(html)) fail('the built page starts with the photos off')
   for (const other of ['tax-bill', 'meetings', 'search']) if (readFileSync(join(root, 'out', other, 'index.html'), 'utf8').includes('/photos/')) fail(`/${other}/ holds the home page’s photos`)
 }

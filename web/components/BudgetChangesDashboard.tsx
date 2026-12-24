@@ -239,7 +239,8 @@ const buttonStyle = (on: boolean) => ({
   border: `1px solid ${on ? 'var(--rbl-accent)' : 'var(--rbl-border-strong)'}`, background: on ? 'var(--rbl-info-bg)' : 'var(--rbl-surface)',
   color: 'var(--rbl-title)', borderRadius: 8, padding: '6px 12px', fontSize: 14, fontWeight: 600, cursor: 'pointer', fontFamily: 'inherit',
 })
-const linkButton = { background: 'none', border: 'none', padding: 0, color: 'var(--rbl-link)', fontWeight: 600, cursor: 'pointer', fontSize: 'inherit', fontFamily: 'inherit', textDecoration: 'underline' } as const
+// A button inside a sentence. The padding makes it 24px tall to touch, and the margin takes the same back, so the lines sit as they did.
+const linkButton = { background: 'none', border: 'none', padding: '3px 0', margin: '-3px 0', color: 'var(--rbl-link)', fontWeight: 600, cursor: 'pointer', fontSize: 'inherit', fontFamily: 'inherit', textDecoration: 'underline' } as const
 
 function Eased({ value, reduce, format, style }: { value: number; reduce: boolean; format: (n: number) => string; style: React.CSSProperties }) {
   const shown = useEased(value, reduce)

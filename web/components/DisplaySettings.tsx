@@ -1,17 +1,37 @@
 'use client'
 
 import { useEffect, useState, type ReactNode } from 'react'
-import { Check, Image as ImageIcon, ImageOff, Monitor, Moon, Sun } from 'lucide-react'
-import { chooseColors, colorsNow, onPhotosChange, photosOn, showPhotos, type Colors } from '../lib/display'
+import { Check, Image as ImageIcon, ImageOff, Moon, Sun, SunMoon } from 'lucide-react'
+import { chooseColors, chooseTheme, colorsNow, decorations, inAppleApp, onDisplayChange, onTurn, photosOn, showPhotos, showTheme, themeNow, turnTheme, weather, type Colors, type Theme } from '../lib/display'
+import { isoOf, nextUp, onItsOwn } from '../lib/holidays'
+import { nextSun, sunTimes } from '../lib/sun'
+import { lastSky } from '../lib/weather'
 
 type Zoom = '100' | '115' | '130'
-type ThemePreference = 'system' | 'light' | 'dark'
+const zoomNow = (): Zoom => { const zoom = document.documentElement.getAttribute('data-zoom'); return zoom === '115' || zoom === '130' ? zoom : '100' }
+const DARK = '(prefers-color-scheme: dark)'
 
-function applyTheme(preference: ThemePreference) {
-  const root = document.documentElement
-  const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches
-  root.setAttribute('data-theme-preference', preference)
-  root.setAttribute('data-theme', preference === 'system' ? (prefersDark ? 'dark' : 'light') : preference)
+/** A time of day in Riverhead. */
+const clock = (t: number) => new Date(t).toLocaleTimeString('en-US', { timeZone: 'America/New_York', hour: 'numeric', minute: '2-digit' })
+
+/** What Automatic goes by just now, and what changes it next. */
+function themeNote() {
+  if (inAppleApp()) return 'Automatic matches the app.'
+  if (window.matchMedia(DARK).matches) return 'Your device is set to dark, so Automatic is too.'
+  const now = Date.now(), [rise, set] = sunTimes(now), day = now >= rise && now < set
+  return day ? `Automatic turns dark at sunset in Riverhead, ${clock(set)}.` : `Automatic turns light at sunrise in Riverhead, ${clock(nextSun(now))}.`
+}
+/** What the weather is, and who says so. */
+function weatherNote() {
+  const sky = lastSky()?.sky
+  return sky ? `${sky.words}${sky.degrees === null ? '' : `, ${sky.degrees}°F`} at ${clock(sky.at)}, from the National Weather Service at ${sky.station}.` : 'The National Weather Service has no recent report.'
+}
+/** Which holiday it is, or which is next. */
+function decorationsNote() {
+  const up = onItsOwn(Date.now())
+  if (up) return `Today: ${up.name}.`
+  const [next, day] = nextUp(Date.now())
+  return `Next: ${next.name}, ${new Date(`${isoOf(day)}T00:00:00Z`).toLocaleDateString('en-US', { timeZone: 'UTC', month: 'long', day: 'numeric' })}.`
 }
 
 /** The three main colors of a scheme. */
@@ -22,8 +42,8 @@ const Swatch = ({ colors }: { colors: string[] }) => (
 )
 
 type Option<T> = { value: T; label: string; sign?: ReactNode }
-const THEMES: Option<ThemePreference>[] = [
-  { value: 'system', label: 'System', sign: <Monitor aria-hidden="true" size={16} /> },
+const THEMES: Option<Theme>[] = [
+  { value: 'auto', label: 'Automatic', sign: <SunMoon aria-hidden="true" size={16} /> },
   { value: 'light', label: 'Light', sign: <Sun aria-hidden="true" size={16} /> },
   { value: 'dark', label: 'Dark', sign: <Moon aria-hidden="true" size={16} /> },
 ]
@@ -33,10 +53,12 @@ const COLORS: Option<Colors>[] = [
   { value: 'riverhead', label: 'Riverhead', sign: <Swatch colors={['#003b84', '#008b70', '#ffd300']} /> },
 ]
 const ZOOMS: Option<Zoom>[] = [{ value: '100', label: 'Default' }, { value: '115', label: 'Larger' }, { value: '130', label: 'Largest' }]
-const PHOTOS: Option<'on' | 'off'>[] = [
+type Switch = 'on' | 'off'
+const PHOTOS: Option<Switch>[] = [
   { value: 'on', label: 'On', sign: <ImageIcon aria-hidden="true" size={16} /> },
   { value: 'off', label: 'Off', sign: <ImageOff aria-hidden="true" size={16} /> },
 ]
+const ON_OFF: Option<Switch>[] = [{ value: 'on', label: 'On' }, { value: 'off', label: 'Off' }]
 
 /** One setting. `across` puts its choices side by side, for short labels. */
 function Choices<T extends string>({ title, note, options, value, onPick, across }: { title: string; note?: string; options: Option<T>[]; value: T; onPick: (value: T) => void; across?: boolean }) {
@@ -57,55 +79,40 @@ function Choices<T extends string>({ title, note, options, value, onPick, across
 }
 
 export default function DisplaySettings() {
-  const [zoom, setZoom] = useState<Zoom>('100')
-  const [theme, setTheme] = useState<ThemePreference>('system')
-  const [colors, setColors] = useState<Colors>('standard')
-  const [photos, setPhotos] = useState(true)
+  // 0 in the built page, which knows nothing of the reader's device, choices or time of day. Adding one reads them again.
+  const [reads, setReads] = useState(0), loaded = reads > 0
+  const read = () => setReads((n) => n + 1)
 
   useEffect(() => {
-    const root = document.documentElement
-    let stored: string | null = null
-    try { stored = localStorage.getItem('rbl-theme') } catch { /* system remains the fallback */ }
-    const preference: ThemePreference = stored === 'light' || stored === 'dark' ? stored : 'system'
-    setTheme(preference)
-    applyTheme(preference)
-
-    const media = window.matchMedia('(prefers-color-scheme: dark)')
-    const onSystemThemeChange = () => {
-      if ((root.getAttribute('data-theme-preference') || 'system') === 'system') {
-        root.setAttribute('data-theme', media.matches ? 'dark' : 'light')
-      }
-    }
-    media.addEventListener('change', onSystemThemeChange)
-
-    const z = root.getAttribute('data-zoom')
-    setZoom(z === '115' || z === '130' ? z : '100')
-    setColors(colorsNow())
-    setPhotos(photosOn())
-    const stop = onPhotosChange(() => setPhotos(photosOn()))
-    return () => { media.removeEventListener('change', onSystemThemeChange); stop() }
+    showTheme(); read()
+    const device = window.matchMedia(DARK), onDevice = () => { showTheme(); read() }
+    device.addEventListener('change', onDevice)
+    const stopTurn = onTurn(() => { turnTheme(); read() }), stopChange = onDisplayChange(read)
+    return () => { device.removeEventListener('change', onDevice); stopTurn(); stopChange() }
   }, [])
 
-  function chooseTheme(next: ThemePreference) {
-    setTheme(next)
-    try { localStorage.setItem('rbl-theme', next) } catch { /* preference remains active for this page */ }
-    applyTheme(next)
-  }
-
   function chooseZoom(next: Zoom) {
-    setZoom(next)
     document.documentElement.setAttribute('data-zoom', next)
-    try { localStorage.setItem('rbl-zoom', next) } catch { /* ignore */ }
+    try { localStorage.setItem('rbl-zoom', next) } catch { /* it lasts for this page */ }
   }
+  /** Makes a choice and shows it. */
+  const pick = <T,>(choose: (value: T) => void) => (value: T) => { choose(value); read() }
 
   return (
     <details style={{ position: 'relative' }}>
       <summary aria-label="Display settings" title="Display settings" className="rbl-on-dark display-settings-trigger" style={{ listStyle: 'none', cursor: 'pointer', color: 'white', border: '1px solid rgba(255,255,255,.20)', borderRadius: 8, padding: '9px 11px', fontWeight: 600, fontSize: 15, lineHeight: 1, background: 'rgba(255,255,255,.08)', userSelect: 'none' }}>Aa</summary>
       <div className="display-panel">
-        <Choices title="Appearance" options={THEMES} value={theme} onPick={chooseTheme} />
-        <Choices title="Colors" note="Riverhead’s are the Town seal’s navy, green and gold." options={COLORS} value={colors} onPick={(next) => { setColors(next); chooseColors(next) }} />
-        <Choices across title="Text size" options={ZOOMS} value={zoom} onPick={chooseZoom} />
-        <Choices across title="Home page photos" options={PHOTOS} value={photos ? 'on' : 'off'} onPick={(next) => showPhotos(next === 'on')} />
+        <Choices title="Appearance" note={loaded ? themeNote() : undefined} options={THEMES} value={loaded ? themeNow() : 'auto'} onPick={pick(chooseTheme)} />
+        <Choices title="Colors" note="Riverhead’s are the Town seal’s navy, green and gold." options={COLORS} value={loaded ? colorsNow() : 'standard'} onPick={pick(chooseColors)} />
+        <Choices across title="Text size" options={ZOOMS} value={loaded ? zoomNow() : '100'} onPick={pick(chooseZoom)} />
+        <Choices across title="Home page photos" options={PHOTOS} value={!loaded || photosOn() ? 'on' : 'off'} onPick={(next) => showPhotos(next === 'on')} />
+        {/* The iPhone app has neither (components/Festive.tsx, components/Weather.tsx). */}
+        {!(loaded && inAppleApp()) && (
+          <>
+            <Choices across title="Riverhead’s weather" note={loaded && weather.on() ? weatherNote() : undefined} options={ON_OFF} value={!loaded || weather.on() ? 'on' : 'off'} onPick={(next) => weather.allow(next === 'on')} />
+            <Choices across title="Holiday decorations" note={loaded && decorations.on() ? decorationsNote() : undefined} options={ON_OFF} value={!loaded || decorations.on() ? 'on' : 'off'} onPick={(next) => decorations.allow(next === 'on')} />
+          </>
+        )}
       </div>
     </details>
   )

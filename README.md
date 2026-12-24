@@ -34,7 +34,7 @@ number and see where it came from.
 | See how your district voted, and who funds campaigns | [Election map](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/election-map/) · [Campaign finance](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/campaign-finance/) |
 | Read the original documents, or ask for one that isn't published | [Original documents](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/sources/) · [Records the Town has not published](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/records/) |
 
-The site menu sorts 104 pages into nine topics: **Taxes**, **2027 budget**,
+The site menu sorts 108 pages into nine topics: **Taxes**, **2027 budget**,
 **Finances**, **Spending**, **Pay and staff**, **Town Board**, **Land and
 projects**, **Elections** and **Help**. Each topic has its own colour, in the
 menu, behind its pages' titles and in both apps. The menu's search finds a page
@@ -50,7 +50,7 @@ page](#every-page) below says what each one covers.
 - **Every figure traces to an official record.** Pages quote the Town's
   budgets, audits, minutes and agenda packets, and link to them. Where a record
   is missing, the figure is left blank and the page says why.
-- **The build checks itself.** More than 90 scripts in `web/scripts/verify-*.mjs`
+- **The build checks itself.** More than 100 scripts in `web/scripts/verify-*.mjs`
   compare the built pages with their records: dollar figures, votes, quotes,
   links and data freshness. A misread number they catch fails the build instead
   of reaching a page.
@@ -214,6 +214,7 @@ file, `web/lib/site-menu.ts`.
 - [A 90-day communications plan](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/communications-plan/): this site's own proposal for making Town news regular and easy to find, beside what the Town does now: its newsletter, news page, email alerts and the budget lines for public information since 2019.
 - [Open Meetings Law](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/open-meetings/): what the law requires of the Town Board and the Town's other boards, how the Board's own rules compare, what the records show, and what residents can do.
 - [Officials on social media](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/official-social-media/): when an official's account counts as the government speaking, after the Supreme Court's 2024 ruling, and what a blocked resident can do.
+- [Is the Town's website accessible?](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/town-website/): a federal rule gives Riverhead until April 26, 2028 to make its website work for people with disabilities. What a test of 33 of its pages, 15 documents and 57 meeting recordings found in December 2026, how to fix each fault, and who can. The [test results](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/data/town-website-test.json) are there to download.
 
 ### Land and projects
 
@@ -237,6 +238,7 @@ file, `web/lib/site-menu.ts`.
 - [Comprehensive Plan tracker](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/comprehensive-plan/): the main recommendations of the 2024 plan, each checked against Town Board resolutions: what became law, what is under way and what shows no action.
 - [2003 and 2024 plans compared](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/comprehensive-plans/): the two long-range plans side by side, subject by subject, in their own words.
 - [Community Housing Plan](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/housing-plan/): the State law that lets the five Peconic Bay towns set up a community housing fund, why Riverhead has none, and what one might raise.
+- [Vacant homes in Riverhead](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/housing-vacancy/): the State Comptroller's December 2026 report on vacant housing stops at the county line. The same figures for Riverhead, its hamlets and the other Suffolk towns, worked out from the same Census tables, and what the Town can do about empty homes.
 
 **Open space**
 
@@ -270,6 +272,7 @@ file, `web/lib/site-menu.ts`.
 - [Start here](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/guide/): a plain-English guide to every tool, and a 30-second budget primer.
 - [Guided tour](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/explore/): thirteen stops, from "what is the budget?" to the raw data.
 - [Questions residents ask](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/answers/): 24 questions, each with a real figure and a link to the page that shows the work.
+- [Accessibility of this site](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/accessibility/): what the site does to work for people with disabilities, what a reader can change, what still falls short, and how to report something that doesn't work.
 
 **Explained**
 
@@ -290,6 +293,7 @@ file, `web/lib/site-menu.ts`.
 - [Fiscal impact statement helper](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/fiscal-impact-helper/): for Town staff preparing a Board resolution: pick the department and the accounts, check that the entries balance, and print the Town's form filled in.
 - [Resolution builder](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/resolution-builder/): for Town staff drafting a resolution in the Town's own layout. It checks for blanks and for a budget table that doesn't balance, prints, copies and downloads a Word file, and keeps the draft in that browser only.
 - [Know your rights (ICE)](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/know-your-rights/): your rights if immigration agents come to your home, your job or your car, New York's 2026 protections, and Long Island phone numbers.
+- [Weather and warnings](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/weather/): the National Weather Service's warnings for Riverhead, what each could do and what to do about it, then the weather now, the next twelve hours, the week ahead and the water, asked for when the page opens. Also what snow costs the Town. The line under the weather at the top of every page leads here.
 
 To find the checks that cover a page, look for its address in the scripts, for
 example `grep -l "downtown-parking" web/scripts/verify-*.mjs`. Many pages built
@@ -326,14 +330,20 @@ when the tab closes. The answer is built only from the
 most relevant search records, and it cites them by number, so every answer
 can be traced to a real record.
 
-### A surprise in the search box
+### Holiday decorations
 
-Type `/festive` in the site's search, on any page, and press Return. The command
-disappears, and decorations for the holiday that is on go up around the search box
-and along the top of every page. They stay up while you look around, until you type
-`/festive` again or close the tab. When holidays overlap, `/festive` shows one,
-then the next. When none is on, it shows the next one coming. During a holiday, an
-icon beside the leaf at the foot of each page does the same, without typing.
+On a holiday the site decorates itself: a string of lights, candles or flowers along the
+top of every page. Each holiday has its own days, about 74 in a year. Christmas and New
+Year's begin the day before, Jewish holidays run from sundown to sundown in Riverhead, and
+the season's greetings fill the days between them from December 1 to January 7. Nothing
+goes up on Yom Kippur or Memorial Day. To turn this off, use the icon beside the leaf at
+the foot of the page, or [Display settings](#display-settings).
+
+There is a surprise in the search box too. Type `/festive` on any page and press Return.
+The command disappears, the decorations go around the search box as well, and a note says
+what they are. They stay up while you look around, until you type `/festive` again or close
+the tab. When holidays overlap, `/festive` shows one, then the next. When none is on, it
+shows the next one coming.
 
 Each one also has its own command, at any time of year. Capitals, spaces, dashes and
 accents don't matter.
@@ -406,7 +416,10 @@ holiday, give it a line in `web/lib/holidays.ts`, a note, a drawing in
 
 The **Aa** button at the top of every page changes how the site looks on your device:
 
-- **Appearance**: light, dark or whatever your device uses.
+- **Appearance**: automatic, light or dark. Automatic is dark from sunset to sunrise in
+  Riverhead, and whenever your device is set to dark. It changes while a page is open.
+  `web/lib/sun.ts` works out the times, and `web/scripts/verify-sun.mjs` checks them against
+  the U.S. Naval Observatory's [table](https://aa.usno.navy.mil/data/RS_OneYear).
 - **Colors**: the site's own, or Riverhead's. Riverhead's are the navy, green and gold of
   the Town seal, as the Town's website shows it. The Town Board adopted a flag of green,
   blue and white with that seal on it in 1984 (Resolution 653, as
@@ -419,6 +432,18 @@ The **Aa** button at the top of every page changes how the site looks on your de
   from July and October 2024, and are in the public domain. Each has a caption. Turned
   off, none is downloaded. They start off for anyone whose browser asks to save data or
   for more contrast.
+- **Riverhead's weather**: on or off. The top of each page shows rain, snow, fog, clouds,
+  sun or a clear night, whichever the National Weather Service last saw at Gabreski
+  Airport, about five miles from downtown Riverhead. If that report is old, it uses the one
+  from Brookhaven Airport. Your browser asks [api.weather.gov](https://api.weather.gov/)
+  itself, at most every 15 minutes, and nothing is drawn when there is no recent report. The
+  drawing is pale and stays to the right of a page's title. It moves on the first page of a
+  visit, for less than three seconds, and is still after that. The line under it gives the
+  weather, or the most serious warning, and leads to
+  [Weather and warnings](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/weather/).
+  The setting gives the report, the time and the station, and turns both off.
+- **Holiday decorations**: on or off, with today's holiday or the next one. These and the
+  weather start off for the same readers as the photos.
 
 To add a photo of your own, follow the note at the top of `web/lib/riverhead-photos.ts`.
 
@@ -513,18 +538,20 @@ Analytics, projections, AI-generated explanations, and scenario modeling are inf
 - A Python 3.12 pipeline (PyMuPDF, pypdf, pandas, Beautiful Soup) that parses
   Town PDFs and reconciles them against the official Summary pages.
 - Live queries in the browser to New York State's open campaign-finance data
-  (data.ny.gov).
+  (data.ny.gov) and to the National Weather Service (api.weather.gov).
 - A Content-Security-Policy on every page that lets only the site's own scripts
   and Google Analytics run, added after the build (`web/scripts/add-csp.mjs`,
   checked by `verify-csp.mjs`).
 - Checks on the built site (`web/scripts/verify-*.mjs`) that hold its pages,
   figures, quotations, shared data files and source dates to their records.
-- Browser checks with Playwright and axe-core on every pull request: accessibility
-  rules on the main pages, the contrast of every page's text and buttons in light
-  and dark mode, and layout on phones and desktops, with screenshots kept for
-  review. They also open every page as a reader on a later day, in another time
-  zone and language, would. `web/scripts/audit-targets.mjs` measures tap targets
-  when run by hand.
+- Browser checks with Playwright and axe-core on every pull request, with
+  screenshots kept for review. `web/scripts/a11y-checks.mjs` holds every page to
+  WCAG 2.2 AA as far as a browser can tell, in light and dark mode, at laptop and
+  phone width: axe's rules, the contrast of all text and buttons, field outlines,
+  a visible keyboard focus, and nothing past the edge at 320px. The others open
+  every page as a reader on a later day, in another time zone and language, would,
+  and work the menu, the campaign page, the weather, the weather page and the holidays.
+  `web/scripts/audit-targets.mjs` measures tap targets when run by hand.
 - Three ready-made research packets (ZIP), each with its list of sources and a
   checksum for every file.
 

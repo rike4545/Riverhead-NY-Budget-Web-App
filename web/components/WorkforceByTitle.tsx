@@ -95,7 +95,7 @@ export default function WorkforceByTitle() {
           </select>
         </div>
 
-        <div style={{ color: 'var(--rbl-text-body)', fontWeight: 700, marginBottom: 8, fontSize: 14 }}>
+        <div role="status" style={{ color: 'var(--rbl-text-body)', fontWeight: 700, marginBottom: 8, fontSize: 14 }}>
           Showing {rows.length.toLocaleString('en-US')} of {data.titles.length.toLocaleString('en-US')} titles
         </div>
 

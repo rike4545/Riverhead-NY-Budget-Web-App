@@ -44,7 +44,7 @@ export default function ChartFrame({
       {(table || source) && (
         <div className="rbl-fig-foot">
           {table && (
-            <details className={`rbl-fig-table${table.head.length > 3 ? ' is-wide' : ''}`}>
+            <details className={`rbl-fig-table${table.head.length > 5 ? ' is-widest' : table.head.length > 3 ? ' is-wide' : ''}`}>
               <summary>Show the numbers</summary>
               <table>
                 <caption className="rbl-sr-only">{title}</caption>

@@ -14,9 +14,13 @@ Keep it under ~40 lines. Update it at the end of every working session. This rep
 - Elected officials' terms live in `web/public/data/office-terms.json`; attendance, history, pensions, campaign finance and election pages read them. Older minutes for attendance (2015 to 2024) are kept, cut down, in `etl/data/past-minutes`.
 - The menu lives in `web/lib/site-menu.ts`. A page's topic, colour and last list all come from it. The README's page list follows it: when a page is added, renamed or moved, change both.
 - All three repos are under CC BY 4.0 since November 11, 2026.
-- `/festive` in a search box puts up holiday decorations and `/tomcat` flies an F-14 (`components/Festive.tsx`, rules in `DESIGN.md`). Both are ignored inside the iPhone app's web view, because Apple's rules bar hidden features, and neither app has a native copy.
+- Dark mode is automatic: from sunset to sunrise in Riverhead (`lib/sun.ts`) and on a dark device. Holiday decorations go up by themselves on each holiday's own days (`onItsOwn` in `lib/holidays.ts`, rules in `DESIGN.md`); `/festive` in a search box shows the full set and `/tomcat` flies an F-14. The top of each page draws Riverhead's weather from api.weather.gov (`lib/weather.ts`, stations KFOK then KHWV), kept slight on purpose, with a line under it that leads to `/weather/`. Browser checks run at midday with decorations and weather off (`scripts/steady.mjs`), so they pass at any hour and never ask the Weather Service.
+- `/weather/` shows the National Weather Service's own words, live (`lib/nws.ts`): zone NYZ079 for land, ANZ331 and ANZ340 for the water, and a county warning only when its shape is over the Town. It never says there are no warnings unless the Service has just said so. The checks play back its answers from the storm of December 24, 2026 (`scripts/weather-service.mjs`).
+- Inside the iPhone app's web view the theme follows the app and there are no decorations, commands or weather. Neither app has a native copy.
 - Riverhead's colors (Display settings) are the Town seal's, read from the Town's website. No resolution found so far names exact shades. The home page's photos are the USDA's 2024 aerial ones, in the public domain (`lib/riverhead-photos.ts`). Both are website only; neither app has them.
 - `/campaign-finance/` shows one person at a time (`components/CampaignExplorer.tsx`). Donors and years are read live from the State for that person only. People who gave are added up and not named, except the candidate, relatives a filing marks and anyone whose name matches a Town project (`lib/campaign-donors.ts`). The Town's $1,000 rule there was read in the IDA's copy of the ethics code, because ecode360 refuses automated reading: check it by hand if the code changes.
+- `/town-website/` reports a test made on the night of December 23 to 24, 2026 (`web/public/data/town-website-test.json`; the quotations are in `etl/data/town-website`). It says what was found, never that a law was broken: the federal rule starts for Riverhead on April 26, 2028. The Town's robots file asks for 10 seconds between pages and keeps visitors out of its calendar, news, bids and FAQs; DocAccess and YouTube allow no automated reading.
+- `/housing-vacancy/` is built by `etl/build_housing_vacancy.py` from the Census tables the State Comptroller used. Suffolk's row must match the report's.
 - Never link grummanpark.org: the domain now belongs to a gambling site.
 - Pressed color-swatch text uses `--rbl-on-fill` (white in light mode, navy in dark) so it meets contrast in both themes.
 
@@ -27,7 +31,7 @@ cd web && npm install && npx tsc --noEmit && npm run verify:quiet
 ```
 Expected: every ETL test passes and verify reports no failures (a subset of `quality-gate.yml`, which also rebuilds ETL data, verifies authority sources and runs browser accessibility checks). Meeting-record steps are in `CLAUDE.md`.
 Tap targets: `node scripts/audit-targets.mjs --width 390`, then `--width 1280` (from `web/`).
-CI's browser check (`scripts/verify-browser.mjs`) measures the contrast of every page's controls and text in light and dark mode and in both color schemes, the words over each home page photo, and sideways scroll at 1280px. It opens every page 400 days on, in Tokyo, in German (`wake-checks.mjs`), and works `/campaign-finance/` with made-up filings (`campaign-checks.mjs`). Its axe rules run in light mode, on 11 pages.
+CI's browser check (`scripts/verify-browser.mjs`) holds every page to WCAG 2.2 AA in light and dark mode, at laptop and phone width (`a11y-checks.mjs`; run it alone with a page pattern), and measures the words over each home page photo and the weather. It opens every page 400 days on, in Tokyo, in German (`wake-checks.mjs`), and works `/campaign-finance/` with made-up filings (`campaign-checks.mjs`).
 
 ## Open questions / deferred
 - The County had not certified the November 3, 2026 count by December 22. When it does: `lib/election-results-2026.ts`, `office-terms.json`, `board-elections.json` and both apps.
@@ -38,14 +42,15 @@ CI's browser check (`scripts/verify-browser.mjs`) measures the contrast of every
 - `/woodspring-hotel/`: no vote or hearing as of December 23, 2026. Update after the Planning Board's recommendation or any Town Board action (`agent-topics.json` lists it).
 - `/campaign-finance/`: Denise Merrifield's new committee (filer 602664) had nothing itemized on December 23, 2026. When `build_campaign_filers.py` finds a new committee it opens an issue: decide whether to add it to someone's committees (`campaign-finance.json`). No section yet on what the two police unions' committees give. January's periodic reports come under 2027: once they are in, raise the last year (2026) in `campaign-finance.json` (`campaignFilingEndYear`) and in both apps (`CouncilScorecardView.swift`, `ScorecardRepository.kt`).
 - `/cannabis/` is left out of the menu on purpose (`HIDDEN_PAGE` in `lib/site-menu.ts`). It stays off the apps' menus: Apple's rules bar hidden features. Update it after the appeal or the 2,500-foot case.
+- `/housing-vacancy/`: when the Census Bureau releases the 2021–2025 five-year survey, add 2025 to `YEARS`, run the script with `--fetch` and reread the page.
+- `/town-website/`: test again after the Town changes its site, and before April 2028. No one who uses a screen reader has tested our own site yet, and GitHub is the only way to report a problem with it.
 - `/social-security/` quotes the 2026 Trustees Report. The next report is due in 2027.
 - Watch for a Board vote or hearing on paid parking (`agent-topics.json` lists it).
-- Add a dark-mode pass of the axe rules to `scripts/verify-browser.mjs` (contrast is already measured in both modes).
 - Figures the UNSLOP detector flagged as `invented-stat` (11 hits in `web/app` and `web/components`) need source checks.
 - No page has an `og:image` (needs an image asset). 62 pages have titles over 70 characters.
 - Render-blocking CSS (70 to 140 ms), legacy JavaScript (about 12 KiB) and Google Analytics main-thread cost: product and analytics decisions.
 
 ## Pick up here
-Review and merge PR #263 (the campaign finance page, one person at a time; the election countdown; pages that were drawn twice) and iOS PR #100 (the same countdown, a day short every afternoon). Next: the County's certified count when it comes, and the first scheduled check for new campaign committees (December 28).
+Review and merge the open pull request: dark mode by the sun, decorations by themselves, Riverhead's weather and the weather page, every page held to WCAG 2.2 AA, and the pages on vacant homes, the Town's website and this site's accessibility. Then the two apps' pull requests. Next: the County's certified count when it comes, and the first scheduled check for new campaign committees (December 28).
 
 _Last updated: 2026-12-24_

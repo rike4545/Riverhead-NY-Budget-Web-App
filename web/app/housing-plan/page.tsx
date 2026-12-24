@@ -219,8 +219,8 @@ export default function HousingPlanPage() {
         <h3 style={{ marginTop: 0, color: 'var(--rbl-title)' }}>How Riverhead got here</h3>
         <div style={{ display: 'grid', gap: 0 }}>
           {riverheadTimeline.map((e, i) => (
-            <div key={e.date + e.what} style={{ display: 'grid', gridTemplateColumns: '110px 1fr', gap: 12, alignItems: 'start' }}>
-              <div style={{ color: 'var(--rbl-text-muted)', fontSize: 13, fontWeight: 800, paddingTop: 10, textAlign: 'right' }}>{e.date}</div>
+            <div key={e.date + e.what} className="rbl-dated is-rail">
+              <div style={{ color: 'var(--rbl-text-muted)', fontSize: 13, fontWeight: 800, paddingTop: 10 }}>{e.date}</div>
               <div style={{ borderLeft: `3px solid ${toneColor[e.tone]}`, paddingLeft: 14, paddingTop: 10, paddingBottom: i === riverheadTimeline.length - 1 ? 0 : 10 }}>
                 <div style={{ display: 'flex', alignItems: 'baseline', gap: 6, flexWrap: 'wrap' }}>
                   <strong style={{ color: 'var(--rbl-title)', fontSize: 14.5 }}>{e.what}</strong>

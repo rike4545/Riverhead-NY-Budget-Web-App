@@ -60,8 +60,8 @@ accents, a little gold, and tinted panels for status (info, warning, success,
 danger). Every colour is a `--rbl-*` token in `web/app/layout.tsx`. The focus
 ring, text selection, scrollbars and caret take their colours from those tokens
 too. Each token also has a dark value (`DARK_TOKENS` in the same file), used
-when a reader picks dark mode or their system is set to it, so check a new
-screen in both.
+when a reader picks dark mode, when their device is set to it, and from sunset
+to sunrise in Riverhead (`web/lib/sun.ts`), so check a new screen in both.
 
 The tokens a new screen needs most, with their values in `layout.tsx`:
 
@@ -253,7 +253,16 @@ on the home page.
 - WCAG 2.2 AA is the target (`.claude/references/accessibility-baseline.md`):
   text contrast at least 4.5:1, a visible focus ring, and tap targets at least
   24 by 24 pixels unless the link sits in a line of text.
-  `web/scripts/audit-targets.mjs` measures the targets.
+  `web/scripts/audit-targets.mjs` measures the targets, and
+  `web/scripts/a11y-checks.mjs` holds every page to the rest on each pull request.
+- What no tool catches, so check it by hand on a new control: a button that shows
+  which choice is picked says so too (`aria-pressed`); a count that changes as a
+  reader filters is a `role="status"`; a field's outline is at least 3:1
+  (`--rbl-field-edge` does this for every field in a page); a chart has its
+  figures in a table or beside it; and a pop-up can be read in dark mode, stays
+  open under the pointer and closes with Escape (`InfoTip`, `Term`).
+- `/accessibility/` tells readers what the site does and where it falls short.
+  Change it when either changes.
 - Interface words follow `.claude/references/ux-writing.md`. A link says where
   it goes; a button says what it does. When live data fails to load, say what
   happened, why if known, and what is still on the page, and offer to try
@@ -287,31 +296,63 @@ icon, the same everywhere (`components/TopicIcon.tsx`). No emoji and no Unicode 
 
 Anything the brief does not ask for: extra banners, badges, rows of statistics,
 promo cards, gradients, glass, confetti, decorative illustrations, or photos anywhere but
-the home page's banner.
+the home page's banner. The two exceptions below were asked for, and each has its rules.
 When a page feels empty, the fix is a clearer sentence, not more chrome.
 
-### The easter eggs
+### Holiday decorations and the easter eggs
 
-The exceptions are the decorations behind `/festive` (`components/Festive.tsx`) and the
-F-14 behind `/tomcat` (`components/Flyby.tsx`), because no one sees them without asking.
-They keep to these rules:
+Holiday decorations (`components/Festive.tsx`) and the F-14 behind `/tomcat`
+(`components/Flyby.tsx`) keep to these rules:
 
-- Nothing goes up by itself, no page mentions them, and no page loads them until a
-  reader types a command or, during a holiday, reaches the footer.
-- Decorations hang from the masthead and around a search box. They never cover words, never
-  take a click, and clear away while the masthead follows a reader up the page.
+- On a holiday's own days a string of shapes goes up along the masthead by itself
+  (`onItsOwn` in `web/lib/holidays.ts`): Christmas and New Year's from the day before, a
+  Jewish holiday from sundown to sundown, and the season's greetings on the days between
+  them in December. A holiday of one day comes before one that lasts a week, and two alike
+  take turns, so none is always second.
+- What goes up by itself is only that string. No note opens, nothing on the page moves to
+  make room, and the drawings are fetched once the page is idle. Display settings and the
+  icon in the footer turn it off, and it stays off. It starts off for a reader who saves
+  data or asks for more contrast, and is never in the iPhone app's web view.
+- The commands stay a surprise, and no page mentions them. `/festive` also decorates the
+  search box, and opens a note that says what it is, when it falls and how to take it down.
+- Decorations never cover words, never take a click, and clear away while the masthead
+  follows a reader up the page.
 - Everything stops within five seconds. Decorations then hold still, and the plane is gone.
   Under reduced motion nothing moves at all.
-- A note says what it is, when it falls and how to take it down.
 - They are drawn flat, in their own colours, with no emoji and no confetti, and no
   flag that could be a country's.
-- Solemn days are treated as solemn. Yom Kippur is one still candle and Memorial Day is
-  poppies that don't move, and the footer offers neither. Jewish fast days and days of
-  mourning are left out.
+- Solemn days are treated as solemn. Nothing goes up by itself on Yom Kippur or Memorial
+  Day, and the footer offers neither. Asked for, Yom Kippur is one still candle and Memorial
+  Day is poppies that don't move. Jewish fast days and days of mourning are left out.
 - A community's greeting says only what a linked source says about it here, in its own
   words where it has them, marked with the language.
 - Kwanzaa's symbols appear only by themselves. The people who set out the holiday ask that
   they not be mixed with others (officialkwanzaawebsite.org).
+
+### Riverhead's weather
+
+The top of each page shows the weather in Riverhead (`components/Weather.tsx`), from the
+National Weather Service's latest report, with a line under it that leads to `/weather/`
+(`components/WeatherLink.tsx`). It is there to be noticed once and then forgotten:
+
+- It is a real report or nothing. A blank or old one draws nothing, and no page says so
+  except Display settings, which gives the words, the time and the station.
+- It is slight. A few pale shapes, close to the ground's color, to the right of the title
+  and gone before most of the words. No weather changes the top of a page by more than
+  0.45% on average or over more than 6% of it, which `web/scripts/weather-checks.mjs`
+  measures. Fog is not drawn through rain.
+- Every word in front of it meets 4.5 to 1. On the home page it is over the map of the
+  Town, where there are no words.
+- It moves only on the first page of a visit, slows down and stops in less than three
+  seconds. On every other page it is still from the start, and it never moves under reduced
+  motion. Nothing flashes: lightning is a drawing.
+- The line under it is one short line from the start, so nothing moves when the news comes:
+  the weather, or the most serious warning on land and how many more. It has no color of its
+  own, only a small mark for a warning. When the warnings can't be asked for it doesn't
+  mention them.
+- It is flat, in the topic's own tokens, so it follows dark mode and Riverhead's colors.
+- It and the line are off for readers who save data or ask for more contrast, and never in
+  the iPhone app's web view.
 
 ## How a change is checked
 

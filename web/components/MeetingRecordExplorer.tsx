@@ -230,7 +230,7 @@ export default function MeetingRecordExplorer() {
           ] as const).map(([value, label]) => <FilterButton key={value} active={filter === value} onClick={() => setFilter(value)}>{label}</FilterButton>)}
         </div>
         <input value={q} onChange={(e) => { setQ(e.target.value); syncUrl(slug, e.target.value) }} placeholder="Find a resolution by number, topic, contract, person, project…" aria-label="Search this meeting" style={{ width: '100%', boxSizing: 'border-box', padding: '12px 14px', border: '1px solid var(--rbl-border-strong)', borderRadius: 10, fontSize: 15, color: 'var(--rbl-title)', background: 'var(--rbl-surface)' }} />
-        <div style={{ color: 'var(--rbl-text-muted)', fontSize: 12.5 }}>{filtered.length} of {meeting.stats.total} decisions shown</div>
+        <div role="status" style={{ color: 'var(--rbl-text-muted)', fontSize: 12.5 }}>{filtered.length} of {meeting.stats.total} decisions shown</div>
       </section>
 
       <section style={{ display: 'grid', gridTemplateColumns: 'minmax(0,1fr)', gap: 10 }}>
@@ -323,7 +323,7 @@ function DecisionCard({ resolution: r, fiscal, rosterOrder, shortName, officialS
   </article>
 }
 
-function FilterButton({ active, onClick, children }: { active: boolean; onClick: () => void; children: React.ReactNode }) { return <button onClick={onClick} style={{ border: '1px solid', borderColor: active ? 'var(--rbl-accent-border)' : 'var(--rbl-border-strong)', background: active ? 'var(--rbl-fill-accent)' : 'var(--rbl-surface)', color: active ? 'white' : 'var(--rbl-text-strong)', borderRadius: 999, padding: '7px 11px', fontWeight: 850, fontSize: 12.5, cursor: 'pointer' }}>{children}</button> }
+function FilterButton({ active, onClick, children }: { active: boolean; onClick: () => void; children: React.ReactNode }) { return <button aria-pressed={active} onClick={onClick} style={{ border: '1px solid', borderColor: active ? 'var(--rbl-accent-border)' : 'var(--rbl-border-strong)', background: active ? 'var(--rbl-fill-accent)' : 'var(--rbl-surface)', color: active ? 'white' : 'var(--rbl-text-strong)', borderRadius: 999, padding: '7px 11px', fontWeight: 850, fontSize: 12.5, cursor: 'pointer' }}>{children}</button> }
 function Stat({ label, value, sub, tone }: { label: string; value: number; sub: string; tone?: 'warn' | 'danger' }) { return <div style={{ background: 'var(--rbl-surface-2)', border: '1px solid var(--rbl-border-subtle)', borderRadius: 11, padding: 11 }}><div style={{ color: 'var(--rbl-text-muted)', fontSize: 13, fontWeight: 700 }}>{label}</div><div style={{ fontSize: 21, fontWeight: 900, color: tone === 'danger' ? 'var(--rbl-danger)' : tone === 'warn' ? 'var(--rbl-warn)' : 'var(--rbl-title)' }}>{value.toLocaleString('en-US')}</div><div style={{ color: 'var(--rbl-text-muted)', fontSize: 11.5 }}>{sub}</div></div> }
 const th = { padding: '8px 9px' } as const
 const td = { padding: '8px 9px' } as const

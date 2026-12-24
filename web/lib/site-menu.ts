@@ -79,7 +79,7 @@ export const GROUPS: Topic[] = [
       ['Elected officials and their terms', `${base}/town-history/`], ['Supervisor’s promises', `${base}/supervisor-promises/`], ['State of the Town addresses', `${base}/state-of-the-town/`], ['Following how the Town is governed', `${base}/governance-accountability/`],
     ] },
     { title: 'Keeping residents informed', links: [
-      ['A 90-day communications plan', `${base}/communications-plan/`], ['Open Meetings Law', `${base}/open-meetings/`], ['Officials on social media', `${base}/official-social-media/`],
+      ['A 90-day communications plan', `${base}/communications-plan/`], ['Open Meetings Law', `${base}/open-meetings/`], ['Officials on social media', `${base}/official-social-media/`], ['Is the Town’s website accessible?', `${base}/town-website/`],
     ] },
   ] },
   { label: 'Land and projects', key: 'land', hint: 'Downtown, Calverton, housing, farmland', sections: [
@@ -90,7 +90,7 @@ export const GROUPS: Topic[] = [
       ['EPCAL at Calverton', `${base}/epcal/`], ['New Justice Court at 200 Howell', `${base}/justice-court/`], ['The former armory and the YMCA', `${base}/armory/`], ['WoodSpring Suites rezoning', `${base}/woodspring-hotel/`],
     ] },
     { title: 'Plans and housing', links: [
-      ['Comprehensive Plan tracker', `${base}/comprehensive-plan/`], ['2003 and 2024 plans compared', `${base}/comprehensive-plans/`], ['Community Housing Plan', `${base}/housing-plan/`],
+      ['Comprehensive Plan tracker', `${base}/comprehensive-plan/`], ['2003 and 2024 plans compared', `${base}/comprehensive-plans/`], ['Community Housing Plan', `${base}/housing-plan/`], ['Vacant homes in Riverhead', `${base}/housing-vacancy/`],
     ] },
     { title: 'Open space', links: [
       ['Community Preservation Fund', `${base}/community-preservation-fund/`], ['Preserved land', `${base}/preserved-land/`], ['Transfer of development rights', `${base}/tdr/`],
@@ -109,7 +109,7 @@ export const GROUPS: Topic[] = [
   ] },
   { label: 'Help', key: 'help', hint: 'Start here, the glossary, sources and tools', sections: [
     { title: 'New here', links: [
-      ['Start here', `${base}/guide/`], ['Guided tour', `${base}/explore/`], ['Questions residents ask', `${base}/answers/`],
+      ['Start here', `${base}/guide/`], ['Guided tour', `${base}/explore/`], ['Questions residents ask', `${base}/answers/`], ['Accessibility of this site', `${base}/accessibility/`],
     ] },
     { title: 'Explained', links: [
       ['Glossary of terms', `${base}/glossary/`], ['How the Town’s books work', `${base}/accounting-basics/`], ['Budget best practices (GFOA)', `${base}/gfoa/`],
@@ -118,7 +118,7 @@ export const GROUPS: Topic[] = [
       ['Original documents', `${base}/sources/`], ['Downloads', `${base}/downloads/`], ['How to check a figure', `${base}/evidence/`], ['Data quality and freshness', `${base}/data-quality/`], ['Records the Town has not published', `${base}/records/`],
     ] },
     { title: 'Tools and rights', links: [
-      ['Fiscal impact statement helper', `${base}/fiscal-impact-helper/`], ['Resolution builder', `${base}/resolution-builder/`], ['Know your rights (ICE)', `${base}/know-your-rights/`],
+      ['Fiscal impact statement helper', `${base}/fiscal-impact-helper/`], ['Resolution builder', `${base}/resolution-builder/`], ['Know your rights (ICE)', `${base}/know-your-rights/`], ['Weather and warnings', `${base}/weather/`],
     ] },
   ] },
 ]

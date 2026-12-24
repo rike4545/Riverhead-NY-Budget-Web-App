@@ -212,11 +212,10 @@ function ItemSection({
                 borderRadius: 12,
                 padding: '12px 14px',
                 cursor: 'pointer',
-                opacity: selected ? 1 : 0.6,
               }}
             >
-              <span style={{ display: 'flex', justifyContent: 'space-between', gap: 10, alignItems: 'baseline' }}>
-                <span style={{ display: 'flex', alignItems: 'center', gap: 8, fontWeight: 800, color: 'var(--rbl-title)', fontSize: 14.5 }}>
+              <span style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', gap: '2px 10px', alignItems: 'baseline' }}>
+                <span style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 8, fontWeight: 800, color: 'var(--rbl-title)', fontSize: 14.5 }}>
                   <span
                     aria-hidden
                     style={{

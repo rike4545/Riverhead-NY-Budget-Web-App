@@ -55,14 +55,14 @@ for (const dark of [false, true]) {
     for (const [name, where] of [['navy', 'rbl-fill-brand'], ['green', 'rbl-accent-border'], ['gold', 'rbl-gold']]) if (page.tokens[where] !== SEAL[name]) fail(`the seal’s ${name} is ${SEAL[name]}, but --${where} is ${page.tokens[where]}`)
   }
 }
-if (!settings.includes('chooseColors(') || !saved.includes("'rbl-colors'") || !saved.includes("'data-colors'")) fail('Display settings does not apply and save the choice')
+if (!settings.includes('pick(chooseColors)') || !saved.includes("'rbl-colors'") || !saved.includes("'data-colors'")) fail('Display settings does not apply and save the choice')
 for (const hex of Object.values(SEAL)) if (!settings.includes(hex)) fail(`the choice in Display settings does not show ${hex}`)
 
 const home = join(root, 'out/index.html')
 if (!existsSync(home)) fail('the site was not built')
 else {
   const html = readFileSync(home, 'utf8'), head = html.slice(0, html.indexOf('</head>'))
-  if (!head.includes("localStorage.getItem('rbl-colors')")) fail('the built page does not apply the choice before it is drawn')
+  if (!head.includes("g('rbl-colors')==='riverhead'")) fail('the built page does not apply the choice before it is drawn')
   if (/<html[^>]*data-colors/.test(html)) fail('the built page starts in Riverhead’s colors; they are for a reader to pick')
 }
 if (!process.exitCode) console.log(`Riverhead’s colors verified: the seal’s navy, green and gold, and ${pairs} pairings at WCAG AA in light and dark.`)

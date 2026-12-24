@@ -1,4 +1,5 @@
-// Tiny dependency-free SVG sparkline. Renders on the server (static export safe).
+// Tiny dependency-free SVG sparkline. Renders on the server (static export safe). It says in words which way the figures
+// went, for a reader who can't see the line; the figures themselves are beside it on every page that draws one.
 
 export default function Sparkline({
   values,
@@ -30,9 +31,11 @@ export default function Sparkline({
   const area = `${line} L ${sx(maxX).toFixed(1)} ${height - pad} L ${sx(minX).toFixed(1)} ${height - pad} Z`
   const last = pts[pts.length - 1]
   const rising = last.v >= pts[0].v
+  const change = pts[0].v ? Math.round(((last.v - pts[0].v) / Math.abs(pts[0].v)) * 100) : null
+  const says = last.v === pts[0].v ? 'no change' : change === null ? (rising ? 'up from zero' : 'down from zero') : change === 0 ? 'about the same' : `${change > 0 ? 'up' : 'down'} ${Math.abs(change).toLocaleString('en-US')}%`
 
   return (
-    <svg width={width} height={height} viewBox={`0 0 ${width} ${height}`} style={{ display: 'block' }}>
+    <svg width={width} height={height} viewBox={`0 0 ${width} ${height}`} role="img" aria-label={`Trend from the first year shown to the last: ${says}`} style={{ display: 'block' }}>
       <path d={area} style={{ fill }} stroke="none" />
       <path d={line} fill="none" style={{ stroke }} strokeWidth={1.6} strokeLinejoin="round" strokeLinecap="round" />
       <circle cx={sx(last.i)} cy={sy(last.v)} r={2.6} style={{ fill: rising ? 'var(--rbl-danger)' : 'var(--rbl-success)' }} />

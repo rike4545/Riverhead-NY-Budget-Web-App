@@ -103,7 +103,7 @@ export default function RevenuePage() {
                 <th style={thr}>Estimated</th>
                 <th style={thr}>Collected</th>
                 <th style={thr}>Difference</th>
-                <th style={{ ...th, width: '34%' }}></th>
+                <th style={{ ...th, width: '34%' }}><span className="rbl-sr-only">Estimated and collected, drawn as bars</span></th>
               </tr>
             </thead>
             <tbody>

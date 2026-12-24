@@ -263,7 +263,7 @@ function FundContextNote({ code }: { code: string }) {
         <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 12.5 }}>
           <thead>
             <tr style={{ textAlign: 'left', color: 'var(--rbl-warn-strong)', borderBottom: '1px solid var(--rbl-warn-border)' }}>
-              <th style={rvacTh}></th>
+              <th style={rvacTh}><span className="rbl-sr-only">Item</span></th>
               <th style={{ ...rvacTh, textAlign: 'right' }}>FY2022</th>
               <th style={{ ...rvacTh, textAlign: 'right' }}>FY2023</th>
               <th style={{ ...rvacTh, textAlign: 'right' }}>FY2024</th>

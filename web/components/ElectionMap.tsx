@@ -211,7 +211,7 @@ export default function ElectionMap({
         <div role="group" aria-label="Ready-made comparisons" style={{ display: 'flex', flexWrap: 'wrap', gap: 6, alignItems: 'center', margin: '-4px 0 10px' }}>
           <span style={{ fontSize: 14, color: 'var(--rbl-text-muted)' }}>Try:</span>
           {presets.map((p) => (
-            <button key={p.key} type="button" onClick={() => { setAId(idOf(p.a)); setBId(idOf(p.b)) }} style={{ ...btn(aId === idOf(p.a) && bId === idOf(p.b)), minHeight: 32, fontSize: 14 }}>{p.label}</button>
+            <button key={p.key} type="button" aria-pressed={aId === idOf(p.a) && bId === idOf(p.b)} onClick={() => { setAId(idOf(p.a)); setBId(idOf(p.b)) }} style={{ ...btn(aId === idOf(p.a) && bId === idOf(p.b)), minHeight: 32, fontSize: 14 }}>{p.label}</button>
           ))}
         </div>
       )}

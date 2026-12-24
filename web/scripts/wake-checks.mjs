@@ -25,6 +25,7 @@ export async function checkWaking(browser, site) {
   const problems = [], paths = ['', ...built()], total = paths.length
   await Promise.all(Array.from({ length: 4 }, async () => {
     const context = await browser.newContext({ locale: 'de-DE', timezoneId: 'Asia/Tokyo' }), page = await context.newPage()
+    await context.route(/api\.weather\.gov/, (route) => route.abort()) // two for every page would be rude, and these are as far off as the pages' own clocks
     let errors = []
     page.on('pageerror', (e) => errors.push(/#(418|423|425)\b|hydrat/i.test(String(e)) ? 'its words are not the ones it was built with, so React draws the whole page again' : String(e).slice(0, 160)))
     await page.clock.setFixedTime(new Date(Date.now() + 400 * DAY))
@@ -40,6 +41,7 @@ export async function checkWaking(browser, site) {
   // date alone, because a count built into it would be old the next day.
   const read = async (at, zone, hash) => {
     const context = await browser.newContext({ timezoneId: zone, viewport: { width: 1280, height: 900 } }), page = await context.newPage()
+    await context.route(/api\.weather\.gov/, (route) => route.abort())
     try {
       if (at) await page.clock.setFixedTime(at)
       await page.goto(`${site}/campaign-finance/${hash}`, { waitUntil: 'load', timeout: 30000 }); await awake(page)

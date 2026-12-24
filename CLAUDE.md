@@ -139,6 +139,8 @@ python3 etl/build_search_index.py && python3 etl/write_meta.py
   "Submit" or the like, placeholder copy, a focus outline switched off, and a
   raw error message shown to readers.
 - Accessibility target: WCAG 2.2 AA (`.claude/references/accessibility-baseline.md`).
+  `web/scripts/a11y-checks.mjs` holds every page to it on each pull request; run it
+  alone on a built site, with a page pattern, while you work.
   Tap targets are at least 24 by 24 pixels unless a WCAG exception applies;
   `web/scripts/audit-targets.mjs` measures them.
 - Words in the interface follow `.claude/references/ux-writing.md`. A failed

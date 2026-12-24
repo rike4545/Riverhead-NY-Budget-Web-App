@@ -1,5 +1,6 @@
-// The holidays behind the /festive easter egg (components/Festive.tsx): what to type for each one, and when it falls.
-// Every page loads this file, so what the note says about each is in lib/holiday-notes.ts, fetched with the drawings.
+// The holidays the site is decorated for (components/Festive.tsx): when each one falls, when its decorations go up by
+// themselves, and what to type to see them at any time. Every page loads this file, so what the note says about each is
+// in lib/holiday-notes.ts, fetched with the drawings.
 //
 // No date is typed in, so they stay right in any year. scripts/verify-holidays.mjs checks them against published ones.
 // - Jewish holidays are each a fixed number of days from Rosh Hashanah, or from the Passover before it, and Rosh
@@ -10,6 +11,7 @@
 // - Federal holidays follow the law that names them, 5 U.S.C. 6103(a). Inauguration Day is left out, because it is a
 //   holiday only around Washington, D.C.
 // - Diwali's main night is the last one before the new moon of late October or November. Sources can differ by a day.
+import { sunTimes } from './sun'
 
 // A date is a count of days from January 1, 1970, so no time zone or clock change can shift one.
 const DAY = 86_400_000
@@ -18,8 +20,10 @@ export const isoOf = (day: number) => new Date(day * DAY).toISOString().slice(0,
 export const yearOf = (day: number) => Number(isoOf(day).slice(0, 4))
 /** Sunday is 0. January 1, 1970 was a Thursday. */
 export const weekday = (day: number) => (day + 4) % 7
-/** Today in Riverhead, wherever the reader is. */
-export const today = () => dayOf(new Date().toLocaleDateString('en-CA', { timeZone: 'America/New_York' }))
+/** Today in Riverhead, wherever the reader is, or the day there at another moment. */
+export const today = (t = Date.now()) => dayOf(new Date(t).toLocaleDateString('en-CA', { timeZone: 'America/New_York' }))
+/** Around midday in Riverhead on a day. */
+export const middayOf = (day: number) => day * DAY + 17 * 3_600_000
 
 type InYear = (year: number) => number
 type Span = (year: number) => [first: number, last: number]
@@ -72,7 +76,9 @@ export type Holiday = {
   days: Span
   /** When /festive and the footer offer it. Without one it goes up only by its own command or from the note's list. */
   season?: Span
-  /** Not a day for cheer: nothing about it moves, and the footer does not offer it. */
+  /** It begins the evening before, so its decorations go up for that day too. */
+  eve?: true
+  /** Not a day for cheer: nothing about it moves, the footer does not offer it, and nothing goes up by itself. */
   solemn?: true
 }
 
@@ -93,7 +99,7 @@ export const HOLIDAYS: Holiday[] = [
   { key: 'kwanzaa', name: 'Kwanzaa', commands: ['kwanzaa', 'kwanza'], group: 'season', days: winter(26, 1), season: winter(26, 1) },
   { key: 'diwali', name: 'Diwali', commands: ['diwali', 'divali', 'deepavali'], group: 'season', days: (y) => [diwali(y) - 2, diwali(y) + 2], season: (y) => [diwali(y) - 2, diwali(y) + 2] },
 
-  federal('new-year', 'New Year’s Day', ['newyear', 'newyears', 'newyearsday', 'happynewyear'], on(1, 1), undefined, 1),
+  { ...federal('new-year', 'New Year’s Day', ['newyear', 'newyears', 'newyearsday', 'happynewyear'], on(1, 1), undefined, 1), eve: true },
   federal('mlk-day', 'Martin Luther King Jr. Day', ['mlk', 'mlkday', 'martinlutherkingday', 'martinlutherkingjrday'], nth(3, MONDAY, 1)),
   federal('presidents-day', 'Presidents’ Day', ['presidentsday', 'washingtonsbirthday'], nth(3, MONDAY, 2)),
   federal('memorial-day', 'Memorial Day', ['memorialday'], nth(0, MONDAY, 6), true),
@@ -103,7 +109,7 @@ export const HOLIDAYS: Holiday[] = [
   federal('columbus-day', 'Columbus Day', ['columbusday', 'indigenouspeoplesday'], nth(2, MONDAY, 10)),
   federal('veterans-day', 'Veterans Day', ['veteransday'], on(11, 11)),
   federal('thanksgiving', 'Thanksgiving', ['thanksgiving', 'thanksgivingday'], nth(4, THURSDAY, 11)),
-  { ...federal('christmas', 'Christmas', ['christmas', 'christmaslights', 'lights', 'xmas'], on(12, 25)), season: winter(1, 6) },
+  { ...federal('christmas', 'Christmas', ['christmas', 'christmaslights', 'lights', 'xmas'], on(12, 25)), season: winter(1, 6), eve: true },
 
   jewish('tu-bishvat', 'Tu BiShvat', ['tubishvat', 'tubshvat', 'tubishevat'], from((y) => purim(y) - (hasExtraMonth(y) ? 59 : 29))),
   jewish('purim', 'Purim', ['purim'], from(purim)),
@@ -125,6 +131,28 @@ export const seasonOn = (h: Holiday, day: number) =>
 export const onNow = (day: number): Holiday[] =>
   HOLIDAYS.flatMap((h) => { const year = h.season && seasonOn(h, day); return year === undefined ? [] : [{ h, span: h.season!(year) }] })
     .sort((a, b) => a.span[1] - b.span[1] || b.span[0] - a.span[0]).map((x) => x.h)
+/**
+ * What goes up without being asked: the holiday whose own day it is, or the season's greetings on the days between them. A
+ * holiday of one day comes before one that lasts a week, and any two alike take turns, a day each. A Jewish holiday runs
+ * from sundown to sundown. On a solemn day nothing goes up. The three without a season never do, only by their commands.
+ */
+export function onItsOwn(t: number): Holiday | null {
+  const day = today(t), evening = t >= sunTimes(middayOf(day))[1] ? 1 : 0
+  const on = HOLIDAYS.flatMap((h) => {
+    const at = h.group === 'jewish' ? day + evening : day
+    const span = h.season && [-1, 0, 1].map((n) => h.days(yearOf(day) + n)).find(([first, last]) => first - (h.eve ? 1 : 0) <= at && at <= last)
+    return span ? [{ h, single: span[0] === span[1] }] : []
+  })
+  if (on.some(({ h }) => h.solemn)) return null
+  const named = on.filter(({ h }) => h.key !== 'greetings'), single = named.filter((x) => x.single)
+  const best = single.length ? single : named.length ? named : on
+  return best.length ? best[day % best.length].h : null
+}
+/** The next one to go up by itself after a day when nothing does, and which day that is. */
+export function nextUp(t: number): [Holiday, number] {
+  for (let day = today(t) + 1; ; day++) { const h = onItsOwn(middayOf(day)); if (h) return [h, day] }
+}
+
 /** What /festive puts up: whatever is on, or else the next one coming. */
 export function inSeason(day: number): Holiday[] {
   const up = onNow(day)
