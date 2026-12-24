@@ -1,0 +1,154 @@
+{
+  "place": "Riverhead town, Suffolk County, New York",
+  "geoid": "3610361984",
+  "dataset": "American Community Survey 2024 5-year estimates (2020–2024)",
+  "source": {
+    "title": "U.S. Census Bureau, American Community Survey 2024 5-Year Estimates, Detailed Tables",
+    "url": "https://data.census.gov/table/ACSDT5Y2024.C16001?g=060XX00US3610361984",
+    "detail": "Tables C16001 (language spoken at home, people 5 and older), B03001 (Hispanic or Latino origin) and B04006 (people reporting ancestry; a person can report more than one). Ancestries are listed where at least 150 people report one and the estimate is larger than its margin of error. The five-year survey asks a sample of households, so each figure is an estimate."
+  },
+  "retrieved": "2026-12-23",
+  "people": {
+    "estimate": 35980,
+    "moe": 37,
+    "variable": "B04006_001E"
+  },
+  "hispanicOrLatino": {
+    "estimate": 7031,
+    "moe": 1609,
+    "variable": "B03001_003E"
+  },
+  "languagesAtHome": {
+    "peopleFiveAndOlder": {
+      "estimate": 34846,
+      "moe": 264,
+      "variable": "C16001_001E"
+    },
+    "onlyEnglish": {
+      "estimate": 27543,
+      "moe": 1217,
+      "variable": "C16001_002E"
+    },
+    "spanish": {
+      "estimate": 5477,
+      "moe": 1156,
+      "variable": "C16001_003E"
+    }
+  },
+  "ancestries": [
+    {
+      "name": "Irish",
+      "estimate": 6551,
+      "moe": 896,
+      "variable": "B04006_049E"
+    },
+    {
+      "name": "German",
+      "estimate": 5688,
+      "moe": 915,
+      "variable": "B04006_042E"
+    },
+    {
+      "name": "Italian",
+      "estimate": 5653,
+      "moe": 885,
+      "variable": "B04006_051E"
+    },
+    {
+      "name": "Polish",
+      "estimate": 2674,
+      "moe": 474,
+      "variable": "B04006_061E"
+    },
+    {
+      "name": "English",
+      "estimate": 2175,
+      "moe": 489,
+      "variable": "B04006_036E"
+    },
+    {
+      "name": "Dutch",
+      "estimate": 682,
+      "moe": 428,
+      "variable": "B04006_034E"
+    },
+    {
+      "name": "French",
+      "estimate": 410,
+      "moe": 230,
+      "variable": "B04006_040E"
+    },
+    {
+      "name": "Norwegian",
+      "estimate": 398,
+      "moe": 234,
+      "variable": "B04006_059E"
+    },
+    {
+      "name": "Russian",
+      "estimate": 387,
+      "moe": 212,
+      "variable": "B04006_064E"
+    },
+    {
+      "name": "Subsaharan African",
+      "estimate": 284,
+      "moe": 258,
+      "variable": "B04006_073E"
+    },
+    {
+      "name": "West Indian (except Hispanic groups)",
+      "estimate": 280,
+      "moe": 269,
+      "variable": "B04006_094E"
+    },
+    {
+      "name": "Greek",
+      "estimate": 251,
+      "moe": 156,
+      "variable": "B04006_044E"
+    },
+    {
+      "name": "Czech",
+      "estimate": 219,
+      "moe": 216,
+      "variable": "B04006_031E"
+    },
+    {
+      "name": "Swedish",
+      "estimate": 202,
+      "moe": 162,
+      "variable": "B04006_089E"
+    },
+    {
+      "name": "Ukrainian",
+      "estimate": 197,
+      "moe": 131,
+      "variable": "B04006_092E"
+    },
+    {
+      "name": "British",
+      "estimate": 165,
+      "moe": 140,
+      "variable": "B04006_023E"
+    },
+    {
+      "name": "Lithuanian",
+      "estimate": 163,
+      "moe": 111,
+      "variable": "B04006_053E"
+    },
+    {
+      "name": "Armenian",
+      "estimate": 156,
+      "moe": 102,
+      "variable": "B04006_016E"
+    },
+    {
+      "name": "Scottish",
+      "estimate": 156,
+      "moe": 107,
+      "variable": "B04006_067E"
+    }
+  ]
+}
