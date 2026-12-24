@@ -216,6 +216,9 @@ more than two boxes deep.
 - Data that belongs with a heading, such as a fund code, a meeting's status or
   a date, goes after it or in it, not above it.
 - Long pages get an "On this page" list, beside the topic button: pass `contents` to `PageShell` and it lists the page's section headings (`components/OnThisPage.tsx`). A page with its own layout can build one by hand, as `/tax-cap-letter/` does.
+- A page with a lot to look up leads with the one thing most readers came for, and folds the rest in one list
+  (`components/Fold.tsx`). Each closed line gives its section's main fact, so a reader can often skip opening it.
+  `/campaign-finance/` is the example: pick a person, then their panel, then the list.
 - Unofficial material stays labelled, in words: "Tentative", "forecast",
   "calculated", "machine transcript".
 

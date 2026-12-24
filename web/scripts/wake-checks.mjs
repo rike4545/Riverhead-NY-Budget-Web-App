@@ -36,36 +36,41 @@ export async function checkWaking(browser, site) {
     await context.close()
   }))
 
-  // The count to an election. The built page gives the date alone, because a count built into it would be old the next day.
-  const words = async (at, zone = 'America/New_York') => {
-    const context = await browser.newContext({ timezoneId: zone }), page = await context.newPage()
+  // The count to an election, in the panel of the first person on /campaign-finance/ with one to come. The built page gives a
+  // date alone, because a count built into it would be old the next day.
+  const read = async (at, zone, hash) => {
+    const context = await browser.newContext({ timezoneId: zone, viewport: { width: 1280, height: 900 } }), page = await context.newPage()
     try {
-      await page.clock.setFixedTime(at)
-      await page.goto(`${site}/campaign-finance/`, { waitUntil: 'load', timeout: 30000 }); await awake(page)
-      return await page.locator('main').evaluate((el) => el.textContent.replace(/\s+/g, ' '))
+      if (at) await page.clock.setFixedTime(at)
+      await page.goto(`${site}/campaign-finance/${hash}`, { waitUntil: 'load', timeout: 30000 }); await awake(page)
+      for (const row of hash ? [null] : await page.locator('.cf-row').all()) {
+        if (row) await row.click()
+        const text = await page.locator('.cf-panel').evaluate((el) => el.textContent.replace(/\s+/g, ' ')), date = text.match(/Next election: (\w{3} \d{1,2}, \d{4})/)?.[1]
+        if (hash || date) return { text, date, hash: new URL(page.url()).hash }
+      }
+      return {}
     } finally { await context.close() }
   }
   try {
     const html = (await (await fetch(`${site}/campaign-finance/`)).text()).replace(/<!--.*?-->|<[^>]+>/g, '')
-    const coming = [...html.matchAll(/Next election: (\w{3} \d{1,2}, \d{4})(.{12})/g)], date = coming[0]?.[1]
-    if (!date) problems.push('/campaign-finance/ as built: no card gives the date of the next election')
-    for (const [, on, after] of coming) {
+    for (const [, on, after] of html.matchAll(/Next election: (\w{3} \d{1,2}, \d{4})(.{12})/g)) {
       if (/^ \(/.test(after)) problems.push(`/campaign-finance/ as built: the count of days is part of the page (“${on}${after}”), so it is old the next day`)
       if (Date.parse(`${on} 17:00 UTC`) < Date.now() - 2 * DAY) problems.push(`/campaign-finance/ as built: ${on} is called the next election, and it has been held`)
     }
+    const { date, hash } = await read(null, 'America/New_York', '')
+    if (!date) problems.push('/campaign-finance/: no one on the Town Board has a next election')
     const noon = Date.parse(`${date} 17:00 UTC`) // midday in Riverhead, summer or winter
     const cases = !date ? [] : [
-      [noon - 30 * DAY, undefined, '30 days'],
-      [noon - DAY, undefined, '1 day'],
-      [noon - DAY, 'Asia/Tokyo', '1 day'], // already election day in Tokyo
-      [noon - 14 * 3_600_000, undefined, '1 day'], // ten or eleven at night, the evening before
-      [noon, undefined, 'today'],
-      [noon + DAY, undefined, null],
+      [noon - 30 * DAY, 'America/New_York', `Next election: ${date} (30 days)`],
+      [noon - DAY, 'America/New_York', `Next election: ${date} (1 day)`],
+      [noon - DAY, 'Asia/Tokyo', `Next election: ${date} (1 day)`], // already election day in Tokyo
+      [noon - 14 * 3_600_000, 'America/New_York', `Next election: ${date} (1 day)`], // ten or eleven at night, the evening before
+      [noon, 'America/New_York', `Next election: ${date} (today)`],
+      [noon + DAY, 'America/New_York', `Election held: ${date}`],
     ]
-    await Promise.all(cases.map(async ([at, zone, count]) => {
-      const shown = await words(new Date(at), zone)
-      const want = count ? [`Next election: ${date} (${count})`, `Days to next election${count === 'today' ? 'Today' : count}`] : [`Election held: ${date}`, `ElectionHeld ${date}`]
-      for (const w of want) if (!shown.includes(w)) problems.push(`/campaign-finance/ at ${new Date(at).toISOString().slice(0, 16)} UTC${zone ? ` in ${zone}` : ''}: it does not say “${w}”`)
+    await Promise.all(cases.map(async ([at, zone, want]) => {
+      const { text } = await read(new Date(at), zone, hash)
+      if (!text.includes(want)) problems.push(`/campaign-finance/${hash} at ${new Date(at).toISOString().slice(0, 16)} UTC in ${zone}: it does not say “${want}”`)
     }))
   } catch (e) { problems.push(`/campaign-finance/: ${String(e).split('\n')[0].slice(0, 200)}`) }
   return { problems, pages: total }

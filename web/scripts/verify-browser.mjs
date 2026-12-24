@@ -2,6 +2,7 @@
 // The W3C checker validates markup; this pass checks the rendered experience at
 // phone and desktop widths and runs axe against representative resident workflows.
 import { createServer } from 'node:http'
+import { checkCampaign } from './campaign-checks.mjs'
 import { checkHolidays } from './holiday-checks.mjs'
 import { checkHomePhotos } from './home-photo-checks.mjs'
 import { checkMenu } from './menu-checks.mjs'
@@ -31,6 +32,7 @@ const menuIssues = []
 const holidayIssues = []
 let homePhotos = { problems: [], measured: 0, photos: 0 }
 let waking = { problems: [], pages: 0 }
+let campaign = { problems: [], panels: 0 }
 let controlPagesChecked = 0
 const mime = {
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8',
@@ -199,6 +201,8 @@ try {
   homePhotos = await checkHomePhotos(browser, `${origin}${basePath}`)
   // Every page as a reader on a later day, in another time zone and language, sees it wake up; and the count to an election.
   waking = await checkWaking(browser, `${origin}${basePath}`)
+  // Campaign finance: every person's panel, and their donors and years from the State.
+  campaign = await checkCampaign(browser, `${origin}${basePath}`)
 } finally {
   await browser.close()
   await new Promise((resolveClose) => server.close(resolveClose))
@@ -278,6 +282,7 @@ const report = {
   holidayIssues,
   homePhotoIssues: homePhotos.problems,
   wakingIssues: waking.problems,
+  campaignIssues: campaign.problems,
   accessibility,
 }
 writeFileSync(reportPath, JSON.stringify(report, null, 2) + '\n')
@@ -287,8 +292,9 @@ console.log(`Site menu: ${menuIssues.length} problem(s) across its bar, two-pane
 console.log(`Easter eggs: ${holidayIssues.length} problem(s) with the holidays, in season and out, and the Tomcat.`)
 console.log(`Home page photos: ${homePhotos.problems.length} problem(s) with ${homePhotos.measured} lines of words over ${homePhotos.photos} photos.`)
 console.log(`Waking up: ${waking.problems.length} problem(s) with ${waking.pages} pages opened on a later day, in another time zone and language.`)
+console.log(`Campaign page: ${campaign.problems.length} problem(s) with ${campaign.panels} people's panels, their donors and years.`)
 console.log(`Visual QA screenshots and full accessibility report: ${reportPath}`)
-if (failures.length || layoutIssues.length || counts.critical > 0 || controlIssues.length || controlPagesChecked === 0 || menuIssues.length || holidayIssues.length || homePhotos.problems.length || homePhotos.measured === 0 || waking.problems.length || waking.pages === 0) {
+if (failures.length || layoutIssues.length || counts.critical > 0 || controlIssues.length || controlPagesChecked === 0 || menuIssues.length || holidayIssues.length || homePhotos.problems.length || homePhotos.measured === 0 || waking.problems.length || waking.pages === 0 || campaign.problems.length) {
   for (const issue of failures) console.error(`BROWSER VERIFY FAILED: ${issue.route}: ${issue.issue}`)
   for (const issue of layoutIssues) console.error(`LAYOUT ISSUE: ${issue.route}: ${JSON.stringify(issue)}`)
   for (const c of controlIssues) console.error(`CONTRAST: ${c.route} (${c.scheme ?? 'load'}): ${c.issue ?? `${c.control} is ${c.ratio}:1, needs ${c.need}:1 (${c.colors})`}`)
@@ -298,6 +304,7 @@ if (failures.length || layoutIssues.length || counts.critical > 0 || controlIssu
   if (homePhotos.measured === 0) console.error('HOME PHOTOS: no words were measured')
   for (const w of waking.problems) console.error(`WAKING UP: ${w}`)
   if (waking.pages === 0) console.error('WAKING UP: no pages were opened')
+  for (const c of campaign.problems) console.error(`CAMPAIGN PAGE: ${c}`)
   if (controlPagesChecked === 0) console.error('CONTRAST: no pages were checked')
   if (counts.critical > 0) console.error(`ACCESSIBILITY: ${counts.critical} critical axe violation group(s); see ${reportPath}`)
   process.exitCode = 1

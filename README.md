@@ -259,7 +259,7 @@ file, `web/lib/site-menu.ts`.
 
 **Money and law**
 
-- [Campaign finance](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/campaign-finance/): the committees of all 13 elected officials, both town party committees and everyone who has left the Town Board since 2019: what each raised, refunded, borrowed and owes, which committees are open on the State's list, the 2026 election reports, the County's contribution limits, how to read a filing, and donors matched by name with the Town payroll. A Refresh button reads the latest State filings.
+- [Campaign finance](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/campaign-finance/): pick any of the 13 elected officials, either town party committee or anyone who has left the Town Board since 2019, and see what their campaign raised, who gave it and what it still owes. Their donors and each year's reports are read live from the State. The page also sets the 2026 Supervisor race's money beside its votes, and folds the rest: a table of every committee, the committees open on the State's list, the County's contribution limits, how to read a filing, and donors matched by name with the Town payroll.
 - [Donation map](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/donation-map/): where the itemized contributions to each official and party committee came from, by ZIP code and year. No names or addresses.
 - [Election law case](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/election-law-case/): what the Town spent fighting New York's even-year election law before it withdrew.
 
@@ -657,7 +657,7 @@ resolutions and their votes off the site.
 | --- | --- |
 | `build_campaign_filers.py` | Which campaign committees and candidate records are open for Riverhead on the State's list, and any that are new. It never reads the list's addresses or contact names |
 | `build_campaign_reports.py` | Each committee's 2026 General Election reports from data.ny.gov, by report and schedule |
-| `build_campaign_totals.py` | Each committee's stored figures: what it raised, refunded and borrowed, its in-kind gifts, and what it still owed at its latest report. The rules match the page's live Refresh: money that moved in from the same person's other or earlier committee is not counted as raised |
+| `build_campaign_totals.py` | Each committee's stored figures: what it raised and who gave it, what it refunded and borrowed, its in-kind gifts, and what it still owed at its latest report. The rules match the page's live figures: money that moved in from the same person's other or earlier committee is not counted as raised |
 | `build_donation_map.py` | Each committee's itemized contributions (Schedules A to C) by ZIP code and year. No names or addresses are kept |
 | `build_election_map.py` | Riverhead's 22 election-district boundaries from the County GIS, each district's votes in the 2026 and 2025 general elections, every Supervisor race and each November's turnout since 2013. A candidate on several party lines is counted once |
 | `build_preserved_land.py` | Riverhead's preserved-farmland parcels from the County GIS, with who holds the rights, acres, year and hamlet, never the address |
@@ -709,10 +709,10 @@ downloaded again from the Town's Financial Reports page on each run.
   until the County certifies the count.
 - **The facts about each official on `/campaign-finance/`** (committees, salary
   and notes), in `campaign-finance.json`. Offices, terms and years served come
-  from `office-terms.json`. Filing lists, donor breakdowns and
-  watch lists come from data.ny.gov live in the browser when a reader presses
-  Refresh; the pipeline stores only the committee totals and the 2026 General
-  Election reports.
+  from `office-terms.json`. Donors and each year's reports come from
+  data.ny.gov live in the browser when a reader opens someone's Donors or By
+  year tab; the pipeline stores only the committee totals, split by who gave,
+  and the 2026 General Election reports.
 - **Research pages,** such as Town Square, the Supervisor's promises, the Open
   Meetings Law, credit ratings and the Brookhaven comparison. They are written
   from the sources they cite, and change when those sources are reviewed again.
@@ -733,6 +733,24 @@ from other projects.
 ## Changelog
 
 ### December 2026
+
+#### Campaign finance, one person at a time (`/campaign-finance`)
+The page had grown to ten screens on a laptop and 131 dollar figures, and still
+didn't say who funds anyone until a reader pressed Refresh. It now opens with a
+list of people, each with a bar split by who gave. Pick one and four short tabs
+have the rest: an overview, donors, each year's reports, and the person's term
+and committees.
+- **One list of donors** replaces five boxes that repeated the same gifts and
+  the same law. It can be filtered and searched. It now names corporations,
+  which the old lists left out. Other people who gave are added up and not named.
+- **The Town's $1,000 rule** is stated once, in plain words, and marks donors
+  only for the officials and the campaigns it covers.
+- **The 2026 Supervisor race** has its money beside its votes. The table of
+  every committee, the open committees, the limits and how to read a filing are
+  folded below, each with its main fact on the closed line.
+- **The count of days to an election** was worked out while the page loaded, so
+  on most days the whole page was drawn twice. Five other pages did the same for
+  readers whose browser writes numbers another way. All are fixed.
 
 #### A look of its own, and a simpler menu
 - The menu sorts every page into nine topics, each with its own colour, and its
