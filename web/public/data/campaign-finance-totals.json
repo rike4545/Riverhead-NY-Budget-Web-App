@@ -3,7 +3,7 @@
   "label": "New York State Board of Elections, Campaign Finance Disclosure Reports Data (data.ny.gov)",
   "url": "https://data.ny.gov/Transparency/Campaign-Finance-Disclosure-Reports-Data-Beginning/e9ss-239a"
  },
- "fetchedOn": "2026-12-23",
+ "fetchedOn": "2026-12-24",
  "window": [
   2005,
   2026
@@ -15,6 +15,12 @@
    ],
    "raised": 26273.04,
    "directContributions": 26273.04,
+   "givers": {
+    "people": 20366.6,
+    "family": 2600.0,
+    "corporations": 0,
+    "groups": 3306.44
+   },
    "transfersIn": 0,
    "internalTransfers": 0,
    "inKind": 0,
@@ -33,6 +39,12 @@
    ],
    "raised": 197682.61,
    "directContributions": 197532.61,
+   "givers": {
+    "people": 130012.81,
+    "family": 1194.3,
+    "corporations": 42315.0,
+    "groups": 24010.5
+   },
    "transfersIn": 150.0,
    "internalTransfers": 0,
    "inKind": 0,
@@ -51,6 +63,12 @@
    ],
    "raised": 62838.8,
    "directContributions": 62638.8,
+   "givers": {
+    "people": 38628.8,
+    "family": 10.0,
+    "corporations": 11300.0,
+    "groups": 12700.0
+   },
    "transfersIn": 200.0,
    "internalTransfers": 0,
    "inKind": 400.0,
@@ -68,6 +86,12 @@
    ],
    "raised": 19460.0,
    "directContributions": 18460.0,
+   "givers": {
+    "people": 11100.0,
+    "family": 510.0,
+    "corporations": 2950.0,
+    "groups": 3900.0
+   },
    "transfersIn": 1000.0,
    "internalTransfers": 0,
    "inKind": 0,
@@ -86,6 +110,12 @@
    ],
    "raised": 17579.75,
    "directContributions": 15579.75,
+   "givers": {
+    "people": 6175.0,
+    "family": 6404.75,
+    "corporations": 1350.0,
+    "groups": 1650.0
+   },
    "transfersIn": 2000.0,
    "internalTransfers": 0,
    "inKind": 0,
@@ -105,6 +135,12 @@
    ],
    "raised": 138927.0,
    "directContributions": 138927.0,
+   "givers": {
+    "people": 61958.0,
+    "family": 4975.0,
+    "corporations": 35809.0,
+    "groups": 36185.0
+   },
    "transfersIn": 0,
    "internalTransfers": 0,
    "inKind": 870.38,
@@ -122,6 +158,12 @@
    ],
    "raised": 25950.86,
    "directContributions": 25950.86,
+   "givers": {
+    "people": 13961.36,
+    "family": 3684.5,
+    "corporations": 4490.0,
+    "groups": 3815.0
+   },
    "transfersIn": 0,
    "internalTransfers": 0,
    "inKind": 0,
@@ -139,6 +181,12 @@
    ],
    "raised": 101750.0,
    "directContributions": 101750.0,
+   "givers": {
+    "people": 41030.0,
+    "family": 625.0,
+    "corporations": 39125.0,
+    "groups": 20970.0
+   },
    "transfersIn": 0,
    "internalTransfers": 0,
    "inKind": 103.8,
@@ -156,6 +204,12 @@
    ],
    "raised": 23420.0,
    "directContributions": 23420.0,
+   "givers": {
+    "people": 10120.0,
+    "family": 0,
+    "corporations": 10200.0,
+    "groups": 3100.0
+   },
    "transfersIn": 0.0,
    "internalTransfers": 5986.11,
    "inKind": 0,
@@ -173,6 +227,12 @@
    ],
    "raised": 6020.0,
    "directContributions": 6020.0,
+   "givers": {
+    "people": 3575.0,
+    "family": 500.0,
+    "corporations": 750.0,
+    "groups": 1195.0
+   },
    "transfersIn": 0,
    "internalTransfers": 0,
    "inKind": 0,
@@ -190,6 +250,12 @@
    ],
    "raised": 23570.5,
    "directContributions": 23570.5,
+   "givers": {
+    "people": 20945.5,
+    "family": 725.0,
+    "corporations": 1375.0,
+    "groups": 525.0
+   },
    "transfersIn": 0,
    "internalTransfers": 0,
    "inKind": 714.0,
@@ -209,6 +275,12 @@
    ],
    "raised": 480876.99,
    "directContributions": 459253.99,
+   "givers": {
+    "people": 195778.07,
+    "family": 1825.0,
+    "corporations": 200607.9,
+    "groups": 61043.02
+   },
    "transfersIn": 21623.0,
    "internalTransfers": 0,
    "inKind": 503.0,
@@ -226,6 +298,12 @@
    ],
    "raised": 467726.75,
    "directContributions": 467726.75,
+   "givers": {
+    "people": 167336.86,
+    "family": 20052.87,
+    "corporations": 27876.0,
+    "groups": 252461.02
+   },
    "transfersIn": 0.0,
    "internalTransfers": 19794.76,
    "inKind": 0,
@@ -243,6 +321,12 @@
    ],
    "raised": 771311.92,
    "directContributions": 650393.6,
+   "givers": {
+    "people": 249764.18,
+    "family": 23261.76,
+    "corporations": 125085.0,
+    "groups": 252282.66
+   },
    "transfersIn": 120918.32,
    "internalTransfers": 0,
    "inKind": 122.63,
@@ -261,6 +345,12 @@
    ],
    "raised": 121547.68,
    "directContributions": 120047.68,
+   "givers": {
+    "people": 65870.48,
+    "family": 695.0,
+    "corporations": 24875.0,
+    "groups": 28607.2
+   },
    "transfersIn": 1500.0,
    "internalTransfers": 7686.52,
    "inKind": 785.0,
@@ -278,6 +368,12 @@
    ],
    "raised": 170818.0,
    "directContributions": 170818.0,
+   "givers": {
+    "people": 50946.0,
+    "family": 280.0,
+    "corporations": 69990.0,
+    "groups": 49602.0
+   },
    "transfersIn": 0,
    "internalTransfers": 0,
    "inKind": 1500.0,
@@ -295,6 +391,12 @@
    ],
    "raised": 51010.0,
    "directContributions": 51010.0,
+   "givers": {
+    "people": 24145.0,
+    "family": 1000.0,
+    "corporations": 9800.0,
+    "groups": 16065.0
+   },
    "transfersIn": 0,
    "internalTransfers": 0,
    "inKind": 0,
@@ -312,6 +414,12 @@
    ],
    "raised": 59098.0,
    "directContributions": 59098.0,
+   "givers": {
+    "people": 37240.0,
+    "family": 1500.0,
+    "corporations": 2450.0,
+    "groups": 17908.0
+   },
    "transfersIn": 0,
    "internalTransfers": 0,
    "inKind": 100.0,
@@ -331,6 +439,12 @@
    ],
    "raised": 422030.5,
    "directContributions": 421520.5,
+   "givers": {
+    "people": 173476.0,
+    "family": 0,
+    "corporations": 120740.5,
+    "groups": 127304.0
+   },
    "transfersIn": 510.0,
    "internalTransfers": 1590.54,
    "inKind": 1040.0,
@@ -348,6 +462,12 @@
    ],
    "raised": 91541.28,
    "directContributions": 91541.28,
+   "givers": {
+    "people": 37746.0,
+    "family": 8220.58,
+    "corporations": 7325.0,
+    "groups": 38249.7
+   },
    "transfersIn": 0,
    "internalTransfers": 0,
    "inKind": 1655.78,
