@@ -60,7 +60,7 @@ page](#every-page) below says what each one covers.
   wrong and what they are now.
 - **Plain English and access.** Pages are written for residents and tested
   against WCAG 2.2 AA at phone and desktop widths. The contrast of text and
-  buttons is measured in light and dark mode.
+  buttons is measured in light and dark mode, in both of the site's color schemes.
 
 ## The apps
 
@@ -331,11 +331,41 @@ can be traced to a real record.
 Type `/festive` in the site's search, on any page, and press Return. The command
 disappears, and decorations for the holiday that is on go up around the search box
 and along the top of every page. They stay up while you look around, until you type
-`/festive` again or close the tab. When two holidays overlap, `/festive` shows one,
-then the other. When none is on, it shows the next one coming. During a holiday, an
+`/festive` again or close the tab. When holidays overlap, `/festive` shows one,
+then the next. When none is on, it shows the next one coming. During a holiday, an
 icon beside the leaf at the foot of each page does the same, without typing.
 
-Each holiday also has its own command, at any time of year:
+Each one also has its own command, at any time of year. Capitals, spaces, dashes and
+accents don't matter.
+
+**Season's greetings for Riverhead's communities**
+
+| Greeting | Type | In 2026 | What goes up |
+| --- | --- | --- | --- |
+| Everyone in Riverhead | `/greetings` | December 1 to January 7 | an ornament from each of eight traditions, and "happy holidays" in 15 languages |
+| Christmas in Polish Town | `/polishtown` | December 24 to January 6 | paper stars, roosters and glass ornaments |
+| Navidad | `/navidad` | December 16 to January 6 | cut-paper banners, piñata stars and poinsettias |
+| Ukrainian Christmas | `/ukrainianchristmas` | December 24 to January 7 | sheaves of wheat, eight-pointed stars and braided bread |
+| Kwanzaa | `/kwanzaa` | December 26 to January 1 | the seven candles, with the right number lit each day |
+| Diwali | `/diwali` | around November 8 | marigolds, mango leaves and clay lamps |
+
+**Federal holidays**
+
+| Holiday | Type | In 2026 | What goes up |
+| --- | --- | --- | --- |
+| New Year's Day | `/newyear` | January 1 | party hats, stars and clocks at two minutes to midnight |
+| Martin Luther King Jr. Day | `/mlk` | January 19 | doves and bells |
+| Presidents' Day | `/presidentsday` | February 16 | cherries and three-cornered hats |
+| Memorial Day | `/memorialday` | May 25 | poppies, which hold still |
+| Juneteenth | `/juneteenth` | June 19 | bursting stars and pennants |
+| Independence Day | `/july4` | July 4 | bunting and fireworks |
+| Labor Day | `/laborday` | September 7 | hard hats, wrenches and gears |
+| Columbus Day | `/columbusday` | October 12 | compasses and oak leaves |
+| Veterans Day | `/veteransday` | November 11 | red, white and blue stars |
+| Thanksgiving | `/thanksgiving` | November 26 | pumpkins, turkeys, corn and leaves |
+| Christmas | `/christmas` | December 25 | colored lights |
+
+**Jewish holidays**, each from sundown the evening before
 
 | Holiday | Type | In 2026 | What goes up |
 | --- | --- | --- | --- |
@@ -349,14 +379,48 @@ Each holiday also has its own command, at any time of year:
 | Sukkot | `/sukkot` | September 26 to October 2 | branches hung with fruit |
 | Simchat Torah | `/simchattorah` | October 4 | Torah scrolls and flags |
 | Hanukkah | `/hanukkah` | December 5 to 12 | the candles, with the right number lit each night |
-| Christmas | `/christmas` | December 25 | colored lights |
 
-Each Jewish holiday begins at sundown the evening before. `web/lib/holidays.ts` works
-the dates out for any year by the Hebrew calendar's own arithmetic, and
-`web/scripts/verify-holidays.mjs` checks them against
-[Hebcal](https://www.hebcal.com/holidays/). Fast days and days of mourning are left
-out, because they are not days for decorations. To add a holiday, give it a line in
-`web/lib/holidays.ts`, and a drawing in `web/components/festive-shapes.tsx`.
+One more is not a holiday. `/tomcat` flies an F-14 over the page, for the ones Grumman
+finished and tested at Calverton, and says where to see one: Grumman Memorial Park.
+
+`web/lib/holidays.ts` works the dates out for any year: the Jewish holidays by the Hebrew
+calendar's own arithmetic, the federal ones by the law that names them, and Diwali by the
+new moon. `web/scripts/verify-holidays.mjs` checks them against
+[Hebcal](https://www.hebcal.com/holidays/), the Office of Personnel Management's
+[list](https://www.opm.gov/policy-data-oversight/pay-leave/federal-holidays/) and
+[Drik Panchang](https://www.drikpanchang.com/festivals/lakshmipuja/festivals-lakshmipuja-timings.html).
+Published dates for Diwali differ by a day in some years, so its note says "around". Jewish
+fast days and days of mourning are left out, because they are not days for decorations. So
+is Inauguration Day, a holiday only around Washington, D.C.
+
+What each note says about Riverhead links its source, and is in
+`web/lib/holiday-notes.ts`. The languages in the greeting for everyone are Spanish, one
+for each ancestry of at least 150 people in the Census Bureau's estimates
+(`web/public/data/communities.json`), and Hebrew for Temple Israel's congregation. To add a
+holiday, give it a line in `web/lib/holidays.ts`, a note, a drawing in
+`web/components/festive-shapes.tsx` and an icon in `web/components/FestiveDecorations.tsx`.
+
+---
+
+## Display settings
+
+The **Aa** button at the top of every page changes how the site looks on your device:
+
+- **Appearance**: light, dark or whatever your device uses.
+- **Colors**: the site's own, or Riverhead's. Riverhead's are the navy, green and gold of
+  the Town seal, as the Town's website shows it. The Town Board adopted a flag of green,
+  blue and white with that seal on it in 1984 (Resolution 653, as
+  [quoted by RiverheadLOCAL](https://riverheadlocal.com/2019/07/23/qa-on-a-riverhead-town-flag-refresh/)).
+  No resolution found so far names exact shades. The site is not the Town's, so its own
+  colors are the ones a new reader sees.
+- **Text size**: three sizes.
+- **Home page photos**: on or off. The top of the home page shows a different place in
+  Riverhead each day, from the air. The photos are the U.S. Department of Agriculture's,
+  from July and October 2024, and are in the public domain. Each has a caption. Turned
+  off, none is downloaded. They start off for anyone whose browser asks to save data or
+  for more contrast.
+
+To add a photo of your own, follow the note at the top of `web/lib/riverhead-photos.ts`.
 
 ---
 
@@ -401,10 +465,13 @@ This project uses publicly available records, including:
   the latest July 1 estimates (`web/public/data/census-pep.json`), which every
   per-resident figure divides by through `web/lib/population.ts`, ZIP code
   areas, and the American Community Survey's estimates of households with Social
-  Security income.
+  Security income and of the languages and ancestries people in the Town report
+  (`web/public/data/communities.json`).
 - **Social Security's trustees**: the 2026 annual report and their message to the
   public.
 - **Federal Audit Clearinghouse**: the federal awards in the Town's audits.
+- **U.S. Department of Agriculture**: the aerial photos on the home page, from its National
+  Agriculture Imagery Program.
 - **Bureau of Labor Statistics** New York-area inflation, as the St. Louis Fed
   republishes it.
 
@@ -675,6 +742,9 @@ from other projects.
   of every page in both.
 - The charts were redrawn so that each says what it shows, and 41 long pages
   open with a list of what is on them.
+- The top of the home page shows a place in Riverhead from the air, a different one each
+  day, and a choice of colors brings the Town seal's navy, green and gold to every page.
+  Both are in [Display settings](#display-settings).
 
 #### New pages
 - [Capital spending, 2019 to 2025](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/capital-spending/) and
@@ -682,7 +752,8 @@ from other projects.
 - [WoodSpring Suites rezoning](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/woodspring-hotel/) and
   [Social Security and Riverhead](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/social-security/)
 - One page that isn't in the menu. Look for the leaf.
-- Decorations for the holidays, if you know [what to type](#a-surprise-in-the-search-box).
+- Decorations for 27 holidays, season's greetings for Riverhead's communities among them, if you
+  know [what to type](#a-surprise-in-the-search-box). There is a Tomcat, too.
 - [Paid parking downtown](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/downtown-parking/),
   [Train station project](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/train-station/) and
   [Downtown Arts District](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/arts-district/)

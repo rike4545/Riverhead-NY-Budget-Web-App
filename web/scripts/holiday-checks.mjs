@@ -1,4 +1,5 @@
-// Drives the holiday easter egg (components/Festive.tsx) in a browser, on days that are and are not holidays.
+// Drives the easter eggs in the search boxes (components/Festive.tsx) in a browser: the holiday decorations, on days that
+// are and are not holidays, and the Tomcat flyby.
 // verify-browser.mjs runs this on every pull request; to run it alone against a server already serving the built site:
 //   node scripts/holiday-checks.mjs http://localhost:4319/Riverhead-NY-Budget-Web-App
 const PAGE = '/top-earners/', NEXT = '/reserves/'
@@ -33,7 +34,7 @@ export async function checkHolidays(browser, site, axeUrl) {
   const greeting = async (p, words) => note(p).getByRole('status').filter({ hasText: words }).waitFor().then(() => true, () => false)
   /** Scrolls to the footer and gives its icon time to load, even on a busy machine. */
   const offered = async (p) => { await p.locator('.rbl-foot').scrollIntoViewIfNeeded(); return p.locator('.rbl-foot-fest').waitFor({ timeout: 3000 }).then(() => true, () => false) }
-  const longest = (p) => p.evaluate(() => Math.max(0, ...document.getAnimations().filter((a) => /^fest-/.test(a.animationName ?? '')).map((a) => a.effect.getComputedTiming().endTime)))
+  const longest = (p) => p.evaluate(() => Math.max(0, ...document.getAnimations().filter((a) => /^(fest|fly)-/.test(a.animationName ?? '')).map((a) => a.effect.getComputedTiming().endTime)))
   const axe = async (p, is, what) => {
     if (!axeUrl) return
     await p.addScriptTag({ url: axeUrl })
@@ -56,8 +57,9 @@ export async function checkHolidays(browser, site, axeUrl) {
       await open(NEXT)
       is(await goesUp(p), 'the lights do not stay up on the next page')
       is(await note(p).isHidden() && await longest(p) === 0, 'on the next page the note opens again, or the lights move')
-      await type(await box(p), '/festive')
-      is(await isDown(p), '/festive again does not take them down')
+      const again = await box(p)
+      await type(again, '/festive'); is(await greeting(p, 'Season’s greetings, Riverhead.'), '/festive again does not bring the greeting for everyone')
+      await type(again, '/festive'); is(await isDown(p), 'the third /festive does not take them down')
       await open(PAGE)
       is(await isDown(p), 'they are back on the page after')
     }),
@@ -69,7 +71,66 @@ export async function checkHolidays(browser, site, axeUrl) {
       is((await note(p).innerText()).includes('again for Christmas'), 'the note does not say what /festive does next')
       await axe(p, is, 'the note in dark mode')
       await type(field, '/festive'); is(await greeting(p, 'Merry Christmas.'), 'the second /festive does not bring the Christmas lights')
-      await type(field, '/festive'); is(await isDown(p), 'the third /festive does not take them down')
+      await type(field, '/festive'); is(await greeting(p, 'Season’s greetings'), 'the third /festive does not bring the greeting for everyone')
+      await type(field, '/festive'); is(await isDown(p), 'the fourth /festive does not take them down')
+    }),
+    run('the greeting for everyone', '2026-12-23', PAGE, {}, async (p, is) => {
+      await type(await box(p), '/greetings'); await goesUp(p)
+      is(await greeting(p, 'Wading River'), 'the note does not greet the hamlets')
+      const tongues = await note(p).locator('.fest-tongues li').evaluateAll((all) => all.map((li) => li.lang))
+      is(tongues.length > 12 && new Set(tongues).size === tongues.length && tongues.every(Boolean), 'the greetings in other languages are missing, repeated or not marked with their language')
+      is(await p.locator('.fest-garland .fest-item').count() > 40, 'the string is bare')
+      await axe(p, is, 'the greeting for everyone')
+    }),
+    run('Kwanzaa’s third day', '2026-12-28', PAGE, {}, async (p, is) => {
+      const field = await box(p); await type(field, '/festive'); await goesUp(p)
+      is(await greeting(p, 'Ujima'), 'the note does not name the day’s principle')
+      is(await note(p).getByRole('status').locator('strong').getAttribute('lang') === 'sw', 'the Swahili greeting is not marked as Swahili')
+      is(await p.locator('.fest-garland .fest-flame').count() === 3, 'the third day does not show three lit candles')
+      const lit = await p.locator('.fest-garland .fest-item:has(.fest-flame) rect').evaluateAll((all) => all.map((r) => r.getAttribute('fill')).sort().join())
+      is(lit === '#23252b,#d2403f,#d2403f', `the black candle and the first two red ones are not the ones lit (${lit})`)
+    }),
+    run('Memorial Day', '2026-05-24', PAGE, {}, async (p, is) => {
+      is(!await offered(p), 'the footer offers decorations on Memorial Day weekend')
+      await p.evaluate(() => scrollTo(0, 0)); await type(await box(p), '/festive'); await goesUp(p)
+      is(await greeting(p, 'Remembering those who died in military service.') && await longest(p) === 0, 'the poppies move, or the note is not the day’s')
+    }),
+    run('the Fourth of July on a Saturday', '2026-07-02', PAGE, { colorScheme: 'dark' }, async (p, is) => {
+      await type(await box(p), '/4th of July'); await goesUp(p)
+      is(await greeting(p, 'Independence Day is Saturday, July 4. Federal offices close on Friday, July 3.'), 'the note does not say when offices close')
+      const ends = await longest(p); is(ends > 0 && ends < 5000, `something moves for ${Math.round(ends)} ms`)
+    }),
+    run('the Tomcat', '2026-07-15', '/', {}, async (p, is) => {
+      const field = p.locator('.home-search input'); await type(field, '/F-14')
+      const plane = p.locator('.fly-path'); await plane.waitFor()
+      is((await field.inputValue()) === '' && !p.url().includes('search'), 'the command is still in the box, or was searched for')
+      const ends = await longest(p); is(ends > 0 && ends < 5000, `it flies for ${Math.round(ends)} ms; it must be over within five seconds`)
+      /** Holds the flight at a moment, and gives where the plane is and how far its wings are swept back. */
+      const at = (ms) => p.evaluate((ms) => {
+        document.getAnimations().filter((a) => /^fly-/.test(a.animationName ?? '')).forEach((a) => { a.pause(); a.currentTime = ms })
+        const [a, b] = getComputedStyle(document.querySelector('.fly .fly-wing')).transform.match(/-?[\d.]+/g)?.map(Number) ?? [1, 0]
+        return { x: document.querySelector('.fly-path').getBoundingClientRect().x, sweep: Math.round((Math.atan2(-b, a) * 180) / Math.PI) }
+      }, ms)
+      const [start, middle, end] = [await at(500), await at(2000), await at(3400)]
+      is(start.x < middle.x && middle.x < end.x && start.sweep === 0 && middle.sweep > 5 && end.sweep === 48, `it does not cross with its wings sweeping back: ${JSON.stringify([start, middle, end])}`)
+      is(await p.evaluate(() => { const r = document.querySelector('.fly-path').getBoundingClientRect(); return !document.elementFromPoint(Math.min(innerWidth - 5, Math.max(5, r.x + 20)), r.y + 20)?.closest('.fly') }), 'the plane is in the way of clicks')
+      await p.evaluate(() => document.getAnimations().filter((a) => /^fly-/.test(a.animationName ?? '')).forEach((a) => a.finish()))
+      await plane.waitFor({ state: 'detached' }).catch(() => is(false, 'the plane stays after it has crossed'))
+      is(await greeting(p, 'It first flew from there on December 21, 1970.'), 'the note does not say where it first flew')
+      await axe(p, is, 'the Tomcat’s note')
+      await note(p).getByRole('button', { name: 'Fly it again' }).click(); is(await plane.waitFor().then(() => true, () => false), 'it does not fly again')
+      await type(field, '/purim'); await goesUp(p); is(await note(p).count() === 1 && await greeting(p, 'Happy Purim.'), 'its note stays up beside a holiday’s')
+      await type(field, '/tomcat'); await plane.waitFor(); is(await garland(p).count() === 1 && await p.locator('.fest-note:visible').count() === 1, 'it takes the decorations down, or two notes show')
+      await p.locator('.fest-note:visible').getByRole('button', { name: 'Hide this note' }).click(); is(await p.locator('.fest-note:visible').count() === 0 && await field.evaluate((e) => e === document.activeElement), 'closing its note does not return the keyboard to the search box')
+    }),
+    run('the Tomcat’s note, from the menu’s search', '2026-07-15', PAGE, {}, async (p, is) => {
+      await type(await box(p), '/tomcat'); await note(p).waitFor()
+      await note(p).getByText('One stands beside').click(); await note(p).getByRole('button', { name: 'Hide this note' }).click()
+      is(await p.evaluate(() => document.activeElement?.matches('.nav-find-button, .nav-toggle, .nav-field input')), 'closing it after the menu has closed leaves the keyboard nowhere')
+    }),
+    run('the Tomcat under reduced motion', '2026-07-15', '/', { reducedMotion: 'reduce' }, async (p, is) => {
+      await type(p.locator('.home-search input'), '/tomcat'); await note(p).waitFor()
+      is(await longest(p) === 0 && await p.locator('.fly').isHidden() && await p.locator('.fly-still').isVisible(), 'something moves, or the plane is not shown still')
     }),
     run('a holiday by name, on the home page', '2026-12-23', '/', {}, async (p, is) => {
       const field = p.locator('.home-search input')
@@ -111,14 +172,16 @@ export async function checkHolidays(browser, site, axeUrl) {
       await type(await box(p), '/festive'); is(await goesUp(p) && await longest(p) === 0, 'something moves, or nothing goes up')
     }),
     // The iPhone app's web view: Apple's rules bar hidden features.
-    run('inside the iPhone app', '2026-12-23', PAGE, { userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_6 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148', viewport: { width: 390, height: 844 } }, async (p, is) => {
+    run('inside the iPhone app', '2026-12-23', PAGE, { userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_6 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148', viewport: { width: 390, height: 844 } }, async (p, is, open) => {
       const field = await box(p); await field.fill('/festive'); await p.waitForTimeout(150)
       await field.press('Enter'); await p.waitForURL(/\/search\//).catch(() => is(false, 'the command is not treated as an ordinary search'))
       is(await p.locator('.fest-garland').count() === 0, 'decorations go up')
+      await open(PAGE); const again = await box(p); await again.fill('/tomcat'); await p.waitForTimeout(150)
+      await again.press('Enter'); await p.waitForURL(/\/search\//).catch(() => is(false, 'the Tomcat’s command is not treated as an ordinary search'))
     }),
-    ...[['hanukkah', 320, '130'], ['sukkot', 320, '100'], ['christmas', 390, '130']].map(([key, width, zoom]) => run(`/${key} at ${width}px, text at ${zoom}%`, '2026-12-23', '/', { viewport: { width, height: 700 }, isMobile: true, hasTouch: true }, async (p, is) => {
+    ...[['hanukkah', 320, '130'], ['greetings', 320, '130'], ['kwanzaa', 320, '100'], ['tomcat', 390, '130']].map(([key, width, zoom]) => run(`/${key} at ${width}px, text at ${zoom}%`, '2026-12-23', '/', { viewport: { width, height: 700 }, isMobile: true, hasTouch: true }, async (p, is) => {
       await p.evaluate((z) => document.documentElement.setAttribute('data-zoom', z), zoom)
-      await type(p.locator('.home-search input'), `/${key}`); await goesUp(p); await note(p).waitFor()
+      await type(p.locator('.home-search input'), `/${key}`); await note(p).waitFor(); if (key !== 'tomcat') await goesUp(p)
       const r = await note(p).evaluate((e) => { const b = e.getBoundingClientRect(); return { left: b.left, right: b.right, top: b.top, bottom: b.bottom, w: innerWidth, h: innerHeight } })
       is(r.left >= 0 && r.right <= r.w + 1 && r.top >= 0 && r.bottom <= r.h + 1, `the note runs off the screen: ${JSON.stringify(r)}`)
       is(await p.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1), 'the page scrolls sideways')

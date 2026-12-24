@@ -14,7 +14,9 @@ Keep it under ~40 lines. Update it at the end of every working session. This rep
 - Elected officials' terms live in `web/public/data/office-terms.json`; attendance, history, pensions, campaign finance and election pages read them. Older minutes for attendance (2015 to 2024) are kept, cut down, in `etl/data/past-minutes`.
 - The menu lives in `web/lib/site-menu.ts`. A page's topic, colour and last list all come from it. The README's page list follows it: when a page is added, renamed or moved, change both.
 - All three repos are under CC BY 4.0 since November 11, 2026.
-- `/festive` in a search box puts up holiday decorations (`components/Festive.tsx`, rules in `DESIGN.md`). It is ignored inside the iPhone app's web view, because Apple's rules bar hidden features, and has no native copy in either app.
+- `/festive` in a search box puts up holiday decorations and `/tomcat` flies an F-14 (`components/Festive.tsx`, rules in `DESIGN.md`). Both are ignored inside the iPhone app's web view, because Apple's rules bar hidden features, and neither app has a native copy.
+- Riverhead's colors (Display settings) are the Town seal's, read from the Town's website. No resolution found so far names exact shades. The home page's photos are the USDA's 2024 aerial ones, in the public domain (`lib/riverhead-photos.ts`). Both are website only; neither app has them.
+- Never link grummanpark.org: the domain now belongs to a gambling site.
 - Pressed color-swatch text uses `--rbl-on-fill` (white in light mode, navy in dark) so it meets contrast in both themes.
 
 ## Verify (run before calling anything done)
@@ -24,7 +26,7 @@ cd web && npm install && npx tsc --noEmit && npm run verify:quiet
 ```
 Expected: every ETL test passes and verify reports no failures (a subset of `quality-gate.yml`, which also rebuilds ETL data, verifies authority sources and runs browser accessibility checks). Meeting-record steps are in `CLAUDE.md`.
 Tap targets: `node scripts/audit-targets.mjs --width 390`, then `--width 1280` (from `web/`).
-CI's browser check (`scripts/verify-browser.mjs`) measures the contrast of every page's controls and text in light and dark mode, and sideways scroll at 1280px. Its axe rules run in light mode, on 11 pages.
+CI's browser check (`scripts/verify-browser.mjs`) measures the contrast of every page's controls and text in light and dark mode and in both color schemes, the words over each home page photo, and sideways scroll at 1280px. Its axe rules run in light mode, on 11 pages.
 
 ## Open questions / deferred
 - The County had not certified the November 3, 2026 count by December 22. When it does: `lib/election-results-2026.ts`, `office-terms.json`, `board-elections.json` and both apps.
@@ -43,6 +45,6 @@ CI's browser check (`scripts/verify-browser.mjs`) measures the contrast of every
 - Render-blocking CSS (70 to 140 ms), legacy JavaScript (about 12 KiB) and Google Analytics main-thread cost: product and analytics decisions.
 
 ## Pick up here
-Review and merge the holiday easter eggs (website only). Next: the County's certified count when it comes, and the first scheduled check for new campaign committees (December 28).
+Review and merge PR #262 (website only): holiday easter eggs with season's greetings and federal holidays, the F-14, Riverhead's colors and the home page's photos. Next: the County's certified count when it comes, and the first scheduled check for new campaign committees (December 28).
 
 _Last updated: 2026-12-23_

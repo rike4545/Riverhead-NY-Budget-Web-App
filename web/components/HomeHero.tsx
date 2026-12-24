@@ -2,17 +2,20 @@ import { Fragment } from 'react'
 import { Search } from 'lucide-react'
 import farmland from '../public/data/geo/riverhead-farmland-shape.json'
 import { base } from '../lib/site-menu'
+import { HomePhotoCredit, HomePhotos } from './HomePhotos'
 import { TOWN_VIEWBOX, townOutline } from './TownShape'
 
 // The home page's banner: what the site is, a search, and the Town itself. The
 // map is the County's own outline and preserved farmland, drawn by
 // etl/build_town_shape.py; the caption says what the green is and links to the
-// page about it. The search is a plain form, so it works without scripts.
+// page about it. The search is a plain form, so it works without scripts. Behind it
+// all is a photo of somewhere in the Town, which a reader can turn off.
 const TRY = ['overtime', 'Town Square', 'fund balance', 'paving']
 
 export default function HomeHero() {
   return (
     <header className="home-hero">
+      <HomePhotos />
       <div className="rbl-wrap">
         <div className="home-hero-text">
           <h1 id="home-title">Riverhead’s Town budget, from the Town’s own records</h1>
@@ -32,6 +35,7 @@ export default function HomeHero() {
           </svg>
           <figcaption>The Town of Riverhead, from County maps. <a href={`${base}/preserved-land/`}>The green is preserved farmland →</a></figcaption>
         </figure>
+        <HomePhotoCredit />
       </div>
     </header>
   )
