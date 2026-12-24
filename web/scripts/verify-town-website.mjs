@@ -63,8 +63,10 @@ else {
   if (/\b(violat|illegal|unlawful|in breach|noncomplian|non-complian)/i.test(t)) fail('the page says or suggests that a law was broken')
   const hosts = new Set([...html.matchAll(/<main[\s\S]*<\/main>/g)].flatMap((m) => [...m[0].matchAll(/href="https:\/\/([^/"]+)/g)].map((x) => x[1])))
   for (const h of hosts) if (!['www.ada.gov', 'www.townofriverheadny.gov', 'riverheadny.portal.civicclerk.com', 'tax.egov.basgov.com', 'docaccess.com', 'www.w3.org', 'github.com'].includes(h)) fail(`the page links to ${h}`)
-  const own = plain(readFileSync(out('accessibility'), 'utf8')), checks = read('scripts/a11y-checks.mjs')
-  for (const s of ['We aim for WCAG 2.2, Level AA', 'People who use screen readers have not tested it', 'Report it on GitHub']) if (!own.includes(s)) fail(`/accessibility/ does not say "${s}"`)
+  const page = readFileSync(out('accessibility'), 'utf8'), own = plain(page), checks = read('scripts/a11y-checks.mjs')
+  // What an accessibility statement needs: a commitment, that the work goes on, the standard, and a direct way to reach someone.
+  for (const s of ['We want everyone to be able to use this site, and we keep working on it', 'We aim for WCAG 2.2, Level AA', "You don't need an account", 'People who use screen readers have not tested it']) if (!own.includes(squash(s))) fail(`/accessibility/ does not say "${s}"`)
+  if (!page.includes('href="https://rb98.xyz/index.html#support"')) fail('/accessibility/ does not lead to the support page'); if (/<main[\s\S]*github\.com[\s\S]*<\/main>/.test(page)) fail('/accessibility/ sends people to GitHub, where they need an account')
   if (!["'wcag22aa'", "'wcag21aa'", 'width: 320', 'faintEdges', 'unseenStops', 'pastTheEdge'].every((s) => checks.includes(s)) || !read('scripts/verify-browser.mjs').includes('checkAccessibility(browser')) fail('/accessibility/ describes checks that scripts/a11y-checks.mjs no longer makes')
   for (const p of ['', 'tax-bill', 'meetings']) if (!/<footer[\s\S]*href="[^"]*\/accessibility\/"[\s\S]*<\/footer>/.test(readFileSync(out(p), 'utf8'))) fail(`the footer of /${p} does not link /accessibility/`)
 }
