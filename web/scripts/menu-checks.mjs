@@ -2,12 +2,15 @@
 // with the two other things every page opens with: the masthead's name and the "On this page" list.
 // verify-browser.mjs runs this on every pull request; to run it alone against a server already serving the built site:
 //   node scripts/menu-checks.mjs http://localhost:4319/Riverhead-NY-Budget-Web-App
+import { steady } from './steady.mjs'
+
 const PAGE = '/top-earners/' // a page inside a topic ("Pay and staff"), long enough to scroll
 
 export async function checkMenu(browser, site, axeUrl) {
   const problems = []
   const run = async (name, options, body) => {
     const context = await browser.newContext({ deviceScaleFactor: 1, reducedMotion: 'reduce', ...options })
+    await steady(context)
     const page = await context.newPage()
     page.setDefaultTimeout(6000)
     const is = (ok, what) => { if (!ok) problems.push(`${name}: ${what}`) }

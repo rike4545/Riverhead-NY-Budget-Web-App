@@ -326,14 +326,20 @@ when the tab closes. The answer is built only from the
 most relevant search records, and it cites them by number, so every answer
 can be traced to a real record.
 
-### A surprise in the search box
+### Holiday decorations
 
-Type `/festive` in the site's search, on any page, and press Return. The command
-disappears, and decorations for the holiday that is on go up around the search box
-and along the top of every page. They stay up while you look around, until you type
-`/festive` again or close the tab. When holidays overlap, `/festive` shows one,
-then the next. When none is on, it shows the next one coming. During a holiday, an
-icon beside the leaf at the foot of each page does the same, without typing.
+On a holiday the site decorates itself: a string of lights, candles or flowers along the
+top of every page. Each holiday has its own days, about 74 in a year. Christmas and New
+Year's begin the day before, Jewish holidays run from sundown to sundown in Riverhead, and
+the season's greetings fill the days between them from December 1 to January 7. Nothing
+goes up on Yom Kippur or Memorial Day. To turn this off, use the icon beside the leaf at
+the foot of the page, or [Display settings](#display-settings).
+
+There is a surprise in the search box too. Type `/festive` on any page and press Return.
+The command disappears, the decorations go around the search box as well, and a note says
+what they are. They stay up while you look around, until you type `/festive` again or close
+the tab. When holidays overlap, `/festive` shows one, then the next. When none is on, it
+shows the next one coming.
 
 Each one also has its own command, at any time of year. Capitals, spaces, dashes and
 accents don't matter.
@@ -406,7 +412,10 @@ holiday, give it a line in `web/lib/holidays.ts`, a note, a drawing in
 
 The **Aa** button at the top of every page changes how the site looks on your device:
 
-- **Appearance**: light, dark or whatever your device uses.
+- **Appearance**: automatic, light or dark. Automatic is dark from sunset to sunrise in
+  Riverhead, and whenever your device is set to dark. It changes while a page is open.
+  `web/lib/sun.ts` works out the times, and `web/scripts/verify-sun.mjs` checks them against
+  the U.S. Naval Observatory's [table](https://aa.usno.navy.mil/data/RS_OneYear).
 - **Colors**: the site's own, or Riverhead's. Riverhead's are the navy, green and gold of
   the Town seal, as the Town's website shows it. The Town Board adopted a flag of green,
   blue and white with that seal on it in 1984 (Resolution 653, as
@@ -419,6 +428,8 @@ The **Aa** button at the top of every page changes how the site looks on your de
   from July and October 2024, and are in the public domain. Each has a caption. Turned
   off, none is downloaded. They start off for anyone whose browser asks to save data or
   for more contrast.
+- **Holiday decorations**: on or off, with today's holiday or the next one. They start off
+  for the same readers as the photos.
 
 To add a photo of your own, follow the note at the top of `web/lib/riverhead-photos.ts`.
 

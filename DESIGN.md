@@ -60,8 +60,8 @@ accents, a little gold, and tinted panels for status (info, warning, success,
 danger). Every colour is a `--rbl-*` token in `web/app/layout.tsx`. The focus
 ring, text selection, scrollbars and caret take their colours from those tokens
 too. Each token also has a dark value (`DARK_TOKENS` in the same file), used
-when a reader picks dark mode or their system is set to it, so check a new
-screen in both.
+when a reader picks dark mode, when their device is set to it, and from sunset
+to sunrise in Riverhead (`web/lib/sun.ts`), so check a new screen in both.
 
 The tokens a new screen needs most, with their values in `layout.tsx`:
 
@@ -290,24 +290,31 @@ promo cards, gradients, glass, confetti, decorative illustrations, or photos any
 the home page's banner.
 When a page feels empty, the fix is a clearer sentence, not more chrome.
 
-### The easter eggs
+### Holiday decorations and the easter eggs
 
-The exceptions are the decorations behind `/festive` (`components/Festive.tsx`) and the
-F-14 behind `/tomcat` (`components/Flyby.tsx`), because no one sees them without asking.
-They keep to these rules:
+The exceptions are the holiday decorations (`components/Festive.tsx`) and the F-14 behind
+`/tomcat` (`components/Flyby.tsx`). They keep to these rules:
 
-- Nothing goes up by itself, no page mentions them, and no page loads them until a
-  reader types a command or, during a holiday, reaches the footer.
-- Decorations hang from the masthead and around a search box. They never cover words, never
-  take a click, and clear away while the masthead follows a reader up the page.
+- On a holiday's own days a string of shapes goes up along the masthead by itself
+  (`onItsOwn` in `web/lib/holidays.ts`): Christmas and New Year's from the day before, a
+  Jewish holiday from sundown to sundown, and the season's greetings on the days between
+  them in December. A holiday of one day comes before one that lasts a week, and two alike
+  take turns, so none is always second.
+- What goes up by itself is only that string. No note opens, nothing on the page moves to
+  make room, and the drawings are fetched once the page is idle. Display settings and the
+  icon in the footer turn it off, and it stays off. It starts off for a reader who saves
+  data or asks for more contrast, and is never in the iPhone app's web view.
+- The commands stay a surprise, and no page mentions them. `/festive` also decorates the
+  search box, and opens a note that says what it is, when it falls and how to take it down.
+- Decorations never cover words, never take a click, and clear away while the masthead
+  follows a reader up the page.
 - Everything stops within five seconds. Decorations then hold still, and the plane is gone.
   Under reduced motion nothing moves at all.
-- A note says what it is, when it falls and how to take it down.
 - They are drawn flat, in their own colours, with no emoji and no confetti, and no
   flag that could be a country's.
-- Solemn days are treated as solemn. Yom Kippur is one still candle and Memorial Day is
-  poppies that don't move, and the footer offers neither. Jewish fast days and days of
-  mourning are left out.
+- Solemn days are treated as solemn. Nothing goes up by itself on Yom Kippur or Memorial
+  Day, and the footer offers neither. Asked for, Yom Kippur is one still candle and Memorial
+  Day is poppies that don't move. Jewish fast days and days of mourning are left out.
 - A community's greeting says only what a linked source says about it here, in its own
   words where it has them, marked with the language.
 - Kwanzaa's symbols appear only by themselves. The people who set out the holiday ask that

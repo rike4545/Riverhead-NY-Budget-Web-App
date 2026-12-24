@@ -7,6 +7,7 @@
 // verify-browser.mjs runs this on every pull request; to run it alone against a server already serving the built site:
 //   node scripts/home-photo-checks.mjs http://localhost:4319/Riverhead-NY-Budget-Web-App
 import { load } from './load-ts.mjs'
+import { steady } from './steady.mjs'
 
 const { PHOTOS } = load('lib/riverhead-photos.ts')
 
@@ -45,6 +46,7 @@ export async function checkHomePhotos(browser, site) {
   let measured = 0
   const open = async (name, options, saved, body) => {
     const { contrast, saveData, missing, ...rest } = options, context = await browser.newContext({ deviceScaleFactor: 1, reducedMotion: 'reduce', ...rest }), page = await context.newPage(), fetched = []
+    await steady(context)
     page.setDefaultTimeout(9000)
     const is = (ok, what) => { if (!ok) problems.push(`${name}: ${what}`) }
     page.on('pageerror', (e) => problems.push(`${name}: ${String(e).slice(0, 200)}`))

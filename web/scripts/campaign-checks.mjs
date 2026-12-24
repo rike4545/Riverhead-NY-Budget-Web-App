@@ -9,6 +9,7 @@
 import { readFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { load } from './load-ts.mjs'
+import { steady } from './steady.mjs'
 
 const require = createRequire(import.meta.url)
 const axe = readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8')
@@ -35,6 +36,7 @@ export async function checkCampaign(browser, site) {
   let panels = 0
   const visit = async (name, options, body, hash = '') => {
     const context = await browser.newContext({ deviceScaleFactor: 1, viewport: { width: 1280, height: 900 }, reducedMotion: 'reduce', timezoneId: 'America/New_York', ...options }), page = await context.newPage(), asked = []
+    await steady(context)
     page.setDefaultTimeout(8000)
     const is = (ok, what) => { if (!ok) problems.push(`${name}: ${what}`) }
     page.on('pageerror', (e) => problems.push(`${name}: ${String(e).slice(0, 200)}`))

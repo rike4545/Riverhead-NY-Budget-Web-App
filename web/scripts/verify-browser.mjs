@@ -2,10 +2,12 @@
 // The W3C checker validates markup; this pass checks the rendered experience at
 // phone and desktop widths and runs axe against representative resident workflows.
 import { createServer } from 'node:http'
+import { checkAppearance } from './appearance-checks.mjs'
 import { checkCampaign } from './campaign-checks.mjs'
 import { checkHolidays } from './holiday-checks.mjs'
 import { checkHomePhotos } from './home-photo-checks.mjs'
 import { checkMenu } from './menu-checks.mjs'
+import { steady } from './steady.mjs'
 import { checkWaking } from './wake-checks.mjs'
 import { createReadStream, existsSync, mkdirSync, readdirSync, statSync, writeFileSync } from 'node:fs'
 import { extname, join, resolve, sep } from 'node:path'
@@ -33,6 +35,7 @@ const holidayIssues = []
 let homePhotos = { problems: [], measured: 0, photos: 0 }
 let waking = { problems: [], pages: 0 }
 let campaign = { problems: [], panels: 0 }
+let appearance = { problems: [], cases: 0 }
 let controlPagesChecked = 0
 const mime = {
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8',
@@ -78,6 +81,7 @@ const browser = await chromium.launch({ headless: true })
 
 try {
   const page = await browser.newPage({ viewport: { width: 1280, height: 900 }, deviceScaleFactor: 1 })
+  await steady(page.context())
   page.setDefaultTimeout(15000)
 
   for (const route of routes) {
@@ -163,6 +167,7 @@ try {
   }
   walk(out, '')
   const themed = await browser.newContext({ viewport: { width: 1280, height: 900 }, deviceScaleFactor: 1, colorScheme: 'dark', reducedMotion: 'reduce' })
+  await steady(themed)
   const queue = [...pages.sort()]
   const checkRoute = async (route) => {
     const tab = await themed.newPage()
@@ -203,6 +208,8 @@ try {
   waking = await checkWaking(browser, `${origin}${basePath}`)
   // Campaign finance: every person's panel, and their donors and years from the State.
   campaign = await checkCampaign(browser, `${origin}${basePath}`)
+  // Light and dark as the sun rises and sets, and as a reader chooses.
+  appearance = await checkAppearance(browser, `${origin}${basePath}`)
 } finally {
   await browser.close()
   await new Promise((resolveClose) => server.close(resolveClose))
@@ -283,6 +290,7 @@ const report = {
   homePhotoIssues: homePhotos.problems,
   wakingIssues: waking.problems,
   campaignIssues: campaign.problems,
+  appearanceIssues: appearance.problems,
   accessibility,
 }
 writeFileSync(reportPath, JSON.stringify(report, null, 2) + '\n')
@@ -293,8 +301,9 @@ console.log(`Easter eggs: ${holidayIssues.length} problem(s) with the holidays, 
 console.log(`Home page photos: ${homePhotos.problems.length} problem(s) with ${homePhotos.measured} lines of words over ${homePhotos.photos} photos.`)
 console.log(`Waking up: ${waking.problems.length} problem(s) with ${waking.pages} pages opened on a later day, in another time zone and language.`)
 console.log(`Campaign page: ${campaign.problems.length} problem(s) with ${campaign.panels} people's panels, their donors and years.`)
+console.log(`Appearance: ${appearance.problems.length} problem(s) in ${appearance.cases} cases by day, by night and as the sun sets.`)
 console.log(`Visual QA screenshots and full accessibility report: ${reportPath}`)
-if (failures.length || layoutIssues.length || counts.critical > 0 || controlIssues.length || controlPagesChecked === 0 || menuIssues.length || holidayIssues.length || homePhotos.problems.length || homePhotos.measured === 0 || waking.problems.length || waking.pages === 0 || campaign.problems.length) {
+if (failures.length || layoutIssues.length || counts.critical > 0 || controlIssues.length || controlPagesChecked === 0 || menuIssues.length || holidayIssues.length || homePhotos.problems.length || homePhotos.measured === 0 || waking.problems.length || waking.pages === 0 || campaign.problems.length || appearance.problems.length || appearance.cases === 0) {
   for (const issue of failures) console.error(`BROWSER VERIFY FAILED: ${issue.route}: ${issue.issue}`)
   for (const issue of layoutIssues) console.error(`LAYOUT ISSUE: ${issue.route}: ${JSON.stringify(issue)}`)
   for (const c of controlIssues) console.error(`CONTRAST: ${c.route} (${c.scheme ?? 'load'}): ${c.issue ?? `${c.control} is ${c.ratio}:1, needs ${c.need}:1 (${c.colors})`}`)
@@ -305,6 +314,8 @@ if (failures.length || layoutIssues.length || counts.critical > 0 || controlIssu
   for (const w of waking.problems) console.error(`WAKING UP: ${w}`)
   if (waking.pages === 0) console.error('WAKING UP: no pages were opened')
   for (const c of campaign.problems) console.error(`CAMPAIGN PAGE: ${c}`)
+  for (const a of appearance.problems) console.error(`APPEARANCE: ${a}`)
+  if (appearance.cases === 0) console.error('APPEARANCE: no cases were tried')
   if (controlPagesChecked === 0) console.error('CONTRAST: no pages were checked')
   if (counts.critical > 0) console.error(`ACCESSIBILITY: ${counts.critical} critical axe violation group(s); see ${reportPath}`)
   process.exitCode = 1

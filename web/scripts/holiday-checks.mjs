@@ -1,16 +1,19 @@
-// Drives the easter eggs in the search boxes (components/Festive.tsx) in a browser: the holiday decorations, on days that
-// are and are not holidays, and the Tomcat flyby.
+// Drives the holiday decorations (components/Festive.tsx) in a browser: going up by themselves on a holiday, and the easter
+// eggs in the search boxes, /festive and the Tomcat flyby, on days that are and are not holidays.
 // verify-browser.mjs runs this on every pull request; to run it alone against a server already serving the built site:
 //   node scripts/holiday-checks.mjs http://localhost:4319/Riverhead-NY-Budget-Web-App
 const PAGE = '/top-earners/', NEXT = '/reserves/'
 
 export async function checkHolidays(browser, site, axeUrl) {
   const problems = [], visits = []
-  /** Adds a visit: a page on a day, in New York, and what to check there. */
+  /** Adds a visit: a page on a day, in New York, and what to check there. Nothing goes up by itself unless it says `auto`, so the rest see only what a reader asks for. */
   const run = (...visit) => visits.push(visit)
-  const make = async (name, day, path, options, body) => {
+  const make = async (name, day, path, { auto, flows, contrast, saveData, ...options }, body) => {
     const context = await browser.newContext({ deviceScaleFactor: 1, viewport: { width: 1280, height: 760 }, ...options })
-    const page = await context.newPage()
+    const page = await context.newPage(), when = new Date(day.includes('T') ? day : `${day}T19:00:00Z`)
+    if (contrast) await page.emulateMedia({ contrast })
+    if (!auto) await context.addInitScript(() => { if (!localStorage.getItem('rbl-decorations')) localStorage.setItem('rbl-decorations', 'off') })
+    if (saveData) await context.addInitScript(() => Object.defineProperty(navigator, 'connection', { value: { saveData: true } }))
     page.setDefaultTimeout(8000)
     const is = (ok, what) => { if (!ok) problems.push(`${name}: ${what}`) }
     page.on('pageerror', (e) => problems.push(`${name}: ${String(e).slice(0, 200)}`))
@@ -20,11 +23,11 @@ export async function checkHolidays(browser, site, axeUrl) {
       await page.evaluate(() => new Promise((done) => requestAnimationFrame(() => setTimeout(done, 80)))) // React sets its listeners just after
     }
     try {
-      await page.clock.setFixedTime(new Date(`${day}T19:00:00Z`))
+      if (flows) await page.clock.install({ time: when }); else await page.clock.setFixedTime(when)
       // The plane is held where it starts, so a slow machine can't miss it. The checks move it.
       await page.addInitScript(() => addEventListener('animationstart', (e) => { if (e.animationName === 'fly-over') document.getAnimations().filter((a) => /^fly-/.test(a.animationName ?? '')).forEach((a) => a.pause()) }, true))
       await open(path)
-      await body(page, is, open)
+      await body(page, is, open, context)
     } catch (error) { problems.push(`${name}: ${String(error).split('\n').slice(0, 2).join(' ').slice(0, 260)}`) }
     await context.close()
   }
@@ -49,6 +52,57 @@ export async function checkHolidays(browser, site, axeUrl) {
     const bad = await p.evaluate(async () => (await window.axe.run('.fest-note', { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'] } })).violations.map((v) => `${v.id}: ${v.nodes[0].html.slice(0, 120)}`))
     is(bad.length === 0, `axe, ${what}: ${bad.join(' | ')}`)
   }
+
+  /** Whether the string stays down, given time for the calendar to have put it up: it waits for an idle moment, then for the drawings. */
+  const staysDown = async (p) => { await p.evaluate(() => new Promise((done) => requestIdleCallback(() => setTimeout(done, 350), { timeout: 3000 }))); return (await p.locator('.fest-garland, .fest-wrap').count()) === 0 }
+  const which = (p) => p.locator('.fest-garland').getAttribute('data-holiday')
+  const setting = (p) => p.getByRole('group', { name: 'Holiday decorations' })
+  const drawings = (p) => p.evaluate(async () => (await Promise.all(performance.getEntriesByType('resource').filter((r) => r.name.endsWith('.js') && r.name.startsWith(location.origin)).map((r) => fetch(r.name).then((x) => x.text())))).some((js) => js.includes('fest-garland')))
+
+  run('by itself, two days before Christmas', '2026-12-23', PAGE, { auto: true }, async (p, is, open) => {
+    is(await goesUp(p) && await which(p) === 'greetings', 'the season’s greetings do not go up by themselves')
+    is(await note(p).isHidden() && await p.locator('.fest-wrap').count() === 0, 'a note opens, or the search box is decorated, without anyone asking')
+    const ends = await longest(p); is(ends > 0 && ends < 5000, `something moves for ${Math.round(ends)} ms; it must hold still within five seconds`)
+    const place = () => p.evaluate(() => [document.querySelector('main h1, h1').getBoundingClientRect().top + scrollY, document.documentElement.scrollHeight].join())
+    const withThem = await place()
+    await open(NEXT); is(await goesUp(p) && await longest(p) === 0, 'they are not up on the next page, or they move again')
+    await open(PAGE); await goesUp(p)
+    const icon = p.locator('.rbl-foot-fest'); is(await offered(p, 9000) && await icon.getAttribute('aria-pressed') === 'true' && await icon.getAttribute('aria-label') === 'Season’s greetings decorations', 'the footer’s icon does not say that they are up')
+    await icon.click(); is(await isDown(p), 'the icon does not take them down'); is(await place() === withThem, 'they move the page when they go up or come down')
+    await open(NEXT); is(await staysDown(p), 'once taken down, they are back on the next page')
+    await p.locator('.display-settings-trigger').click()
+    is(await setting(p).getByRole('button', { name: 'Off' }).getAttribute('aria-pressed') === 'true', 'Display settings does not say that they are off')
+    await setting(p).getByRole('button', { name: 'On' }).click(); is(await goesUp(p), 'turning them on in Display settings does nothing')
+    is((await p.locator('.display-panel').innerText()).includes('Today: Season’s greetings.'), 'Display settings does not say what today is')
+    await setting(p).getByRole('button', { name: 'Off' }).click(); is(await isDown(p), 'turning them off in Display settings does nothing')
+  })
+  run('/festive, when they are already up', '2026-12-23', PAGE, { auto: true }, async (p, is, open, context) => {
+    await goesUp(p); const field = await box(p); await type(field, '/festive')
+    is(await greeting(p, 'Merry Christmas.') && await p.locator('.nav-field .fest-wrap').count() === 1, 'the note and the lights around the search box do not come')
+    await note(p).getByRole('button', { name: 'Take them down' }).click(); is(await isDown(p), 'the button does not take them down')
+    await open(NEXT); is(await staysDown(p), 'they are back on the next page')
+    const later = await context.newPage(); await later.goto(`${site}${PAGE}`, { waitUntil: 'networkidle' }); is(await goesUp(later), 'they stay down in a new tab, though the setting is on')
+  })
+  run('/christmas, when Christmas is already up', '2026-12-24', PAGE, { auto: true }, async (p, is) => {
+    await goesUp(p); is(await which(p) === 'christmas', 'Christmas Eve does not have its lights')
+    await type(await box(p), '/christmas'); is(await greeting(p, 'Merry Christmas.') && await garland(p).count() === 1, 'its own command takes them down')
+    await p.locator('.display-settings-trigger').click(); await setting(p).getByRole('button', { name: 'Off' }).click(); is(await isDown(p) && await note(p).isHidden(), 'turning decorations off leaves what a reader put up')
+  })
+  run('as the sun sets on the first night of Hanukkah', '2026-12-04T16:00:00-05:00', PAGE, { auto: true, flows: true }, async (p, is) => {
+    is(await goesUp(p) && await which(p) === 'greetings', 'the greetings are not up in the afternoon')
+    await p.clock.fastForward('30:00')
+    is(await p.locator('.fest-garland[data-holiday=hanukkah] .fest-flame').nth(1).waitFor({ state: 'attached' }).then(() => true, () => false) && await p.locator('.fest-garland .fest-flame').count() === 2, 'the first candle and the shamash are not lit after sundown')
+  })
+  for (const [name, day] of [['Yom Kippur', '2026-09-21'], ['Memorial Day', '2026-05-25'], ['an ordinary day', '2026-07-15']]) run(`nothing by itself on ${name}`, day, PAGE, { auto: true }, async (p, is) => {
+    is(await staysDown(p), 'something goes up'); is(!await drawings(p), 'the drawings are fetched')
+    await p.locator('.display-settings-trigger').click(); is(/Next: (Sukkot, September 26|Juneteenth, June 19|Labor Day, September 7)\./.test(await p.locator('.display-panel').innerText()), 'Display settings does not say which is next')
+  })
+  for (const [name, options] of [['saves data', { saveData: true }], ['asks for more contrast', { contrast: 'more' }]]) run(`Christmas, for a reader whose browser ${name}`, '2026-12-25', PAGE, { auto: true, ...options }, async (p, is) => {
+    is(await staysDown(p) && !await drawings(p), 'they go up'); await p.locator('.display-settings-trigger').click(); await setting(p).getByRole('button', { name: 'On' }).click(); is(await goesUp(p), 'they cannot be turned on')
+  })
+  run('Christmas by itself, under reduced motion, on a phone', '2026-12-25', '/', { auto: true, reducedMotion: 'reduce', viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true }, async (p, is) => {
+    is(await goesUp(p) && await longest(p) === 0, 'something moves, or nothing goes up'); is(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'the page scrolls sideways')
+  })
 
   run('in the menu’s search on December 23', '2026-12-23', PAGE, {}, async (p, is, open) => {
     const field = await box(p)
@@ -179,7 +233,8 @@ export async function checkHolidays(browser, site, axeUrl) {
     await type(await box(p), '/festive'); is(await goesUp(p) && await longest(p) === 0, 'something moves, or nothing goes up')
   })
   // The iPhone app's web view: Apple's rules bar hidden features.
-  run('inside the iPhone app', '2026-12-23', PAGE, { userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_6 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148', viewport: { width: 390, height: 844 } }, async (p, is, open) => {
+  run('inside the iPhone app', '2026-12-23', PAGE, { auto: true, userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_6 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148', viewport: { width: 390, height: 844 } }, async (p, is, open) => {
+    is(await staysDown(p), 'decorations go up by themselves')
     const field = await box(p); await field.fill('/festive'); await p.waitForTimeout(150)
     await field.press('Enter'); await p.waitForURL(/\/search\//).catch(() => is(false, 'the command is not treated as an ordinary search'))
     is(await p.locator('.fest-garland').count() === 0, 'decorations go up')

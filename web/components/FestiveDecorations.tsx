@@ -7,9 +7,10 @@ import { HOLIDAYS, holiday, today, yearOf, type HolidayKey } from '../lib/holida
 import { GROUPS, NOTES, TONGUES, candles, datesIn, when } from '../lib/holiday-notes'
 import { Candle, DECOR, Leaf, type Decor } from './festive-shapes'
 
-// The decorations themselves (components/Festive.tsx puts them up): a string of shapes along the masthead's lower
-// edge, the same shapes around each search box, a note that says which holiday it is and how to take them down, and,
-// in season, an icon beside the leaf in the footer. The styles are in site.css, "Holiday decorations".
+// The decorations themselves (components/Festive.tsx puts them up): a string of shapes along the masthead's lower edge;
+// when a reader has asked for them, the same shapes around each search box and a note that says which holiday it is and
+// how to take them down; and, in season, an icon beside the leaf in the footer. The styles are in site.css, "Holiday
+// decorations".
 //
 // Everything drawn is hidden from screen readers and lets clicks through. It moves for less than five seconds and
 // then holds still, so nothing keeps blinking beside the text, and it does not move at all under reduced motion.
@@ -100,13 +101,13 @@ function Candles({ kind, x, y, gap, size, bar = true }: { kind: Kind; x: number;
 type Hung = { show: HolidayKey; still: boolean }
 function Garland({ show, still }: Hung) {
   const [ref, [width]] = useSize<HTMLDivElement>()
-  const phone = width < 600, size = phone ? 0.72 : 1, sag = phone ? 5 : 11, middle = width / 2
+  const phone = width < 1000, size = phone ? 0.72 : 1, sag = phone ? 5 : 11, middle = width / 2 // a tablet's page titles start as high as a phone's
   const decor = DECOR[show], kind = decor?.candles
   const gap = phone ? 24 : 32, bar = kind ? halfOf(kind) * gap + 4 : 0, drop = phone ? 25 : 33 // candles hang in the middle
   // The rest hangs on either side of the candles, or right across when there are none.
   const spans = kind ? [[0, middle - bar], [middle + bar, middle - bar]] : [[0, width]]
   return (
-    <div ref={ref} className="fest-garland" data-still={still || undefined} aria-hidden="true">
+    <div ref={ref} className="fest-garland" data-holiday={show} data-still={still || undefined} aria-hidden="true">
       {width > 0 && (
         <svg width={width} height="48">
           {decor && spans.map(([x, across]) => {
@@ -165,14 +166,18 @@ type Places = { masthead: Element | null; boxes: Element[]; footer: Element | nu
 const NOWHERE: Places = { masthead: null, boxes: [], footer: null }
 const look = (): Places => ({ masthead: document.querySelector('.rbl-mast'), boxes: Array.from(document.querySelectorAll('.nav-field, .home-search, .rbl-search-field')), footer: document.querySelector('.rbl-foot-links') })
 
-export default function FestiveDecorations({ up, fresh, season, next, onPick, onToggle, onDown, onClose }: {
+export default function FestiveDecorations({ up, asked, fresh, season, next, onPick, onToggle, onDown, onClose }: {
   up: HolidayKey | null
+  /** Whether a reader put them up. The calendar's are only the string: no note, and nothing that would move the page. */
+  asked: boolean
   fresh: boolean
   season: HolidayKey | null
   /** What typing /festive again would put up, when holidays overlap. */
   next: HolidayKey | null
   onPick: (key: HolidayKey) => void
+  /** The footer's icon. */
   onToggle: () => void
+  /** The note's button. */
   onDown: () => void
   /** After a button in the note has closed it. */
   onClose: () => void
@@ -186,17 +191,17 @@ export default function FestiveDecorations({ up, fresh, season, next, onPick, on
   useEffect(() => {
     const find = () => setPlaces((was) => { const is = look(); return is.masthead === was.masthead && is.footer === was.footer && is.boxes.length === was.boxes.length && is.boxes.every((b, i) => b === was.boxes[i]) ? was : is })
     find()
-    if (!up) return
+    if (!up || !asked) return
     const watch = new MutationObserver(find)
     watch.observe(document.body, { childList: true, subtree: true })
     return () => watch.disconnect()
-  }, [up])
-  useEffect(() => { setNote(Boolean(up) && fresh) }, [up, fresh])
+  }, [up, asked])
+  useEffect(() => { setNote(Boolean(up) && asked && fresh) }, [up, asked, fresh])
   // Screen readers announce a change to a status line that is already there, so its words arrive a moment after it does.
   useEffect(() => {
-    const wait = setTimeout(() => setSays(shown && fresh ? [NOTES[shown.key].greeting, when(shown, today())] : ['', '']), 150)
+    const wait = setTimeout(() => setSays(shown && asked && fresh ? [NOTES[shown.key].greeting, when(shown, today())] : ['', '']), 150)
     return () => clearTimeout(wait)
-  }, [shown, fresh])
+  }, [shown, asked, fresh])
 
   const Icon = ICON[up ?? season ?? 'christmas']
   const label = `${holiday(up ?? season)?.name} decorations`
@@ -204,10 +209,10 @@ export default function FestiveDecorations({ up, fresh, season, next, onPick, on
   const still = !fresh || Boolean(shown?.solemn), away = one ? 'Put it away' : 'Take them down'
   return (
     <>
-      {up && places.masthead && createPortal(<Garland key={up} show={up} still={still} />, places.masthead)}
-      {up && places.boxes.map((box, i) => createPortal(<Wrap key={`${up}${i}`} show={up} still={still} />, box))}
+      {up && places.masthead && createPortal(<Garland key={`${up}${asked}`} show={up} still={still} />, places.masthead)}
+      {up && asked && places.boxes.map((box, i) => createPortal(<Wrap key={`${up}${i}`} show={up} still={still} />, box))}
       {(up || season) && places.footer && createPortal(
-        <button type="button" className="rbl-foot-fest" aria-pressed={Boolean(up)} aria-label={label} title={label} onClick={up ? onDown : onToggle}><Icon size={16} aria-hidden="true" /></button>, places.footer)}
+        <button type="button" className="rbl-foot-fest" aria-pressed={Boolean(up)} aria-label={label} title={label} onClick={onToggle}><Icon size={16} aria-hidden="true" /></button>, places.footer)}
       <section className="fest-note" aria-label="Holiday decorations" hidden={!note}>
         <p role="status"><strong lang={about?.lang}>{says[0]}</strong> {says[1]}</p>
         {up === 'greetings' && <ul className="fest-tongues" aria-label="Happy holidays, in the languages of Riverhead’s families">{TONGUES.map((t) => <li key={t.lang} lang={t.lang} dir={t.lang === 'he' ? 'rtl' : undefined}>{t.words}</li>)}</ul>}
