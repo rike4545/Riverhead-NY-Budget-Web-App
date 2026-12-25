@@ -25,6 +25,7 @@ import json
 import math
 import sys
 from pathlib import Path
+from typing import Callable
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from import_zip_areas import simplify  # noqa: E402
@@ -84,23 +85,29 @@ def area(ring: list[Point]) -> float:
     return abs(sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(ring, ring[1:] + ring[:1]))) / 2
 
 
-def build() -> tuple[dict, dict]:
-    districts = json.loads(DISTRICTS.read_text())
-    farmland = json.loads(FARMLAND.read_text())
-    outline = boundary(districts["features"])
+def drawing(outline: list[Point]) -> tuple[Callable[[float, float], Point], int]:
+    """Where a longitude and latitude fall on the drawing, and how tall it is. etl/flood_roads/roads.py puts its roads on it too."""
     west, east = min(p[0] for p in outline), max(p[0] for p in outline)
     south, north = min(p[1] for p in outline), max(p[1] for p in outline)
     narrow = math.cos(math.radians((south + north) / 2))  # a degree of longitude against one of latitude
     scale = WIDTH / ((east - west) * narrow)
+    return lambda x, y: ((x - west) * narrow * scale, (north - y) * scale), round((north - south) * scale)
+
+
+def build() -> tuple[dict, dict]:
+    districts = json.loads(DISTRICTS.read_text())
+    farmland = json.loads(FARMLAND.read_text())
+    outline = boundary(districts["features"])
+    at, height = drawing(outline)
 
     def draw(ring: list[Point]) -> list[tuple[int, int]]:
-        points = [(round((x - west) * narrow * scale), round((north - y) * scale)) for x, y in simplify(ring, TOLERANCE)]
+        points = [(round(x), round(y)) for x, y in (at(*p) for p in simplify(ring, TOLERANCE))]
         return [p for i, p in enumerate(points) if p != points[i - 1]]
 
     def path(rings: list[list[tuple[int, int]]]) -> str:
         return "".join("M" + "L".join(f"{x} {y}" for x, y in ring) + "Z" for ring in rings if len(ring) > 2)
 
-    size = {"width": WIDTH, "height": round((north - south) * scale)}
+    size = {"width": WIDTH, "height": height}
     farms = [draw(ring) for feature in farmland["features"] for ring in rings_of(feature["geometry"]) if len(ring) > 3]
     return (
         {"source": {"title": "Suffolk County GIS, Voting Precincts (Suffolk County Board of Elections)", "url": districts["source"]}, **size, "path": path([draw(outline)])},

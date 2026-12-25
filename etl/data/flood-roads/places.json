@@ -1,0 +1,32 @@
+{
+  "about": "Where each place on /flash-flood-roads/ is, for etl/flood_roads/roads.py. A place is a stretch of one road: around where it meets the roads in cross, moved east and north, and as far as reach either way (all in feet). With no cross it is the whole road. What the records say about each is in web/public/data/flash-flood-roads.json, under the same id.",
+  "places": [
+    {"id": "sound-edwards", "town_list": true, "at": {"road": "Sound Avenue", "cross": ["Edwards Avenue", "Twomey Avenue"]}},
+    {"id": "manor", "town_list": true, "at": {"road": "Manor Road"}},
+    {"id": "roanoke-joyce", "town_list": true, "at": {"road": "Roanoke Avenue", "cross": ["Joyce Drive"], "north": 900, "reach": 900}},
+    {"id": "doctors", "town_list": true, "at": {"road": "Doctors Path", "cross": ["Main Road"], "east": 300, "north": 1700, "reach": 1700}},
+    {"id": "reeves-west", "town_list": true},
+    {"id": "reeves-horton-roanoke", "town_list": true, "at": {"road": "Reeves Avenue", "cross": ["Horton Avenue", "Roanoke Avenue"]}},
+    {"id": "peconic-bay", "town_list": true, "at": {"road": "Peconic Bay Boulevard", "cross": ["Town Beach Road"], "reach": 700}},
+    {"id": "sound-hulse", "town_list": true, "at": {"road": "Sound Avenue", "cross": ["Hulse Landing Road", "Fresh Pond Avenue"]}},
+    {"id": "edwards", "town_list": true, "at": {"road": "Edwards Avenue", "cross": ["Sound Avenue"], "north": -2640, "reach": 1000}},
+    {"id": "horton-reeves", "town_list": true, "at": {"road": "Horton Avenue", "cross": ["Reeves Avenue"], "reach": 1300}},
+    {"id": "horton-homes", "at": {"road": "Horton Avenue", "cross": ["Middle Road"], "north": 550, "reach": 700}},
+    {"id": "fresh-pond-25", "at": {"road": "Fresh Pond Avenue", "cross": ["Middle Country Road"], "reach": 700}},
+    {"id": "mill", "at": {"road": "Mill Road"}},
+    {"id": "sound-osborn", "at": {"road": "Sound Avenue", "cross": ["Osborn Avenue"], "reach": 800}},
+    {"id": "hubbard", "at": {"road": "Hubbard Avenue"}},
+    {"id": "church", "at": {"road": "Church Lane"}},
+    {"id": "hulse", "at": {"road": "Hulse Landing Road", "cross": ["Sound Avenue"], "north": -1500, "reach": 1600}},
+    {"id": "25a-manor", "at": {"road": "Route 25A", "cross": ["Wading River Manor Road"], "reach": 500}},
+    {"id": "creek", "at": {"road": "Creek Road", "in": ["Wading River"]}},
+    {"id": "sound-road", "at": {"road": "Sound Road"}},
+    {"id": "north-country", "at": {"road": "North Country Road", "cross": ["North Wading River Road"], "reach": 400}},
+    {"id": "beach", "at": {"road": "Beach Road", "in": ["Wading River"]}},
+    {"id": "58-kroemer", "at": {"road": "Old Country Road", "cross": ["Kroemer Avenue"], "reach": 600}},
+    {"id": "franklin", "at": {"road": "Franklin Street"}},
+    {"id": "sandy-hollow", "at": {"road": "Sandy Hollow Court"}},
+    {"id": "raynor", "at": {"road": "Raynor Avenue"}},
+    {"id": "star-flower", "at": {"road": "Star Flower Row"}}
+  ]
+}

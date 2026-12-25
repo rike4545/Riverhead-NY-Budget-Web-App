@@ -245,6 +245,53 @@ main code{overflow-wrap:anywhere}
 .rbl-vacant i{flex:none;height:100%;min-width:2px;border-radius:2px}
 @media(forced-colors:active){.rbl-vacant i{forced-color-adjust:none}}
 
+/* Roads that could flash flood (/flash-flood-roads/): two maps of the Town drawn from one set of shapes (components/FloodMap.tsx and FloodLookup.tsx), the places as lists, and the tables of roads and costs. */
+.flood-map{position:relative;aspect-ratio:1046/536;border-radius:12px;background:var(--rbl-info-bg);overflow:hidden}
+.flood-map svg{position:absolute;inset:0;width:100%;height:100%}
+/* The second map reuses these three shapes, and a reused shape answers only to its own class. */
+.flood-town{fill:var(--rbl-surface);stroke:var(--rbl-border-strong);stroke-width:1.5}
+.flood-farm,.flood-patch{fill:var(--tp-line);background:var(--tp-line)}
+.flood-road{fill:none;stroke:var(--rbl-text-muted);stroke-width:1.5;stroke-opacity:.55;stroke-linejoin:round}
+.flood-map .is-lead{stroke:var(--rbl-text-strong);stroke-width:1.5}
+.flood-map .is-listed{fill:none;stroke:var(--rbl-series-blue);stroke-width:8;stroke-linecap:round;stroke-linejoin:round}
+.flood-map circle{r:3.5px;fill:var(--rbl-text-muted);fill-opacity:.4}
+.flood-map circle.is-shown{r:6.5px;fill:var(--rbl-series-blue);fill-opacity:1;stroke:var(--rbl-surface);stroke-width:1.5}
+.flood-no{display:inline-grid;place-items:center;flex:none;width:28px;height:28px;border-radius:50%;background:var(--rbl-series-blue);color:var(--rbl-on-series);font-size:14.5px;font-weight:700;line-height:1;text-decoration:none}
+.flood-dot{flex:none;width:11px;height:11px;border:2.5px solid var(--rbl-series-violet);border-radius:50%;background:var(--rbl-surface)}
+.flood-map :is(.flood-no,.flood-dot,.flood-name){position:absolute;transform:translate(-50%,-50%)}
+.flood-map .flood-no:hover{outline:2px solid var(--rbl-title);outline-offset:2px}
+.flood-name{color:var(--rbl-text-body);font-size:13px;line-height:1.1;white-space:nowrap}
+@container (max-width:559px){.flood-map circle{r:4.5px}.flood-map circle.is-shown{r:10px;stroke-width:2.5}.flood-map .is-listed{stroke-width:12}.flood-map .is-lead{stroke-width:2.5}.flood-name{display:none}.flood-map .flood-no{width:24px;height:24px;font-size:13px}}
+.flood-key{display:flex;flex-wrap:wrap;gap:6px 20px;margin:10px 0 0;padding:0;list-style:none;color:var(--rbl-text-body);font-size:14.5px}
+.flood-key li{display:inline-flex;align-items:center;gap:8px}
+.flood-key .flood-no{width:22px;height:22px;font-size:12.5px}
+.flood-patch{flex:none;width:22px;height:14px;border-radius:3px}
+.flood-list,.flood-also,.flood-ways{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:18px 32px;margin:18px 0 0;padding:0;list-style:none}
+.flood-list li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:0 12px;align-content:start;border-radius:10px;scroll-margin-top:96px}
+.flood-also li{border-radius:10px;scroll-margin-top:96px}
+:is(.flood-list,.flood-also) li:target{background:var(--tp-band);box-shadow:0 0 0 8px var(--tp-band)}
+.flood-list li>*{grid-column:2}
+.flood-list li>.flood-no{grid-row:1/span 6;grid-column:1}
+:is(.flood-list,.flood-also,.flood-ways) h3{margin:0;color:var(--rbl-text-strong);font-size:16.5px;font-weight:700;line-height:1.45}
+:is(.flood-list,.flood-also) h3 span{color:var(--rbl-text-body);font-weight:400}
+:is(.flood-list,.flood-also,.flood-ways) p{margin:3px 0 0;color:var(--rbl-text-body);font-size:15.5px;line-height:1.55}
+.flood-ask{display:grid;gap:6px;max-width:420px;margin:0 0 16px;color:var(--rbl-text-strong);font-size:16px;font-weight:700}
+.flood-ask input{min-height:44px;padding:9px 12px;border:1px solid var(--rbl-border-strong);border-radius:10px;background:var(--rbl-surface);color:var(--rbl-text-strong);font:inherit;font-weight:400}
+.flood-count{margin:14px 0 6px;color:var(--rbl-text-body);font-size:15.5px;line-height:1.5}
+.flood-table{width:100%;margin-bottom:14px;border-collapse:collapse;font-size:15px;line-height:1.45}
+.flood-table :is(th,td){padding:9px 10px;border-bottom:1px solid var(--rbl-border-subtle);color:var(--rbl-text-body);text-align:left;vertical-align:top}
+.flood-table thead th{color:var(--rbl-text-muted);font-size:13.5px;font-weight:600}
+.flood-table th[scope=row]{color:var(--rbl-text-strong);font-weight:700}
+.flood-table th span{color:var(--rbl-text-body);font-weight:400}
+.flood-table td strong{color:var(--rbl-text-strong)}
+.flood-table tfoot :is(th,td){border-top:2px solid var(--rbl-border-strong);border-bottom:0;font-weight:700}
+.flood-ways li>strong{color:var(--rbl-title);font-size:16px}
+.flood-rows{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px 24px;margin:0 0 16px;padding:0;list-style:none;color:var(--rbl-text-body);font-size:15px;line-height:1.45}
+.flood-rows strong{color:var(--rbl-text-strong)}
+.flood-rows a{color:var(--rbl-link);font-weight:700}
+.flood-rows span{display:block}
+@media(forced-colors:active){.flood-no{border:1px solid}.flood-map circle.is-shown,.flood-patch{forced-color-adjust:none}}
+
 /* What to fix on the Town's website (/town-website/, components/FixList.tsx): each fault with its fix beside it. */
 .fix-picks{display:flex;flex-wrap:wrap;gap:8px}
 button.rbl-pick{cursor:pointer;font-family:inherit}

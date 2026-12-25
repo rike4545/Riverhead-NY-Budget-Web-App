@@ -20,6 +20,7 @@
     { "id": "cannabis", "pages": ["/cannabis/"], "phrases": ["cannabis", "dispensary"] },
     { "id": "capital-spending", "pages": ["/capital-spending/", "/three-year-outlook/"], "phrases": ["audited financial statements"] },
     { "id": "housing-vacancy", "pages": ["/housing-vacancy/"], "phrases": ["blighted property", "rental dwelling unit", "transient rental", "short-term rental", "vacant building"] },
-    { "id": "town-website", "pages": ["/town-website/"], "phrases": ["civicplus", "civicclerk", "telvue", "docaccess", "closed caption", "website accessib", "website maintenance"] }
+    { "id": "town-website", "pages": ["/town-website/"], "phrases": ["civicplus", "civicclerk", "telvue", "docaccess", "closed caption", "website accessib", "website maintenance"] },
+    { "id": "flash-flood-roads", "pages": ["/flash-flood-roads/"], "phrases": ["drainage repair", "drainage improvement", "flooding", "flood mitigation", "hazard mitigation", "stormwater", "recharge basin", "green resiliency", "emergency storm"] }
   ]
 }
