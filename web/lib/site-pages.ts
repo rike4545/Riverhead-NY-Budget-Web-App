@@ -144,7 +144,7 @@ export const SITE_PAGES: SitePage[] = [
  * while the newest is under 60 days old. scripts/verify-home.mjs checks the list.
  */
 export const NEW_PAGES: { path: string; label: string; about: string; added: string }[] = [
-  { path: '/flash-flood-roads/', label: 'Roads that could flash flood', about: 'Ten places that flood again and again, eight beside farms, and what a fix would cost.', added: '2026-12-25' },
+  { path: '/flash-flood-roads/', label: 'Roads that could flash flood', about: 'Ten places that flood again and again, most beside farms, and what a fix would cost.', added: '2026-12-25' },
   { path: '/housing-vacancy/', label: 'Vacant homes in Riverhead', about: 'About 1 in 7 homes is vacant. Which kinds, which hamlets, and what the Town can do.', added: '2026-12-24' },
   { path: '/town-website/', label: 'Is the Town’s website accessible?', about: 'What a federal rule asks by 2028, what our test found, and how to fix it.', added: '2026-12-24' },
   { path: '/weather/', label: 'Weather and warnings', about: 'The National Weather Service’s warnings, conditions and forecast for Riverhead.', added: '2026-12-24' },

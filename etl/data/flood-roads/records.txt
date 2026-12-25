@@ -15,6 +15,9 @@ Based on observations and discussions with the Town’s Highway Department, a co
 - Edwards Avenue approximately a half-mile south of Sound Avenue
 - Horton Avenue in the vicinity Reeves Avenue
 
+## The fifth place on that list, tested here on December 25, 2026, with the street, farm and flood zone files etl/flood_roads uses
+No street map shows an Old Vine Road, so that place is not mapped, and the page counts farmland over the other nine. Two sentences on the page cover all ten. All 14,740 feet of Reeves Avenue is a Town road, and none of it is in a high-risk flood zone, so both are true wherever on the road the place is.
+
 ## The same plan, page 120
 In addition, Riverhead has approximately 2,300 catch basins; the Highway Department cleans about 200 of them per year and repairs catch basins and manholes as needed.
 3.4. Investigate chronic flooding locations, design, and install drainage infrastructure as appropriate. Solutions should include conventional mitigation measures that accommodate stormwater once it has reached the roadways, but should also consider innovative measures that serve to mitigate flooding but can also increase runoff reabsorption by the soil prior to the run-off reaching the roadway. These measures are particularly appropriate where high groundwater might preclude a more conventional solution. Leaching basins can be deployed in isolated locations with or without measures to reduce sedimentation, petroleum-based contamination from automobiles, and other impacts. The Town should consider connected systems, with or without recharge basins for larger areas.

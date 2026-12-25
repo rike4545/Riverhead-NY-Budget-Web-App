@@ -47,6 +47,12 @@ copy.
   2025–2026", the years counted, when the seat had been theirs since January
   2021, and it left out everyone before 2025.)
 
+- Count only over what was measured, and name that number: "eight of the nine we
+  could map", never "eight of the ten" when one could not be checked. Test any
+  other sentence about the whole set the same way. (2026-12-25, from the review of
+  #266: /flash-flood-roads/ said eight of the Town's ten flooded places run beside
+  farmland, but one of the ten was never found on a map.)
+
 ## Design
 
 - Check every new or changed control in dark mode as well as light, and put

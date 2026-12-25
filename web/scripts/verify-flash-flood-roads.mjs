@@ -1,7 +1,7 @@
 // /flash-flood-roads/ (lib/flash-flood-roads.ts, public/data/flash-flood-roads.json and flash-flood-check.json).
 // - the ten places are the plan's ten, in its order, and every quotation, date and dollar figure is in the kept records
 //   (etl/data/flood-roads/records.txt) or in a Board packet;
-// - every sentence that counts or compares is still true of the data: eight of the ten beside farmland, the flood zones, the
+// - every sentence that counts or compares is still true of the data: eight of the nine mapped beside farmland, the flood zones, the
 //   basins, how many the check misses, bare fields against covered ones;
 // - the costs are worked out here again, from the prices in the kept records;
 // - the built page shows the answer, every place and every source, and no one's address, name or tax-map number.
@@ -31,9 +31,9 @@ const plan = [...read('../etl/data/flood-roads/records.txt').matchAll(/^- (.+)$/
 if (plan.length !== 10 || listed.length !== 10 || listed.some((p, i) => !plan[i].startsWith(p.road))) fail(`the Town’s ten are not the plan’s, in its order: ${plan.join(' | ')}`)
 says(others.length === 17, 'the README says 17 more places')
 const farm = (p) => (spots.get(p.id).farm ?? 0) >= 0.2
-says(listed.filter(farm).length === 8, 'eight of the ten run beside farmland')
 says(mapped.length === 9, 'nine of the ten could be mapped')
-says(mapped.every((p) => p.owner === 'Town'), 'all ten places are on Town roads')
+says(mapped.filter(farm).length === 8, 'eight of the nine we could map run beside farmland')
+says(listed.every((p) => mapped.some((q) => q.road === p.road && q.owner === 'Town')), 'all ten places are on Town roads')
 says(mapped.filter((p) => p.high_risk >= 0.05).map((p) => p.id).join() === 'peconic-bay', 'only Peconic Bay Boulevard is in a high-risk flood zone')
 says(mapped.filter((p) => p.inches.hundred >= 6).length < 9, 'the check misses some of the Town’s own places')
 says(mapped.filter((p) => p.basin <= 100).length === 2, 'two of the nine have a Town basin beside the road')
@@ -95,7 +95,7 @@ if (!existsSync(out)) fail('out/flash-flood-roads/index.html was not built')
 else {
   const html = readFileSync(out, 'utf8'), t = squash(html.replace(/<script[\s\S]*?<\/script>/g, ' ').replace(/<!-- -->/g, '').replace(/<[^>]+>/g, ' ').replace(/&#x27;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, '&')).replace(/ ([.,:;)])/g, '$1').replace(/\( /g, '(')
   const show = [
-    'names ten places where roads flood again and again', 'Eight of them run beside farmland', 'at 17 more', `$${Math.round(low / 1e6)} million to $${Math.round(high / 1e6)} million`, `drainage budget for 2027 is $${whole(drainage[2027])}`,
+    'names ten places where roads flood again and again', 'Eight of the nine we could map run beside farmland', 'at 17 more', `$${Math.round(low / 1e6)} million to $${Math.round(high / 1e6)} million`, `drainage budget for 2027 is $${whole(drainage[2027])}`,
     ...DATA.places.map((p) => `${p.road} ${p.where}`), ...mapped.map((p) => `${about(cost(p.cubic_yards, 15))} to ${about(cost(p.cubic_yards, 105.77))}`), `${about(low)} to ${about(high)}`,
     "Our check can't see drains or pipes", `Beside farmland (${CHECK.storms.hundred.farm_roads})`, `Every road (${CHECK.storms.hundred.roads})`, `${CHECK.basins.lots} flood-control lots, ${CHECK.basins.acres} acres`,
     `$${whole(Math.round((CHECK.town_list.fields * 35) / 1000) * 1000)} to $${whole(Math.round((CHECK.town_list.fields * 65) / 1000) * 1000)} a year`, `between ${whole(CHECK.town_list.between[0])} and ${whole(CHECK.town_list.between[1])} acres`,

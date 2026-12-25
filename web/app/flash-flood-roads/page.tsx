@@ -106,9 +106,9 @@ export default function FlashFloodRoadsPage() {
           { label: 'Beside farmland', text: 'at least a fifth of the stretch is within 60 feet of land the assessor classes as farm.' },
         ]}
       >
-        The Town’s 2024 plan names <strong>ten places</strong> where roads flood again and again. <strong>Eight of them run beside farmland</strong>,
+        The Town’s 2024 plan names <strong>ten places</strong> where roads flood again and again. <strong>Eight of the nine we could map run beside farmland</strong>,
         and the plan calls runoff from fields “a continual maintenance issue.” We found reports of flooding at {OTHERS.length} more. A basin to catch the water at each of
-        the nine places we could map would cost roughly <strong>{million(low)} to {million(high)}</strong>. The Highway Department’s drainage budget for 2027 is <strong>${whole(DRAINAGE[2027])}</strong>.
+        the nine would cost roughly <strong>{million(low)} to {million(high)}</strong>. The Highway Department’s drainage budget for 2027 is <strong>${whole(DRAINAGE[2027])}</strong>.
       </PlainCallout>
 
       <section style={card} aria-labelledby="town-list">
