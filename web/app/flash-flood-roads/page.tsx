@@ -134,7 +134,7 @@ export default function FlashFloodRoadsPage() {
         </ol>
         <ul style={{ ...list, marginTop: 16 }}>
           <li><strong>The flood map is little help here.</strong> Only Peconic Bay Boulevard is in a high-risk zone on <S k="zones" />.</li>
-          <li><strong>We found no money set aside for the ten.</strong> We looked at every Board vote since January 2025, and none pays for drainage at any of them. In 2026 the Board did move ${whole(DRAINAGE.moved2026)} from Highway savings to fix drains, at five other places.</li>
+          <li><strong>We found no money set aside for the ten.</strong> We searched the Board’s records since January 2025 and found no vote that pays for drainage at any of them. In 2026 the Board did move ${whole(DRAINAGE.moved2026)} from Highway savings to fix drains, at five other places.</li>
         </ul>
       </section>
 
