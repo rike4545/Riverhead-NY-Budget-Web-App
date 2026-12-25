@@ -38,6 +38,7 @@ CI's browser check (`scripts/verify-browser.mjs`) holds every page to WCAG 2.2 A
 ## Open questions / deferred
 - The County had not certified the November 3, 2026 count by December 22. When it does: `lib/election-results-2026.ts`, `office-terms.json`, `board-elections.json` and both apps.
 - The Town's minutes list Resolution 2026-856 (school resource officers, September 15) as adopted; its agenda packet with results and its video say tabled. `etl/reconcile_meeting_sources.py` marks such a vote `recordConflict` and the site shows both. If the Clerk corrects the minutes, the mark goes on the next sync; then simplify `/school-resource-officers/`.
+- Meeting dates: 2027's come from Resolution 2026-1063 until the Town's schedule page shows 2027, and then from the page. `etl/fetch_upcoming.py` adds a meeting CivicClerk leaves out (February 17, 2027). The Town's site moved to its `www` address in early December, so the sync read neither its schedule page nor its hearing calendar until this fix; the first sync after it merges should add any January hearings.
 - `/contracts/` is not rebuilt by the meeting sync: rerun `etl/build_contract_awards.py` after new meetings (last run: December 15's).
 - `/capital-spending/`: spending for every project needs the Town's ledger (the request is on the page). Add 2026 to `lib/capital-spending.ts` when its audit is accepted. The 2021 audit is a scan; its cited pages are kept as OCR text in `etl/data/audits`.
 - `/three-year-outlook/` starts from the adopted 2027 budget. Move its base year when the 2028 budget is adopted, and its pension rates each September.
@@ -54,6 +55,6 @@ CI's browser check (`scripts/verify-browser.mjs`) holds every page to WCAG 2.2 A
 - Render-blocking CSS (70 to 140 ms), legacy JavaScript (about 12 KiB) and Google Analytics main-thread cost: product and analytics decisions.
 
 ## Pick up here
-Review and merge the open pull request, which adds `/flash-flood-roads/`, then the same change in each app. (The support-page change, PR #265 with Android PR #75 and iOS PR #103, went live on December 25.) Next: the County's certified count when it comes, the first scheduled check for new campaign committees (December 28), and the State's flood grant deadline (January 29).
+Review and merge the open pull request, which gives the home page and `/meetings/` the Board's 2027 meeting dates, then the same schedule file in each app. (`/flash-flood-roads/`, PR #266 with Android PR #76 and iOS PR #104, went live on December 25.) Next: the County's certified count when it comes, the first scheduled check for new campaign committees (December 28), and the State's flood grant deadline (January 29).
 
 _Last updated: 2026-12-25_
