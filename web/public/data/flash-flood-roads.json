@@ -1,0 +1,81 @@
+{
+  "asOf": "2026-12-25",
+  "about": "Roads in Riverhead that official records or news reports say have flooded in heavy rain. Entered by hand; the words behind each are in etl/data/flood-roads/records.txt and etl/data/meetings. How deep each floods in the rain check, and the land that drains to it, are in flash-flood-check.json under the same id.",
+  "places": [
+    { "id": "sound-edwards", "road": "Sound Avenue", "where": "east of Edwards Avenue, near Owens’ Landscaping", "townList": true, "notes": [] },
+    { "id": "manor", "road": "Manor Road", "where": "in Calverton", "townList": true, "notes": [] },
+    { "id": "roanoke-joyce", "road": "Roanoke Avenue", "where": "north of Joyce Drive", "townList": true, "notes": [] },
+    { "id": "doctors", "road": "Doctors Path", "where": "north of Route 25", "townList": true, "notes": [] },
+    {
+      "id": "reeves-west", "road": "Reeves Avenue", "where": "west of Old Vine Road", "townList": true,
+      "notes": [{ "text": "Neither the State’s street map nor the Census Bureau’s shows an Old Vine Road, so this one is not on our map.", "from": [] }]
+    },
+    { "id": "reeves-horton-roanoke", "road": "Reeves Avenue", "where": "between Horton and Roanoke avenues", "townList": true, "notes": [] },
+    {
+      "id": "peconic-bay", "road": "Peconic Bay Boulevard", "where": "across from the Town beach parking lot", "townList": true,
+      "notes": [{ "when": "October 27, 2018", "text": "The road was closed by a very high tide, which is a different kind of flood.", "from": ["tide"] }]
+    },
+    {
+      "id": "sound-hulse", "road": "Sound Avenue", "where": "just east of Hulse Landing Road", "townList": true,
+      "notes": [
+        { "when": "July 9, 2021", "text": "Police closed Sound Avenue from Hulse Landing Road to Fresh Pond Avenue.", "from": ["patch2021"] },
+        { "when": "August 2024", "text": "It closed again near Gregory Way in a storm that dropped 5.48 inches on Calverton.", "from": ["patch2024"] }
+      ]
+    },
+    { "id": "edwards", "road": "Edwards Avenue", "where": "about half a mile south of Sound Avenue", "townList": true, "notes": [] },
+    { "id": "horton-reeves", "road": "Horton Avenue", "where": "near Reeves Avenue", "townList": true, "notes": [] },
+    {
+      "id": "horton-homes", "road": "Horton Avenue", "where": "just north of Middle Road",
+      "notes": [{ "when": "March 2010", "text": "Three days of rain flooded homes here. A federal grant later helped the Town buy ten properties, and it still owns ten empty house lots here.", "from": ["wshu", "buyout", "roll"] }]
+    },
+    {
+      "id": "sound-osborn", "road": "Sound Avenue", "where": "at Osborn Avenue",
+      "notes": [{ "when": "January 2024", "text": "It flooded twice in four days, the Highway Superintendent said.", "from": ["local13", "local10"] }]
+    },
+    {
+      "id": "hulse", "road": "Hulse Landing Road", "where": "between Route 25A and Sound Avenue",
+      "notes": [{ "when": "August 13, 2014", "text": "Part of the westbound lane collapsed, in the storm that set the State’s one-day rain record at Islip.", "from": ["storms"] }]
+    },
+    {
+      "id": "church", "road": "Church Lane", "where": "Aquebogue and Northville",
+      "notes": [
+        { "when": "August 20, 2016", "text": "Part of the road was closed by a flash flood.", "from": ["storms"] },
+        { "when": "Now", "text": "A wetland being built at Meetinghouse Creek will take the runoff from its south end.", "from": ["factsheet"] }
+      ]
+    },
+    { "id": "fresh-pond-25", "road": "Fresh Pond Avenue", "where": "at Route 25", "notes": [{ "when": "2024", "text": "The Town’s plan names it among the roads that flood in heavy rain.", "from": ["plan"] }] },
+    { "id": "mill", "road": "Mill Road", "where": "Calverton", "notes": [{ "when": "2024", "text": "The Town’s plan names it among the roads that flood in heavy rain.", "from": ["plan"] }] },
+    {
+      "id": "creek", "road": "Creek Road", "where": "Wading River",
+      "notes": [
+        { "when": "2024", "text": "The Town’s plan names it among the roads that flood in heavy rain.", "from": ["plan"] },
+        { "when": "January 21, 2026", "text": "The Board voted 5–0 to ask New York Sea Grant to pay for a flooding study. We found no record of an answer.", "from": ["study"] }
+      ]
+    },
+    { "id": "sound-road", "road": "Sound Road", "where": "Wading River", "notes": [{ "when": "January 21, 2026", "text": "Part of the same study request as Creek Road.", "from": ["study"] }] },
+    {
+      "id": "north-country", "road": "North Country Road", "where": "at North Wading River Road",
+      "notes": [
+        { "when": "October 20, 2026", "text": "Drains here were overwhelmed in September’s nor’easter. The Board moved $100,000 for repairs here and at two other places.", "from": ["october20"] },
+        { "when": "December 15, 2026", "text": "It moved another $60,000. The drains here have “suffered years of chronic flooding,” the resolution says.", "from": ["december15"] }
+      ]
+    },
+    { "id": "beach", "road": "Beach Road", "where": "Wading River", "notes": [{ "when": "October 20, 2026", "text": "One of the three places in the $100,000 repair.", "from": ["october20"] }] },
+    { "id": "franklin", "road": "Franklin Street", "where": "Riverhead", "notes": [{ "when": "October 20, 2026", "text": "One of the three places in the $100,000 repair.", "from": ["october20"] }] },
+    { "id": "raynor", "road": "Raynor Avenue", "where": "Riverhead", "notes": [{ "when": "September 2026", "text": "Flooded in the nor’easter when the drains were “overwhelmed by the volume of rain.” The Board moved $70,000 to replace them.", "from": ["october6"] }] },
+    { "id": "sandy-hollow", "road": "Sandy Hollow Court", "where": "Riverhead", "notes": [{ "when": "September 2026", "text": "Flooded with Raynor Avenue, and part of the same repair.", "from": ["october6"] }] },
+    { "id": "hubbard", "road": "Hubbard Avenue", "where": "Riverhead and Aquebogue", "notes": [{ "when": "January 13, 2024", "text": "“A lot of flooding” after a night of heavy rain, the Highway Superintendent said.", "from": ["local13"] }] },
+    {
+      "id": "25a-manor", "road": "Route 25A", "where": "at Wading River Manor Road",
+      "notes": [
+        { "when": "August 18, 2017", "text": "Water ran “to the top of tires” across the intersection, and some vehicles could not get through.", "from": ["storms"] },
+        { "when": "August 3, 2026", "text": "The Weather Service logged a photo of a flooded car.", "from": ["storms"] }
+      ]
+    },
+    { "id": "58-kroemer", "road": "Route 58", "where": "at Kroemer Avenue", "notes": [{ "when": "July 27, 2008", "text": "Closed by a flash flood.", "from": ["storms"] }] },
+    {
+      "id": "star-flower", "road": "Star Flower Row", "where": "Highlands at Reeves",
+      "notes": [{ "when": "July 2017", "text": "Flooded in a major storm, a resident told the Board in August 2025, according to our computer transcript.", "from": ["august19"] }]
+    }
+  ]
+}

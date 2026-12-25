@@ -1,0 +1,152 @@
+# What the records say about flooded roads in Riverhead, and what catching the water costs. Kept so web/scripts/verify-flash-flood-roads.mjs
+# and etl/test_flood_roads.py can check the page. Passages are word for word. A price marked (scan) was read by eye from a scanned page.
+# Resolutions 2026-93, 879, 934 and 1071 are not repeated here: their text is in etl/data/meetings.
+
+## Comprehensive Plan Update, Town of Riverhead, September 2024, page 119. https://www.townofriverheadny.gov/DocumentCenter/View/3243
+Based on observations and discussions with the Town’s Highway Department, a continual maintenance issue is runoff from fields during heavy rain events. There are locations where highway crews must be dispatched on a continual basis to remove muddy runoff from the roadway surfaces. Chronically flooded roadways pose safety issues for motorists and increase the need for roadway repair and maintenance. Several chronic flooding locations have been identified:
+- Sound Avenue east of Edwards Avenue, in the vicinity of Owens’ Landscaping
+- Manor Road, Calverton
+- Roanoke Avenue, north of Joyce Drive
+- Doctors Path north of NY25
+- Reeves Avenue west of Old Vine Road
+- Reeves Avenue between Horton Avenue and Roanoke Avenue
+- Peconic Bay Boulevard across from the Town beach parking lot
+- Sound Avenue just east of Hulse Landing Road
+- Edwards Avenue approximately a half-mile south of Sound Avenue
+- Horton Avenue in the vicinity Reeves Avenue
+
+## The same plan, page 120
+In addition, Riverhead has approximately 2,300 catch basins; the Highway Department cleans about 200 of them per year and repairs catch basins and manholes as needed.
+3.4. Investigate chronic flooding locations, design, and install drainage infrastructure as appropriate. Solutions should include conventional mitigation measures that accommodate stormwater once it has reached the roadways, but should also consider innovative measures that serve to mitigate flooding but can also increase runoff reabsorption by the soil prior to the run-off reaching the roadway. These measures are particularly appropriate where high groundwater might preclude a more conventional solution. Leaching basins can be deployed in isolated locations with or without measures to reduce sedimentation, petroleum-based contamination from automobiles, and other impacts. The Town should consider connected systems, with or without recharge basins for larger areas.
+Farmers are collaborating with the Cornell Cooperative Extension to address impacts of stormwater runoff from agricultural lands. Strategies include: • Adopting Nutrient Management Techniques • Conservation Tillage • Ensuring Year-Round Ground Cover • Planting Field Buffers
+
+## The same plan, page 126
+While Riverhead has previously applied for grant funding to contribute to drainage and bulkhead improvements at the Duck Ponds, these applications have not been successful.
+
+## The same plan, page 161
+Poor drainage and flooding issues should be addressed to enable ease of access (e.g. Creek Road).
+
+## The same plan, page 186
+Residents have experienced roadway flooding during heavy rain. Some roads identified include Sound Avenue, Mill Road, Fresh Pond Avenue at Route 25, and Creek Road in Wading River. This issue is especially problematic in the winter when freezing causes safety hazards.
+
+## National Weather Service, Storm Events Database, Suffolk County. https://www.ncei.noaa.gov/stormevents/
+Event 5374418, 17-AUG-03, Flash Flood, reported by TRAINED SPOTTER: An area of persistent moderate to heavy showers moved across the east end of Long Island. Embedded in the rain was an isolated thunderstorm which produced torrential rains that resulted in flash flooding. A trained spotter and National Weather Service Volunteer reported significant street flooding and the flooding of area farmland in Baiting Hollow as a result of these rains.
+Event 125856, 27-JUL-08, Flash Flood, reported by NWS Employee: Route 58 was closed at Kroemer Ave. in Riverhead due to flooding.
+Event 221352, 30-MAR-10, Flood, reported by NWS Employee: A car was stuck in high water on Smith Rd. adjacent to Sachem High School North in Ronkonkoma. Total rainfall amounts received across Suffolk County ranged from 4.33 inches at the Fire Island Coast Guard Station to 8.83 inches in Riverhead.
+Event 221722, 30-MAR-10, Flood, reported by Newspaper: Many basements and roads were flooded in Aquebogue, Southold, Riverhead and Wading River.
+Event 542814, 13-AUG-14, Flash Flood, reported by Broadcast Media: There was a partial collapse of the westbound lane of Hulse Landing Rd. between Route 25A and Sound Ave. in Wading River.
+Event 656317, 20-AUG-16, Flash Flood, reported by Law Enforcement: A portion of Church Lane was closed due to flooding in Riverhead.
+Event 719552, 18-AUG-17, Flash Flood, reported by Public: A current of water to the top of tires was flowing over the road at the intersection of Route 25A and Wading River Manor Road in Wading River. Some vehicles were unable to pass through the intersection.
+Event 1377713, 03-AUG-26, Flash Flood, reported by Public: Photo of flooded car on Wading River Road at 25A.
+Event 542814, about the whole storm: New York State's 24 hour rainfall record was broken with 13.78 inches of rainfall being reported by the Automated Surface Observing System at Islip MacArthur Airport.
+
+## National Weather Service, coastal flood impacts for Riverhead, tide of October 27, 2018. https://www.weather.gov/media/okx/coastalflood/Riverhead%20impacts.pdf
+Jamesport -Peconic Bay Boulevard was closed due to flooding. Town Beach Road in South Jamesport was impassable.
+
+## Patch, July 9, 2021. https://patch.com/new-york/riverhead/flooding-sparks-road-closure-riverhead
+The Riverhead Town Police Department reported a road closure due to flooding on Sound Ave. in Wading River; Sound Ave will be closed between Hulse Landing Rd. and Fresh Pond Rd. for several hours, police said.
+
+## Patch, August 19, 2024. https://patch.com/new-york/riverhead/torrential-rain-leads-flooded-roads-reopened-sunday-night
+In Riverhead, Supervisor Tim Hubbard said there were some road closures reported: Sound Avenue was closed near Gregory Way; Heidi Behr Way was also closed, but both were reopened by Monday morning.
+According to the National Weather Service, Calverton was hit with 5.48 inches of rain, Riverhead received 4.53 inches , and Baiting Hollow saw 4.27 inches
+
+## RiverheadLOCAL, January 13, 2024. https://riverheadlocal.com/2024/01/13/highway-supe-local-roads-flooded-by-heavy-rains-use-caution-if-driving-this-morning/
+Heavy rain overnight and early this morning have caused multiple areas of standing water and some significant flooding on local roadways, Riverhead Highway Superintendent Mike Zaleski said. Motorists should use extra caution if they must travel this morning, Zaleski said. There is a lot of ponding on Sound Avenue, he said. The intersection of Sound and Osborn Avenues is flooded again, as it was Wednesday morning after overnight rains from the storm earlier this week. Hubbard Avenue also has a lot of flooding, Zaleski said.
+
+## RiverheadLOCAL, January 10, 2024. https://riverheadlocal.com/2024/01/10/heavy-rains-flood-local-roadways-high-wind-and-coastal-flood-warnings-remain-in-effect/
+Sound Avenue near the intersection with Osborn Avenue is flooded and highway crews are there with pumper trucks clearing drains and the road surface.
+
+## Riverhead News-Review, December 24, 2026. https://riverheadnewsreview.timesreview.com/2026/12/142154/riverhead-braces-for-powerful-christmas-eve-storm/
+“It looks like there’s three-plus inches coming. Expect flooding. Expect drains to get clogged,” Riverhead Highway Superintendent Mike Zaleski told the Riverhead News-Review on Wednesday.
+
+## WSHU, March 11, 2019. https://www.wshu.org/news/2019-03-11/disaster-money-favors-the-wealthy-but-not-on-horton-avenue
+It’s at the bottom of a long hill. There’s a frozen marsh on one side of the road, and a duck pond on the other.
+It began in March of 2010, when it poured for three days straight. Nine inches of rain ran down that long hill and turned Horton Avenue turned into a lake with 13 tiny homes sticking out.
+In Horton Avenue’s case, they wanted FEMA to buy their homes, relocate them, and convert the land into wetlands.
+
+## FEMA, Hazard Mitigation Assistance subapplication DR-1899-0016-R, read December 25, 2026. https://www.fema.gov/openfema-data-page/HMA-Subapplications-v2
+Riverhead (Town of); Hazard Mitigation Grant Program; Closed; Acquisition; Flood; disaster 1899; 10 building locations; total $2,291,690; federal share $1,718,767.50; non-federal share $572,922
+
+## FEMA, National Flood Insurance Program claims for Riverhead, community 360805, as of November 16, 2026; added up here, no claim kept. https://www.fema.gov/openfema-data-page/nfip-redacted-claims-v3
+794 claims since 1978, $12.93 million paid; 349 recorded as "Accumulation of rainfall or snowmelt", $4.55 million; 332 as tidal water overflow, $6.64 million; 153 of the rain claims were for buildings rated outside the high-risk zones
+
+## Annual Construction Contract, Resolution 2025-741, August 19, 2025, agenda packet page 434 of 713, Award No. 5, Drainage Installation, Rosemar (scan). https://riverheadny.portal.civicclerk.com/event/19/files/agenda/296
+Unclassified excavation $30 a cubic yard; polyethylene pipe, 12-inch $40 a foot, 18-inch $50, 24-inch $75, 36-inch and 48-inch $90; leaching pool 10 feet across by 8 deep $7,300; catch basin Type A $5,000, Type B $4,500; pavement patch $1,200; curb $100 a foot; topsoil and seed $20 a square yard
+
+## The same contract, packet pages 567 and 568, Award No. 38, Laser Industries (scan)
+Cleaning closed drainage systems, $15 a foot up to 250 feet, $12 a foot beyond; cleaning drainage structures, $500 each
+
+## The same contract, extended by Resolution 2026-809, August 18, 2026 (etl/data/meetings/2026-08-18-vote-packet.txt)
+be and is hereby extended until February 19, 2027 at the same pricing and terms
+
+## Road and drainage cost estimate for a subdivision by the Planning Board's engineer, January 24, 2025, the same packet, pages 150 and 151
+Recharge Basin/Overflow Area 1,500 C.Y. $15.00 / C.Y. $22,500.00 includes Excavation. Filling, Berm Construction & Final Grading
+Recharge Basin Chain Link Fencing 730 L.F. $75.00 / L.F. $54,750.00 including Gate and Curbing
+Recharge Basin 78 Each $125.00 / Each $9,750.00 (Landscaping/Screen Plantings)
+Recharge Basin Area 900 S.Y. $9.50 / S.Y. $8,550.00 (Topsoil & Seeding includes 6-inches of Topsoil & Seeding)
+Fifteen Percent (15%) Bond Inflation & Contingency
+
+## Resolution 2025-368, Meetinghouse Creek Stormwater Wetland, April 15, 2025, minutes pages 217 and 222 (the bid is a scan). https://riverheadny.portal.civicclerk.com/event/2121/files/agenda/3948
+Excavation and Off-Site Disposal 3,300 CY 105.77 349,041.00; Grand Total 931,617.38
+State Aid – EFC $350,000; State Aid – SUNY RF $600,000; State Aid – NYS DOT $ 50,000; County Aid – WQPRP $235,000
+
+## Meetinghouse Creek fact sheet, Peconic Estuary Partnership, May 2026. https://data.gss.stonybrook.edu/dataset/1eff20a4-baa2-4a55-bbbe-f5aac371a5d7/resource/bd7c5b0b-0082-48c2-8479-56600de43825/download/meetinghouse-creek-fact-sheet-may-2026-1.pdf
+As of May 2026, construction is underway!
+Stormwater inlets along Church Lane and Main Road collect runoff that then discharges into the Project Site.
+Excavated material will therefore be removed off-site and disposed of at a licensed facility
+
+## Drainage design rule on a plan before the Town Board, June 10, 2026 (etl/data/meetings/2026-06-10-vote-packet.txt)
+STORAGE VOLUME BASED ON A 2-INCH RAINFALL.
+PAVEMENT, CONCRETE, OTHER IMPERVIOUS AREAS = 1.00
+LANDSCAPED, GRASSED, NATURAL, OTHER PERVIOUS AREAS = 0.30
+
+## NOAA Atlas 14 at 40.95, -72.67, inches. https://hdsc.nws.noaa.gov/pfds/
+One hour: 1.95 once in 10 years on average, 3.04 once in 100. Six hours: 3.88 once in 10 years. 24 hours: 5.58 once in 10 years, 8.79 once in 100.
+
+## Natural Resources Conservation Service, Technical Release 55, 1986, table 2-2b, runoff curve numbers for soil groups A, B, C, D. https://www.govinfo.gov/content/pkg/CZIC-gb980-u73-1986/html/CZIC-gb980-u73-1986.htm
+Fallow, bare soil: 77 86 91 94. Small grain, straight row, good: 63 75 83 87
+
+## Maryland Department of Agriculture, cover crops 2026-2027. https://mda.maryland.gov/resource_conservation/Pages/cover_crop.aspx
+This year’s base payment is $35/acre, but you can earn up to $65/acre in add-on incentives for using highly valued planting practices.
+Maximum Payment $65/acre
+
+## Governor Hochul, Climate Resilient Farming awards, April 1, 2026. https://www.governor.ny.gov/news/governor-hochul-announces-more-25-million-awarded-help-farmers-across-state-combat-impacts
+Long Island: $178,819 awarded to work with 8 farms
+
+## Environmental Facilities Corporation, Green Resiliency Grant program summary, October 1, 2026. https://efc.ny.gov/grg
+FUNDING AVAILABLE: $45 MILLION
+The GRG program may fund up to 90 percent of eligible project costs with grants ranging from a minimum of $1 million to a maximum of $10 million per project.
+must be submitted by Friday, January 29, 2027 at 4:00 P.M.
+Applicants must have an ownership interest (e.g., fee simple ownership, easement) in the project site and have the right to access, operate, and maintain the project for its useful life.
+Proposals combining multiple, unconnected drainage areas should be submitted as separate applications.
+Provide, at a minimum, on-site stormwater storage capacity sufficient to contain the runoff volume from the 10-year, 6-hour storm event
+clearly document previous flooding events and associated damages within the proposed project drainage area
+Wetlands; and Stormwater ponds that provide an extended detention function. Bioretention and bioswales
+The total acquisition costs shall not exceed 10% of the total project costs.
+
+## Department of Environmental Conservation, Water Quality Improvement Project program. https://dec.ny.gov/get-involved/grant-applications/wqip-program
+The grant application period is currently closed but is expected to open for the Round 23 application period in May 2027.
+Nonagricultural Nonpoint Source Abatement and Control (25%) Vacuum Trucks in Municipal Separate Storm Sewer System (MS4) Areas (25%)
+
+## Homes and Community Renewal, Blue Buffers. https://hcr.ny.gov/blue-buffers
+provides $250 million to RHC to purchase properties at risk of flooding from willing sellers, remove the structures, and transfer properties to land stewards to facilitate restoration.
+
+## Rep. LaLota to the House Appropriations Committee, March 27, 2026. https://lalota.house.gov/sites/evo-subsites/lalota.house.gov/files/evo-media-document/town-of-riverhead-townwide-street-resurfacing-drainage-improvement-project-federal-nexus-letter-1.pdf
+I am writing to request $5,000,000 in Fiscal Year 2027 Community Project Funding for the Town of Riverhead Townwide Street Resurfacing and Drainage Improvement Project.
+chronic roadway ponding
+
+## National Weather Service, Turn Around Don't Drown. https://www.weather.gov/safety/flood-turn-around-dont-drown
+Never drive around the barriers blocking a flooded road. The road may have collapsed under that water. A mere 6 inches of fast-moving flood water can knock over an adult. It takes just 12 inches of rushing water to carry away most cars and just 2 feet of rushing water can carry away SUVs and trucks. It is NEVER safe to drive or walk into flood waters.
+
+## National Weather Service, what flash flooding is. https://www.weather.gov/phi/FlashFloodingDefinition
+Flooding that begins within 6 hours, and often within 3 hours, of the heavy rainfall (or other cause).
+
+## Town of Riverhead, Stormwater Management. https://www.townofriverheadny.gov/292/Stormwater-Management
+Annually, the Town of Riverhead cleans approximately 200 of our more than 2,268 catch basins. If you have reason to believe that a catch basin or a catch basin grate requires cleaning please call our Highway Department at 631-727-3200, ext. 338.
+
+## Riverhead 2025 assessment roll, as mapped by New York State, read December 25, 2026; counted here, no private owner looked up. https://nysgeohub.ny.gov/arcgis/rest/services/Parcels/NYS_Tax_Parcels_Public/FeatureServer
+Lots the Town owns that are classed 821, flood control: 111, of 175 acres in all
+Horton Avenue, within 1,100 feet north of Middle Road: ten lots of class 311, residential vacant land, owned by the Town, and a 9.3-acre Town lot of class 821, flood control
+
+## Budget line DA1-5-5140-408, Highway drainage
+Adopted for 2026: $110,000 (web/public/data/budget-ledger-2026.json). Adopted for 2027: $93,077 (web/public/data/budget-2027-preliminary-lines.json; the Board changed nothing in it)
