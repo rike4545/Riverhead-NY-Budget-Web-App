@@ -656,7 +656,7 @@ resolutions and their votes off the site.
 
 | Script | Produces |
 | --- | --- |
-| `fetch_meetings.py` / `fetch_vote_packets.py` / `fetch_upcoming.py` | Meeting minutes, agenda packets when the minutes omit votes, and the upcoming schedule |
+| `fetch_meetings.py` / `fetch_vote_packets.py` / `fetch_upcoming.py` | Meeting minutes, agenda packets when the minutes omit votes, and the meetings ahead. The Board's dates come from the Town's schedule page or, until it shows the year, from the resolution that set them |
 | `parse_meetings.py` / `apply_vote_packet_fallback.py` / `reconcile_meeting_sources.py` | The voting record, every resolution and vote, checked against its official sources |
 | `parse_fiscal_impact.py` | Each meeting's Fiscal Impact Statements and a corrected read, matched to resolutions by printed number, with the dollar figures each resolution states |
 | `build_resolution_events.py` | What each adopted personnel resolution did: hires and pay, departures and board seats |
@@ -857,6 +857,11 @@ and committees.
     that a year is the year of the report, not of the gift.
 - **Place names on the donation map** come from the name most often written with
   each ZIP code, as the page said, not from the largest gift.
+- **The next Board meeting.** The home page and both apps said no meeting was
+  scheduled after December 15. The Board had set its 2027 dates on December 1
+  (Resolution 2026-1063), but the site read only the Town's schedule page, which
+  still showed 2026. It now reads the resolution too, and adds a meeting the
+  Town's agenda site leaves out, as it does February 17.
 - **One vote the Town records two ways.** The minutes of September 15 list the
   school resource officer agreement as adopted. The agenda packet with results
   and the Town's video say it was tabled. The site now shows both.

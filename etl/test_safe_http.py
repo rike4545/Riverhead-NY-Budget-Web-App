@@ -1,10 +1,13 @@
 """Tests for etl/safe_http.py. Run: python3 etl/test_safe_http.py"""
 
 import socket
+import subprocess
+import threading
 import unittest
+from http.server import BaseHTTPRequestHandler, HTTPServer
 from unittest import mock
 
-from safe_http import UnsafeURL, meeting_date, require_public_https
+from safe_http import CURL_SAFE_ARGS, UnsafeURL, meeting_date, require_public_https
 
 
 def resolves_to(address):
@@ -42,6 +45,41 @@ class RequirePublicHttps(unittest.TestCase):
     def test_no_host_refused(self):
         with self.assertRaises(UnsafeURL):
             require_public_https("https:///path-only")
+
+
+class CurlFallback(unittest.TestCase):
+    """A redirect is a failed read. In December 2026 the Town's site moved to its
+    www address, and for three weeks the meeting sync read "Object moved" where
+    it expected the Board's schedule."""
+
+    def setUp(self):
+        class Site(BaseHTTPRequestHandler):
+            def do_GET(self):
+                self.send_response(301 if self.path == "/old" else 200)
+                if self.path == "/old":
+                    self.send_header("Location", "/new")
+                self.end_headers()
+                self.wfile.write(b"Object moved" if self.path == "/old" else b"2027 Meeting Dates")
+
+            def log_message(self, *args):
+                pass
+
+        self.site = HTTPServer(("127.0.0.1", 0), Site)
+        self.addCleanup(self.site.server_close)
+        threading.Thread(target=self.site.serve_forever, daemon=True).start()
+        self.addCleanup(self.site.shutdown)
+
+    def get(self, path):
+        # Plain http and no proxy, for this local site alone.
+        local = ["--proto", "=http", "--proto-redir", "=http", "--noproxy", "*"]
+        return subprocess.run(["curl", "-sf", *CURL_SAFE_ARGS, *local, f"http://127.0.0.1:{self.site.server_port}{path}"], capture_output=True)
+
+    def test_a_page_is_read(self):
+        got = self.get("/new")
+        self.assertEqual((got.returncode, got.stdout), (0, b"2027 Meeting Dates"))
+
+    def test_a_redirect_fails(self):
+        self.assertNotEqual(self.get("/old").returncode, 0)
 
 
 class MeetingDate(unittest.TestCase):

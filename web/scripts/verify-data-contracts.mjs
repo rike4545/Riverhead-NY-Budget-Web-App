@@ -62,6 +62,8 @@ const safePath = (value) => text(value) && !value.split('/').includes('..') && !
     }
     if (!date(data.generatedAt)) fail(path, 'generatedAt must be a YYYY-MM-DD source-build date')
     if (!Array.isArray(data.officialScheduleDates) || data.officialScheduleDates.some((value) => !date(value))) fail(path, 'officialScheduleDates must contain valid calendar dates')
+    if (new Set(data.officialScheduleDates?.map((value) => value.slice(0, 4))).size > 1) fail(path, 'officialScheduleDates must be one year, because the iPhone app counts it as one')
+    if (!Array.isArray(data.officialSchedules) || data.officialSchedules.some((s) => !Number.isInteger(s.year) || !text(s.title) || !https(s.url) || !Array.isArray(s.starts) || s.starts.some((value) => !date(value.slice(0, 10)) || !/^.{10}(T\d\d:\d\d)?$/.test(value)))) fail(path, 'officialSchedules must give each year its meetings, title and HTTPS source URL')
     const slugs = new Set()
     for (const collection of ['recent', 'meetings']) {
       if (!Array.isArray(data[collection])) { fail(path, `${collection} must be an array`); continue }

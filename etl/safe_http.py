@@ -9,8 +9,8 @@ folders, even if a source page were altered.
 - require_public_https(url): the URL must be https, name a host, and that host
   must not resolve to a private, loopback, link-local or otherwise internal
   address (the cloud metadata service at 169.254.169.254, for one).
-- CURL_SAFE_ARGS: the curl fallback in each fetcher follows the same rule and
-  never follows a redirect to anything but https.
+- CURL_SAFE_ARGS: the curl fallback in each fetcher follows the same rule, and
+  fails on a redirect rather than hand back the redirect's own page.
 - meeting_date(value): a meeting date must look like YYYY-MM-DD before it
   becomes part of a file path.
 """
@@ -22,7 +22,7 @@ import re
 import socket
 import urllib.parse
 
-CURL_SAFE_ARGS = ["--proto", "=https", "--proto-redir", "=https"]
+CURL_SAFE_ARGS = ["--proto", "=https", "--proto-redir", "=https", "-L", "--max-redirs", "0"]
 
 _DATE = re.compile(r"\d{4}-\d{2}-\d{2}")
 

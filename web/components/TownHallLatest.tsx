@@ -19,8 +19,8 @@ import TopicIcon from './TopicIcon'
 type Scheduled = { slug: string; startDateTime: string; type: string }
 type Schedule = {
   generatedAt: string
-  scheduleSource?: { title: string; url: string }
-  officialScheduleDates?: string[]
+  /** The Board's regular meetings, a year at a time, and where each year's are from. */
+  officialSchedules: { year: number; starts: string[]; title: string; url: string }[]
   recent?: Scheduled[]
   meetings: Scheduled[]
 }
@@ -31,6 +31,7 @@ const longDay = (iso: string) => new Date(`${iso}T12:00:00Z`).toLocaleDateString
 const longDate = (iso: string) => new Date(`${iso}T12:00:00Z`).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' })
 const dayKey = (iso: string) => Date.UTC(Number(iso.slice(0, 4)), Number(iso.slice(5, 7)) - 1, Number(iso.slice(8, 10)), 23, 59)
 
+const calendar = schedule.officialSchedules.flatMap((s) => s.starts.map((at) => at.slice(0, 10))).sort()
 /** Days with a meeting the Town has posted, still to come or already held. */
 const postedDays = new Set([...schedule.meetings, ...(schedule.recent ?? [])].map((m) => m.startDateTime.slice(0, 10)))
 
@@ -44,7 +45,7 @@ const postedDays = new Set([...schedule.meetings, ...(schedule.recent ?? [])].ma
 function nextMeeting(now: number): { day: string; when: string; posted: boolean } | null {
   const event = schedule.meetings.map((m) => m.startDateTime).filter((t) => eventKey(t) >= now).sort((a, b) => eventKey(a) - eventKey(b))[0]
   if (event) return { day: event.slice(0, 10), when: formatMeeting(event), posted: true }
-  const day = (schedule.officialScheduleDates ?? []).filter((d) => dayKey(d) >= now && !postedDays.has(d)).sort()[0]
+  const day = calendar.find((d) => dayKey(d) >= now && !postedDays.has(d))
   return day ? { day, when: longDay(day), posted: false } : null
 }
 
@@ -70,8 +71,8 @@ export default function TownHallLatest({ newest }: { newest: { path: string; lab
   const latest = meetingsIndex.meetings[0]
   const fromMinutes = latest?.voteSource === 'minutes'
   const next = nextMeeting(now)
-  const scheduled = (schedule.officialScheduleDates ?? []).slice().sort()
-  const lastScheduled = scheduled[scheduled.length - 1]
+  const lastScheduled = calendar[calendar.length - 1]
+  const source = schedule.officialSchedules.find((s) => next && s.year === Number(next.day.slice(0, 4))) ?? schedule.officialSchedules[schedule.officialSchedules.length - 1]
 
   return (
     <section aria-labelledby="town-hall-title" data-topic="board" className="home-card home-townhall">
@@ -96,7 +97,7 @@ export default function TownHallLatest({ newest }: { newest: { path: string; lab
               : <>{next
                 ? <>{next.when}, on the Board&apos;s calendar. No agenda is posted yet.</>
                 : <>The Town&apos;s published schedule lists no meeting after {lastScheduled ? longDate(lastScheduled) : 'the last one'} yet.</>}{' '}
-                {schedule.scheduleSource && <a href={schedule.scheduleSource.url} target="_blank" rel="noreferrer">The Town&apos;s meeting schedule ↗</a>}</>}
+                {source && <a href={source.url} target="_blank" rel="noreferrer">The Board&apos;s {source.year} schedule ↗</a>}</>}
           </dd>
         </div>
         {newest.length > 0 && (

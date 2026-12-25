@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 
 const root = process.cwd()
@@ -20,9 +20,11 @@ for (const text of [
   if (!component.includes(text) && !html.includes(text)) fail(`Budget-process forecast regressed: missing ${text}`)
 }
 
-const official = new Set(schedule.officialScheduleDates ?? [])
+// A date is official while a schedule lists it, and for good once the meeting's own record is on file:
+// the schedules here go back only one year.
+const official = new Set((schedule.officialSchedules ?? []).flatMap((s) => s.starts.map((at) => at.slice(0, 10))))
 for (const date of ['2026-10-06', '2026-10-20', '2026-11-05', '2026-11-17']) {
-  if (!official.has(date)) fail(`Budget forecast is aligned to a date not present in the official Riverhead schedule: ${date}`)
+  if (!official.has(date) && !existsSync(join(root, `out/data/meetings/${date}.json`))) fail(`Budget forecast is aligned to a date not present in the official Riverhead schedule: ${date}`)
   if (!component.includes(`date: '${date}'`)) fail(`Budget forecast lost expected meeting alignment: ${date}`)
 }
 

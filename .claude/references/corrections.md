@@ -31,12 +31,14 @@ copy.
 - When a figure counts people who qualify for a benefit, include every title
   that qualifies, department heads too. (2026-11-21: the police longevity count
   left out the Chief.)
-- Take a Town rule or policy from the latest resolution adopting it in the
-  meeting records (`etl/data/meetings`), never from a copy linked on the Town's
-  website, which can be a superseded version. The Board's rules are Resolution
-  2025-230 (March 4, 2025). When two pages state the same rule, make them
-  agree. (2026-12-18: /meetings/ gave speakers five minutes from the void 2019
-  rules; the 2025 rules give three, as /open-meetings/ already said.)
+- Take a Town rule, policy or yearly schedule from the latest resolution
+  adopting it in the meeting records (`etl/data/meetings`), not only from a copy
+  on the Town's website, which can be a superseded version. The Board's rules are
+  Resolution 2025-230 (March 4, 2025). When two pages state the same rule, make
+  them agree. (2026-12-18: /meetings/ gave speakers five minutes from the void
+  2019 rules; the 2025 rules give three, as /open-meetings/ already said.
+  2026-12-25: the site and both apps said no meeting was ahead, 24 days after the
+  Board had set its 2027 dates.)
 
 - Count a record of service (attendance, votes, pay) by each person's real term
   and by year, and give the dates they served, never the span the data happens

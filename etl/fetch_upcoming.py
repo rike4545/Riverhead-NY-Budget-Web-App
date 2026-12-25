@@ -3,7 +3,8 @@
 
 Resident-facing rule: dates and listed items must be explicitly published by the
 Town. Regular Town Board dates are reconciled to the Town's annual meeting
-schedule. Resolution items come only from the published Resolutions section of
+schedule or, for a year that page does not show yet, to the resolution in which
+the Board set the dates. Resolution items come only from the published Resolutions section of
 an Agenda / Agenda Packet. Public hearings come only from that agenda section
 or the Town's official Public Hearings calendar for the same date.
 
@@ -30,11 +31,15 @@ raise_town_document_limits()
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "web/public/data/meetings"
+PACKETS = ROOT / "etl/data/meetings"
 API = "https://riverheadny.api.civicclerk.com/v1"
-SCHEDULE_PAGE = "https://townofriverheadny.gov/282/Town-Board-Meeting-Schedule"
-CALENDAR_PAGE = "https://townofriverheadny.gov/calendar.aspx"
+PORTAL = "https://riverheadny.portal.civicclerk.com/"
+SCHEDULE_PAGE = "https://www.townofriverheadny.gov/282/Town-Board-Meeting-Schedule"
+SCHEDULE_TITLE = "Town of Riverhead Town Board Meeting Schedule"
+CALENDAR_PAGE = "https://www.townofriverheadny.gov/calendar.aspx"
 NY = ZoneInfo("America/New_York")
 RECENT_DAYS = 14
+FULL_YEAR = 20  # the Board meets twice a month, so fewer dates than this is a schedule only partly read
 
 MONTHS = {
     name: number for number, name in enumerate(
@@ -72,8 +77,15 @@ def list_schedule():
     return events
 
 
+def start(year, month, day, hour, minute, half):
+    """"2027-01-05T14:00", Riverhead time, or the day alone when no time is printed."""
+    on = date(year, MONTHS[month], int(day)).isoformat()
+    return f"{on}T{int(hour) % 12 + (12 if half.lower() == 'p' else 0):02}:{minute or '00'}" if hour else on
+
+
 def published_regular_meeting_dates():
-    """Return regular dates explicitly printed on the Town Board schedule page.
+    """Return regular dates explicitly printed on the Town Board schedule page,
+    each with the time printed beside it.
 
     If the Town page cannot be parsed, return an empty set and let CivicClerk
     remain the fallback rather than deleting meetings because of a scraper error.
@@ -89,14 +101,119 @@ def published_regular_meeting_dates():
         return set()
     year = int(match.group(1))
     dates = set()
-    for month_name, day_text in re.findall(
-        r"\b(" + "|".join(MONTHS) + r")\s+(\d{1,2})\b", match.group(2)
+    for month_name, *rest in re.findall(
+        r"\b(" + "|".join(MONTHS) + r")\s+(\d{1,2})\b(?:\s+\w+day\s+(\d{1,2})(?::(\d{2}))?\s*([apAP])\.?[mM]\b)?", match.group(2)
     ):
         try:
-            dates.add(date(year, MONTHS[month_name], int(day_text)).isoformat())
+            dates.add(start(year, month_name, *rest))
         except ValueError:
             continue
     return dates
+
+
+SCHEDULE_RESOLUTION = re.compile(r"Establishes Time of Regular Meetings of the Town Board\b", re.I)
+SCHEDULE_TABLE = re.compile(r"^\s*(20\d{2}) TOWN BOARD MEETING SCHEDULE\s*$(.*?)^\s*Page (\d+) of \d+\s*$", re.I | re.M | re.S)
+SCHEDULE_ROW = re.compile(r"(\w+) (\d{1,2}) (\w+day) (\d{1,2}):(\d{2}) ([ap])\.m\.", re.I)
+
+
+def schedule_table_starts(year, table):
+    """The meetings in an adopted schedule, or None unless every row is a real
+    date on the weekday printed beside it and the year is all there."""
+    starts = []
+    for line in map(clean, table.splitlines()):
+        if line.split(" ")[0] not in MONTHS:
+            continue
+        row = SCHEDULE_ROW.fullmatch(line)
+        try:
+            starts.append(start(year, row[1], row[2], *row.group(4, 5, 6)))
+        except (TypeError, ValueError):
+            return None
+        if date.fromisoformat(starts[-1][:10]).strftime("%A") != row[3]:
+            return None
+    days = [s[:10] for s in starts]
+    return starts if len(starts) >= FULL_YEAR and days == sorted(set(days)) else None
+
+
+def adopted_schedules(packets=PACKETS, meetings=OUT):
+    """The schedules the Board has adopted, by year.
+
+    Every December the Board sets the next year's regular meetings by
+    resolution, with the dates attached. The Town's schedule page can take weeks
+    to follow: on December 25, 2026 it still showed 2026 alone, and this site
+    said no meeting was ahead when the Board had set 24 for 2027. A schedule is
+    used once the meeting's own record shows that the Board adopted it.
+    """
+    found = {}
+    for packet in sorted(packets.glob("20??-??-??-vote-packet.txt")):
+        record = meetings / f"{packet.name[:10]}.json"
+        meeting = json.loads(record.read_text(encoding="utf-8")) if record.exists() else {"resolutions": []}
+        vote = next((r for r in meeting["resolutions"] if r.get("adopted") and SCHEDULE_RESOLUTION.search(r["title"])), None)
+        if not vote:
+            continue
+        read = 0
+        for year, table, page in SCHEDULE_TABLE.findall(packet.read_text(encoding="utf-8")):
+            starts = schedule_table_starts(int(year), table)
+            if not starts:
+                continue
+            read += 1
+            document = (meeting.get("officialRecord") or {}).get("votePacket") or {}
+            found[int(year)] = {
+                "year": int(year),
+                "starts": starts,
+                "title": f"Resolution {vote['number']}, adopted {meeting['date']} (page {page} of the agenda packet)",
+                "url": document.get("portalUrl") or PORTAL,
+            }
+        if not read:
+            print(f"::warning title=Adopted schedule not read::The Board set its meeting dates in Resolution {vote['number']} on "
+                  f"{meeting['date']}, but the dates in {packet.name} could not be read, so they are not on the site.")
+    return found
+
+
+def last_schedules(published_path):
+    """The schedules in the file already published, one for each year."""
+    try:
+        last = json.loads(published_path.read_text())
+    except (OSError, ValueError):
+        return []
+    if "officialSchedules" in last:
+        return last["officialSchedules"]
+    dates = last.get("officialScheduleDates") or []  # a file from before the yearly lists: days without times
+    return [{"year": int(y), "starts": [d for d in dates if d[:4] == y], "title": SCHEDULE_TITLE, "url": SCHEDULE_PAGE}
+            for y in sorted({d[:4] for d in dates})]
+
+
+def meeting_schedules(page_dates, adopted, last, this_year):
+    """One schedule for each year from last year on, oldest first.
+
+    The Town's page gives the year it shows. The Board's resolution gives a year
+    the page has not shown yet. Otherwise the year keeps what was last published:
+    last year's dates once the page turns over, and the page's own dates when it
+    cannot be read. The Town's site sometimes refuses the request (on October 29,
+    2026 it reset the connection), and an empty schedule fails the deploy's check.
+    """
+    years = {s["year"]: s for s in last}
+    for year, schedule in adopted.items():
+        if years.get(year, {}).get("url") != SCHEDULE_PAGE:
+            years[year] = schedule
+    for y in {d[:4] for d in page_dates}:
+        years[int(y)] = {"year": int(y), "starts": sorted(d for d in page_dates if d[:4] == y), "title": SCHEDULE_TITLE, "url": SCHEDULE_PAGE}
+    return [years[y] for y in sorted(years) if y >= this_year - 1]
+
+
+def schedule_in_effect(schedules, today):
+    """The first schedule with a date still ahead, or the newest when none has one."""
+    return next((s for s in schedules if s["starts"][-1][:10] >= today), schedules[-1] if schedules else None)
+
+
+def missing_meetings(schedules, listed, today):
+    """Meetings the Board has set that CivicClerk does not list, as events.
+
+    CivicClerk left out February 17, 2027 and had the other 23 dates in the
+    Board's 2027 schedule. Without this the site would have skipped from
+    February 2 to March 2.
+    """
+    return [{"startDateTime": f"{at}:00Z", "eventName": "Town Board Meeting"}
+            for s in schedules for at in s["starts"] if "T" in at and at[:10] >= today and at[:10] not in listed]
 
 
 # CivicClerk returns Riverhead meeting clock times with a trailing Z. The site
@@ -401,23 +518,6 @@ def last_calendar_hearings(published_path):
     return out
 
 
-def schedule_dates_or_last(fetched, published_path):
-    """The schedule dates to publish: this run's, or the last published ones.
-
-    The Town's site sometimes refuses the request or serves a page without the
-    schedule (on October 29, 2026 it reset the connection), and an empty set
-    published as the official schedule fails the deploy's schedule check. So an
-    empty read keeps the dates already in upcoming.json, and says so.
-    """
-    if fetched:
-        return set(fetched), False
-    try:
-        last = json.loads(published_path.read_text()).get("officialScheduleDates") or []
-    except (OSError, ValueError):
-        last = []
-    return set(last), bool(last)
-
-
 def build():
     OUT.mkdir(parents=True, exist_ok=True)
     now = datetime.now(NY)
@@ -428,20 +528,35 @@ def build():
     LAST_DOCKETS.clear()
     LAST_DOCKETS.update(last_dockets(OUT / "upcoming.json"))
     AGENDA_MISSES.clear()
-    regular_dates, kept_last = schedule_dates_or_last(published_regular_meeting_dates(), OUT / "upcoming.json")
-    if kept_last:
+    page_dates, adopted = published_regular_meeting_dates(), adopted_schedules()
+    if len(page_dates) < FULL_YEAR:
         print(f"::warning title=Town Board schedule not refreshed::The Town's schedule page ({SCHEDULE_PAGE}) "
-              f"gave no dates; upcoming.json keeps the {len(regular_dates)} dates last published. The next run tries again.")
+              f"gave {len(page_dates)} dates, not a year's; the ones last published are kept. The next run tries again.")
+        page_dates = set()
+    schedules = meeting_schedules(page_dates, adopted, last_schedules(OUT / "upcoming.json"), now.year)
+    for s in schedules:
+        voted = set(adopted.get(s["year"], s)["starts"])
+        if voted != set(s["starts"]):
+            print(f"::warning title=Meeting dates differ::The Town's {s['year']} schedule page and {adopted[s['year']]['title']} "
+                  f"differ on {', '.join(sorted(voted ^ set(s['starts'])))}. The page's dates are used.")
+    regular_dates = {at[:10] for s in schedules for at in s["starts"]}
+    today = now.strftime("%Y-%m-%d")
+    current = schedule_in_effect(schedules, today) or {"starts": [], "title": SCHEDULE_TITLE, "url": SCHEDULE_PAGE}
 
     eligible = []
     for e in list_schedule():
         item = event_item(e)
-        # A normal "Town Board Meeting" must appear on the Town's published
-        # annual schedule when that schedule can be parsed. Explicitly named
-        # special/emergency meetings remain eligible through CivicClerk.
+        # A normal "Town Board Meeting" must appear on a schedule the Town has
+        # set, when one is known. Explicitly named special/emergency meetings
+        # remain eligible through CivicClerk.
         if regular_dates and clean(item["type"]).lower() == "town board meeting" and item["date"] not in regular_dates:
             continue
         eligible.append(item)
+    missing = missing_meetings(schedules, {item["date"] for item in eligible}, today)
+    if missing:
+        print(f"On the Board's schedule but not in CivicClerk: {', '.join(e['startDateTime'][:16] for e in missing)}")
+    # In order: the apps show the list as it is written.
+    eligible = sorted([*eligible, *map(event_item, missing)], key=lambda item: item["startDateTime"])
 
     # Collapse same-date events before splitting the timeline, not after. Two
     # events on one date can straddle `now` — one already held, one still to
@@ -461,12 +576,13 @@ def build():
             "title": "Town of Riverhead Town Board schedule and published meeting items",
             "url": "https://www.townofriverheadny.gov/129/Agendas-Minutes",
         },
-        "scheduleSource": {
-            "title": "Town of Riverhead Town Board Meeting Schedule",
-            "url": SCHEDULE_PAGE,
-        },
+        # One year's dates and where they are from: this year's until its last
+        # meeting, then next year's. The iPhone app counts this list as one
+        # year's, so the other years are only in officialSchedules.
+        "scheduleSource": {"title": current["title"], "url": current["url"]},
         "generatedAt": now.strftime("%Y-%m-%d"),
-        "officialScheduleDates": sorted(regular_dates),
+        "officialScheduleDates": [at[:10] for at in current["starts"]],
+        "officialSchedules": schedules,
         "recent": recent,
         "meetings": meetings,
     }

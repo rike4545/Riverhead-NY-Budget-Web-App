@@ -67,13 +67,14 @@ else {
   const today = schedule.generatedAt
   const posted = schedule.meetings.some((m) => m.startDateTime.slice(0, 10) >= today)
   const postedDays = new Set([...schedule.meetings, ...(schedule.recent ?? [])].map((m) => m.startDateTime.slice(0, 10)))
-  const calendarDay = (schedule.officialScheduleDates ?? []).filter((d) => d >= today && !postedDays.has(d)).sort()[0]
+  const calendarDay = schedule.officialSchedules.flatMap((s) => s.starts.map((at) => at.slice(0, 10))).filter((d) => d >= today && !postedDays.has(d)).sort()[0]
+  const source = schedule.officialSchedules.find((s) => s.year === Number(calendarDay?.slice(0, 4))) ?? schedule.officialSchedules.at(-1)
   const toMeetings = /href="[^"]*\/meetings\/"/.test(nextDd)
   if (posted) {
     if (!toMeetings || !nextText.includes('Agenda and timeline')) fail('a posted next meeting should link to its agenda and timeline on /meetings/')
   } else {
     if (toMeetings || nextText.includes('Agenda and timeline')) fail('the next meeting is not posted, so /meetings/ will not list it; the card must not link there')
-    if (schedule.scheduleSource?.url && !nextDd.includes(schedule.scheduleSource.url)) fail("the next-meeting entry doesn't link the Town's meeting schedule")
+    if (source && !nextDd.includes(source.url)) fail("the next-meeting entry doesn't link the schedule its date is from")
     if (calendarDay) {
       const day = new Date(`${calendarDay}T12:00:00Z`).toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' })
       if (!nextText.includes(`${day}, on the Board's calendar. No agenda is posted yet.`)) fail(`the next-meeting entry should name ${day} as a calendar date with no agenda yet`)

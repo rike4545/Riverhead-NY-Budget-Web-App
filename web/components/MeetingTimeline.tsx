@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useMemo, useState } from 'react'
+import { Fragment, useEffect, useMemo, useState } from 'react'
 import { meetingsIndex } from '../lib/meetings'
 import scheduleJson from '../public/data/meetings/upcoming.json'
 
@@ -18,8 +18,8 @@ type TimelineMeeting = {
 type TimelineData = {
   generatedAt: string
   source: { title: string; url: string }
-  scheduleSource?: { title: string; url: string }
-  officialScheduleDates?: string[]
+  /** The Board's regular meetings, a year at a time, and where each year's are from. */
+  officialSchedules: { year: number; starts: string[]; title: string; url: string }[]
   recent?: TimelineMeeting[]
   meetings: TimelineMeeting[]
 }
@@ -194,8 +194,8 @@ export default function MeetingTimeline() {
       )}
 
       <p style={{ color: 'var(--rbl-text-muted)', fontSize: 11.5, margin: '8px 0 0' }}>
-        Schedule checked {schedule.generatedAt}. A completed meeting, published minutes, and a published individual vote record are separate states. Regular meeting dates are reconciled to the Town&apos;s published Board schedule. Listed items come only from a published agenda/agenda packet or an official Town public-hearing notice; the site does not infer agenda items.
-        {schedule.scheduleSource?.url && <> <a href={schedule.scheduleSource.url} target="_blank" rel="noreferrer" style={{ color: 'var(--rbl-link)', fontWeight: 800, textDecoration: 'none' }}>Official schedule ↗</a></>}
+        Schedule checked {schedule.generatedAt}. A completed meeting, published minutes, and a published individual vote record are separate states. Listed items come only from a published agenda/agenda packet or an official Town public-hearing notice; the site does not infer agenda items. Regular meeting dates are the ones the Board has set.
+        {schedule.officialSchedules.filter((s) => s.starts[s.starts.length - 1] >= schedule.generatedAt).map((s) => <Fragment key={s.year}> {s.year}: <a href={s.url} target="_blank" rel="noreferrer" style={{ color: 'var(--rbl-link)', fontWeight: 800, textDecoration: 'none' }}>{s.title} ↗</a>.</Fragment>)}
       </p>
     </section>
   )
