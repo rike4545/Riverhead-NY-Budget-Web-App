@@ -151,7 +151,7 @@ function Week({ days }: { days: Day[] }) {
 
 export default function RiverheadWeather({ children }: { children: ReactNode }) {
   const now = useClock(), alerts = useNews(askForAlerts, now), seen = useNews(askForSeen, now), forecast = useNews(askForForecast, now)
-  const live = alerts.got?.filter((a) => a.until > now), ashore = live?.filter((a) => !a.waters.length), afloat = live?.filter((a) => a.waters.length), here = seen.got
+  const live = alerts.got?.filter((a) => a.until > now), ashore = live?.filter((a) => !a.waters.length), afloat = live?.filter((a) => a.waters.length), here = seen.got && seen.got.here, nearby = seen.got?.nearby
   const failed = ([['the warnings', alerts], ['the weather now', seen], ['the forecast', forecast]] as const).filter(([, news]) => news.error)
   return (
     <>
@@ -192,6 +192,7 @@ export default function RiverheadWeather({ children }: { children: ReactNode }) 
               </dl>
             </div>
             <p className="nws-note">Seen at {here.station}, {here.away} from downtown, at {clock(here.at)}.</p>
+            {nearby && <p className="nws-nearby"><Sign words={nearby.words} /> <span><strong>{nearby.words}</strong> at {nearby.station}, {nearby.away} from downtown, at {clock(nearby.at)}.</span></p>}
           </>
         ) : here === null ? <p className="nws-note">Neither of the two closest airports has sent a report in the last two and a half hours.</p> : <Missing error={seen.error} />}
       </section>

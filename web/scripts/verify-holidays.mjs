@@ -1,5 +1,5 @@
-// The holiday decorations, and the easter eggs in the search boxes, /festive and /tomcat (lib/holidays.ts, lib/holiday-notes.ts,
-// components/Festive.tsx, FestiveDecorations.tsx, festive-shapes.tsx and Flyby.tsx).
+// The holiday decorations, and the easter eggs in the search boxes, /festive, /tomcat and /snow (lib/holidays.ts, lib/holiday-notes.ts,
+// components/Festive.tsx, FestiveDecorations.tsx, festive-shapes.tsx, Flyby.tsx and Snowfall.tsx).
 // - the Jewish holidays' dates are Hebcal's, the federal ones the Office of Personnel Management's, and Diwali's Drik Panchang's;
 // - the right one goes up by itself at the right hour, each on its own days, and none on a solemn day;
 // - /festive has something to put up on every day of five years, and each season starts and ends when it should;
@@ -129,11 +129,11 @@ for (const [key, day, want] of [
 // ── The commands ──
 const words = H.HOLIDAYS.flatMap((h) => h.commands)
 if (new Set(words).size !== words.length) fail('two holidays share a command')
-for (const w of words) { if (!/^[a-z0-9]+$/.test(w)) fail(`“/${w}” should be plain letters and digits; anything else is ignored when it is typed`); if (['festive', 'holiday', 'holidays', 'tomcat', 'f14', 'grumman'].includes(w)) fail(`“/${w}” means something else`) }
-for (const [typed, want] of [['/festive', 'festive'], [' /Festive ', 'festive'], ['/Rosh Hashanah', 'rosh-hashanah'], ['/yom-kippur', 'yom-kippur'], ['/July 4th', 'independence-day'], ['/4th of July', 'independence-day'], ['/Wesołych Świąt', 'polish-town'], ['/Season’s Greetings', 'greetings'], ['/F-14 Tomcat', 'tomcat'], ['/tomcat', 'tomcat'], ['hanukkah', null], ['festive', null], ['tomcat', null], ['/budget', null], ['/', null], ['', null]])
+for (const w of words) { if (!/^[a-z0-9]+$/.test(w)) fail(`“/${w}” should be plain letters and digits; anything else is ignored when it is typed`); if (['festive', 'holiday', 'holidays', 'tomcat', 'f14', 'grumman', 'snow', 'letitsnow'].includes(w)) fail(`“/${w}” means something else`) }
+for (const [typed, want] of [['/festive', 'festive'], [' /Festive ', 'festive'], ['/Rosh Hashanah', 'rosh-hashanah'], ['/yom-kippur', 'yom-kippur'], ['/July 4th', 'independence-day'], ['/4th of July', 'independence-day'], ['/Wesołych Świąt', 'polish-town'], ['/Season’s Greetings', 'greetings'], ['/F-14 Tomcat', 'tomcat'], ['/tomcat', 'tomcat'], ['/snow', 'snow'], ['/Let it snow!', 'snow'], ['snow', null], ['snow removal', null], ['/snow removal', null], ['hanukkah', null], ['festive', null], ['tomcat', null], ['/budget', null], ['/', null], ['', null]])
   if (H.commandOf(typed) !== want) fail(`typing “${typed}” gives ${H.commandOf(typed)}, not ${want}`)
 const readme = read('../README.md')
-for (const word of [...H.HOLIDAYS.map((h) => h.commands[0]), 'tomcat']) if (!readme.includes(`\`/${word}\``)) fail(`the README does not list /${word}`)
+for (const word of [...H.HOLIDAYS.map((h) => h.commands[0]), 'tomcat', 'snow']) if (!readme.includes(`\`/${word}\``)) fail(`the README does not list /${word}`)
 
 // ── The words ──
 const LINKS = ['www.townofriverheadny.gov', 'data.census.gov', 'riverheadlocal.com', 'www.wgpfoundation.org', 'www.cem.va.gov']
@@ -181,13 +181,13 @@ const chunks = join(root, 'out/_next/static/chunks')
 if (!existsSync(chunks)) fail('the site was not built')
 else {
   const holding = (text) => [...files(chunks, '.js')].filter((f) => readFileSync(f, 'utf8').includes(text)).map((f) => f.split('/').pop())
-  const drawn = [...new Set(['fest-garland', 'fly-wing', 'Umoja'].flatMap(holding))]
-  if (drawn.length < 2) fail('the built scripts do not hold the drawings and the plane')
+  const drawn = [...new Set(['fest-garland', 'fly-wing', 'snow-still', 'Umoja'].flatMap(holding))]
+  if (drawn.length < 3) fail('the built scripts do not hold the drawings, the plane and the snow')
   let pages = 0
   for (const f of files(join(root, 'out'), '.html')) {
     const html = readFileSync(f, 'utf8'), page = f.slice(join(root, 'out').length)
     pages++
-    if (/\/festive|\/tomcat|fest-(garland|wrap|note)|fly-path/.test(html)) fail(`${page} gives the surprise away, or was built with decorations up`)
+    if (/\/festive|\/tomcat|["'>]\/snow|fest-(garland|wrap|note)|fly-path|snow-still/.test(html)) fail(`${page} gives the surprise away, or was built with decorations up`)
     for (const c of drawn) if (new RegExp(`(src|href)="[^"]*${c.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}"`).test(html)) fail(`${page} loads the drawings (${c}) before anyone asks for them`)
   }
   if (!process.exitCode) console.log(`Holidays verified: ${compared} dates match Hebcal, the federal government and Drik Panchang; ${H.HOLIDAYS.length} holidays each have a command, a greeting, a drawing and an icon; and none of ${pages} built pages mentions them.`)

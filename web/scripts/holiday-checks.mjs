@@ -1,5 +1,5 @@
 // Drives the holiday decorations (components/Festive.tsx) in a browser: going up by themselves on a holiday, and the easter
-// eggs in the search boxes, /festive and the Tomcat flyby, on days that are and are not holidays.
+// eggs in the search boxes, /festive, the Tomcat flyby and snow, on days that are and are not holidays.
 // verify-browser.mjs runs this on every pull request; to run it alone against a server already serving the built site:
 //   node scripts/holiday-checks.mjs http://localhost:4319/Riverhead-NY-Budget-Web-App
 import { plain } from './steady.mjs'
@@ -43,7 +43,7 @@ export async function checkHolidays(browser, site, axeUrl) {
   /** Scrolls to the footer and gives its icon time to load: longer when it should be there, on a busy machine. */
   const offered = async (p, time = 2500) => { await p.locator('.rbl-foot').scrollIntoViewIfNeeded(); return p.locator('.rbl-foot-fest').waitFor({ timeout: time }).then(() => true, () => false) }
   /** When the last thing to move stops, in milliseconds. It is read from the styles, so it doesn't matter whether that has passed. */
-  const longest = (p) => p.evaluate(() => Math.max(0, ...[...document.querySelectorAll('.fest-garland *, .fest-wrap *, .fly *')].flatMap((el) => {
+  const longest = (p) => p.evaluate(() => Math.max(0, ...[...document.querySelectorAll('.fest-garland *, .fest-wrap *, .fly *, .snow *')].flatMap((el) => {
     const c = getComputedStyle(el), each = (v) => v.split(', ').map((t) => (t.endsWith('ms') ? parseFloat(t) : parseFloat(t) * 1000))
     const [length, delay, times] = [each(c.animationDuration), each(c.animationDelay), c.animationIterationCount.split(', ').map(Number)]
     return c.animationName === 'none' || !el.checkVisibility() ? [0] : c.animationName.split(', ').map((_, i) => delay[i % delay.length] + length[i % length.length] * times[i % times.length])
@@ -195,6 +195,25 @@ export async function checkHolidays(browser, site, axeUrl) {
     await type(p.locator('.home-search input'), '/tomcat'); await note(p).waitFor()
     is(await longest(p) === 0 && await p.locator('.fly').isHidden() && await p.locator('.fly-still').isVisible(), 'something moves, or the plane is not shown still')
   })
+  run('snow', '2026-07-15', '/', { flows: true }, async (p, is) => {
+    const field = p.locator('.home-search input'), snow = p.locator('.snow'); await type(field, '/Let it snow'); await snow.waitFor()
+    is((await field.inputValue()) === '' && !p.url().includes('search'), 'the command is still in the box, or was searched for')
+    /** Holds the snow at a moment, and says how many flakes are in the window, above it and below it. */
+    const at = (ms) => p.evaluate((ms) => { document.getAnimations().filter((a) => /^snow-/.test(a.animationName ?? '')).forEach((a) => { a.pause(); a.currentTime = ms }); const tops = [...document.querySelectorAll('.snow>i')].map((e) => e.getBoundingClientRect().top); return { above: tops.filter((y) => y <= -24).length, within: tops.filter((y) => y > -24 && y < innerHeight).length, below: tops.filter((y) => y >= innerHeight).length } }, ms)
+    const [start, middle, end] = [await at(0), await at(5500), await at(12_000)]; is(start.within === 0 && middle.within > 40 && end.below > 90 && end.within + end.above === 0, `it does not fall from above the window to below it: ${JSON.stringify([start, middle, end])}`)
+    await at(5500); is(await p.evaluate(() => { const r = [...document.querySelectorAll('.snow>i')].map((e) => e.getBoundingClientRect()).find((b) => b.top > 200 && b.top < 600); return !document.elementFromPoint(r.x + 2, r.y + 2)?.closest('.snow') }), 'the snow is in the way of clicks')
+    is(await greeting(p, 'The adopted 2027 budget sets aside $394,608 for salt and outside contractors and $75,000 for plowing overtime.') && await note(p).getByRole('link', { name: 'What snow costs the Town' }).getAttribute('href').then((h) => h.endsWith('/weather/#snow')), 'the note does not say what clearing snow costs, or where that is from'); await axe(p, is, 'the note about snow')
+    const button = (name) => note(p).getByRole('button', { name })
+    await button('Stop the snow').click(); is(await snow.count() === 0, 'it does not stop when asked'); await button('Let it snow again').click(); is(await snow.waitFor().then(() => true, () => false), 'it does not snow again')
+    await p.clock.runFor(12_100); is(await snow.count() === 0 && await button('Let it snow again').isVisible(), 'after twelve seconds it is still snowing')
+    await type(field, '/purim'); await goesUp(p); is(await note(p).count() === 1 && await greeting(p, 'Happy Purim.'), 'its note stays up beside a holiday’s')
+    await type(field, '/snow'); await snow.waitFor(); is(await garland(p).count() === 1 && await p.locator('.fest-note:visible').count() === 1, 'it takes the decorations down, or two notes show')
+    await p.locator('.fest-note:visible').getByRole('button', { name: 'Hide this note' }).click(); is(await snow.count() === 0 && await p.locator('.fest-note:visible').count() === 0 && await field.evaluate((e) => e === document.activeElement), 'closing its note leaves the snow falling, or does not return the keyboard to the search box')
+  })
+  run('snow under reduced motion, in the dark', '2026-07-15', '/', { reducedMotion: 'reduce', colorScheme: 'dark' }, async (p, is) => {
+    await type(p.locator('.home-search input'), '/snow'); await note(p).waitFor()
+    is(await longest(p) === 0 && await p.locator('.snow').isHidden() && await p.locator('.snow-still').isVisible(), 'something moves, or there are no flakes in the note'); is(await note(p).getByRole('button').count() === 1, 'it offers to stop or start something that never moves'); await axe(p, is, 'the note about snow in dark mode')
+  })
   run('a holiday by name, on the home page', '2026-12-23', '/', {}, async (p, is) => {
     const field = p.locator('.home-search input')
     await field.fill('/Purim'); await p.locator('.home-search button').click()
@@ -242,10 +261,12 @@ export async function checkHolidays(browser, site, axeUrl) {
     is(await p.locator('.fest-garland').count() === 0, 'decorations go up')
     await open(PAGE); const again = await box(p); await again.fill('/tomcat'); await p.waitForTimeout(150)
     await again.press('Enter'); await p.waitForURL(/\/search\//).catch(() => is(false, 'the Tomcat’s command is not treated as an ordinary search'))
+    await open(PAGE); const third = await box(p); await third.fill('/snow'); await p.waitForTimeout(150)
+    await third.press('Enter'); await p.waitForURL(/\/weather\//).catch(() => is(false, 'the command for snow is not treated as an ordinary search, which finds the weather page')); is(await p.locator('.snow').count() === 0, 'it snows')
   })
-  for (const [key, width, zoom] of [['hanukkah', 320, '130'], ['greetings', 320, '130'], ['kwanzaa', 320, '100'], ['tomcat', 390, '130']]) run(`/${key} at ${width}px, text at ${zoom}%`, '2026-12-23', '/', { viewport: { width, height: 700 }, isMobile: true, hasTouch: true }, async (p, is) => {
+  for (const [key, width, zoom] of [['hanukkah', 320, '130'], ['greetings', 320, '130'], ['kwanzaa', 320, '100'], ['tomcat', 390, '130'], ['snow', 320, '130']]) run(`/${key} at ${width}px, text at ${zoom}%`, '2026-12-23', '/', { viewport: { width, height: 700 }, isMobile: true, hasTouch: true }, async (p, is) => {
     await p.evaluate((z) => document.documentElement.setAttribute('data-zoom', z), zoom)
-    await type(p.locator('.home-search input'), `/${key}`); await note(p).waitFor(); if (key !== 'tomcat') await goesUp(p)
+    await type(p.locator('.home-search input'), `/${key}`); await note(p).waitFor(); if (!['tomcat', 'snow'].includes(key)) await goesUp(p)
     const r = await note(p).evaluate((e) => { const b = e.getBoundingClientRect(); return { left: b.left, right: b.right, top: b.top, bottom: b.bottom, w: innerWidth, h: innerHeight } })
     is(r.left >= 0 && r.right <= r.w + 1 && r.top >= 0 && r.bottom <= r.h + 1, `the note runs off the screen: ${JSON.stringify(r)}`)
     is(await p.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1), 'the page scrolls sideways')

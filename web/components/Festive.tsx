@@ -10,15 +10,15 @@ import { commandOf, holiday, inSeason, onItsOwn, onNow, today, type HolidayKey }
 //
 // The rest is a small surprise, left out of the site's help on purpose. Type /festive in the search and press Return: the
 // command disappears, the decorations go around the search box too, and a note says what they are. Those stay up from page
-// to page until the tab closes, or until /festive takes them down. Each holiday also has its own command. And /tomcat flies
-// an F-14 over the page, for the ones Grumman finished and tested at Calverton.
+// to page until the tab closes, or until /festive takes them down. Each holiday also has its own command. Two more put on a
+// short show: /tomcat flies an F-14 over the page, for the ones Grumman finished and tested at Calverton, and /snow lets it snow.
 //
 // This part is on every page, so it only listens and looks at the calendar. The drawings are fetched when they are wanted:
 // once the page is idle on a holiday, when a reader types a command, or when they reach the footer in a holiday's season.
 //
 // None of it happens in the iPhone app, which shows these pages in its own web view: Apple's rules bar hidden features.
 const Decorations = lazy(() => import('./FestiveDecorations'))
-const Flyby = lazy(() => import('./Flyby'))
+const SHOWS = { tomcat: lazy(() => import('./Flyby')), snow: lazy(() => import('./Snowfall')) }
 
 // What lasts until the tab closes: the holiday a reader put up, or "none" once they have taken one down, and the last one
 // the calendar put up, so it moves into place only once.
@@ -39,17 +39,19 @@ type Up = { key: HolidayKey; asked: boolean; fresh: boolean } | null
 export default function Festive() {
   const [up, setUp] = useState<Up>(null)
   const [season, setSeason] = useState<HolidayKey | null>(null)
-  /** Which flight of the Tomcat this is, or 0 when none is. */
-  const [flight, setFlight] = useState(0)
+  /** The show that is on, if one is, and how many there have been. */
+  const [stage, setStage] = useState<{ on: keyof typeof SHOWS | null; count: number }>({ on: null, count: 0 })
   const now = useRef<Up>(null)
   /** Whether a reader has taken some down in this tab, so the calendar leaves it alone. */
   const down = useRef(false)
   const field = useRef<Field | null>(null)
 
   const show = (next: Up) => { now.current = next; setUp(next) }
+  /** Ends the show, if one is on. */
+  const curtain = () => setStage((s) => ({ ...s, on: null }))
   /** What a reader puts up, or takes down. */
   const put = (key: HolidayKey | null) => {
-    setFlight(0) // one note at a time
+    curtain() // one note at a time
     down.current = !key
     show(key && { key, asked: true, fresh: true })
     remember(ASKED, key ?? 'none')
@@ -74,8 +76,8 @@ export default function Festive() {
     else if (now.current) decorations.allow(false)
     else { if (!decorations.on()) decorations.allow(true); festive() }
   }
-  /** Decorations that are up stay up, but their note makes way for the plane's. */
-  const fly = () => { now.current = now.current && { ...now.current, fresh: false }; setUp(now.current); setFlight((n) => n + 1) }
+  /** Decorations that are up stay up, but their note makes way for the show's. */
+  const start = (on: keyof typeof SHOWS) => { show(now.current && { ...now.current, fresh: false }); setStage((s) => ({ on, count: s.count + 1 })) }
   /** When the note closes, the keyboard goes back to the search box, or, if that is in a menu that has closed, to the footer's icon or the button that opens the menu. */
   const back = () => {
     if (matchMedia('(pointer: coarse)').matches) return // on a phone this would only bring the keyboard up
@@ -90,8 +92,8 @@ export default function Festive() {
     if (kept) show({ key: kept.key, asked: true, fresh: false })
     // The calendar waits until the page has finished its own work, so a holiday never slows one down.
     let gone = false
-    const start = () => { if (!gone) look() }
-    if (window.requestIdleCallback) window.requestIdleCallback(start, { timeout: 2000 }); else setTimeout(start, 200)
+    const begin = () => { if (!gone) look() }
+    if (window.requestIdleCallback) window.requestIdleCallback(begin, { timeout: 2000 }); else setTimeout(begin, 200)
     const stopTurn = onTurn(look)
     const stopChange = onDisplayChange((what) => {
       if (what !== 'decorations') return
@@ -108,7 +110,7 @@ export default function Festive() {
       if (!command) return false
       field.current = at
       empty(at)
-      if (command === 'tomcat') fly(); else if (command === 'festive') festive(); else put(now.current?.asked && now.current.key === command ? null : command)
+      if (command === 'tomcat' || command === 'snow') start(command); else if (command === 'festive') festive(); else put(now.current?.asked && now.current.key === command ? null : command)
       if (matchMedia('(pointer: coarse)').matches) at.blur() // puts a phone's keyboard away, so the lights can be seen
       return true
     }
@@ -124,7 +126,8 @@ export default function Festive() {
     return () => { gone = true; stopTurn(); stopChange(); window.removeEventListener('keydown', onKey, true); window.removeEventListener('submit', onSubmit, true); reached.disconnect() }
   }, [])
 
-  if (!up && !season && !flight) return null
+  const Show = stage.on && SHOWS[stage.on]
+  if (!up && !season && !Show) return null
   return (
     <>
       <Suspense fallback={null}>
@@ -142,8 +145,8 @@ export default function Festive() {
           />
         )}
       </Suspense>
-      {/* Its own boundary, so decorations that are up don't blink out while the plane is fetched. */}
-      <Suspense fallback={null}>{flight > 0 && <Flyby key={flight} onClose={() => { setFlight(0); back() }} />}</Suspense>
+      {/* Its own boundary, so decorations that are up don't blink out while the show is fetched. */}
+      <Suspense fallback={null}>{Show && <Show key={stage.count} onClose={() => { curtain(); back() }} />}</Suspense>
     </>
   )
 }

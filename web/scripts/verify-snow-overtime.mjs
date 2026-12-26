@@ -5,10 +5,12 @@
 //   to and from the snow line, in the fiscal impact statements, and both
 //   were adopted;
 // - the Preliminary figure is the Tentative less Amendment #4;
+// - the figures typed for the note behind /snow (SNOW.adopted) are the newest adopted budget's, and the weather page's;
 // - the built page shows the figures lib/snow-overtime.ts computes.
 import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { SNOW, snowOvertime, highwayPayrollOvertime } from '../lib/snow-overtime.ts'
+import { load } from './load-ts.mjs'
 
 const root = process.cwd()
 const fail = (m) => { console.error(`SNOW OVERTIME VERIFY FAILED: ${m}`); process.exitCode = 1 }
@@ -44,6 +46,12 @@ for (const t of SNOW.transfers2026) {
 const a4 = moved(SNOW.amendment2027.number, SNOW.amendment2027.account)
 if (a4 !== SNOW.amendment2027.amount) fail(`${SNOW.amendment2027.label} moves ${a4} on the snow line, the page says ${SNOW.amendment2027.amount}`)
 if (s.supplies.tentative - SNOW.amendment2027.amount !== s.supplies.proposed) fail(`the Preliminary snow line (${s.supplies.proposed}) is not the Tentative (${s.supplies.tentative}) less ${SNOW.amendment2027.label}`)
+
+const { year, supplies, overtime } = SNOW.adopted
+if (year !== s.snow.thisYear + 1 || supplies !== s.supplies.proposed || overtime !== s.snow.proposed) fail(`the note behind /snow says ${usd(supplies)} and ${usd(overtime)} for ${year}; the budget has ${usd(s.supplies.proposed)} and ${usd(s.snow.proposed)} for ${s.snow.thisYear + 1}`)
+if (load('lib/budget-stages.ts').lineStageLabel(year) !== 'Adopted') fail(`the note behind /snow calls the ${year} budget adopted, and it is not yet`)
+const weather = readFileSync(join(root, 'out/weather/index.html'), 'utf8').replace(/<[^>]+>/g, '')
+if (!weather.includes(`The adopted ${year} budget sets aside ${usd(supplies)} for them and ${usd(overtime)} for plowing overtime.`)) fail('the weather page and the note behind /snow give different figures')
 
 const payroll = highwayPayrollOvertime(read('public/data/payroll/records.json').records)
 const page = join(root, 'out/funds/DA1/index.html')

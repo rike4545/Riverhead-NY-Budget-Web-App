@@ -25,6 +25,8 @@ export const SNOW = {
   ],
   /** The October 20 amendment that took money out of the 2027 snow budget. */
   amendment2027: { number: '2026-938', label: 'Amendment #4', account: 'DA1-5-5142-400-000-00000', amount: 5_392 },
+  /** The two snow lines in the newest adopted budget, typed here for the note behind /snow (components/Snowfall.tsx), which can't carry the budget with it. The verify script holds them to the Supplement's. (budget-2027-lines.json has others: it is this site's own projection.) */
+  adopted: { year: 2027, supplies: 394_608, overtime: 75_000 },
 } as const
 
 export type SupplementLine = {
