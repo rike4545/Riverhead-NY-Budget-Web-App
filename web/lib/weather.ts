@@ -80,10 +80,11 @@ export function newestSky(all: Observation[], station: string, now: number): Sky
 }
 /**
  * Which of the two skies to show: the closest station's, or the next one's when the closest has none. When only the next one
- * sees rain or snow, it is that one. The Town is about 16 miles across, and Wading River is closer to Brookhaven Airport than to
- * Gabreski: a snow shower can cross one end of the Town and miss the other.
+ * sees rain or snow, it is that one, and always marked as nearby, even when the closest says nothing. The Town is about 16
+ * miles across, and Wading River is closer to Brookhaven Airport than to Gabreski: a snow shower can cross one end of the Town
+ * and miss the other.
  */
-export const pickSky = (closest: Sky | null, next: Sky | null): Sky | null => (closest && !closest.falls && next?.falls ? { ...next, nearby: true } : closest ?? next)
+export const pickSky = (closest: Sky | null, next: Sky | null): Sky | null => (!closest?.falls && next?.falls ? { ...next, nearby: true } : closest ?? next)
 
 // The last one seen is kept until the tab closes, so the next page can draw it at once.
 const KEPT = 'rbl-sky'

@@ -55,6 +55,12 @@ copy.
   #266: /flash-flood-roads/ said eight of the Town's ten flooded places run beside
   farmland, but one of the ten was never found on a map.)
 
+- When a second source stands in for the first, say so wherever its words are
+  shown, and test both ways the first can fail: no answer, and an answer without
+  the part you need. (2026-12-25, from the review of #268: snow that only
+  Brookhaven Airport reported would have read as Riverhead's own when Gabreski's
+  report said nothing about the sky.)
+
 ## Design
 
 - Check every new or changed control in dark mode as well as light, and put

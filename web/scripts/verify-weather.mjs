@@ -49,7 +49,7 @@ for (const [from, want] of [[270, 20], [90, -20], [180, 0], [null, 0]]) if (Math
 const at = (words, ...now) => (station) => skyFrom(seen(words, { layers: ['SCT'], now }), station, NOW), fair = at('Partly Cloudy'), snow = at('Light Snow', ['snow', 'light']), rain = at('Light Rain', ['rain', 'light'])
 for (const [what, closest, next, want] of [
   ['snow at the next one only', fair, snow, 'next, nearby'], ['rain at the next one only', fair, rain, 'next, nearby'], ['snow at the closest only', snow, fair, 'closest'], ['snow at both', snow, snow, 'closest'], ['rain at the closest and snow at the next', rain, snow, 'closest'],
-  ['fair weather at both', fair, fair, 'closest'], ['nothing from the closest', null, snow, 'next'], ['nothing from the next', fair, null, 'closest'], ['nothing from either', null, null, 'none'],
+  ['fair weather at both', fair, fair, 'closest'], ['nothing from the closest, and snow at the next', null, snow, 'next, nearby'], ['nothing from the closest, and none at the next', null, fair, 'next'], ['nothing from the next', fair, null, 'closest'], ['nothing from either', null, null, 'none'],
 ]) { const got = pickSky(closest?.('closest') ?? null, next?.('next') ?? null), read = got ? got.station + (got.nearby ? ', nearby' : '') : 'none'; if (read !== want) fail(`with ${what}, it shows the ${read}, not the ${want}`) }
 if (newestSky([seen(''), seen('Light Snow', { now: [['snow', 'light']] }), seen('Clear', { layers: ['CLR'] })], 'x', NOW)?.falls !== 'snow' || newestSky([], 'x', NOW) !== null) fail('the newest observation that says something is not the one used')
 
