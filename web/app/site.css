@@ -1054,7 +1054,7 @@ ul.cf-text{padding-left:20px}
 .wx-fog>i:nth-child(2){top:44%;left:74%;width:30%}
 .wx[data-moves] :is(.wx-clouds,.wx-fog>i){animation:wx-drift 2.8s cubic-bezier(.2,.6,.4,1)}
 .wx[data-moves] .wx-rain{animation:wx-fall .8s linear,wx-fall 1.6s .8s cubic-bezier(.33,.67,.66,1)}
-.wx[data-moves] .wx-snow>i{animation:wx-snow 4.8s cubic-bezier(.34,.44,.62,1),wx-sway 4.8s ease-in-out}
+.wx[data-moves] .wx-snow>i:not([data-late]){animation:wx-snow 4.8s cubic-bezier(.34,.44,.62,1),wx-sway 4.8s ease-in-out}
 @keyframes wx-in{from{opacity:0}}
 @keyframes wx-fall{from{transform:translateY(var(--wx-tile))}}
 @keyframes wx-snow{from{translate:var(--from)}}

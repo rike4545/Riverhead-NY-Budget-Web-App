@@ -39,30 +39,37 @@ function Rain({ near }: { near: number }) {
 
 /** A flake's size and how far it falls, in pixels: far off, small and slow, or close by. */
 const FLAKES = [[3, 130], [4, 190], [6, 260]] as const
-type Flake = { n: number; left: number; top: number }
-/** Snow, a flake at a time, so many to each 10,000 square pixels. Each falls to its own place and rests there. They fall behind the words, but one that would come to rest behind them is left out. */
+type Flake = { n: number; left: number; top: number; late: boolean }
+/**
+ * Snow, a flake at a time, so many to each 10,000 square pixels. Each falls to its own place and rests there. They fall behind
+ * the words, but one that would come to rest behind them is left out. That is worked out again when the words move: when the
+ * page changes size, and when the typeface arrives. A flake that joins them then is late, and is simply there.
+ */
 function Snow({ thick, wind }: { thick: number; wind: number }) {
   const ref = useRef<HTMLDivElement>(null), [flakes, setFlakes] = useState<Flake[]>([])
   useEffect(() => {
     const snow = ref.current!, top = snow.closest('.wx')!.parentElement!
-    const watch = new ResizeObserver(() => {
+    const place = () => {
       const box = snow.getBoundingClientRect(), walk = document.createTreeWalker(top, NodeFilter.SHOW_TEXT), line = document.createRange(), words: DOMRect[] = []
       while (walk.nextNode()) { line.selectNodeContents(walk.currentNode); words.push(...Array.from(line.getClientRects())) }
       const many = Math.round((snow.offsetWidth * snow.offsetHeight * thick) / 10_000)
-      setFlakes(Array.from({ length: many }, (_, i) => i + 1).flatMap((n) => {
+      const clear = Array.from({ length: many }, (_, i) => i + 1).flatMap((n) => {
         const [x, y] = scatter(n), [across, down] = [box.left + x * box.width, box.top + y * box.height]
         const behind = words.some((w) => across > w.left - 10 && across < w.right + 2 && down > w.top - 10 && down < w.bottom + 2)
         return behind ? [] : [{ n, left: Math.round(x * snow.offsetWidth), top: Math.round(y * snow.offsetHeight) }]
-      }))
-    })
+      })
+      setFlakes((was) => clear.map((f) => ({ ...f, late: was.length > 0 && !was.some((w) => w.n === f.n && !w.late) })))
+    }
+    const watch = new ResizeObserver(place)
     watch.observe(snow)
-    return () => watch.disconnect()
+    document.fonts.addEventListener('loadingdone', place)
+    return () => { watch.disconnect(); document.fonts.removeEventListener('loadingdone', place) }
   }, [thick])
   return (
     <div ref={ref} className="wx-snow">
-      {flakes.map(({ n, left, top }) => {
+      {flakes.map(({ n, left, top, late }) => {
         const [size, falls] = FLAKES[n % 3]
-        return <i key={n} style={{ left, top, width: size, height: size, '--from': `${Math.round(-wind * falls)}px ${-falls}px`, '--sway': `${n % 2 ? 8 : -8}px` } as CSSProperties} />
+        return <i key={n} data-late={late || undefined} style={{ left, top, width: size, height: size, '--from': `${Math.round(-wind * falls)}px ${-falls}px`, '--sway': `${n % 2 ? 8 : -8}px` } as CSSProperties} />
       })}
     </div>
   )

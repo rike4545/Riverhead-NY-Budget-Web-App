@@ -2,7 +2,7 @@
 // made-up reports in place of the National Weather Service's, so no check depends on the real weather or asks it anything:
 // - it is not distracting: no kind of weather changes the top of a page by more than a little (SLIGHT), it moves only on the
 //   first page of a visit, for less than three seconds (snow, less than five), never under reduced motion, and nothing flashes;
-// - snow falls, the way the wind blows it, and no flake comes to rest behind a word;
+// - snow falls, the way the wind blows it, and no flake comes to rest behind a word, even when the typeface comes after it;
 // - every line of words in front of each kind of weather meets WCAG AA against the worst spot behind it, by day and by night,
 //   on a wide screen and a phone; and on the home page it stays over the map, where there are no words;
 // - the line under it says what it is, or the worst warning on land, and leads to the weather page; it is there from the start
@@ -35,13 +35,14 @@ export async function checkWeather(browser, site, only = /./) {
   const problems = [], visits = [], tool = await (await browser.newContext()).newPage()
   let measured = 0
   const run = (...visit) => { if (only.test(visit[0])) visits.push(visit) }
-  const make = async (name, when, { answer, second, warnings = [], contrast, saveData, saved, ...options }, body) => {
+  const make = async (name, when, { answer, second, warnings = [], contrast, saveData, saved, slowFont, ...options }, body) => {
     const context = await browser.newContext({ deviceScaleFactor: 1, viewport: { width: 1280, height: 900 }, timezoneId: 'America/New_York', ...options }), asked = []
     const is = (ok, what) => { if (!ok) problems.push(`${name}: ${what}`) }
     await context.clock.setFixedTime(new Date(when)); await plain(context, 'rbl-weather')
     if (saved) await context.addInitScript((v) => { if (!localStorage.getItem('rbl-weather')) localStorage.setItem('rbl-weather', v) }, saved)
     if (saveData) await context.addInitScript(() => Object.defineProperty(navigator, 'connection', { value: { saveData: true } }))
-    const reply = { of: [answer, second], warnings, warned: 0, wait: null }
+    const reply = { of: [answer, second], warnings, warned: 0, wait: null, font: null }
+    if (slowFont) await context.route(/\.woff2/, async (route) => { await reply.font; return route.continue() })
     await context.route(/api\.weather\.gov/, async (route) => {
       const url = route.request().url(); if (reply.wait) await reply.wait
       if (url.includes('/alerts/')) { reply.warned++; return route.fulfill({ status: reply.warnings ? 200 : 500, contentType: 'application/geo+json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify({ features: reply.warnings }) }) }
@@ -49,11 +50,11 @@ export async function checkWeather(browser, site, only = /./) {
       if (!what) return route.fulfill({ status: 500, body: 'down', headers: { 'access-control-allow-origin': '*' } })
       return route.fulfill({ contentType: 'application/geo+json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify({ features: [report(when, '', null), what].map((properties) => ({ properties })) }) }) // the newest is blank, as one in eight is
     })
-    const open = async (path = PAGE) => {
+    const open = async (path = PAGE, ready = true) => {
       const page = await context.newPage(); page.setDefaultTimeout(8000)
       page.on('pageerror', (e) => problems.push(`${name}: ${String(e).slice(0, 200)}`))
       if (contrast) await page.emulateMedia({ contrast })
-      await page.goto(`${site}${path}`, { waitUntil: 'load', timeout: 30000 }); await page.evaluate(() => document.fonts.ready)
+      await page.goto(`${site}${path}`, { waitUntil: ready ? 'load' : 'domcontentloaded', timeout: 30000 }); if (ready) await page.evaluate(() => document.fonts.ready)
       return page
     }
     try { await body(open, is, asked, reply) } catch (error) { problems.push(`${name}: ${String(error).split('\n').slice(0, 2).join(' ').slice(0, 260)}`) }
@@ -114,6 +115,18 @@ export async function checkWeather(browser, site, only = /./) {
     await panel(p); await setting(p).getByRole('button', { name: 'Off' }).click(); is(await p.locator('.wx').count() === 0 && !(await line(p).isVisible()), 'turning it off leaves it, or the line under it, up')
     const later = await open(PAGE); is(await none(later) && !(await line(later).isVisible()) && asked.length === 2, 'it is back on the next page, or asks for weather no one wants')
     await panel(later); await setting(later).getByRole('button', { name: 'On' }).click(); is(await comes(later, 'snow') && await reads(later, 'Riverhead’s weather: Heavy snow, 30°F. Full forecast →'), 'turning it on does nothing, or does not bring back the line')
+  })
+  // On a slow connection the typeface can come after the snow, and moves the words.
+  for (const [size, options] of [['', {}], [' on a phone', { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true }]]) run(`snow before the typeface comes${size}`, NIGHT, { answer: SKIES['heavy snow'](NIGHT), slowFont: true, ...options }, async (open, is, asked, reply) => {
+    let late = 0
+    for (const path of [PAGE, '/tax-bill/', '/meetings/', '/']) {
+      let come; reply.font = new Promise((r) => { come = r }); const p = await open(path, false); is(await comes(p, 'snow'), `on ${path} it does not snow`)
+      const wide = () => p.evaluate(() => { const r = document.createRange(); r.selectNodeContents(document.querySelector('h1')); return r.getBoundingClientRect().width }), before = await wide()
+      come(); await p.waitForFunction(() => document.fonts.status === 'loaded' && [...document.fonts].some((f) => f.status === 'loaded')); await p.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)))); if (path === PAGE) is(await wide() !== before, 'the typeface came before the snow, so this tests nothing')
+      late += await p.locator('.wx-snow>i[data-late]').count(); is(await p.evaluate(() => [...document.querySelectorAll('.wx-snow>i[data-late]')].every((e) => getComputedStyle(e).animationName === 'none')), `on ${path} a flake that joins late falls, so the snow goes on for longer`)
+      await p.evaluate(() => document.getAnimations().forEach((a) => a.finish())); const { many, behind } = await resting(p); is(many >= 5 && !behind.length, `on ${path} there are ${many} flakes, and some rest behind “${behind.slice(0, 3).join('”, “')}”`); await p.close()
+    }
+    is(late > 0, 'no flake joins late, so this does not test what one does')
   })
   run('snow at the farther airport only, as on Christmas Day 2026', NOON, { answer: SKIES['partly cloudy'](NOON), second: SKIES['heavy snow'](NOON) }, async (open, is) => { const p = await open(); is(await comes(p, 'snow'), 'it does not snow'); is(await reads(p, 'Riverhead’s weather: Heavy snow nearby, 30°F. Full forecast →'), `the line says “${await words(line(p))}”`); is((await words(await panel(p))).includes('from the National Weather Service at Brookhaven Airport.'), 'Display settings names the wrong airport') })
   run('rain at the closest airport and snow at the next', NOON, { answer: SKIES['heavy rain'](NOON), second: SKIES['heavy snow'](NOON) }, async (open, is) => { const p = await open(); is(await comes(p, 'rain') && await reads(p, 'Riverhead’s weather: Thunderstorms and heavy rain, 30°F. Full forecast →'), `the closest airport’s report is not the one used: “${await words(line(p))}”`) })
