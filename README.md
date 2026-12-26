@@ -391,8 +391,10 @@ accents don't matter.
 | Simchat Torah | `/simchattorah` | October 4 | Torah scrolls and flags |
 | Hanukkah | `/hanukkah` | December 5 to 12 | the candles, with the right number lit each night |
 
-One more is not a holiday. `/tomcat` flies an F-14 over the page, for the ones Grumman
-finished and tested at Calverton, and says where to see one: Grumman Memorial Park.
+Two more are not holidays. `/tomcat` flies an F-14 over the page, for the ones Grumman
+finished and tested at Calverton, and says where to see one: Grumman Memorial Park. `/snow`
+lets it snow on the page for twelve seconds, whatever the weather, and says what the Town's
+budget sets aside for the real kind.
 
 `web/lib/holidays.ts` works the dates out for any year: the Jewish holidays by the Hebrew
 calendar's own arithmetic, the federal ones by the law that names them, and Diwali by the
@@ -436,11 +438,14 @@ The **Aa** button at the top of every page changes how the site looks on your de
 - **Riverhead's weather**: on or off. The top of each page shows rain, snow, fog, clouds,
   sun or a clear night, whichever the National Weather Service last saw at Gabreski
   Airport, about five miles from downtown Riverhead. If that report is old, it uses the one
-  from Brookhaven Airport. Your browser asks [api.weather.gov](https://api.weather.gov/)
-  itself, at most every 15 minutes, and nothing is drawn when there is no recent report. The
-  drawing is pale and stays to the right of a page's title. It moves on the first page of a
-  visit, for less than three seconds, and is still after that. The line under it gives the
-  weather, or the most serious warning, and leads to
+  from Brookhaven Airport, which is closer to Wading River. It also uses Brookhaven's when
+  only that airport sees rain or snow, and says "nearby". Your browser asks
+  [api.weather.gov](https://api.weather.gov/) itself, at most every 15 minutes, and nothing
+  is drawn when there is no recent report. The drawing is pale and stays to the right of a
+  page's title. It moves on the first page of a visit, for less than three seconds, and is
+  still after that. Snow falls for just under five, on the first page or when it begins, and
+  no flake comes to rest behind a word. The line under it gives the weather, or the most
+  serious warning, and leads to
   [Weather and warnings](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/weather/).
   The setting gives the report, the time and the station, and turns both off.
 - **Holiday decorations**: on or off, with today's holiday or the next one. These and the
@@ -802,7 +807,7 @@ and committees.
   [Social Security and Riverhead](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/social-security/)
 - One page that isn't in the menu. Look for the leaf.
 - Decorations for 27 holidays, season's greetings for Riverhead's communities among them, if you
-  know [what to type](#a-surprise-in-the-search-box). There is a Tomcat, too.
+  know [what to type](#a-surprise-in-the-search-box). There is a Tomcat, and snow, too.
 - [Paid parking downtown](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/downtown-parking/),
   [Train station project](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/train-station/) and
   [Downtown Arts District](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/arts-district/)

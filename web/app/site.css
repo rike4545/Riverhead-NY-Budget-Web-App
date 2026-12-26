@@ -1017,12 +1017,26 @@ ul.cf-text{padding-left:20px}
 @keyframes fly-sweep{to{transform:rotate(-48deg)}}
 @keyframes fly-burn{to{opacity:1}}
 @keyframes fly-trail{from,30%{opacity:0}60%{opacity:.8}to{opacity:.65}}
-/* Riverhead's weather (components/WeatherScene.tsx): something to notice once, not to watch. It keeps to the right of a page's title, in colors close to the ground's, and fades out before most of the words. On the home page it is over the map of the Town, where there are none. On the first page of a visit it moves for less than three seconds, slows down and stops; on every other page it is still from the start. scripts/weather-checks.mjs holds it to that, and to how strongly it may show. */
+/* Snow on request (components/Snowfall.tsx). Each flake is a strip as tall as the window with the flake at its head, so it falls by its own height. */
+.snow{--snow:#e8f2fc;--snow-edge:#8ab5e0;position:fixed;z-index:55;inset:0;overflow:hidden;color:#86b0da;pointer-events:none}
+[data-theme=dark] .snow{--snow:#e3ecf6;--snow-edge:transparent;color:#dfeaf6}
+.snow>i{position:absolute;top:0;width:var(--size);height:100%;opacity:.9;animation:snow-fall var(--falls) var(--after) linear both,snow-sway 2.6s var(--after) ease-in-out infinite alternate}
+.snow>i:not([data-star])::before{content:'';display:block;height:var(--size);border-radius:50%;background:var(--snow);box-shadow:0 0 3px 1px var(--snow-edge)}
+.snow>i>svg{display:block;animation:snow-turn var(--falls) var(--after) linear both}
+.snow-still{display:flex;align-items:center;justify-content:center;gap:14px;color:#5f93c9}
+[data-theme=dark] .snow-still{color:#b9d3ec}
+@media(max-width:640px){.snow>i:nth-child(2n+1){display:none}}
+@keyframes snow-fall{from{translate:0 -32px}to{translate:0 101%}}
+@keyframes snow-sway{from{transform:translateX(calc(var(--sways)/-2))}to{transform:translateX(calc(var(--sways)/2))}}
+@keyframes snow-turn{to{transform:rotate(200deg)}}
+/* Riverhead's weather (components/WeatherScene.tsx): something to notice once, not to watch. It keeps to the right of a page's title, in colors close to the ground's, and fades out before most of the words. On the home page it is over the map of the Town, where there are none. On the first page of a visit it moves for less than three seconds (snow, less than five), slows down and stops; on every other page it is still from the start. scripts/weather-checks.mjs holds it to that, and to how strongly it may show. */
 .rbl-page-header:has(>.wx){position:relative;isolation:isolate}
-.wx{--wx-cloud:var(--tp-line);--wx-veil:.5;--wx-drop:color-mix(in srgb,var(--tp-mark) 26%,transparent);--wx-flake:color-mix(in srgb,var(--tp-mark) 32%,transparent);--wx-sun:#f0c75e;--wx-moon:#b9c6d6;position:absolute;z-index:-1;inset:0;overflow:hidden;pointer-events:none;-webkit-mask:linear-gradient(90deg,transparent 46%,#000 72%);mask:linear-gradient(90deg,transparent 46%,#000 72%);animation:wx-in .6s ease-out}
+.wx{--wx-cloud:var(--tp-line);--wx-veil:.5;--wx-drop:color-mix(in srgb,var(--tp-mark) 26%,transparent);--wx-flake:#fff;--wx-edge:color-mix(in srgb,var(--tp-mark) 62%,transparent);--wx-sun:#f0c75e;--wx-moon:#b9c6d6;position:absolute;z-index:-1;inset:0;overflow:hidden;pointer-events:none;-webkit-mask:linear-gradient(90deg,transparent 46%,#000 72%);mask:linear-gradient(90deg,transparent 46%,#000 72%);animation:wx-in .6s ease-out}
 @media(max-width:899px){.wx{-webkit-mask:linear-gradient(90deg,transparent 30%,rgb(0 0 0/.6) 80%);mask:linear-gradient(90deg,transparent 30%,rgb(0 0 0/.6) 80%)}.rbl-page-header>.wx[data-night] :is(.wx-moon,.wx-star,.wx-bolt){opacity:.3}}
+[data-theme=dark] .wx{--wx-flake:rgb(255 255 255/.8);--wx-edge:transparent}
 .home-map-sky{position:relative}
-.home-map-sky .wx{--wx-cloud:#d6e4f0;--wx-veil:.2;--wx-drop:rgb(226 238 248/.34);--wx-flake:rgb(255 255 255/.5);--wx-moon:#dbe6f1;z-index:0;inset:-12px -14px 0;-webkit-mask:linear-gradient(90deg,transparent,#000 14% 88%,transparent),linear-gradient(#000 60%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,#000 14% 88%,transparent),linear-gradient(#000 60%,transparent);mask-composite:intersect}
+.home-map-sky .wx-snow{left:0}
+.home-map-sky .wx{--wx-cloud:#d6e4f0;--wx-veil:.2;--wx-drop:rgb(226 238 248/.34);--wx-flake:rgb(255 255 255/.85);--wx-edge:transparent;--wx-moon:#dbe6f1;z-index:0;inset:-12px -14px 0;-webkit-mask:linear-gradient(90deg,transparent,#000 14% 88%,transparent),linear-gradient(#000 60%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,#000 14% 88%,transparent),linear-gradient(#000 60%,transparent);mask-composite:intersect}
 @media(min-width:900px){.home-map-sky .wx{inset:-40px -40px 0}}
 .wx svg{position:absolute;overflow:visible}
 .wx-sky{inset:0;width:100%;height:100%}
@@ -1033,16 +1047,18 @@ ul.cf-text{padding-left:20px}
 .wx-lean{position:absolute;inset:-30% -24%;transform:rotate(var(--wx-lean))}
 .wx-lean>svg{top:var(--wx-tile);left:0;width:100%;height:calc(100% - var(--wx-tile))}
 .wx-rain path{stroke:var(--wx-drop);stroke-width:1.5;stroke-linecap:round}
-.wx-snow{fill:var(--wx-flake)}
+.wx-snow{position:absolute;inset:0 0 0 46%}
+.wx-snow>i{position:absolute;border-radius:50%;background:var(--wx-flake);box-shadow:0 0 2.5px .5px var(--wx-edge)}
 .wx-fog>i{position:absolute;height:10px;border-radius:5px;background:var(--wx-cloud);opacity:var(--wx-veil)}
 .wx-fog>i:nth-child(1){top:18%;left:66%;width:26%}
 .wx-fog>i:nth-child(2){top:44%;left:74%;width:30%}
 .wx[data-moves] :is(.wx-clouds,.wx-fog>i){animation:wx-drift 2.8s cubic-bezier(.2,.6,.4,1)}
 .wx[data-moves] .wx-rain{animation:wx-fall .8s linear,wx-fall 1.6s .8s cubic-bezier(.33,.67,.66,1)}
-.wx[data-moves] .wx-snow{animation:wx-settle 2.8s cubic-bezier(.2,.55,.45,1)}
+.wx[data-moves] .wx-snow>i{animation:wx-snow 4.8s cubic-bezier(.34,.44,.62,1),wx-sway 4.8s ease-in-out}
 @keyframes wx-in{from{opacity:0}}
 @keyframes wx-fall{from{transform:translateY(var(--wx-tile))}}
-@keyframes wx-settle{from{transform:translateY(-110px)}}
+@keyframes wx-snow{from{translate:var(--from)}}
+@keyframes wx-sway{25%{transform:translateX(var(--sway))}75%{transform:translateX(calc(var(--sway)*-1))}}
 @keyframes wx-drift{from{transform:translateX(var(--wx-drift))}}
 @media (prefers-reduced-motion:reduce){.wx,.wx *{animation:none!important}}
 @media (forced-colors:active){.wx{display:none}}
@@ -1062,6 +1078,7 @@ ul.cf-text{padding-left:20px}
 .nws-card a{color:var(--rbl-link);font-weight:600}
 .nws-card>:last-child{margin-bottom:0}
 .nws-card .nws-note{color:var(--rbl-text-muted);font-size:14px;line-height:1.5}
+.nws-nearby{display:flex;align-items:flex-start;gap:10px;margin:10px 0 0;padding:10px 12px;border:1px solid var(--rbl-border-subtle);border-radius:10px;background:var(--rbl-surface-2)}
 .nws-card .nws-asking{min-height:120px;color:var(--rbl-text-muted)}
 .nws-links{display:grid;gap:4px;align-content:start;margin:0;padding:0;list-style:none;color:var(--rbl-text-body);font-size:15px;line-height:1.6}
 @media(min-width:900px){.nws-from{display:grid;grid-template-columns:minmax(0,75ch) minmax(0,1fr);gap:0 48px}.nws-from>h2{grid-column:1/-1}.nws-pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 16px;align-items:start}}
@@ -1140,5 +1157,5 @@ ul.cf-text{padding-left:20px}
 .nws-week .nws-degrees{grid-area:1/2/auto/4;grid-template-columns:auto minmax(0,1fr) auto}
 .nws-week summary>svg{grid-area:1/4/span 2}
 }
-@media (prefers-reduced-motion:reduce){.fly,.fly-again{display:none}.fest-garland{transition:none}:is(.fest-item,.fest-lit,.fest-glow,.fest-flame){animation:none}}
-@media print{.fest-garland,.fest-wrap,.fest-note,.fly{display:none}}
+@media (prefers-reduced-motion:reduce){:is(.fly,.fly-again,.snow,.snow-again){display:none}.fest-garland{transition:none}:is(.fest-item,.fest-lit,.fest-glow,.fest-flame){animation:none}}
+@media print{:is(.fest-garland,.fest-wrap,.fest-note,.fly,.snow){display:none}}

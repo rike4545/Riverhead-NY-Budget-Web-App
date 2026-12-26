@@ -3,7 +3,7 @@
 // key): this picks out the parts for the Town and says when, and changes none of the Service's words. A warning that can't be
 // asked for is never "no warnings". scripts/verify-nws.mjs tests it on the Service's answers from the storm of December 24, 2026.
 import { fetchJSON } from './fetch-errors'
-import { STATIONS } from './weather'
+import { STATIONS, newestSky, pickSky, type Observation } from './weather'
 
 /** Downtown Riverhead. */
 export const POINT = '40.917,-72.662'
@@ -147,12 +147,18 @@ export function daysFrom(periods: Period[], now: number): Day[] {
 // ── Asking ────────────────────────────────────────────────────────────────────
 function ask<T>(path: string) { return fetchJSON<T>(path.startsWith('https:') ? path : `https://api.weather.gov${path}`, 'weather', AbortSignal.timeout?.(12_000)) }
 export const askForAlerts = async () => alertsFrom((await ask<{ features: Feature[] }>(`/alerts/active?zone=${[LAND, COUNTY, ...Object.keys(WATERS)]}`)).features, Date.now())
-/** The closest station, then the next. */
-export async function askForSeen(): Promise<Seen | null> {
-  let failed: unknown = null
-  for (const station of STATIONS) {
-    try { const seen = seenFrom((await ask<{ features: { properties: Report }[] }>(`/stations/${station[0]}/observations?limit=5`)).features.map((f) => f.properties), station, Date.now()); if (seen) return seen } catch (e) { failed = e }
-  }
+/** What the closest station sees, or the next one when the closest says nothing. And rain or snow that only the next one sees, by the same rule as the top of each page (pickSky in lib/weather.ts). */
+export async function askForSeen(): Promise<{ here: Seen; nearby: Pick<Seen, 'words' | 'station' | 'away' | 'at'> | null } | null> {
+  const now = Date.now()
+  const [closest, next] = await Promise.all(STATIONS.map(async (station) => {
+    try {
+      const reports = (await ask<{ features: { properties: Report & Observation }[] }>(`/stations/${station[0]}/observations?limit=5`)).features.map((f) => f.properties)
+      return { seen: seenFrom(reports, station, now), sky: newestSky(reports, station[1], now) }
+    } catch (failed) { return { seen: null, sky: null, failed } }
+  }))
+  const here = closest.seen ?? next.seen, sky = pickSky(closest.sky, next.sky)
+  if (here) return { here, nearby: closest.seen && sky?.nearby ? { ...sky, away: STATIONS[1][2] } : null }
+  const failed = closest.failed ?? next.failed
   if (failed) throw failed
   return null
 }

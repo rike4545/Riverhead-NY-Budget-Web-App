@@ -301,8 +301,9 @@ When a page feels empty, the fix is a clearer sentence, not more chrome.
 
 ### Holiday decorations and the easter eggs
 
-Holiday decorations (`components/Festive.tsx`) and the F-14 behind `/tomcat`
-(`components/Flyby.tsx`) keep to these rules:
+Holiday decorations (`components/Festive.tsx`), the F-14 behind `/tomcat`
+(`components/Flyby.tsx`) and the snow behind `/snow` (`components/Snowfall.tsx`) keep to
+these rules:
 
 - On a holiday's own days a string of shapes goes up along the masthead by itself
   (`onItsOwn` in `web/lib/holidays.ts`): Christmas and New Year's from the day before, a
@@ -318,6 +319,8 @@ Holiday decorations (`components/Festive.tsx`) and the F-14 behind `/tomcat`
 - Decorations never cover words, never take a click, and clear away while the masthead
   follows a reader up the page.
 - Everything stops within five seconds. Decorations then hold still, and the plane is gone.
+  Snow falls for twelve, in front of the words, because a reader asked for it; a button in
+  its note stops it.
   Under reduced motion nothing moves at all.
 - They are drawn flat, in their own colours, with no emoji and no confetti, and no
   flag that could be a country's.
@@ -336,7 +339,9 @@ National Weather Service's latest report, with a line under it that leads to `/w
 (`components/WeatherLink.tsx`). It is there to be noticed once and then forgotten:
 
 - It is a real report or nothing. A blank or old one draws nothing, and no page says so
-  except Display settings, which gives the words, the time and the station.
+  except Display settings, which gives the words, the time and the station. It is the closest
+  airport's report, unless only the next one sees rain or snow. Then it is that one's, and
+  the line under it says "nearby".
 - It is slight. A few pale shapes, close to the ground's color, to the right of the title
   and gone before most of the words. No weather changes the top of a page by more than
   0.45% on average or over more than 6% of it, which `web/scripts/weather-checks.mjs`
@@ -346,6 +351,9 @@ National Weather Service's latest report, with a line under it that leads to `/w
 - It moves only on the first page of a visit, slows down and stops in less than three
   seconds. On every other page it is still from the start, and it never moves under reduced
   motion. Nothing flashes: lightning is a drawing.
+- Snow should look like snow: white flakes, some close and some far off, each falling its own
+  way with the wind. It has just under five seconds, on the first page of a visit or the
+  first one after it begins. A flake may fall behind a word but never rests there.
 - The line under it is one short line from the start, so nothing moves when the news comes:
   the weather, or the most serious warning on land and how many more. It has no color of its
   own, only a small mark for a warning. When the warnings can't be asked for it doesn't

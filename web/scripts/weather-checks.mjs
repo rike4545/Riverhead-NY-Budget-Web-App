@@ -1,12 +1,14 @@
 // Riverhead's weather in a browser (components/Weather.tsx, WeatherScene.tsx) and the line under it (WeatherLink.tsx), with
 // made-up reports in place of the National Weather Service's, so no check depends on the real weather or asks it anything:
 // - it is not distracting: no kind of weather changes the top of a page by more than a little (SLIGHT), it moves only on the
-//   first page of a visit, for less than three seconds, never under reduced motion, and nothing in it flashes;
+//   first page of a visit, for less than three seconds (snow, less than five), never under reduced motion, and nothing flashes;
+// - snow falls, the way the wind blows it, and no flake comes to rest behind a word;
 // - every line of words in front of each kind of weather meets WCAG AA against the worst spot behind it, by day and by night,
 //   on a wide screen and a phone; and on the home page it stays over the map, where there are no words;
 // - the line under it says what it is, or the worst warning on land, and leads to the weather page; it is there from the start
 //   and moves nothing when the news comes; without news about warnings it doesn't mention them;
-// - it asks once, not on every page, tries a second station, and draws nothing when no one answers or the news is old;
+// - it asks two airports once, not on every page; when only the farther one sees rain or snow it shows that and says "nearby";
+//   and it draws nothing when no one answers or the news is old;
 // - Display settings says what it is and turns both off, and they start off for a reader who saves data or asks for more contrast.
 // verify-browser.mjs runs this on every pull request; to run it alone against a server already serving the built site:
 //   node scripts/weather-checks.mjs http://localhost:4319/Riverhead-NY-Budget-Web-App [pattern of the visits to make]
@@ -22,7 +24,7 @@ const SKIES = {
   clear: (at) => report(at, 'Clear', 'CLR'), 'partly cloudy': (at) => report(at, 'Partly Cloudy', 'SCT'), 'mostly cloudy': (at) => report(at, 'Mostly Cloudy', 'BKN'), covered: (at) => report(at, 'Cloudy', 'OVC'),
   'heavy rain': (at) => report(at, 'Thunderstorms and Heavy Rain', 'OVC', [['thunderstorms'], ['rain', 'heavy']]), 'heavy snow': (at) => report(at, 'Heavy Snow', 'OVC', [['snow', 'heavy']]), sleet: (at) => report(at, 'Ice Pellets', 'OVC', [['ice_pellets']]), fog: (at) => report(at, 'Fog', 'SCT', [['fog']]),
 }
-/** How much the weather may change the top of a page: by how much on average, and over how much of it, in percent. The first version reached 1% and 12%, and the owner asked for one that doesn't distract. */
+/** How much the weather may change the top of a page: by how much on average, and over how much of it, in percent. The first version reached 1% and 12%, and the owner asked for one that doesn't distract. The snow that came later keeps to the same limit. */
 const SLIGHT = { strength: 0.45, area: 6 }
 /** A warning as the Service writes one, for Northeast Suffolk or for the water. */
 const warning = (event, until, zone = 'NYZ079', severity = 'Severe') => ({ geometry: null, properties: { id: event, event, status: 'Actual', messageType: 'Alert', severity, affectedZones: [`https://api.weather.gov/zones/forecast/${zone}`], onset: '2026-02-10T06:00:00-05:00', effective: '2026-02-10T06:00:00-05:00', ends: until, expires: until, headline: null, description: '* WHAT...Words.', instruction: null } })
@@ -57,7 +59,7 @@ export async function checkWeather(browser, site, only = /./) {
     try { await body(open, is, asked, reply) } catch (error) { problems.push(`${name}: ${String(error).split('\n').slice(0, 2).join(' ').slice(0, 260)}`) }
     await context.close()
   }
-  const comes = (p, sky) => p.locator(`.wx${sky ? `[data-sky=${sky}]` : ''}`).waitFor({ state: 'attached' }).then(() => true, () => false)
+  const comes = (p, sky) => p.locator(`.wx${sky ? `[data-sky=${sky}]` : ''}`).waitFor({ state: 'attached' }).then(() => sky !== 'snow' || p.locator('.wx-snow>i').first().waitFor({ state: 'attached' })).then(() => true, () => false)
   /** Whether no weather comes, given time for a report to be asked for and drawn. */
   const none = async (p) => { await p.evaluate(() => new Promise((done) => requestIdleCallback(() => setTimeout(done, 500), { timeout: 3000 }))); return (await p.locator('.wx').count()) === 0 }
   const panel = async (p) => { const box = p.locator('.display-panel'); if (!(await box.isVisible())) await p.locator('.display-settings-trigger').click(); return box }
@@ -75,6 +77,12 @@ export async function checkWeather(browser, site, only = /./) {
     for (const style of [words, hide]) await style.evaluate((e) => e.remove())
     const [strength, area] = await tool.evaluate(changed, [on, off]); is(strength > 0, `${what} does not show`); is(strength <= SLIGHT.strength && area <= SLIGHT.area, `${what} changes the top of the page by ${strength.toFixed(2)}% over ${area.toFixed(1)}% of it, more than ${SLIGHT.strength}% and ${SLIGHT.area}%`)
   }
+  /** How many flakes there are, and which words one is resting behind. */
+  const resting = (p) => p.evaluate(() => {
+    const top = document.querySelector('.wx').parentElement, walk = document.createTreeWalker(top, NodeFilter.SHOW_TEXT), flakes = [...document.querySelectorAll('.wx-snow>i')].map((e) => e.getBoundingClientRect()), behind = []
+    for (let n; (n = walk.nextNode());) { if (!n.data.trim() || n.parentElement.closest('.rbl-sr-only')) continue; const r = document.createRange(); r.selectNodeContents(n); for (const w of r.getClientRects()) if (flakes.some((f) => f.left < w.right && f.right > w.left && f.top < w.bottom && f.bottom > w.top)) behind.push(n.data.trim().slice(0, 30)) }
+    return { many: flakes.length, behind }
+  })
   /** Measures the words at the top of the page over whatever is behind them, once it has stopped. */
   const readable = async (p, is, root, over) => {
     const boxes = await p.evaluate(wordsIn, [root, '.home-search, .topic-menu, summary, button']); is(boxes.length > 3, 'the check found no words to measure')
@@ -87,7 +95,7 @@ export async function checkWeather(browser, site, only = /./) {
   for (const [when, hour] of [[NOON, 'day'], [NIGHT, 'night']]) for (const [size, options] of [['', { viewport: { width: 1280, height: 900 } }], [' on a phone', { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true }]]) {
     for (const [i, [name, sky]] of Object.entries(SKIES).entries()) run(`${name} by ${hour}${size}`, when, { answer: sky(when), reducedMotion: 'reduce', ...options }, async (open, is) => {
       // Rain and snow, the busiest, in front of every topic's color; the rest take turns.
-      for (const [n, path] of (/rain|snow/.test(name) ? TOPICS : [TOPICS[i % 9], TOPICS[(i + 5) % 9]]).entries()) { const p = await open(path); is(await comes(p), `no weather comes on ${path}`); is(await longest(p) === 0, 'something moves under reduced motion'); if (!n) await slight(p, is, '.rbl-page-header', `on ${path} it`); await readable(p, is, '.rbl-page-header', `in front of ${name} on ${path}`); is(await p.evaluate(() => document.documentElement.scrollWidth) <= p.viewportSize().width, `${path} scrolls sideways`); await p.close() }
+      for (const [n, path] of (/rain|snow/.test(name) ? TOPICS : [TOPICS[i % 9], TOPICS[(i + 5) % 9]]).entries()) { const p = await open(path); is(await comes(p), `no weather comes on ${path}`); is(await longest(p) === 0, 'something moves under reduced motion'); if (/snow|sleet/.test(name)) { await p.locator('.wx-snow>i').first().waitFor({ state: 'attached' }); const { many, behind } = await resting(p); is(many >= 5 && !behind.length, `on ${path} there are ${many} flakes, and some rest behind “${behind.slice(0, 3).join('”, “')}”`) } if (!n) await slight(p, is, '.rbl-page-header', `on ${path} it`); await readable(p, is, '.rbl-page-header', `in front of ${name} on ${path}`); is(await p.evaluate(() => document.documentElement.scrollWidth) <= p.viewportSize().width, `${path} scrolls sideways`); await p.close() }
       const p = await open('/'); is(await comes(p), 'no weather comes on the home page'); await slight(p, is, '.home-hero', 'on the home page it')
       const touched = await p.evaluate(() => { const w = document.querySelector('.wx').getBoundingClientRect(), t = document.createTreeWalker(document.querySelector('.home-hero'), NodeFilter.SHOW_TEXT), hit = []; for (let n; (n = t.nextNode());) { if (!n.data.trim() || n.parentElement.closest('svg, .rbl-sr-only') || !n.parentElement.checkVisibility()) continue; const r = document.createRange(); r.selectNodeContents(n); for (const b of r.getClientRects()) if (b.left < w.right && b.right > w.left + w.width * 0.06 && b.top < w.bottom - 1 && b.bottom > w.top + 1) hit.push(n.data.trim().slice(0, 30)) } return hit })
       is(touched.length === 0, `on the home page it is over words: ${touched.slice(0, 3).join(', ')}`); is(await p.evaluate(() => document.documentElement.scrollWidth) <= p.viewportSize().width, 'the home page scrolls sideways')
@@ -95,14 +103,26 @@ export async function checkWeather(browser, site, only = /./) {
   }
   run('snow, from the first page to the next', NOON, { answer: SKIES['heavy snow'](NOON) }, async (open, is, asked) => {
     const p = await open(); is(await comes(p, 'snow'), 'it does not snow')
-    const ends = await longest(p); is(ends > 0 && ends < 3000, `something moves for ${Math.round(ends)} ms; it must stop within three seconds`)
-    is(asked.length === 1 && asked[0].includes('/stations/KFOK/observations?limit=5'), `it asks ${asked.length} times, or not the closest station`)
+    const ends = await longest(p); is(ends > 0 && ends < 5000, `something moves for ${Math.round(ends)} ms; snow must stop within five seconds`)
+    /** Holds the snow at a moment, and says where each flake is. The wind is from the northwest, so they fall toward the right. */
+    const at = (ms) => p.evaluate((ms) => { document.getAnimations().filter((a) => /^wx-/.test(a.animationName ?? '')).forEach((a) => { a.pause(); a.currentTime = ms }); return [...document.querySelectorAll('.wx-snow>i')].map((e) => { const b = e.getBoundingClientRect(); return [b.x, b.y] }) }, ms), [start, middle, end] = [await at(0), await at(2400), await at(4799)]
+    is(start.length > 25 && start.every(([x, y], i) => y < middle[i][1] - 40 && middle[i][1] < end[i][1] - 15 && x < end[i][0] - 8), 'the flakes do not fall, or not the way the wind blows')
+    is(asked.length === 2 && ['KFOK', 'KHWV'].every((id) => asked.some((url) => url.includes(`/stations/${id}/observations?limit=5`))), `it asks ${asked.length} times, or not the two closest stations`)
     const says = await words(await panel(p)); is(/Heavy snow, 30°F at 11:40 AM, from the National Weather Service at Gabreski Airport\./.test(says), `Display settings does not say what it is and who says so: “${says.slice(-330)}”`)
-    await p.goto(`${site}${NEXT}`); is(await comes(p, 'snow') && asked.length === 1, 'the next page asks again, or has no snow')
+    await p.goto(`${site}${NEXT}`); is(await comes(p, 'snow') && asked.length === 2, 'the next page asks again, or has no snow')
     is(await longest(p) === 0 && await p.locator('.wx').evaluate((e) => parseFloat(getComputedStyle(e).animationDuration)) <= 0.6, 'it moves again on the second page of a visit')
     await panel(p); await setting(p).getByRole('button', { name: 'Off' }).click(); is(await p.locator('.wx').count() === 0 && !(await line(p).isVisible()), 'turning it off leaves it, or the line under it, up')
-    const later = await open(PAGE); is(await none(later) && !(await line(later).isVisible()) && asked.length === 1, 'it is back on the next page, or asks for weather no one wants')
+    const later = await open(PAGE); is(await none(later) && !(await line(later).isVisible()) && asked.length === 2, 'it is back on the next page, or asks for weather no one wants')
     await panel(later); await setting(later).getByRole('button', { name: 'On' }).click(); is(await comes(later, 'snow') && await reads(later, 'Riverhead’s weather: Heavy snow, 30°F. Full forecast →'), 'turning it on does nothing, or does not bring back the line')
+  })
+  run('snow at the farther airport only, as on Christmas Day 2026', NOON, { answer: SKIES['partly cloudy'](NOON), second: SKIES['heavy snow'](NOON) }, async (open, is) => { const p = await open(); is(await comes(p, 'snow'), 'it does not snow'); is(await reads(p, 'Riverhead’s weather: Heavy snow nearby, 30°F. Full forecast →'), `the line says “${await words(line(p))}”`); is((await words(await panel(p))).includes('from the National Weather Service at Brookhaven Airport.'), 'Display settings names the wrong airport') })
+  run('rain at the closest airport and snow at the next', NOON, { answer: SKIES['heavy rain'](NOON), second: SKIES['heavy snow'](NOON) }, async (open, is) => { const p = await open(); is(await comes(p, 'rain') && await reads(p, 'Riverhead’s weather: Thunderstorms and heavy rain, 30°F. Full forecast →'), `the closest airport’s report is not the one used: “${await words(line(p))}”`) })
+  run('snow that begins during a visit', NOON, { answer: SKIES.covered(NOON) }, async (open, is, asked, reply) => {
+    const p = await open(), moves = () => p.locator('.wx').getAttribute('data-moves'), later = async (minutes, path) => { await p.clock.setFixedTime(Date.parse(NOON) + minutes * 60_000); await p.goto(`${site}${path}`) }
+    is(await comes(p, 'cloud') && await moves() === 'true', 'the clouds do not drift on the first page'); const ends = await longest(p); is(ends > 0 && ends < 3000, `the clouds move for ${Math.round(ends)} ms; they must stop within three seconds`)
+    reply.of[0] = SKIES['heavy snow'](NOON); await later(16, NEXT); is(await comes(p, 'snow') && await moves() === 'true', 'the first snow of the visit does not fall')
+    await later(17, PAGE); is(await comes(p, 'snow') && await moves() === null, 'it falls again on the next page')
+    reply.of[0] = SKIES.covered(NOON); await later(33, NEXT); is(await comes(p, 'cloud') && await moves() === null, 'the clouds that follow it move')
   })
   // The line under it, before the news and after, on a wide screen and a phone.
   const STORM = [warning('Flood Watch', '2026-02-11T07:00:00-05:00'), warning('Storm Warning', '2026-02-11T01:00:00-05:00', 'ANZ340'), warning('Wind Advisory', '2026-02-10T18:00:00-05:00', 'NYZ079', 'Moderate'), warning('Winter Storm Warning', '2026-02-11T00:00:00-05:00'), warning('Coastal Flood Warning', '2026-02-11T00:00:00-05:00', 'NYZ081')]
@@ -122,8 +142,8 @@ export async function checkWeather(browser, site, only = /./) {
   run('a warning that ends between two pages', NOON, { answer: SKIES.clear(NOON), warnings: [warning('Wind Advisory', '2026-02-10T12:05:00-05:00')] }, async (open, is, asked, reply) => { const p = await open(); is(await reads(p, 'Riverhead’s weather: Wind advisory →'), `it says “${await words(line(p))}”`); await p.clock.setFixedTime(Date.parse(NOON) + 6 * 60_000); await p.goto(`${site}${NEXT}`); is(await reads(p, 'Riverhead’s weather: Clear, 30°F. Full forecast →') && reply.warned === 1, 'it is still there after it ended') })
   run('a quarter of an hour later', NOON, { answer: SKIES.clear(NOON) }, async (open, is, asked, reply) => {
     const p = await open(); await comes(p, 'sun'); reply.of[0] = SKIES['heavy rain'](NOON)
-    await p.clock.setFixedTime(Date.parse(NOON) + 14 * 60_000); await p.goto(`${site}${NEXT}`); await comes(p, 'sun'); is(asked.length === 1, 'it asks again too soon')
-    await p.clock.setFixedTime(Date.parse(NOON) + 16 * 60_000); await p.goto(`${site}${PAGE}`); is(await comes(p, 'rain') && asked.length === 2, 'it does not ask again when the last answer is old')
+    await p.clock.setFixedTime(Date.parse(NOON) + 14 * 60_000); await p.goto(`${site}${NEXT}`); await comes(p, 'sun'); is(asked.length === 2, 'it asks again too soon')
+    await p.clock.setFixedTime(Date.parse(NOON) + 16 * 60_000); await p.goto(`${site}${PAGE}`); is(await comes(p, 'rain') && asked.length === 4, 'it does not ask again when the last answer is old')
   })
   run('lightning', NIGHT, { answer: SKIES['heavy rain'](NIGHT) }, async (open, is) => { const p = await open(); await comes(p); is(await p.locator('.wx-bolt').evaluate((e) => getComputedStyle(e).animationName) === 'none', 'the lightning is animated, and might flash') })
   run('the closest station is down', NOON, { second: SKIES.covered(NOON) }, async (open, is, asked) => { const p = await open(); is(await comes(p, 'cloud') && asked.length === 2, 'the second station is not asked'); is((await words(await panel(p))).includes('at Brookhaven Airport.'), 'Display settings names the wrong station') })

@@ -52,7 +52,7 @@ export default function AccessibilityPage() {
           <li>Choose light or dark, or let it follow the sun.</li>
           <li>Turn off the weather, the holiday decorations and the photos.</li>
         </ul>
-        <p style={{ ...prose, margin: '10px 0 0' }}>If your device asks for less motion, nothing on this site moves. Otherwise nothing moves for more than five seconds, and nothing flashes.</p>
+        <p style={{ ...prose, margin: '10px 0 0' }}>If your device asks for less motion, nothing on this site moves. Otherwise nothing moves for more than five seconds unless you ask it to, and nothing flashes.</p>
       </section>
 
       <section style={card} aria-labelledby="check">

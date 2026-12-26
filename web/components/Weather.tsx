@@ -8,16 +8,17 @@ import { AGAIN, askForSky, lastSky, type Sky } from '../lib/weather'
 // Riverhead's weather at the top of every page: rain, snow, fog, clouds, sun or a clear night, whichever the National Weather
 // Service last saw nearby (lib/weather.ts). It is drawn beside a page's title, and on the home page over the map of the Town,
 // where there are no words. The line under it says what it is and leads to the forecast (WeatherLink.tsx); Display settings
-// turns both off. It moves once in a visit. After that it is simply there.
+// turns both off. It moves once in a visit, and once more if snow begins. After that it is simply there.
 //
 // This part is on every page, so it only looks. It asks once the page is idle, and again after a quarter of an hour. The
 // drawings are fetched when there is weather to draw. The iPhone app, which shows these pages in its own web view, has none.
 const Scene = lazy(() => import('./WeatherScene'))
 
 const MOVED = 'rbl-sky-moved'
-/** Whether this is the first weather of a visit. Without storage there is no telling, so it holds still. */
-function firstOfVisit() {
-  try { if (sessionStorage.getItem(MOVED)) return false; sessionStorage.setItem(MOVED, 'yes'); return true } catch { return false }
+/** Whether this is the first weather of a visit, or its first snow. Without storage there is no telling, so it holds still. */
+function firstOfVisit({ falls }: Sky) {
+  const now = falls === 'snow' || falls === 'both' ? 'snow' : 'yes'
+  try { const moved = sessionStorage.getItem(MOVED); if (moved === 'snow' || moved === now) return false; sessionStorage.setItem(MOVED, now); return true } catch { return false }
 }
 
 export default function Weather() {
@@ -29,7 +30,7 @@ export default function Weather() {
       const next = JSON.stringify(sky)
       if (next === drawn) return
       drawn = next
-      setScene(sky && { sky, moves: firstOfVisit() })
+      setScene(sky && { sky, moves: firstOfVisit(sky) })
     }
     const look = async () => {
       if (gone || asking) return

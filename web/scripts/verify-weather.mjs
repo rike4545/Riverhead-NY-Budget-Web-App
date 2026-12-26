@@ -1,6 +1,7 @@
 // Riverhead's weather (lib/weather.ts): how an observation from the National Weather Service becomes a sky.
 // - the Service's own words, layers and codes give the right clouds, rain, snow and fog, with nothing made up for a blank one;
 // - an old observation is no weather;
+// - the closest airport's sky is shown, unless only the next one sees rain or snow;
 // - rain leans the way the wind blows;
 // - pages may ask the Weather Service and load none of the drawings until there is weather to draw.
 // weather-checks.mjs drives it in a browser, which verify-browser.mjs runs.
@@ -9,7 +10,7 @@ import { join } from 'node:path'
 import { load } from './load-ts.mjs'
 
 const fail = (m) => { console.error(`WEATHER VERIFY FAILED: ${m}`); process.exitCode = 1 }
-const { skyFrom } = load('lib/weather.ts')
+const { newestSky, pickSky, skyFrom } = load('lib/weather.ts')
 const NOW = Date.parse('2026-12-24T04:20:00Z'), MINUTE = 60_000
 
 /** An observation as api.weather.gov writes one. */
@@ -44,6 +45,14 @@ if (sky(seen('Cloudy', { layers: ['OVC'], celsius: 14 })).degrees !== 57 || sky(
 // A west wind blows toward the east, the right of a map with north at the top.
 for (const [from, want] of [[270, 20], [90, -20], [180, 0], [null, 0]]) if (Math.abs(sky(seen('Rain', { layers: ['OVC'], kmh: 32.2, from })).wind - want) > 0.5) fail(`a 20-mile-an-hour wind from ${from} degrees blows ${sky(seen('Rain', { layers: ['OVC'], kmh: 32.2, from })).wind} to the east, not ${want}`)
 
+// Which airport's sky is shown. On Christmas Day 2026 it snowed at Brookhaven and not at Gabreski, and the site showed none.
+const at = (words, ...now) => (station) => skyFrom(seen(words, { layers: ['SCT'], now }), station, NOW), fair = at('Partly Cloudy'), snow = at('Light Snow', ['snow', 'light']), rain = at('Light Rain', ['rain', 'light'])
+for (const [what, closest, next, want] of [
+  ['snow at the next one only', fair, snow, 'next, nearby'], ['rain at the next one only', fair, rain, 'next, nearby'], ['snow at the closest only', snow, fair, 'closest'], ['snow at both', snow, snow, 'closest'], ['rain at the closest and snow at the next', rain, snow, 'closest'],
+  ['fair weather at both', fair, fair, 'closest'], ['nothing from the closest', null, snow, 'next'], ['nothing from the next', fair, null, 'closest'], ['nothing from either', null, null, 'none'],
+]) { const got = pickSky(closest?.('closest') ?? null, next?.('next') ?? null), read = got ? got.station + (got.nearby ? ', nearby' : '') : 'none'; if (read !== want) fail(`with ${what}, it shows the ${read}, not the ${want}`) }
+if (newestSky([seen(''), seen('Light Snow', { now: [['snow', 'light']] }), seen('Clear', { layers: ['CLR'] })], 'x', NOW)?.falls !== 'snow' || newestSky([], 'x', NOW) !== null) fail('the newest observation that says something is not the one used')
+
 // ── The built site ──
 const out = join(process.cwd(), 'out'), chunks = join(out, '_next/static/chunks')
 function* files(dir, end) { for (const name of readdirSync(dir)) { const p = join(dir, name); if (statSync(p).isDirectory()) yield* files(p, end); else if (name.endsWith(end)) yield p } }
@@ -56,4 +65,4 @@ for (const f of files(out, '.html')) {
   if (/class="wx/.test(html)) fail(`${page} was built with weather in it`)
   for (const c of drawn) if (html.includes(`/${c}"`)) fail(`${page} loads the drawings before there is weather to draw`)
 }
-if (!process.exitCode) console.log(`Weather verified: 20 kinds of observation read as they should, and ${pages} built pages may ask for one and load no drawings until it comes.`)
+if (!process.exitCode) console.log(`Weather verified: 20 kinds of observation read as they should, the right airport's is used, and ${pages} built pages may ask for one and load no drawings until it comes.`)

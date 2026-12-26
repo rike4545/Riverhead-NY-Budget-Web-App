@@ -1,8 +1,9 @@
 // The weather in Riverhead now, for the drawing at the top of each page (components/Weather.tsx) and the line under it
 // (components/WeatherLink.tsx). It is the National Weather Service's latest observation (api.weather.gov, public data that
-// needs no key) from the closest station, or from the next closest when that one is out of date. Nothing is guessed: without a
-// recent observation there is no weather. scripts/verify-weather.mjs tests how one is read. Some observations are blank, so the
-// newest of the last few that says something is used. Warnings are asked for at the same time (lib/nws.ts).
+// needs no key) from the closest station. The next closest is used when that one is out of date, and when it is the only one
+// of the two to see rain or snow. Nothing is guessed: without a recent observation there is no weather. Some observations are
+// blank, so the newest of the last few that says something is used. scripts/verify-weather.mjs tests all of this. Warnings
+// are asked for at the same time (lib/nws.ts).
 
 const MINUTE = 60_000
 /** The two closest stations, and how far each is from downtown Riverhead. */
@@ -40,6 +41,8 @@ export type Sky = {
   thunder: boolean
   /** Miles an hour toward the east; toward the west is less than 0. It is how far rain and snow lean on the page. */
   wind: number
+  /** Rain or snow that only the farther station sees, which may not have reached downtown. */
+  nearby?: true
 }
 
 const CLOUDS = { SKC: 0, CLR: 0, FEW: 1, SCT: 2, BKN: 3, OVC: 4, VV: 4 } as const
@@ -70,6 +73,18 @@ export function skyFrom(o: Observation, station: string, now: number): Sky | nul
   }
 }
 
+/** The newest of a station's observations that says something. They come newest first. */
+export function newestSky(all: Observation[], station: string, now: number): Sky | null {
+  for (const o of all) { const sky = skyFrom(o, station, now); if (sky) return sky }
+  return null
+}
+/**
+ * Which of the two skies to show: the closest station's, or the next one's when the closest has none. When only the next one
+ * sees rain or snow, it is that one. The Town is about 16 miles across, and Wading River is closer to Brookhaven Airport than to
+ * Gabreski: a snow shower can cross one end of the Town and miss the other.
+ */
+export const pickSky = (closest: Sky | null, next: Sky | null): Sky | null => (closest && !closest.falls && next?.falls ? { ...next, nearby: true } : closest ?? next)
+
 // The last one seen is kept until the tab closes, so the next page can draw it at once.
 const KEPT = 'rbl-sky'
 type Kept = {
@@ -84,22 +99,20 @@ export function lastSky(): Kept | null {
   return last && last.sky && Date.now() - last.sky.at >= TOO_OLD ? { ...last, sky: null } : last
 }
 
-/** Asks the closest station, then the next. An answer that doesn't come, or makes no sense, is no weather. */
-async function askStations(): Promise<Sky | null> {
-  for (const [id, name] of STATIONS) {
-    try {
-      const answer = await fetch(`https://api.weather.gov/stations/${id}/observations?limit=5`, { signal: AbortSignal.timeout(8000) })
-      if (answer.ok) for (const { properties } of (await answer.json()).features as { properties: Observation }[]) { const sky = skyFrom(properties, name, Date.now()); if (sky) return sky }
-    } catch { /* on to the next one */ }
-  }
+/** Asks one station. An answer that doesn't come, or makes no sense, is no weather. */
+async function askStation([id, name]: (typeof STATIONS)[number]): Promise<Sky | null> {
+  try {
+    const answer = await fetch(`https://api.weather.gov/stations/${id}/observations?limit=5`, { signal: AbortSignal.timeout(8000) })
+    if (answer.ok) return newestSky(((await answer.json()).features as { properties: Observation }[]).map((f) => f.properties), name, Date.now())
+  } catch { /* the other one may answer */ }
   return null
 }
 const askForWarnings = () => import('./nws').then(({ askForAlerts }) => askForAlerts()).then((all) => all.filter((a) => !a.waters.length).map(({ event, until }) => ({ event, until })), () => null)
 
 /** Asks for the sky and the warnings. This is one line and a decoration, so it says nothing about an answer that doesn't come; the weather page does. */
 export async function askForSky(): Promise<Kept> {
-  const [sky, warned] = await Promise.all([askStations(), askForWarnings()])
-  last = { sky, warned, asked: Date.now() }
+  const [closest, next, warned] = await Promise.all([askStation(STATIONS[0]), askStation(STATIONS[1]), askForWarnings()])
+  last = { sky: pickSky(closest, next), warned, asked: Date.now() }
   try { sessionStorage.setItem(KEPT, JSON.stringify(last)) } catch { /* asked for again on the next page */ }
   return last
 }
