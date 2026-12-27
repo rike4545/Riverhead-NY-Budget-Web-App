@@ -66,7 +66,7 @@ export default function ProgramExplorer({ series, people, base }: { series: Prog
     compare === null ? undefined : changeWords(values[year], values[compare], fmt, versus!)
 
   return (
-    <div>
+    <div data-dollars={y.year}>
       <section aria-labelledby="year-title" style={{ ...card, marginBottom: 18 }}>
         <h2 id="year-title" style={{ margin: 0, color: 'var(--rbl-title)', fontSize: 22 }}>Choose a budget year</h2>
         <p style={{ color: 'var(--rbl-text-body)', fontSize: 14.5, lineHeight: 1.55, margin: '4px 0 12px' }}>

@@ -89,7 +89,7 @@ function ActualsStrip({ code }: { code: string }) {
   if (rev == null && exp == null) return null
 
   return (
-    <section style={{ background: 'var(--rbl-success-bg)', border: '1px solid var(--rbl-success-border)', borderColor: 'var(--rbl-success-border)', borderRadius: 14, padding: '14px 18px', marginBottom: 16 }}>
+    <section data-dollars="2025" style={{ background: 'var(--rbl-success-bg)', border: '1px solid var(--rbl-success-border)', borderColor: 'var(--rbl-success-border)', borderRadius: 14, padding: '14px 18px', marginBottom: 16 }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap', alignItems: 'baseline' }}>
         <strong style={{ color: 'var(--rbl-success-strong)', fontSize: 15 }}>
           What actually happened in 2025 {shared ? `(${fund.name} group)` : ''}

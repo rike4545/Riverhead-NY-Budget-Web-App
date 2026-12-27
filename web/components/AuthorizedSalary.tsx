@@ -71,7 +71,7 @@ export default function AuthorizedSalary({ link }: { link?: PayrollLink }) {
   const totalAuth = useMemo(() => rows.filter((r) => !r.isStipend).reduce((s, r) => s + r.annual, 0), [rows])
 
   return (
-    <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0,1fr)', gap: 16 }}>
+    <div data-dollars={year} style={{ display: 'grid', gridTemplateColumns: 'minmax(0,1fr)', gap: 16 }}>
       <section style={{ ...card, display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
         <span style={{ fontWeight: 800, color: 'var(--rbl-text-strong)' }}>Salary year:</span>
         {([2025, 2026] as const).map((y) => (

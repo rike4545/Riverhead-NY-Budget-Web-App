@@ -43,6 +43,10 @@ main code{overflow-wrap:anywhere}
 .rbl-fig{margin:0}
 .rbl-fig-title{color:var(--rbl-title);font-size:16px;font-weight:800;line-height:1.3;text-wrap:balance}
 .rbl-fig-lede{margin:4px 0 0;color:var(--rbl-text-body);font-size:14px;line-height:1.55}
+.rbl-fig-real{margin-top:6px;color:var(--rbl-text-body);font-size:14.5px;line-height:1.5}
+.rbl-fig-real p{margin:0;font-weight:600}
+.rbl-fig-real ul{margin:2px 0 0;padding-left:18px}
+.rbl-fig-real+.rbl-fig-lede{margin-top:8px}
 .rbl-fig-plot{margin-top:14px;min-width:0}
 .rbl-fig-legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin:12px 0 0;padding:0;list-style:none}
 .rbl-fig-legend li{display:flex;align-items:center;gap:7px;color:var(--rbl-text-body);font-size:13px}
@@ -426,6 +430,21 @@ button.rbl-pick{cursor:pointer;font-family:inherit}
 .rbl-page-tools:empty{display:none}
 .rbl-page-tools :is(.rbl-topic-link,summary){display:inline-flex;align-items:center;gap:7px;min-height:38px;padding:4px 11px 4px 13px;border:1px solid var(--tp-mark);border-radius:10px;background:var(--rbl-surface);color:var(--tp-ink);font-size:15px;font-weight:700;text-decoration:none;cursor:pointer}
 .rbl-page-tools :is(.rbl-topic-link,summary):hover{border-color:var(--tp-ink)}
+/* "Adjust for inflation" (components/Inflation.tsx): the button and its note show only on a page the build has marked as having earlier years' dollars. A chart by year is on the page twice, and one of the two shows. */
+.rbl-inflation-button{display:none;align-items:center;gap:7px;min-height:38px;padding:4px 13px 4px 11px;border:1px solid var(--tp-mark);border-radius:10px;background:var(--rbl-surface);color:var(--tp-ink);font:inherit;font-size:15px;font-weight:700;line-height:1.3;cursor:pointer}
+.rbl-inflation-button:hover{border-color:var(--tp-ink)}
+.rbl-inflation-button[aria-pressed=true]{border-color:var(--tp-ink);background:var(--tp-ink);color:var(--rbl-surface)}
+[data-amounts] .rbl-inflation-button{display:inline-flex}
+.rbl-inflation-note{display:none;grid-column:1/-1;box-sizing:border-box;width:fit-content;max-width:100%;margin-top:16px;padding:12px 16px 13px;border:1px solid var(--tp-line);border-radius:12px;background:var(--rbl-surface);color:var(--rbl-text-body);font-size:15.5px;line-height:1.5}
+[data-amounts][data-inflation] .rbl-inflation-note{display:block}
+.rbl-inflation-note :is(div,details){max-width:80ch}
+.rbl-inflation-note strong{color:var(--rbl-title)}
+.rbl-inflation-note a{color:var(--tp-ink);font-weight:600}
+.rbl-inflation-note summary{width:fit-content;min-height:24px;margin-top:4px;color:var(--tp-ink);font-weight:600;cursor:pointer}
+.rbl-inflation-note details div{margin-top:8px}
+.rbl-now{display:block;color:var(--rbl-text-muted);font-size:clamp(12.5px,.84em,15px);font-weight:600;line-height:1.35;letter-spacing:0;white-space:nowrap}
+.rbl-now.is-line{margin-top:6px;font-size:14.5px;line-height:1.5;text-align:left;white-space:normal}
+html:not([data-inflation]) :is(.rbl-now,[data-view=today]),html[data-inflation] [data-view=published]{display:none}
 .rbl-page-notes{grid-area:notes;display:flex;flex-wrap:wrap;align-items:center;gap:2px 18px;min-height:38px;margin-top:20px;color:var(--rbl-text-sub);font-size:14px}
 .rbl-page-notes a{display:inline-flex;align-items:center;gap:7px;min-height:24px;color:var(--tp-ink);font-weight:600;text-decoration:none}
 .rbl-page-notes a:hover{text-decoration:underline;text-underline-offset:3px}

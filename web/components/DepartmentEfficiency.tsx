@@ -192,7 +192,7 @@ function DepartmentPanel({ d, lastYear, currentYear, budgetYear }: { d: Departme
           <div role="img" aria-label={mix.map((m) => `${m.label} ${Math.round((m.v / mixTotal) * 100)}%`).join(', ')} style={{ display: 'flex', height: 18, borderRadius: 4, overflow: 'hidden', gap: 2, background: 'var(--rbl-surface)' }}>
             {mix.map((m) => <div key={m.label} style={{ width: `${(m.v / mixTotal) * 100}%`, background: m.color }} />)}
           </div>
-          <ul style={{ listStyle: 'none', padding: 0, margin: '8px 0 0', display: 'grid', gap: 4 }}>
+          <ul data-dollars={lastYear} style={{ listStyle: 'none', padding: 0, margin: '8px 0 0', display: 'grid', gap: 4 }}>
             {mix.map((m) => (
               <li key={m.label} style={{ display: 'flex', gap: 8, alignItems: 'center', fontSize: 14.5, color: 'var(--rbl-text-body)' }}>
                 <span aria-hidden style={{ width: 12, height: 12, borderRadius: 3, background: m.color, flexShrink: 0 }} />

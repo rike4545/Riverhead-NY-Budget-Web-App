@@ -213,7 +213,7 @@ export default function TopEarnersPage() {
         </div>
 
         <h3 style={h3}>What made up the {nd.year} average</h3>
-        <div style={{ overflowX: 'auto' }}>
+        <div data-dollars={nd.year} style={{ overflowX: 'auto' }}>
           <table className="rbl-stack" style={{ width: '100%', borderCollapse: 'collapse', fontSize: 15, maxWidth: 640 }}>
             <thead>
               <tr style={{ borderBottom: '1px solid var(--rbl-border)' }}>
@@ -389,7 +389,7 @@ function article(word: string) {
 
 function PeopleTable({ people }: { people: Person[] }) {
   return (
-    <div style={{ overflowX: 'auto' }}>
+    <div data-dollars={d.latest} style={{ overflowX: 'auto' }}>
       <table className="rbl-stack" style={{ width: '100%', borderCollapse: 'collapse', fontSize: 15 }}>
         <thead>
           <tr style={{ borderBottom: '1px solid var(--rbl-border)' }}>

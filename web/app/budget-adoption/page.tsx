@@ -263,7 +263,7 @@ function YearDetail({ r }: { r: YearRecord }) {
   const c = netChange(r.year)
   const lines = c ? c.largest.slice(0, 6) : []
   return (
-    <details id={`year-${r.year}`} data-year-detail={r.year} style={{ borderTop: '1px solid var(--rbl-border-subtle)', padding: '10px 0' }}>
+    <details id={`year-${r.year}`} data-year-detail={r.year} data-dollars={r.year} style={{ borderTop: '1px solid var(--rbl-border-subtle)', padding: '10px 0' }}>
       <summary style={{ cursor: 'pointer', color: 'var(--rbl-title)', fontWeight: 800, fontSize: 14.5 }}>
         {r.year} · {r.supervisor} · <span style={{ color: outcomeColor(r) }}>{OUTCOME_LABEL[r.adoption.outcome]}</span>
       </summary>

@@ -51,7 +51,7 @@ export default function ContractAwardsList({ awards, kinds }: { awards: Contract
       </p>
 
       {shown.map((a) => (
-        <article key={`${a.date}-${a.resolution}`} style={{ background: 'var(--rbl-surface)', border: '1px solid var(--rbl-border-subtle)', borderRadius: 14, padding: '14px 16px' }}>
+        <article key={`${a.date}-${a.resolution}`} data-dollars={a.date.slice(0, 4)} style={{ background: 'var(--rbl-surface)', border: '1px solid var(--rbl-border-subtle)', borderRadius: 14, padding: '14px 16px' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', gap: 10, flexWrap: 'wrap', color: 'var(--rbl-text-muted)', fontSize: 13 }}>
             <span>
               {dateText(a.date)} · Resolution {a.resolution} · {kinds[a.kind]}

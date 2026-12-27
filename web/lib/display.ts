@@ -12,8 +12,8 @@ function keep(name: string, value: string | null) {
   try { if (value === null) localStorage.removeItem(name); else localStorage.setItem(name, value) } catch { /* no storage: it lasts for this page */ }
 }
 
-type Change = 'photos' | 'decorations' | 'weather' | 'sky'
-/** Calls back when the photos, the decorations or the weather are turned on or off anywhere on the page, or a new report of the sky comes. Returns how to stop. */
+type Change = 'photos' | 'decorations' | 'weather' | 'sky' | 'inflation'
+/** Calls back when the photos, the decorations, the weather or the inflation switch are turned on or off anywhere on the page, or a new report of the sky comes. Returns how to stop. */
 export function onDisplayChange(told: (what: Change) => void) {
   const hear = (e: Event) => told((e as CustomEvent).detail)
   window.addEventListener(CHANGED, hear)
@@ -69,6 +69,22 @@ export function showPhotos(on: boolean) {
   if (on) html().removeAttribute('data-photos'); else html().setAttribute('data-photos', 'off')
   keep('rbl-photos', on ? 'on' : 'off')
   announce('photos')
+}
+
+/**
+ * Whether earlier years' dollars are shown in today's as well (lib/inflation.ts). It starts off. The address carries it,
+ * so a link someone copies opens the page the way they saw it.
+ */
+export const inflation = {
+  on: () => html().hasAttribute('data-inflation'),
+  set(on: boolean) {
+    if (on) html().setAttribute('data-inflation', 'on'); else html().removeAttribute('data-inflation')
+    keep('rbl-inflation', on ? 'on' : null)
+    const address = new URL(window.location.href)
+    if (on) address.searchParams.set('inflation', 'on'); else address.searchParams.delete('inflation')
+    window.history.replaceState(null, '', address)
+    announce('inflation')
+  },
 }
 
 /** Something that only decorates a page, and that a reader can turn off. It starts off for anyone who asks to save data or for more contrast. */

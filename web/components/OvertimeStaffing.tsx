@@ -227,7 +227,7 @@ function RankCard({
         </span>
       </div>
 
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(180px,1fr))', gap: 10, margin: '14px 0' }}>
+      <div data-dollars={t.latest.year} style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(180px,1fr))', gap: 10, margin: '14px 0' }}>
         <Stat label={`Positions' worth of hours on overtime, ${t.latest.year}`} value={t.latest.fteCovered.toFixed(1)} accent />
         <Stat label="Overtime paid" value={usd(t.latest.totalOvertime)} />
         <Stat label="Overtime as a share of base pay" value={pct(t.latest.otShareOfBase)} />

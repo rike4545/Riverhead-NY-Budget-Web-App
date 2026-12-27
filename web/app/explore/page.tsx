@@ -47,7 +47,7 @@ const levy2027 = budget2027?.townWide ?? null
 
 type Stop = {
   n: number; kicker: string; title: string; body: ReactNode
-  stats?: { label: string; value: string }[]; href: string; cta: string; accent?: string
+  stats?: { label: string; value: string; /** The year the figure is from, when its label doesn't say. */ dollars?: number }[]; href: string; cta: string; accent?: string
 }
 
 const stops: Stop[] = [
@@ -84,7 +84,7 @@ const stops: Stop[] = [
   {
     n: 6, kicker: 'The cushion', title: 'What the Town has in savings', accent: 'var(--rbl-series-blue)',
     body: <>A town keeps reserves (“fund balance”) for emergencies and to steady the tax rate. By the independent audit, the General Fund ended 2025 with <b>{usd0(gfBalance)}</b> in fund balance, after adding <b>{usd0(gfSurplus)}</b> during the year. The Town&apos;s own policy, Resolution 918 of 2011, sets a 15% floor and no ceiling, and says money above the floor may be used to cut the next year&apos;s property taxes, for one-time capital costs, or for storms; the balance is currently well above the floor. How much of that cushion the Town leans on each year is one of the clearest signs of fiscal health.</>,
-    stats: [{ label: 'General Fund savings', value: M(gfBalance) }, { label: '2025 surplus', value: M(gfSurplus) }],
+    stats: [{ label: 'General Fund savings', value: M(gfBalance), dollars: 2025 }, { label: '2025 surplus', value: M(gfSurplus) }],
     href: `${base}/annual-report/`, cta: 'See what actually happened',
   },
   {
@@ -160,7 +160,7 @@ export default function ExplorePage() {
               {s.stats && (
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, margin: '12px 0 4px' }}>
                   {s.stats.map((st) => (
-                    <div key={st.label} style={{ background: 'var(--rbl-surface-2)', border: '1px solid var(--rbl-border-subtle)', borderRadius: 10, padding: '8px 14px' }}>
+                    <div key={st.label} data-dollars={st.dollars} style={{ background: 'var(--rbl-surface-2)', border: '1px solid var(--rbl-border-subtle)', borderRadius: 10, padding: '8px 14px' }}>
                       <div style={{ color: 'var(--rbl-text-muted)', fontSize: 13, fontWeight: 700 }}>{st.label}</div>
                       <strong style={{ fontSize: 20, color: 'var(--rbl-title)' }}>{st.value}</strong>
                     </div>

@@ -420,6 +420,7 @@ export default function ZeroPercent2027Page() {
           <Section id="record" title="The budget keeps beating itself">
             <P>{theMiss.detail}</P>
             <Table
+              dollars={2023}
               caption={`The largest 2023 differences between the final budget and the result, from the ${baSource.schedule}.`}
               head={['Line', 'Final budget', 'Actual', 'Difference']}
               rows={biggestMisses.map((m) => [
@@ -588,9 +589,9 @@ function Note({ tone, label, children }: { tone: keyof typeof NOTE; label: strin
   )
 }
 
-function Table({ caption, head, rows }: { caption: string; head: string[]; rows: ReactNode[][] }) {
+function Table({ caption, head, rows, dollars }: { caption: string; head: string[]; rows: ReactNode[][]; /** The year the amounts are from, when the headings don't say. */ dollars?: number }) {
   return (
-    <figure className="tcl-table" tabIndex={0} aria-label={`Scrollable table: ${caption}`} style={{ margin: '6px 0 18px', background: 'var(--rbl-surface)', border: '1px solid var(--rbl-border-subtle)', borderRadius: 12, overflowX: 'auto' }}>
+    <figure data-dollars={dollars} className="tcl-table" tabIndex={0} aria-label={`Scrollable table: ${caption}`} style={{ margin: '6px 0 18px', background: 'var(--rbl-surface)', border: '1px solid var(--rbl-border-subtle)', borderRadius: 12, overflowX: 'auto' }}>
       <table className="rbl-stack" style={{ width: '100%', borderCollapse: 'collapse', fontSize: 15.5 }}>
         <caption style={{ padding: '12px 14px 4px', color: 'var(--rbl-text-muted)', fontSize: 14.5, lineHeight: 1.45, textAlign: 'left' }}>{caption}</caption>
         <thead>

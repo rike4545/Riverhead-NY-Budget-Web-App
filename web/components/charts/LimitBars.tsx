@@ -1,4 +1,6 @@
 import ChartFrame, { type ChartTable } from './ChartFrame'
+import { said, tableToday, titled, withLater, type ChartView } from './today'
+import { AMOUNT, adjust, canAdjust, yearOfRow } from '../../lib/inflation'
 
 export type LimitRow = {
   label: string
@@ -18,9 +20,7 @@ export type LimitRow = {
  * neutral ink, never a series or a status colour, and its name and figure are
  * printed beside the chart.
  */
-export default function LimitBars({
-  title, lede, source, rows, limit, max, legend, table, markLabel, controls,
-}: {
+type Props = {
   title: string
   lede?: string
   source?: string
@@ -32,12 +32,33 @@ export default function LimitBars({
   /** What each row's own tick stands for. */
   markLabel?: string
   controls?: React.ReactNode
-}) {
+}
+
+export default function LimitBars(props: Props) {
+  const { rows, title, lede, limit, table, controls } = props
+  // One limit for every row is a different one in each year's dollars, and a chart with its own controls redraws itself.
+  const years = rows.map((r) => yearOfRow(r.label.split(',')[0]))
+  if (limit || controls || !years.some(canAdjust) || !rows.some((r) => r.display.search(AMOUNT) >= 0)) return <Limits {...props} />
+  const now = rows.map((r, i) => ({
+    ...r, parts: r.parts.map((p) => ({ ...p, value: adjust(p.value, years[i]) })), mark: r.mark === undefined ? undefined : adjust(r.mark, years[i]),
+    display: said(r.display, years[i]), note: said(r.note, years[i]),
+  }))
+  return (
+    <>
+      <Limits {...props} view="published" />
+      <Limits {...props} view="today" title={titled(title)} rows={now} max={undefined} table={table && tableToday(table)} lede={withLater(lede, years)} />
+    </>
+  )
+}
+
+function Limits({
+  title, lede, source, rows, limit, max, legend, table, markLabel, controls, view,
+}: Props & { view?: ChartView }) {
   const total = (r: LimitRow) => r.parts.reduce((n, p) => n + p.value, 0)
   const top = max ?? Math.max(...rows.map(total), ...rows.map((r) => r.mark ?? 0), limit?.value ?? 0, 0.0001)
   const pct = (v: number) => `${Math.min(100, (v / top) * 100)}%`
   return (
-    <ChartFrame title={title} lede={lede} source={source} legend={legend} table={table}>
+    <ChartFrame title={title} lede={lede} source={source} legend={legend} table={table} view={view}>
       {controls}
       <ul className="rbl-limits">
         {rows.map((r) => (
