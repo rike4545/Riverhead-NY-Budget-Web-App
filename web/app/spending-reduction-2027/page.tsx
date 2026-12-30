@@ -117,7 +117,7 @@ export default function SpendingReduction2027Page() {
         <section style={{ ...card }}>
           <h3 style={{ margin: '0 0 6px', color: 'var(--rbl-title)', fontSize: 16 }}>1 · The retirement incentive</h3>
           <p style={{ color: 'var(--rbl-text-strong)', fontSize: 14, lineHeight: 1.55, margin: '0 0 10px' }}>
-            On July 7, 2026 the Board unanimously approved three voluntary retirement incentives ({ri.eligibleTotal}{' '}
+            On July 7, 2026, the Board unanimously approved three voluntary retirement incentives ({ri.eligibleTotal}{' '}
             eligible). The Town projected <strong>{usd(ri.projectedSavingsLow)}–{usd(ri.projectedSavingsHigh)}</strong>{' '}
             in savings over {ri.savingsWindow}: recurring payroll relief, exactly the kind of pressure the gap is made of.
             {budgeted !== null && (
@@ -306,7 +306,7 @@ export default function SpendingReduction2027Page() {
       <Detail title="In real terms: inflation and buying power">
         <p style={{ color: 'var(--rbl-text-strong)', fontSize: 14, lineHeight: 1.6, margin: 0 }}>
           Most of the payroll-pressure gap isn&apos;t new programs: it&apos;s automatic cost-of-living growth (the model
-          uses a 2.5% COLA). Meanwhile the tax cap&apos;s growth factor is the <em>lesser</em> of 2% or inflation, so
+          uses a 2.5% COLA). Meanwhile, the tax cap&apos;s growth factor is the <em>lesser</em> of 2% or inflation, so
           contracted costs rise about as fast as the revenue the Town is allowed to raise. Because prices keep rising, a
           line that merely holds flat in dollars is already a real cut in what it buys, so read this package in
           recurring, real terms: keeping recurring costs within recurring revenue, not a one-time patch.

@@ -212,7 +212,7 @@ export default function FiscalImpactTable({ resolutions, meetingRecord, voteDeta
                       )}
                     </td>
                     <td style={{ ...td, maxWidth: 340 }}>
-                      <span style={{ background: fs.bg, color: fs.fg, fontWeight: 800, fontSize: 11, padding: '2px 9px', borderRadius: 999, whiteSpace: 'nowrap' }}>{fs.label}</span>
+                      <span style={{ background: fs.bg, color: fs.fg, fontWeight: 800, fontSize: 11, padding: '2px 9px', borderRadius: 999, whiteSpace: 'nowrap' }}>{fs.label}</span>{' '}
                       {eb && (
                         <span title={eb.title} style={{ marginLeft: 5, background: 'var(--rbl-surface-3)', color: 'var(--rbl-text-body)', fontWeight: 800, fontSize: 10, padding: '2px 7px', borderRadius: 999, whiteSpace: 'nowrap' }}>
                           {eb.label}

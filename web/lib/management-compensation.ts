@@ -63,7 +63,7 @@ export const affectedPositions: NamedPosition[] = [
     salary2026: whole(budgetOfficer.salary2026),
     actual2025: whole(budgetOfficer.paid2025),
     note:
-      `Resolution 2025-984 names "Chief of Staff or Budget Officer" as one title. Resolution 2026-59 confirms the same person held the Chief of Staff appointment, so the schedule line and the resolution describe one position. The holder resigned effective November 20, 2026 (Resolution 2026-1048). The 2025 schedule prints $${Math.round(budgetOfficer.schedule2025).toLocaleString('en-US')}; Resolution ${raise2025.resolution}, adopted with it on ${raise2025.adopted} at Supervisor Hubbard’s request, added ${raise2025.rate * 100}% from January 1, and the 2025 figure here includes it.`,
+      `Resolution 2025-984 names "Chief of Staff or Budget Officer" as one title. Resolution 2026-59 confirms the same person held the Chief of Staff appointment, so the schedule line and the resolution describe one position. The holder resigned effective November 20, 2026 (Resolution 2026-1048). The 2025 schedule prints $${Math.round(budgetOfficer.schedule2025).toLocaleString('en-US')}; Resolution ${raise2025.resolution}, adopted with it on ${raise2025.adopted}, at Supervisor Hubbard’s request, added ${raise2025.rate * 100}% from January 1, and the 2025 figure here includes it.`,
   },
   {
     title: 'Deputy Town Supervisor',
@@ -220,7 +220,7 @@ export const raises2023 = {
   alreadyBudgeted:
     'The Financial Administrator of the day said the increases were already carried in the 2023 adopted budget.',
   csea:
-    'The CSEA agreement covering January 1, 2019 through December 31, 2022 had expired and successor negotiations were, in the union\u2019s description, far apart. The CSEA president objected publicly that members had taken low wages in good faith while management received larger amounts.',
+    'The CSEA agreement covering January 1, 2019 through December 31, 2022, had expired and successor negotiations were, in the union\u2019s description, far apart. The CSEA president objected publicly that members had taken low wages in good faith while management received larger amounts.',
 }
 
 export const limits = [
@@ -240,6 +240,6 @@ export const sources = [
   { title: 'TB Resolutions 2026-58, 2026-59 and 2026-60', detail: 'January 6, 2026 organizational meeting. Each carries a fiscal impact statement answering "yes."' },
   { title: 'TB Resolution 2026-1062, health insurance buybacks', detail: 'Adopted December 1, 2026. Its fiscal impact statement answers "yes" and gives no amount.' },
   { title: 'Town Board minutes, January 4, 2023', detail: 'Resolutions 2023-1 through 2023-8 set the year\u2019s salary schedules; 2023-9 through 2023-22 raise fourteen individuals above them.' },
-  { title: 'Town Board minutes, January 4 2022, January 3 2024 and January 7 2025', detail: 'The adopted salary schedules behind the four-year management series.' },
+  { title: 'Town Board minutes: January 4, 2022; January 3, 2024; and January 7, 2025', detail: 'The adopted salary schedules behind the four-year management series.' },
   { title: 'RiverheadLOCAL, January 5, 2023', detail: 'Contemporaneous reporting on the same round, and the source of the CSEA response quoted here.' },
 ]

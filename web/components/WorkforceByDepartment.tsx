@@ -99,7 +99,7 @@ export default function WorkforceByDepartment() {
             value={q}
             onChange={(e) => setQ(e.target.value)}
             aria-label="Search departments and titles"
-            placeholder="Search a department or a title inside one (e.g. Water, Lifeguard)…"
+            placeholder="Search a department or a title inside one (e.g., Water, Lifeguard)…"
             style={{ flex: 1, minWidth: 220, padding: '10px 13px', border: '1px solid var(--rbl-border-strong)', borderRadius: 9, fontSize: 15 }}
           />
           <select aria-label="Sort departments" value={sortKey} onChange={(e) => setSortKey(e.target.value as SortKey)} style={{ padding: '10px 12px', border: '1px solid var(--rbl-border-strong)', borderRadius: 9, fontSize: 14 }}>
@@ -151,7 +151,7 @@ export default function WorkforceByDepartment() {
           a department do not, for two reasons: the same title can sit in several departments, and a few people each
           year carry a department but no title at all. Where that happens the shortfall is shown on its own{' '}
           <em>no title recorded</em> line rather than left to look like an arithmetic error. Source:{' '}
-          <a href={data.source.url} target="_blank" rel="noreferrer" style={{ color: 'var(--rbl-link)', fontWeight: 600 }}>{data.source.title}</a>
+          <a href={data.source.url} target="_blank" rel="noreferrer" style={{ color: 'var(--rbl-link)', fontWeight: 600 }}>{data.source.title}</a>.
         </p>
       </section>
     </div>

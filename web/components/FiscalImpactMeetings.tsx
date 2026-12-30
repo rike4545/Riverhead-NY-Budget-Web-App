@@ -187,7 +187,7 @@ export default function FiscalImpactMeetings({ meetings }: { meetings: FiscalMee
       <FiscalImpactTable resolutions={m.resolutions} meetingRecord={meetingRecord} voteDetailState={evidence.kind} />
 
       <RecordTrail title="Trace the financial finding" intro="Follow the corrected fiscal-impact read back to the vote, the broader budget record, and the underlying evidence." items={[
-        { href: `/meetings/?meeting=${encodeURIComponent(m.slug)}`, label: 'Town Board Record', text: `Open the meeting record for ${fmtDate(m.meetingDate)} and see whether vote detail is actually available.` },
+        { href: `/meetings/?meeting=${encodeURIComponent(m.slug)}`, label: 'Town Board Record', text: `Open the meeting record for ${fmtDate(m.meetingDate)}, and see whether vote detail is actually available.` },
         { href: '/compare/', label: 'Budget Changes', text: 'See how adopted appropriations changed across the budget.' },
         { href: '/analytics/', label: 'Financial Health', text: 'Put these commitments alongside spending, levy growth, and reserves.' },
         { href: '/sources/', label: 'Source Library', text: 'Review the public records and source material behind the analysis.' },

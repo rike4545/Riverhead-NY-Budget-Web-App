@@ -5,6 +5,7 @@ import {
   adoptedItems, citingByDate, longDate, openItems, plan, planAsOf, planCoverage, planItems, planPageUrl, statusCounts, statusLabel,
   type PlanItem, type PlanStatus,
 } from '../../lib/comprehensive-plan'
+import { ended } from '../../lib/ended'
 
 const base = process.env.NEXT_PUBLIC_BASE_PATH || ''
 const card = { background: 'var(--rbl-surface)', border: '1px solid var(--rbl-border-subtle)', borderRadius: 16, padding: 20, marginBottom: 16 } as const
@@ -45,7 +46,7 @@ function Item({ item }: { item: PlanItem }) {
       <p style={{ ...prose, margin: '0 0 6px', fontWeight: 600, color: 'var(--rbl-text-strong)' }}>{item.recommendation}</p>
       {item.quote ? (
         <blockquote style={{ margin: '0 0 8px', paddingLeft: 12, borderLeft: '2px solid var(--rbl-border)', color: 'var(--rbl-text-body)', fontSize: 15, lineHeight: 1.5, maxWidth: '75ch' }}>
-          “{item.quote}”
+          “{ended(item.quote)}”
         </blockquote>
       ) : null}
       {item.planPage ? (
@@ -132,7 +133,7 @@ export default function ComprehensivePlanPage() {
           <a href={plan.adopted.url} style={link}>minutes of that meeting</a>.
         </p>
         <p style={prose}>
-          Most of the work came at once. On {longDate(biggest.date)} the Board adopted {biggest.count} local laws tracked here, each of
+          Most of the work came at once. On {longDate(biggest.date)}, the Board adopted {biggest.count} local laws tracked here, each of
           which says it carries out the plan: the new Calverton Industrial and Light Industrial districts, the rezonings, and the changes to
           the transfer of development rights (TDR) program. Since then, changes have come one at a time. See the{' '}
           <a href={`${base}/tdr/`} style={link}>TDR page</a> for how credits work.

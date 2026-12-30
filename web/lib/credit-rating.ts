@@ -225,7 +225,7 @@ export const levers: Lever[] = [
     title: 'Ask Moody\'s for a fresh look',
     detail:
       "The last confirmed rating action found in public reporting is Feb. 2024: before the reserve position grew further and before the 2026 buyout/retirement program reshaped payroll. The 2021 upgrade explicitly cited an \"expectation that these [reserve] levels will be maintained in the future.\" Riverhead has since exceeded that expectation. A rating review timed to reflect the current, stronger reserve position, rather than waiting for the next routine BAN renewal, is a low-cost, board-directed step.",
-    evidence: 'Moody\'s Feb. 2024 affirmation vs. $21,975,000 in BANs outstanding as of Dec. 31, 2025 implying at least one un-reported renewal since.',
+    evidence: 'Moody\'s Feb. 2024 affirmation vs. $21,975,000 in BANs outstanding as of Dec. 31, 2025, implying at least one un-reported renewal since.',
   },
 ]
 

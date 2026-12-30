@@ -98,7 +98,7 @@ export const RECORD_REQUESTS: RecordRequest[] = [
   {
     id: 'single-audit-2025',
     title: 'The 2025 federal single audit and corrective action plan',
-    why: 'RiverheadLOCAL reported on September 24, 2026 that the auditors found failures in the Town’s handling of a $3.575 million EPA grant. The report on federal awards that carries such findings, and the Town’s plan to correct them, are separate from the financial statements the Board accepted on September 1. This site has not found them posted.',
+    why: 'RiverheadLOCAL reported on September 24, 2026, that the auditors found failures in the Town’s handling of a $3.575 million EPA grant. The report on federal awards that carries such findings, and the Town’s plan to correct them, are separate from the financial statements the Board accepted on September 1. This site has not found them posted.',
     describe: 'The Town’s single audit report on federal awards for the fiscal year ended December 31, 2025, including the schedule of expenditures of federal awards, the schedule of findings and questioned costs, and the Town’s corrective action plan responding to those findings.',
     department: 'Accounting',
     page: { label: 'Annual report', href: '/annual-report/' },

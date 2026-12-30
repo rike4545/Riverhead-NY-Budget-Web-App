@@ -131,7 +131,7 @@ export default function TrainStationPage() {
           </p>
         )}
         <p style={prose}>
-          No developer has been named. The Board’s records through {longDate(CHECKED_THROUGH)} show no vote picking one, no public hearing
+          No developer has been named. The Board’s records through {longDate(CHECKED_THROUGH)}, show no vote picking one, no public hearing
           and no sale. The Town can also postpone or cancel its request. <Src quotes={['mayCancel']} />
         </p>
         <div style={grid}>

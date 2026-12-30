@@ -87,19 +87,43 @@ export const inflation = {
   },
 }
 
-/** Something that only decorates a page, and that a reader can turn off. It starts off for anyone who asks to save data or for more contrast. */
-const extra = (name: 'decorations' | 'weather') => ({
-  on() {
-    const choice = html().getAttribute(`data-${name}`) ?? kept(`rbl-${name}`), { connection } = navigator as Navigator & { connection?: { saveData?: boolean } }
-    return choice ? choice === 'on' : !connection?.saveData && !window.matchMedia('(prefers-contrast: more)').matches
-  },
-  allow(on: boolean) {
-    html().setAttribute(`data-${name}`, on ? 'on' : 'off') // for this page, if there is no storage
-    keep(`rbl-${name}`, on ? 'on' : 'off')
-    announce(name)
-  },
-})
-/** Whether holiday decorations may go up by themselves (components/Festive.tsx). */
+/** How much of an effect a reader wants: all of it, a little of it that never moves, or none. */
+export type Level = 'on' | 'little' | 'off'
+/** What a reader sees them called, in Display settings and in the question. */
+export const LEVELS: { value: Level; label: string }[] = [{ value: 'on', label: 'Full' }, { value: 'little', label: 'A little' }, { value: 'off', label: 'Off' }]
+/** Something that only decorates a page, and that a reader can turn down or off. It starts off for anyone who asks to save data or for more contrast. */
+const extra = (name: 'decorations' | 'weather') => {
+  const chosen = () => { const choice = html().getAttribute(`data-${name}`) ?? kept(`rbl-${name}`); return LEVELS.find((l) => l.value === choice)?.value ?? null }
+  const level = (): Level => {
+    const { connection } = navigator as Navigator & { connection?: { saveData?: boolean } }
+    return chosen() ?? (connection?.saveData || window.matchMedia('(prefers-contrast: more)').matches ? 'off' : 'on')
+  }
+  return {
+    level,
+    on: () => level() !== 'off',
+    /** Whether a reader has said how much they want. */
+    said: () => chosen() !== null,
+    set(to: Level) {
+      html().setAttribute(`data-${name}`, to) // for this page, if there is no storage
+      keep(`rbl-${name}`, to)
+      announce(name)
+    },
+  }
+}
+/** Whether holiday decorations may go up by themselves (components/Festive.tsx), and how many. */
 export const decorations = extra('decorations')
-/** Whether Riverhead's weather is drawn behind the top of the page (components/Weather.tsx). */
+/** Whether Riverhead's weather is drawn behind the top of the page (components/Weather.tsx), and whether it may move. */
 export const weather = extra('weather')
+
+const ASKED = 'rbl-effects-asked'
+/** The question a reader gets on the first holiday they see: how much of both they want (components/AskEffects.tsx). */
+export const question = {
+  /** Whether to ask it now, which can be true only once on a device. Without storage it never is, or every page would ask. */
+  due() {
+    if (decorations.said() || kept(ASKED)) return false
+    keep(ASKED, 'yes')
+    return kept(ASKED) !== null
+  },
+  /** The answer goes for the weather drawing too, unless a reader has already said how much of that they want. */
+  answer(to: Level) { decorations.set(to); if (!weather.said()) weather.set(to) },
+}

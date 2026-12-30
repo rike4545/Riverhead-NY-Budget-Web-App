@@ -332,7 +332,7 @@ export default function BrookhavenComparisonPage() {
                 time, so this page uses the fund-balance table’s {usd(bh.spending)}.
               </Li>
               <Li>
-                <strong>Stage.</strong> Both figures are the Tentatives. Riverhead adopted its 2027 budget on November 17, 2026 with the Board’s amendments; see{' '}
+                <strong>Stage.</strong> Both figures are the Tentatives. Riverhead adopted its 2027 budget on November 17, 2026, with the Board’s amendments; see{' '}
                 <a href={`${base}/what-changed/`} style={{ color: 'var(--rbl-link)', fontWeight: 700 }}>what changed</a>. Brookhaven’s adopted budget is not in this site’s records.
               </Li>
             </ul>

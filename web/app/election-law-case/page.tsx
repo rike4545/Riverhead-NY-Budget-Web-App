@@ -21,7 +21,7 @@ export default function ElectionLawCasePage() {
         one-<strong>{c.jointEntities}th</strong> share of the <strong>{usd(c.jointTotal)}</strong> billed to a joint
         retainer of {c.jointEntities} Long Island governments (Brewer&apos;s blended rate: {usd(c.blendedRate)}/hour).
         That is the <em>disclosed</em> amount through 2025; the Town&apos;s full cost has not been released, and on{' '}
-        {c.outcome.date} the challenge was <strong>dismissed</strong>.
+        {c.outcome.date}, the challenge was <strong>dismissed</strong>.
       </PlainCallout>
 
       <section style={{ ...card, display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(170px,1fr))', gap: 12, marginBottom: 16 }}>

@@ -83,7 +83,7 @@ export function PoliceStipulations2027({ cseaTypical2026 }: { cseaTypical2026?: 
     <section data-police-stipulations aria-labelledby="police-stipulations" style={{ border: '1px solid var(--rbl-warn-border)', background: 'var(--rbl-warn-bg)', borderRadius: 14, padding: '16px 18px', margin: '14px 0' }}>
       <h3 id="police-stipulations" style={{ margin: '0 0 6px', color: 'var(--rbl-title)', fontSize: 17 }}>Police contracts for 2027 to 2030: {status}</h3>
       <p style={{ margin: '0 0 8px' }}>
-        On {MEETING.date} the Town Board was asked to approve new contracts with the two police unions, the Police Benevolent
+        On {MEETING.date}, the Town Board was asked to approve new contracts with the two police unions, the Police Benevolent
         Association (officers and detectives) and the Superior Officers Association (sergeants and lieutenants). They are items{' '}
         {PBA.item} and {SOA.item} on the <a href={MEETING.agendaUrl} style={link}>meeting agenda</a>. The Town has published the pay
         tables from each contract, but not the rest of the contract.{' '}
@@ -220,7 +220,7 @@ export function PoliceStipulations2027({ cseaTypical2026 }: { cseaTypical2026?: 
         </table>
       </div>
       <p style={{ margin: '0 0 8px' }}>
-        <strong>The pension bill comes later.</strong> The State bills the Town each year on pay already earned: the bill due February 1, 2027 is
+        <strong>The pension bill comes later.</strong> The State bills the Town each year on pay already earned: the bill due February 1, 2027, is
         based on pay from April 2025 to March 2026. So the 2027 raise reaches the police pension bill partly in 2028 and fully from 2029, and the
         2027 pension line cannot include it. The pension line rises {pct(change(BUDGET_LINES[4]))}, less
         than the State’s own rate increase alone, and {round(BUDGET_LINES[4].request2027 - BUDGET_LINES[4].budget2027)} below what the police

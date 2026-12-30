@@ -136,6 +136,11 @@ jobs:
         working-directory: web
         run: npm run verify:output
 
+      # Not part of a deploy, so an oddly typed record can't hold up the day's data.
+      - name: Check the punctuation of the site's own prose
+        working-directory: web
+        run: npm run verify:punctuation
+
       - name: Run browser accessibility and responsive checks
         working-directory: web
         run: node scripts/verify-browser.mjs

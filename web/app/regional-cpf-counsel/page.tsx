@@ -37,7 +37,7 @@ export default function RegionalCpfCounselPage() {
   return (
     <PageShell contents
       title="Regional CPF counsel"
-      subtitle="A 2024 state law requires the five East End towns to share a lawyer for their Community Preservation Funds. On November 5, 2026 Riverhead's Town Board tabled the contract. Here is what the law, the contract and the Town's own resolutions say."
+      subtitle="A 2024 state law requires the five East End towns to share a lawyer for their Community Preservation Funds. On November 5, 2026, Riverhead's Town Board tabled the contract. Here is what the law, the contract and the Town's own resolutions say."
     >
       <PlainCallout
         tips={[
@@ -46,7 +46,7 @@ export default function RegionalCpfCounselPage() {
           { label: 'Home rule', text: 'New York’s constitution lets the State pass a law aimed at particular local governments only if they ask for it, with some exceptions. The Town’s own resolution says this law passed without one.' },
         ]}
       >
-        On November 5, 2026 the Board voted 5–0 to table resolution {retainer.number}, a retainer with {retainer.counsel} as regional
+        On November 5, 2026, the Board voted 5–0 to table resolution {retainer.number}, a retainer with {retainer.counsel} as regional
         Community Preservation Fund counsel at <strong>{usd(retainer.rate)} an hour</strong> plus expenses, split among the five towns by
         their shares of CPF revenue. Eleven months earlier the Board had approved the agreement among the towns that creates the office,
         saying a 2024 state law <strong>compelled</strong> it and had passed without a home rule message or consultation with Riverhead.
@@ -152,12 +152,12 @@ export default function RegionalCpfCounselPage() {
           and two-thirds of each house votes for it. Municipal Home Rule Law § 40 sets out how a town board makes the request.
           Source: <a href={sources.homeRuleLaw.url} style={link}>{sources.homeRuleLaw.label}</a>.
         </p>
-        <p style={prose}>Town Law § 64-e applies only to the five Peconic Bay towns. In resolution {ima.number}, the Town Board recorded that the 2024 amendment was proposed</p>
-        <blockquote style={quote}>&ldquo;{ima.quotes.noHomeRule}&rdquo;</blockquote>
+        <p style={prose} data-runs-on>Town Law § 64-e applies only to the five Peconic Bay towns. In resolution {ima.number}, the Town Board recorded that the 2024 amendment was proposed</p>
+        <blockquote style={quote} data-runs-on>&ldquo;{ima.quotes.noHomeRule}&rdquo;</blockquote>
         <p style={prose}>and that</p>
         <blockquote style={quote}>&ldquo;{ima.quotes.noConsultation}.&rdquo;</blockquote>
         <p style={prose}>It then resolved that</p>
-        <blockquote style={quote}>&ldquo;{ima.quotes.compelled}&rdquo;</blockquote>
+        <blockquote style={quote} data-runs-on>&ldquo;{ima.quotes.compelled}&rdquo;</blockquote>
         <p style={prose}>
           and found that &ldquo;{ima.quotes.fair}.&rdquo; Members voting aye: {ima.ayes.join(', ')}. Source:{' '}
           <a href={sources.packet2025.url} style={link}>{sources.packet2025.label}</a>.

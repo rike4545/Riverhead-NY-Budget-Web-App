@@ -73,7 +73,7 @@ export function LineTable({ lines, funds, base }: { lines: LineRow[]; funds: { c
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, alignItems: 'end', marginBottom: 12 }}>
         <label style={{ display: 'grid', gap: 4, fontSize: 14, fontWeight: 600, color: 'var(--rbl-text-strong)' }}>
           Search an account, name or resolution
-          <input type="search" value={q} onChange={(e) => { setQ(e.target.value); setLimit(PAGE) }} placeholder="e.g. Police, A01-3-3120, 2026-765" style={{ ...input, width: 'min(100%, 300px)' }} />
+          <input type="search" value={q} onChange={(e) => { setQ(e.target.value); setLimit(PAGE) }} placeholder="e.g., Police, A01-3-3120, 2026-765" style={{ ...input, width: 'min(100%, 300px)' }} />
         </label>
         <label style={{ display: 'grid', gap: 4, fontSize: 14, fontWeight: 600, color: 'var(--rbl-text-strong)', minWidth: 0, maxWidth: '100%', gridTemplateColumns: 'minmax(0, 1fr)' }}>
           Fund

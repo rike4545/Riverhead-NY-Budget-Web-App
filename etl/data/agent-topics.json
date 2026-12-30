@@ -16,6 +16,7 @@
     { "id": "comprehensive-plan", "pages": ["/comprehensive-plan/"], "phrases": ["comprehensive plan"] },
     { "id": "downtown-parking", "pages": ["/downtown-parking/"], "phrases": ["paid parking", "parking district", "parking management", "parking and mobility", "parking enforcement", "parking utilization", "parking time limit", "honkmobile"] },
     { "id": "communications-plan", "pages": ["/communications-plan/"], "phrases": ["public information officer", "communications director", "communications coordinator", "communications specialist", "communications officer", "director of communications", "newsletter", "public relations"] },
+    { "id": "key-town-jobs", "pages": ["/information-and-budget-officers/", "/supervisor-office-pay/"], "phrases": ["budget officer", "chief of staff", "public information officer", "communications director", "communications coordinator", "communications specialist", "communications officer", "director of communications"] },
     { "id": "woodspring-hotel", "pages": ["/woodspring-hotel/"], "phrases": ["woodspring", "ladder court", "2009 old country"] },
     { "id": "cannabis", "pages": ["/cannabis/"], "phrases": ["cannabis", "dispensary"] },
     { "id": "capital-spending", "pages": ["/capital-spending/", "/three-year-outlook/"], "phrases": ["audited financial statements"] },

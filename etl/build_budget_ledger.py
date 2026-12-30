@@ -72,6 +72,11 @@ REPLACES = re.compile(r"\breplac\w*\s+the\s+budget\s+adjustments?\s+(?:from|in|o
 FROM_TO_LEAD = re.compile(r"^.*\bFROM\s+TO\s+", re.I | re.S)
 
 
+def clean_name(name: str | None) -> str | None:
+    """An account's name without a bracket the form opened and never closed ("Contingencies (")."""
+    return re.sub(r"\s*\($", "", name) or None if name else name
+
+
 def zero_key(code: str) -> str:
     """The code with each all-zero segment written as one 0, so a table that
     prints A06-7-7310-415-00000-00000 finds A06-7-7310-415-000-00000 (2026-643)."""
@@ -168,6 +173,7 @@ def lines_from_tables(res: dict, kinds: dict[str, str]) -> tuple[list[dict] | No
                 continue
             what, sign = effect(row["side"], kind)
             label = FROM_TO_LEAD.sub("", row.get("label") or "").strip().lstrip("\u2013- ").strip() or None
+            label = clean_name(label)
             out.append({"code": code, "name": label, "kind": kind, "side": row["side"],
                         "changes": what, "delta": round(sign * row["amount"], 2),
                         **({"source": source_of(code)} if kind == "revenue" and row["side"] == "from" else {})})
@@ -199,11 +205,11 @@ def lines_from_section_g(res: dict) -> tuple[list[dict] | None, str | None]:
     out = []
     for a, kind in sources:
         what, sign = effect("from", kind)
-        out.append({"code": a["code"], "name": a.get("name"), "kind": kind, "side": "from", "changes": what,
+        out.append({"code": a["code"], "name": clean_name(a.get("name")), "kind": kind, "side": "from", "changes": what,
                     "delta": round(sign * a["amount"], 2), **({"source": source_of(a["code"])} if kind == "revenue" else {})})
     for a in dests:
         what, sign = effect("to", "appropriation")
-        out.append({"code": a["code"], "name": a.get("name"), "kind": "appropriation", "side": "to",
+        out.append({"code": a["code"], "name": clean_name(a.get("name")), "kind": "appropriation", "side": "to",
                     "changes": what, "delta": round(sign * a["amount"], 2)})
     return out, None
 

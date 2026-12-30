@@ -40,6 +40,8 @@ import {
 } from './reserve-availability'
 import { forgoneLow, forgoneHigh, forgoneThroughYear, statute as housingStatute } from './community-housing'
 import { cpfDebtPayoffProposal as cpfPayoff } from './cpf'
+import { ceremonies, ceremonyBills, heldCeremonies } from './supervisor-addresses'
+import { figures } from './supplement'
 
 export const SUPERVISOR = 'Jerry Halpin'
 export const ELECTION = 'November 3, 2026'
@@ -533,7 +535,7 @@ export const claims: Claim[] = [
     status: 'partly',
     summary: 'Partly substantiated at most. The records show opposing RVAC budget adjustments and an $80,000 fund-balance draw, but do not document a $450,000 shortfall being fully closed.',
     finding:
-      'The published records do not establish that a $450,000 shortfall was fully closed. The original 2026 adopted budget set the RVAC contract line at $1,274,924. Resolution 2026-156 moved $100,000 out of that line into other Ambulance District lines; the Town’s 2027 Budget Supplement reflects the revised RVAC line at $1,174,924 and the other three lines increased by $20,000, $30,000 and $50,000. Resolution 2026-470 then added $99,322 back to RVAC, using $19,322 from the vehicle line and $80,000 from Ambulance District fund balance. The calculated line after those two resolutions is $1,274,246—$678 below the original adopted amount, not a net $199,322 increase. Separately, Resolution 2026-842 appropriated $45,000 from district fund balance for temporary Armory repairs. These are Ambulance District adjustments, not General Fund funding, and they do not document the full $450,000 claim. The Town’s 2027 Budget Supplement reports $350,298 of RVAC-line expenditures through June 30, 2026 and a negative $205,790.24 year-to-date figure on the medical-billing revenue line; the latter requires ledger reconciliation. We searched the 2026 agenda packets through December 15 and found no record tying the remainder of the claimed $450,000 to a documented correction. Separately, the 2025 audit reports shortfalls of $692,688 in the Recreation Program Fund and $73,185 in the Police Athletic League Fund at the end of 2025, which it expected to be closed in 2026. The 2026 audit will show whether they were.',
+      'The published records do not establish that a $450,000 shortfall was fully closed. The original 2026 adopted budget set the RVAC contract line at $1,274,924. Resolution 2026-156 moved $100,000 out of that line into other Ambulance District lines; the Town’s 2027 Budget Supplement reflects the revised RVAC line at $1,174,924 and the other three lines increased by $20,000, $30,000 and $50,000. Resolution 2026-470 then added $99,322 back to RVAC, using $19,322 from the vehicle line and $80,000 from Ambulance District fund balance. The calculated line after those two resolutions is $1,274,246—$678 below the original adopted amount, not a net $199,322 increase. Separately, Resolution 2026-842 appropriated $45,000 from district fund balance for temporary Armory repairs. These are Ambulance District adjustments, not General Fund funding, and they do not document the full $450,000 claim. The Town’s 2027 Budget Supplement reports $350,298 of RVAC-line expenditures through June 30, 2026, and a negative $205,790.24 year-to-date figure on the medical-billing revenue line; the latter requires ledger reconciliation. We searched the 2026 agenda packets through December 15 and found no record tying the remainder of the claimed $450,000 to a documented correction. Separately, the 2025 audit reports shortfalls of $692,688 in the Recreation Program Fund and $73,185 in the Police Athletic League Fund at the end of 2025, which it expected to be closed in 2026. The 2026 audit will show whether they were.',
     votes: [
       { resolution: '2026-156', date: 'Feb. 18, 2026', action: 'Move $100,000 out of the RVAC line into other Ambulance District lines to correct budget-line amounts', result: 'Adopted, unanimous', halpin: 'Aye', mover: 'Kern' },
       { resolution: '2026-470', date: 'May 20, 2026', action: 'Add $99,322 back to RVAC’s line, funded by a $19,322 reduction to the vehicle line and $80,000 from district fund balance', result: 'Adopted 4–0, Kern absent', halpin: 'Aye', mover: 'Rothwell', ayes: 'Halpin, Rothwell, Merrifield, Waski' },
@@ -597,6 +599,46 @@ export const claims: Claim[] = [
       { resolution: '2026-677', date: 'July 7, 2026', action: 'Add to the landscape architects’ agreement for the East End Arts buildings', result: 'Adopted, unanimous', halpin: 'Aye', mover: 'Kern' },
     ],
     records: ['TB Resolutions 2026-400 (Apr. 21, 2026) and 2026-677 (July 7, 2026)', 'Master Developer Agreement, executed Aug. 19, 2025, Exhibit I', 'Every 2026 Town Board meeting through Dec. 15, 2026'],
+  },
+]
+
+// ── Claims made in office ────────────────────────────────────────────────────
+//
+// `claims` above are from his campaign website, and the page counts them. A claim
+// the Town itself has published for him sits here, apart from that count.
+const heldAtTownHall = heldCeremonies.filter((c) => c.where.startsWith('Town Hall')).length
+const heldElsewhere = heldCeremonies.length - heldAtTownHall
+const ceremonyBill = ceremonyBills[0]
+const ceremonyOvertime = ceremonies.overtime.years.map((y) => `${usd(figures([ceremonies.overtime.account]).actual(y) ?? 0)} in ${y}`).join(' and ')
+const NOTICE: Source = {
+  label: 'Town notice, “Inauguration for Supervisor Jerry Halpin Set for Town Board Meeting January 5, 2027”',
+  url: 'https://www.townofriverheadny.gov/DocumentCenter/View/4281/12-28-26---Supervisor-Halpin-2027-Inauguration',
+  date: 'Dec. 28, 2026',
+}
+
+export const officeClaims: Claim[] = [
+  {
+    claim: 'Holding a brief, public swearing-in ceremony during a regularly scheduled Town Board meeting … eliminates the need to bring staff and personnel to Town Hall when the building is closed, saving on overtime and additional costs.',
+    status: 'unverifiable',
+    summary: 'It can’t be checked, because the Town gave no amount. The reasoning is fair: staff called in on New Year’s Day, when Town Hall is closed, could earn overtime. But the Town doesn’t publish what past ceremonies cost.',
+    finding: [
+      `This site looked for a Town bill for each of the last ${word(heldCeremonies.length)} ceremonies and found ${word(ceremonyBills.length)}: ${usd(ceremonyBill.bill!.amount)} to film January ${ceremonyBill.date.slice(0, 4)}’s (Resolution ${ceremonyBill.bill!.resolution}).`,
+      `${word(heldAtTownHall).replace(/^./, (c) => c.toUpperCase())} of them were at Town Hall and ${word(heldElsewhere)} were elsewhere, where a closed Town Hall wouldn’t have mattered.`,
+      `The Town reports overtime for the whole year, not by event: Buildings and Grounds spent ${ceremonyOvertime}, for all of its work.`,
+      'The overtime slips for January 1, 2024, and January 1, 2026, would show what a New Year’s Day ceremony costs.',
+      'The January 5 swearing-in is a public one. RiverheadLOCAL reported that he planned to take and sign the oath on January 1, without a ceremony. State law gives him 30 days from the start of the term.',
+    ].join(' '),
+    records: [
+      `TB Resolution ${ceremonyBill.bill!.resolution}, Feb. 15, 2022`,
+      'The title of every resolution since 2017, and the Board’s agenda packets and minutes for the months around each ceremony',
+      '2026 and 2027 Budget Supplements, account A01-1-1625-111',
+      ceremonies.oath.cite,
+    ],
+    documents: [
+      NOTICE,
+      { label: 'RiverheadLOCAL, “Halpin to be sworn in for second term at Jan. 5 Town Board meeting”', url: 'https://riverheadlocal.com/2026/12/29/halpin-to-be-sworn-in-for-second-term-at-jan-5-town-board-meeting/', date: 'Dec. 29, 2026' },
+      { label: `Agenda packet, Resolution ${ceremonyBill.bill!.resolution} (pp. 102–105)`, url: ceremonyBill.bill!.url, date: 'Feb. 15, 2022' },
+    ],
   },
 ]
 
@@ -706,7 +748,7 @@ export const prudence = {
   considerations: [
     `${stageDoc(2027, 'adopted') ? 'His budget was a proposal, not the final word. The Board amended it on October 20 and adopted it on November 17, after the November 3 election; four of its five members are Republicans, including his opponent.' : 'His budget is a proposal, not the final word. The Board adopts the budget by November 20, after the November 3 election, and four of its five members are Republicans, including his opponent.'} In the ${stability.length} years we’ve checked, the Board adopted the proposal unchanged ${unchangedYears.length} times and never moved total spending by more than ${largestMove.toFixed(2)}%, so a proposal usually becomes the budget.${adoptedLevyPct ? ` This one changed more on the tax side: the town-wide levy increase went from ${pct(townWide.growth2027)} to ${adoptedLevyPct}.` : ''} After the September meeting Councilman Rothwell had told the Riverhead News-Review the Board would go through it item by item and “could probably, at this point, present our own budget to review at a lesser impact.”`,
     stageDoc(2027, 'adopted')
-      ? 'Some of the 2027 pressure is outside any Supervisor’s control. The police unions’ (PBA and SOA) contracts ended in 2026; on November 17, 2026 the Board approved new 2027–2030 stipulations raising pay 3.75% a year, plus $500 in 2027 (Resolutions 2026-1020 and 2026-1021). The July 7 agreements with both unions set up the retirement incentive, not new contracts. Pension and health costs are set by the State and by insurers.'
+      ? 'Some of the 2027 pressure is outside any Supervisor’s control. The police unions’ (PBA and SOA) contracts ended in 2026; on November 17, 2026, the Board approved new 2027–2030 stipulations raising pay 3.75% a year, plus $500 in 2027 (Resolutions 2026-1020 and 2026-1021). The July 7 agreements with both unions set up the retirement incentive, not new contracts. Pension and health costs are set by the State and by insurers.'
       : 'Some of the 2027 pressure is outside any Supervisor’s control. The police unions’ contracts (PBA and SOA) end in 2026, and no one knows yet what the new ones will cost. The July 7 agreements with both unions set up the retirement incentive, not new contracts. Pension and health costs are set by the State and by insurers.',
     'The 2026 budget he inherited raised town-wide taxes by the same measure he campaigned against, and it was adopted the month he won. The 2027 proposal was the first one that was his.',
   ],

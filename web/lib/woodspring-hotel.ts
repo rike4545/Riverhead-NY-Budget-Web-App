@@ -116,5 +116,5 @@ export const SETTLE: { title: string; text: string }[] = [
 export const NEXT: { title: string; text: string }[] = [
   { title: 'Planning Board', text: 'Its chair, Ed Densieski, supports the change. Staff are drafting a favorable recommendation for the next meeting.' },
   { title: 'Environmental review', text: 'The Town Board would lead it. The State, the county and the sewer and water districts would all have a say.' },
-  { title: 'Public hearing and vote', text: 'A zoning change needs both. As of December 23, 2026 the Board had not set a hearing or taken a vote.' },
+  { title: 'Public hearing and vote', text: 'A zoning change needs both. As of December 23, 2026, the Board had not set a hearing or taken a vote.' },
 ]

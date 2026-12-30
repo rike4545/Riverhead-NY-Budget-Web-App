@@ -31,7 +31,7 @@ export default function LevyBridge2027() {
   return (
     <Waterfall
       title={diff === 0 ? `The ${name} 2027 levy matches the Tentative` : `The ${name} 2027 levy is ${money(Math.abs(diff))} ${diff < 0 ? 'below' : 'above'} the Tentative`}
-      lede={`Amendments on October 20, 2026 changed the Supervisor’s Tentative levy before the Preliminary${adopted27 && same ? ', which the Board adopted unchanged' : ''}. The town-wide levy still rises ${money(final.levy - base)} from 2026, to ${money(final.levy)}.`}
+      lede={`Amendments on October 20, 2026, changed the Supervisor’s Tentative levy before the Preliminary${adopted27 && same ? ', which the Board adopted unchanged' : ''}. The town-wide levy still rises ${money(final.levy - base)} from 2026, to ${money(final.levy)}.`}
       source={`Source: Town of Riverhead 2027 Tentative, Preliminary${adopted27 ? ' and Adopted' : ''} Budget Summary pages, “Total Town Wide” levy, and each fund’s levy; changes calculated here.`}
       baseLabel={`the 2026 levy, ${money(base)}`}
       baseValue={base}

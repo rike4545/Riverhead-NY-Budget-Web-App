@@ -28,7 +28,7 @@ const ADOPTED = adopted2027 !== null
 const STAGE = ADOPTED ? 'Adopted' : 'Tentative'
 const title = `What Changed: ${PRIOR} → ${YEAR} ${STAGE}`
 const subtitle = ADOPTED
-  ? `The resident version of the year-over-year story: what the ${YEAR} budget the Town Board adopted on November 17, 2026 changes from the ${PRIOR} adopted budget, with a direct path to the underlying records.`
+  ? `The resident version of the year-over-year story: what the ${YEAR} budget the Town Board adopted on November 17, 2026, changes from the ${PRIOR} adopted budget, with a direct path to the underlying records.`
   : `The resident version of the year-over-year story: what the Supervisor’s ${YEAR} Tentative Budget changes from the ${PRIOR} adopted budget, with a direct path to the underlying records.`
 
 export const metadata = {

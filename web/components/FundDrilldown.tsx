@@ -249,7 +249,7 @@ function LineTable({ rows, withProposed = false }: { rows: Row[]; withProposed?:
             return (
               <tr key={r.account} style={{ borderBottom: '1px solid var(--rbl-border-subtle)' }}>
                 <td style={{ padding: '7px 8px', fontFamily: 'monospace', fontSize: 11.5, color: 'var(--rbl-text-body)', whiteSpace: 'nowrap' }}>{r.account}</td>
-                <td style={{ padding: '7px 8px' }}>{r.name}{r.isNew && <span style={{ marginLeft: 6, background: 'var(--rbl-info-bg)', color: 'var(--rbl-info-text)', fontSize: 12, fontWeight: 600, padding: '1px 7px', borderRadius: 999, whiteSpace: 'nowrap' }}>New in {PROPOSED_YEAR}</span>}</td>
+                <td style={{ padding: '7px 8px' }}>{r.name}{r.isNew && ' '}{r.isNew && <span style={{ marginLeft: 6, background: 'var(--rbl-info-bg)', color: 'var(--rbl-info-text)', fontSize: 12, fontWeight: 600, padding: '1px 7px', borderRadius: 999, whiteSpace: 'nowrap' }}>New in {PROPOSED_YEAR}</span>}</td>
                 {!withProposed && <td style={{ padding: '7px 8px', textAlign: 'right', color: 'var(--rbl-text-muted)' }}>{usd(r.y2024)}</td>}
                 <td style={{ padding: '7px 8px', textAlign: 'right', color: 'var(--rbl-text-muted)' }}>{usd(r.y2025)}</td>
                 <td style={{ padding: '7px 8px', textAlign: 'right', fontWeight: withProposed ? 400 : 700 }}>{usd(r.y2026)}</td>

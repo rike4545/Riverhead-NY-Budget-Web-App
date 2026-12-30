@@ -26,7 +26,7 @@ const TONE = {
 } as const
 
 const S = ({ k }: { k: SourceKey }) => <a href={SOURCES[k].url} style={link}>{SOURCES[k].short}</a>
-const From = ({ keys }: { keys: SourceKey[] }) => <p style={{ ...help, margin: '10px 0 0' }}>From: {keys.map((k, i) => <span key={k}>{i > 0 && ', '}<S k={k} /></span>)}</p>
+const From = ({ keys }: { keys: SourceKey[] }) => <p style={{ ...help, margin: '10px 0 0' }}>From: {keys.map((k, i) => <span key={k}>{i > 0 && '; '}<S k={k} /></span>)}</p>
 const whole = (n: number) => n.toLocaleString('en-US')
 
 export const metadata = {
@@ -83,7 +83,7 @@ export default function WoodspringHotelPage() {
             </li>
           ))}
         </ul>
-        <p style={{ ...help, margin: '10px 0 0' }}>From: <S k="local" />, <S k="review" /></p>
+        <p style={{ ...help, margin: '10px 0 0' }}>From: <S k="local" />; <S k="review" /></p>
       </section>
 
       <section style={card} aria-labelledby="water">

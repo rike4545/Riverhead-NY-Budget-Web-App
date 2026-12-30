@@ -99,7 +99,7 @@ export default function SoutholdComparisonPage() {
                   ['Filed', `${SOUTHOLD_SOURCE.received}, with the Town Clerk`, rh.letter?.dated ? `Letter dated ${rh.letter.dated}` : '—'],
                   ['Main funds', `${usd(sh.main.to)}, ${signedPct(sh.main.pct)}: General (whole town and outside Greenport), Highway and Solid Waste`, `${usd(rh.main.to)}, ${signedPct(rh.main.pct)}: General, Highway and Street Lighting`],
                   ['Property tax for them', `${usd(sh.main.levyTo)}, ${signedPct(sh.main.levyPct, 2)}`, `${usd(rh.main.levyTo)}, ${signedPct(rh.main.levyPct, 2)}`],
-                  ['Tax cap', `“${quote('cap')}” No limit is given`, rh.letter?.taxCap ? `“${rh.letter.taxCap}”` : '—'],
+                  ['Tax cap', `“${quote('cap')}” No limit is given.`, rh.letter?.taxCap ? `“${rh.letter.taxCap}”` : '—'],
                   ['General Fund spending', `${usd(sh.general.to)}, ${signedPct(sh.general.pct)}`, `${usd(rh.general.to)}, ${signedPct(rh.general.pct)}`],
                   ['General Fund savings counted as income', `${usd(sh.general.savings)}: ${pct(sh.general.savingsShare)} of its spending`, `${usd(rh.general.savings)}: ${pct(rh.general.savingsShare)}${rh.general.amendedSavings !== null ? `; ${usd(rh.general.amendedSavings)} with the six amendments` : ''}`],
                   ['General Fund cushion', `${usd(sh.general.cushion)} expected at the end of 2026: ${pct(sh.general.cushionShare)} of 2027 spending`, `${usd(rh.general.cushion)} ${rh.general.cushionAudited ? 'audited' : 'reported'} at the end of 2025: ${pct(rh.general.cushionShare)} of the 2026 budget`],
@@ -339,7 +339,7 @@ export default function SoutholdComparisonPage() {
               </Li>
               <Li>
                 <strong>Stage.</strong> Both figures are the Tentatives. {SOUTHOLD_NEWS.outlet} reported Southold’s public hearings on November 4. Riverhead
-                adopted its 2027 budget on November 17, 2026 with the Board’s amendments; see{' '}
+                adopted its 2027 budget on November 17, 2026, with the Board’s amendments; see{' '}
                 <a href={`${base}/what-changed/`} style={{ color: 'var(--rbl-link)', fontWeight: 700 }}>what changed</a>. Southold’s adopted budget is not in this site’s records.
               </Li>
             </ul>

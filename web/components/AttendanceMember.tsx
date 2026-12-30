@@ -58,7 +58,7 @@ function Term({ record: r, current }: { record: TermRecord; current: boolean }) 
             <Strip marks={y.marks} />
             <span>
               {y.missed === 0 ? `none of ${y.meetings}` : `${y.missed} of ${y.meetings}`}
-              {y.missed > 0 && <small>{list(datesAway(r, year).map(shortDate))}</small>}
+              {y.missed > 0 && <small>{list(datesAway(r, year).map(shortDate))}</small>}{' '}
               {y.partly > 0 && <small>part of {y.partly}</small>}
             </span>
           </li>
@@ -94,7 +94,7 @@ export default function AttendanceMember({ last, folded = false }: { last: strin
       <details className="rbl-att is-folded" id={last.toLowerCase()} data-member={last}>
         <summary>
           <h3>{name}</h3>
-          <span>{officesOf(last, records).map((o) => `${o.office}, ${o.from} to ${o.to}`).join('; ')}{now && `. ${OFFICES[now.office].title} now`}</span>
+          <span>{officesOf(last, records).map((o) => `${o.office}, ${o.from} to ${o.to}`).join('; ')}{now && `; ${OFFICES[now.office].title} now`}</span>
           <strong>{ofMeetings(all.missed, all.meetings)}</strong>
         </summary>
         <p className="rbl-att-since">

@@ -35,7 +35,7 @@ number and see where it came from.
 | See how your district voted, and who funds campaigns | [Election map](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/election-map/) · [Campaign finance](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/campaign-finance/) |
 | Read the original documents, or ask for one that isn't published | [Original documents](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/sources/) · [Records the Town has not published](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/records/) |
 
-The site menu sorts 110 pages into nine topics: **Taxes**, **2027 budget**,
+The site menu sorts 111 pages into nine topics: **Taxes**, **2027 budget**,
 **Finances**, **Spending**, **Pay and staff**, **Town Board**, **Land and
 projects**, **Elections** and **Help**. Each topic has its own colour, in the
 menu, behind its pages' titles and in both apps. The menu's search finds a page
@@ -195,6 +195,7 @@ file, `web/lib/site-menu.ts`.
 
 - [Town jobs and staffing](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/workforce-by-title/): how many people hold each job title and work in each department, 2022 to 2025.
 - [Organization chart](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/workforce-by-title/#organization): the offices residents elect, the departments the Board oversees, and the job titles in each.
+- [Information and budget officers](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/information-and-budget-officers/): what a public information officer and a budget officer do for residents, how East Hampton and Brookhaven fill the two jobs, what East Hampton's deficits cost it, and where Riverhead stands now that both are open.
 - [Fringe benefits](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/fringe-benefits/): the yearly allowance every elected official, and a few managers, gets on top of salary: who gets it, how inflation sets it, and why no budget line shows it.
 - [2026 retirement buyout](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/buyout/): the final terms for each of the three unions, who could take it, what each retiree is paid, and the likely savings.
 
@@ -211,7 +212,7 @@ file, `web/lib/site-menu.ts`.
 
 - [Elected officials and their terms](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/town-history/): everyone in elected Town office now, when the term ends and when the seat is next on the ballot, and who has held the Supervisor's and Council seats since 2004.
 - [Supervisor's promises](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/supervisor-promises/): what Supervisor Jerry Halpin promised and says is done, checked against the Town's votes, budgets and resolutions.
-- [State of the Town addresses](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/state-of-the-town/): why these speeches matter, what the law asks for, and what each Supervisor since 2010 did.
+- [State of the Town addresses](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/state-of-the-town/): why these speeches matter, what the law asks for, what each Supervisor since 2010 did, and what the Town's records show the swearing-in ceremonies cost.
 - [Following how the Town is governed](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/governance-accountability/): a framework for following the Town's priorities: eight areas, the measures that would show progress, and a suggested first-year reporting schedule.
 
 **Keeping residents informed**
@@ -219,7 +220,7 @@ file, `web/lib/site-menu.ts`.
 - [A 90-day communications plan](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/communications-plan/): this site's own proposal for making Town news regular and easy to find, beside what the Town does now: its newsletter, news page, email alerts and the budget lines for public information since 2019.
 - [Open Meetings Law](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/open-meetings/): what the law requires of the Town Board and the Town's other boards, how the Board's own rules compare, what the records show, and what residents can do.
 - [Officials on social media](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/official-social-media/): when an official's account counts as the government speaking, after the Supreme Court's 2024 ruling, and what a blocked resident can do.
-- [Is the Town's website accessible?](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/town-website/): a federal rule gives Riverhead until April 26, 2028 to make its website work for people with disabilities. What a test of 33 of its pages, 15 documents and 57 meeting recordings found in December 2026, how to fix each fault, and who can. The [test results](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/data/town-website-test.json) are there to download.
+- [Is the Town's website accessible?](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/town-website/): a federal rule gives Riverhead until April 26, 2028, to make its website work for people with disabilities. What a test of 33 of its pages, 15 documents and 57 meeting recordings found in December 2026, how to fix each fault, and who can. The [test results](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/data/town-website-test.json) are there to download.
 
 ### Land and projects
 
@@ -342,8 +343,12 @@ On a holiday the site decorates itself: a string of lights, candles or flowers a
 top of every page. Each holiday has its own days, about 74 in a year. Christmas and New
 Year's begin the day before, Jewish holidays run from sundown to sundown in Riverhead, and
 the season's greetings fill the days between them from December 1 to January 7. Nothing
-goes up on Yom Kippur or Memorial Day. To turn this off, use the icon beside the leaf at
-the foot of the page, or [Display settings](#display-settings).
+goes up on Yom Kippur or Memorial Day.
+
+The first time you see one, a small card asks how much decoration you would like: **Full**,
+**A little** (a few in the corner, and nothing moves) or **Off**. The answer goes for the
+drawing of Riverhead's weather too. It asks once. To change your mind, use [Display
+settings](#display-settings), or the icon beside the leaf at the foot of the page.
 
 There is a surprise in the search box too. Type `/festive` on any page and press Return.
 The command disappears, the decorations go around the search box as well, and a note says
@@ -466,7 +471,8 @@ The **Aa** button at the top of every page changes how the site looks on your de
   from July and October 2024, and are in the public domain. Each has a caption. Turned
   off, none is downloaded. They start off for anyone whose browser asks to save data or
   for more contrast.
-- **Riverhead's weather**: on or off. The top of each page shows rain, snow, fog, clouds,
+- **Riverhead's weather**: full, a little or off. "A little" keeps the drawing and stops it
+  moving. The top of each page shows rain, snow, fog, clouds,
   sun or a clear night, whichever the National Weather Service last saw at Gabreski
   Airport, about five miles from downtown Riverhead. If that report is old, it uses the one
   from Brookhaven Airport, which is closer to Wading River. It also uses Brookhaven's when
@@ -480,8 +486,9 @@ The **Aa** button at the top of every page changes how the site looks on your de
   [Weather and warnings](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/weather/).
   The setting gives the report, the time and the station, and turns both off.
 - **Adjust for inflation**: on or off, as [above](#adjust-for-inflation).
-- **Holiday decorations**: on or off, with today's holiday or the next one. These and the
-  weather start off for the same readers as the photos.
+- **Holiday decorations**: full, a little or off, with today's holiday or the next one.
+  "A little" is a few in the corner, and nothing moves. These and the weather start off for
+  the same readers as the photos.
 
 To add a photo of your own, follow the note at the top of `web/lib/riverhead-photos.ts`.
 
@@ -804,6 +811,22 @@ from other projects.
 
 ### December 2026
 
+#### Two open jobs, and what a swearing-in costs
+- **[Information and budget officers](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/information-and-budget-officers/)**
+  is new. The Town Budget Officer resigned in November, and the Town has no public
+  information officer. The page says what each job does, how East Hampton and
+  Brookhaven fill them, what one could cost here, and the reasons for care.
+- **[Swearing-in ceremonies](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/state-of-the-town/#ceremonies)**
+  since 2018, with the Town bills this site could find for them: one, for $225.
+  The Supervisor's office says holding January's at a Board meeting saves overtime.
+  [Supervisor's promises](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/supervisor-promises/#swearing-in)
+  says why that can't be checked yet.
+- **[Town Square](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/town-square/)**
+  has the hotel tax-break hearing that was set for January 4, then canceled.
+- **A correction.** [Supervisor's office pay compared](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/supervisor-office-pay/)
+  said the Town Board appoints a budget officer. State law gives that choice to the
+  Supervisor.
+
 #### Adjust for inflation
 - Every page with an earlier year's dollars has a button that sets each amount beside what
   it comes to in 2026 dollars, and redraws the charts over time. [How it
@@ -998,7 +1021,7 @@ three-year term.
 What the Town spends on lawyers and claims, 2018 to the 2027 Preliminary,
 from the Budget Supplements' own accounts:
 - the Town Attorney's outside-counsel line, budget against cost each year.
-  It was budgeted at $400,000 and cost $818,961 in 2025. By June 30, 2026 it
+  It was budgeted at $400,000 and cost $818,961 in 2025. By June 30, 2026, it
   had spent $405,990, more than the year's budget;
 - all legal services in four groups: outside lawyers, other departments'
   outside lawyers, the office's staff pay and its other costs;

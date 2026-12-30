@@ -25,6 +25,7 @@ import {
   sources,
   statute,
 } from '../../lib/community-housing'
+import { ended } from '../../lib/ended'
 
 const base = process.env.NEXT_PUBLIC_BASE_PATH || ''
 const card = { background: 'var(--rbl-surface)', border: '1px solid var(--rbl-border-subtle)', borderRadius: 16, padding: 20 } as const
@@ -118,7 +119,7 @@ export default function HousingPlanPage() {
               <p style={{ color: 'var(--rbl-text-body)', fontSize: 14, lineHeight: 1.55, margin: '6px 0 0' }}>{s.detail}</p>
               {s.quote && (
                 <blockquote style={{ margin: '8px 0 0', padding: '8px 12px', borderLeft: '3px solid var(--rbl-border-strong)', background: 'var(--rbl-surface)', color: 'var(--rbl-text-strong)', fontSize: 13.5, fontStyle: 'italic', lineHeight: 1.55 }}>
-                  &ldquo;{s.quote}&rdquo;
+                  &ldquo;{ended(s.quote)}&rdquo;
                   <span style={{ display: 'block', fontStyle: 'normal', color: 'var(--rbl-text-muted)', fontSize: 12, marginTop: 4 }}>— {statute.citation}</span>
                 </blockquote>
               )}
@@ -189,7 +190,7 @@ export default function HousingPlanPage() {
         <div style={{ display: 'grid', gap: 8, marginTop: 12 }}>
           {peerTowns.filter((t) => t.adoptedFund).map((t) => (
             <div key={t.town} style={{ borderTop: '1px solid var(--rbl-border-subtle)', paddingTop: 8 }}>
-              <strong style={{ color: 'var(--rbl-title)', fontSize: 14 }}>{t.town}</strong>
+              <strong style={{ color: 'var(--rbl-title)', fontSize: 14 }}>{t.town}</strong>{' '}
               {confidenceBadge(t.confidence)}
               <p style={{ color: 'var(--rbl-text-body)', fontSize: 13.5, lineHeight: 1.55, margin: '4px 0 0' }}>{t.spending}</p>
             </div>

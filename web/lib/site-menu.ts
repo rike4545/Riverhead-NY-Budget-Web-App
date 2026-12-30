@@ -71,7 +71,7 @@ export const GROUPS: Topic[] = [
       ['Employee pay and overtime', `${base}/payroll/`], ['Top earners and overtime', `${base}/top-earners/`], ['Management pay and benefits', `${base}/management-compensation/`], ['Supervisor’s office pay compared', `${base}/supervisor-office-pay/`], ['Elected officials and pensions', `${base}/officials/`],
     ] },
     { title: 'Jobs and benefits', links: [
-      ['Town jobs and staffing', `${base}/workforce-by-title/`], ['Organization chart', `${base}/workforce-by-title/#organization`], ['Fringe benefits', `${base}/fringe-benefits/`], ['2026 retirement buyout', `${base}/buyout/`],
+      ['Town jobs and staffing', `${base}/workforce-by-title/`], ['Organization chart', `${base}/workforce-by-title/#organization`], ['Information and budget officers', `${base}/information-and-budget-officers/`], ['Fringe benefits', `${base}/fringe-benefits/`], ['2026 retirement buyout', `${base}/buyout/`],
     ] },
   ] },
   { label: 'Town Board', key: 'board', hint: 'Votes, meetings and the people in office', sections: [

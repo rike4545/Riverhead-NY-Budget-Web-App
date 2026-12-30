@@ -39,7 +39,7 @@ export const SOURCES = {
   patch2021: { short: 'Patch', label: 'News: Patch, July 9, 2021', url: 'https://patch.com/new-york/riverhead/flooding-sparks-road-closure-riverhead' },
   patch2024: { short: 'Patch', label: 'News: Patch, August 19, 2024', url: 'https://patch.com/new-york/riverhead/torrential-rain-leads-flooded-roads-reopened-sunday-night' },
   wshu: { short: 'WSHU', label: 'News: WSHU, March 11, 2019', url: 'https://www.wshu.org/news/2019-03-11/disaster-money-favors-the-wealthy-but-not-on-horton-avenue' },
-  august19: { short: 'the meeting’s transcript', label: 'Open comments, Town Board, August 19, 2025. Our computer transcript can mishear names and figures', url: 'https://rike4545.github.io/Riverhead-NY-Budget-Web-App/meetings/?meeting=2025-08-19' },
+  august19: { short: 'the meeting’s transcript', label: 'Open comments, Town Board, August 19, 2025 (our computer transcript, which can mishear names and figures)', url: 'https://rike4545.github.io/Riverhead-NY-Budget-Web-App/meetings/?meeting=2025-08-19' },
 } as const
 export type SourceKey = keyof typeof SOURCES
 

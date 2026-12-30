@@ -34,7 +34,7 @@ export default function BuyoutPage() {
         tips={[
           { label: 'What a buyout is', text: 'a one-time payment the Town offers to encourage eligible longtime employees to retire now, so it can reshape or trim staffing and reduce future payroll cost.' },
           { label: 'This is final language', text: 'these are the actual executed union agreements (not a proposal or a model), transcribed from the Town Board agenda.' },
-          { label: 'Two deadlines', text: 'an eligible employee had to commit in writing by September 1, 2026 and retire by October 1, 2026. Both have passed.' },
+          { label: 'Two deadlines', text: 'an eligible employee had to commit in writing by September 1, 2026, and retire by October 1, 2026. Both have passed.' },
         ]}
       >
         In 2026 the Town reached agreements with all three of its unions to offer a <strong>voluntary early-retirement
@@ -79,7 +79,7 @@ export default function BuyoutPage() {
           The Town has now confirmed the actual eligible headcount and its own savings estimate: see the cost-and-savings
           analysis further down this page for how that compares to the payroll-derived upper-bound model. The Town
           declined to give a gross cost estimate until it knew which of the 53 eligible employees opted in. It has one
-          now: on {MEETING.date} the Board moved {usd(INCENTIVE_PAYOUTS.fromFundBalance)} of General Fund savings for the
+          now: on {MEETING.date}, the Board moved {usd(INCENTIVE_PAYOUTS.fromFundBalance)} of General Fund savings for the
           payouts. The sections below set out who took it and what the Board&apos;s own resolutions show.
         </p>
       </section>
@@ -176,7 +176,7 @@ export default function BuyoutPage() {
                   </td>
                   <td style={{ padding: '9px', whiteSpace: 'nowrap', fontWeight: 800, color: 'var(--rbl-title)' }}>{r.number ?? '—'}</td>
                   <td style={{ padding: '9px', color: 'var(--rbl-text-strong)' }}>
-                    {r.title.replace(/^(Accepts|Approves|Ratifies and Accepts)\s+the\s+Retirement\s+of\s+(an?|An|the)\s*/i, '')}
+                    {r.title.replace(/^(Accepts|Approves|Ratifies and Accepts)\s+the\s+Retirement\s+of\s+(an?|An|the)\s*/i, '')}{' '}
                     <span style={{ display: 'inline-block', marginLeft: 6, background: r.sworn ? 'var(--rbl-info-bg)' : 'var(--rbl-surface-2)', color: r.sworn ? 'var(--rbl-info-text)' : 'var(--rbl-text-body)', fontSize: 10.5, fontWeight: 800, padding: '1px 7px', borderRadius: 999 }}>
                       {r.sworn ? 'sworn' : 'civilian'}
                     </span>
@@ -489,7 +489,7 @@ export default function BuyoutPage() {
           </p>
           <p style={{ color: 'var(--rbl-text-muted)', fontSize: 12.5, marginTop: 10, marginBottom: 0 }}>
             Source: {analysis.retireeHealthcare.source} A precise net figure needs the Town&apos;s per-employee
-            health cost-share and each retiree&apos;s age (pre- vs post-Medicare), which payroll does not show.
+            health cost-share and each retiree&apos;s age (pre- vs. post-Medicare), which payroll does not show.
           </p>
         </section>
       )}

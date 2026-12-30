@@ -299,7 +299,7 @@ function SavingsSection() {
         {PROPOSAL_ADOPTED && adoptedSavings !== null && adoptedSavings !== totals.proposed && (
           <> The budget the Board adopted uses <strong>{dollars(adoptedSavings)}</strong>, because the October 20 amendments cut the General Fund’s share. The
           tables below stay on the Tentative, the stage the Budget Supplement’s lines match.</>
-        )}
+        )}{' '}
         That money is not spent on any one thing. Each fund’s budget lists its share as income, under the name
         “appropriated fund balance”: money left over from earlier years that pays part of this year’s bills, so less has
         to come from taxes and charges. {Count(rows.length)} of the {funds} funds use it, and each uses only its own savings: a

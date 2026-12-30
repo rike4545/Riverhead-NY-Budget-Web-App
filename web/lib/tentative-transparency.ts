@@ -93,7 +93,7 @@ export const checks: Check[] = [
       const l = letter(y)
       if (!l) return WAITING
       if (l.levyLimitPage) return { state: 'yes', text: `Yes, p. ${l.levyLimitPage}` }
-      if (l.hand?.statedLimitPct) return { state: 'no', text: `Not in dollars. The letter gives it as ${l.hand.statedLimitPct}%` }
+      if (l.hand?.statedLimitPct) return { state: 'no', text: `Not in dollars. The letter gives it as ${l.hand.statedLimitPct}%.` }
       return { state: 'no', text: 'No' }
     }),
   },

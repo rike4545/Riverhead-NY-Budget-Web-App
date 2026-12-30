@@ -160,7 +160,7 @@ export const debtIssues: DebtIssue[] = [
     outstanding: 3_108_858,
     activity: 'business-type',
     note:
-      'Interest-free, and the reason the repayment schedule runs to 2053: $111,040 of principal a year and nothing else. The two Town documents disagree about it: the AFR says it was issued June 13, 2024 and matures in 2053, the audit says September 1, 2024 and 2041. The AFR reading is the one its own payment schedule supports.',
+      'Interest-free, and the reason the repayment schedule runs to 2053: $111,040 of principal a year and nothing else. The two Town documents disagree about it: the AFR says it was issued June 13, 2024, and matures in 2053, the audit says September 1, 2024, and 2041. The AFR reading is the one its own payment schedule supports.',
   },
   {
     kind: 'ban',

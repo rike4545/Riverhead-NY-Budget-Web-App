@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from 'react'
 import { BASIS_TEXT, type ContractAward } from '../lib/contract-awards'
+import { ended } from '../lib/ended'
 
 const base = process.env.NEXT_PUBLIC_BASE_PATH || ''
 const usd = (n: number) => new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: n % 1 ? 2 : 0 }).format(n)
@@ -28,7 +29,7 @@ export default function ContractAwardsList({ awards, kinds }: { awards: Contract
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="e.g. H2M, dump truck, 2026-915"
+            placeholder="e.g., H2M, dump truck, 2026-915"
             style={{ font: 'inherit', fontSize: 15, padding: '9px 12px', borderRadius: 10, border: '1px solid var(--rbl-border-strong)', background: 'var(--rbl-surface)', color: 'var(--rbl-text-strong)' }}
           />
         </label>
@@ -76,7 +77,7 @@ export default function ContractAwardsList({ awards, kinds }: { awards: Contract
             <dt style={{ color: 'var(--rbl-text-muted)' }}>Amount</dt>
             <dd style={{ margin: 0, color: 'var(--rbl-text-strong)' }}>
               {a.amount ? <strong>{usd(a.amount)}</strong> : a.basis === 'no-cost' ? <strong>No cost</strong> : null}
-              <span style={{ color: 'var(--rbl-text-muted)' }}>{a.amount || a.basis === 'no-cost' ? `, ${BASIS_TEXT[a.basis]}` : BASIS_TEXT[a.basis].charAt(0).toUpperCase() + BASIS_TEXT[a.basis].slice(1)}</span>
+              <span style={{ color: 'var(--rbl-text-muted)' }}>{a.amount || a.basis === 'no-cost' ? `${a.amount ? ',' : ':'} ${BASIS_TEXT[a.basis]}` : BASIS_TEXT[a.basis].charAt(0).toUpperCase() + BASIS_TEXT[a.basis].slice(1)}</span>
             </dd>
             {a.funds.length > 0 && (
               <>
@@ -87,7 +88,7 @@ export default function ContractAwardsList({ awards, kinds }: { awards: Contract
           </dl>
           {(a.quote || a.clause) && (
             <blockquote style={{ margin: '10px 0 0', padding: '8px 12px', background: 'var(--rbl-surface-2)', borderRadius: 10, color: 'var(--rbl-text-body)', fontSize: 13.5, lineHeight: 1.5 }}>
-              “{a.quote || a.clause}”
+              “{ended(a.quote || a.clause || '')}”
             </blockquote>
           )}
           <div style={{ display: 'flex', gap: 14, flexWrap: 'wrap', marginTop: 10, fontSize: 13, fontWeight: 700 }}>

@@ -1,7 +1,8 @@
 // Runs the same checks as `npm run verify`, but prints only what needs reading:
 // the full output of a failing step, any warnings a passing step writes to
 // stderr, and a one-line count at the end. It reads the list of checks from
-// the verify:output script in package.json, so the two can never drift apart.
+// the verify:output and verify:punctuation scripts in package.json, so the two
+// can never drift apart.
 //
 //   node scripts/run-verify.mjs           checks only (the site must be built)
 //   node scripts/run-verify.mjs --build   build first, as `npm run verify` does
@@ -13,7 +14,7 @@ import { join } from 'node:path'
 
 const root = process.cwd()
 const pkg = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8'))
-const chain = pkg.scripts?.['verify:output'] ?? ''
+const chain = [pkg.scripts?.['verify:output'], pkg.scripts?.['verify:punctuation']].filter(Boolean).join(' && ')
 const steps = chain.split('&&').map((s) => s.trim()).filter((s) => s && !s.startsWith('export '))
 if (steps.length === 0) {
   console.error('run-verify: found no checks in the verify:output script of package.json')

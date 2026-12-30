@@ -72,7 +72,8 @@ export function netChange(year: number): StageChange | null {
 // --- the minutes record -----------------------------------------------------
 
 export type Source = { label: string; url: string }
-export type Quote = { who: string; text: string; source: Source }
+/** `text` is as the minutes print it. `asks` marks a question the minutes print with no question mark. */
+export type Quote = { who: string; text: string; asks?: boolean; source: Source }
 
 /** Did the budget become the budget by a vote? */
 export type Outcome = 'vote' | 'no-vote' | 'voted-down'
@@ -203,7 +204,7 @@ export const RECORD: YearRecord[] = [
     summary:
       'Walter’s first budget. The Board trimmed $22,000 and rejected a $113,860 General Fund tax cut. Then every council member voted against adopting the budget, and it took effect anyway.',
     quotes: [
-      { who: 'Councilman Wooten', text: 'Or is that automatic', source: civic(8351, 'Minutes, Nov. 19, 2010', true) },
+      { who: 'Councilman Wooten', text: 'Or is that automatic', asks: true, source: civic(8351, 'Minutes, Nov. 19, 2010', true) },
       { who: 'Councilman Gabrielsen', text: 'That’s automatic we don’t have to vote on that', source: civic(8351, 'Minutes, Nov. 19, 2010', true) },
     ],
     sources: [civic(6449, 'Minutes, Oct. 19, 2010 (hearing notice)'), civic(6586, 'Minutes, Nov. 3, 2010 (hearing)'), civic(8351, 'Minutes, Nov. 19, 2010 (amendments; adoption fails)', true)],

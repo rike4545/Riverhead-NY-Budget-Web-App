@@ -391,7 +391,7 @@ export default function CapitalDebtPage() {
           {debtProfile.debtLimit.priorYear.debtLimitExhaustedPct}% ({usd(debtProfile.debtLimit.priorYear.debtSubjectToLimit)}),
           counted the same way, so the decline is real: less debt, against a limit that grows with property values. The
           2024 figure&apos;s own jump from {debtProfile.debtLimit.basisChange.debtLimitExhaustedPct}% at{' '}
-          {debtProfile.debtLimit.basisChange.asOf} was not new borrowing: the earlier audit counted bonds only, the
+          {debtProfile.debtLimit.basisChange.asOf}, was not new borrowing: the earlier audit counted bonds only, the
           later one the two BANs as well.
         </p>
         <p style={{ color: 'var(--rbl-text-muted)', fontSize: 12.5, marginBottom: 0 }}>

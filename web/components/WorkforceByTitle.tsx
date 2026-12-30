@@ -84,7 +84,7 @@ export default function WorkforceByTitle() {
             value={q}
             onChange={(e) => setQ(e.target.value)}
             aria-label="Search titles"
-            placeholder="Search a title (e.g. Police Officer, Lifeguard)…"
+            placeholder="Search a title (e.g., Police Officer, Lifeguard)…"
             style={{ flex: 1, minWidth: 220, padding: '10px 13px', border: '1px solid var(--rbl-border-strong)', borderRadius: 9, fontSize: 15 }}
           />
           <select aria-label="Sort titles" value={sortKey} onChange={(e) => setSortKey(e.target.value as SortKey)} style={{ padding: '10px 12px', border: '1px solid var(--rbl-border-strong)', borderRadius: 9, fontSize: 14 }}>
@@ -149,7 +149,7 @@ export default function WorkforceByTitle() {
           and why it is arithmetic by this site, not a rate the Board voted on. No hourly figure at all is shown
           for elected officials, board members (paid a stipend, not a wage), or sergeants and above, who are a
           separate Superior Officers unit whose duty chart we don&apos;t hold. Source:{' '}
-          <a href={data.source.url} target="_blank" rel="noreferrer" style={{ color: 'var(--rbl-link)', fontWeight: 600 }}>{data.source.title}</a>
+          <a href={data.source.url} target="_blank" rel="noreferrer" style={{ color: 'var(--rbl-link)', fontWeight: 600 }}>{data.source.title}</a>.
         </p>
       </section>
     </div>

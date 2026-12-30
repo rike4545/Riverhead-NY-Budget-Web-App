@@ -65,7 +65,7 @@ export default function FloodLookup({ stretches, records, view }: { stretches: S
       </fieldset>
       <label className="flood-ask">
         Or look up a road
-        <input type="search" value={typed} onChange={(e) => { setTyped(e.target.value); setAll(false) }} placeholder="e.g. Reeves Avenue" autoComplete="off" />
+        <input type="search" value={typed} onChange={(e) => { setTyped(e.target.value); setAll(false) }} placeholder="e.g., Reeves Avenue" autoComplete="off" />
       </label>
 
       <div className="rbl-chart">

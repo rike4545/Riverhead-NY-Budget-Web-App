@@ -1,5 +1,6 @@
-// Drives the holiday decorations (components/Festive.tsx) in a browser: going up by themselves on a holiday, and the easter
-// eggs in the search boxes, /festive, the Tomcat flyby and snow, on days that are and are not holidays.
+// Drives the holiday decorations (components/Festive.tsx) in a browser: going up by themselves on a holiday, the question
+// that asks a reader once how much they want (components/AskEffects.tsx), and the easter eggs in the search boxes, /festive,
+// the Tomcat flyby and snow, on days that are and are not holidays.
 // verify-browser.mjs runs this on every pull request; to run it alone against a server already serving the built site:
 //   node scripts/holiday-checks.mjs http://localhost:4319/Riverhead-NY-Budget-Web-App
 import { plain } from './steady.mjs'
@@ -8,13 +9,15 @@ const PAGE = '/top-earners/', NEXT = '/reserves/'
 
 export async function checkHolidays(browser, site, axeUrl) {
   const problems = [], visits = []
-  /** Adds a visit: a page on a day, in New York, and what to check there. Nothing goes up by itself unless it says `auto`, so the rest see only what a reader asks for. */
+  /** Adds a visit: a page on a day, in New York, and what to check there. Nothing goes up by itself unless it says `auto`, so the rest see only what a reader asks for. The question has been asked before unless it says `ask`. */
   const run = (...visit) => visits.push(visit)
-  const make = async (name, day, path, { auto, flows, contrast, saveData, ...options }, body) => {
+  const make = async (name, day, path, { auto, ask, flows, contrast, saveData, ...options }, body) => {
     const context = await browser.newContext({ deviceScaleFactor: 1, viewport: { width: 1280, height: 760 }, ...options })
     const page = await context.newPage(), when = new Date(day.includes('T') ? day : `${day}T19:00:00Z`)
     if (contrast) await page.emulateMedia({ contrast })
-    await plain(context, auto && 'rbl-decorations')
+    // A reader who is asked has chosen nothing yet, the weather included, so the Weather Service is kept out instead.
+    if (ask) await context.route(/api\.weather\.gov/, (route) => route.abort()); else await plain(context, auto && 'rbl-decorations')
+    if (!ask) await context.addInitScript(() => { try { localStorage.setItem('rbl-effects-asked', 'yes') } catch { /* a page with no storage */ } })
     if (saveData) await context.addInitScript(() => Object.defineProperty(navigator, 'connection', { value: { saveData: true } }))
     page.setDefaultTimeout(8000)
     const is = (ok, what) => { if (!ok) problems.push(`${name}: ${what}`) }
@@ -48,10 +51,10 @@ export async function checkHolidays(browser, site, axeUrl) {
     const [length, delay, times] = [each(c.animationDuration), each(c.animationDelay), c.animationIterationCount.split(', ').map(Number)]
     return c.animationName === 'none' || !el.checkVisibility() ? [0] : c.animationName.split(', ').map((_, i) => delay[i % delay.length] + length[i % length.length] * times[i % times.length])
   })))
-  const axe = async (p, is, what) => {
+  const axe = async (p, is, what, where = '.fest-note') => {
     if (!axeUrl) return
     await p.addScriptTag({ url: axeUrl })
-    const bad = await p.evaluate(async () => (await window.axe.run('.fest-note', { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'] } })).violations.map((v) => `${v.id}: ${v.nodes[0].html.slice(0, 120)}`))
+    const bad = await p.evaluate(async (where) => (await window.axe.run(where, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'] } })).violations.map((v) => `${v.id}: ${v.nodes[0].html.slice(0, 120)}`), where)
     is(bad.length === 0, `axe, ${what}: ${bad.join(' | ')}`)
   }
 
@@ -74,9 +77,70 @@ export async function checkHolidays(browser, site, axeUrl) {
     await open(NEXT); is(await staysDown(p), 'once taken down, they are back on the next page')
     await p.locator('.display-settings-trigger').click()
     is(await setting(p).getByRole('button', { name: 'Off' }).getAttribute('aria-pressed') === 'true', 'Display settings does not say that they are off')
-    await setting(p).getByRole('button', { name: 'On' }).click(); is(await goesUp(p), 'turning them on in Display settings does nothing')
+    await setting(p).getByRole('button', { name: 'Full' }).click(); is(await goesUp(p), 'turning them on in Display settings does nothing')
     is((await p.locator('.display-panel').innerText()).includes('Today: Season’s greetings.'), 'Display settings does not say what today is')
     await setting(p).getByRole('button', { name: 'Off' }).click(); is(await isDown(p), 'turning them off in Display settings does nothing')
+  })
+  // The question, on the first holiday a reader sees.
+  const card = (p) => p.locator('.fest-ask')
+  const asks = (p) => card(p).waitFor({ timeout: 9000 }).then(() => true, () => false)
+  /** Whether no question comes, given longer than it takes to. */
+  const silent = async (p) => { await p.waitForTimeout(2200); return (await card(p).count()) === 0 }
+  const answer = (p, name) => card(p).getByRole('button', { name, exact: true }).click()
+  const saved = (p) => p.evaluate(() => ['rbl-decorations', 'rbl-weather'].map((k) => localStorage.getItem(k)).join())
+  /** How far across the window the drawn string begins, from 0 at the left to 1 at the right, and how many shapes are on it. */
+  const reach = (p) => p.evaluate(() => { const all = [...document.querySelectorAll('.fest-garland .fest-item')].map((e) => e.getBoundingClientRect()); return { from: Math.min(...all.map((r) => r.left)) / innerWidth, to: Math.max(...all.map((r) => r.right)) / innerWidth, shapes: all.length } })
+  for (const [scheme, day, holidayName] of [['light', '2026-12-31', 'New Year’s Day'], ['dark', '2026-12-30', 'Kwanzaa'], ['light', '2026-12-02', 'the holiday season']]) run(`the question for ${holidayName}, in ${scheme} mode`, day, PAGE, { auto: true, ask: true, colorScheme: scheme }, async (p, is, open, context) => {
+    await goesUp(p); const place = () => p.evaluate(() => [document.querySelector('h1').getBoundingClientRect().top + scrollY, document.documentElement.scrollHeight].join())
+    const before = await place(), full = await reach(p)
+    is(full.from < 0.06 && full.to > 0.94, `before an answer the string does not go right across: ${JSON.stringify(full)}`)
+    is(await asks(p), 'it does not come'); is(await place() === before, 'it moves the page')
+    is((await card(p).innerText()).includes(`Today’s decorations are for ${holidayName}.`), 'it does not say what they are for')
+    is(await p.evaluate(() => document.activeElement === document.body), 'it takes the keyboard')
+    is((await card(p).getByRole('button').evaluateAll((all) => all.map((b) => b.getBoundingClientRect()).filter((r) => r.width < 24 || r.height < 24).length)) === 0 && await card(p).getByRole('button').count() === 4, 'a button is too small, or missing')
+    await axe(p, is, `the question for ${holidayName}`, '.fest-ask')
+    await answer(p, 'A little'); await card(p).waitFor({ state: 'detached' }).catch(() => is(false, 'it stays after an answer'))
+    await p.waitForFunction(() => document.querySelector('.fest-garland')?.dataset.still); const few = await reach(p)
+    is(few.from > 0.6 && few.to <= 1.01 && few.shapes > 2 && few.shapes < full.shapes, `“A little” does not leave a few in the corner: ${JSON.stringify([full, few])}`)
+    is(await longest(p) === 0 && await saved(p) === 'little,little', '“A little” leaves something moving, or is not saved for the weather too')
+    await open(NEXT); is(await goesUp(p) && (await reach(p)).from > 0.6 && await longest(p) === 0, '“A little” is forgotten on the next page'); is(await silent(p), 'it asks again on the next page')
+    await p.locator('.display-settings-trigger').click()
+    for (const name of ['Holiday decorations', 'Riverhead’s weather']) is(await p.getByRole('group', { name }).getByRole('button', { name: 'A little' }).getAttribute('aria-pressed') === 'true', `Display settings does not show the answer for ${name}`)
+    is((await p.locator('.display-panel').innerText()).includes('A few in the corner, holding still.'), 'Display settings does not say what “A little” does')
+    await setting(p).getByRole('button', { name: 'Full' }).click(); await p.waitForTimeout(200); is((await reach(p)).from < 0.06, '“Full” in Display settings does not bring the rest back')
+    const later = await context.newPage(); await later.goto(`${site}${PAGE}`, { waitUntil: 'networkidle' }); await goesUp(later); is(await silent(later), 'it asks again in a new tab')
+  })
+  run('the question, answered Off', '2026-12-30', PAGE, { auto: true, ask: true }, async (p, is, open) => {
+    is(await asks(p), 'it does not come'); await answer(p, 'Off'); is(await isDown(p) && await saved(p) === 'off,off', 'Off does not take everything down')
+    await open(NEXT); is(await staysDown(p) && await silent(p), 'they are back on the next page, or it asks again')
+  })
+  run('the question, closed from the keyboard', '2026-12-30', PAGE, { auto: true, ask: true }, async (p, is, open) => {
+    is(await asks(p), 'it does not come'); await card(p).getByRole('button', { name: 'Full', exact: true }).focus(); await p.keyboard.press('Escape')
+    is(await card(p).count() === 0 && await garland(p).count() === 1, 'Escape does not close it, or takes the decorations down')
+    is(await p.evaluate(() => document.activeElement?.matches('.display-settings-trigger')), 'the keyboard does not go to Display settings, where the choice is')
+    await open(NEXT); is(await goesUp(p) && (await reach(p)).from < 0.06 && await silent(p), 'closing it changes something, or it asks again')
+  })
+  run('the question, then /festive', '2026-12-30', PAGE, { auto: true, ask: true }, async (p, is) => {
+    is(await asks(p), 'it does not come'); await type(await box(p), '/festive'); is(await note(p).waitFor().then(() => true, () => false) && await card(p).count() === 0, 'it stays up beside a holiday’s note')
+  })
+  run('the question, for a reader who had turned the weather off', '2026-12-30', PAGE, { auto: true, ask: true }, async (p, is, open, context) => {
+    await context.addInitScript(() => { if (!localStorage.getItem('rbl-weather')) localStorage.setItem('rbl-weather', 'off') }); await p.evaluate(() => localStorage.removeItem('rbl-effects-asked')); await open(NEXT)
+    is(await asks(p), 'it does not come'); const says = await card(p).innerText(); is(says.includes('Off hides them.') && !says.includes('weather'), `it speaks of a weather drawing that is off: “${says}”`)
+    await answer(p, 'A little'); is(await saved(p) === 'little,off', `the answer changes the weather they had chosen: ${await saved(p)}`)
+  })
+  run('no question for a reader who has chosen', '2026-12-30', PAGE, { auto: true, ask: true }, async (p, is, open, context) => {
+    await context.addInitScript(() => localStorage.setItem('rbl-decorations', 'on')); await p.evaluate(() => localStorage.removeItem('rbl-effects-asked')); await open(NEXT); is(await goesUp(p) && await silent(p), 'it asks anyway')
+  })
+  run('no question without storage', '2026-12-30', PAGE, { auto: true, ask: true }, async (p, is, open, context) => {
+    await context.addInitScript(() => { Storage.prototype.setItem = () => { throw new Error('full') }; Storage.prototype.getItem = () => null }); await open(NEXT); is(await goesUp(p) && await silent(p), 'it asks, and would on every page')
+  })
+  run('no question on an ordinary day', '2026-07-15', PAGE, { auto: true, ask: true }, async (p, is) => { is(await staysDown(p) && await silent(p), 'it asks when nothing is up') })
+  for (const [width, zoom] of [[390, '100'], [320, '130']]) run(`the question at ${width}px, text at ${zoom}%`, '2026-12-31', PAGE, { auto: true, ask: true, viewport: { width, height: 700 }, isMobile: true, hasTouch: true, reducedMotion: 'reduce' }, async (p, is) => {
+    await p.evaluate((z) => document.documentElement.setAttribute('data-zoom', z), zoom); is(await asks(p), 'it does not come')
+    const r = await card(p).evaluate((e) => { const b = e.getBoundingClientRect(); return { left: b.left, right: b.right, top: b.top, bottom: b.bottom, w: innerWidth, h: innerHeight, cut: e.scrollWidth > e.clientWidth, moves: getComputedStyle(e).animationName } })
+    is(r.left >= 0 && r.right <= r.w + 1 && r.top >= r.h * 0.3 && r.bottom <= r.h + 1 && !r.cut && r.moves === 'none', `it runs off the screen, covers most of it or moves: ${JSON.stringify(r)}`)
+    is(await p.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1), 'the page scrolls sideways')
+    await answer(p, 'A little'); await p.waitForTimeout(250); const few = await reach(p); is(few.from > 0.45 && few.shapes > 2, `“A little” does not leave a few in the corner: ${JSON.stringify(few)}`)
   })
   run('/festive, when they are already up', '2026-12-23', PAGE, { auto: true }, async (p, is, open, context) => {
     await goesUp(p); const field = await box(p); await type(field, '/festive')
@@ -100,7 +164,7 @@ export async function checkHolidays(browser, site, axeUrl) {
     await p.locator('.display-settings-trigger').click(); is(/Next: (Sukkot, September 26|Juneteenth, June 19|Labor Day, September 7)\./.test(await p.locator('.display-panel').innerText()), 'Display settings does not say which is next')
   })
   for (const [name, options] of [['saves data', { saveData: true }], ['asks for more contrast', { contrast: 'more' }]]) run(`Christmas, for a reader whose browser ${name}`, '2026-12-25', PAGE, { auto: true, ...options }, async (p, is) => {
-    is(await staysDown(p) && !await drawings(p), 'they go up'); await p.locator('.display-settings-trigger').click(); await setting(p).getByRole('button', { name: 'On' }).click(); is(await goesUp(p), 'they cannot be turned on')
+    is(await staysDown(p) && !await drawings(p), 'they go up'); await p.locator('.display-settings-trigger').click(); await setting(p).getByRole('button', { name: 'Full' }).click(); is(await goesUp(p), 'they cannot be turned on')
   })
   run('Christmas by itself, under reduced motion, on a phone', '2026-12-25', '/', { auto: true, reducedMotion: 'reduce', viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true }, async (p, is) => {
     is(await goesUp(p) && await longest(p) === 0, 'something moves, or nothing goes up'); is(await p.evaluate(() => document.documentElement.scrollWidth) <= p.viewportSize().width, 'the page scrolls sideways')
@@ -254,8 +318,8 @@ export async function checkHolidays(browser, site, axeUrl) {
     await type(await box(p), '/festive'); is(await goesUp(p) && await longest(p) === 0, 'something moves, or nothing goes up')
   })
   // The iPhone app's web view: Apple's rules bar hidden features.
-  run('inside the iPhone app', '2026-12-23', PAGE, { auto: true, userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_6 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148', viewport: { width: 390, height: 844 } }, async (p, is, open) => {
-    is(await staysDown(p), 'decorations go up by themselves')
+  run('inside the iPhone app', '2026-12-23', PAGE, { auto: true, ask: true, userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_6 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148', viewport: { width: 390, height: 844 } }, async (p, is, open) => {
+    is(await staysDown(p) && await silent(p), 'decorations go up by themselves, or it asks about them')
     const field = await box(p); await field.fill('/festive'); await p.waitForTimeout(150)
     await field.press('Enter'); await p.waitForURL(/\/search\//).catch(() => is(false, 'the command is not treated as an ordinary search'))
     is(await p.locator('.fest-garland').count() === 0, 'decorations go up')

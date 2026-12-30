@@ -313,10 +313,16 @@ these rules:
   Jewish holiday from sundown to sundown, and the season's greetings on the days between
   them in December. A holiday of one day comes before one that lasts a week, and two alike
   take turns, so none is always second.
-- What goes up by itself is only that string. No note opens, nothing on the page moves to
-  make room, and the drawings are fetched once the page is idle. Display settings and the
-  icon in the footer turn it off, and it stays off. It starts off for a reader who saves
-  data or asks for more contrast, and is never in the iPhone app's web view.
+- What goes up by itself is only that string. Nothing on the page moves to make room, and
+  the drawings are fetched once the page is idle. Display settings and the icon in the
+  footer turn it off, and it stays off. It starts off for a reader who saves data or asks
+  for more contrast, and is never in the iPhone app's web view.
+- A reader says how much of it they want. The first time they see a holiday's string, a
+  small card in the corner asks (`components/AskEffects.tsx`): Full, A little or Off, the
+  same words as in Display settings. "A little" is a few shapes in the corner, or only the
+  candles, and nothing moves. The answer goes for the weather drawing too. The card asks
+  once on a device, comes after the string has gone up, blocks nothing, takes no focus and
+  never closes by itself. Closing it changes nothing. No other card may open unasked.
 - The commands stay a surprise, and no page mentions them. `/festive` also decorates the
   search box, and opens a note that says what it is, when it falls and how to take it down.
 - Decorations never cover words, never take a click, and clear away while the masthead
@@ -362,6 +368,8 @@ National Weather Service's latest report, with a line under it that leads to `/w
   own, only a small mark for a warning. When the warnings can't be asked for it doesn't
   mention them.
 - It is flat, in the topic's own tokens, so it follows dark mode and Riverhead's colors.
+- "A little" in Display settings, or in the question above, keeps the drawing and stops it
+  moving. "Off" hides it and the line.
 - It and the line are off for readers who save data or ask for more contrast, and never in
   the iPhone app's web view.
 

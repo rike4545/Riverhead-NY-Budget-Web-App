@@ -62,7 +62,7 @@ export default function KnowYourRightsPage() {
       <section style={{ ...card, marginBottom: 18 }}>
         <h2 style={{ marginTop: 0, marginBottom: 4, color: 'var(--rbl-title)', fontSize: 24 }}>What New York changed in 2026</h2>
         <p style={{ color: 'var(--rbl-text-strong)', fontSize: 15, lineHeight: 1.6, marginTop: 0 }}>
-          Signed <strong>{stateLaw.signed}</strong> as part of the <strong>{stateLaw.vehicle}</strong>. These are
+          Signed <strong>{stateLaw.signed}</strong>, as part of the <strong>{stateLaw.vehicle}</strong>. These are
           state protections, so they cover Riverhead: unlike the New York City local laws that most know-your-rights
           material describes.
         </p>

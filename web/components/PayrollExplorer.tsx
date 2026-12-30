@@ -286,7 +286,7 @@ export default function PayrollExplorer({ link }: { link?: PayrollLink }) {
         {summary?.avgTenureYears != null && <Stat label="Average Tenure" value={`${summary.avgTenureYears} yrs`} />}
         {summary?.turnover && (
           <Stat
-            label={`Turnover vs ${year !== 'all' ? year - 1 : ''}`}
+            label={`Turnover vs. ${year !== 'all' ? year - 1 : ''}`}
             value={summary.turnover.ratePct != null ? `${summary.turnover.ratePct}%` : '—'}
             sub={`${summary.turnover.separations} left · ${summary.turnover.newHires} hired`}
             amber

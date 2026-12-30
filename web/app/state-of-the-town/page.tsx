@@ -1,9 +1,10 @@
 import PageShell from '../../components/PageShell'
 import PlainCallout from '../../components/PlainCallout'
 import {
-  addressCount, addressFormat, addressLaw, addressesAsOf, kindLabel, longDate, supervisors, termNote, yearMarks, yearsWithout,
+  addressCount, addressFormat, addressLaw, addressesAsOf, ceremonies, ceremonyBills, heldCeremonies, kindLabel, longDate, supervisors, termNote, yearMarks, yearsWithout,
   type AddressEvent,
 } from '../../lib/supervisor-addresses'
+import { figures, usd } from '../../lib/supplement'
 
 const base = process.env.NEXT_PUBLIC_BASE_PATH || ''
 const card = { background: 'var(--rbl-surface)', border: '1px solid var(--rbl-border-subtle)', borderRadius: 16, padding: 20, marginBottom: 16 } as const
@@ -15,7 +16,7 @@ const muted = { color: 'var(--rbl-text-muted)', fontSize: 14 } as const
 
 export const metadata = {
   title: 'State of the Town and inaugural addresses: what Riverhead’s Supervisors said',
-  description: 'Why a Supervisor’s State of the Town and inaugural addresses matter, what the law does and does not require, and what each Riverhead Supervisor since 2010 did, with every source labelled.',
+  description: 'Why a Supervisor’s State of the Town and inaugural addresses matter, what the law does and does not require, what each Riverhead Supervisor since 2010 did, and what the Town’s records show the swearing-in ceremonies cost, with every source labelled.',
 }
 
 const marks = yearMarks()
@@ -23,6 +24,8 @@ const firstYear = marks[0].year
 const lastYear = marks[marks.length - 1].year
 const asOfLong = longDate(addressesAsOf)
 const pastWithAddress = supervisors.slice(0, -1).filter((s) => s.addresses.length > 0).length
+const overtime = figures([ceremonies.overtime.account])
+const numberWord = (n: number) => ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine'][n] ?? String(n)
 
 function Sources({ e }: { e: AddressEvent }) {
   return (
@@ -85,6 +88,66 @@ function Timeline() {
         <span><span style={{ display: 'inline-block', width: 14, height: 14, borderRadius: '50%', border: '3px solid var(--rbl-link)', boxSizing: 'border-box', verticalAlign: '-2px' }} /> Sworn in (where this site found coverage)</span>
       </div>
     </div>
+  )
+}
+
+/** Each swearing-in ceremony since 2018, and the Town bill for it that this site found, if any. */
+function Ceremonies() {
+  const bill = ceremonyBills[0]
+  const cell = { padding: '8px 10px 8px 0', verticalAlign: 'top', lineHeight: 1.45 } as const
+  return (
+    <section id="ceremonies" aria-labelledby="ceremonies-heading" style={card}>
+      <h2 id="ceremonies-heading" style={h2}>What the swearing-in ceremonies cost</h2>
+      <p style={prose}>
+        State law asks a Supervisor to take an oath of office and file it with the town clerk “{ceremonies.oath.quote}”
+        (<a href={ceremonies.oath.url} style={link}>{ceremonies.oath.cite}</a>). It doesn’t ask for a ceremony. This site looked for a Town
+        bill for each of the last {numberWord(heldCeremonies.length)} ceremonies and found {numberWord(ceremonyBills.length)}:{' '}
+        <strong data-dollars={bill.date.slice(0, 4)}>{usd(bill.bill!.amount)}</strong> to film the ceremony of {longDate(bill.date)}.
+      </p>
+      <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 15 }}>
+        <caption style={{ textAlign: 'left', ...muted, paddingBottom: 6 }}>Swearing-in ceremonies since 2018, and the Town bills found as of {longDate(ceremonies.searchedOn)}.</caption>
+        <thead><tr style={{ borderBottom: '1px solid var(--rbl-border)' }}>
+          {['When and who', 'Where', 'Town bill found'].map((h) => (
+            <th key={h} scope="col" style={{ ...cell, textAlign: 'left', fontSize: 13, color: 'var(--rbl-text-muted)', fontWeight: 600 }}>{h}</th>
+          ))}
+        </tr></thead>
+        <tbody>
+          {ceremonies.rows.map((c) => (
+            <tr key={c.date} style={{ borderBottom: '1px solid var(--rbl-border-subtle)' }}>
+              <th scope="row" style={{ ...cell, textAlign: 'left', fontWeight: 600, width: '34%' }}>
+                {longDate(c.date)}
+                <span style={{ display: 'block', fontWeight: 400, color: 'var(--rbl-text-body)' }}>{c.supervisor}, {c.term}</span>
+              </th>
+              <td style={cell}><a href={c.source.url} style={link}>{c.where}</a></td>
+              <td style={{ ...cell, paddingRight: 0, width: '27%' }}>
+                {c.bill ? (
+                  <span data-dollars={c.date.slice(0, 4)}>
+                    {usd(c.bill.amount)} {c.bill.for}: {c.bill.hours} hours at {usd(c.bill.rate)} (<a href={c.bill.url} style={link}>Resolution {c.bill.resolution}</a>)
+                  </span>
+                ) : c.date > ceremonies.searchedOn ? 'Not yet known' : 'None found'}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p style={{ ...muted, margin: '8px 0 0' }}>Each place links to its source: RiverheadLOCAL’s report of the ceremony or, for 2027, the Town’s notice.</p>
+      <h3 style={{ ...h3, marginTop: 18 }}>None found doesn’t mean none spent</h3>
+      <ul style={{ ...prose, paddingLeft: 18 }}>
+        <li><strong>Staff time isn’t listed by event.</strong> The Town reports overtime by the year. Buildings and Grounds, which looks after
+          Town property, spent {ceremonies.overtime.years.map((y, i) => (
+            <span key={y}>{i > 0 && ' and '}<span data-dollars={y}>{usd(overtime.actual(y) ?? 0)}</span> in {y}</span>
+          ))} on overtime for all of its work.</li>
+        <li><strong>Small bills aren’t named.</strong> The Board approves most bills in one resolution that gives a total for each fund, not
+          each invoice. <a href={ceremonies.billsPaid.url} style={link}>{ceremonies.billsPaid.cite}</a> is an example.</li>
+        <li><strong>A search can miss things.</strong> This one covered the title of every resolution since 2017, and the Board’s agenda
+          packets and minutes for the months around each ceremony. Software read the scanned pages, and it can misread a word.</li>
+      </ul>
+      <p style={{ ...prose, margin: 0 }}>
+        The overtime slips and invoices for January 1, 2024, and January 1, 2026, would settle it. Any resident can{' '}
+        <a href={`${base}/records/`} style={link}>ask the Town for them</a>. The Town says the 2027 date saves on overtime;{' '}
+        <a href={`${base}/supervisor-promises/#swearing-in`} style={link}>this site checked that claim</a>.
+      </p>
+    </section>
   )
 }
 
@@ -164,6 +227,8 @@ export default function StateOfTheTownPage() {
           </table>
         </div>
       </section>
+
+      <Ceremonies />
 
       <h2 style={{ ...h2, margin: '24px 0 12px' }}>What each Supervisor did</h2>
       {[...supervisors].reverse().map((s) => (

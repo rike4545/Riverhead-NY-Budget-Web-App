@@ -6,6 +6,7 @@ import {
   type Absence, type NotCounted,
 } from '../../lib/board-attendance'
 import { EVEN_YEAR, TERM_SOURCES, count, inOffice, longDate } from '../../lib/office-terms'
+import { ended } from '../../lib/ended'
 
 // How often each Town Board member missed meetings and votes, by term and by
 // year since 2015, and what an absence changes. The figures come from
@@ -22,7 +23,8 @@ const quote = { color: 'var(--rbl-text-muted)', fontSize: 14, lineHeight: 1.5, m
 const num = (n: number) => n.toLocaleString('en-US')
 const pct = (part: number, whole: number) => (whole ? `${((part / whole) * 100).toFixed(1)}%` : '0%')
 const plural = (n: number, one: string, many = `${one}s`) => `${num(n)} ${n === 1 ? one : many}`
-const list = (items: string[]) => new Intl.ListFormat('en', { style: 'long', type: 'conjunction' }).format(items)
+// Two dates take a comma between them, since each has one of its own.
+const list = (items: string[]) => items.length === 2 && items[0].includes(',') ? items.join(', and ') : new Intl.ListFormat('en', { style: 'long', type: 'conjunction' }).format(items)
 
 /** The site's own page for a meeting it holds, or the Town's minutes for an older one. */
 const meetingLink = (m: { date: string; file?: number }, number?: string) =>
@@ -146,7 +148,7 @@ export default function BoardAttendancePage() {
             <p style={{ ...prose, fontSize: 15.5 }}>
               The Supervisor chairs the meetings, and has been away from {num(d.supervisorAbsent.length)} of the {num(d.meetings)} counted since 2015. The
               Board&apos;s rules say that {RULE_QUOTES.presiding.replace('in his/her absence', 'in the Supervisor’s absence')} (Rule V).{' '}
-              On {longDate('2026-12-15')} the minutes say the meeting &ldquo;was called to order by Deputy Supervisor Higgins&rdquo;; the Board
+              On {longDate('2026-12-15')}, the minutes say the meeting &ldquo;was called to order by Deputy Supervisor Higgins&rdquo;; the Board
               acknowledged that appointment on {longDate(DEPUTY_2026.date)} (Resolution {DEPUTY_2026.resolution}).
             </p>
             <p style={quote}>Rule V, in the <a href={SOURCES.rules2025.url} style={link}>rules adopted March 4, 2025</a>.</p>
@@ -186,8 +188,8 @@ export default function BoardAttendancePage() {
           <li>
             <strong>Which meetings.</strong> The Town&apos;s portal lists {num(d.meetings + notCounted.length)} Town Board meetings from January 2015
             to {longDate(d.to)}, and {num(d.meetings)} are counted. {count(because('no minutes').length).replace(/^./, (c) => c.toUpperCase())} have no minutes
-            posted: {list(because('no minutes'))}. For {list(because('agenda only'))} the file posted as minutes is the agenda. The minutes
-            of {list(because('attendance not recorded'))} don&apos;t say who attended.
+            posted: {list(because('no minutes'))}. For {list(because('agenda only'))}, the file posted as minutes is the agenda. The minutes
+            don&apos;t say who attended on {list(because('attendance not recorded'))}.
           </li>
           <li>
             <strong>Who attended.</strong> Until August 2018 the minutes are transcripts that open with a list of who was present, so a member
@@ -277,7 +279,7 @@ function AbsenceRow({ a }: { a: Absence }) {
   const said = MINUTES_SAY[a.date]
   return (
     <li data-absence={a.date}>
-      <a href={meetingLink(a)} style={link}>{longDate(a.date)}</a>
+      <a href={meetingLink(a)} style={link}>{longDate(a.date)}</a>{' '}
       <span className="rbl-att-kind">{a.type === 'Special Meeting' ? 'special meeting' : 'regular meeting'}{a.votes !== null && `, ${plural(a.votes, 'vote')}`}</span>
       {a.missedAll.length > 0 && <p>{list(a.missedAll.map(nameOf))} away</p>}
       {a.missedSome.map((s) => (
@@ -286,7 +288,7 @@ function AbsenceRow({ a }: { a: Absence }) {
           {s.numbers && <>: {s.numbers.map((n, i) => <span key={n}>{i ? ', ' : ''}<a href={meetingLink(a, n)} style={link}>{n}</a></span>)}</>}
         </p>
       ))}
-      {said && <p style={quote}>The minutes, {said.note}: &ldquo;{said.quote}&rdquo;</p>}
+      {said && <p style={quote}>The minutes, {said.note}: &ldquo;{ended(said.quote)}&rdquo;</p>}
     </li>
   )
 }

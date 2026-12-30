@@ -77,6 +77,15 @@ copy.
   the top of a page and moved on every page, and the owner asked for one that isn't
   too distracting.)
 
+## Writing
+
+- Before opening a pull request, read the finished copy for missing punctuation, as
+  a reader sees it. `cd web && npm run verify:punctuation` finds the common kinds;
+  read the changed pages for the rest, and search both apps for the same sentences.
+  (2026-12-30: the owner asked for a check. It found about 100 dates with no comma
+  after the year, sentences run together on two pages, and quotations and list
+  entries with no period.)
+
 ## Merging
 
 - When the owner says "merge", carry each pull request through to merged in the

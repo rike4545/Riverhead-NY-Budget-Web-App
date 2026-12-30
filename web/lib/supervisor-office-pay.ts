@@ -20,7 +20,7 @@ export const ROLES: { key: RoleKey; label: string; riverheadTitle: string; what:
   { key: 'supervisor', label: 'Supervisor', riverheadTitle: 'Town Supervisor', what: 'The elected head of town government, its chief fiscal officer, and a voting member of the Town Board.' },
   { key: 'deputy', label: 'Deputy Supervisor', riverheadTitle: 'Deputy Town Supervisor', what: 'Acts for the Supervisor when the Supervisor is absent. Some towns make it a full-time job; others give a stipend to a part-time appointee or a Board member.' },
   { key: 'chief', label: 'Chief of Staff', riverheadTitle: 'Chief of Staff (Resolution 2026-59)', what: 'Runs the Supervisor’s office day to day. In Riverhead’s 2026 schedule the same person was the Town Budget Officer, paid one salary.' },
-  { key: 'budget', label: 'Budget Officer', riverheadTitle: 'Town Budget Officer', what: 'Helps prepare the tentative budget. Under the State’s Town Law the Supervisor is the budget officer unless the Board appoints someone else, so towns differ in who does this work.' },
+  { key: 'budget', label: 'Budget Officer', riverheadTitle: 'Town Budget Officer', what: 'Helps prepare the tentative budget. Under the State’s Town Law the Supervisor is the budget officer unless the Supervisor appoints someone else, so towns differ in who does this work.' },
   { key: 'aide', label: 'Legislative Aide or Secretary', riverheadTitle: 'Secretary (Legislative Aide, Resolution 2026-58)', what: 'Supports the Supervisor with correspondence, scheduling and Board business.' },
 ]
 

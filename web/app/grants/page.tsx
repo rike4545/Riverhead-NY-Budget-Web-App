@@ -5,6 +5,7 @@ import ColumnChart from '../../components/charts/ColumnChart'
 import {
   awardedTotal, awards, awardsSince, firstYear, grantSources, grantYears, kindLabel, lastYear, matchSummary, purposeTotals, singleAudits, totalReceived,
 } from '../../lib/grants'
+import { ended } from '../../lib/ended'
 
 const base = process.env.NEXT_PUBLIC_BASE_PATH || ''
 const card = { background: 'var(--rbl-surface)', border: '1px solid var(--rbl-border-subtle)', borderRadius: 16, padding: 20, marginBottom: 16 } as const
@@ -163,7 +164,7 @@ export default function GrantsPage() {
           <ul style={{ ...prose, fontSize: 15, marginTop: 8 }}>
             {awards.map((a) => (
               <li key={a.resolution} style={{ marginBottom: 6 }}>
-                <strong>{a.resolution}</strong>: &ldquo;{a.quote}&rdquo;{a.matchQuote ? <> On the match: &ldquo;{a.matchQuote}&rdquo;</> : null}
+                <strong>{a.resolution}</strong>: &ldquo;{ended(a.quote)}&rdquo;{a.matchQuote ? <> On the match: &ldquo;{ended(a.matchQuote)}&rdquo;</> : null}
               </li>
             ))}
           </ul>

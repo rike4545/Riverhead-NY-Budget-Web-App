@@ -1,12 +1,13 @@
 'use client'
 
 import { lazy, Suspense, useEffect, useRef, useState } from 'react'
-import { decorations, inAppleApp, onDisplayChange, onTurn } from '../lib/display'
+import { decorations, inAppleApp, onDisplayChange, onTurn, question } from '../lib/display'
 import { commandOf, holiday, inSeason, onItsOwn, onNow, today, type HolidayKey } from '../lib/holidays'
 
 // Holiday decorations. On a holiday's own days a string of shapes goes up along the masthead by itself (onItsOwn in
-// lib/holidays.ts), with no note, unless a reader has turned that off in Display settings. While a holiday is on, an icon
-// beside the footer's leaf takes them down or puts them up.
+// lib/holidays.ts), with no note, unless a reader has turned that off in Display settings. "A little" there hangs only a
+// few, in the corner, and nothing moves. While a holiday is on, an icon beside the footer's leaf takes them down or puts
+// them up. The first time a reader sees any, a card asks how much they want (AskEffects.tsx). It asks once.
 //
 // The rest is a small surprise, left out of the site's help on purpose. Type /festive in the search and press Return: the
 // command disappears, the decorations go around the search box too, and a note says what they are. Those stay up from page
@@ -17,7 +18,9 @@ import { commandOf, holiday, inSeason, onItsOwn, onNow, today, type HolidayKey }
 // once the page is idle on a holiday, when a reader types a command, or when they reach the footer in a holiday's season.
 //
 // None of it happens in the iPhone app, which shows these pages in its own web view: Apple's rules bar hidden features.
-const Decorations = lazy(() => import('./FestiveDecorations'))
+const Decorations = lazy(() => import('./FestiveDecorations')), AskEffects = lazy(() => import('./AskEffects'))
+/** How long the decorations have been up before the question comes: most have settled. */
+const PAUSE = 1500
 const SHOWS = { tomcat: lazy(() => import('./Flyby')), snow: lazy(() => import('./Snowfall')) }
 
 // What lasts until the tab closes: the holiday a reader put up, or "none" once they have taken one down, and the last one
@@ -33,20 +36,23 @@ function empty(field: Field) {
   field.dispatchEvent(new Event('input', { bubbles: true }))
 }
 
-/** `asked` is true when a reader put them up, and false when the calendar did. `fresh` is true when they are new, and false when they are still up from the page before. */
-type Up = { key: HolidayKey; asked: boolean; fresh: boolean } | null
+/** `asked` is true when a reader put them up, and false when the calendar did. `fresh` is true when they are new, and false when they are still up from the page before. `little` hangs only a few. */
+type Up = { key: HolidayKey; asked: boolean; fresh: boolean; little?: boolean } | null
 
 export default function Festive() {
   const [up, setUp] = useState<Up>(null)
   const [season, setSeason] = useState<HolidayKey | null>(null)
+  /** Whether the card is asking how much a reader wants. */
+  const [asking, setAsking] = useState(false)
   /** The show that is on, if one is, and how many there have been. */
   const [stage, setStage] = useState<{ on: keyof typeof SHOWS | null; count: number }>({ on: null, count: 0 })
   const now = useRef<Up>(null)
   /** Whether a reader has taken some down in this tab, so the calendar leaves it alone. */
   const down = useRef(false)
   const field = useRef<Field | null>(null)
+  const soon = useRef(0)
 
-  const show = (next: Up) => { now.current = next; setUp(next) }
+  const show = (next: Up) => { now.current = next; setUp(next); if (!next || next.asked) { clearTimeout(soon.current); setAsking(false) } }
   /** Ends the show, if one is on. */
   const curtain = () => setStage((s) => ({ ...s, on: null }))
   /** What a reader puts up, or takes down. */
@@ -59,10 +65,13 @@ export default function Festive() {
   /** What the calendar puts up, or takes down when its day is over. It leaves alone what a reader has chosen. */
   const look = () => {
     if (now.current?.asked || down.current) return
-    const key = (decorations.on() && onItsOwn(Date.now())?.key) || null
-    if (key === (now.current?.key ?? null)) return
-    show(key && { key, asked: false, fresh: recall(SEEN) !== key })
-    if (key) remember(SEEN, key)
+    const key = (decorations.on() && onItsOwn(Date.now())?.key) || null, little = decorations.level() === 'little'
+    if (key === (now.current?.key ?? null) && (!key || little === now.current?.little)) return
+    show(key && { key, asked: false, fresh: !little && recall(SEEN) !== key, little })
+    if (!key) return
+    remember(SEEN, key)
+    clearTimeout(soon.current)
+    soon.current = window.setTimeout(() => { if (now.current && !now.current.asked && question.due()) setAsking(true) }, PAUSE)
   }
   /** What /festive does next: puts up what is in season, then the next one if holidays overlap, then takes them down. */
   const next = (from: HolidayKey | null): HolidayKey | null => {
@@ -73,8 +82,8 @@ export default function Festive() {
   /** The footer's icon. Taking down what the calendar put up turns that off for good, or they would be back on the next page. */
   const toggle = () => {
     if (now.current?.asked) put(null)
-    else if (now.current) decorations.allow(false)
-    else { if (!decorations.on()) decorations.allow(true); festive() }
+    else if (now.current) decorations.set('off')
+    else { if (!decorations.on()) decorations.set('on'); festive() }
   }
   /** Decorations that are up stay up, but their note makes way for the show's. */
   const start = (on: keyof typeof SHOWS) => { show(now.current && { ...now.current, fresh: false }); setStage((s) => ({ on, count: s.count + 1 })) }
@@ -97,6 +106,7 @@ export default function Festive() {
     const stopTurn = onTurn(look)
     const stopChange = onDisplayChange((what) => {
       if (what !== 'decorations') return
+      setAsking(false) // they have said, here or in Display settings
       if (!decorations.on()) show(null) // turned off, everything comes down
       if (!now.current) remember(ASKED, null)
       down.current = false // and turned on, the calendar starts again
@@ -123,7 +133,7 @@ export default function Festive() {
     const on = onNow(today()).find((h) => !h.solemn), footer = document.querySelector('.rbl-foot')
     const reached = new IntersectionObserver((seen) => { if (seen.some((s) => s.isIntersecting)) { reached.disconnect(); setSeason(on!.key) } }, { rootMargin: '300px' })
     if (on && footer) reached.observe(footer)
-    return () => { gone = true; stopTurn(); stopChange(); window.removeEventListener('keydown', onKey, true); window.removeEventListener('submit', onSubmit, true); reached.disconnect() }
+    return () => { gone = true; clearTimeout(soon.current); stopTurn(); stopChange(); window.removeEventListener('keydown', onKey, true); window.removeEventListener('submit', onSubmit, true); reached.disconnect() }
   }, [])
 
   const Show = stage.on && SHOWS[stage.on]
@@ -136,6 +146,7 @@ export default function Festive() {
             up={up?.key ?? null}
             asked={up?.asked ?? false}
             fresh={up?.fresh ?? false}
+            little={up?.little ?? false}
             season={season}
             next={up && next(up.key)}
             onPick={put}
@@ -145,6 +156,7 @@ export default function Festive() {
           />
         )}
       </Suspense>
+      <Suspense fallback={null}>{asking && up && <AskEffects holiday={up.key} onClose={() => setAsking(false)} />}</Suspense>
       {/* Its own boundary, so decorations that are up don't blink out while the show is fetched. */}
       <Suspense fallback={null}>{Show && <Show key={stage.count} onClose={() => { curtain(); back() }} />}</Suspense>
     </>

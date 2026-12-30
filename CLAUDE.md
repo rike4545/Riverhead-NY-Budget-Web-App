@@ -132,6 +132,10 @@ python3 etl/build_search_index.py && python3 etl/write_meta.py
   `cd web && npm run copy-lint` and fix what it finds where the sentence is
   better for it. Its word budgets suit short marketing pages, so treat it as
   advice.
+- `npm run verify:punctuation` (part of `npm run verify`) reads the built pages for
+  missing punctuation. A full date takes a comma after its year in the middle of a
+  sentence, and a quotation shown on its own goes through `ended()`
+  (`web/lib/ended.ts`), which leaves the record's own words as they are.
 - Commit messages and pull requests say what changed and why, in prose.
 
 ### Design

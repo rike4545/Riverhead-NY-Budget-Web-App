@@ -250,7 +250,7 @@ export default function BudgetAmendmentsPage() {
                   />
                   <P>
                     {levyEffect(a)} {amendmentNote(a.n)}
-                    {vote && <> {vote.result} on {PACKET.meeting.date} as Resolution {vote.number}: moved by {vote.mover}, seconded by {vote.seconder}; ayes,{' '}
+                    {vote && <> {vote.result} on {PACKET.meeting.date}, as Resolution {vote.number}: moved by {vote.mover}, seconded by {vote.seconder}; ayes,{' '}
                       {words(vote.ayes)}; nays, {vote.nays.length ? words(vote.nays) : 'none'} (packet with results, p. {vote.votePage}).</>}
                   </P>
                 </div>

@@ -17,6 +17,7 @@ import {
   caveats,
 } from '../../lib/credit-rating'
 import retireeHealthComparison from '../../public/data/retiree-health-comparison.json'
+import { ended } from '../../lib/ended'
 
 const card = { background: 'var(--rbl-surface)', border: '1px solid var(--rbl-border-subtle)', borderRadius: 16, padding: 20 } as const
 const usd = (n: number) => new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(n)
@@ -102,7 +103,7 @@ export default function CreditRatingPage() {
               </div>
               {e.quote && (
                 <p style={{ color: 'var(--rbl-text-body)', fontSize: 14, lineHeight: 1.6, margin: '6px 0 0', fontStyle: 'italic' }}>
-                  &ldquo;{e.quote}&rdquo;
+                  &ldquo;{ended(e.quote)}&rdquo;
                   <span style={{ display: 'block', color: 'var(--rbl-text-faint)', fontSize: 12.5, fontStyle: 'normal', marginTop: 3 }}>— {e.quoteAttribution}</span>
                 </p>
               )}
@@ -149,7 +150,7 @@ export default function CreditRatingPage() {
           {confidenceBadge(brookhaven.confidence)}
         </div>
         <p style={{ color: 'var(--rbl-text-body)', fontSize: 14, lineHeight: 1.6, margin: '0 0 10px', fontStyle: 'italic' }}>
-          &ldquo;{brookhaven.spRationale}&rdquo;
+          &ldquo;{ended(brookhaven.spRationale)}&rdquo;
           <span style={{ display: 'block', color: 'var(--rbl-text-faint)', fontSize: 12.5, fontStyle: 'normal', marginTop: 3 }}>
             S&amp;P rating rationale, as reported {confidenceBadge(brookhaven.spRationaleConfidence)}
           </span>

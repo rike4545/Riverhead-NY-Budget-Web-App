@@ -100,7 +100,7 @@ const specs: FlagSpec[] = [
     title: 'Town Attorney: Outside Legal Services',
     accounts: ['A01-1-1420-433-000-00000'],
     plainEnglish: 'Fees for outside lawyers the Town Attorney’s office hires, separate from the office’s own staff.',
-    issue: (f) => `Budgeted at ${usd(b(f, ADOPTED_YEAR))} every year since ${unchangedSince(f)}, it cost ${usd(a(f, 2023))} in 2023, ${usd(a(f, 2024))} in 2024 and ${usd(a(f, 2025))} in 2025. By June 30, ${ADOPTED_YEAR} it had cost ${usd(f.ytd(ADOPTED_YEAR) ?? 0)}, ${(f.ytd(ADOPTED_YEAR) ?? 0) > b(f, ADOPTED_YEAR) ? 'more than the whole year’s budget' : 'most of the year’s budget'}. The ${budgetYear} ${proposalLabel} budgets ${usd(f.proposed ?? 0)} again.`,
+    issue: (f) => `Budgeted at ${usd(b(f, ADOPTED_YEAR))} every year since ${unchangedSince(f)}, it cost ${usd(a(f, 2023))} in 2023, ${usd(a(f, 2024))} in 2024 and ${usd(a(f, 2025))} in 2025. By June 30, ${ADOPTED_YEAR}, it had cost ${usd(f.ytd(ADOPTED_YEAR) ?? 0)}, ${(f.ytd(ADOPTED_YEAR) ?? 0) > b(f, ADOPTED_YEAR) ? 'more than the whole year’s budget' : 'most of the year’s budget'}. The ${budgetYear} ${proposalLabel} budgets ${usd(f.proposed ?? 0)} again.`,
     action: () => 'Budget outside counsel at what it has cost, or say which cases or contracts the Town expects to end.',
   },
   {

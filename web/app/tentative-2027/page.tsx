@@ -172,7 +172,7 @@ export default function Tentative2027Page() {
                 <th style={{ ...th, textAlign: 'right' }}>{PRIOR} adopted</th>
                 <th style={{ ...th, textAlign: 'right' }}>Projection</th>
                 <th style={{ ...th, textAlign: 'right' }}>Tentative</th>
-                <th style={{ ...th, textAlign: 'right' }}>vs projection</th>
+                <th style={{ ...th, textAlign: 'right' }}>vs. projection</th>
                 <th style={{ ...th, textAlign: 'right' }}>vs {PRIOR}</th>
               </tr></thead>
               <tbody>
@@ -293,7 +293,7 @@ export default function Tentative2027Page() {
         <h3 style={{ marginTop: 0, color: 'var(--rbl-title)' }}>The {YEAR} calendar</h3>
         <ul style={{ margin: 0, paddingLeft: 18, color: 'var(--rbl-text-body)', fontSize: 14, lineHeight: 1.7 }}>
           {CALENDAR.map(([d, what, law]) => (
-            <li key={d}><strong>{d}</strong>: {what}{law && <span style={{ color: 'var(--rbl-text-muted)' }}> ({law})</span>}</li>
+            <li key={d}><strong>{d}</strong>: {what}{law && <span style={{ color: 'var(--rbl-text-muted)' }}> ({law})</span>}.</li>
           ))}
         </ul>
         <p style={{ color: 'var(--rbl-text-muted)', fontSize: 13, marginBottom: 0 }}>
@@ -425,7 +425,7 @@ function LetterSection({ h }: { h: Headline }) {
 
   rows.push({
     says: L.staffing.quote,
-    shows: `${notInSummary} As the ${L.meetingReport.title.split(':')[0]} reported the meeting, 64 of the 76 merit raises are two extra steps on the salary schedule, on top of contractual raises, and the eight new positions are a maintenance mechanic, two buildings and grounds staff, an automotive equipment operator, a building inspector, a purchasing clerk, an office assistant and a fire marshal.`,
+    shows: `${notInSummary} The Riverhead News-Review reported on September 24, 2026, that 64 of the 76 merit raises are two extra steps on the salary schedule, on top of contractual raises, and the eight new positions are a maintenance mechanic, two buildings and grounds staff, an automotive equipment operator, a building inspector, a purchasing clerk, an office assistant and a fire marshal.`,
   })
 
   return (

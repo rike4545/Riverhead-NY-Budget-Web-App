@@ -101,7 +101,7 @@
    "term": "2018–2019",
    "inauguration": {
     "date": "2018-01-01",
-    "where": null,
+    "where": "Pulaski Street School",
     "summary": "Sworn in as the Town's 62nd Supervisor and its first woman in the office; called for unity, cooperation and perseverance in Town government.",
     "sources": [
      {
@@ -153,7 +153,7 @@
    "inauguration": {
     "date": "2020-01-01",
     "where": "Suffolk Theater",
-    "summary": "Sworn in as the 63rd Supervisor at the Suffolk Theater, the only official that day to give a speech, urging residents to work together rather than rely on government alone. At the next Board meeting she said \"We had over two, three hundred and fifty people at the theater.\" Sworn in for a second term on January 2, 2022 at a scaled-back ceremony at Town Hall, with a seven-minute prepared address.",
+    "summary": "Sworn in as the 63rd Supervisor at the Suffolk Theater, the only official that day to give a speech, urging residents to work together rather than rely on government alone. At the next Board meeting she said \"We had over two, three hundred and fifty people at the theater.\" Sworn in for a second term on January 2, 2022, at a scaled-back ceremony at Town Hall, with a seven-minute prepared address.",
     "sources": [
      {
       "kind": "town",
@@ -307,5 +307,105 @@
    "addressYears": []
   }
  ],
+ "ceremonies": {
+  "searchedOn": "2026-12-30",
+  "oath": {
+   "quote": "within thirty days after the commencement of the term of office",
+   "cite": "New York Town Law § 25",
+   "url": "https://legislation.nysenate.gov/pdf/laws/TWN25"
+  },
+  "billsPaid": {
+   "cite": "Resolution 2022-182, “Pays Bills” (packet pp. 165–168)",
+   "url": "https://riverheadny.portal.civicclerk.com/event/1600/files/agenda/3150"
+  },
+  "overtime": {
+   "account": "A01-1-1625-111-NON-00000",
+   "years": [
+    2024,
+    2025
+   ]
+  },
+  "rows": [
+   {
+    "date": "2018-01-01",
+    "supervisor": "Laura Jens-Smith",
+    "term": "first term",
+    "where": "Pulaski Street School",
+    "bill": null,
+    "source": {
+     "kind": "news",
+     "title": "RiverheadLOCAL, January 1, 2018",
+     "url": "https://riverheadlocal.com/2018/01/01/history-made-riverhead-jens-smith-sworn-first-woman-town-supervisor/"
+    }
+   },
+   {
+    "date": "2020-01-01",
+    "supervisor": "Yvette Aguiar",
+    "term": "first term",
+    "where": "Suffolk Theater",
+    "bill": null,
+    "source": {
+     "kind": "news",
+     "title": "RiverheadLOCAL, January 1, 2020",
+     "url": "https://riverheadlocal.com/2020/01/01/riverhead-officials-sworn-into-office-in-ceremonies-at-the-suffolk-theater/"
+    }
+   },
+   {
+    "date": "2022-01-02",
+    "supervisor": "Yvette Aguiar",
+    "term": "second term",
+    "where": "Town Hall, scaled back for COVID-19, with about 30 people",
+    "bill": {
+     "amount": 225,
+     "hours": 3.75,
+     "rate": 60,
+     "for": "to film it",
+     "resolution": "2022-169",
+     "url": "https://riverheadny.portal.civicclerk.com/event/1600/files/agenda/3150"
+    },
+    "source": {
+     "kind": "news",
+     "title": "RiverheadLOCAL, January 2, 2022",
+     "url": "https://riverheadlocal.com/2022/01/02/aguiar-sworn-in-for-second-term-as-supervisor-at-riverhead-town-hall/"
+    }
+   },
+   {
+    "date": "2024-01-01",
+    "supervisor": "Tim Hubbard",
+    "term": "first term",
+    "where": "Town Hall meeting room",
+    "bill": null,
+    "source": {
+     "kind": "news",
+     "title": "RiverheadLOCAL, January 2, 2024",
+     "url": "https://riverheadlocal.com/2024/01/02/a-new-day-in-riverhead-tim-hubbard-pledging-transparency-civility-and-action-is-sworn-in-as-the-county-seats-64th-town-supervisor/"
+    }
+   },
+   {
+    "date": "2026-01-01",
+    "supervisor": "Jerome (Jerry) Halpin",
+    "term": "first term",
+    "where": "Town Hall meeting room",
+    "bill": null,
+    "source": {
+     "kind": "news",
+     "title": "RiverheadLOCAL, January 2, 2026",
+     "url": "https://riverheadlocal.com/2026/01/02/swearing-in-ushers-in-new-riverhead-town-administration-on-new-years-day/"
+    }
+   },
+   {
+    "date": "2027-01-05",
+    "supervisor": "Jerome (Jerry) Halpin",
+    "term": "second term",
+    "where": "Town Board Room at Town Hall, at the start of the 2 p.m. Board meeting",
+    "bill": null,
+    "source": {
+     "kind": "town",
+     "title": "Town notice, December 28, 2026",
+     "url": "https://www.townofriverheadny.gov/DocumentCenter/View/4281/12-28-26---Supervisor-Halpin-2027-Inauguration"
+    }
+   }
+  ]
+ },
  "termNote": "Riverhead Supervisors serve two-year terms, so a Supervisor is sworn in again after each re-election."
 }

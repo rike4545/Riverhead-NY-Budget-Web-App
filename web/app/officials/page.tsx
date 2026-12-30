@@ -59,7 +59,7 @@ export default function OfficialsPage() {
             <section key={o.name} style={{ ...card, borderColor: s.border }}>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, alignItems: 'baseline', justifyContent: 'space-between' }}>
                 <div>
-                  <span style={{ fontSize: 18, fontWeight: 900, color: 'var(--rbl-title)' }}>{o.name}</span>
+                  <span style={{ fontSize: 18, fontWeight: 900, color: 'var(--rbl-title)' }}>{o.name}</span>{' '}
                   <span style={{ color: 'var(--rbl-text-muted)', fontWeight: 700, marginLeft: 8 }}>{o.office}{o.party && o.party !== '—' ? ` · ${o.party}` : ''}</span>
                 </div>
                 <span style={{ background: s.bg, color: s.fg, border: `1px solid ${s.border}`, fontWeight: 800, fontSize: 12, padding: '3px 11px', borderRadius: 999 }}>
