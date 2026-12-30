@@ -268,7 +268,7 @@ export const deploymentOptions: DeploymentOption[] = [
     title: 'CPF debt paydown: already done, and mostly not from this money',
     amount: 92000,
     detail:
-      "This one is history rather than a proposal. On July 7, 2026 the Board adopted Resolution 2026-642 unanimously, retiring the remaining Community Preservation Fund land-preservation debt five years ahead of its 2030 maturity and saving about $660,000 in future interest. The money came almost entirely from the CPF’s own fund balance, about $7.2M on top of the $2.75M already budgeted for the year’s debt service, which is a separate fund and never part of the General Fund surplus shown above. Only about $92,000 of General Fund balance was needed, because a small slice of the same 2018 bond series is tied to the General Fund. The CPF was left holding roughly $20.1M.,",
+      "This one is history rather than a proposal. On July 7, 2026, the Board adopted Resolution 2026-642 unanimously, retiring the remaining Community Preservation Fund land-preservation debt five years ahead of its 2030 maturity and saving about $660,000 in future interest. The money came almost entirely from the CPF’s own fund balance, about $7.2M on top of the $2.75M already budgeted for the year’s debt service, which is a separate fund and never part of the General Fund surplus shown above. Only about $92,000 of General Fund balance was needed, because a small slice of the same 2018 bond series is tied to the General Fund. The CPF was left holding roughly $20.1M.",
   },
   {
     number: 6,

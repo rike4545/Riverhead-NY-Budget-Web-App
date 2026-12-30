@@ -41,7 +41,7 @@ export default function TaxpayerLevyCalculator({ funds }: { funds: LevyShare[] }
               inputMode="decimal"
               value={townTax}
               onChange={(e) => setTownTax(e.target.value)}
-              placeholder="e.g. 4,000"
+              placeholder="e.g., 4,000"
               aria-label="Annual Town property tax amount"
               style={{ width: '100%', boxSizing: 'border-box', padding: '11px 13px', border: '1px solid var(--rbl-border-strong)', borderRadius: 9, fontSize: 16, fontWeight: 700 }}
             />

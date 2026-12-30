@@ -121,7 +121,7 @@ export default function ManagementSalaryHistory() {
       <section style={{ ...card, marginBottom: 16, borderColor: 'var(--rbl-warn-border)' }}>
         <h3 style={{ marginTop: 0, color: 'var(--rbl-title)' }}>Why the schedule is not the answer on its own</h3>
         <p style={{ color: 'var(--rbl-text-body)', fontSize: 14.5, lineHeight: 1.6, marginTop: 0 }}>
-          Every figure above is the schedule <em>as adopted in January</em>. On January 4, 2023 the Board adopted the
+          Every figure above is the schedule <em>as adopted in January</em>. On January 4, 2023, the Board adopted the
           schedule and then adopted {january2023.count} resolutions paying people above it, each one worded as an
           increase &ldquo;in addition to the salary set forth in resolution setting salaries for 2023.&rdquo; None of
           them appears in the 2023 column. They surface a year later, in the 2024 schedule, with nothing on that line

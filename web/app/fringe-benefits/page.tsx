@@ -7,6 +7,7 @@ import {
   allowanceTotal, allowanceTotalAllYears, amountFor, contract2009Carried, ruleRaise,
   townBoardPayrollLessBuyouts, townBoardWithoutAllowance,
 } from '../../lib/fringe-benefits'
+import { ended } from '../../lib/ended'
 
 const base = process.env.NEXT_PUBLIC_BASE_PATH || ''
 const link = { color: 'var(--rbl-link)' } as const
@@ -173,7 +174,7 @@ export default function FringeBenefitsPage() {
           {COUNCIL_SALARY_FLAT.from} and still {usd0(COUNCIL_SALARY_FLAT.salary)} in {COUNCIL_SALARY_FLAT.to}; the
           allowance on top rose from {usd(FIRST.elected)} to {usd(ALLOWANCE.find((y) => y.year === COUNCIL_SALARY_FLAT.to)!.elected)}{' '}
           over the same years. A resident made the point to the Board in 2012, and the Supervisor agreed (see
-          November 20, 2012 below).
+          November 20, 2012, below).
         </p>
         <p style={{ ...small, margin: '10px 0 0' }}>
           The managers&apos; amount is the contracts&apos; own. Two contracts adopted in January 2010 state &ldquo;The
@@ -199,7 +200,7 @@ export default function FringeBenefitsPage() {
         </p>
         <p style={{ ...small, margin: 0 }}>
           In 2010 a resident asked why the judges&apos; annuities appeared to be budgeted as &ldquo;sick pay buy
-          back&rdquo; (see November 3, 2010 below). In {LATEST.year} the Justice Court&apos;s sick-buyback line spent{' '}
+          back&rdquo; (see November 3, 2010, below). In {LATEST.year} the Justice Court&apos;s sick-buyback line spent{' '}
           {usd(JUSTICE_SICK_BUYBACK_2025)}, less than even one judge&apos;s allowance.
         </p>
       </section>
@@ -278,7 +279,7 @@ export default function FringeBenefitsPage() {
               <div style={{ color: 'var(--rbl-text-muted)', fontSize: 12.6, fontWeight: 800 }}>{t.date}</div>
               <strong style={{ color: 'var(--rbl-title)', fontSize: 15 }}>{t.heading}</strong>
               <p style={{ ...body, fontSize: 14, margin: '4px 0 0' }}>{t.body}</p>
-              {t.quotes.map((q) => <blockquote key={q} style={quoteStyle}>&ldquo;{q}&rdquo;</blockquote>)}
+              {t.quotes.map((q) => <blockquote key={q} style={quoteStyle}>&ldquo;{ended(q)}&rdquo;</blockquote>)}
               <div style={{ ...small, marginTop: 6 }}><a href={t.source.url} style={link}>{t.source.label}</a></div>
             </div>
           ))}

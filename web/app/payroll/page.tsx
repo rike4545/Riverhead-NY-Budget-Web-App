@@ -27,6 +27,7 @@ import { UNIFORM_OT, policeOvertimeBudget, type HistoryLine } from '../../lib/po
 import { overtimeByDepartment, isOvertime, type SupplementLine as OtLine } from '../../lib/overtime-by-department'
 import { changesByAccount, CHANGES_YEAR, CHANGES_THROUGH } from '../../lib/account-changes-data'
 import { BENEFIT_LOAD_BASIS, explainer as benefitExplainer, source as benefitSource } from '../../lib/benefit-load'
+import { ended } from '../../lib/ended'
 
 export const metadata = {
   title: 'Payroll Explorer: employee pay, overtime & salaries',
@@ -335,7 +336,7 @@ function UnionAgreements() {
                   <td className="rbl-stack-prose" data-label="What it does" style={cell}>
                     <span>
                       <strong>{a.title}</strong>
-                      {a.clauses.map((c) => <span key={c} style={{ display: 'block', marginTop: 4 }}>“{c}”</span>)}
+                      {a.clauses.map((c) => <span key={c} style={{ display: 'block', marginTop: 4 }}>“{ended(c)}”</span>)}
                       {a.attachment?.summary && (
                         <span style={{ display: 'block', marginTop: 4 }}>
                           The attached agreement, read by machine from a scan (packet {a.attachment.pages.length > 1 ? `pp. ${a.attachment.pages[0]}–${a.attachment.pages[a.attachment.pages.length - 1]}` : `p. ${a.attachment.pages[0]}`}):{' '}

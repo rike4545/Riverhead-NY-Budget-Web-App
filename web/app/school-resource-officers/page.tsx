@@ -6,6 +6,7 @@ import {
   fundingPaths, theBind, whatWouldSettleIt, sources, notLawYet, unenactedPaths, whoElseHasThisArgument,
   countyProgram, nobodyPublishesTheMoney,
 } from '../../lib/school-resource-officers'
+import { ended } from '../../lib/ended'
 
 const base = process.env.NEXT_PUBLIC_BASE_PATH || ''
 const usd = (n: number) => new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(n)
@@ -122,7 +123,7 @@ export default function SchoolResourceOfficersPage() {
             <div key={p.who} style={{ background: 'var(--rbl-surface-2)', border: '1px solid var(--rbl-border-subtle)', borderRadius: 10, padding: '11px 13px' }}>
               <div style={{ color: 'var(--rbl-title)', fontWeight: 800, fontSize: 13.5 }}>{p.who}</div>
               <blockquote style={{ margin: '5px 0', color: 'var(--rbl-text-strong)', fontSize: 14.5, lineHeight: 1.55, fontStyle: 'italic' }}>
-                “{p.quote}”
+                “{ended(p.quote)}”
               </blockquote>
               <div style={{ color: 'var(--rbl-text-muted)', fontSize: 12.6, lineHeight: 1.5 }}>on {p.on}</div>
             </div>

@@ -10,7 +10,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "etl"))
 from parse_fiscal_impact import budget_tables, table_sides  # noqa: E402
-from build_budget_ledger import effect, kind_of, zero_key  # noqa: E402
+from build_budget_ledger import clean_name, effect, kind_of, zero_key  # noqa: E402
 
 LEDGER = json.loads((ROOT / "web/public/data/budget-ledger-2026.json").read_text())
 BASELINE = {l["account"]: l for l in json.loads((ROOT / "web/public/data/budget-supplement/current-lines.json").read_text())["lines"]}
@@ -62,6 +62,11 @@ class SignsTest(unittest.TestCase):
         self.assertEqual(effect("to", "revenue"), ("revenue", -1))
         self.assertEqual(effect("to", "appropriation"), ("appropriation", 1))
         self.assertEqual(effect("from", "appropriation"), ("appropriation", -1))
+
+    def test_a_bracket_left_open_is_dropped(self):
+        self.assertEqual(clean_name("Contingencies ("), "Contingencies")
+        self.assertEqual(clean_name("Police - Supplies (Drone Maint.)"), "Police - Supplies (Drone Maint.)")
+        self.assertIsNone(clean_name(None))
 
     def test_code_shapes(self):
         self.assertEqual(kind_of("A01-1-1010-101-NON-00000"), "appropriation")

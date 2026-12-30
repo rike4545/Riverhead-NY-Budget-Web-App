@@ -51,7 +51,7 @@ export default function LegalCostsPage() {
       >
         The Town Attorney&apos;s line for outside lawyers was budgeted at {usd(outsideCurrent.budget)} for {currentYear} and has cost more
         than its budget in {overShare} since {firstBudgetYear}. In {last} it cost <strong>{usd(lastRow.actual)}</strong> against a{' '}
-        {usd(lastRow.budget)} budget. By June 30, {currentYear} it had already spent <strong>{usd(outsideCurrent.spentByJune30)}</strong>,
+        {usd(lastRow.budget)} budget. By June 30, {currentYear}, it had already spent <strong>{usd(outsideCurrent.spentByJune30)}</strong>,
         more than the whole year&apos;s budget, and the {budgetYear} {proposalLabel} budgets {usd(outsideCurrent.proposed)} again.
         The Board has since added {usd(outsideAdded.reduce((s, a) => s + a.amount, 0))} to the {currentYear} line.
       </PlainCallout>

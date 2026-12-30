@@ -463,7 +463,7 @@ export default function SupervisorPromisesPage() {
             does, spending {c.allFunds < 0 ? 'falls' : 'grows'} {Math.abs(c.allFunds).toFixed(2)}%. That is because the Debt Service,
             Workers’ Compensation and Risk Retention funds, which the other funds pay for, {c.transferFundedChange < 0 ? 'fall' : 'rise'} by{' '}
             {usd(Math.abs(c.transferFundedChange))}. Without them, spending {c.operating < 0 ? 'falls' : 'grows'} {Math.abs(c.operating).toFixed(2)}%.
-            We’ve left the mark as it was set on {RULE.fixed} rather than change it after seeing the result.
+            We’ve left the mark as it was set on {RULE.fixed}, rather than change it after seeing the result.
           </p>
         ))}
         <p style={{ color: 'var(--rbl-text-body)', fontSize: 13, lineHeight: 1.6, marginBottom: 0 }}>

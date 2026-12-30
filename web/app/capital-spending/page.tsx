@@ -164,7 +164,7 @@ export default function CapitalSpendingPage() {
       <section style={card} aria-labelledby="projects">
         <h2 id="projects" style={h2}>What some projects cost</h2>
         <p style={prose}>
-          On June 16, 2026 the Board closed {CLOSED.length} projects from this fund. {costed.length} of the resolutions give
+          On June 16, 2026, the Board closed {CLOSED.length} projects from this fund. {costed.length} of the resolutions give
           enough to know the cost: {million(costed.reduce((n, c) => n + c.cost!, 0))} altogether.
         </p>
         <table className="rbl-stack" style={table}>

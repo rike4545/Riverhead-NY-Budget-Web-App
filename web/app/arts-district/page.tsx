@@ -1,6 +1,7 @@
 import PageShell from '../../components/PageShell'
 import PlainCallout from '../../components/PlainCallout'
 import { CODE, DOCS, LINKS, OPTIONS, QUOTES, RECOMMENDATIONS, RESEARCH, TIMELINE, type LinkKey } from '../../lib/arts-district'
+import { ended } from '../../lib/ended'
 
 const base = process.env.NEXT_PUBLIC_BASE_PATH || ''
 const card = { background: 'var(--rbl-surface)', border: '1px solid var(--rbl-border-subtle)', borderRadius: 16, padding: 20, marginBottom: 16 } as const
@@ -17,7 +18,7 @@ const L = ({ k }: { k: LinkKey }) => <a href={LINKS[k].url} style={link}>{LINKS[
 const Q = ({ k }: { k: keyof typeof QUOTES }) => {
   const q = QUOTES[k]
   const d = DOCS[q.doc]
-  return <>“{q.text}” <span style={help}>(<a href={d.url} style={link}>{d.title}</a>{q.page ? `, page ${q.page}` : ''})</span></>
+  return <>“{ended(q.text)}” <span style={help}>(<a href={d.url} style={link}>{d.title}</a>{q.page ? `, page ${q.page}` : ''})</span></>
 }
 
 export const metadata = {
@@ -109,7 +110,7 @@ export default function ArtsDistrictPage() {
           <li><strong>The Vail-Leavitt Music Hall</strong>, built in 1881, passed to The Jazz Loft in 2026 (<L k="vail2026" />).</li>
           <li><strong>Peconic Crossing</strong>, the 45-apartment building opened in 2018 with a preference for artists and a gallery run by
             East End Arts (<L k="crossing2018" />).</li>
-          <li><strong>Alive on 25</strong>, the Business Improvement District’s street festival. The Town’s 2018 application said it <Q k="alive" /></li>
+          <li><strong>Alive on 25</strong>, the Business Improvement District’s street festival. The Town’s 2018 application lists the <Q k="alive" /></li>
         </ul>
         <p style={{ ...help, margin: 0 }}>
           See also the <a href={`${base}/town-square/`} style={link}>Town Square page</a>, the <a href={`${base}/pattern-book/`} style={link}>Pattern

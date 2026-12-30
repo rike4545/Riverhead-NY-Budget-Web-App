@@ -270,7 +270,7 @@ function NextElection({ o, builtOn, today }: PanelProps) {
     <p className="cf-when">
       {days < 0 ? 'Election held' : 'Next election'}: <strong>{day(o.nextElection)}</strong>{count && ` (${count})`}
       {o.nextTermStarts && o.nextTermEnds && (
-        <>. Next term: <strong>{day(o.nextTermStarts)} – {day(o.nextTermEnds)}</strong>{o.nextTermStatus === 'unofficial' && ' (unofficial result, not yet certified)'}</>
+        <>. Next term: <strong>{day(o.nextTermStarts)} – {day(o.nextTermEnds)}</strong>{o.nextTermStatus === 'unofficial' && ' (unofficial result, not yet certified)'}.</>
       )}
     </p>
   )

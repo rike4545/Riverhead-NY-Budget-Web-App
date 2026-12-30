@@ -11,6 +11,7 @@ import {
 } from '../../lib/board-rules'
 import { meetingsIndex } from '../../lib/meetings'
 import consentCalendar from '../../public/data/consent-calendar.json'
+import { ended } from '../../lib/ended'
 
 const base = process.env.NEXT_PUBLIC_BASE_PATH || ''
 const panel = { background: 'var(--rbl-surface)', border: '1px solid var(--rbl-border-subtle)', borderRadius: 16, padding: 18 } as const
@@ -78,7 +79,7 @@ export default function MeetingsPage() {
               <div key={r.rule} data-speaking-rule style={mini}>
                 <strong>{r.rule}</strong>
                 <div style={{ marginTop: 3, color: 'var(--rbl-text-body)', fontSize: 13, lineHeight: 1.45 }}>{r.detail}</div>
-                <div style={{ marginTop: 5, color: 'var(--rbl-text-muted)', fontSize: 12, lineHeight: 1.4 }}>{r.cite}: “{r.quote}”</div>
+                <div style={{ marginTop: 5, color: 'var(--rbl-text-muted)', fontSize: 12, lineHeight: 1.4 }}>{r.cite}: “{ended(r.quote)}”</div>
               </div>
             ))}
           </div>

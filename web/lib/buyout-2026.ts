@@ -33,7 +33,7 @@ export type Buyout2026 = {
 export const buyout2026: Buyout2026 = {
   title: '2026 Voluntary Retirement Incentive Program',
   dated: 'July 2026',
-  status: 'Ratified: the Town Board voted unanimously on July 7, 2026 to approve all three agreements',
+  status: 'Ratified: the Town Board voted unanimously on July 7, 2026, to approve all three agreements.',
   agendaNote:
     'The three union agreements were negotiated and executed as stipulations, then ratified unanimously by the Town Board on July 7, 2026. Financial Administrator Jeannette DiPaola put the number of eligible employees at 53 (29 CSEA, 18 PBA, 6 SOA) and estimated Town savings of $500,000-$800,000 depending on how many opt in; she said all vacated positions are expected to be refilled. The fiscal impact statements attached to the resolutions were filed as "no fiscal impact": DiPaola said they were added to the agenda late and not updated to reflect the savings estimate.',
   source: {

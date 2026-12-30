@@ -121,7 +121,7 @@ export default function Predict2027Page() {
             <p style={{ color: 'var(--rbl-text-body)', fontSize: 14.5, lineHeight: 1.6, margin: '10px 0 12px' }}>
               In September this site’s model, built on the 2026 budget, put the levy across all funds at {usd(updated.model.levy)}, up {updated.model.levyPct}%,
               above a 2% increase. The Tentative came in at {usd(allFunds.tentative)}, up {updated.allFundsPct.tentative.toFixed(2)}%, which the Supervisor’s letter
-              puts within the tax cap. Knowing the Tentative and the six amendments to it, this site {adoptedBook ? 'predicted on October 17, 2026' : 'now predicts'} that by {ADOPTION_DEADLINE} the Board {adoptedBook ? 'would adopt' : 'adopts'} a
+              puts within the tax cap. Knowing the Tentative and the six amendments to it, this site {adoptedBook ? 'predicted on October 17, 2026,' : 'now predicts'} that by {ADOPTION_DEADLINE}, the Board {adoptedBook ? 'would adopt' : 'adopts'} a
               town-wide levy of {usd(townWide.predicted)}, up {updated.row('town-wide-change').predicted.toFixed(2)}% from 2026: {usd(allFunds.predicted)} across
               all funds, up {updated.allFundsPct.predicted.toFixed(2)}%.
             </p>
@@ -129,7 +129,7 @@ export default function Predict2027Page() {
               <Stat label="Predicted town-wide levy" value={usd(townWide.predicted)} sub={`${signedPct(updated.row('town-wide-change').predicted)} over 2026; the Tentative ${signedPct(updated.row('town-wide-change').tentative)}`} accent />
               <Stat label="General Fund savings used" value={usd(savings.predicted)} sub={`${usd(savings.tentative)} in the Tentative, ${usd(savings.y2026 ?? 0)} in 2026, plus ${usd(updated.equipmentFromSavings)} of equipment bought from savings during 2027`} />
               <Stat label="Town-wide tax, $800,000 example home" value={likely.homeTax !== null ? `about ${usd(likely.homeTax)}` : '—'} sub={likely.homeChange !== null ? `${signedUsd(likely.homeChange)} over 2026’s ${usd(scenarios.home2026 ?? 0)}` : undefined} />
-              <Stat label="Tax-cap override" value="None expected" sub={updated.statedLimitPct !== null ? `The Supervisor’s letter puts the Tentative within its ${updated.statedLimitPct}% limit, and the amendments only lower the levy` : 'The amendments only lower the levy'} />
+              <Stat label="Tax-cap override" value="None expected" sub={updated.statedLimitPct !== null ? `The Supervisor’s letter puts the Tentative within its ${updated.statedLimitPct}% limit, and the amendments only lower the levy.` : 'The amendments only lower the levy.'} />
             </div>
             <p style={{ color: 'var(--rbl-text-muted)', fontSize: 13, lineHeight: 1.5, margin: '0 0 6px' }}>
               {adoptedBook
@@ -182,7 +182,7 @@ export default function Predict2027Page() {
                 {adoptedBook ? ' The budget the Board adopted on November 17 keeps all six.' : ' What remains to be seen is whether the budget the Board adopts in November keeps them.'}
               </li>
               <li>
-                {basis.article.outlet} reported on {basis.article.published} that Council Member Ken Rothwell developed them with the Town’s financial administrator
+                {basis.article.outlet} reported on {basis.article.published}, that Council Member Ken Rothwell developed them with the Town’s financial administrator
                 and the other council members. “{basis.support}” With his own vote, that is four of the Board’s five, and a resolution needs three.
               </li>
               <li>Supervisor Jerry Halpin, whose Tentative it is, had not commented when {basis.article.outlet} reported: “{basis.noResponse}”</li>
@@ -858,8 +858,8 @@ export default function Predict2027Page() {
         <ol style={{ listStyle: 'none', padding: 0, margin: 0, display: 'grid', gap: 8 }}>
           {calendar.steps.map((step) => (
             <li key={step.when} style={{ background: 'var(--rbl-surface-2)', border: '1px solid var(--rbl-border-subtle)', borderRadius: 10, padding: '10px 13px' }}>
-              <strong style={{ color: 'var(--rbl-title)', fontSize: 13.8 }}>{step.when}</strong>
-              {step.law && <span style={{ marginLeft: 8, color: 'var(--rbl-text-muted)', fontSize: 12 }}>{step.law}</span>}
+              <strong style={{ color: 'var(--rbl-title)', fontSize: 13.8 }}>{step.when}</strong>{' '}
+              {step.law && <span style={{ marginLeft: 8, color: 'var(--rbl-text-muted)', fontSize: 12 }}>{step.law}</span>}{' '}
               {step.done && (
                 <a href={`${base}${step.done.href}`} data-step-done style={{ ...chip, marginLeft: 8, background: 'var(--rbl-success-bg)', color: 'var(--rbl-success-strong)', textDecoration: 'none', fontSize: 11 }}>{step.done.label} →</a>
               )}
@@ -999,7 +999,7 @@ export default function Predict2027Page() {
           <div style={{ overflowX: 'auto' }}>
             <table style={{ width: '100%', minWidth: 650, borderCollapse: 'collapse', fontSize: 13.3 }}>
               <thead><tr style={{ textAlign: 'left', color: 'var(--rbl-text-muted)', borderBottom: '2px solid var(--rbl-border-subtle)' }}><th style={th}>Category</th><th style={{ ...th, textAlign: 'right' }}>Rate used</th><th style={th}>Recent trend</th><th style={th}>Why</th></tr></thead>
-              <tbody>{p.assumptions.map((a) => <tr key={a.category} style={{ borderBottom: '1px solid var(--rbl-border-subtle)', verticalAlign: 'top' }}><td style={{ ...td, fontWeight: 750, color: 'var(--rbl-title)' }}>{a.category}</td><td style={{ ...td, textAlign: 'right', fontWeight: 750 }}>+{a.ratePct}%</td><td style={{ ...td, color: 'var(--rbl-text-muted)' }}>{a.recentTrend}</td><td style={{ ...td, color: 'var(--rbl-text-body)', lineHeight: 1.45 }}>{a.why}{adoptedBook && /PBA and SOA are between contracts/.test(a.why) ? ' (As of September. On November 17, 2026 the Board approved 2027–2030 stipulations for both: 3.75% a year plus $500 in 2027.)' : null}</td></tr>)}</tbody>
+              <tbody>{p.assumptions.map((a) => <tr key={a.category} style={{ borderBottom: '1px solid var(--rbl-border-subtle)', verticalAlign: 'top' }}><td style={{ ...td, fontWeight: 750, color: 'var(--rbl-title)' }}>{a.category}</td><td style={{ ...td, textAlign: 'right', fontWeight: 750 }}>+{a.ratePct}%</td><td style={{ ...td, color: 'var(--rbl-text-muted)' }}>{a.recentTrend}</td><td style={{ ...td, color: 'var(--rbl-text-body)', lineHeight: 1.45 }}>{a.why}{adoptedBook && /PBA and SOA are between contracts/.test(a.why) ? ' (As of September. On November 17, 2026, the Board approved 2027–2030 stipulations for both: 3.75% a year plus $500 in 2027.)' : null}</td></tr>)}</tbody>
             </table>
           </div>
         </Detail>

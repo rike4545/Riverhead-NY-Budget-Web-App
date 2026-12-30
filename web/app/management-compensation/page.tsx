@@ -32,10 +32,10 @@ export default function ManagementCompensationPage() {
           { label: 'Why both matter together', text: 'the salary schedule is published every January and a resident can read it. The benefit change is a single resolution in a 252-page packet. Read apart, each looks routine.' },
         ]}
       >
-        On December 16, 2025 the Board voted unanimously to make health premiums{' '}
+        On December 16, 2025, the Board voted unanimously to make health premiums{' '}
         <strong>100% employer paid</strong> for four appointed titles, up from the{' '}
         <strong>25%</strong> those employees had been contributing: giving as its reason that the change was made{' '}
-        <strong>&ldquo;in lieu of merit increases.&rdquo;</strong> On January 6, 2026 the Board adopted a salary
+        <strong>&ldquo;in lieu of merit increases.&rdquo;</strong> On January 6, 2026, the Board adopted a salary
         schedule raising the Deputy Supervisor and the Chief of Staff by{' '}
         <strong>{scheduleRate === null ? 'the same rate' : `${(scheduleRate * 100).toFixed(3)}%`}</strong> each, the
         rate it gave {scheduleRateCount} other positions paid off the union grid.
@@ -142,7 +142,7 @@ export default function ManagementCompensationPage() {
           introducing a contribution for twenty-two positions, having removed one from four.
         </p>
         <p style={{ color: 'var(--rbl-text-body)', fontSize: 14.5, lineHeight: 1.6, margin: '12px 0 0' }}>
-          <strong>Since then:</strong> on December 1, 2026 the Board gave department heads and other management or
+          <strong>Since then:</strong> on December 1, 2026, the Board gave department heads and other management or
           non-union staff the CSEA contract&apos;s payment for declining the Town&apos;s coverage for at least a year:{' '}
           {buyback2026.payments.map((p, i) => `${i ? (i === buyback2026.payments.length - 1 ? ' and ' : ', ') : ''}${usd(p.amount)} for going ${p.change}`).join('')}.
           It applies from {buyback2026.effective}, and it too never appears on a salary line. The vote was {buyback2026.vote}{' '}
@@ -154,7 +154,7 @@ export default function ManagementCompensationPage() {
       <section style={{ ...card, marginBottom: 16 }}>
         <h3 style={{ marginTop: 0, color: 'var(--rbl-title)' }}>This is not the first round</h3>
         <p style={{ color: 'var(--rbl-text-body)', fontSize: 14.5, lineHeight: 1.6, marginTop: 0 }}>
-          On January 4, 2023 the Board adopted the year&apos;s salary schedules and then, at the same meeting,
+          On January 4, 2023, the Board adopted the year&apos;s salary schedules and then, at the same meeting,
           adopted <strong>{raises2023.count}</strong> further resolutions paying named individuals above them.
           The {raises2023.pricedCount} that can be priced against the adopted schedule come to{' '}
           <strong>{usd(raises2023.pricedTotal)}</strong>.

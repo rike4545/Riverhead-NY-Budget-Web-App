@@ -2,6 +2,7 @@ import { Circle, CircleCheck } from 'lucide-react'
 import PageShell from '../../components/PageShell'
 import PlainCallout from '../../components/PlainCallout'
 import { PROJECT_COST, armoryAsOf, bill, discrepancies, grant, kindLabel, law2011, loi, longDate, news, property, questions, quote, timeline, ymcaPlan } from '../../lib/armory'
+import { ended } from '../../lib/ended'
 
 const base = process.env.NEXT_PUBLIC_BASE_PATH || ''
 const card = { background: 'var(--rbl-surface)', border: '1px solid var(--rbl-border-subtle)', borderRadius: 16, padding: 20, marginBottom: 16 } as const
@@ -40,7 +41,7 @@ export default function ArmoryPage() {
         ]}
       >
         The State gave the armory to the Town under a 2011 law that limited it to <strong>police, court, public safety and police-run recreation</strong>.
-        In 2025 the Town Board said that <q>{unable.text}</q>. On {longDate(bill.signed)} the Governor signed a change to that law, and the Town
+        In 2025 the Town Board said that <q>{unable.text}</q>. On {longDate(bill.signed)}, the Governor signed a change to that law, and the Town
         may now <strong>lease it to the YMCA of Long Island for 99 years at $1</strong>. Two days later the State awarded the YMCA{' '}
         <strong>{million(grant.amount)}</strong> toward a child care center there. There is no lease yet: none had come before the Board in the
         meeting records through December 15, 2026.
@@ -109,7 +110,7 @@ export default function ArmoryPage() {
       <section aria-labelledby="grant-heading" style={card}>
         <h2 id="grant-heading" style={h2}>The State’s {million(grant.amount)} for child care</h2>
         <p style={prose}>
-          On {longDate(grant.announced)} the State announced a grant of ${grant.amount.toLocaleString('en-US')} to the YMCA of Long Island for the
+          On {longDate(grant.announced)}, the State announced a grant of ${grant.amount.toLocaleString('en-US')} to the YMCA of Long Island for the
           “{grant.name}.” The State describes it this way:
         </p>
         <blockquote style={{ ...quoteBox, marginBottom: 12 }}>“{grant.purpose}” “{grant.size}”</blockquote>
@@ -132,7 +133,7 @@ export default function ArmoryPage() {
       <section aria-labelledby="loi-heading" style={card}>
         <h2 id="loi-heading" style={h2}>What the Town and the YMCA have agreed so far</h2>
         <p style={prose}>
-          On {longDate(loi.date)} the Board adopted Resolution {loi.resolution}, authorizing the Supervisor to sign a letter of intent toward a
+          On {longDate(loi.date)}, the Board adopted Resolution {loi.resolution}, authorizing the Supervisor to sign a letter of intent toward a
           lease. The letter is in the <a href={loi.url} style={link}>agenda packet</a>, {loi.pages}. {loi.signedNote} It is not a lease, and
           no lease had come before the Board in the meeting records through December 15, 2026. Its main terms, in its own words:
         </p>
@@ -140,7 +141,7 @@ export default function ArmoryPage() {
           {loi.terms.map((t) => (
             <div key={t.topic} style={{ borderTop: '1px solid var(--rbl-border-subtle)', padding: '10px 0', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '4px 16px' }}>
               <dt style={{ fontWeight: 700, color: 'var(--rbl-text-strong)', maxWidth: 220 }}>{t.topic}</dt>
-              <dd style={{ margin: 0, color: 'var(--rbl-text-body)', fontSize: 15.5, lineHeight: 1.55, gridColumn: 'span 2' }}>“{t.quote}”</dd>
+              <dd style={{ margin: 0, color: 'var(--rbl-text-body)', fontSize: 15.5, lineHeight: 1.55, gridColumn: 'span 2' }}>“{ended(t.quote)}”</dd>
             </div>
           ))}
         </dl>

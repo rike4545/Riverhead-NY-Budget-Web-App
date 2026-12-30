@@ -70,7 +70,7 @@ if (legal) {
   if (!legal.includes(usd(all))) fail(`legal-costs: the ${years[0]}–${last} total ${usd(all)} is not on the page`)
   const out = byAccount.get(outsideAccount)
   const ytd = out.ytd[String(current)], budget = out.adopted[String(current)]
-  if (!legal.includes(`By June 30, ${current} it had already spent ${usd(ytd)}`)) fail(`legal-costs: the ${current} outside-counsel spending by June 30 (${usd(ytd)}) is not stated`)
+  if (!legal.includes(`By June 30, ${current}, it had already spent ${usd(ytd)}`)) fail(`legal-costs: the ${current} outside-counsel spending by June 30 (${usd(ytd)}) is not stated`)
   if ((ytd > budget) !== legal.includes("more than the whole year's budget")) fail(`legal-costs: "more than the whole year's budget" does not match ${usd(ytd)} against ${usd(budget)}`)
   const pairs = years.filter((y) => out.adopted[String(y)] != null && out.actual[String(y)] != null)
   const over = pairs.filter((y) => out.actual[String(y)] > out.adopted[String(y)]).length

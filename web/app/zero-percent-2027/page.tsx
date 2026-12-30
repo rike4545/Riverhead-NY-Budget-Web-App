@@ -93,7 +93,7 @@ export default function ZeroPercent2027Page() {
           <Section id="levels" title="Five levels for 2027">
             <P>
               The Tentative raises each of the three town-wide funds’ levies by the same {summary.tentativePct.toFixed(2)}%. The Supervisor’s letter says
-              every taxing district is within the tax cap limit of {summary.statedLimitPct}%, so a 1% or zero-percent levy would sit well inside the cap.
+              every taxing district is within the tax cap limit of {summary.statedLimitPct}%, so a 1% or zero-percent levy would sit well inside the cap.{' '}
               {adoptedAsPreliminary(2027) ? 'The Board adopted the six amendments on October 20 and, on November 17, adopted the budget with them in it.' : 'The Board adopted the six amendments on October 20, into the Preliminary Budget it holds a hearing on November 5; the amendments page follows where they stand.'}
             </P>
             <div data-levels>
@@ -162,7 +162,7 @@ export default function ZeroPercent2027Page() {
               For years the Town budgeted almost nothing for interest on its deposits and collected far more. The General Fund budgeted{' '}
               {usd(interest.rows[0].budgeted2026)} for 2026, after collecting {usd(interest.rows[0].collected[2].amount)} in{' '}
               {interest.rows[0].collected[2].year}. The Tentative estimates {usd(interest.rows[0].tentative)} for 2027 and the amendments{' '}
-              {usd(interest.rows[0].amended)}. By June 30, 2026 the General Fund had already collected {usd(interest.rows[0].firstHalf2026)}.
+              {usd(interest.rows[0].amended)}. By June 30, 2026, the General Fund had already collected {usd(interest.rows[0].firstHalf2026)}.
             </P>
             <div data-interest>
               <Table
@@ -205,7 +205,7 @@ export default function ZeroPercent2027Page() {
             </div>
             <Note tone="warn" label="The catch">
               These are less dependable than interest. Of the {otherEstimates.rows.length}, {otherEstimates.behind} had brought in less by June 30,
-              2026 than by June 30, 2025.
+              2026, than by June 30, 2025.
               {buildingFeesWatch && buildingFeesWatch.firstHalf2025 !== null && buildingFeesWatch.firstHalf2026 !== null && (
                 <> Building inspection fees fell most: {usd(buildingFeesWatch.firstHalf2026)}, against {usd(buildingFeesWatch.firstHalf2025)} a year
                 earlier, while the amendments raise their 2027 estimate from {usd(buildingFeesWatch.tentative)} to {usd(buildingFeesWatch.estimate)}.</>

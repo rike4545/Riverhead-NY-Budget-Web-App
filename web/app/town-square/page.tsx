@@ -56,7 +56,7 @@ export default function TownSquarePage() {
           { label: 'Fund balance', text: 'accumulated surplus from past years. Spending it is not borrowing (no interest, no repayment) but it is finite, and it is the cushion the reserve policy exists to protect.' },
         ]}
       >
-        On <strong>September 1, 2026</strong> the Town Board voted unanimously to offer{' '}
+        On <strong>September 1, 2026</strong>, the Town Board voted unanimously to offer{' '}
         <strong>{usd(acquisition.offer)}</strong> for 111 East Main Street: the building intended for the Long
         Island Science Center, and to pay for it <strong>out of the General Fund balance</strong>. That follows a
         court vesting order on August 26 and an August 4 vote paying down the project&apos;s note from fund balance
@@ -694,7 +694,7 @@ function KeyNumbers() {
     { v: usd(landAssembly.knownTotal), l: 'Land the Town bought', s: 'Six parcels and interests since 2020' },
     { v: usd(landSale.netIfAll), l: 'Net back from the sale', s: 'After documented credits, before construction-management credits' },
     { v: '$1,500,000', l: 'Town pays the developer', s: '$150,000 a year for ten years to run the square' },
-    { v: '20 years', l: 'Tax abatement requested', s: 'Undecided. No hearing scheduled' },
+    { v: '20 years', l: 'Tax abatement requested', s: 'Undecided, with no hearing scheduled' },
   ]
   return (
     <section style={{ ...card, marginBottom: 14 }}>

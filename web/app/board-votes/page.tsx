@@ -58,7 +58,7 @@ export default function BoardVotesPage() {
           { label: 'Absences', text: 'are not counted as disagreement. They are in each member’s totals below.' },
         ]}
       >
-        From {longDate(d.from)} to {longDate(d.to)} the Board voted on <strong>{num(d.resolutions)}</strong> resolutions at {d.meetings} meetings,
+        From {longDate(d.from)} to {longDate(d.to)}, the Board voted on <strong>{num(d.resolutions)}</strong> resolutions at {d.meetings} meetings,
         and did not agree on <strong>{d.contested.length}</strong> of them. On those, {nameOf(most.a)} and {nameOf(most.b)} voted alike most
         often ({most.same} of {most.both}, {pct(most.same / most.both)}); {nameOf(least.a)} and {nameOf(least.b)} least often ({least.same} of{' '}
         {least.both}, {pct(least.same / least.both)}).

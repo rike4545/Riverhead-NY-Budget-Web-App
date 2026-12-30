@@ -247,7 +247,7 @@ expect('the September model', html, ['The September model, made before the Tenta
 // The pages that quote the prediction. Once 2027 is adopted the answers page gives the result instead.
 const adoptedDone = stages.transitions.some((x) => x.year === 2027 && x.to === 'adopted')
 for (const [page, needle] of [
-  ['out/answers/index.html', adoptedDone ? 'On November 17, 2026 the Board adopted the 2027 budget (Resolution 2026-995, 5–0), unchanged from the Preliminary.' : `As of ${UPDATED}, this site predicts the Board adopts it with the six amendments on its agenda, for a town-wide levy ${row('town-wide-change').predicted.toFixed(2)}% above 2026's.`],
+  ['out/answers/index.html', adoptedDone ? 'On November 17, 2026, the Board adopted the 2027 budget (Resolution 2026-995, 5–0), unchanged from the Preliminary.' : `As of ${UPDATED}, this site predicts the Board adopts it with the six amendments on its agenda, for a town-wide levy ${row('town-wide-change').predicted.toFixed(2)}% above 2026's.`],
   ['out/candidate-cost-benefit/index.html', `${adoptedDone ? 'lowered' : 'would lower'} the town-wide increase to ${row('town-wide-change').predicted.toFixed(2)}%, as this site’s updated prediction (${UPDATED}) expected.`],
 ]) {
   if (!existsSync(path(page))) { fail(`${page} was not built`); continue }

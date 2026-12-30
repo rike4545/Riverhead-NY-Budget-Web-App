@@ -128,7 +128,7 @@ export const betterBy = (r: { budgeted: number; actual: number }) => r.actual - 
 
 /** Each assumption, and whether it is settled or this site's own. */
 export const BASIS: { item: string; assumed: string; why: string; settled: boolean; source?: keyof typeof SOURCES }[] = [
-  { item: 'Police pay', assumed: '3.75% a year', why: 'The contracts the Board approved on November 17, 2026 raise every step by this much through 2030.', settled: true },
+  { item: 'Police pay', assumed: '3.75% a year', why: 'The contracts the Board approved on November 17, 2026, raise every step by this much through 2030.', settled: true },
   { item: 'Other pay', assumed: '4% in 2028, 3.5% in 2029 and 2030', why: 'The CSEA contract gives 3% plus $500 in 2028 and 3.5% in 2029. Nothing is signed for 2030, so 2029’s raise is repeated.', settled: false },
   { item: 'Pensions', assumed: 'Set for 2028, then level', why: 'The State has set the 2028 rates: $37.40 per $100 of police pay, up from $36.50, and $17.30 for other staff, down from $17.60. Later rates aren’t known.', settled: false, source: 'pensions' },
   { item: 'Health insurance', assumed: '7% a year', why: 'The trend the Town’s actuary uses for retiree health in the 2025 audit. The 2027 budget raised this cost 10%.', settled: false, source: 'audit2025' },

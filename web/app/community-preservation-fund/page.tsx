@@ -116,7 +116,7 @@ export default function CommunityPreservationFundPage() {
           <span style={{ background: 'var(--rbl-fill-success)', color: 'var(--rbl-on-fill)', fontWeight: 700, fontSize: 13, padding: '3px 10px', borderRadius: 999 }}>Adopted {cpfDebtPayoffProposal.adoptedDate}</span>
         </div>
         <p style={{ color: 'var(--rbl-success-strong)', fontSize: 14.5, lineHeight: 1.65 }}>
-          On {cpfDebtPayoffProposal.adoptedDate} the Town Board voted{' '}
+          On {cpfDebtPayoffProposal.adoptedDate}, the Town Board voted{' '}
           <strong>{cpfDebtPayoffProposal.resolutionVote}ly</strong> (Resolution{' '}
           <a href={`${base}${cpfDebtPayoffProposal.voteUrl}`} style={{ color: 'var(--rbl-success-strong)', fontWeight: 800 }}>{cpfDebtPayoffProposal.resolutionNumber}</a>) to use{' '}
           <strong>{usd(cpfDebtPayoffProposal.cpfFundBalanceUsed)}</strong> of CPF fund balance (plus about{' '}
@@ -145,7 +145,7 @@ export default function CommunityPreservationFundPage() {
       <section style={{ ...card, marginBottom: 16 }} aria-labelledby="osc-audit">
         <h3 id="osc-audit" style={{ marginTop: 0, color: 'var(--rbl-title)' }}>What the State Comptroller&apos;s audit found</h3>
         <p style={{ color: 'var(--rbl-text-strong)', fontSize: 14.5, lineHeight: 1.65 }}>
-          The State Comptroller audited the fund for {CPF_AUDIT.period} and reported in {CPF_AUDIT.released} (report{' '}
+          The State Comptroller audited the fund for {CPF_AUDIT.period}, and reported in {CPF_AUDIT.released} (report{' '}
           {CPF_AUDIT.number}). It looked at all {CPF_AUDIT.collections.count} transfer-tax payments the Town received,{' '}
           {CPF_AUDIT.collections.total} in all, and at what the fund paid out. In the report&apos;s words:
         </p>

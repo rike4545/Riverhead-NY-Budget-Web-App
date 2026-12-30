@@ -220,7 +220,7 @@ file, `web/lib/site-menu.ts`.
 - [A 90-day communications plan](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/communications-plan/): this site's own proposal for making Town news regular and easy to find, beside what the Town does now: its newsletter, news page, email alerts and the budget lines for public information since 2019.
 - [Open Meetings Law](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/open-meetings/): what the law requires of the Town Board and the Town's other boards, how the Board's own rules compare, what the records show, and what residents can do.
 - [Officials on social media](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/official-social-media/): when an official's account counts as the government speaking, after the Supreme Court's 2024 ruling, and what a blocked resident can do.
-- [Is the Town's website accessible?](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/town-website/): a federal rule gives Riverhead until April 26, 2028 to make its website work for people with disabilities. What a test of 33 of its pages, 15 documents and 57 meeting recordings found in December 2026, how to fix each fault, and who can. The [test results](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/data/town-website-test.json) are there to download.
+- [Is the Town's website accessible?](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/town-website/): a federal rule gives Riverhead until April 26, 2028, to make its website work for people with disabilities. What a test of 33 of its pages, 15 documents and 57 meeting recordings found in December 2026, how to fix each fault, and who can. The [test results](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/data/town-website-test.json) are there to download.
 
 ### Land and projects
 
@@ -1021,7 +1021,7 @@ three-year term.
 What the Town spends on lawyers and claims, 2018 to the 2027 Preliminary,
 from the Budget Supplements' own accounts:
 - the Town Attorney's outside-counsel line, budget against cost each year.
-  It was budgeted at $400,000 and cost $818,961 in 2025. By June 30, 2026 it
+  It was budgeted at $400,000 and cost $818,961 in 2025. By June 30, 2026, it
   had spent $405,990, more than the year's budget;
 - all legal services in four groups: outside lawyers, other departments'
   outside lawyers, the office's staff pay and its other costs;

@@ -9,6 +9,7 @@ import {
   RECORD, ERAS, REASONS, OUTLOOK, LIMITS, AUDIT_SOURCE, PARTY_SOURCE, counts, eraStats, book, netChange,
   overrideState, OVERRIDE_LABEL, OUTCOME_LABEL, TIMING_LABEL, countWord, overLimitRecord, overrideStreak, outlookDone, type YearRecord,
 } from '../../lib/budget-adoption'
+import { ended } from '../../lib/ended'
 
 const base = process.env.NEXT_PUBLIC_BASE_PATH || ''
 const usd = (n: number) => new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(n)
@@ -103,7 +104,7 @@ export default function BudgetAdoptionPage() {
         <h3 style={{ marginTop: 0, color: 'var(--rbl-title)' }}>The sequence the law sets</h3>
         <ol style={{ margin: 0, paddingLeft: 20, color: 'var(--rbl-text-body)', fontSize: 14, lineHeight: 1.7 }}>
           {LAW.map(([when, what, law]) => (
-            <li key={when}><strong>{when}</strong>: {what} <span style={{ color: 'var(--rbl-text-muted)' }}>({law})</span></li>
+            <li key={when}><strong>{when}</strong>: {what} <span style={{ color: 'var(--rbl-text-muted)' }}>({law})</span>.</li>
           ))}
         </ol>
       </section>
@@ -228,7 +229,7 @@ export default function BudgetAdoptionPage() {
         </p>
         <ul style={{ margin: 0, paddingLeft: 18, color: 'var(--rbl-text-body)', fontSize: 14, lineHeight: 1.7 }}>
           {OUTLOOK.calendar.map(([d, what, law]) => (
-            <li key={d}><strong>{d}</strong>: {what}{law && <span style={{ color: 'var(--rbl-text-muted)' }}> ({law})</span>}</li>
+            <li key={d}><strong>{d}</strong>: {what}{law && <span style={{ color: 'var(--rbl-text-muted)' }}> ({law})</span>}.</li>
           ))}
         </ul>
         <p style={{ ...muted, marginBottom: 0 }}>
@@ -313,7 +314,7 @@ function YearDetail({ r }: { r: YearRecord }) {
         )}
         {r.quotes.map((q, i) => (
           <blockquote key={i} style={{ margin: '8px 0', padding: '6px 12px', borderLeft: '3px solid var(--rbl-border)', color: 'var(--rbl-text-body)', fontSize: 13.8, lineHeight: 1.55 }}>
-            “{q.text}” <span style={{ color: 'var(--rbl-text-muted)' }}>— {q.who}, <a href={q.source.url} style={link}>{q.source.label}</a></span>
+            “{q.asks ? `${q.text}?` : ended(q.text)}” <span style={{ color: 'var(--rbl-text-muted)' }}>— {q.who}, <a href={q.source.url} style={link}>{q.source.label}</a></span>
           </blockquote>
         ))}
         <div style={muted}>

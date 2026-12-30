@@ -493,8 +493,8 @@ def build():
                        "include. It is the largest single thing that could move the 2027 or 2028 budget."},
             {"item": "Both bond anticipation notes matured during 2026",
              "effect": "reduces cost by an unpublished amount",
-             "detail": "The Town Square note matured August 14, 2026 and the Town Hall note February 20, "
-                       "2026. On July 7, 2026 the Board voted unanimously to pay down the Town Square note "
+             "detail": "The Town Square note matured August 14, 2026, and the Town Hall note February 20, "
+                       "2026. On July 7, 2026, the Board voted unanimously to pay down the Town Square note "
                        "with rent and the net proceeds of selling 127 East Main Street (res. 2026-641), and "
                        "to put $7,212,941 of Community Preservation Fund balance and $92,059 of property-sale "
                        "proceeds toward the 2018 Series B refunding (res. 2026-642). When the sale was "

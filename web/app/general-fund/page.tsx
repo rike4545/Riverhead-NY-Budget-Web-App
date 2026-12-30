@@ -107,7 +107,7 @@ export default function GeneralFundPage() {
                 return (
                   <tr key={r.year} style={{ borderBottom: '1px solid var(--rbl-border-subtle)' }}>
                     <td style={{ ...td, fontWeight: 700 }}>
-                      {r.year}
+                      {r.year}{' '}
                       {/tentative/i.test(r.status) && (
                         <span
                           title="The Town never posted an adopted budget for this year; this row is the Tentative, a proposal rather than an appropriation."

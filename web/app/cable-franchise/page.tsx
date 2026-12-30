@@ -5,6 +5,7 @@ import {
   cableAsOf, channels, franchise, kindLabel, law, longDate, questions, recordsSearched, revenue, revenueRows, usd, verizon, verizonNow,
   type CableSource,
 } from '../../lib/cable-franchise'
+import { ended } from '../../lib/ended'
 
 const card = { background: 'var(--rbl-surface)', border: '1px solid var(--rbl-border-subtle)', borderRadius: 16, padding: 20, marginBottom: 16 } as const
 const prose = { margin: '0 0 12px', color: 'var(--rbl-text-body)', fontSize: 16.5, lineHeight: 1.6, maxWidth: '75ch' } as const
@@ -47,7 +48,7 @@ export default function CableFranchisePage() {
       <section aria-labelledby="terms-heading" style={card}>
         <h2 id="terms-heading" style={h2}>What the 2016 franchise provides</h2>
         <p style={prose}>
-          The Board held a public hearing on {longDate(franchise.hearing)} and adopted Resolution {franchise.resolution} on {longDate(franchise.adopted)},{' '}
+          The Board held a public hearing on {longDate(franchise.hearing)}, and adopted Resolution {franchise.resolution} on {longDate(franchise.adopted)},{' '}
           {franchise.vote}, authorizing the Supervisor to sign the renewal with {franchise.operator}. At the hearing the company said:
           <q> {franchise.term}</q>
         </p>
@@ -56,7 +57,7 @@ export default function CableFranchisePage() {
             <div key={t.topic} style={{ borderTop: '1px solid var(--rbl-border-subtle)', padding: '10px 0' }}>
               <dt style={{ fontWeight: 700, color: 'var(--rbl-text-strong)' }}>{t.topic}</dt>
               <dd style={{ margin: '2px 0 0', color: 'var(--rbl-text-body)', fontSize: 15.5, lineHeight: 1.55, maxWidth: '75ch' }}>
-                “{t.quote}” <span style={muted}>({franchise.speakers[t.topic]}, hearing minutes)</span>
+                “{ended(t.quote)}” <span style={muted}>({franchise.speakers[t.topic]}, hearing minutes)</span>
               </dd>
             </div>
           ))}

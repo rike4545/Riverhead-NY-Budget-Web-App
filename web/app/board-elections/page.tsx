@@ -40,7 +40,7 @@ const num = (n: number) => n.toLocaleString()
 function termEnds(name: string) {
   const term = inOffice().find((t) => name.endsWith(t.last))
   const next = term && nextTerm(term)
-  return term ? `. Term ends ${longDate(term.ends)}${next ? `; re-elected through ${longDate(next.ends)}` : ''}` : ''
+  return term ? `. Term ends ${longDate(term.ends)}${next ? `; re-elected through ${longDate(next.ends)}` : ''}.` : ''
 }
 
 export default function BoardElectionsPage() {
@@ -84,7 +84,7 @@ export default function BoardElectionsPage() {
           <section key={m.name} style={{ ...card }}>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, alignItems: 'baseline', justifyContent: 'space-between' }}>
               <div>
-                <span style={{ fontSize: 18, fontWeight: 900, color: 'var(--rbl-title)' }}>{m.name}</span>
+                <span style={{ fontSize: 18, fontWeight: 900, color: 'var(--rbl-title)' }}>{m.name}</span>{' '}
                 <span style={{ color: 'var(--rbl-text-muted)', fontWeight: 700, marginLeft: 8 }}>{m.office} · {m.party}</span>
               </div>
               <span style={{ color: 'var(--rbl-text-muted)', fontSize: 14, fontWeight: 600 }}>Elected {m.electionLabel}{termEnds(m.name)}</span>

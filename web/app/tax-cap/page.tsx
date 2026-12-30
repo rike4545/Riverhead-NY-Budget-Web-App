@@ -52,10 +52,10 @@ export default function TaxCapPage() {
         status: 'proposed',
         // Once adopted: no override law is in the record, so the row says only what the books show.
         label: stageDoc(2027, 'adopted')
-          ? `Adopted November 17, 2026 with no override local law in the record; the Supervisor’s letter puts the Tentative within a ${released2027.statedLimitPct}% limit, and the six amendments lowered the levy`
+          ? `Adopted November 17, 2026, with no override local law in the record. The Supervisor’s letter puts the Tentative within a ${released2027.statedLimitPct}% limit, and the six amendments lowered the levy.`
           : released2027.withinStatedLimit
-            ? `Proposed: within the ${released2027.statedLimitPct}% limit the Supervisor’s letter gives. Not adopted yet`
-            : `Proposed: the Supervisor’s letter gives a ${released2027.statedLimitPct}% limit, and not every district is within it. Not adopted yet`,
+            ? `Proposed: within the ${released2027.statedLimitPct}% limit the Supervisor’s letter gives. Not adopted yet.`
+            : `Proposed: the Supervisor’s letter gives a ${released2027.statedLimitPct}% limit, and not every district is within it. Not adopted yet.`,
       }
     : null
   const statusRows = proposal ? [...d.capStatus, proposal] : d.capStatus
@@ -200,7 +200,7 @@ export default function TaxCapPage() {
         )}
         {adopted2027?.townWide && (
           <p data-adopted-levy style={{ color: 'var(--rbl-text-strong)', lineHeight: 1.6 }}>
-            The budget the Board adopted on November 17, 2026 raises less: a town-wide levy of{' '}
+            The budget the Board adopted on November 17, 2026, raises less: a town-wide levy of{' '}
             <strong>{usd(adopted2027.townWide.levy)}</strong>, up {adopted2027.townWide.levyPct?.toFixed(2)}%, and{' '}
             {usd(adopted2027.levy)} with the special districts, up {adopted2027.levyPct?.toFixed(2)}%. The meeting records show no
             vote to override the cap for 2027, after override laws for the {yearsPhrase(overrideStreak)} budgets.

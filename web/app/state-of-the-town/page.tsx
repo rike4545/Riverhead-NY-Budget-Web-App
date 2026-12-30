@@ -143,7 +143,7 @@ function Ceremonies() {
           packets and minutes for the months around each ceremony. Software read the scanned pages, and it can misread a word.</li>
       </ul>
       <p style={{ ...prose, margin: 0 }}>
-        The overtime slips and invoices for January 1, 2024 and January 1, 2026 would settle it. Any resident can{' '}
+        The overtime slips and invoices for January 1, 2024, and January 1, 2026, would settle it. Any resident can{' '}
         <a href={`${base}/records/`} style={link}>ask the Town for them</a>. The Town says the 2027 date saves on overtime;{' '}
         <a href={`${base}/supervisor-promises/#swearing-in`} style={link}>this site checked that claim</a>.
       </p>

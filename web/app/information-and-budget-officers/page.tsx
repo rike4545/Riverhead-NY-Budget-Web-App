@@ -69,7 +69,7 @@ const TOWNS = [
   {
     name: 'Riverhead', people: people.riverhead,
     news: <>No such job. After the December 1 Board meeting, Supervisor Jerry Halpin told <S k="rhJob">RiverheadLOCAL</S> he means to create one in his office. The {budgetYear} budget has no line that names it.</>,
-    budget: <>The Supervisor, by law. His Town Budget Officer, who was also his Chief of Staff, resigned effective {longDate(RIVERHEAD.left)} (<a href={`${base}/meetings/?meeting=${RIVERHEAD.accepted}&q=${RIVERHEAD.resolution}`} style={link}>Resolution {RIVERHEAD.resolution}</a>). The records through {longDate(RECORDS_THROUGH)} name no one new.</>,
+    budget: <>The Supervisor, by law. His Town Budget Officer, who was also his Chief of Staff, resigned effective {longDate(RIVERHEAD.left)} (<a href={`${base}/meetings/?meeting=${RIVERHEAD.accepted}&q=${RIVERHEAD.resolution}`} style={link}>Resolution {RIVERHEAD.resolution}</a>). The records through {longDate(RECORDS_THROUGH)}, name no one new.</>,
   },
   {
     name: 'East Hampton', people: people.eastHampton,

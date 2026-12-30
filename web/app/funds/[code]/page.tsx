@@ -443,7 +443,7 @@ function PalUniformsNote({ code }: { code: string }) {
       <h2 id="pal-uniforms-heading" style={{ margin: '0 0 8px', color: 'var(--rbl-title)', fontSize: 21 }}>Uniforms</h2>
       <p style={{ margin: '0 0 10px', color: 'var(--rbl-text-body)', fontSize: 15.5, lineHeight: 1.6, maxWidth: '75ch' }}>
         The league’s uniform line spent more than its budget in <strong>{u.yearsOver} of the last {u.rows.length} years</strong>. By{' '}
-        {OT_SOURCE.ytdThrough}, {u.thisYear} it had spent {dollars(u.ytdNow)} of {dollars(u.budgetNow)}, and the {u.thisYear + 1} {lineStageLabel(u.thisYear + 1)} budget keeps{' '}
+        {OT_SOURCE.ytdThrough}, {u.thisYear}, it had spent {dollars(u.ytdNow)} of {dollars(u.budgetNow)}, and the {u.thisYear + 1} {lineStageLabel(u.thisYear + 1)} budget keeps{' '}
         {dollars(u.proposed)}. The Town describes this fund as separating the donations that support the league, and the audits have found it in deficit, so a line that
         regularly runs over its budget is part of that question.
       </p>
