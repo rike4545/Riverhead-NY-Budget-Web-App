@@ -1,10 +1,10 @@
-# Riverhead Budget Live
+# Riverhead, NY Budget Live
 
-**Riverhead's budgets, taxes, payroll and Town Board decisions, explained in
-plain English, with every figure traced to an official record.**
+**The budgets, taxes, payroll and Town Board decisions of Riverhead, New York,
+explained in plain English, with every figure traced to an official record.**
 
-An independent, unofficial project for residents of the Town of Riverhead,
-New York. It reads the Town's own budgets, audits, payroll and meeting records,
+An independent, unofficial project for residents of the Town of Riverhead, in
+Suffolk County on Long Island. It reads the Town's own budgets, audits, payroll and meeting records,
 and New York State's open data, and sets them out so anyone can check a
 number and see where it came from.
 
@@ -16,7 +16,7 @@ number and see where it came from.
 [![Quality gate](https://github.com/rike4545/Riverhead-NY-Budget-Web-App/actions/workflows/quality-gate.yml/badge.svg)](https://github.com/rike4545/Riverhead-NY-Budget-Web-App/actions/workflows/quality-gate.yml)
 
 <p>
-  <img src="docs/images/home-desktop.jpg" alt="The Riverhead Budget Live home page on a desktop screen" width="70%">
+  <img src="docs/images/home-desktop.jpg" alt="The home page on a desktop screen" width="70%">
   <img src="docs/images/home-phone.jpg" alt="The home page on a phone" width="26%">
 </p>
 
@@ -26,6 +26,7 @@ number and see where it came from.
 | --- | --- |
 | Estimate the Town part of your property-tax bill | [Your property taxes](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/tax-bill/) |
 | See the 2027 budget the Board adopted, and what changed | [The 2027 budget](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/tentative-2027/) · [What changed from 2026](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/what-changed/) |
+| See what the Town spends, and whether it grew faster than prices | [Spending by year](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/spending-by-year/) · [Adjust for inflation](#adjust-for-inflation) |
 | See what each Board member voted for, and what it cost | [Board votes](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/meetings/) · [Cost of Board decisions](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/fiscal-impact/) |
 | See who holds office, until when, and how many meetings they miss | [Elected officials and their terms](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/town-history/) · [Board attendance](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/board-attendance/) |
 | Look up what Town employees were paid, 2018–2025 | [Employee pay and overtime](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/payroll/) · [Top earners](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/top-earners/) |
@@ -34,7 +35,7 @@ number and see where it came from.
 | See how your district voted, and who funds campaigns | [Election map](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/election-map/) · [Campaign finance](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/campaign-finance/) |
 | Read the original documents, or ask for one that isn't published | [Original documents](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/sources/) · [Records the Town has not published](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/records/) |
 
-The site menu sorts 109 pages into nine topics: **Taxes**, **2027 budget**,
+The site menu sorts 110 pages into nine topics: **Taxes**, **2027 budget**,
 **Finances**, **Spending**, **Pay and staff**, **Town Board**, **Land and
 projects**, **Elections** and **Help**. Each topic has its own colour, in the
 menu, behind its pages' titles and in both apps. The menu's search finds a page
@@ -154,9 +155,13 @@ file, `web/lib/site-menu.ts`.
 
 ### Spending
 
-**By service**
+**The whole Town**
 
+- [Spending by year](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/spending-by-year/): what the Town spent each year since 2018 and has budgeted since, as one chart. Pick a year, sort the money by service, by what it bought or by fund, and open any part to see its history. With the inflation button on, it shows that spending rose 24% from 2018 to 2025 while prices rose more.
 - [Spending by service](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/programs/): every budget from 2023 to 2027 regrouped into the seven services the State's account system says the Town performs, with pension and health costs counted and fees earned back. The lines for 2019 to 2022 do not add up to those budgets' own totals, so those years are left out.
+
+**Police, ambulance and roads**
+
 - [Police spending and crime](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/police-crime/): what the Town budgets for police, next to the Index Crime the department reports to the State.
 - [School resource officers](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/school-resource-officers/): who pays for the two police officers in the schools, and every way of paying that has been proposed.
 - [Ambulance funding](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/rvac-funding/): the Ambulance District's taxes and medical billing, its contract with the Riverhead Volunteer Ambulance Corps, the 2026 changes, and how the new headquarters would be paid for.
@@ -230,7 +235,7 @@ file, `web/lib/site-menu.ts`.
 
 - [EPCAL at Calverton](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/epcal/): the failed $40 million sale and the lawsuit, what the land earns and costs now, the plans on the table, and what the record suggests weighing before the next deal.
 - [New Justice Court at 200 Howell](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/justice-court/): the plan to move the court into the former Town Hall: the $6.5 million in bonds the Board authorized, what has not happened yet, and grants that could help.
-- [The former armory and the YMCA](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/armory/): what the State law signed in December 2026 allows, what the Town has agreed with the YMCA so far, and what it means for taxpayers.
+- [The former armory and the YMCA](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/armory/): what the State law signed in December 2026 allows, the State's $2 million grant for child care there, what the Town has agreed with the YMCA so far, and what it means for taxpayers.
 - [WoodSpring Suites rezoning](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/woodspring-hotel/): the 122-room extended-stay hotel proposed between the two Tanger centers. Five questions residents ask about the Board's resistance, each answered from the record, and what would settle them.
 - [Roads that could flash flood](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/flash-flood-roads/): the ten places the Town's 2024 plan says flood again and again (eight of the nine we could map run beside farmland), and 17 more from official records and news reports. A check of every public road, what basins to catch the water would cost at local prices, cheaper ways to cut the flooding, and who could pay.
 
@@ -277,7 +282,7 @@ file, `web/lib/site-menu.ts`.
 
 **Explained**
 
-- [Glossary of terms](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/glossary/): 99 budget, tax, debt, pay and Town Board words, each in a sentence or two.
+- [Glossary of terms](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/glossary/): 112 budget, tax, debt, pay and Town Board words, each in a sentence or two, and the words the State's budget website uses for the same things.
 - [How the Town's books work](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/accounting-basics/): separate funds, three ways of counting, the five tiers of fund balance, and the path a budget dollar takes.
 - [Budget best practices (GFOA)](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/gfoa/): this site scored against the Government Finance Officers Association's criteria for a good budget document, which take effect in 2027. On its own reading it earns 137 of 200.
 
@@ -415,6 +420,32 @@ holiday, give it a line in `web/lib/holidays.ts`, a note, a drawing in
 
 ---
 
+## Adjust for inflation
+
+A dollar bought more in 2018 than it does now, so an old figure looks smaller than it was.
+Every page that gives an earlier year's dollars has an **Adjust for inflation** button at
+its top, and the switch is in [Display settings](#display-settings) on every page. It is
+off until you turn it on, and then stays on from page to page.
+
+- **What it adds.** Beside each earlier amount, what it comes to in 2026 dollars, after a
+  "≈" sign. At the end of a passage, a line for the amounts in it: "In 2026 dollars: $2,500
+  in 1989 is about $6,897." Charts over several years are redrawn in 2026 dollars and say so.
+- **What it leaves alone.** The published figure always stays, because it is the one in the
+  record. Amounts for 2026 and later, rates, percentages, assessed values, and any amount
+  whose year the page doesn't make plain get nothing added.
+- **The index.** The Consumer Price Index for All Urban Consumers in the New York area,
+  which includes Suffolk County, from the U.S. Bureau of Labor Statistics
+  ([series CUURS12ASA0](https://data.bls.gov/timeseries/CUURS12ASA0)). Each year is the
+  average of its months. "2026 dollars" use January to November 2026.
+- **To link to it,** add `?inflation=on` to a page's address.
+
+The rules for finding an amount and its year are in `web/lib/inflation-find.ts`. The
+browser, the build and `web/scripts/verify-inflation.mjs` all use that one set. Where a
+page's year isn't in the words around an amount, `data-dollars="2024"` in its markup says
+it, and `data-dollars="none"` marks amounts that shouldn't change.
+
+---
+
 ## Display settings
 
 The **Aa** button at the top of every page changes how the site looks on your device:
@@ -448,6 +479,7 @@ The **Aa** button at the top of every page changes how the site looks on your de
   serious warning, and leads to
   [Weather and warnings](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/weather/).
   The setting gives the report, the time and the station, and turns both off.
+- **Adjust for inflation**: on or off, as [above](#adjust-for-inflation).
 - **Holiday decorations**: on or off, with today's holiday or the next one. These and the
   weather start off for the same readers as the photos.
 
@@ -479,6 +511,8 @@ This project uses publicly available records, including:
   (data.ny.gov).
 - **NYSDOT** Local Highway Inventory road mileage.
 - **Division of Criminal Justice Services** Index crime counts (data.ny.gov).
+- **Open Budget** ([openbudget.ny.gov](https://openbudget.ny.gov/userGuide.html)), the State's
+  budget website: its User Guide's words, set beside this site's in the glossary.
 - **State law**, quoted from the State Senate's text where a page cites it (Town
   Law, General Municipal Law, Public Officers Law, Election Law, Cannabis Law,
   Tax Law), and the
@@ -503,8 +537,9 @@ This project uses publicly available records, including:
 - **Federal Audit Clearinghouse**: the federal awards in the Town's audits.
 - **U.S. Department of Agriculture**: the aerial photos on the home page, from its National
   Agriculture Imagery Program.
-- **Bureau of Labor Statistics** New York-area inflation, as the St. Louis Fed
-  republishes it.
+- **Bureau of Labor Statistics**: consumer prices in the New York area, asked for from the
+  Bureau's own service each month. Years before 2017 come from the copy the St. Louis Fed
+  publishes.
 
 **Neighboring towns' own records**: budgets and salary schedules from
 Brookhaven, Southold, Southampton, Smithtown and Huntington.
@@ -607,7 +642,7 @@ supabase/             An early database design that nothing uses
 
 ## The automated data pipeline
 
-The site keeps itself current. Seven GitHub Actions workflows do the work
+The site keeps itself current. Eight GitHub Actions workflows do the work
 (times are UTC):
 
 | Workflow | When | What it does |
@@ -617,6 +652,7 @@ The site keeps itself current. Seven GitHub Actions workflows do the work
 | **Sync Town Board Meetings** (`sync-meetings.yml`) | Twice a day, 12:30 and 23:30 | Re-checks CivicClerk minutes and agenda packets and the upcoming-meeting schedule. Re-parses votes, falls back to the agenda packet when the minutes omit them, and reconciles each meeting against its official sources. Records how the Board voted on the resolutions that pages are waiting for, and refreshes attendance, each meeting's video and its transcript links. Redeploys when anything changed. |
 | **Transcribe Town Board Meetings** (`transcribe-meetings.yml`) | Weekly, Thursdays at 14:07, and on demand | Transcribes up to three meeting videos a run, newest first, with faster-whisper on the runner's CPU (about 15 minutes for a two-hour meeting). It finds the moment each resolution is read out, and finds them again in saved transcripts when a meeting's record changes. It checks the results, commits them and redeploys. |
 | **Watch for budget releases** (`watch-budget-release.yml`) | Every 15 minutes, Sept 24–Oct 6; every 30 minutes, Nov 1–21 | Checks the Town's Financial Reports page for a budget document the site hasn't parsed yet, and starts a deploy the moment one appears. The check itself downloads nothing. It skips while a deploy is already running and limits how often it can start one. |
+| **Update the price index** (`update-price-index.yml`) | Daily at 14:40 from the 11th to the 22nd | Asks the Bureau of Labor Statistics for the newest month of New York-area prices, which "Adjust for inflation" uses. Commits it and redeploys. It asks nothing once the month is in, and fails if the index falls more than two months behind. |
 | **Draft Board Follow-ups** (`draft-board-followups.yml`) | After each meeting sync or financial parse, and on demand | When the Board decides something a hand-written page depends on, or acts on a topic that has one, a Claude agent drafts the change and opens a draft pull request for the owner to read. It never merges, and it stops at once when there is nothing new. |
 | **Quality Gate** (`quality-gate.yml`) | Every pull request, and on demand | Checks ETL syntax, runs the pipeline's tests, rebuilds search and freshness data, and checks every external authority link. Then it typechecks, builds and verifies the output, and runs the browser checks. |
 
@@ -651,6 +687,7 @@ file when it can't be reached, and the run shows a warning.
 | `predict_2027.py` | The line-by-line 2027 projection |
 | `parse_road_spending.py` | Highway spending per maintained mile for the ten Suffolk towns, from State Comptroller filings and NYSDOT's road inventory |
 | `parse_police_crime.py` | Police spending next to reported Index crime. The State's figures are fetched at most weekly |
+| `fetch_price_index.py` | New York-area consumer prices, a yearly average since 1950, for "Adjust for inflation" |
 | `build_grants.py` | Grants and State and federal aid the Town received each year since 2018, by revenue account, from the State Comptroller's data, and each single audit's federal awards from the Federal Audit Clearinghouse. It stops if an audit's federal total differs from the Comptroller's. The award-by-award list (`grants-awards.json`) is hand-curated from Board resolutions |
 
 **Town Board meetings**
@@ -767,6 +804,20 @@ from other projects.
 
 ### December 2026
 
+#### Adjust for inflation
+- Every page with an earlier year's dollars has a button that sets each amount beside what
+  it comes to in 2026 dollars, and redraws the charts over time. [How it
+  works](#adjust-for-inflation).
+- **[Spending by year](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/spending-by-year/)** is
+  new: one chart of everything the Town spent, from 2018. Spending went from $76.9 million
+  in 2018 to $95.6 million in 2025. That is up 24%. After inflation it is down about 2%.
+  The idea is from New York State's Open Budget website, whose charts DataMade built and
+  [shares](https://github.com/datamade/ny-budget).
+- **The glossary** has 13 more words, clearer entries for 11 others, and a table of the
+  words the State's budget website uses for the same things.
+- The site and this page say "Riverhead, NY" where people first meet them. There are other
+  Riverheads, in England and New Zealand.
+
 #### Campaign finance, one person at a time (`/campaign-finance`)
 The page had grown to ten screens on a laptop and 131 dollar figures, and still
 didn't say who funds anyone until a reader pressed Refresh. It now opens with a
@@ -877,7 +928,8 @@ and committees.
   Assessors and the Town Justices join the Town Board. A new section lists the
   committees open for Riverhead on the State's list and shows a new one by itself.
 - **The former armory** (`/armory`): the Governor signed the law on December 19
-  that lets the Town lease it to the YMCA. No lease has been signed.
+  that lets the Town lease it to the YMCA. On December 21 the State awarded the YMCA
+  $2 million toward a child care center there. No lease has been signed.
 - **Town Square** (`/town-square`): the hotel's tax-break application, and the
   December 7 hearing, which closed with no decision.
 - **Credit rating** (`/credit-rating`) shows the State Comptroller's fiscal

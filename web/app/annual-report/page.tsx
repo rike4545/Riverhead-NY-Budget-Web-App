@@ -246,7 +246,7 @@ export default function AnnualReportPage() {
         </div>
         <p style={{ color: 'var(--rbl-text-muted)', fontSize: 13, marginTop: 12, lineHeight: 1.5 }}>
           Source: {afr2025.source.title}, which is not audited; for the General Fund the audited figures are at the top
-          of this page. {afr2025.note} Enterprise funds (Water, Sewer) and some others report
+          of this page. {afr2025.note} <Term id="enterprise-fund">Enterprise funds</Term> (Water, Sewer) and some others report
           &quot;net position&quot; rather than fund balance, shown here as &quot;—&quot;.
         </p>
       </section>

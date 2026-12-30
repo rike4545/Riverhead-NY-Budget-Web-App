@@ -36,7 +36,7 @@ export default function PageShell({ title, subtitle, children, hero, contents = 
             <span className="rbl-brand-mark" aria-hidden="true">RB</span>
             <span>
               <strong className="brand-name">Riverhead Budget Live</strong>
-              <span className="brand-subtitle">Town finances, explained</span>
+              <span className="brand-subtitle">Riverhead, NY finances, explained</span>
             </span>
           </a>
           <div className="header-tools">

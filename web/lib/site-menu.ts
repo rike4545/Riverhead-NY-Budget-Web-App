@@ -53,8 +53,11 @@ export const GROUPS: Topic[] = [
     ] },
   ] },
   { label: 'Spending', key: 'spending', hint: 'Police, roads, contracts and checks', sections: [
-    { title: 'By service', links: [
-      ['Spending by service', `${base}/programs/`], ['Police spending and crime', `${base}/police-crime/`], ['School resource officers', `${base}/school-resource-officers/`], ['Ambulance funding', `${base}/rvac-funding/`], ['Road spending', `${base}/road-spending/`],
+    { title: 'The whole Town', links: [
+      ['Spending by year', `${base}/spending-by-year/`], ['Spending by service', `${base}/programs/`],
+    ] },
+    { title: 'Police, ambulance and roads', links: [
+      ['Police spending and crime', `${base}/police-crime/`], ['School resource officers', `${base}/school-resource-officers/`], ['Ambulance funding', `${base}/rvac-funding/`], ['Road spending', `${base}/road-spending/`],
     ] },
     { title: 'Against the budget', links: [
       ['Budget vs. actual spending', `${base}/budget-accuracy/`], ['Budget changes the Board approved', `${base}/budget-changes/`], ['Budget reconciliation', `${base}/budget-reconciliation/`], ['Unusual spending patterns', `${base}/outliers/`], ['Department efficiency', `${base}/department-efficiency/`],

@@ -357,7 +357,7 @@ export const glossary: Record<string, GlossaryEntry> = {
   reappropriation: {
     term: 'Reappropriation',
     category: 'Spending',
-    plain: 'A State budget word: approving again the part of an earlier appropriation that wasn’t spent, so that it can still be used. The Town’s yearly budget has no such step. Its unspent money lapses, and a capital project’s money simply carries on.',
+    plain: 'A State budget word: approving again the part of an earlier appropriation that wasn’t spent, so that it can still be used. The Town’s yearly budget has no such step. Its unspent money lapses, and a capital project’s money carries on.',
   },
   expenditure: {
     term: 'Expenditure',
@@ -368,7 +368,7 @@ export const glossary: Record<string, GlossaryEntry> = {
   disbursement: {
     term: 'Disbursement',
     category: 'Spending',
-    plain: 'Money actually paid out. The State’s financial plan counts spending this way, when the cash goes out. The Town counts an expenditure when a bill comes due, so the two can put the same cost in different years.',
+    plain: 'Money paid out. The State’s financial plan counts spending this way, when the cash goes out. The Town counts an expenditure when a bill comes due, so the two can put the same cost in different years.',
     see: { label: 'How the Town’s books work', href: '/accounting-basics/' },
   },
   'function-code': {
@@ -683,17 +683,17 @@ export const glossary: Record<string, GlossaryEntry> = {
  * State's own agencies and accounts, and have no match in a town's budget.
  */
 export const STATE_GUIDE = { label: 'Guide to Budget Terms', publisher: 'New York State Division of the Budget', url: 'https://openbudget.ny.gov/userGuide.html' }
-export const stateWords: { state: string; town: string; id: string; note?: string }[] = [
-  { state: 'Functional area', town: 'Functional area, from the account’s function code', id: 'functional-area' },
-  { state: 'Financial Plan category', town: 'Object of expenditure', id: 'object-code' },
-  { state: 'Personal service', town: 'Personal services', id: 'personal-services' },
-  { state: 'Non-personal service', town: 'Contractual', id: 'contractual' },
-  { state: 'General State charges: fringe benefits', town: 'Employee benefits', id: 'employee-benefits' },
-  { state: 'Aid to localities, or local assistance grants', town: 'State aid, once it reaches the Town', id: 'state-aid' },
-  { state: 'Disbursement', town: 'Expenditure', id: 'disbursement', note: 'The State counts cash paid. The Town counts what it owes for the year.' },
-  { state: 'Recommended appropriation', town: 'The Tentative Budget’s figure', id: 'tentative-budget' },
-  { state: 'Reappropriation', town: 'No match', id: 'reappropriation', note: 'The Town’s unspent money lapses, and a capital project’s carries on.' },
-  { state: 'Agency fund', town: 'Custodial fund', id: 'custodial-fund', note: 'The accounting rules changed the name.' },
+export const stateWords: { state: string; /** The heading it has in the State's guide. */ guide: string; town: string; id: string; note?: string }[] = [
+  { state: 'Functional area', guide: 'Functional Area', town: 'Functional area, from the account’s function code', id: 'functional-area' },
+  { state: 'Financial Plan category', guide: 'Financial Plan Category', town: 'Object of expenditure', id: 'object-code' },
+  { state: 'Personal service', guide: 'Personal Service', town: 'Personal services', id: 'personal-services' },
+  { state: 'Non-personal service', guide: 'Non-Personal Service', town: 'Contractual', id: 'contractual' },
+  { state: 'General State charges: fringe benefits', guide: 'Fringe Benefits', town: 'Employee benefits', id: 'employee-benefits' },
+  { state: 'Aid to localities, or local assistance grants', guide: 'Aid to Localities', town: 'State aid, once it reaches the Town', id: 'state-aid' },
+  { state: 'Disbursement', guide: 'Disbursements', town: 'Expenditure', id: 'disbursement', note: 'The State counts cash paid. The Town counts what it owes for the year.' },
+  { state: 'Recommended appropriation', guide: 'Recommended Appropriations', town: 'The Tentative Budget’s figure', id: 'tentative-budget' },
+  { state: 'Reappropriation', guide: 'Reappropriation', town: 'No match', id: 'reappropriation', note: 'The Town’s unspent money lapses, and a capital project’s carries on.' },
+  { state: 'Agency fund', guide: 'Agency Funds', town: 'Custodial fund', id: 'custodial-fund', note: 'The accounting rules changed the name.' },
 ]
 
 export function lookup(key: string): GlossaryEntry | undefined {

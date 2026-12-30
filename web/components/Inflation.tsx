@@ -9,13 +9,19 @@ import { BASE_YEAR, PRICE_INDEX, TODAYS, inTodays } from '../lib/inflation'
 // pages those are and marks them (scripts/mark-inflation.mjs), and site.css shows the button and the note only there. The
 // amounts themselves are added by components/InflationNotes.tsx, and the charts carry a second version of their own.
 
-export function InflationButton() {
+/** Whether the switch is on, for a tool that redraws itself. Off until the page is in the browser. */
+export function useInflation() {
   const [on, setOn] = useState(false)
   useEffect(() => {
     const read = () => setOn(inflation.on())
     read()
     return onDisplayChange(read)
   }, [])
+  return on
+}
+
+export function InflationButton() {
+  const on = useInflation()
   return (
     <button type="button" className="rbl-inflation-button" aria-pressed={on} onClick={() => inflation.set(!on)}>
       {on ? <Check aria-hidden="true" size={16} strokeWidth={2.5} /> : <CircleDollarSign aria-hidden="true" size={16} strokeWidth={2.25} />} Adjust for inflation

@@ -5,9 +5,12 @@
 // - every "where it matters" link is a page the build exports;
 // - the built glossary shows every term;
 // - the built accounting page shows each fund-balance tier and the total from
-//   the 2025 audit (lib/audits.ts), and every concept from lib/budget-concepts.ts.
+//   the 2025 audit (lib/audits.ts), and every concept from lib/budget-concepts.ts;
+// - the State's budget words on /glossary/ are words in its own guide, whose passages
+//   are kept in etl/data/state-budget-terms/guide.json, and each points at one of ours.
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs'
 import { join } from 'node:path'
+import { load } from './load-ts.mjs'
 
 const root = process.cwd()
 const fail = (m) => { console.error(`VOCABULARY VERIFY FAILED: ${m}`); process.exitCode = 1 }
@@ -64,6 +67,16 @@ else {
     if (!html.includes(norm(e.term.replace(/\\'/g, "'")))) fail(`the glossary page does not show "${e.term}"`)
     if (!raw.includes(`id="term-${e.id}"`)) fail(`the glossary page has no anchor for ${e.id}`)
   }
+}
+
+const { STATE_GUIDE, stateWords } = load('lib/glossary.ts')
+const guide = JSON.parse(readFileSync(join(root, '../etl/data/state-budget-terms/guide.json'), 'utf8'))
+if (guide.url !== STATE_GUIDE.url) fail(`the glossary cites ${STATE_GUIDE.url}, and the passages kept are from ${guide.url}`)
+if (stateWords.length < 8) fail(`only ${stateWords.length} of the State's words are matched with the Town's`)
+for (const w of stateWords) {
+  if (!guide.terms[w.guide]) fail(`"${w.state}" has no passage kept under "${w.guide}"`)
+  if (!ids.has(w.id)) fail(`"${w.state}" points at ${w.id}, which has no entry`)
+  if (existsSync(gloss) && !text(gloss).includes(norm(`${w.state} ${w.town}`))) fail(`the glossary page does not set "${w.state}" beside "${w.town}"`)
 }
 
 const audits = src('lib/audits.ts')

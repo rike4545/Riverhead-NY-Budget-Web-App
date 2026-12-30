@@ -49,7 +49,15 @@ export function findAmounts<N>(root: N, v: View<N>): Note<N>[] {
     if (v.tag(n) === '#text') return v.text(n)
     if (v.skip(n)) return ''
     if (v.tag(n) === 'br') return '\n'
-    const inside = v.kids(n).map((k) => (v.layout(n) === 'row' ? ` ${words(k)} ` : words(k))).join('')
+    let inside = ''
+    for (const k of v.kids(n)) {
+      const next = words(k)
+      // "2018" and a small "Tentative" set beside it are two words, though nothing in the text comes between them.
+      const apart = v.layout(n) === 'row' || (v.tag(k) !== '#text' && /\d$/.test(inside) && /^[A-Za-z]/.test(next))
+      inside += apart ? ` ${next} ` : next
+    }
+    // Words marked "none" say for themselves what their amounts come to, so theirs aren't amounts to adjust.
+    if (v.attr(n, 'data-dollars') === 'none') inside = inside.replace(/\$/g, '')
     return v.layout(n) === 'inline' ? inside : `\n${inside}\n`
   }
   const tidy = (s: string) => s.replace(/[ \t\u00a0]+/g, ' ').replace(/ ?\n[\s]*/g, '\n').trim()

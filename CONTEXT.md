@@ -4,9 +4,11 @@ Short working state for the next session (person or AI). Read this first, then `
 Keep it under ~40 lines. Update it at the end of every working session. This repo is public: keep this file technical — no credentials, business plans or private notes.
 
 ## Current focus
-- Riverhead Budget Live: Town budgets, taxes, payroll and Board decisions in plain English, traced to official records.
+- Riverhead, NY Budget Live: Town budgets, taxes, payroll and Board decisions in plain English, traced to official records.
 - Live since December 23, 2026 (PR #256, with Android PR #68 and iOS PR #94): the nine-topic menu, the new look, Board attendance since 2015, terms of office, and pages on downtown parking, a communications plan and the train station. `DESIGN.md` has the look's rules.
 - Live since December 24, 2026 (PR #264, with Android PR #74 and iOS PR #102): dark mode by the sun, decorations by themselves, Riverhead's weather and `/weather/`, every page held to WCAG 2.2 AA, and pages on vacant homes, the Town's website and this site's accessibility.
+- Live since December 25, 2026 (PR #268): snow that looks like snow, `/snow`, and the weather from both airports.
+- In review (December 30, 2026): "Adjust for inflation" on every page, the State's child care grant on `/armory/`, `/spending-by-year/`, the State's budget words in the glossary, and "Riverhead, NY" where people first meet the site.
 
 ## Decisions locked
 - 2027 budget adoption reflected (PR #224).
@@ -16,6 +18,9 @@ Keep it under ~40 lines. Update it at the end of every working session. This rep
 - The menu lives in `web/lib/site-menu.ts`. A page's topic, colour and last list all come from it. The README's page list follows it: when a page is added, renamed or moved, change both.
 - All three repos are under CC BY 4.0 since November 11, 2026.
 - Dark mode is automatic: from sunset to sunrise in Riverhead (`lib/sun.ts`) and on a dark device. Holiday decorations go up by themselves on each holiday's own days (`onItsOwn` in `lib/holidays.ts`, rules in `DESIGN.md`); `/festive` in a search box shows the full set, `/tomcat` flies an F-14 and `/snow` lets it snow. The top of each page draws Riverhead's weather from api.weather.gov (`lib/weather.ts`: station KFOK, or KHWV when KFOK is silent or when only KHWV sees rain or snow, which the page calls "nearby"), kept slight on purpose, with a line under it that leads to `/weather/`. Browser checks run at midday with decorations and weather off (`scripts/steady.mjs`), so they pass at any hour and never ask the Weather Service.
+- "Adjust for inflation" never changes a published figure: it adds a second amount in 2026 dollars and redraws year charts. One set of rules finds an amount and its year (`lib/inflation.ts`, `lib/inflation-find.ts`) and the browser, the build (`scripts/mark-inflation.mjs`) and `verify-inflation.mjs` all use it. Mark an amount the rules read wrongly with `data-dollars` (CLAUDE.md). Prices are the Bureau of Labor Statistics' for the New York area, in `web/public/data/price-index.json`; `update-price-index.yml` adds each month. The base year moves by itself to the newest year with six months of prices, so 2027 becomes "today" in mid-July 2027.
+- `/spending-by-year/` adds up every line of the Town's Budget Supplements (`lib/spending-by-year.ts`): what was spent from 2018, which each Supplement prints two years later, then the adopted budgets since. The file says what is left out, and why. The page follows New York State's Open Budget site (ideas only; see `.claude/references/provenance.md`).
+- "Riverhead, NY" goes in page titles, the header, the home page's heading, the footer and the README's title; running text says "Riverhead".
 - `/weather/` shows the National Weather Service's own words, live (`lib/nws.ts`): zone NYZ079 for land, ANZ331 and ANZ340 for the water, and a county warning only when its shape is over the Town. It never says there are no warnings unless the Service has just said so. The checks play back its answers from the storm of December 24, 2026 (`scripts/weather-service.mjs`).
 - Inside the iPhone app's web view the theme follows the app and there are no decorations, commands or weather. Neither app has a native copy.
 - Riverhead's colors (Display settings) are the Town seal's, read from the Town's website. No resolution found so far names exact shades. The home page's photos are the USDA's 2024 aerial ones, in the public domain (`lib/riverhead-photos.ts`). Both are website only; neither app has them.
@@ -49,12 +54,13 @@ CI's browser check (`scripts/verify-browser.mjs`) holds every page to WCAG 2.2 A
 - `/flash-flood-roads/`: the State's Green Resiliency Grant closes January 29, 2027. After that, say whether the Town applied and reword "Who could pay". Its water quality grants open in May 2027. The Town's contract prices run to February 19, 2027. No list of roads flooded in the December 24, 2026 storm had been published by December 25: add any the Town or the Weather Service names (a new place needs a position in `places.json` and a rerun of `roads.py`).
 - `/town-website/`: test again after the Town changes its site, and before April 2028. No one who uses a screen reader has tested our own site yet. Accessibility problems with the site or either app are reported at https://rb98.xyz/index.html#support: use that address wherever accessibility contact information appears.
 - `/social-security/` quotes the 2026 Trustees Report. The next report is due in 2027.
+- `/armory/`: update when a lease with the YMCA comes to the Board. The State's $2 million for child care (December 21, 2026) is in `armory.json`, quoted from `etl/data/armory/state-grant.txt`.
 - Watch for a Board vote or hearing on paid parking (`agent-topics.json` lists it).
 - Figures the UNSLOP detector flagged as `invented-stat` (11 hits in `web/app` and `web/components`) need source checks.
 - No page has an `og:image` (needs an image asset). 62 pages have titles over 70 characters.
 - Render-blocking CSS (70 to 140 ms), legacy JavaScript (about 12 KiB) and Google Analytics main-thread cost: product and analytics decisions.
 
 ## Pick up here
-Review and merge the open pull request, which makes snow look like snow, adds `/snow` and reads both airports. It is website only: neither app draws the weather. (The 2027 meeting dates, PR #267, and `/flash-flood-roads/`, PR #266, went live on December 25 with their app pull requests.) Next: the County's certified count when it comes, the first scheduled check for new campaign committees (December 28), and the State's flood grant deadline (January 29).
+Review and merge the open website pull request ("Adjust for inflation" and `/spending-by-year/`), then the app pull requests that go with it. After that, look at next month's prices when they come in (about January 13): the workflow should commit December and leave 2026 as the base year. Still ahead: the County's certified count when it comes, the first scheduled check for new campaign committees (December 28), and the State's flood grant deadline (January 29).
 
-_Last updated: 2026-12-25_
+_Last updated: 2026-12-30_

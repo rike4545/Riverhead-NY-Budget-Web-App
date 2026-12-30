@@ -1,5 +1,6 @@
 import PageShell from '../../components/PageShell'
 import PlainCallout from '../../components/PlainCallout'
+import Term from '../../components/Term'
 import { ABO_REVIEW, EXEMPTION_LABELS, IDA_FINANCES, hadBreaks, latestYear, totals, type ExemptionKey, type IdaData } from '../../lib/ida'
 import data from '../../public/data/ida.json'
 
@@ -162,7 +163,7 @@ export default function IdaPage() {
             </tbody>
           </table>
         </div>
-        <p style={{ ...help, margin: '10px 0 0' }}>Jobs are full-time equivalents at projects with tax breaks, as each company reported them that year.</p>
+        <p style={{ ...help, margin: '10px 0 0' }}>Jobs are <Term id="fte">full-time equivalents</Term> at projects with tax breaks, as each company reported them that year.</p>
       </section>
 
       <section style={card} aria-labelledby="projects">

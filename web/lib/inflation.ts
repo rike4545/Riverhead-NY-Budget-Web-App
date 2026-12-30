@@ -89,7 +89,7 @@ const NOT_A_YEAR = [
   /\b(?:19|20)\d\d-\d{2,4}\b(?!-\d)/g, // Resolution 2026-642 (a date, 2026-07-21, stays)
   /\b(?:Resolution|Res\.?|Local Law|Chapter|Statement|Opinion|No\.|L\.)\s?(?:No\. ?)?[\d-]+ (?:of|\/) ?(?:19|20)\d\d\b/gi, // Resolution 918 of 2011
   /\b(?:Series|Contract|Agreement|Law|Act|Code|Referendum|bonds?|notes?|vehicles?|model) \(? ?(?:of )?(?:19|20)\d\d\b/gi, // the 2018 bonds, whenever the amount is from
-  /\b(?:[A-Z]{1,2}\d{0,2}|functions?|accounts?|codes?|line) ?(?:19|20)\d\d\b/g, // account codes run from 1010 to 9990: "A01 1989"
+  /\b(?!FY)(?:[A-Z]{1,2}\d{0,2}|functions?|accounts?|codes?|line) ?(?:19|20)\d\d\b/g, // account codes run from 1010 to 9990: "A01 1989"
   /\b(?:19|20)\d\d (?:Series|Bonds?|refunding|contract|agreement|referendum|law|rules|census|Census)\b/g, // named for the year they began in
   /[$#]\s?[\d,.]+/g,
   /\b\d[\d,]*,\d{3}\b/g,

@@ -48,7 +48,7 @@ export default function GlossaryPage() {
             {stateWords.map((w) => (
               <tr key={w.state} style={{ borderBottom: '1px solid var(--rbl-border-subtle)' }}>
                 <th scope="row" style={{ padding: 8, color: 'var(--rbl-text-strong)', textAlign: 'left', verticalAlign: 'top' }}>{w.state}</th>
-                <td data-label="The Town says" style={{ padding: 8, verticalAlign: 'top' }}>{w.town}</td>
+                <td data-label="The Town says" className="rbl-stack-prose" style={{ padding: 8, verticalAlign: 'top' }}>{w.town}</td>
                 <td data-label="What each means here" className="rbl-stack-prose" style={{ padding: 8, verticalAlign: 'top', lineHeight: 1.5 }}>
                   {w.note && <>{w.note} </>}<a href={`#term-${w.id}`} style={link}>{glossary[w.id].term}</a>
                 </td>

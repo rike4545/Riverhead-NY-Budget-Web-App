@@ -1,0 +1,27 @@
+{
+ "title": "Guide to Budget Terms",
+ "publisher": "New York State Division of the Budget",
+ "url": "https://openbudget.ny.gov/userGuide.html",
+ "retrieved": "2026-12-27",
+ "sha256": "18d1c145f0b626c27d72a23307fd225842274123eba1d711069299f20dcc4616",
+ "note": "The passages behind the State words on /glossary/, word for word. web/scripts/verify-vocabulary.mjs checks the page’s words against them.",
+ "terms": {
+  "Functional Area": "Functional Area A grouping of State agency spending by general programmatic purpose. For example, the functional area of higher education includes spending for SUNY, CUNY, and the Higher Education Services Corporation.",
+  "Financial Plan Category": "Financial Plan Category These are the major spending categories of the State, crossing all functional areas. For example, personal service costs are for salaries and non-wage compensation for State employees and certain payments to non-State employees.",
+  "Personal Service": "Personal Service Includes the payment of salaries and compensation for State employees.",
+  "Non-Personal Service": "Non-Personal Service Includes payments for miscellaneous contractual obligations, supplies and materials, travel, rentals and repairs, utilities, postage and shipping, printing, telephone, and other operating costs.",
+  "Fringe Benefits": "Fringe Benefits: Contributions to pension systems, the employer’s share of Social Security contributions, employer contributions toward the cost of health insurance, workers compensation and unemployment insurance, and contributions to union employee benefit funds which provide vision care and other services.",
+  "Fixed Costs": "Fixed Costs: For State payments in lieu of taxes, as well as payments for local assessments on State-owned land, judgments against the State pursuant to the Court of Claims Act, defense(s) by private counsel or alternatively payments on behalf of State officers and employees in civil judicial proceedings.",
+  "Local Assistance Grants": "Local Assistance Grants Include payments to counties, cities, towns, villages, school districts and other local entities, as well as certain financial assistance to, or on behalf of, individuals and nonprofit organizations.",
+  "Aid to Localities": "Aid to Localities - This category includes all appropriations for aid to localities, regardless of fund source.",
+  "Recommended Appropriations": "Recommended Appropriations Appropriations recommended for the next fiscal year. As explained above, appropriations represent an authorization to incur spending obligations during the fiscal year, up to the specified amount. Cash payments for those obligations may occur during the fiscal year of the appropriation or during the first part of the ensuing fiscal year.",
+  "Reappropriation": "Reappropriation A prior-year or current-year appropriation which will not be fully spent by the end of the current fiscal year and which has been recommended for extension. Reappropriations are commonly used in the case of federally funded programs and capital projects where the funding amount is intended to support activities that may span several fiscal years.",
+  "Agency Funds": "Agency Funds Accounts for funds held by the State in a purely custodial capacity. Cash is held temporarily until disbursements are made to individuals, private organizations, or other governments.",
+  "Internal Service Funds": "Internal Service Funds Account for the financing of goods or services supplied by one State agency to other State agencies or governmental units on a cost-reimbursement basis.",
+  "Enterprise Funds": "Enterprise Funds Account for operations that are similar to private business enterprises.",
+  "Encumbrance": "Encumbrance A mechanism for reserving all or a portion of an appropriation for future expenditure. Entering into a contract usually requires an encumbrance, although the funds will be expended or disbursed over a period of several months. Encumbrance accounting enables management to avoid spending in excess of authorized appropriations.",
+  "Full Time Equivalent (FTE)": "Full Time Equivalent (FTE) A unit of measure which is equal to one filled, full-time, annual-salaried position. The table provides a point in-time projection of filled, full-time, annual salaried positions. In understanding the definition of FTE, it is important to note that the FTE is a unit of measure which identifies filled, full-time, annual salaried positions rather than people.",
+  "Appropriation": "Appropriation Statutory authorization to make expenditures during a specific State fiscal year and to make disbursements for the purposes designated up to the stated amount of the appropriation. Appropriations are authorizations, rather than mandates, to spend. Disbursements need not, and generally do not, equal the amount of the appropriation from which they were made since less than the full amount of the appropriation is usually spent within the fiscal year to which it pertains.",
+  "Disbursements": "The State’s Financial Plan and reporting includes only those payments made pursuant to an appropriation and paid from funds available in the State Treasury."
+ }
+}
