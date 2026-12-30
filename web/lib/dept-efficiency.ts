@@ -159,6 +159,14 @@ export function departmentMeasures(lines: HistoryLine[], n: EffNaming, actualYea
   return out.sort((a, b) => b.latestActual - a.latestActual)
 }
 
+// ── What a day costs ──────────────────────────────────────────────────────────
+
+/** 365, or 366 in a leap year. */
+export const daysIn = (year: number) => (Date.UTC(year + 1, 0, 1) - Date.UTC(year, 0, 1)) / 86_400_000
+
+/** A year's money spread evenly over the year, which is often called a run rate. */
+export const spread = (amount: number, year: number) => ({ day: amount / daysIn(year), month: amount / 12, year: amount })
+
 // ── Survey kits ───────────────────────────────────────────────────────────────
 
 export type SurveyQuestion = { text: string; kind: 'scale' | 'yesno' | 'open' | 'choice'; choices?: string[] }

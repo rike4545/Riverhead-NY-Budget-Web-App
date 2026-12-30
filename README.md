@@ -173,7 +173,7 @@ file, `web/lib/site-menu.ts`.
 - [Budget changes the Board approved](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/budget-changes/): every resolution adopted in 2026 that changes a Town budget, totalled by where the money came from: savings, borrowing, grants and aid, or fees. It updates itself when a meeting's records arrive.
 - [Budget reconciliation](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/budget-reconciliation/): the 2026 adopted budget beside the same budget with every adopted budget resolution applied, line by line, and the resolutions that may need a second look.
 - [Unusual spending patterns](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/outliers/): yearly swings of at least 20% and $100,000 in any of the 19 funds since 2020; patterns across funds, such as revenue beating its estimate every year since 2021; and what electricity, fuel, supplies and other recurring needs have cost since 2018. A flag is a place to start asking, not a finding.
-- [Department efficiency](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/department-efficiency/): 84 departments and cost centers compared on spending, growth, cost per resident and distance from budget, with questions for a review and survey kits to print. Anything a department enters about its own service stays in that browser.
+- [Department efficiency](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/department-efficiency/): what each department costs a day, a month and a year, and how 84 departments and cost centers compare on spending, growth, cost per resident and distance from budget, with questions for a review and survey kits to print. Anything a department enters about its own service stays in that browser.
 
 **Contracts and lawyers**
 
@@ -1166,8 +1166,9 @@ There are gaps:
 - **State of the Town addresses** (`/state-of-the-town`): what State law requires
   (a yearly financial report, not a speech), and what each Supervisor since 2010
   did.
-- **Department efficiency** (`/department-efficiency`): 84 departments and cost
-  centers compared, with questions for a review and survey kits to print.
+- **Department efficiency** (`/department-efficiency`): what each
+  department costs a day, a month and a year, and how 84 departments and cost
+  centers compare, with questions for a review and survey kits to print.
 - **Fiscal impact statement helper** (`/fiscal-impact-helper`) and **Resolution
   builder** (`/resolution-builder`), for Town staff.
 - **Glossary of terms** (`/glossary`) and **How the Town's books work**

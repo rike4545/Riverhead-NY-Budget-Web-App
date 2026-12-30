@@ -8,7 +8,8 @@ Keep it under ~40 lines. Update it at the end of every working session. This rep
 - Live since December 23, 2026 (PR #256, with Android PR #68 and iOS PR #94): the nine-topic menu, the new look, Board attendance since 2015, terms of office, and pages on downtown parking, a communications plan and the train station. `DESIGN.md` has the look's rules.
 - Live since December 24, 2026 (PR #264, with Android PR #74 and iOS PR #102): dark mode by the sun, decorations by themselves, Riverhead's weather and `/weather/`, every page held to WCAG 2.2 AA, and pages on vacant homes, the Town's website and this site's accessibility.
 - Live since December 25, 2026 (PR #268): snow that looks like snow, `/snow`, and the weather from both airports.
-- In review (December 30, 2026): "Adjust for inflation" on every page, the State's child care grant on `/armory/`, `/spending-by-year/`, the State's budget words in the glossary, and "Riverhead, NY" where people first meet the site.
+- Live since December 30, 2026 (PR #269, with Android PR #79 and iOS PR #106): "Adjust for inflation" on every page with earlier years' dollars, the State's child care grant on `/armory/`, `/spending-by-year/`, the State's budget words in the glossary, and "Riverhead, NY" where people first meet the site.
+- In review: what each department costs a day, a month and a year, on `/department-efficiency/` (`components/DepartmentRates.tsx`) and in both apps' department screens. The whole Town's figure is `/spending-by-year/`'s; departments' own lines leave out benefits.
 
 ## Decisions locked
 - 2027 budget adoption reflected (PR #224).
