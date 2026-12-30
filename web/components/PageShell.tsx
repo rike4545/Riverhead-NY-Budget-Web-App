@@ -52,12 +52,14 @@ export default function PageShell({ title, subtitle, children, hero, contents = 
             <div className="rbl-wrap">
               <h1>{title}</h1>
               <p>{subtitle}</p>
-              <div className="rbl-page-tools">
-                <TopicLink />
-                {contents && <OnThisPage />}
-                <InflationButton />
+              <div className="rbl-page-row">
+                <div className="rbl-page-tools">
+                  <TopicLink />
+                  {contents && <OnThisPage />}
+                  <InflationButton />
+                </div>
+                <div className="rbl-page-notes"><DisclaimerBanner dated={!live} /></div>
               </div>
-              <div className="rbl-page-notes"><DisclaimerBanner dated={!live} /></div>
               <div className="rbl-page-side"><TownShape className="rbl-page-town" /><WeatherLink /></div>
               <InflationNote />
             </div>
