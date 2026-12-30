@@ -124,5 +124,6 @@ export const question = {
     keep(ASKED, 'yes')
     return kept(ASKED) !== null
   },
-  answer(to: Level) { decorations.set(to); weather.set(to) },
+  /** The answer goes for the weather drawing too, unless a reader has already said how much of that they want. */
+  answer(to: Level) { decorations.set(to); if (!weather.said()) weather.set(to) },
 }

@@ -15,7 +15,8 @@ export async function checkHolidays(browser, site, axeUrl) {
     const context = await browser.newContext({ deviceScaleFactor: 1, viewport: { width: 1280, height: 760 }, ...options })
     const page = await context.newPage(), when = new Date(day.includes('T') ? day : `${day}T19:00:00Z`)
     if (contrast) await page.emulateMedia({ contrast })
-    await plain(context, auto && 'rbl-decorations')
+    // A reader who is asked has chosen nothing yet, the weather included, so the Weather Service is kept out instead.
+    if (ask) await context.route(/api\.weather\.gov/, (route) => route.abort()); else await plain(context, auto && 'rbl-decorations')
     if (!ask) await context.addInitScript(() => { try { localStorage.setItem('rbl-effects-asked', 'yes') } catch { /* a page with no storage */ } })
     if (saveData) await context.addInitScript(() => Object.defineProperty(navigator, 'connection', { value: { saveData: true } }))
     page.setDefaultTimeout(8000)
@@ -121,6 +122,11 @@ export async function checkHolidays(browser, site, axeUrl) {
   })
   run('the question, then /festive', '2026-12-30', PAGE, { auto: true, ask: true }, async (p, is) => {
     is(await asks(p), 'it does not come'); await type(await box(p), '/festive'); is(await note(p).waitFor().then(() => true, () => false) && await card(p).count() === 0, 'it stays up beside a holiday’s note')
+  })
+  run('the question, for a reader who had turned the weather off', '2026-12-30', PAGE, { auto: true, ask: true }, async (p, is, open, context) => {
+    await context.addInitScript(() => { if (!localStorage.getItem('rbl-weather')) localStorage.setItem('rbl-weather', 'off') }); await p.evaluate(() => localStorage.removeItem('rbl-effects-asked')); await open(NEXT)
+    is(await asks(p), 'it does not come'); const says = await card(p).innerText(); is(says.includes('Off hides them.') && !says.includes('weather'), `it speaks of a weather drawing that is off: “${says}”`)
+    await answer(p, 'A little'); is(await saved(p) === 'little,off', `the answer changes the weather they had chosen: ${await saved(p)}`)
   })
   run('no question for a reader who has chosen', '2026-12-30', PAGE, { auto: true, ask: true }, async (p, is, open, context) => {
     await context.addInitScript(() => localStorage.setItem('rbl-decorations', 'on')); await p.evaluate(() => localStorage.removeItem('rbl-effects-asked')); await open(NEXT); is(await goesUp(p) && await silent(p), 'it asks anyway')
