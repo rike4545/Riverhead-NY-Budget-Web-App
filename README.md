@@ -839,7 +839,8 @@ from other projects.
   inflation is counted: about 8% less for civilian staff, 5% for a police officer at the
   top step and 20% for a council member. Most people are still ahead, because they moved up steps or were promoted.
 - **Is the Town saving money?** On each job, yes: about $1.8 million a year in all. On the
-  total, no. The list has 34 more salaries than in 2019, and they cost more than that.
+  total, no. The list has 34 more salaries than in 2019, and costs $1.3 million a year more
+  after inflation.
 - **Why 2019 and not 2018.** The January 2018 list still had police at 2015 pay, because
   their contract had run out. The page has each contract since then, in its own words.
 

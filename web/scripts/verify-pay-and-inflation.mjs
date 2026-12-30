@@ -110,9 +110,10 @@ const inTown = then.filter((r) => !/^Sewer/.test(r.group))
 if (now.some((r) => /^Sewer/.test(r.group))) fail('the 2026 list now has sewer staff: compare the whole list with them in')
 const listed2019 = d.lists.find((l) => l.year === 2019)
 if (listed2019.salaries !== inTown.length) fail(`${listed2019.salaries} salaries for 2019 in the file, ${inTown.length} on the list`)
-has(`grown by ${now.length - inTown.length} salaries`)
+has(`the Town’s list has grown by ${now.length - inTown.length} salaries`)
+has(`had ${inTown.length} salaries in 2019 and has ${now.length} now`)
 const whole = sum(now, (r) => r.annual) - listed2019.pay * rise
-has(`costs $${(whole / 1e6).toFixed(1)} million a year more than in 2019, after inflation`)
+has(`so the whole list costs $${(whole / 1e6).toFixed(1)} million a year more than in 2019, after inflation`)
 
 // What the page says in words has to stay true as prices change.
 if (!(whole > kept - paid - 1e6 && whole > 0)) fail('the whole list no longer costs more than in 2019: rewrite “not on the total”')

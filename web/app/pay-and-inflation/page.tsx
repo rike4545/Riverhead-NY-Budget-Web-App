@@ -80,7 +80,7 @@ export default function PayAndInflationPage() {
           </p>
           <p style={{ margin: 0 }}>
             <strong>The Town: a saving on each job, but not on the total.</strong> Pay that had kept up would cost about {millions(ALL.saved)} more a
-            year. The Town also has {more} more salaries on its list than in {START}, and they cost more than it saved.
+            year. But the Town’s list has grown by {more} salaries, so the whole list costs {millions(grew)} a year more than in {START}, after inflation.
           </p>
         </PlainCallout>
       </div>
@@ -143,8 +143,8 @@ export default function PayAndInflationPage() {
           got {four(-BY_KIND.manager.saved)} more than prices would have given them.
         </p>
         <p style={prose}>
-          On the total, no. The Town’s January list has grown by {more} salaries, so the whole list costs {millions(grew)} a year more than
-          in {START}, after inflation.
+          On the total, no. The January list had {LIST.then.salaries} salaries in {START} and has {LIST.now.salaries} now. The whole list
+          costs {millions(grew)} a year more, after inflation.
         </p>
         <div style={{ overflowX: 'auto' }}>
           <table className="rbl-stack" style={{ width: '100%', maxWidth: 680, borderCollapse: 'collapse', fontSize: 15 }}>
@@ -230,8 +230,8 @@ export default function PayAndInflationPage() {
           </table>
         </div>
         <p style={{ ...help, margin: '12px 0 0' }}>
-          This only does the sums. Nobody knows how fast prices will rise. The middle civilian salary is {usd(AHEAD.civilian.pay)}. Elected offices have no raise coming:
-          the {ELECTED_2027.source} lists every {NOW + 1} salary at its {NOW} amount.
+          This only does the sums. Nobody knows how fast prices will rise. The middle civilian salary is {usd(AHEAD.civilian.pay)}. No raise was proposed for elected
+          offices in {NOW + 1}: the {ELECTED_2027.source} lists each salary at its {NOW} amount.
         </p>
       </section>
 
