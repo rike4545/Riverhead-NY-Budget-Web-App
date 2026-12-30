@@ -1063,11 +1063,11 @@ ul.cf-text{padding-left:20px}
 @keyframes fest-twinkle{50%{opacity:.5}}
 @keyframes fest-glow{50%{opacity:.05}}
 @keyframes fest-flicker{30%{transform:scale(.93,1.08)}65%{transform:scale(1.06,.93)}}
-.fest-note{position:fixed;z-index:60;right:16px;bottom:16px;box-sizing:border-box;width:min(372px,calc(100vw/var(--rbl-zoom,1) - 32px));max-height:min(calc(100dvh/var(--rbl-zoom,1) - 32px),max(300px,66dvh/var(--rbl-zoom,1)));overflow-y:auto;padding:16px 18px 18px;border:1px solid var(--rbl-border);border-radius:16px;background:var(--rbl-surface);color:var(--rbl-text-body);box-shadow:0 12px 34px rgb(16 42 64/.2);font-size:15px;line-height:1.5}
+:is(.fest-note,.fest-ask){position:fixed;z-index:60;right:16px;bottom:16px;box-sizing:border-box;width:min(372px,calc(100vw/var(--rbl-zoom,1) - 32px));max-height:min(calc(100dvh/var(--rbl-zoom,1) - 32px),max(300px,66dvh/var(--rbl-zoom,1)));overflow-y:auto;padding:16px 18px 18px;border:1px solid var(--rbl-border);border-radius:16px;background:var(--rbl-surface);color:var(--rbl-text-body);box-shadow:0 12px 34px rgb(16 42 64/.2);font-size:15px;line-height:1.5}
 .fest-note[hidden]{display:none}
-.fest-note p{margin:0 0 8px}
-.fest-note p:first-child{margin-right:30px}
-.fest-note strong{display:block;margin-bottom:2px;color:var(--rbl-title);font-size:17px;line-height:1.35}
+:is(.fest-note,.fest-ask) p{margin:0 0 8px}
+:is(.fest-note,.fest-ask) p:first-child{margin-right:30px}
+:is(.fest-note,.fest-ask) strong{display:block;margin-bottom:2px;color:var(--rbl-title);font-size:17px;line-height:1.35}
 .fest-note a{color:var(--rbl-link);font-weight:600}
 .fest-note [lang]{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
 .fest-tongues{display:flex;flex-wrap:wrap;gap:1px 13px;margin:0 0 9px;padding:0;list-style:none;color:var(--rbl-text-strong);font-size:14px;font-weight:600}
@@ -1079,6 +1079,15 @@ ul.cf-text{padding-left:20px}
 .fest-down:hover{background:var(--rbl-primary-hover)}
 .fest-hide{position:absolute;top:8px;right:8px;display:grid;place-items:center;width:36px;height:36px;padding:0;border:0;border-radius:9px;background:none;color:var(--rbl-text-muted);cursor:pointer}
 .fest-hide:hover{background:var(--rbl-surface-3)}
+.fest-ask{animation:fest-ask .25s ease-out}
+.fest-ask>div{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0 10px}
+.fest-ask>div button{min-height:44px;padding:6px;border:1px solid var(--rbl-text-muted);border-radius:10px;background:var(--rbl-surface);color:var(--rbl-text-strong);font:inherit;font-weight:700;cursor:pointer}
+.fest-ask>div button:hover{background:var(--rbl-surface-3)}
+.fest-ask strong{font-size:16.5px}
+.fest-ask small{color:var(--rbl-text-muted);font-size:13.5px}
+.fest-ask p:last-of-type{margin:0}
+html:has(.fest-ask){scroll-padding-bottom:260px}
+@keyframes fest-ask{from{opacity:0;transform:translateY(10px)}}
 .rbl-foot-fest{display:inline-flex;align-items:center;justify-content:center;min-width:28px;min-height:28px;margin:0 -6px;padding:0 6px;border:0;border-radius:8px;background:none;color:#fff;cursor:pointer}
 .rbl-foot-fest[aria-pressed=true]{background:rgb(255 255 255/.16)}
 /* The Tomcat flyby (components/Flyby.tsx). It crosses under the masthead and sweeps its wings back from 20 to 68 degrees as it goes. */
@@ -1235,5 +1244,5 @@ ul.cf-text{padding-left:20px}
 .nws-week .nws-degrees{grid-area:1/2/auto/4;grid-template-columns:auto minmax(0,1fr) auto}
 .nws-week summary>svg{grid-area:1/4/span 2}
 }
-@media (prefers-reduced-motion:reduce){:is(.fly,.fly-again,.snow,.snow-again){display:none}.fest-garland{transition:none}:is(.fest-item,.fest-lit,.fest-glow,.fest-flame){animation:none}}
-@media print{:is(.fest-garland,.fest-wrap,.fest-note,.fly,.snow){display:none}}
+@media (prefers-reduced-motion:reduce){:is(.fly,.fly-again,.snow,.snow-again){display:none}.fest-garland{transition:none}:is(.fest-item,.fest-lit,.fest-glow,.fest-flame,.fest-ask){animation:none}}
+@media print{:is(.fest-garland,.fest-wrap,.fest-note,.fest-ask,.fly,.snow){display:none}}

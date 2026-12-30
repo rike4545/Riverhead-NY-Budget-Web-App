@@ -343,8 +343,12 @@ On a holiday the site decorates itself: a string of lights, candles or flowers a
 top of every page. Each holiday has its own days, about 74 in a year. Christmas and New
 Year's begin the day before, Jewish holidays run from sundown to sundown in Riverhead, and
 the season's greetings fill the days between them from December 1 to January 7. Nothing
-goes up on Yom Kippur or Memorial Day. To turn this off, use the icon beside the leaf at
-the foot of the page, or [Display settings](#display-settings).
+goes up on Yom Kippur or Memorial Day.
+
+The first time you see one, a small card asks how much decoration you would like: **Full**,
+**A little** (a few in the corner, and nothing moves) or **Off**. The answer goes for the
+drawing of Riverhead's weather too. It asks once. To change your mind, use [Display
+settings](#display-settings), or the icon beside the leaf at the foot of the page.
 
 There is a surprise in the search box too. Type `/festive` on any page and press Return.
 The command disappears, the decorations go around the search box as well, and a note says
@@ -467,7 +471,8 @@ The **Aa** button at the top of every page changes how the site looks on your de
   from July and October 2024, and are in the public domain. Each has a caption. Turned
   off, none is downloaded. They start off for anyone whose browser asks to save data or
   for more contrast.
-- **Riverhead's weather**: on or off. The top of each page shows rain, snow, fog, clouds,
+- **Riverhead's weather**: full, a little or off. "A little" keeps the drawing and stops it
+  moving. The top of each page shows rain, snow, fog, clouds,
   sun or a clear night, whichever the National Weather Service last saw at Gabreski
   Airport, about five miles from downtown Riverhead. If that report is old, it uses the one
   from Brookhaven Airport, which is closer to Wading River. It also uses Brookhaven's when
@@ -481,8 +486,9 @@ The **Aa** button at the top of every page changes how the site looks on your de
   [Weather and warnings](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/weather/).
   The setting gives the report, the time and the station, and turns both off.
 - **Adjust for inflation**: on or off, as [above](#adjust-for-inflation).
-- **Holiday decorations**: on or off, with today's holiday or the next one. These and the
-  weather start off for the same readers as the photos.
+- **Holiday decorations**: full, a little or off, with today's holiday or the next one.
+  "A little" is a few in the corner, and nothing moves. These and the weather start off for
+  the same readers as the photos.
 
 To add a photo of your own, follow the note at the top of `web/lib/riverhead-photos.ts`.
 

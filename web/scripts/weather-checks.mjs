@@ -9,7 +9,8 @@
 //   and moves nothing when the news comes; without news about warnings it doesn't mention them;
 // - it asks two airports once, not on every page; when only the farther one sees rain or snow it shows that and says "nearby";
 //   and it draws nothing when no one answers or the news is old;
-// - Display settings says what it is and turns both off, and they start off for a reader who saves data or asks for more contrast.
+// - Display settings says what it is, stops it moving ("A little") and turns both off, and they start off for a reader who saves
+//   data or asks for more contrast.
 // verify-browser.mjs runs this on every pull request; to run it alone against a server already serving the built site:
 //   node scripts/weather-checks.mjs http://localhost:4319/Riverhead-NY-Budget-Web-App [pattern of the visits to make]
 import { createRequire } from 'node:module'
@@ -114,7 +115,13 @@ export async function checkWeather(browser, site, only = /./) {
     is(await longest(p) === 0 && await p.locator('.wx').evaluate((e) => parseFloat(getComputedStyle(e).animationDuration)) <= 0.6, 'it moves again on the second page of a visit')
     await panel(p); await setting(p).getByRole('button', { name: 'Off' }).click(); is(await p.locator('.wx').count() === 0 && !(await line(p).isVisible()), 'turning it off leaves it, or the line under it, up')
     const later = await open(PAGE); is(await none(later) && !(await line(later).isVisible()) && asked.length === 2, 'it is back on the next page, or asks for weather no one wants')
-    await panel(later); await setting(later).getByRole('button', { name: 'On' }).click(); is(await comes(later, 'snow') && await reads(later, 'Riverhead’s weather: Heavy snow, 30°F. Full forecast →'), 'turning it on does nothing, or does not bring back the line')
+    await panel(later); await setting(later).getByRole('button', { name: 'Full' }).click(); is(await comes(later, 'snow') && await reads(later, 'Riverhead’s weather: Heavy snow, 30°F. Full forecast →'), 'turning it on does nothing, or does not bring back the line')
+  })
+  run('for a reader who wants a little', NOON, { answer: SKIES['heavy snow'](NOON), saved: 'little' }, async (open, is) => {
+    const p = await open(); is(await comes(p, 'snow') && await longest(p) === 0 && await line(p).isVisible(), 'it moves, or is not drawn'); is((await words(await panel(p))).includes('The drawing holds still. Heavy snow at 11:40 AM'), 'Display settings does not say that it holds still')
+  })
+  run('turned down to a little while it snows', NOON, { answer: SKIES['heavy snow'](NOON) }, async (open, is) => {
+    const p = await open(); await comes(p, 'snow'); is(await longest(p) > 0, 'nothing moves to begin with'); await panel(p); await setting(p).getByRole('button', { name: 'A little' }).click(); await p.waitForTimeout(100); is(await p.locator('.wx').count() === 1 && await longest(p) === 0, 'it goes on moving, or goes away')
   })
   // On a slow connection the typeface can come after the snow, and moves the words.
   for (const [size, options] of [['', {}], [' on a phone', { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true }]]) run(`snow before the typeface comes${size}`, NIGHT, { answer: SKIES['heavy snow'](NIGHT), slowFont: true, ...options }, async (open, is, asked, reply) => {

@@ -99,24 +99,27 @@ function Candles({ kind, x, y, gap, size, bar = true }: { kind: Kind; x: number;
 }
 
 type Hung = { show: HolidayKey; still: boolean }
-function Garland({ show, still }: Hung) {
+/** The string along the masthead. `little` is only its right-hand end, or only the candles, for a reader who asked for less. */
+function Garland({ show, still, little }: Hung & { little: boolean }) {
   const [ref, [width]] = useSize<HTMLDivElement>()
-  const phone = width < 1000, size = phone ? 0.72 : 1, sag = phone ? 5 : 11, middle = width / 2 // a tablet's page titles start as high as a phone's
+  const phone = width < 1000, size = phone ? 0.72 : 1, sag = phone ? 5 : 11 // a tablet's page titles start as high as a phone's
   const decor = DECOR[show], kind = decor?.candles
-  const gap = phone ? 24 : 32, bar = kind ? halfOf(kind) * gap + 4 : 0, drop = phone ? 25 : 33 // candles hang in the middle
+  const gap = phone ? (little ? 17 : 24) : little ? 24 : 32, bar = kind ? halfOf(kind) * gap + 4 : 0, drop = phone ? 25 : 33
+  const middle = little ? width - bar - (phone ? 14 : 28) : width / 2 // candles hang in the middle, or the corner
   // The rest hangs on either side of the candles, or right across when there are none.
-  const spans = kind ? [[0, middle - bar], [middle + bar, middle - bar]] : [[0, width]]
+  const end = Math.min(width, phone ? 122 : 230), spans = little ? (kind ? [] : [[width - end, end]]) : kind ? [[0, middle - bar], [middle + bar, middle - bar]] : [[0, width]]
   return (
     <div ref={ref} className="fest-garland" data-holiday={show} data-still={still || undefined} aria-hidden="true">
       {width > 0 && (
         <svg width={width} height="48">
           {decor && spans.map(([x, across]) => {
-            const { path, spots, leaves } = hang(across, sag, phone ? 27 : 40, decor.exactly)
+            const exactly = little ? undefined : decor.exactly
+            const { path, spots, leaves } = hang(across, sag, phone ? 27 : 40, exactly)
             return (
               <g key={x} transform={`translate(${x} 0)`}>
                 <path d={path} fill="none" stroke={decor.string[0]} strokeWidth={decor.string[1] * size} />
                 {decor.leaves && leaves.map((s, i) => <g key={i} transform={`translate(${s.x.toFixed(1)} ${s.y.toFixed(1)}) scale(${size})`}><g className="fest-item" style={order(i / 2)}><Leaf turn={i % 2 ? 38 : -30} fill={decor.leaves![i % decor.leaves!.length]} /></g></g>)}
-                <Items decor={decor} spots={spots} size={decor.exactly ? Math.min(size, across / decor.exactly / 15) : size} turned={false} />
+                <Items decor={decor} spots={spots} size={exactly ? Math.min(size, across / exactly / 15) : size} turned={false} />
               </g>
             )
           })}
@@ -166,11 +169,13 @@ type Places = { masthead: Element | null; boxes: Element[]; footer: Element | nu
 const NOWHERE: Places = { masthead: null, boxes: [], footer: null }
 const look = (): Places => ({ masthead: document.querySelector('.rbl-mast'), boxes: Array.from(document.querySelectorAll('.nav-field, .home-search, .rbl-search-field')), footer: document.querySelector('.rbl-foot-links') })
 
-export default function FestiveDecorations({ up, asked, fresh, season, next, onPick, onToggle, onDown, onClose }: {
+export default function FestiveDecorations({ up, asked, fresh, little, season, next, onPick, onToggle, onDown, onClose }: {
   up: HolidayKey | null
   /** Whether a reader put them up. The calendar's are only the string: no note, and nothing that would move the page. */
   asked: boolean
   fresh: boolean
+  /** Only a few, in the corner. */
+  little: boolean
   season: HolidayKey | null
   /** What typing /festive again would put up, when holidays overlap. */
   next: HolidayKey | null
@@ -209,7 +214,7 @@ export default function FestiveDecorations({ up, asked, fresh, season, next, onP
   const still = !fresh || Boolean(shown?.solemn), away = one ? 'Put it away' : 'Take them down'
   return (
     <>
-      {up && places.masthead && createPortal(<Garland key={`${up}${asked}`} show={up} still={still} />, places.masthead)}
+      {up && places.masthead && createPortal(<Garland key={`${up}${asked}${little}`} show={up} still={still} little={little} />, places.masthead)}
       {up && asked && places.boxes.map((box, i) => createPortal(<Wrap key={`${up}${i}`} show={up} still={still} />, box))}
       {(up || season) && places.footer && createPortal(
         <button type="button" className="rbl-foot-fest" aria-pressed={Boolean(up)} aria-label={label} title={label} onClick={onToggle}><Icon size={16} aria-hidden="true" /></button>, places.footer)}

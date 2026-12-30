@@ -30,7 +30,7 @@ export default function Weather() {
       const next = JSON.stringify(sky)
       if (next === drawn) return
       drawn = next
-      setScene(sky && { sky, moves: firstOfVisit(sky) })
+      setScene(sky && { sky, moves: weather.level() === 'on' && firstOfVisit(sky) })
     }
     const look = async () => {
       if (gone || asking) return
@@ -46,7 +46,11 @@ export default function Weather() {
     if (lastSky()) look()
     else if (window.requestIdleCallback) window.requestIdleCallback(look, { timeout: 2500 })
     else setTimeout(look, 300)
-    const stopTurn = onTurn(look), stopChange = onDisplayChange((what) => { if (what === 'weather') look() })
+    const stopTurn = onTurn(look), stopChange = onDisplayChange((what) => {
+      if (what !== 'weather') return
+      if (weather.level() === 'little') setScene((s) => s && { ...s, moves: false }) // it stops where it is
+      look()
+    })
     return () => { gone = true; stopTurn(); stopChange() }
   }, [])
 

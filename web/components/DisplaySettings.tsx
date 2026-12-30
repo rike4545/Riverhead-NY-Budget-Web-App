@@ -2,7 +2,7 @@
 
 import { useEffect, useState, type ReactNode } from 'react'
 import { Check, Image as ImageIcon, ImageOff, Moon, Sun, SunMoon } from 'lucide-react'
-import { chooseColors, chooseTheme, colorsNow, decorations, inAppleApp, inflation, onDisplayChange, onTurn, photosOn, showPhotos, showTheme, themeNow, turnTheme, weather, type Colors, type Theme } from '../lib/display'
+import { LEVELS, chooseColors, chooseTheme, colorsNow, decorations, inAppleApp, inflation, onDisplayChange, onTurn, photosOn, showPhotos, showTheme, themeNow, turnTheme, weather, type Colors, type Theme } from '../lib/display'
 import { isoOf, nextUp, onItsOwn } from '../lib/holidays'
 import { TODAYS } from '../lib/inflation'
 import { nextSun, sunTimes } from '../lib/sun'
@@ -25,14 +25,15 @@ function themeNote() {
 /** What the weather is, and who says so. */
 function weatherNote() {
   const sky = lastSky()?.sky
+  if (weather.level() === 'little') return `The drawing holds still. ${sky ? `${sky.words} at ${clock(sky.at)}, from the National Weather Service at ${sky.station}.` : ''}`.trim()
   return sky ? `${sky.words}${sky.degrees === null ? '' : `, ${sky.degrees}°F`} at ${clock(sky.at)}, from the National Weather Service at ${sky.station}.` : 'The National Weather Service has no recent report.'
 }
 /** Which holiday it is, or which is next. */
 function decorationsNote() {
-  const up = onItsOwn(Date.now())
-  if (up) return `Today: ${up.name}.`
+  const up = onItsOwn(Date.now()), few = decorations.level() === 'little' ? ' A few in the corner, holding still.' : ''
+  if (up) return `Today: ${up.name}.${few}`
   const [next, day] = nextUp(Date.now())
-  return `Next: ${next.name}, ${new Date(`${isoOf(day)}T00:00:00Z`).toLocaleDateString('en-US', { timeZone: 'UTC', month: 'long', day: 'numeric' })}.`
+  return `Next: ${next.name}, ${new Date(`${isoOf(day)}T00:00:00Z`).toLocaleDateString('en-US', { timeZone: 'UTC', month: 'long', day: 'numeric' })}.${few}`
 }
 
 /** The three main colors of a scheme. */
@@ -111,8 +112,8 @@ export default function DisplaySettings() {
         {/* The iPhone app has neither (components/Festive.tsx, components/Weather.tsx). */}
         {!(loaded && inAppleApp()) && (
           <>
-            <Choices across title="Riverhead’s weather" note={loaded && weather.on() ? weatherNote() : undefined} options={ON_OFF} value={!loaded || weather.on() ? 'on' : 'off'} onPick={(next) => weather.allow(next === 'on')} />
-            <Choices across title="Holiday decorations" note={loaded && decorations.on() ? decorationsNote() : undefined} options={ON_OFF} value={!loaded || decorations.on() ? 'on' : 'off'} onPick={(next) => decorations.allow(next === 'on')} />
+            <Choices across title="Riverhead’s weather" note={loaded && weather.on() ? weatherNote() : undefined} options={LEVELS} value={loaded ? weather.level() : 'on'} onPick={weather.set} />
+            <Choices across title="Holiday decorations" note={loaded && decorations.on() ? decorationsNote() : undefined} options={LEVELS} value={loaded ? decorations.level() : 'on'} onPick={decorations.set} />
           </>
         )}
       </div>
