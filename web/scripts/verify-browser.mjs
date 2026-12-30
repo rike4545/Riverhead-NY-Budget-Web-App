@@ -145,7 +145,7 @@ try {
 
   // The site menu, driven by mouse and keyboard in each of its layouts.
   menuIssues.push(...await checkMenu(browser, `${origin}${basePath}`, `${origin}${basePath}/__audit/axe.min.js`))
-  // The easter eggs: the holidays, on days that are and are not, and the Tomcat.
+  // The easter eggs: the holidays, on days that are and are not, the shows and the hats.
   holidayIssues.push(...await checkHolidays(browser, `${origin}${basePath}`, `${origin}${basePath}/__audit/axe.min.js`))
   // The photos of Riverhead behind the top of the home page: the words over each one, and the switches.
   homePhotos = await checkHomePhotos(browser, `${origin}${basePath}`)
@@ -186,7 +186,7 @@ writeFileSync(reportPath, JSON.stringify(report, null, 2) + '\n')
 console.log(`Main pages: ${routes.length} opened at 1280px and 320px; ${failures.length} failure(s), ${layoutIssues.length} layout issue(s).`)
 console.log(`Accessibility: ${accessibility.problems.length} problem(s) on ${accessibility.pages} pages in light and dark, at laptop and phone width, and ${accessibility.popups} pop-ups.`)
 console.log(`Site menu: ${menuIssues.length} problem(s) across its bar, two-pane and phone layouts.`)
-console.log(`Easter eggs: ${holidayIssues.length} problem(s) with the holidays, in season and out, and the Tomcat.`)
+console.log(`Easter eggs: ${holidayIssues.length} problem(s) with the holidays, in season and out, the shows and the hats.`)
 console.log(`Home page photos: ${homePhotos.problems.length} problem(s) with ${homePhotos.measured} lines of words over ${homePhotos.photos} photos.`)
 console.log(`Waking up: ${waking.problems.length} problem(s) with ${waking.pages} pages opened on a later day, in another time zone and language.`)
 console.log(`Campaign page: ${campaign.problems.length} problem(s) with ${campaign.panels} people's panels, their donors and years.`)

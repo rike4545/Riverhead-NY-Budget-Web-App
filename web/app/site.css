@@ -1104,6 +1104,48 @@ html:has(.fest-ask){scroll-padding-bottom:260px}
 @keyframes fly-sweep{to{transform:rotate(-48deg)}}
 @keyframes fly-burn{to{opacity:1}}
 @keyframes fly-trail{from,30%{opacity:0}60%{opacity:.8}to{opacity:.65}}
+/* The New Year's ball (components/Midnight.tsx): it comes down its pole for as long as the count lasts, then the year and a few fireworks. All of it is under the masthead and the note. */
+.midnight{--lane:min(calc(46vh/var(--rbl-zoom,1)),360px,calc(100dvh/var(--rbl-zoom,1) - 222px));--mid:50%;position:fixed;z-index:19;inset:0;overflow:hidden;pointer-events:none}
+.midnight-pole{position:absolute;top:0;left:var(--mid);width:4px;height:calc(var(--lane) + 126px);margin-left:-2px;border-radius:2px;background:#9fadba}
+.midnight-ball{position:absolute;top:62px;left:50%;width:66px;margin-left:-33px;animation:midnight-drop var(--for) cubic-bezier(.3,.1,.7,.9) both}
+.midnight-ball>svg{display:block;width:100%}
+.midnight-ball>b{position:absolute;top:50%;left:calc(100% + 10px);translate:0 -50%;min-width:46px;padding:4px 10px;border-radius:12px;background:var(--rbl-primary);color:var(--rbl-on-fill);font-size:26px;font-weight:800;line-height:1.2;text-align:center;font-variant-numeric:tabular-nums}
+.midnight-year{position:absolute;top:calc(var(--lane) + 144px);left:var(--mid);translate:-50% 0;padding:2px 24px 6px;border:2px solid #d9a72e;border-radius:18px;background:var(--rbl-primary);color:var(--rbl-on-fill);font-size:52px;font-weight:800;line-height:1.15;animation:midnight-year .4s ease-out}
+.midnight>i{position:absolute;top:calc(74px + var(--lane)*var(--y));left:var(--x);width:clamp(92px,13vw,176px);translate:-50% 0;animation:midnight-burst 1s var(--after) ease-out both}
+.midnight>i>svg{display:block;width:100%}
+.midnight-still{display:block;width:84px;margin:2px auto 8px}
+/* Clear of the note: to its left where there is room, and above it on a phone. */
+@media (max-width:960px){.midnight:has(+.fest-note){--mid:calc(50% - 194px)}}
+@media (max-width:640px){.midnight:has(+.fest-note){--mid:50%;--lane:clamp(40px,calc(100dvh/var(--rbl-zoom,1) - var(--note,0px) - 244px),360px)}}
+@keyframes midnight-drop{to{transform:translateY(var(--lane))}}
+@keyframes midnight-year{from{opacity:0;transform:scale(.8)}}
+@keyframes midnight-burst{from{opacity:0;transform:scale(.12)}18%,55%{opacity:1}to{opacity:0;transform:none}}
+/* The Big Duck and its egg (components/BigDuck.tsx). */
+.duck{position:fixed;z-index:55;inset:auto 0 0;height:150px;overflow:hidden;pointer-events:none}
+.duck-path{position:absolute;bottom:2px;left:0;width:clamp(84px,9vw,118px);animation:duck-walk 7.4s linear both}
+.duck-path>svg{display:block;width:100%;transform-origin:50% 100%;animation:duck-waddle .46s ease-in-out infinite alternate}
+.duck-egg{position:absolute;bottom:8px;left:44%;width:27px;height:35px;border:1.6px solid #8c7a5c;border-radius:50%/60% 60% 40% 40%;background:linear-gradient(#fdf3df 26%,#7fc4bb 26% 40%,#fdf3df 40% 54%,#e7a5b5 54% 68%,#fdf3df 68%);animation:duck-egg 7.4s linear both}
+.duck-still{display:block;width:132px;margin:2px auto 8px}
+@keyframes duck-walk{from{transform:translateX(-110%)}to{transform:translateX(calc(100vw/var(--rbl-zoom,1) + 10%))}}
+@keyframes duck-waddle{from{transform:rotate(-3.5deg)}to{transform:rotate(3.5deg)}}
+@keyframes duck-egg{0%,48%{opacity:0;transform:translateY(-12px) scale(.6)}52%{opacity:1;transform:none}55%{transform:rotate(8deg)}58%{transform:rotate(-6deg)}61%,95%{opacity:1;transform:none}to{opacity:0}}
+/* A hat on the site's mark, and the Chamber's cardboard boats (components/HatTip.tsx). The hat stands on the mark's top edge, clear of its letters, and the mark moves down a little so all of it is inside the window. */
+.rbl-brand-mark{position:relative}
+.rbl-brand-mark:has(.hat){transform:translateY(5px)}
+.hat{position:absolute;bottom:calc(100% - 9px);left:50%;width:38px;margin-left:-17px;overflow:visible;transform:rotate(7deg);transform-origin:82% 90%;animation:hat-tip 1.9s ease-in-out both}
+.hat[data-still]{animation:none}
+.hat-still{display:block;width:132px;margin:4px auto 8px}
+.boats{position:fixed;z-index:55;inset:auto 0 0;height:190px;overflow:hidden;pointer-events:none}
+.boat{position:absolute;z-index:calc(3 - var(--lane));bottom:calc(4px + var(--lane)*26px);left:0;width:clamp(70px,8vw,100px);animation:boat-race var(--time) cubic-bezier(.4,.1,.6,.95) both}
+.boat>svg{display:block;width:100%;transform-origin:50% 100%;animation:boat-bob .9s calc(var(--lane)*-.3s) ease-in-out infinite alternate}
+.boat-oar{transform-box:fill-box;transform-origin:10% 10%;animation:boat-oar .55s ease-in-out infinite alternate}
+@keyframes hat-tip{0%{opacity:0;transform:translateY(-16px) rotate(7deg)}18%{opacity:1;transform:rotate(7deg)}42%,64%{transform:translate(8px,5px) rotate(31deg)}88%,to{transform:rotate(7deg)}}
+@keyframes boat-race{from{transform:translateX(-110%)}to{transform:translateX(calc(100vw/var(--rbl-zoom,1) + 20%))}}
+@keyframes boat-bob{from{transform:rotate(-3deg)}to{transform:translateY(-4px) rotate(3deg)}}
+@keyframes boat-oar{from{transform:rotate(-14deg)}to{transform:rotate(16deg)}}
+/* On a phone the note fills the foot of the window, so the duck and the boats go along its top edge. */
+@media (max-width:640px){:is(.duck,.boats){bottom:calc(var(--note,0px) + 16px)}.hat-still{width:92px;margin:0 auto 6px}}
+@media (max-width:640px) and (prefers-reduced-motion:no-preference){:is(.duck-still,.midnight-still){display:none}}
 /* Snow on request (components/Snowfall.tsx). Each flake is a strip as tall as the window with the flake at its head, so it falls by its own height. */
 .snow{--snow:#e8f2fc;--snow-edge:#8ab5e0;position:fixed;z-index:55;inset:0;overflow:hidden;color:#86b0da;pointer-events:none}
 [data-theme=dark] .snow{--snow:#e3ecf6;--snow-edge:transparent;color:#dfeaf6}
@@ -1244,5 +1286,5 @@ html:has(.fest-ask){scroll-padding-bottom:260px}
 .nws-week .nws-degrees{grid-area:1/2/auto/4;grid-template-columns:auto minmax(0,1fr) auto}
 .nws-week summary>svg{grid-area:1/4/span 2}
 }
-@media (prefers-reduced-motion:reduce){:is(.fly,.fly-again,.snow,.snow-again){display:none}.fest-garland{transition:none}:is(.fest-item,.fest-lit,.fest-glow,.fest-flame,.fest-ask){animation:none}}
-@media print{:is(.fest-garland,.fest-wrap,.fest-note,.fest-ask,.fly,.snow){display:none}}
+@media (prefers-reduced-motion:reduce){:is(.fly,.fly-again,.snow,.snow-again,.midnight,.midnight-again,.duck,.duck-again,.boats,.hat-again){display:none}.hat{animation:none}.fest-garland{transition:none}:is(.fest-item,.fest-lit,.fest-glow,.fest-flame,.fest-ask){animation:none}}
+@media print{:is(.fest-garland,.fest-wrap,.fest-note,.fest-ask,.fly,.snow,.midnight,.duck,.boats,.hat){display:none}}

@@ -304,9 +304,10 @@ When a page feels empty, the fix is a clearer sentence, not more chrome.
 
 ### Holiday decorations and the easter eggs
 
-Holiday decorations (`components/Festive.tsx`), the F-14 behind `/tomcat`
-(`components/Flyby.tsx`) and the snow behind `/snow` (`components/Snowfall.tsx`) keep to
-these rules:
+Holiday decorations (`components/Festive.tsx`) and everything else a reader can type keep to
+these rules. The rest are four shows, `/tomcat`, `/snow`, `/midnight` and `/duck`
+(`Flyby.tsx`, `Snowfall.tsx`, `Midnight.tsx` and `BigDuck.tsx`), and two hats, `/history`
+and `/chamber` (`HatTip.tsx`).
 
 - On a holiday's own days a string of shapes goes up along the masthead by itself
   (`onItsOwn` in `web/lib/holidays.ts`): Christmas and New Year's from the day before, a
@@ -328,9 +329,21 @@ these rules:
 - Decorations never cover words, never take a click, and clear away while the masthead
   follows a reader up the page.
 - Everything stops within five seconds. Decorations then hold still, and the plane is gone.
-  Snow falls for twelve, in front of the words, because a reader asked for it; a button in
-  its note stops it.
-  Under reduced motion nothing moves at all.
+  A few shows run longer, because a reader asked for them: snow for twelve seconds, the New
+  Year's ball for fourteen, and the duck and the cardboard boats for about seven. A button in
+  each one's note stops it. Under reduced motion nothing moves at all, and the note has a
+  still picture instead.
+- A show plays in front of the words, and closes the menu so that it can be seen. On a phone
+  a note fills the foot of the window, so what plays there stays above it
+  (`web/lib/note-height.ts`). One note is open at a time.
+- One show comes by itself. At midnight on New Year's Eve in Riverhead the ball drops for a
+  reader who has a page open and the decorations on Full. It takes under five seconds, opens
+  no note and is never late, as it would be on a computer that wakes up the next morning.
+  Nothing else may pass in front of words unasked.
+- A hat is for a group in Riverhead. It sits on the "RB" in the masthead, clear of the
+  letters, until the reader takes it off or closes the tab. Its note names the group, links
+  its site and says that the group has no part in this one. The hats are drawn here: no
+  group's logo is used.
 - They are drawn flat, in their own colours, with no emoji and no confetti, and no
   flag that could be a country's.
 - Solemn days are treated as solemn. Nothing goes up by itself on Yom Kippur or Memorial
