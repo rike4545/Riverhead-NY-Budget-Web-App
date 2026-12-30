@@ -3,8 +3,10 @@
 //   repository keeps (etl/data/meetings/), allowing for line breaks;
 // - the 2022 date the page reports as a discrepancy really is in those records;
 // - the data carries no tax-map numbers and no email addresses;
-// - every source link is the Town's portal, the Legislature, a named news
-//   outlet or a page on this site;
+// - the State grant's words are in the passages kept from the State's booklet
+//   and rules (etl/data/armory/state-grant.txt), and the page shows them;
+// - every source link is the Town's portal, the Legislature, the State's
+//   regional councils, a named news outlet or a page on this site;
 // - the bill's steps are consistent, and the built page shows them.
 import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
@@ -33,10 +35,17 @@ if (!data.discrepancies.some((d) => d.includes('August 31, 2022')) || data.law20
 if (/SCTM|\b0?600-\d{3}(\.\d+)?-\d/.test(raw)) fail('armory.json contains a tax-map number')
 if (/[\w.+-]+@[\w-]+\.[\w.]+/.test(raw)) fail('armory.json contains an email address')
 
-const allowed = [/^https:\/\/riverheadny\.portal\.civicclerk\.com\//, /^https:\/\/nyassembly\.gov\/leg\//, /^https:\/\/www\.nysenate\.gov\/legislation\//, /^https:\/\/riverheadlocal\.com\//, /^https:\/\/riverheadnewsreview\.timesreview\.com\//, /^\/[a-z0-9-]+\//]
-const urls = [data.law2011.url, data.bill2026.url, data.bill2026.senateUrl, data.loi.url, ...data.timeline.map((t) => t.source.url), ...data.news.map((n) => n.url)]
+const allowed = [/^https:\/\/riverheadny\.portal\.civicclerk\.com\//, /^https:\/\/nyassembly\.gov\/leg\//, /^https:\/\/regionalcouncils\.ny\.gov\/sites\/default\/files\//, /^https:\/\/www\.nysenate\.gov\/legislation\//, /^https:\/\/riverheadlocal\.com\//, /^https:\/\/riverheadnewsreview\.timesreview\.com\//, /^\/[a-z0-9-]+\//]
+const urls = [data.grant.url, data.grant.rulesUrl, data.law2011.url, data.bill2026.url, data.bill2026.senateUrl, data.loi.url, ...data.timeline.map((t) => t.source.url), ...data.news.map((n) => n.url)]
 for (const u of urls) if (!allowed.some((r) => r.test(u))) fail(`unexpected source link ${u}`)
 for (const t of data.timeline) if (t.source.kind === 'news' && !data.news.some((n) => n.url === t.source.url)) fail(`timeline news item ${t.date} is not listed among the news reports`)
+const days = data.timeline.map((t) => t.date)
+if (days.some((d, i) => i && d < days[i - 1])) fail('the timeline is out of order')
+
+const { grant } = data, records = join(root, '..', 'etl/data/armory/state-grant.txt'), kept = existsSync(records) ? norm(readFileSync(records, 'utf8')) : ''
+if (!kept) fail('etl/data/armory/state-grant.txt is missing')
+for (const s of [`"${norm(grant.purpose)}"`, `"${norm(grant.size)}"`, `Project: "${grant.name}"`, `Award: "$${grant.amount.toLocaleString('en-US')}"`, `RCCF ${grant.project}"`, `PAGE ${grant.page} `, grant.url, grant.rulesUrl]) if (!kept.includes(s)) fail(`the kept records of the State's grant do not say ${s}`)
+for (const r of Object.values(grant.rules)) if (!new RegExp(`p\\. ${r.page}: "[^"]*${norm(r.text).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`).test(kept)) fail(`page ${r.page} of the program's rules, as kept, does not say "${r.text}"`)
 
 const steps = data.bill2026.steps
 for (const s of steps) if (s.done !== (s.date !== null)) fail(`bill step "${s.step}" is ${s.done ? 'done without a date' : 'dated but not done'}`)
@@ -54,6 +63,7 @@ else {
   for (const s of steps) if (!html.includes(s.step)) fail(`the page does not show the bill step "${s.step}"`)
   for (const t of data.loi.terms) if (!html.includes(norm(t.quote))) fail(`the page does not quote the letter of intent on "${t.topic}"`)
   for (const k of ['facilities', 'health', 'park']) if (!html.includes(norm(data.ymcaPlan[k]))) fail(`the page does not quote the YMCA's plan (${k})`)
+  for (const s of [grant.purpose, grant.size, grant.rules.paid.text, grant.rules.license.text, `$${grant.amount.toLocaleString('en-US')}`, '5% to 10% of that']) if (!html.includes(norm(s))) fail(`the page does not say of the State's grant: "${s}"`)
   if (!html.includes('99 years')) fail('the page does not state the 99-year term')
   if (!html.includes(`Now (${data.bill2026.chapter}`)) fail('the page does not show the new law by its chapter')
   if (!html.includes('There is no lease yet')) fail('the page does not say that no lease has been signed; if one has, update this check and the page together')

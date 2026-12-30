@@ -1,6 +1,6 @@
 {
- "$comment": "Hand-curated for /armory/. Every quote is copied from the record it cites. Town resolutions are quoted from their agenda packets or minutes; the 2011 and 2025-26 bills from the Assembly's bill record. News items are labelled as news. web/scripts/verify-armory.mjs checks the quotes the repository's own minutes text can confirm.",
- "asOf": "2026-12-22",
+ "$comment": "Hand-curated for /armory/. Every quote is copied from the record it cites. Town resolutions are quoted from their agenda packets or minutes; the 2011 and 2025-26 bills from the Assembly's bill record. The State grant is quoted from the State's awards booklet and its rules for the program (etl/data/armory/state-grant.txt). News items are labelled as news. web/scripts/verify-armory.mjs checks the quotes the repository's own minutes text can confirm.",
+ "asOf": "2026-12-30",
  "property": {
   "name": "Former New York State Armory",
   "address": "1405 Old Country Road (Route 58), Riverhead",
@@ -57,12 +57,25 @@
    { "topic": "Confidentiality", "quote": "Except as otherwise required by law, the YMCA and the Town agree to maintain the confidentiality of the terms and conditions of this LOI" }
   ]
  },
+ "grant": {
+  "announced": "2026-12-21",
+  "amount": 2000000,
+  "project": "162161",
+  "name": "Riverhead YMCA Childcare Center",
+  "program": "Regional Council Capital Funds, run by Empire State Development",
+  "url": "https://regionalcouncils.ny.gov/sites/default/files/2026-12/REDC_CFA_Awards_Booklet_2026.pdf",
+  "page": 28,
+  "purpose": "The YMCA of Long Island will create a modern YMCA community center by transforming the former New York State Armory on Old Country Road in Riverhead into a vibrant community hub anchored by a new licensed childcare center.",
+  "size": "The childcare center will have 8 new classrooms and serve up to 104 children.",
+  "rulesUrl": "https://regionalcouncils.ny.gov/sites/default/files/2026-06/CFA_Available_Resources_2026.pdf",
+  "rules": { "paid": { "text": "funds are disbursed in arrears, as reimbursement for eligible project expenditures", "page": 16 }, "license": { "text": "grantees will be required to show proof of childcare licensing from the Office of Children and Family Services (OCFS) as a condition of reimbursement", "page": 11 }, "expires": { "text": "the Incentive Proposal expires two years from the date of acceptance by the Recipient", "page": 16 }, "assistance": { "text": "Projects that attest to a willingness to accept families in receipt of childcare assistance will be looked upon more favorably.", "page": 10 } }
+ },
  "ymcaPlan": {
   "facilities": "The YMCA intends that its programming for the YMCA Building will include but not be limited to multi-purpose rooms, community kitchen, co-working space, STEM lab, teen room, gymnasium, indoor track, sports courts, multi-purpose exercise studios, fitness area, adult locker rooms, youth locker rooms, aquatics, and administrative offices.",
   "health": "including YMCA-sponsored health care related programs which the YMCA may choose to offer in conjunction with area health organizations and/or healthcare systems",
   "park": "To the extent practicable and mutually agreed to by both parties, the Town and the YMCA would work in collaboration to offer programming to adjacent Stotzky Park owned and operated by the Town of Riverhead. Exact details to be explored and agreed to in the future during negotiation of a lease agreement.",
   "differs": "The list in Resolution 2025-458 also named a children’s room and multi-purpose classroom space, which the 2026 letter of intent does not list.",
-  "unknown": "The records do not give membership fees, opening hours, how many people the facility would serve, or an opening date. The letter of intent ties construction to the YMCA’s own funding and permits."
+  "unknown": "The records do not give membership fees, opening hours, an opening date, or how many people the whole building would serve. The State's grant gives one number, for child care: up to 104 children. The letter of intent ties construction to the YMCA’s own funding and permits."
  },
  "timeline": [
   { "date": "2011-08-31", "what": "The Governor signs Chapter 495 of the Laws of 2011, which lets the State convey the armory to the Town for one dollar, for police, justice court, public safety and police-run recreation, and sends it back to the State if that use ends.", "source": { "kind": "law", "title": "Assembly record for S.4404 / A.6825 (2011)", "url": "https://nyassembly.gov/leg/?default_fld=&leg_video=&bn=A06825&term=2011&Summary=Y&Actions=Y&Text=Y" } },
@@ -77,7 +90,8 @@
   { "date": "2026-09-15", "what": "Resolution 2026-842, adopted unanimously, moves $45,000 from Ambulance District fund balance to repair the armory for the ambulance corps' temporary use.", "source": { "kind": "town", "title": "Agenda packet, September 15, 2026, pages 19–20", "url": "https://riverheadny.portal.civicclerk.com/event/6455/files/agenda/12366" } },
   { "date": "2026-10-06", "what": "The minutes record a Board member's report that the ambulance corps is “officially in armory during construction of the new facility.”", "source": { "kind": "town", "title": "Minutes, October 6, 2026", "url": "/meetings/?meeting=2026-10-06" } },
   { "date": "2026-12-08", "what": "The bill is delivered to the Governor.", "source": { "kind": "law", "title": "Senate record for S.8378-B", "url": "https://www.nysenate.gov/legislation/bills/2025/S8378" } },
-  { "date": "2026-12-19", "what": "The Governor signs the bill as Chapter 582 of the Laws of 2026. The Town may now lease the armory to the YMCA of Long Island for 99 years at $1.", "source": { "kind": "law", "title": "Assembly record for A.8809 / S.8378", "url": "https://nyassembly.gov/leg/?default_fld=&leg_video=&bn=A08809&term=2025&Summary=Y&Actions=Y&Text=Y&Memo=Y" } }
+  { "date": "2026-12-19", "what": "The Governor signs the bill as Chapter 582 of the Laws of 2026. The Town may now lease the armory to the YMCA of Long Island for 99 years at $1.", "source": { "kind": "law", "title": "Assembly record for A.8809 / S.8378", "url": "https://nyassembly.gov/leg/?default_fld=&leg_video=&bn=A08809&term=2025&Summary=Y&Actions=Y&Text=Y&Memo=Y" } },
+  { "date": "2026-12-21", "what": "The State awards the YMCA of Long Island $2 million toward a licensed child care center at the armory, with eight classrooms for up to 104 children.", "source": { "kind": "state", "title": "2026 REDC Award Booklet, page 28", "url": "https://regionalcouncils.ny.gov/sites/default/files/2026-12/REDC_CFA_Awards_Booklet_2026.pdf" } }
  ],
  "quotes": [
   { "id": "ages", "text": "a variety of uses all centered and focused on well-being, including but not limited to, fitness and health, education, designed for and spanning ages from pre-school/early childhood, children, pre-teen and teen programs, adults and older adults for local and county residents", "resolution": "2025-458", "file": "2025-05-21-minutes.txt" },
@@ -90,7 +104,8 @@
  "news": [
   { "outlet": "RiverheadLOCAL", "date": "2025-06-09", "url": "https://riverheadlocal.com/2025/06/09/state-lawmakers-look-to-remove-legal-barrier-for-ymca-at-former-armory-in-riverhead/", "point": "The Deputy Town Attorney, reading a draft lease, said the YMCA would owe no rent “in exchange and conditioned upon YMCA's dedication of $25,000 per year” to residents eligible for financial assistance with membership costs. The report says the Town also sought free classes and youth and adult programs for residents, and that “The YMCA has yet to agree to those terms.”" },
   { "outlet": "Riverhead News-Review", "date": "2026-05-26", "url": "https://riverheadnewsreview.timesreview.com/2026/05/134075/plan-moves-further-ahead-for-ymca-bid-in-riverhead/", "point": "Councilman Bob Kern “estimated the project could cost between $20 million and $40 million.” A YMCA official called the letter of intent “a vital first step for the YMCA to move forward with requests for funding and approvals.”" },
-  { "outlet": "RiverheadLOCAL", "date": "2026-12-20", "url": "https://riverheadlocal.com/2026/12/20/gov-hochul-signs-bill-allowing-riverhead-to-lease-former-armory-to-ymca/", "point": "Reported the signing. It gives the votes as 57–1 in the Senate and 131–0 in the Assembly, and notes that the new law “does not put a lease in place.”" }
+  { "outlet": "RiverheadLOCAL", "date": "2026-12-20", "url": "https://riverheadlocal.com/2026/12/20/gov-hochul-signs-bill-allowing-riverhead-to-lease-former-armory-to-ymca/", "point": "Reported the signing. It gives the votes as 57–1 in the Senate and 131–0 in the Assembly, and notes that the new law “does not put a lease in place.”" },
+  { "outlet": "RiverheadLOCAL", "date": "2026-12-28", "url": "https://riverheadlocal.com/2026/12/28/state-awards-2m-grant-for-child-care-center-at-planned-riverhead-ymca/", "point": "Reported the State’s $2 million for child care, the “largest of several grants for local projects” in this year’s regional awards, announced two days after the Governor signed the law." }
  ],
  "discrepancies": [
   "Town Resolutions 2025-458, 2025-569 and 2026-92 say the 2011 law was “signed into law by the Governor on August 31, 2022,” and the bill sponsors' memo says “Back in 2022, the State sold” the property. The Assembly's record shows Chapter 495 was signed on August 31, 2011. This site found no record of the date the deed itself was delivered.",
@@ -103,6 +118,8 @@
   "The new law describes the land as being for the YMCA’s recreational and community services. What does that mean for the police storage and the ambulance corps there now?",
   "Will the lease include the $25,000 a year in membership help and the free programs the Town sought in 2025? The 2026 letter of intent does not mention them.",
   "What does the environmental work already done on the site show, and what cleanup is still needed? The letter of intent says the Town is not responsible for any.",
+  "The State’s grant is for a licensed child care center for up to 104 children. The letter of intent does not name one. Will the lease?",
+  "What would child care there cost, and would it take families who get help paying for it? The State says it favors projects that will.",
   "How much must the YMCA raise before it builds, and by when? The letter lets it leave if funding falls short, with no deadline named for fundraising.",
   "If the YMCA leaves partway, or the building stops being used for recreation and community services, the land goes back to the State. What happens to the Town's costs in the meantime?",
   "Will Riverhead residents pay the same membership rates as others, and how many people will the facility serve?",
