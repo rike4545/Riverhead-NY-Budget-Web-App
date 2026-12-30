@@ -63,6 +63,8 @@ export async function checkHolidays(browser, site, axeUrl, only = /./) {
   const axe = async (p, is, what, where = '.fest-note') => {
     if (!axeUrl) return
     await p.addScriptTag({ url: axeUrl })
+    // Words that are still fading in are pale for a moment, so what is measured is what is there once they have.
+    await p.evaluate((where) => Promise.all([...document.querySelectorAll(where)].flatMap((e) => e.getAnimations({ subtree: true })).filter((a) => a.playState === 'running' && Number.isFinite(a.effect.getComputedTiming().endTime)).map((a) => a.finished.catch(() => {}))), where)
     const bad = await p.evaluate(async (where) => (await window.axe.run(where, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'] } })).violations.map((v) => `${v.id}: ${v.nodes[0].html.slice(0, 120)}`), where)
     is(bad.length === 0, `axe, ${what}: ${bad.join(' | ')}`)
   }
@@ -325,9 +327,12 @@ export async function checkHolidays(browser, site, axeUrl, only = /./) {
   for (const [why, options, first] of [
     ['chose “A little”', {}, (p) => p.evaluate(() => localStorage.setItem('rbl-decorations', 'little')).then(() => p.reload({ waitUntil: 'networkidle' }))],
     ['turned decorations off', { auto: false }], ['asks for reduced motion', { reducedMotion: 'reduce' }], ['has gone to another tab', {}, (p) => p.evaluate(() => Object.defineProperty(document, 'hidden', { get: () => true }))],
-    ['took them down', {}, async (p) => { await type(await box(p), '/new year'); await shown(p).getByRole('button', { name: 'Take them down' }).click() }], ['had the computer asleep', { until: LATE }],
+    ['took them down', {}, async (p, is) => {
+      await type(await box(p), '/new year'); await shown(p).getByRole('button', { name: 'Take them down' }).click(); await type(await box(p), '/midnight')
+      is(await greeting(p, '2027 begins at midnight.') && !(await shown(p).innerText()).includes('tonight'), 'the note promises a ball that will not drop'); await shown(p).getByRole('button', { name: 'Hide this note' }).click()
+    }], ['had the computer asleep', { until: LATE }],
   ]) run(`no ball at midnight for a reader who ${why}`, EVE, PAGE, { auto: true, flows: true, ...options, until: undefined }, async (p, is) => {
-    await ready(p); await first?.(p); await evening(p)
+    await ready(p); await first?.(p, is); await evening(p)
     if (options.until) await to(p, options.until); else { await to(p, '2026-12-31T23:59:56-05:00'); await p.clock.runFor(2000) }
     await p.waitForTimeout(700); is(await p.locator('.midnight').count() === 0, 'it drops')
   })
@@ -352,12 +357,14 @@ export async function checkHolidays(browser, site, axeUrl, only = /./) {
     ['chamber', '/Riverhead Chamber of Commerce', 'A cardboard cap for the Riverhead Chamber of Commerce, which runs the Cardboard Boat Race.', 'The Chamber has no part in this site.', 'dark'],
   ]) run(`the hat, /${command}`, '2026-07-15', PAGE, { colorScheme: scheme }, async (p, is, open, context) => {
     const hat = p.locator('.rbl-brand-mark .hat'), field = await box(p), button = (name) => note(p).getByRole('button', { name }), isOn = () => hat.waitFor().then(() => true, () => false); await type(field, typed)
+    // The race is held at its start, so a slow machine can't miss it.
+    const boats = p.locator('.boats'), at = (ms) => held(p, 'boat-race', ms, '.boat'), start = command === 'chamber' && await boats.waitFor().then(() => at(0), () => null)
     is(await isOn() && await greeting(p, says) && (await note(p).innerText()).includes(group), 'no hat goes on, or the note does not say whose it is and that they have no part in this site')
     is(await field.isHidden() && await p.evaluate(() => document.activeElement?.matches('.nav-find-button')), 'the menu stays open in front of it, or closing the menu leaves the keyboard nowhere')
     const [tipped, rest] = await fits(p, [1000, 1900]); is(tipped.top >= 0 && rest.top >= 0 && rest.left >= 0 && rest.clear >= 0, `it is cut off by the window, or covers the letters: ${JSON.stringify([tipped, rest])}`); await axe(p, is, `the note for /${command}`)
     if (command === 'chamber') {
-      const boats = p.locator('.boats'), at = (ms) => held(p, 'boat-race', ms, '.boat'); is(await p.locator('.boat').count() === 3, 'three boats do not race')
-      const [start, middle, end] = [await at(0), await at(3000), await at(5590)]; is(start.right <= 1 && middle.left > 100 && end.left > 1100 && !middle.blocks, `a boat does not cross the foot of the window, or it is in the way of clicks: ${JSON.stringify([start, middle, end])}`)
+      is(start && await p.locator('.boat').count() === 3, 'three boats do not race')
+      const [middle, end] = [await at(3000), await at(5590)]; is(start.right <= 1 && middle.left > 100 && end.left > 1100 && !middle.blocks, `a boat does not cross the foot of the window, or it is in the way of clicks: ${JSON.stringify([start, middle, end])}`)
       await letGo(p, 'boat-race', 6990); is(await boats.waitFor({ state: 'detached', timeout: 4000 }).then(() => true, () => false), 'the boats stay after the race')
       await button('Race again').click(); is(await boats.waitFor().then(() => true, () => false), 'they do not race again'); await button('Stop the race').click(); is(await boats.count() === 0, 'they do not stop when asked')
       await button('Race again').click(); await boats.waitFor(); await button('Hide this note').click(); is(await boats.count() === 0 && await hat.count() === 1, 'closing the note leaves the boats racing, or takes the hat off')

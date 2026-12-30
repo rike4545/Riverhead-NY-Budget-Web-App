@@ -2,7 +2,6 @@
 
 import { useEffect, useState, type CSSProperties } from 'react'
 import { X } from 'lucide-react'
-import { decorations } from '../lib/display'
 import { BUDGET, comingYear, daysUntil } from '../lib/new-year'
 import { useNoteHeight } from '../lib/note-height'
 
@@ -45,7 +44,8 @@ function Ball({ className }: { className?: string }) {
   )
 }
 
-export default function Midnight({ live, onClose }: { live?: boolean; onClose: () => void }) {
+/** `tonight` is whether the ball would also drop by itself for this reader, so the note never promises one that won't. */
+export default function Midnight({ live, tonight, onClose }: { live?: boolean; tonight?: boolean; onClose: () => void }) {
   const [seconds, party, fireworks] = live ? LIVE : ASKED
   /** Which drop this is, or 0 when none is on, and the seconds left in it. */
   const [drop, setDrop] = useState(1), [drops, setDrops] = useState(1), [left, setLeft] = useState(seconds)
@@ -62,7 +62,6 @@ export default function Midnight({ live, onClose }: { live?: boolean; onClose: (
   // Screen readers announce a change to a status line that is already there, so its words arrive a moment after it does.
   useEffect(() => {
     if (live) return
-    const tonight = decorations.level() === 'on' && !matchMedia('(prefers-reduced-motion: reduce)').matches
     const wait = setTimeout(() => setSaid(days === 1 ? `${year} begins at midnight.${tonight ? ' Keep a page open tonight and the ball drops here too.' : ''}` : days ? `${year} is ${days} days away.` : `Happy New Year.`), 150)
     return () => clearTimeout(wait)
   }, []) // eslint-disable-line react-hooks/exhaustive-deps

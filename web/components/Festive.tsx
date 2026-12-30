@@ -102,6 +102,8 @@ export default function Festive() {
   const hush = () => { curtain(); hatNote(false); show(now.current && { ...now.current, fresh: false }); clearTimeout(soon.current); setAsking(false) }
   const start = (on: keyof typeof SHOWS) => { hush(); setStage((s) => ({ on, live: false, count: s.count + 1 })) }
   const wear = (key: HatKey | null) => { if (key) hush(); worn.current = key; remember(HAT, key); setHat((h) => key && { key, fresh: true, note: true, count: (h?.count ?? 0) + 1 }) }
+  /** Whether the ball may drop by itself for this reader: not on "A little" or "Off", not once they have taken decorations down in this tab, and not if they ask for less motion. */
+  const mayDrop = () => !down.current && decorations.level() === 'on' && !matchMedia('(prefers-reduced-motion: reduce)').matches
   /** On New Year's Eve the ball drops here at midnight in Riverhead, for a reader who has a page open and the full decorations on. The timer is set in the last hour of the year. */
   const watchClock = () => {
     clearTimeout(clock.current)
@@ -110,7 +112,7 @@ export default function Festive() {
     import('./Midnight').then((m) => { ball.current = m.default }, () => { /* no connection, so no ball */ })
     clock.current = window.setTimeout(() => {
       if (!ball.current || Date.now() - due > 2000) return // the second is a computer that was asleep at midnight
-      if (document.hidden || down.current || decorations.level() !== 'on' || matchMedia('(prefers-reduced-motion: reduce)').matches) return
+      if (document.hidden || !mayDrop()) return
       setStage((s) => (s.on ? s : { on: 'midnight', live: true, count: s.count + 1 }))
     }, left)
   }
@@ -190,7 +192,7 @@ export default function Festive() {
       </Suspense>
       <Suspense fallback={null}>{asking && up && <AskEffects holiday={up.key} onClose={() => setAsking(false)} />}</Suspense>
       {/* Its own boundary, so decorations that are up don't blink out while the show is fetched. */}
-      <Suspense fallback={null}>{Show && <Show key={stage.count} live={stage.live} onClose={() => { curtain(); if (!stage.live) back() }} />}</Suspense>
+      <Suspense fallback={null}>{Show && <Show key={stage.count} live={stage.live} tonight={mayDrop()} onClose={() => { curtain(); if (!stage.live) back() }} />}</Suspense>
       <Suspense fallback={null}>{hat && <HatTip key={hat.count} hat={hat.key} fresh={hat.fresh} note={hat.note} onOff={() => { wear(null); back() }} onClose={() => { hatNote(false); back() }} />}</Suspense>
     </>
   )
