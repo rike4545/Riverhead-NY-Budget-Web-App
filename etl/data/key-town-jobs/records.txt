@@ -1,0 +1,183 @@
+Source text behind /information-and-budget-officers/ (web/lib/key-town-jobs.ts), read December 30, 2026.
+Each part gives its source, its link and the words the page rests on, cut from the document. People's names are
+left out where they aren't needed. web/scripts/verify-key-town-jobs.mjs checks the page against this file.
+
+=== town-law-103
+Source: New York Town Law § 103, subdivision 2
+Link: https://legislation.nysenate.gov/pdf/laws/TWN103
+
+2. "Budget officer" shall mean the supervisor or, in towns which have more than one supervisor, the presiding supervisor; provided that the supervisor or presiding supervisor may appoint, to serve at his pleasure, any person including a town officer or employee, other than a member of the town board, to be budget officer. When a person other than the supervisor has been appointed as budget officer, the supervisor, in the event of a vacancy in the office of budget officer shall serve as budget officer unless and until another person shall be appointed as provided in this subdivision.
+
+=== budget-guide
+Source: New York State Comptroller, Local Government Management Guide: Understanding the Budget Process (no date printed; file made August 20, 2026)
+Link: https://www.osc.ny.gov/files/local-government/publications/pdf/understanding-the-budget-process.pdf
+
+Page 2: Budget development is not a “one-person show.” Instead, it is a team effort with the budget officer1 leading the charge. While the budget officer is responsible for preparing the final budget document, the budget officer needs to work closely with department heads and the chief fiscal officer to develop a realistic blueprint for the upcoming fiscal year.
+
+Page 6: Because the budget is such a key instrument in the day-to-day operations of the local government or school district, it is essential that it is properly constructed. A significant error contained within the document could have severe consequences. For example, overestimating revenues and/or underestimating expenditures could result in shortfalls that threaten the delivery of essential services. Underestimating revenues and/or overestimating expenditures could result in the collection of more real property taxes than are necessary.
+
+Page 14: Whenever it appears that resources will not be sufficient to meet appropriations, the budget officer should notify the governing board stating the probable amount of the deficiency. The budget officer should provide recommendations regarding possible actions to be taken.
+
+Page 16: After the budget has been approved, it is generally the responsibility of the governing board, budget officer, and department heads to see that services are delivered within the limits provided in the budget. They should closely monitor the progress of actual revenues and expenditures throughout the year, and identify any variances that might cause the local government or school district to end the year with a significant surplus or deficit. ... Budget reports should be prepared and reviewed as of the end of each month during the fiscal year.
+
+Page 18, Appendix A, Town: The supervisor, or eligible person appointed by the supervisor to serve at Town his/her pleasure; cannot be a member of the town board. 
+
+=== town-officials
+Source: New York State Comptroller, Information for Town Officials (January 2026)
+Link: https://www.osc.ny.gov/files/local-government/publications/pdf/information-for-town-officials.pdf
+
+Page 10: 10. *Providing to the town board, at the end of each month, a detailed statement of all moneys received and disbursed during the month, as well as filing a copy with the town clerk (Town Law, Section 125[2]). ... 14. Acting as budget officer unless the supervisor appoints an individual who must be an elector of the town and may be any town officer or employee, except a member of the town board (Town Law, Sections 23 and 103[2]).
+
+Page 32: The budget officer prescribes the forms for the submission of estimates of revenues and expenditures for administrative units. The State Comptroller recommends that budget estimate forms be distributed on or before September 1 (October 1).* Estimates must be submitted to the budget officer on or before September 20 (October 20).* If the head of an administrative unit fails to submit the required estimates by that date, the budget officer prepares the estimates for that unit. Tentative Budget (Sections 106 and 107) The budget officer reviews the estimates submitted by each administrative unit and may require the head of any unit to furnish additional information and to answer pertinent inquiries. The budget officer then prepares the tentative budget with his or her recommendations. ... The tentative budget, the budget message (if any), and the estimates and schedules must be filed in the town clerk’s office on or before September 30 (October 30).*
+
+Page 37: 9. Adoption of budget (Section 109). 11/20 12/20 * The budget officer has the responsibility to prepare the estimate if one is not submitted.
+
+=== budget-reviews
+Source: New York State Comptroller, budget reviews of the Town of East Hampton, 2013 to 2021
+Link: https://www.osc.ny.gov/local-government/audits?combine=town+of+east+hampton
+
+2013-10-31 | B7-13-17 | https://www.osc.ny.gov/local-government/audits/town/2013/10/31/town-east-hampton-budget-review-b7-13-17
+Based on the results of our review, we found that the significant revenue and expenditure projections in the tentative budget are reasonable.
+
+2014-11-04 | B7-14-18 | https://www.osc.ny.gov/local-government/audits/town/2014/11/04/town-east-hampton-budget-review-b7-14-18
+Based on the results of our review, we found that revenue and expenditure projections in the proposed budget are reasonable.
+
+2015-11-02 | B7-15-19 | https://www.osc.ny.gov/local-government/audits/town/2015/11/02/town-east-hampton-budget-review-b7-15-19
+Based on the results of our review, we found that revenue and expenditure projections in the proposed budget are reasonable.
+
+2016-11-02 | B7-16-14 | https://www.osc.ny.gov/local-government/audits/town/2016/11/02/town-east-hampton-budget-review-b7-16-14
+Based on the results of our review, we found that revenue and expenditure projections in the proposed budget are reasonable.
+
+2017-11-02 | B17-7-15 | https://www.osc.ny.gov/local-government/audits/town/2017/11/02/town-east-hampton-budget-review-b17-7-15
+Based on the results of our review, we found that the significant revenue and expenditure projections in the tentative budget are reasonable.
+
+2018-10-29 | B18-7-9 | https://www.osc.ny.gov/local-government/audits/town/2018/10/29/town-east-hampton-budget-review-b18-7-9
+Based on the results of our review, we found that the significant revenue and expenditure projections in the tentative budget are reasonable.
+
+2019-11-08 | B19-7-10 | https://www.osc.ny.gov/local-government/audits/town/2019/11/08/town-east-hampton-budget-review-b19-7-10
+Based on the results of our review, we found that the significant revenue and expenditure projections in the tentative budget are reasonable.
+
+2020-11-09 | B20-7-10 | https://www.osc.ny.gov/local-government/audits/town/2020/11/09/town-east-hampton-budget-review-b20-7-10
+Based on the results of our review, we found that the significant revenue and expenditure projections in the tentative budget are reasonable.
+
+2021-11-08 | B21-7-11 | https://www.osc.ny.gov/local-government/audits/town/2021/11/08/town-east-hampton-budget-review-b21-7-11
+Based on the results of our review, we found that the significant revenue and expenditure projections in the tentative budget are reasonable.
+
+From the letter of November 8, 2021: Chapter 126 of the Laws of 2010 authorizes the Town of East Hampton (Town) to issue debt not to exceed $30 million to liquidate the accumulated deficit in the Town’s general fund as of December 31, 2007, December 31, 2008 and December 31, 2009. New York State Local Finance Law Section 10.10 requires municipalities that have been authorized to issue obligations to fund operating deficits to submit to the State Comptroller each year, starting with the fiscal year during which the municipality is authorized to issue the obligations, and for each subsequent fiscal year during which the deficit obligations are outstanding, their tentative budget for the next succeeding fiscal year.
+
+=== east-hampton-minutes
+Source: East Hampton Town Board minutes, organization meeting of January 6, 2026 (names left out; each resolution was adopted with five votes in favor)
+Link: https://easthamptontown.iqm2.com/Citizens/FileOpen.aspx?Type=12&ID=2818&Inline=True
+
+Page 45, Resolution 2026-47, Set 2026 Compensation for Non-Union and Appointed Employees:
+Public Information Officer A1220.51100 $110,000.00
+Secretary to the Town Supervisor A1220.51100 $81,120.00
+
+Page 50, Resolution 2026-54, Set 2026 Compensation for Department Heads:
+Town Administrator A1315.51100 (50%) $90,090.00
+A1220.51100 (50%) $90,090.00
+
+Page 51, the same resolution:
+Deputy Town Budget Officer A1315.51100 $139,776.00
+
+Page 84, Resolution 2026-86:
+RESOLVED, that [name] is hereby appointed Town Administrator and Budget Officer for the 2026 calendar year.
+
+=== east-hampton-statement
+Source: Town of East Hampton, Preliminary Official Statement for its 2026 bonds and notes, July 24, 2026
+Link: https://arizent.brightspotcdn.com/74/43/1aba04b143b99c7ac62b2691b4c4/072426-ny-east-hampton-2026-bonds-and-bans-pos-073026.pdf
+
+Page A-4: The Supervisor is the Chief Fiscal Officer of the Town as provided in Section 2.00 of the Local Finance Law; and the Town Budget Officer is the chief fiscal advisor to the Town Board. The Town Budget Officer, who is also the Town Administrator, is responsible for the Town’s fiscal affairs and the efficient operation of the Finance Department, including establishing and maintaining records of and controls on all monies received by the Town, all accounts maintained by the Town and all claims against the Town.
+
+Page A-4: The Supervisor, with the assistance of the Town Budget Officer, prepares a preliminary budget for submission to the Town Board.
+
+Rating: On July 29, 2025, Moody’s affirmed the Town’s underlying credit rating of ‘Aaa’ with a stable outlook.
+
+Page A-7: The most current applicable report of the State Comptroller designates the Town as “no designation.”
+
+=== star-2021
+Source: The East Hampton Star, February 11, 2021: With Town in Top Financial Shape, Bernard to Retire From Budget Office (news)
+Link: https://www.easthamptonstar.com/government/2021211/town-top-financial-shape-bernard-to-retire-budget-office
+
+March 15 will be "a significant day," Mr. Bernard told the board, as it will see the final deficit-bond debt service payment. "When we make that, we will have paid off all of the $22,230,000 borrowed to address the 2007-2008 general fund deficit."
+
+with a $45 million surplus across all of the town's major funds.
+
+I think a lot of it really falls on your shoulders and is a credit to you."
+
+=== star-2022
+Source: The East Hampton Star, October 13, 2022: Town Tweaks Its Tentative 2023 Budget (news)
+Link: https://www.easthamptonstar.com/government/20221013/town-tweaks-its-tentative-2023-budget
+
+with Councilwoman Kathee Burke-Gonzalez suggesting that one code enforcement officer be added, along with an additional Marine Patrol officer and a public information officer.
+
+said that he was skeptical of the idea of a public information officer, albeit acknowledging that it is “constantly a battle” to get information to the public.
+
+=== ap-2009
+Source: The Associated Press in Hartford Business Journal, October 1, 2009: N.Y. audit finds financial woes in East Hampton (news)
+Link: https://hartfordbusiness.com/article/ny-audit-finds-financial-woes-in-east-hampton/
+
+A New York state audit of finances in a Long Island town filled with millionaires blames fiscal mismanagement for a deficit that required $15 million in bonding to cover budget shortfalls.
+
+Comptroller Tom DiNapoli says East Hampton town officials ignored basic accounting principles, spending more money than they had in the bank.
+
+the town’s former budget director
+
+=== gfoa
+Source: Government Finance Officers Association: Making the Budget Document Easier to Understand
+Link: https://www.gfoa.org/materials/making-the-budget-document-easier-to-understand
+
+GFOA recommends that governments strive for broader consumption and greater comprehension of the budget document.
+
+=== brookhaven-budget
+Source: Town of Brookhaven, 2027 Tentative Operating Budget (etl/data/brookhaven/2027/brookhaven2027-compressed.pdf). The book is a scan: these tables were typed from the page images. The descriptions are in ocr-pages.json.
+Link: https://www.brookhavenny.gov/156/Finance
+
+PDF pages 32 and 33, division A1230, Public Information: 2027 Tentative Budget
+1310 Management Employees | 146710
+1510 F/T White Collar Employees | 498552
+1550 Overtime | 12500
+1555 Overtime - Banked | 0
+1565 Night Differential | 7500
+1570 Longevity Pay | 3200
+1585 Health Ins Buy Back | 15476
+Total Employee Compensation | 683938
+8010 Employee Retirement System | 145196
+8015 MTA Payroll Tax | 0
+8020 FICA | 52321
+8051 Workers Comp Claims & Asmnt | 1262
+8060 Disability Insurance | 195
+8070 Life Insurance | 1807
+8080 Health Insurance | 193047
+8090 Dental Insurance | 17168
+Total Employee Benefits | 410996
+Total Employee Cost | 1094934
+4105 Office Supplies | 2000
+4199 Other Materials & Supply | 100
+4204 Cablevision Services | 6600
+4210 Wireless Communications | 1225
+4505 Public Information Expenses | 50000
+4510 Advertising | 20000
+4575 Educational Expenditures | 0
+4705 Mileage Reimbursement | 1200
+4920 Subscriptions | 10000
+4999 Other Contractual Expenditures | 2500
+Total Contractual and Equipment | 93625
+Total Expenditures | 1188559
+
+PDF page 34, Public Information (A1230): full-time positions, 2027 Tentative Budget
+Audio Visual Production Manager | 1
+Audio Visual Production Specialist | 1
+Media Development Specialist | 1
+Website Manager | 1
+Website Specialist | 1
+Citizen Advocate | 1
+Communications Director | 1
+Public Information Officer | 0
+Total Staff Count - Full Time | 7
+
+PDF page 59, Finance (A1315): full-time positions with "Budget" in the title, 2027 Tentative Budget
+Budget Assistant | 1
+Budget Examiner (5% of the job; the rest is Parks) | 0.05
+Budget Technician | 1
+Senior Budget Analyst | 1

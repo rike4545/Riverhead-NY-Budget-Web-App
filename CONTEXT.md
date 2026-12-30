@@ -9,7 +9,8 @@ Keep it under ~40 lines. Update it at the end of every working session. This rep
 - Live since December 24, 2026 (PR #264, with Android PR #74 and iOS PR #102): dark mode by the sun, decorations by themselves, Riverhead's weather and `/weather/`, every page held to WCAG 2.2 AA, and pages on vacant homes, the Town's website and this site's accessibility.
 - Live since December 25, 2026 (PR #268): snow that looks like snow, `/snow`, and the weather from both airports.
 - Live since December 30, 2026 (PR #269, with Android PR #79 and iOS PR #106): "Adjust for inflation" on every page with earlier years' dollars, the State's child care grant on `/armory/`, `/spending-by-year/`, the State's budget words in the glossary, and "Riverhead, NY" where people first meet the site.
-- In review: what each department costs a day, a month and a year, on `/department-efficiency/` (`components/DepartmentRates.tsx`) and in both apps' department screens. The whole Town's figure is `/spending-by-year/`'s; departments' own lines leave out benefits.
+- Live since December 30, 2026 (PR #271, with Android PR #80 and iOS PRs #107 and #108): what each department costs a day, a month and a year, on `/department-efficiency/` (`components/DepartmentRates.tsx`) and in both apps' department screens. The whole Town's figure is `/spending-by-year/`'s; departments' own lines leave out benefits.
+- In review: `/information-and-budget-officers/` (`lib/key-town-jobs.ts`; its source text is in `etl/data/key-town-jobs/records.txt`), the swearing-in ceremonies and the Town bills found for them on `/state-of-the-town/#ceremonies`, and the overtime claim on `/supervisor-promises/#swearing-in`.
 
 ## Decisions locked
 - 2027 budget adoption reflected (PR #224).
@@ -56,12 +57,15 @@ CI's browser check (`scripts/verify-browser.mjs`) holds every page to WCAG 2.2 A
 - `/town-website/`: test again after the Town changes its site, and before April 2028. No one who uses a screen reader has tested our own site yet. Accessibility problems with the site or either app are reported at https://rb98.xyz/index.html#support: use that address wherever accessibility contact information appears.
 - `/social-security/` quotes the 2026 Trustees Report. The next report is due in 2027.
 - `/armory/`: update when a lease with the YMCA comes to the Board. The State's $2 million for child care (December 21, 2026) is in `armory.json`, quoted from `etl/data/armory/state-grant.txt`.
+- `/information-and-budget-officers/`: rewrite it when the Town names a new Budget Officer or creates the communications job. `verify-key-town-jobs.mjs` fails, and `agent-topics.json` queues it, if a new resolution looks like either. East Hampton sets its 2027 pay at its January 5 meeting.
+- `/state-of-the-town/`: after the January 5, 2027 swearing-in, add 2027 to Halpin's `inaugurationYears`, say what happened, and look for a bill in the packets that follow. Overtime slips for January 1, 2024 and 2026 would settle what a ceremony costs.
+- `/town-square/`: the IDA canceled its January 4, 2027 hearing on the hotel's tax breaks. Update `idaAssistance` in `lib/town-square.ts`, and both apps' copies (`RBTownSquareHubView.swift`, `ProcurementWatchScreen.kt`), when it posts a payment schedule or a new date (next regular meeting: February 1). Its notices can run in the News-Review without being on its website.
 - Watch for a Board vote or hearing on paid parking (`agent-topics.json` lists it).
 - Figures the UNSLOP detector flagged as `invented-stat` (11 hits in `web/app` and `web/components`) need source checks.
 - No page has an `og:image` (needs an image asset). 62 pages have titles over 70 characters.
 - Render-blocking CSS (70 to 140 ms), legacy JavaScript (about 12 KiB) and Google Analytics main-thread cost: product and analytics decisions.
 
 ## Pick up here
-Review and merge the open website pull request ("Adjust for inflation" and `/spending-by-year/`), then the app pull requests that go with it. After that, look at next month's prices when they come in (about January 13): the workflow should commit December and leave 2026 as the base year. Still ahead: the County's certified count when it comes, the first scheduled check for new campaign committees (December 28), and the State's flood grant deadline (January 29).
+Review and merge the open website pull request (`/information-and-budget-officers/` and the swearing-in sections), then the app pull requests that go with it. After January 5, update `/state-of-the-town/`. After that, look at next month's prices when they come in (about January 13): the workflow should commit December and leave 2026 as the base year. Still ahead: the County's certified count when it comes, and the State's flood grant deadline (January 29).
 
 _Last updated: 2026-12-30_

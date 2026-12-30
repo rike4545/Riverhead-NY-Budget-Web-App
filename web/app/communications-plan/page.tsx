@@ -204,7 +204,8 @@ export default function CommunicationsPlanPage() {
             <strong>A new job.</strong> After the December 1 Board meeting, Supervisor Jerry Halpin told <S k="job">RiverheadLOCAL</S> he
             intends to create a job in his office that would focus, at least in part, on telling the public what the Town is doing. The
             Board had adopted the {budgetYear} budget two weeks earlier. It has {usd(officePay.proposed ?? 0)} for full-time pay in his
-            office, against {usd(officePay.adopted(budgetYear - 1) ?? 0)} in {budgetYear - 1}, and no line that names the job.
+            office, against {usd(officePay.adopted(budgetYear - 1) ?? 0)} in {budgetYear - 1}, and no line that names the job.{' '}
+            <a href={`${base}/information-and-budget-officers/`} style={link}>What the job does, and how East Hampton and Brookhaven fill it</a>.
           </li>
           <li>
             <strong>A mailed newsletter.</strong> East Hampton started one in 2025. Its Town Board agreed to pay{' '}

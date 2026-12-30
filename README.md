@@ -35,7 +35,7 @@ number and see where it came from.
 | See how your district voted, and who funds campaigns | [Election map](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/election-map/) · [Campaign finance](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/campaign-finance/) |
 | Read the original documents, or ask for one that isn't published | [Original documents](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/sources/) · [Records the Town has not published](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/records/) |
 
-The site menu sorts 110 pages into nine topics: **Taxes**, **2027 budget**,
+The site menu sorts 111 pages into nine topics: **Taxes**, **2027 budget**,
 **Finances**, **Spending**, **Pay and staff**, **Town Board**, **Land and
 projects**, **Elections** and **Help**. Each topic has its own colour, in the
 menu, behind its pages' titles and in both apps. The menu's search finds a page
@@ -195,6 +195,7 @@ file, `web/lib/site-menu.ts`.
 
 - [Town jobs and staffing](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/workforce-by-title/): how many people hold each job title and work in each department, 2022 to 2025.
 - [Organization chart](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/workforce-by-title/#organization): the offices residents elect, the departments the Board oversees, and the job titles in each.
+- [Information and budget officers](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/information-and-budget-officers/): what a public information officer and a budget officer do for residents, how East Hampton and Brookhaven fill the two jobs, what East Hampton's deficits cost it, and where Riverhead stands now that both are open.
 - [Fringe benefits](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/fringe-benefits/): the yearly allowance every elected official, and a few managers, gets on top of salary: who gets it, how inflation sets it, and why no budget line shows it.
 - [2026 retirement buyout](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/buyout/): the final terms for each of the three unions, who could take it, what each retiree is paid, and the likely savings.
 
@@ -211,7 +212,7 @@ file, `web/lib/site-menu.ts`.
 
 - [Elected officials and their terms](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/town-history/): everyone in elected Town office now, when the term ends and when the seat is next on the ballot, and who has held the Supervisor's and Council seats since 2004.
 - [Supervisor's promises](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/supervisor-promises/): what Supervisor Jerry Halpin promised and says is done, checked against the Town's votes, budgets and resolutions.
-- [State of the Town addresses](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/state-of-the-town/): why these speeches matter, what the law asks for, and what each Supervisor since 2010 did.
+- [State of the Town addresses](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/state-of-the-town/): why these speeches matter, what the law asks for, what each Supervisor since 2010 did, and what the Town's records show the swearing-in ceremonies cost.
 - [Following how the Town is governed](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/governance-accountability/): a framework for following the Town's priorities: eight areas, the measures that would show progress, and a suggested first-year reporting schedule.
 
 **Keeping residents informed**
@@ -803,6 +804,22 @@ from other projects.
 ## Changelog
 
 ### December 2026
+
+#### Two open jobs, and what a swearing-in costs
+- **[Information and budget officers](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/information-and-budget-officers/)**
+  is new. The Town Budget Officer resigned in November, and the Town has no public
+  information officer. The page says what each job does, how East Hampton and
+  Brookhaven fill them, what one could cost here, and the reasons for care.
+- **[Swearing-in ceremonies](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/state-of-the-town/#ceremonies)**
+  since 2018, with the Town bills this site could find for them: one, for $225.
+  The Supervisor's office says holding January's at a Board meeting saves overtime.
+  [Supervisor's promises](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/supervisor-promises/#swearing-in)
+  says why that can't be checked yet.
+- **[Town Square](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/town-square/)**
+  has the hotel tax-break hearing that was set for January 4, then canceled.
+- **A correction.** [Supervisor's office pay compared](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/supervisor-office-pay/)
+  said the Town Board appoints a budget officer. State law gives that choice to the
+  Supervisor.
 
 #### Adjust for inflation
 - Every page with an earlier year's dollars has a button that sets each amount beside what

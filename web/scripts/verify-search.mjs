@@ -51,6 +51,7 @@ for (const [q, want] of [
   ['EMMA', '/capital-debt/'], ['CUSIP', '/capital-debt/'],
   ['weed', '/cannabis/'], ['420', '/cannabis/'], ['dispensary', '/cannabis/'],
   ['woodspring', '/woodspring-hotel/'], ['social security', '/social-security/'],
+  ['budget officer', '/information-and-budget-officers/'], ['director of communications', '/information-and-budget-officers/'],
 ]) {
   const got = firstSite(q)
   if (got !== want) fail(`"${q}" should offer ${want} first, offered ${got ?? 'no page'}`)

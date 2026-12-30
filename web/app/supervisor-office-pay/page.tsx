@@ -108,7 +108,8 @@ export default function SupervisorOfficePayPage() {
         <p style={{ ...prose, margin: '10px 0 0' }}>
           <strong>Since then:</strong> the Town Budget Officer, who was also the Chief of Staff, resigned effective November 20, 2026. The Board
           accepted it on December 1 (<a href={`${base}/meetings/?meeting=2026-12-01&q=2026-1048`} style={link}>Resolution 2026-1048</a>). The records
-          through December 15 name no one new, so this page keeps the salary set for 2026.
+          through December 15 name no one new, so this page keeps the salary set for 2026.{' '}
+          <a href={`${base}/information-and-budget-officers/`} style={link}>What a budget officer does, and how two nearby towns fill the job</a>.
         </p>
       </section>
 
