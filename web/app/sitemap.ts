@@ -1,22 +1,25 @@
 import type { MetadataRoute } from 'next'
+import { HIDDEN_PAGE } from '../lib/site-menu'
+import { SITE_PAGES } from '../lib/site-pages'
 import { allFundCodes } from '../lib/subaccounts'
 
 export const dynamic = 'force-static'
 const SITE = 'https://rike4545.github.io/Riverhead-NY-Budget-Web-App'
 
+// Every public page: the home page, search, the pages in lib/site-pages.ts (which
+// scripts/verify-search.mjs holds to the menu) and one for each fund. The hidden page is
+// marked noindex, so it is left out. scripts/verify-sitemap.mjs compares this with the build.
+// There is no lastModified: the site keeps no date for when each page last changed, and
+// the build's own time would say that all of them change every day.
 export default function sitemap(): MetadataRoute.Sitemap {
   const routes = [
-    '', '/answers', '/guide', '/what-changed', '/payroll', '/funds', '/compare', '/general-fund',
-    '/annual-report', '/meetings', '/buyout', '/search', '/downloads', '/gfoa', '/analytics', '/sources',
-    '/data-quality', '/scenarios', '/board-elections', '/election-law-case', '/community-preservation-fund', '/housing-plan',
-    '/know-your-rights', '/official-social-media', '/town-square', '/programs', '/budget-changes', '/zero-percent-2027', '/budget-adoption', '/open-meetings', '/revenue', '/budget-accuracy', '/tax-cap', '/tax-cap-letter', '/brookhaven-2027', '/southold-2027', '/budget-amendments-2027', '/contracts', '/records',
-    ...allFundCodes().map((code) => `/funds/${code}`),
+    '/', '/search/',
+    ...SITE_PAGES.map((page) => page.path).filter((path) => path !== HIDDEN_PAGE),
+    ...allFundCodes().map((code) => `/funds/${code}/`),
   ]
-  const now = new Date()
-  return routes.map(route => ({
-    url: `${SITE}${route}/`,
-    lastModified: now,
+  return routes.map((route) => ({
+    url: `${SITE}${route}`,
     changeFrequency: 'weekly' as const,
-    priority: route === '' ? 1 : route.startsWith('/funds/') ? 0.6 : 0.8,
+    priority: route === '/' ? 1 : /^\/funds\/./.test(route) ? 0.6 : 0.8,
   }))
 }
