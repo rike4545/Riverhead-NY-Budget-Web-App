@@ -16,14 +16,11 @@ const matchBuild = process.env.MATCH_BUILD !== '0'
 const built = JSON.parse(readFileSync('out/data/meta.json', 'utf8'))
 const media = JSON.parse(readFileSync('out/data/meetings/media.json', 'utf8'))
 
-// Each page's <title> carries one of these.
-const PAGES = [
-  ['/', 'Riverhead Budget Live'],
-  ['/fiscal-impact/', 'Fiscal Impact, corrected'],
-  ['/meetings/', 'Town Board Minutes'],
-  ['/payroll/', 'Payroll Explorer'],
-  ['/search/', 'Search Everything'],
-]
+// Each page has to come back with the <title> this build gave it, so renaming a
+// page never needs a change here. With MATCH_BUILD=0 the live build can be an
+// older one, and any title that names Riverhead will do.
+const PAGES = ['/', '/fiscal-impact/', '/meetings/', '/payroll/', '/search/']
+const titleOf = (html) => html.match(/<title>([^<]*)<\/title>/)?.[1].trim() ?? ''
 const DATA = [
   '/data/meta.json',
   '/data/meetings/index.json',
@@ -59,11 +56,13 @@ if (matchBuild) {
   }
 }
 
-for (const [path, title] of PAGES) {
+for (const path of PAGES) {
+  const wanted = titleOf(readFileSync(`out${path}index.html`, 'utf8'))
   try {
     const { status, text } = await get(path)
+    const title = titleOf(text)
     if (status !== 200) failures.push(`${path} returned ${status}`)
-    else if (!(text.match(/<title>([^<]*)<\/title>/)?.[1] ?? '').includes(title)) failures.push(`${path} loaded without its title ("${title}")`)
+    else if (!title.includes('Riverhead') || (matchBuild && title !== wanted)) failures.push(`${path} loaded with the title "${title}", and this build's is "${wanted}"`)
   } catch (e) {
     failures.push(`${path} could not be fetched (${e.message})`)
   }
