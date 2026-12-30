@@ -3,6 +3,7 @@ import type { ReactNode } from 'react'
 import localFont from 'next/font/local'
 import './site.css'
 import Festive from '../components/Festive'
+import InflationNotes from '../components/InflationNotes'
 import ScrollRegions from '../components/ScrollRegions'
 import Weather from '../components/Weather'
 import { inAppleApp } from '../lib/display'
@@ -26,15 +27,16 @@ const sourceSans = localFont({
 export const metadata: Metadata = {
   metadataBase: new URL('https://rike4545.github.io/Riverhead-NY-Budget-Web-App'),
   title: {
-    default: 'Riverhead Budget Live: Town of Riverhead budget, payroll & votes explained',
-    template: '%s: Riverhead Budget Live',
+    // "NY" sets it apart from the Riverheads in England and New Zealand wherever the title stands alone, as in a search.
+    default: 'Riverhead, NY Budget Live: the Town’s budget, payroll & votes explained',
+    template: '%s: Riverhead, NY Budget Live',
   },
   description:
-    'An independent, plain-English explorer of Town of Riverhead (NY) finances: budgets down to every line item, employee payroll and overtime, Board-authorized salaries and raises, Town Board votes, and 20 years of fiscal history, all sourced from official documents.',
+    'An independent, plain-English explorer of the finances of the Town of Riverhead, New York: budgets down to every line item, employee payroll and overtime, Board-authorized salaries and raises, Town Board votes, and 20 years of fiscal history, all sourced from official documents.',
   openGraph: {
-    title: 'Riverhead Budget Live',
+    title: 'Riverhead, NY Budget Live',
     description:
-      'Where Riverhead’s money comes from and where it goes: budgets, payroll, salaries, and Town Board votes in plain English.',
+      'Where the Town of Riverhead, New York’s money comes from and where it goes: budgets, payroll, salaries, and Town Board votes in plain English.',
     type: 'website',
   },
 }
@@ -195,7 +197,7 @@ const TREND_CSS = `
 // Puts a reader's choices back before the first paint, and works out light or dark from the sun (lib/sun.ts, whose two functions
 // go in as text). The home page's photo changes each night at 5:00 UTC, which is midnight in New York in winter. The photos
 // start off for a reader who has asked their browser to save data or for more contrast.
-const PREFS_INIT = `try{var d=document.documentElement,g=function(k){try{return localStorage.getItem(k)}catch(e){return null}},p=g('rbl-theme');if(p!=='light'&&p!=='dark')p='auto';d.setAttribute('data-theme-preference',p);d.setAttribute('data-theme',(${isDark.toString()})(p,Date.now(),${sunTimes.toString()})?'dark':'light');var t=g('tc');if(t)d.setAttribute('data-tc',t);var z=g('rbl-zoom');if(z==='115'||z==='130')d.setAttribute('data-zoom',z);if(g('rbl-colors')==='riverhead')d.setAttribute('data-colors','riverhead');d.setAttribute('data-photo',Math.floor((Date.now()-18e6)/864e5)%${PHOTOS.length});var n=navigator.connection,less=(n&&n.saveData)||window.matchMedia('(prefers-contrast: more)').matches;['photos','weather'].forEach(function(k){var h=g('rbl-'+k);if(h==='off'||(h!=='on'&&less))d.setAttribute('data-'+k,'off')});if((${inAppleApp.toString()})())d.setAttribute('data-weather','off')}catch(e){}`
+const PREFS_INIT = `try{var d=document.documentElement,g=function(k){try{return localStorage.getItem(k)}catch(e){return null}},p=g('rbl-theme');if(p!=='light'&&p!=='dark')p='auto';d.setAttribute('data-theme-preference',p);d.setAttribute('data-theme',(${isDark.toString()})(p,Date.now(),${sunTimes.toString()})?'dark':'light');var t=g('tc');if(t)d.setAttribute('data-tc',t);var z=g('rbl-zoom');if(z==='115'||z==='130')d.setAttribute('data-zoom',z);if(g('rbl-colors')==='riverhead')d.setAttribute('data-colors','riverhead');d.setAttribute('data-photo',Math.floor((Date.now()-18e6)/864e5)%${PHOTOS.length});var n=navigator.connection,less=(n&&n.saveData)||window.matchMedia('(prefers-contrast: more)').matches;['photos','weather'].forEach(function(k){var h=g('rbl-'+k);if(h==='off'||(h!=='on'&&less))d.setAttribute('data-'+k,'off')});if((${inAppleApp.toString()})())d.setAttribute('data-weather','off');if(g('rbl-inflation')==='on'||/[?&]inflation=on(&|$)/.test(location.search))d.setAttribute('data-inflation','on')}catch(e){}`
 
 // Google Analytics remains enabled for aggregate site-usage measurement.
 const GA_MEASUREMENT_ID = 'G-756F97BXEG'
@@ -217,7 +219,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <script dangerouslySetInnerHTML={{ __html: GA_INIT }} />
       </head>
       <body>
-        <div id="rbl-shell" style={{ background: 'var(--rbl-page)' }}>{children}<Weather /><Festive /></div>
+        <div id="rbl-shell" style={{ background: 'var(--rbl-page)' }}>{children}<Weather /><Festive /><InflationNotes /></div>
         <ScrollRegions />
       </body>
     </html>

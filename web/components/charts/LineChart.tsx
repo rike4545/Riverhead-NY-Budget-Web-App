@@ -1,4 +1,6 @@
 import ChartFrame from './ChartFrame'
+import { realChange, titled, withLater, yearsToAdjust, type ChartView, type RealChange } from './today'
+import { adjust } from '../../lib/inflation'
 
 export type LineSeries = {
   label: string
@@ -22,10 +24,7 @@ export type LineSeries = {
  * same size on a phone, in a half-width column and on a desktop. Pointing at a
  * year shows every series' figure for it; the table under the chart has them all.
  */
-export default function LineChart({
-  title, lede, source, categories, series, format,
-  height = 300, zeroBaseline = true, yTicks = 4, xLabel = 'Year',
-}: {
+type Props = {
   title: string
   lede?: string
   source?: string
@@ -38,7 +37,26 @@ export default function LineChart({
   yTicks?: number
   /** What the categories are, for the table's first heading. */
   xLabel?: string
-}) {
+}
+
+export default function LineChart(props: Props) {
+  const { categories, series, format, title, lede } = props
+  const years = yearsToAdjust(categories, format)
+  if (!years) return <Lines {...props} />
+  const now = series.map((s) => ({ ...s, values: s.values.map((v, i) => (v === null ? null : adjust(v, years[i]))) }))
+  return (
+    <>
+      <Lines {...props} view="published" />
+      <Lines {...props} view="today" title={titled(title)} series={now}
+             change={realChange(series.map((s) => ({ label: series.length > 1 ? s.label : undefined, values: s.values })), years)} lede={withLater(lede, years)} />
+    </>
+  )
+}
+
+function Lines({
+  title, lede, source, categories, series, format,
+  height = 300, zeroBaseline = true, yTicks = 4, xLabel = 'Year', view, change,
+}: Props & { view?: ChartView; change?: RealChange }) {
   const all = series.flatMap((s) => s.values.filter((v): v is number => v != null))
   const rawMax = Math.max(...all, zeroBaseline ? 1 : -Infinity)
   const rawMin = Math.min(...all, zeroBaseline ? 0 : Infinity)
@@ -98,7 +116,7 @@ export default function LineChart({
 
   return (
     <ChartFrame
-      title={title} lede={lede} source={source}
+      title={title} lede={lede} source={source} view={view} change={change}
       legend={series.length > 1 ? series.map((s) => ({ label: s.label, color: s.color })) : undefined}
       table={{ head: [xLabel, ...series.map((s) => s.label)], rows: categories.map((c, i) => [c, ...series.map((s) => (s.values[i] == null ? 'none' : format(s.values[i] as number)))]) }}
     >

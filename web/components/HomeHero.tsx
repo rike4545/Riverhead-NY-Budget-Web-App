@@ -19,7 +19,7 @@ export default function HomeHero() {
       <HomePhotos />
       <div className="rbl-wrap">
         <div className="home-hero-text">
-          <h1 id="home-title">Riverhead’s Town budget, from the Town’s own records</h1>
+          <h1 id="home-title">The Riverhead, NY budget, from the Town’s own records</h1>
           <p>See where Town revenue comes from, what the budget pays for, how employee pay is reported, and what the Town Board approves. Every important figure links back to its source.</p>
           <form role="search" action={`${base}/search/`} className="home-search">
             <Search aria-hidden="true" size={20} />

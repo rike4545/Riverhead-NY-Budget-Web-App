@@ -181,6 +181,9 @@ in a card are in `web/components/infographics/`.
 - **A limit, a floor or a budget is a dark tick or a dashed line**, not a colour.
   A count that isn't final is hatched.
 - In a card with room, the words sit beside the plot.
+- **2026 dollars never replace a published figure.** With "Adjust for inflation" on, the
+  second amount follows the first, after "≈", smaller and muted (`.rbl-now`). A chart over several years is drawn a second time and its heading says so
+  (`components/charts/today.ts`). Nothing moves or changes while the switch is off.
 
 ## Shapes and surfaces
 

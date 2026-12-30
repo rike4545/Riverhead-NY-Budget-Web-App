@@ -159,7 +159,7 @@ export default function AnnualReportPage() {
 
       {/* Budget vs actual */}
       {adopted2025 != null && (
-        <section style={{ ...card, marginBottom: 18 }}>
+        <section data-dollars="2025" style={{ ...card, marginBottom: 18 }}>
           <h2 style={{ marginTop: 0 }}>2025: Plan vs. Reality (General Fund, Town&apos;s report)</h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(220px,1fr))', gap: 14 }}>
             <Compare label="Planned spending (adopted budget)" value={adopted2025} />
@@ -212,7 +212,7 @@ export default function AnnualReportPage() {
       </section>
 
       {/* Per-fund table */}
-      <section style={card}>
+      <section data-dollars="2025" style={card}>
         <h2 style={{ marginTop: 0 }}>Every fund in 2025</h2>
         <p style={{ color: 'var(--rbl-text-body)', marginTop: 0 }}>Actual money taken in, money spent, the resulting surplus or deficit, and year-end savings for each fund.</p>
         <div style={{ overflowX: 'auto' }}>
@@ -246,7 +246,7 @@ export default function AnnualReportPage() {
         </div>
         <p style={{ color: 'var(--rbl-text-muted)', fontSize: 13, marginTop: 12, lineHeight: 1.5 }}>
           Source: {afr2025.source.title}, which is not audited; for the General Fund the audited figures are at the top
-          of this page. {afr2025.note} Enterprise funds (Water, Sewer) and some others report
+          of this page. {afr2025.note} <Term id="enterprise-fund">Enterprise funds</Term> (Water, Sewer) and some others report
           &quot;net position&quot; rather than fund balance, shown here as &quot;—&quot;.
         </p>
       </section>

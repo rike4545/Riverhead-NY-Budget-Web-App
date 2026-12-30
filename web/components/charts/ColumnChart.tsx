@@ -1,4 +1,6 @@
 import ChartFrame from './ChartFrame'
+import { realChange, said, titled, withLater, yearsToAdjust, type ChartView, type RealChange } from './today'
+import { TODAYS, adjust } from '../../lib/inflation'
 
 export type Column = {
   label: string
@@ -22,9 +24,7 @@ export type Column = {
  * many for a narrow chart, some labels are left out there rather than shrunk;
  * the table under the chart has every figure.
  */
-export default function ColumnChart({
-  title, lede, source, columns, format, threshold, legend, height = 210, yMax, xLabel = 'Year', valueLabel = 'Value', table = true,
-}: {
+type Props = {
   title: string
   lede?: string
   source?: string
@@ -39,7 +39,26 @@ export default function ColumnChart({
   valueLabel?: string
   /** False when the page prints the same figures right beside the chart. */
   table?: boolean
-}) {
+}
+
+export default function ColumnChart(props: Props) {
+  const { columns, format, title, lede, threshold } = props
+  // A limit in dollars is a different limit in each year's dollars, so a chart with one keeps to the figures as published.
+  const years = threshold ? null : yearsToAdjust(columns.map((c) => c.label), format)
+  if (!years) return <Columns {...props} />
+  const now = columns.map((c, i) => ({ ...c, value: adjust(c.value, years[i]), display: said(c.display, years[i]) }))
+  return (
+    <>
+      <Columns {...props} view="published" />
+      <Columns {...props} view="today" title={titled(title)} columns={now} was={columns} yMax={undefined}
+               change={realChange([{ values: columns.map((c) => c.value) }], years)} lede={withLater(lede, years)} />
+    </>
+  )
+}
+
+function Columns({
+  title, lede, source, columns, was, format, threshold, legend, height = 210, yMax, xLabel = 'Year', valueLabel = 'Value', table = true, view, change,
+}: Props & { view?: ChartView; change?: RealChange; /** The columns as published, for the table of a chart that isn't. */ was?: Column[] }) {
   // Zero baseline, always: a column chart that starts anywhere else misstates
   // every ratio the reader takes from the bar heights. When a series dips below
   // zero the axis extends downward instead of clamping the decline to nothing.
@@ -61,8 +80,8 @@ export default function ColumnChart({
 
   return (
     <ChartFrame
-      title={title} lede={lede} source={source} legend={legend}
-      table={table ? { head: [xLabel, valueLabel], rows: [...columns.map((c) => [c.sub ? `${c.label}, ${c.sub}` : c.label, text(c)]), ...(threshold ? [[threshold.label, format(threshold.value)]] : [])] } : undefined}
+      title={title} lede={lede} source={source} legend={legend} view={view} change={change}
+      table={table ? { head: [xLabel, ...(was ? ['As published', `In ${TODAYS}`] : [valueLabel])], rows: [...columns.map((c, i) => [c.sub ? `${c.label}, ${c.sub}` : c.label, ...(was ? [text(was[i])] : []), text(c)]), ...(threshold ? [[threshold.label, format(threshold.value)]] : [])] } : undefined}
     >
       <div role="img" aria-label={`${title}. ${columns.map((c) => `${c.label}${c.sub ? `, ${c.sub}` : ''}: ${text(c)}`).join('; ')}.`}>
         <div className="rbl-cols" style={{ height }}>

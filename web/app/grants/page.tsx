@@ -136,7 +136,7 @@ export default function GrantsPage() {
             </tr></thead>
             <tbody>
               {awards.slice().reverse().map((a) => (
-                <tr key={a.resolution} style={{ borderBottom: '1px solid var(--rbl-border-subtle)' }}>
+                <tr key={a.resolution} data-dollars={a.date.slice(0, 4)} style={{ borderBottom: '1px solid var(--rbl-border-subtle)' }}>
                   <th scope="row" style={{ ...td, textAlign: 'left', fontWeight: 600 }}>
                     {a.grant}
                     <div style={{ fontWeight: 400, fontSize: 13, color: 'var(--rbl-text-muted)', marginTop: 2 }}>
@@ -177,7 +177,7 @@ export default function GrantsPage() {
       </section>
 
       {audit ? (
-        <section id="federal" aria-labelledby="federal-heading" style={card}>
+        <section id="federal" aria-labelledby="federal-heading" data-dollars={audit.year} style={card}>
           <h2 id="federal-heading" style={h2}>Federal awards spent in {audit.year}</h2>
           <p style={prose}>
             A town that spends enough federal money in a year must have a single audit, which lists every federal award it spent. Of

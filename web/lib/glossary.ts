@@ -29,7 +29,7 @@ export const glossary: Record<string, GlossaryEntry> = {
   appropriations: {
     term: 'Appropriations',
     category: 'Budget and process',
-    plain: 'The money the Town plans to spend, approved line by line. An appropriation is the legal permission to spend up to that amount for that purpose.',
+    plain: 'The money the Town plans to spend, approved line by line. An appropriation is the legal permission to spend up to that amount for that purpose. It is a limit, not an order: the Town may spend less.',
     see: { label: 'Budget by fund', href: '/funds/' },
   },
   'estimated-revenues': {
@@ -169,7 +169,7 @@ export const glossary: Record<string, GlossaryEntry> = {
   'state-aid': {
     term: 'State aid',
     category: 'Taxes and revenue',
-    plain: 'Money the State sends the Town, either for general purposes or tied to a program such as highways or a grant.',
+    plain: 'Money the State sends the Town, either for general purposes or tied to a program such as highways or a grant. The State’s own budget lists what it sends under “aid to localities” or “local assistance”.',
     see: { label: 'Grants', href: '/grants/' },
   },
   'special-district': {
@@ -183,14 +183,50 @@ export const glossary: Record<string, GlossaryEntry> = {
   fund: {
     term: 'Fund',
     category: 'Funds and savings',
-    plain: 'A separate pot of money set aside for a specific purpose, like Highway, Water, or Sewer. Each fund has its own budget and its own savings, and money cannot move between funds without Board action.',
+    plain: 'A separate pot of money set aside for a specific purpose, like Highway, Water, or Sewer. Each fund has its own budget and its own savings, and money cannot move between funds without Board action. A code names each one: A01 is the General Fund and DA1 is Highway.',
     see: { label: 'Budget by fund', href: '/funds/' },
   },
   'general-fund': {
     term: 'General Fund',
     category: 'Funds and savings',
-    plain: 'The main pot of money that pays for most town-wide services, like police, the town clerk, and general administration.',
+    plain: 'The Town’s main fund. It pays for most town-wide services, like police, the town clerk and general administration, and takes in all the money that isn’t set aside for another fund. In the audit it also includes the recreation programs and the Police Athletic League, which have budgets of their own.',
     see: { label: 'General Fund', href: '/general-fund/' },
+  },
+  'fund-type': {
+    term: 'Fund type',
+    category: 'Funds and savings',
+    plain: 'The kind of fund. Governmental funds pay for services mostly out of taxes, enterprise funds charge customers, internal service funds bill other funds, and custodial funds hold money that isn’t the Town’s. The kind decides how a fund is counted.',
+    see: { label: 'How the Town’s books work', href: '/accounting-basics/' },
+  },
+  'governmental-fund': {
+    term: 'Governmental fund',
+    category: 'Funds and savings',
+    plain: 'A fund for services paid for mostly out of taxes, State aid and borrowing, such as the General Fund, Highway, the special districts, debt service and capital projects. The audit counts them by the money available this year, and leaves out long-term debt.',
+    see: { label: 'How the Town’s books work', href: '/accounting-basics/' },
+  },
+  'special-revenue-fund': {
+    term: 'Special revenue fund',
+    category: 'Funds and savings',
+    plain: 'A fund whose money may be used for only one purpose. Riverhead’s include Highway, the ambulance, lighting and refuse districts, and the Community Preservation Fund, which must go to preserving land.',
+    see: { label: 'Community Preservation Fund', href: '/community-preservation-fund/' },
+  },
+  'enterprise-fund': {
+    term: 'Enterprise fund',
+    category: 'Funds and savings',
+    plain: 'A fund run like a business: customers’ charges are meant to cover its costs. Riverhead’s are the sewer and water districts. The audit counts them the way a company would, with the wear on pipes and plants (depreciation) as a cost.',
+    see: { label: 'Savings and reserves', href: '/reserves/' },
+  },
+  'internal-service-fund': {
+    term: 'Internal service fund',
+    category: 'Funds and savings',
+    plain: 'A fund that does a job for the Town’s other funds and bills them for it. Riverhead’s two pay for workers’ compensation and for claims the Town insures itself against, so their dollars also appear in the funds that pay them.',
+    see: { label: 'Budget by fund', href: '/funds/' },
+  },
+  'custodial-fund': {
+    term: 'Custodial fund',
+    category: 'Funds and savings',
+    plain: 'Money the Town holds for someone else and can’t spend on its own services. Accounting rules used to call it an agency fund, and the State’s guide still does.',
+    see: { label: 'Annual Financial Report', href: '/annual-report/' },
   },
   'fund-balance': {
     term: 'Fund Balance',
@@ -272,18 +308,18 @@ export const glossary: Record<string, GlossaryEntry> = {
   'personal-services': {
     term: 'Personal Services',
     category: 'Spending',
-    plain: 'Salaries and wages paid to Town employees.',
+    plain: 'Salaries, wages and overtime paid to Town employees. Pensions and health insurance are counted apart, as employee benefits. The State calls this “personal service”.',
   },
   'employee-benefits': {
     term: 'Employee Benefits',
     category: 'Spending',
-    plain: 'Health insurance, retirement, and other non-salary costs of employing people.',
+    plain: 'What it costs to employ people besides their pay: State pension bills, the employer’s share of Social Security and Medicare, health and dental insurance, workers’ compensation and unemployment insurance. The State calls these “fringe benefits”.',
     see: { label: 'Fringe benefits', href: '/fringe-benefits/' },
   },
   contractual: {
     term: 'Contractual',
     category: 'Spending',
-    plain: 'Day-to-day operating costs paid to outside vendors: supplies, utilities, repairs, and professional services.',
+    plain: 'Day-to-day operating costs paid to outside vendors: supplies, fuel, utilities, repairs, postage, printing, rentals, travel, insurance and professional services such as lawyers and engineers. The State calls this “non-personal service”.',
   },
   'equipment-capital': {
     term: 'Equipment & Capital Outlay',
@@ -293,18 +329,35 @@ export const glossary: Record<string, GlossaryEntry> = {
   'capital-project': {
     term: 'Capital project',
     category: 'Spending',
-    plain: 'Building or buying something that lasts for years, such as a building, road or major vehicle, usually paid for over time with borrowing. Its money does not lapse at year end.',
+    plain: 'Building or buying something that lasts for years, such as a building, road or major vehicle, usually paid for over time with borrowing. The cost can include land, planning, design and engineering as well as construction. Its money does not lapse at year end.',
     see: { label: 'Projects and borrowing', href: '/capital-debt/' },
+  },
+  'capital-projects-fund': {
+    term: 'Capital Projects Fund',
+    category: 'Spending',
+    plain: 'The fund the Town pays for building projects and big purchases from. It has no yearly budget: the Board sets one for each project, which lasts until the work is done.',
+    see: { label: 'Capital spending', href: '/capital-spending/' },
+  },
+  'financing-source': {
+    term: 'Financing source',
+    category: 'Spending',
+    plain: 'Where the money for a project comes from other than the year’s regular revenue: borrowing, a transfer from another fund, or a grant. An audit lists borrowing and transfers apart from revenue, as “other financing sources”, because they aren’t income.',
+    see: { label: 'Capital spending', href: '/capital-spending/' },
   },
   encumbrance: {
     term: 'Encumbrance',
     category: 'Spending',
-    plain: 'Money set aside within an appropriation for an order already placed but not yet paid. It keeps the same money from being spent twice.',
+    plain: 'Money set aside within an appropriation for an order placed or a contract signed but not yet paid. It keeps the same money from being spent twice, and keeps a department from promising more than its budget allows.',
   },
   lapse: {
     term: 'Lapse',
     category: 'Spending',
     plain: 'What happens to an operating appropriation that is neither spent nor encumbered by year end: the permission to spend it ends, and the money stays in fund balance.',
+  },
+  reappropriation: {
+    term: 'Reappropriation',
+    category: 'Spending',
+    plain: 'A State budget word: approving again the part of an earlier appropriation that wasn’t spent, so that it can still be used. The Town’s yearly budget has no such step. Its unspent money lapses, and a capital project’s money carries on.',
   },
   expenditure: {
     term: 'Expenditure',
@@ -312,11 +365,23 @@ export const glossary: Record<string, GlossaryEntry> = {
     plain: 'Money a government fund spends or owes during the year, counted under the modified accrual basis. Governments record expenditures, not the business “costs” of making a product, and set them against the appropriation that allowed them.',
     see: { label: 'How the Town’s books work', href: '/accounting-basics/' },
   },
+  disbursement: {
+    term: 'Disbursement',
+    category: 'Spending',
+    plain: 'Money paid out. The State’s financial plan counts spending this way, when the cash goes out. The Town counts an expenditure when a bill comes due, so the two can put the same cost in different years.',
+    see: { label: 'How the Town’s books work', href: '/accounting-basics/' },
+  },
   'function-code': {
     term: 'Function (account code)',
     category: 'Spending',
     plain: 'The part of an account number that says which service the money is for: 3120 is Police, 5142 is snow removal, 1620 is Town Hall. The State Comptroller’s chart of accounts sets the codes for every town.',
     see: { label: 'Recurring costs by category', href: '/outliers/' },
+  },
+  'functional-area': {
+    term: 'Functional area (program)',
+    category: 'Spending',
+    plain: 'A group of services with one broad purpose, whichever fund pays for them. The State Comptroller’s chart sorts every town’s spending into the same ones: general government, public safety, health, transportation, economic assistance, culture and recreation, and home and community services.',
+    see: { label: 'What each service costs', href: '/programs/' },
   },
   'object-code': {
     term: 'Object of expenditure (object code)',
@@ -333,7 +398,7 @@ export const glossary: Record<string, GlossaryEntry> = {
   'fixed-cost': {
     term: 'Fixed cost',
     category: 'Spending',
-    plain: 'A cost that stays about the same however much service the Town provides, such as an allowance set per employee by a union contract. A budgeting term for what drives a cost, not a category in the Town’s books.',
+    plain: 'A cost that stays about the same however much service the Town provides, such as an allowance set per employee by a union contract. A budgeting term for what drives a cost, not a category in the Town’s books. The State’s budget uses “fixed costs” for something else: its payments in place of property tax, court judgments and legal defense.',
     see: { label: 'Recurring costs by category', href: '/outliers/' },
   },
   'variable-cost': {
@@ -359,7 +424,13 @@ export const glossary: Record<string, GlossaryEntry> = {
   'debt-service': {
     term: 'Debt Service',
     category: 'Borrowing and debt',
-    plain: 'Payments on money the Town has borrowed: similar to making mortgage payments.',
+    plain: 'The year’s payments on money the Town has borrowed: principal, which pays the debt down, and interest. It works like a mortgage payment.',
+    see: { label: 'Projects and borrowing', href: '/capital-debt/' },
+  },
+  'debt-service-fund': {
+    term: 'Debt Service Fund',
+    category: 'Borrowing and debt',
+    plain: 'The fund (V01) the Town makes its bond and note payments from. Other funds send it the money, so adding it to them counts the same dollars twice.',
     see: { label: 'Projects and borrowing', href: '/capital-debt/' },
   },
   bond: {
@@ -537,6 +608,12 @@ export const glossary: Record<string, GlossaryEntry> = {
     plain: 'Extra pay for hours an employee works beyond their normal schedule.',
     see: { label: 'Employee pay and overtime', href: '/payroll/' },
   },
+  fte: {
+    term: 'Full-time equivalent (FTE)',
+    category: 'Pay and benefits',
+    plain: 'A way to count staff by hours rather than people: one full-time job is 1 FTE, and two half-time jobs together make 1. The Town’s payroll report counts everyone who was paid during the year, so its number is higher than its FTEs would be.',
+    see: { label: 'Employee pay and overtime', href: '/payroll/' },
+  },
   'gross-pay': {
     term: 'Gross Pay',
     category: 'Pay and benefits',
@@ -599,6 +676,25 @@ export const glossary: Record<string, GlossaryEntry> = {
     see: { label: 'Open Meetings Law', href: '/open-meetings/' },
   },
 }
+
+/**
+ * The State's words beside the Town's, for a reader who has been looking at the State's own budget. The State's are from
+ * the Division of the Budget's Guide to Budget Terms (STATE_GUIDE), read December 27, 2026. Its other terms are about the
+ * State's own agencies and accounts, and have no match in a town's budget.
+ */
+export const STATE_GUIDE = { label: 'Guide to Budget Terms', publisher: 'New York State Division of the Budget', url: 'https://openbudget.ny.gov/userGuide.html' }
+export const stateWords: { state: string; /** The heading it has in the State's guide. */ guide: string; town: string; id: string; note?: string }[] = [
+  { state: 'Functional area', guide: 'Functional Area', town: 'Functional area, from the account’s function code', id: 'functional-area' },
+  { state: 'Financial Plan category', guide: 'Financial Plan Category', town: 'Object of expenditure', id: 'object-code' },
+  { state: 'Personal service', guide: 'Personal Service', town: 'Personal services', id: 'personal-services' },
+  { state: 'Non-personal service', guide: 'Non-Personal Service', town: 'Contractual', id: 'contractual' },
+  { state: 'General State charges: fringe benefits', guide: 'Fringe Benefits', town: 'Employee benefits', id: 'employee-benefits' },
+  { state: 'Aid to localities, or local assistance grants', guide: 'Aid to Localities', town: 'State aid, once it reaches the Town', id: 'state-aid' },
+  { state: 'Disbursement', guide: 'Disbursements', town: 'Expenditure', id: 'disbursement', note: 'The State counts cash paid. The Town counts what it owes for the year.' },
+  { state: 'Recommended appropriation', guide: 'Recommended Appropriations', town: 'The Tentative Budget’s figure', id: 'tentative-budget' },
+  { state: 'Reappropriation', guide: 'Reappropriation', town: 'No match', id: 'reappropriation', note: 'The Town’s unspent money lapses, and a capital project’s carries on.' },
+  { state: 'Agency fund', guide: 'Agency Funds', town: 'Custodial fund', id: 'custodial-fund', note: 'The accounting rules changed the name.' },
+]
 
 export function lookup(key: string): GlossaryEntry | undefined {
   return glossary[key]

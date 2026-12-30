@@ -1,4 +1,6 @@
 import ChartFrame from './ChartFrame'
+import { realChange, said, titled, withLater, yearsToAdjust, type ChartView, type RealChange } from './today'
+import { adjust } from '../../lib/inflation'
 
 export type BarRow = {
   label: string
@@ -22,9 +24,7 @@ export type BarRow = {
  * rotated or truncated. Bars are laid out with plain block elements rather than
  * SVG so they reflow on a phone without a viewBox fighting the layout.
  */
-export default function BarRows({
-  title, lede, source, rows, format, max, legend, barColor = 'var(--rbl-series-blue)',
-}: {
+type Props = {
   title: string
   lede?: string
   source?: string
@@ -34,11 +34,29 @@ export default function BarRows({
   max?: number
   legend?: { label: string; color: string }[]
   barColor?: string
-}) {
+}
+
+export default function BarRows(props: Props) {
+  const { rows, format, title, lede } = props
+  const years = yearsToAdjust(rows.map((r) => r.label), format)
+  if (!years) return <Rows {...props} />
+  const now = rows.map((r, i) => ({ ...r, value: adjust(r.value, years[i]), display: said(r.display, years[i]), note: said(r.note, years[i]) }))
+  return (
+    <>
+      <Rows {...props} view="published" />
+      <Rows {...props} view="today" title={titled(title)} rows={now} max={undefined}
+            change={realChange([{ values: rows.map((r) => r.value) }], years)} lede={withLater(lede, years)} />
+    </>
+  )
+}
+
+function Rows({
+  title, lede, source, rows, format, max, legend, barColor = 'var(--rbl-series-blue)', view, change,
+}: Props & { view?: ChartView; change?: RealChange }) {
   const scaleMax = max ?? Math.max(...rows.map((r) => Math.abs(r.value)), 1)
 
   return (
-    <ChartFrame title={title} lede={lede} source={source} legend={legend}>
+    <ChartFrame title={title} lede={lede} source={source} legend={legend} view={view} change={change}>
       <div style={{ display: 'grid', gap: 12 }}>
         {rows.map((r) => {
           const pct = scaleMax === 0 ? 0 : Math.max(0, Math.abs(r.value) / scaleMax) * 100

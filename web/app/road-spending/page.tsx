@@ -43,7 +43,7 @@ export default function RoadSpendingPage() {
       </section>
 
       {/* Chart */}
-      <section style={{ ...card, marginTop: 16 }}>
+      <section data-dollars={roadSpending.asOf.match(/\d{4}/)?.[0]} style={{ ...card, marginTop: 16 }}>
         <h2 style={{ margin: '0 0 4px', color: 'var(--rbl-title)', fontSize: 20 }}>Every Suffolk town, {roadSpending.asOf}</h2>
         <p style={{ color: 'var(--rbl-text-muted)', fontSize: 14, lineHeight: 1.6, margin: '0 0 16px' }}>
           Highway spending divided by locally maintained centerline miles.

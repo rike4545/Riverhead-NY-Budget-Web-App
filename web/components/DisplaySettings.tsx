@@ -2,8 +2,9 @@
 
 import { useEffect, useState, type ReactNode } from 'react'
 import { Check, Image as ImageIcon, ImageOff, Moon, Sun, SunMoon } from 'lucide-react'
-import { chooseColors, chooseTheme, colorsNow, decorations, inAppleApp, onDisplayChange, onTurn, photosOn, showPhotos, showTheme, themeNow, turnTheme, weather, type Colors, type Theme } from '../lib/display'
+import { chooseColors, chooseTheme, colorsNow, decorations, inAppleApp, inflation, onDisplayChange, onTurn, photosOn, showPhotos, showTheme, themeNow, turnTheme, weather, type Colors, type Theme } from '../lib/display'
 import { isoOf, nextUp, onItsOwn } from '../lib/holidays'
+import { TODAYS } from '../lib/inflation'
 import { nextSun, sunTimes } from '../lib/sun'
 import { lastSky } from '../lib/weather'
 
@@ -105,6 +106,7 @@ export default function DisplaySettings() {
         <Choices title="Appearance" note={loaded ? themeNote() : undefined} options={THEMES} value={loaded ? themeNow() : 'auto'} onPick={pick(chooseTheme)} />
         <Choices title="Colors" note="Riverhead’s are the Town seal’s navy, green and gold." options={COLORS} value={loaded ? colorsNow() : 'standard'} onPick={pick(chooseColors)} />
         <Choices across title="Text size" options={ZOOMS} value={loaded ? zoomNow() : '100'} onPick={pick(chooseZoom)} />
+        <Choices across title="Adjust for inflation" note={`On adds what earlier years’ amounts come to in ${TODAYS}.`} options={ON_OFF} value={loaded && inflation.on() ? 'on' : 'off'} onPick={(next) => inflation.set(next === 'on')} />
         <Choices across title="Home page photos" options={PHOTOS} value={!loaded || photosOn() ? 'on' : 'off'} onPick={(next) => showPhotos(next === 'on')} />
         {/* The iPhone app has neither (components/Festive.tsx, components/Weather.tsx). */}
         {!(loaded && inAppleApp()) && (

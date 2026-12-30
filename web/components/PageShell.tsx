@@ -2,6 +2,7 @@ import SiteNav from './SiteNav'
 import DisplaySettings from './DisplaySettings'
 import DisclaimerBanner from './DisclaimerBanner'
 import ExperienceFooter from './ExperienceFooter'
+import { InflationButton, InflationNote } from './Inflation'
 import OnThisPage from './OnThisPage'
 import TopicScope, { TopicEnd, TopicLink } from './TopicScope'
 import TownShape from './TownShape'
@@ -18,12 +19,14 @@ type Props = {
   contents?: boolean
   /** The page asks for its figures when it opens, so the date of the site's own data says nothing about them. */
   live?: boolean
+  /** The page loads earlier years' dollars after it opens, so the build can't see that it needs the inflation button. */
+  earlierDollars?: boolean
 }
 
 // Every page's frame: the masthead, a title band in the colour of the page's
 // topic, the page, the topic's other pages, and the footer. The styles are in
 // site.css, "Page frame".
-export default function PageShell({ title, subtitle, children, hero, contents = false, live = false }: Props) {
+export default function PageShell({ title, subtitle, children, hero, contents = false, live = false, earlierDollars = false }: Props) {
   return (
     <TopicScope>
       <a href="#main" className="rbl-skip">Skip to content</a>
@@ -33,7 +36,7 @@ export default function PageShell({ title, subtitle, children, hero, contents = 
             <span className="rbl-brand-mark" aria-hidden="true">RB</span>
             <span>
               <strong className="brand-name">Riverhead Budget Live</strong>
-              <span className="brand-subtitle">Town finances, explained</span>
+              <span className="brand-subtitle">Riverhead, NY finances, explained</span>
             </span>
           </a>
           <div className="header-tools">
@@ -43,7 +46,7 @@ export default function PageShell({ title, subtitle, children, hero, contents = 
         </div>
       </header>
 
-      <main id="main">
+      <main id="main" data-earlier-dollars={earlierDollars || undefined}>
         {hero ?? (
           <header className="rbl-page-header">
             <div className="rbl-wrap">
@@ -52,9 +55,11 @@ export default function PageShell({ title, subtitle, children, hero, contents = 
               <div className="rbl-page-tools">
                 <TopicLink />
                 {contents && <OnThisPage />}
+                <InflationButton />
               </div>
               <div className="rbl-page-notes"><DisclaimerBanner dated={!live} /></div>
               <div className="rbl-page-side"><TownShape className="rbl-page-town" /><WeatherLink /></div>
+              <InflationNote />
             </div>
           </header>
         )}

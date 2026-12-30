@@ -128,3 +128,21 @@ scripts or network calls. It rewrites prose that reads as machine-written,
 working from Wikipedia's "Signs of AI writing" list, with `/humanizer`. It
 overlaps `.claude/references/copy-tells.md`; for site copy, `copy-tells.md`,
 `ux-writing.md` and CLAUDE.md's writing rules win where they differ.
+
+## Ideas from the State's budget website
+
+`/spending-by-year/` and the "Adjust for inflation" button follow
+[Open Budget](https://openbudget.ny.gov/), New York State's budget website, whose
+charts are datamade/ny-budget (MIT License, DataMade). It was read on December 26,
+2026 at commit 8d5c171e7. Taken as ideas: one chart of every year, a year picked by
+clicking it, the same money sorted several ways, rows that open, an address that
+keeps the view, and a switch for inflation. No code was copied. It runs on jQuery,
+Backbone and Highcharts, which has its own licence and which this site doesn't use.
+Two things were done differently: its inflation figures are typed in by hand and
+include a projected year, and ours come from the Bureau of Labor Statistics and stop
+at the last month published.
+
+zgu-usgaap-fr/GAAP-Implementation-Toolkit (MIT License, commit 21ab9d39c) was read
+the same day and not adopted. It tracks how companies on the stock market apply the
+Financial Accounting Standards Board's rules in their SEC filings. A town follows the
+Governmental Accounting Standards Board and files with the State Comptroller.

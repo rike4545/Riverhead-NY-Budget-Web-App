@@ -128,7 +128,7 @@ export default function PayrollExplorer({ link }: { link?: PayrollLink }) {
   const otTrend = payrollYears.map((y) => yearSummary(y)?.totalOvertime ?? null)
 
   return (
-    <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0,1fr)', gap: 16 }}>
+    <div data-dollars={year === 'all' ? undefined : year} style={{ display: 'grid', gridTemplateColumns: 'minmax(0,1fr)', gap: 16 }}>
       {/* Controls */}
       <section ref={controls} style={{ ...card, display: 'flex', gap: 10, flexWrap: 'wrap', alignItems: 'center', scrollMarginTop: 18 }}>
         <label style={{ flex: '1 1 100%', display: 'grid', gap: 5, fontWeight: 700, fontSize: 15, color: 'var(--rbl-text-strong)' }}>
@@ -217,7 +217,7 @@ export default function PayrollExplorer({ link }: { link?: PayrollLink }) {
                 const cols = (year === 'all' ? 6 : 5) + 4
                 return (
                   <Fragment key={key}>
-                    <tr onClick={() => setExpanded(open ? null : key)} style={{ borderBottom: open ? 'none' : '1px solid var(--rbl-border-subtle)', cursor: 'pointer', background: open ? 'var(--rbl-surface-2)' : undefined }}>
+                    <tr data-dollars={r.year} onClick={() => setExpanded(open ? null : key)} style={{ borderBottom: open ? 'none' : '1px solid var(--rbl-border-subtle)', cursor: 'pointer', background: open ? 'var(--rbl-surface-2)' : undefined }}>
                       {year === 'all' && <td style={{ ...td, color: 'var(--rbl-text-muted)' }}>{r.year}</td>}
                       <td style={{ ...td, fontWeight: 700, color: 'var(--rbl-title)' }}>
                         <button onClick={(e) => { e.stopPropagation(); setQ(r.name); setYear('all'); setLimit(100) }} style={nameBtn} title="Show this employee across all years">{r.name}</button>
@@ -302,7 +302,7 @@ export default function PayrollExplorer({ link }: { link?: PayrollLink }) {
 
       {/* Leaders for a specific year */}
       {summary && (
-        <section style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(320px,100%),1fr))', gap: 14 }}>
+        <section data-dollars={summary.year} style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(320px,100%),1fr))', gap: 14 }}>
           <LeaderCard title={`Top Earners (${summary.year})`} rows={summary.topEarners.map((e) => ({ name: e.name, sub: e.title || e.department, value: e.gross }))} onPick={(n) => { setQ(n); setYear('all') }} />
           <LeaderCard title={`Overtime Leaders (${summary.year})`} rows={summary.overtimeLeaders.map((e) => ({ name: e.name, sub: e.title || e.department, value: e.overtime }))} onPick={(n) => { setQ(n); setYear('all') }} amber />
         </section>

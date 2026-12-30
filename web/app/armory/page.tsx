@@ -1,7 +1,7 @@
 import { Circle, CircleCheck } from 'lucide-react'
 import PageShell from '../../components/PageShell'
 import PlainCallout from '../../components/PlainCallout'
-import { armoryAsOf, bill, discrepancies, kindLabel, law2011, loi, longDate, news, property, questions, quote, timeline, ymcaPlan } from '../../lib/armory'
+import { PROJECT_COST, armoryAsOf, bill, discrepancies, grant, kindLabel, law2011, loi, longDate, news, property, questions, quote, timeline, ymcaPlan } from '../../lib/armory'
 
 const base = process.env.NEXT_PUBLIC_BASE_PATH || ''
 const card = { background: 'var(--rbl-surface)', border: '1px solid var(--rbl-border-subtle)', borderRadius: 16, padding: 20, marginBottom: 16 } as const
@@ -12,10 +12,12 @@ const link = { color: 'var(--rbl-link)', fontWeight: 600 } as const
 const muted = { color: 'var(--rbl-text-muted)', fontSize: 14 } as const
 const quoteBox = { margin: 0, paddingLeft: 12, borderLeft: '2px solid var(--rbl-border)', color: 'var(--rbl-text-body)', fontSize: 15.5, lineHeight: 1.55 } as const
 const href = (url: string) => (url.startsWith('/') ? `${base}${url}` : url)
+const million = (n: number) => `$${n / 1e6} million`
+const share = (of: number) => `${Math.round((grant.amount / of) * 100)}%`
 
 export const metadata = {
   title: 'The former armory and the YMCA',
-  description: 'A State law signed in December 2026 lets Riverhead lease the former armory on Route 58 to the YMCA. What changed, what the Town has agreed so far, and what it means for taxpayers.',
+  description: 'A State law signed in December 2026 lets Riverhead lease the former armory on Route 58 to the YMCA. What changed, the State’s child care grant, what the Town has agreed so far, and what it means for taxpayers.',
 }
 
 export default function ArmoryPage() {
@@ -39,8 +41,9 @@ export default function ArmoryPage() {
       >
         The State gave the armory to the Town under a 2011 law that limited it to <strong>police, court, public safety and police-run recreation</strong>.
         In 2025 the Town Board said that <q>{unable.text}</q>. On {longDate(bill.signed)} the Governor signed a change to that law, and the Town
-        may now <strong>lease it to the YMCA of Long Island for 99 years at $1</strong>. There is no lease yet: none had come before the Board in
-        the meeting records through December 15, 2026.
+        may now <strong>lease it to the YMCA of Long Island for 99 years at $1</strong>. Two days later the State awarded the YMCA{' '}
+        <strong>{million(grant.amount)}</strong> toward a child care center there. There is no lease yet: none had come before the Board in the
+        meeting records through December 15, 2026.
       </PlainCallout>
 
       <section aria-labelledby="status-heading" style={card}>
@@ -103,6 +106,29 @@ export default function ArmoryPage() {
         <p style={{ ...muted, margin: '8px 0 0' }}>Sources: Resolution 2025-458 (May 21, 2025) and the letter of intent with Resolution {loi.resolution}.</p>
       </section>
 
+      <section aria-labelledby="grant-heading" style={card}>
+        <h2 id="grant-heading" style={h2}>The State’s {million(grant.amount)} for child care</h2>
+        <p style={prose}>
+          On {longDate(grant.announced)} the State announced a grant of ${grant.amount.toLocaleString('en-US')} to the YMCA of Long Island for the
+          “{grant.name}.” The State describes it this way:
+        </p>
+        <blockquote style={{ ...quoteBox, marginBottom: 12 }}>“{grant.purpose}” “{grant.size}”</blockquote>
+        <ul style={{ ...prose, paddingLeft: 20, display: 'grid', gap: 8 }}>
+          <li><strong>Who gets it.</strong> The YMCA, not the Town. The money is from the State’s {grant.program}.</li>
+          <li><strong>When it is paid.</strong> After the YMCA has spent its own. The program’s rules say <q>{grant.rules.paid.text}</q>, and that{' '}
+            <q>{grant.rules.license.text}</q>.</li>
+          <li><strong>How long the offer lasts.</strong> Two years from the day the YMCA accepts it, under the same rules.</li>
+          <li><strong>How far it goes.</strong> Councilman Bob Kern has put the whole project at {million(PROJECT_COST.low)} to {million(PROJECT_COST.high)}{' '}
+            (news report below). {million(grant.amount)} is {share(PROJECT_COST.high)} to {share(PROJECT_COST.low)} of that.</li>
+          <li><strong>What isn’t settled.</strong> The letter of intent lists the rooms the YMCA plans, and a child care center is not among them. It
+            does allow <q>youth and family programming</q>. The lease could settle it.</li>
+        </ul>
+        <p style={{ ...muted, margin: 0 }}>
+          Sources: the State’s <a href={grant.url} style={link}>2026 award booklet</a>, page {grant.page}, and its{' '}
+          <a href={grant.rulesUrl} style={link}>rules for the program</a>, pages {grant.rules.license.page} and {grant.rules.paid.page}.
+        </p>
+      </section>
+
       <section aria-labelledby="loi-heading" style={card}>
         <h2 id="loi-heading" style={h2}>What the Town and the YMCA have agreed so far</h2>
         <p style={prose}>
@@ -126,8 +152,8 @@ export default function ArmoryPage() {
           <li><strong>Rent.</strong> The Town would receive $1 for the 99 years. No property tax is paid on the site now, and the letter of intent says none
             would be paid under the YMCA, a not-for-profit.</li>
           <li><strong>Building and running it.</strong> The YMCA would pay to renovate, equip, run and maintain the building. In Resolution 2025-458 the
-            Board said <q>{nofunding.text}</q>. Councilman Bob Kern has put the YMCA project at $20 million to $40 million (news report below). The
-            YMCA can leave if it does not raise the funding it decides it needs.</li>
+            Board said <q>{nofunding.text}</q>. Councilman Bob Kern has put the YMCA project at {million(PROJECT_COST.low)} to {million(PROJECT_COST.high)} (news report
+            below), and the State’s grant is {million(grant.amount)}. The YMCA can leave if it does not raise the funding it decides it needs.</li>
           <li><strong>Cleanup.</strong> The letter says the Town is not responsible for any remediation, and that the YMCA can leave if its environmental
             tests do not satisfy it. The Town’s environmental reports on the site are not in the agenda packet.</li>
           <li><strong>Town commitments.</strong> The Town would see the YMCA’s permits and certificate of occupancy approved within 24 months of its first
@@ -187,7 +213,7 @@ export default function ArmoryPage() {
         <p style={prose}>
           Town Board resolutions are quoted from their agenda packets and minutes on the Town’s CivicClerk portal. The letter of intent is a scanned
           attachment in the May 20, 2026 packet and was read from the page images. The 2011 law and the 2026 law are quoted from the Assembly’s
-          bill record, which also gives each step’s date. The site is {property.acres} acres ({property.acresSource.charAt(0).toLowerCase() + property.acresSource.slice(1)})
+          bill record, which also gives each step’s date. The grant is quoted from the State’s award booklet. The site is {property.acres} acres ({property.acresSource.charAt(0).toLowerCase() + property.acresSource.slice(1)})
           with a building of {property.building} ({property.buildingSource}).
         </p>
         <p style={{ ...muted, margin: 0 }}>

@@ -62,7 +62,8 @@ else {
     `off for ${opened.reduce((n, p) => n + p.documentLinks.switchedOff, 0)} of the ${opened.reduce((n, p) => n + p.documentLinks.switchedOff + p.documentLinks.cannotConvert + p.documentLinks.on, 0)} document links`, `${TEST.streetLightForm.length} boxes`, '35,902 people', ...[...lib.matchAll(/^    title: '([^']+)'/gm)].map((m) => m[1])]) if (!t.includes(squash(s))) fail(`the page does not show "${s}"`)
   if (/\b(violat|illegal|unlawful|in breach|noncomplian|non-complian)/i.test(t)) fail('the page says or suggests that a law was broken')
   const hosts = new Set([...html.matchAll(/<main[\s\S]*<\/main>/g)].flatMap((m) => [...m[0].matchAll(/href="https:\/\/([^/"]+)/g)].map((x) => x[1])))
-  for (const h of hosts) if (!['www.ada.gov', 'www.townofriverheadny.gov', 'riverheadny.portal.civicclerk.com', 'tax.egov.basgov.com', 'docaccess.com', 'www.w3.org', 'github.com'].includes(h)) fail(`the page links to ${h}`)
+  // data.bls.gov is the price index behind "Adjust for inflation", which every page with an earlier year's dollars links.
+  for (const h of hosts) if (!['data.bls.gov', 'www.ada.gov', 'www.townofriverheadny.gov', 'riverheadny.portal.civicclerk.com', 'tax.egov.basgov.com', 'docaccess.com', 'www.w3.org', 'github.com'].includes(h)) fail(`the page links to ${h}`)
   const page = readFileSync(out('accessibility'), 'utf8'), own = plain(page), checks = read('scripts/a11y-checks.mjs')
   // What an accessibility statement needs: a commitment, that the work goes on, the standard, and a direct way to reach someone.
   for (const s of ['We want everyone to be able to use this site, and we keep working on it', 'We aim for WCAG 2.2, Level AA', "You don't need an account", 'People who use screen readers have not tested it']) if (!own.includes(squash(s))) fail(`/accessibility/ does not say "${s}"`)

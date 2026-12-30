@@ -12,7 +12,7 @@ export function load(path) {
   if (file.endsWith('.json')) { loaded.set(file, JSON.parse(text)); return loaded.get(file) }
   const exports = {}
   loaded.set(file, exports)
-  const { outputText } = ts.transpileModule(text, { compilerOptions: { module: ts.ModuleKind.CommonJS, jsx: ts.JsxEmit.ReactJSX, target: ts.ScriptTarget.ES2022, esModuleInterop: true } })
+  const { outputText } = ts.transpileModule(text, { fileName: file, compilerOptions: { module: ts.ModuleKind.CommonJS, jsx: ts.JsxEmit.ReactJSX, target: ts.ScriptTarget.ES2022, esModuleInterop: true } })
   const near = (name) => ['', '.ts', '.tsx'].map((end) => resolve(dirname(file), name + end)).find((f) => existsSync(f) && statSync(f).isFile())
   new Function('require', 'exports', outputText)((name) => (name.startsWith('.') ? load(near(name)) : require(name)), exports)
   return exports

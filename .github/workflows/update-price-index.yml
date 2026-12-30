@@ -1,0 +1,67 @@
+name: Update the price index
+
+# "Adjust for inflation" uses the Consumer Price Index for the New York area.
+# The Bureau of Labor Statistics publishes each month's figure around the 10th
+# to the 15th of the next one, at 8:30 in the morning Eastern time. This asks
+# once a day from the 11th to the 22nd, and only while a month is missing: see
+# etl/fetch_price_index.py. It fails, so that someone looks, only when the
+# newest month stored is more than two behind.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '40 14 11-22 * *'
+
+permissions:
+  contents: write  # commits the new month to main
+  actions: write   # then starts a deploy
+
+concurrency:
+  group: update-price-index
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Setup Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+
+      - name: Install what the script needs
+        run: python -m pip install --quiet "requests>=2.33.0"
+
+      - name: Ask for the newest month
+        run: python etl/fetch_price_index.py
+
+      - name: Check the index
+        run: python etl/test_price_index.py
+
+      - name: Commit it
+        id: commit
+        if: github.ref == 'refs/heads/main'
+        run: |
+          set -e
+          git add web/public/data/price-index.json
+          if git diff --cached --quiet; then
+            echo "No new month yet."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update the price index"
+          # Nothing is derived from this file, so a conflict in it is one for a person.
+          DERIVED='^$' REBUILD='true' bash .github/scripts/push-data.sh web/public/data/price-index.json
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      - name: Redeploy with it
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run deploy-pages.yml --ref main --repo "$GITHUB_REPOSITORY"

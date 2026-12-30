@@ -17,9 +17,9 @@ residents, and every figure on it has to trace to an official record.
   `scripts/verify-*.mjs` (checks on the built output).
 - `.github/workflows/`: `deploy-pages` (every push to `main`),
   `parse-financial-reports`, `sync-meetings` (twice daily),
-  `transcribe-meetings` (weekly), `watch-budget-release`, `quality-gate`
-  (every pull request) and `draft-board-followups` (after each sync; see
-  below).
+  `transcribe-meetings` (weekly), `watch-budget-release`,
+  `update-price-index` (monthly), `quality-gate` (every pull request) and
+  `draft-board-followups` (after each sync; see below).
 - `.claude/agents/`: this project's agents (below).
   `docs/agent-backlog.md`: the weekly improvement agent's backlog.
 
@@ -102,6 +102,12 @@ python3 etl/build_search_index.py && python3 etl/write_meta.py
 - `draft-board-followups` runs a Claude agent on decided watched resolutions
   and new on-topic resolutions (`etl/data/agent-topics.json`) and opens a
   draft PR for the owner. It never merges; review its PRs like any other.
+- "Adjust for inflation" finds each earlier year's dollars by itself, in the built
+  page and in the browser (`web/lib/inflation-find.ts`). Where the words around an
+  amount don't give its year, or a reader could take the wrong one, mark it
+  `data-dollars="2024"`; mark an amount that isn't that year's money (a rate, a
+  legal limit, a what-if) `data-dollars="none"`. Then turn the switch on and read
+  the page. Never change the published figure.
 - Keep unofficial material labelled. Machine transcripts can mishear names
   and figures.
 - Frame findings as likely concerns for residents, never as legal or audit
