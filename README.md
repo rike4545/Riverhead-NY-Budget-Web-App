@@ -906,6 +906,9 @@ and committees.
 - [2003 and 2024 plans compared](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/comprehensive-plans/)
 
 #### Corrected
+- **The list of pages for search engines.** It was typed by hand and named 58 of the site's
+  132 public pages. My Tax Bill was one of those left out. It now comes from the site's own
+  list of pages, and a check fails if one is missing.
 - **Six 2026 salaries.** The Town's schedule gives some people two lines, a
   salary and then a stipend or a second post, and the site kept only the last.
   The Police Chief's salary read $6,000 instead of $237,471.80, and the Town
