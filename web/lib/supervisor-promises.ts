@@ -40,6 +40,8 @@ import {
 } from './reserve-availability'
 import { forgoneLow, forgoneHigh, forgoneThroughYear, statute as housingStatute } from './community-housing'
 import { cpfDebtPayoffProposal as cpfPayoff } from './cpf'
+import { ceremonies, ceremonyBills, heldCeremonies } from './supervisor-addresses'
+import { figures } from './supplement'
 
 export const SUPERVISOR = 'Jerry Halpin'
 export const ELECTION = 'November 3, 2026'
@@ -597,6 +599,46 @@ export const claims: Claim[] = [
       { resolution: '2026-677', date: 'July 7, 2026', action: 'Add to the landscape architects’ agreement for the East End Arts buildings', result: 'Adopted, unanimous', halpin: 'Aye', mover: 'Kern' },
     ],
     records: ['TB Resolutions 2026-400 (Apr. 21, 2026) and 2026-677 (July 7, 2026)', 'Master Developer Agreement, executed Aug. 19, 2025, Exhibit I', 'Every 2026 Town Board meeting through Dec. 15, 2026'],
+  },
+]
+
+// ── Claims made in office ────────────────────────────────────────────────────
+//
+// `claims` above are from his campaign website, and the page counts them. A claim
+// the Town itself has published for him sits here, apart from that count.
+const heldAtTownHall = heldCeremonies.filter((c) => c.where.startsWith('Town Hall')).length
+const heldElsewhere = heldCeremonies.length - heldAtTownHall
+const ceremonyBill = ceremonyBills[0]
+const ceremonyOvertime = ceremonies.overtime.years.map((y) => `${usd(figures([ceremonies.overtime.account]).actual(y) ?? 0)} in ${y}`).join(' and ')
+const NOTICE: Source = {
+  label: 'Town notice, “Inauguration for Supervisor Jerry Halpin Set for Town Board Meeting January 5, 2027”',
+  url: 'https://www.townofriverheadny.gov/DocumentCenter/View/4281/12-28-26---Supervisor-Halpin-2027-Inauguration',
+  date: 'Dec. 28, 2026',
+}
+
+export const officeClaims: Claim[] = [
+  {
+    claim: 'Holding a brief, public swearing-in ceremony during a regularly scheduled Town Board meeting … eliminates the need to bring staff and personnel to Town Hall when the building is closed, saving on overtime and additional costs.',
+    status: 'unverifiable',
+    summary: 'It can’t be checked, because the Town gave no amount. The reasoning is fair: staff called in on New Year’s Day, when Town Hall is closed, could earn overtime. But the Town doesn’t publish what past ceremonies cost.',
+    finding: [
+      `This site looked for a Town bill for each of the last ${word(heldCeremonies.length)} ceremonies and found ${word(ceremonyBills.length)}: ${usd(ceremonyBill.bill!.amount)} to film January ${ceremonyBill.date.slice(0, 4)}’s (Resolution ${ceremonyBill.bill!.resolution}).`,
+      `${word(heldAtTownHall).replace(/^./, (c) => c.toUpperCase())} of them were at Town Hall and ${word(heldElsewhere)} were elsewhere, where a closed Town Hall wouldn’t have mattered.`,
+      `The Town reports overtime for the whole year, not by event: Buildings and Grounds spent ${ceremonyOvertime}, for all of its work.`,
+      'The overtime slips for January 1, 2024 and January 1, 2026 would show what a New Year’s Day ceremony costs.',
+      'The January 5 swearing-in is a public one. RiverheadLOCAL reported that he planned to take and sign the oath on January 1, without a ceremony. State law gives him 30 days from the start of the term.',
+    ].join(' '),
+    records: [
+      `TB Resolution ${ceremonyBill.bill!.resolution}, Feb. 15, 2022`,
+      'The title of every resolution since 2017, and the Board’s agenda packets and minutes for the months around each ceremony',
+      '2026 and 2027 Budget Supplements, account A01-1-1625-111',
+      ceremonies.oath.cite,
+    ],
+    documents: [
+      NOTICE,
+      { label: 'RiverheadLOCAL, “Halpin to be sworn in for second term at Jan. 5 Town Board meeting”', url: 'https://riverheadlocal.com/2026/12/29/halpin-to-be-sworn-in-for-second-term-at-jan-5-town-board-meeting/', date: 'Dec. 29, 2026' },
+      { label: `Agenda packet, Resolution ${ceremonyBill.bill!.resolution} (pp. 102–105)`, url: ceremonyBill.bill!.url, date: 'Feb. 15, 2022' },
+    ],
   },
 ]
 

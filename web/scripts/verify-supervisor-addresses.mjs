@@ -4,8 +4,14 @@
 //   - each Supervisor's addressYears includes the year of every address listed,
 //     and inaugurationYears includes the year of the inauguration;
 //   - the Supervisors are in order and their terms do not overlap;
+//   - each swearing-in ceremony is in order, names a Supervisor in the file and
+//     its source, and agrees with that Supervisor's record of the same day; the
+//     one Town bill found equals its hours times its rate;
 //   - the built page states the count of years with an address and names every
-//     Supervisor, and labels machine transcripts and news.
+//     Supervisor, and labels machine transcripts and news; its ceremony section
+//     says how many bills were found, gives the overtime from the Budget
+//     Supplements, and says that none found doesn't mean none spent; and the
+//     Supervisor's promises page says the savings claim can't be checked.
 
 import { existsSync, readFileSync } from 'node:fs'
 import { isAbsolute, relative, resolve, sep } from 'node:path'
@@ -53,6 +59,25 @@ for (let i = 0; i + 1 < d.supervisors.length; i++) {
 }
 if (!d.law?.governor?.url || !d.law?.townReport?.url) fail('law section is missing a citation')
 
+const c = d.ceremonies
+if (!/^\d{4}-\d{2}-\d{2}$/.test(c?.searchedOn ?? '') || !c.oath?.url || !c.billsPaid?.url) fail('the ceremonies are missing a search date, the law or the bill-paying example')
+for (const [i, r] of c.rows.entries()) {
+  if (i && r.date <= c.rows[i - 1].date) fail(`ceremony ${r.date} is out of order`)
+  const who = d.supervisors.find((s) => s.name === r.supervisor)
+  if (!who) fail(`ceremony ${r.date}: no Supervisor named ${r.supervisor}`)
+  else if (r.date <= c.searchedOn) {
+    if (!who.inaugurationYears.includes(year(r.date))) fail(`${r.supervisor}: inaugurationYears leaves out ${year(r.date)}`)
+    if (r.term === 'first term' && who.inauguration.date !== r.date) fail(`${r.supervisor}: the ceremony and the inauguration are on different days`)
+  }
+  if (!r.where || !r.source?.title || !r.source.url?.startsWith('https://') || !kinds.has(r.source.kind)) fail(`ceremony ${r.date}: no place or source`)
+  if (r.bill && (r.bill.hours * r.bill.rate !== r.bill.amount || !/^\d{4}-\d+$/.test(r.bill.resolution) || !r.bill.url?.startsWith('https://'))) fail(`ceremony ${r.date}: the bill is ${r.bill.amount}, but ${r.bill.hours} hours at $${r.bill.rate} is ${r.bill.hours * r.bill.rate}`)
+}
+const held = c.rows.filter((r) => r.date <= c.searchedOn), bills = held.filter((r) => r.bill)
+const number = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine']
+const overtime = JSON.parse(readFileSync(path('public', 'data', 'budget-supplement', 'line-history.json'), 'utf8')).accounts.find((a) => a.account === c.overtime.account)
+if (!/^B&G - Personal Services OT$/.test(overtime?.name ?? '')) fail(`${c.overtime.account} is not the Buildings and Grounds overtime line`)
+const spent = c.overtime.years.map((y) => `$${Math.round(overtime?.actual?.[y] ?? NaN).toLocaleString('en-US')} in ${y}`).join(' and ')
+
 const html = path('out', 'state-of-the-town', 'index.html')
 if (!existsSync(html)) fail('out/state-of-the-town/index.html is missing; run the build first')
 else {
@@ -64,5 +89,19 @@ else {
   if (!text.includes('What makes an address useful to residents') || !text.includes('suggestions, not a rule')) fail('page is missing the useful-address practices, or no longer labels them as suggestions')
   const pastWith = d.supervisors.slice(0, -1).filter((s) => s.addresses.length > 0).length
   if (!text.includes(`${pastWith} of the ${d.supervisors.length - 1} Supervisors before the current one`)) fail('page miscounts the past Supervisors who gave an address')
+  if (!text.includes(`each of the last ${number[held.length]} ceremonies and found ${number[bills.length]}`)) fail('page miscounts the ceremonies or the bills found')
+  if (!text.includes(`spent ${spent} on overtime`)) fail(`page does not give the overtime as ${spent}`)
+  if (!text.includes('None found doesn’t mean none spent')) fail('page no longer says that a bill not found may still exist')
+  for (const r of c.rows) if (!text.includes(r.where)) fail(`page leaves out the ceremony at ${r.where}`)
 }
-if (!process.exitCode) console.log(`supervisor addresses: ${d.supervisors.length} Supervisors, ${years} years with an address, all sourced`)
+const promises = path('out', 'supervisor-promises', 'index.html')
+if (!existsSync(promises)) fail('out/supervisor-promises/index.html is missing')
+else {
+  const text = readFileSync(promises, 'utf8').replace(/<!-- -->/g, '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ')
+  const at = text.indexOf('A claim from his office: the January 2027 swearing-in')
+  const section = at < 0 ? '' : text.slice(at, at + 3200)
+  if (!section.includes('Not in the records we check') || !section.includes('because the Town gave no amount')) fail('the promises page does not say the savings claim can’t be checked')
+  if (!section.includes('isn’t in the count at the top of the page')) fail('the promises page does not set this claim apart from the campaign’s')
+  if (!section.includes(spent)) fail('the promises page gives other overtime figures')
+}
+if (!process.exitCode) console.log(`supervisor addresses: ${d.supervisors.length} Supervisors, ${years} years with an address, ${c.rows.length} ceremonies, all sourced`)

@@ -2,8 +2,8 @@ import PageShell from '../../components/PageShell'
 import UnofficialElectionResult from '../../components/UnofficialElectionResult'
 import PlainCallout from '../../components/PlainCallout'
 import {
-  SUPERVISOR, ELECTION, context, tests, commitments, claims, STATUS_LABEL, prudence, released, levers,
-  type ClaimStatus,
+  SUPERVISOR, ELECTION, context, tests, commitments, claims, officeClaims, STATUS_LABEL, prudence, released, levers,
+  type Claim, type ClaimStatus,
 } from '../../lib/supervisor-promises'
 import { checks, YEARS as T_YEARS, preparedUnder, firstFound2027, beyondTheDocument, type CheckState } from '../../lib/tentative-transparency'
 import { criteria, scores, revenueGrowth, spendingCaveats, RULE } from '../../lib/restraint-score'
@@ -59,6 +59,94 @@ export const metadata = {
   title: 'The Supervisor’s promises and the record',
   description:
     'What Supervisor Jerry Halpin promised and what he says he has done, checked against the Town of Riverhead’s own votes, budgets and resolutions, including his first budget, for 2027.',
+}
+
+/** One claim, its rating, and what the records show. */
+function ClaimCard({ c }: { c: Claim }) {
+  const st = STATUS_STYLE[c.status]
+  return (
+    <article style={{ border: '1px solid var(--rbl-border-subtle)', borderRadius: 12, padding: 14, minWidth: 0 }}>
+      <div style={{ display: 'flex', gap: 10, alignItems: 'flex-start', justifyContent: 'space-between', flexWrap: 'wrap' }}>
+        <div style={{ color: 'var(--rbl-title)', fontWeight: 800, fontSize: 14.5, flex: '1 1 320px' }}>“{c.claim}”</div>
+        <span data-status={c.status} style={{ background: st.bg, color: st.fg, fontWeight: 800, fontSize: 12, padding: '3px 10px', borderRadius: 999, whiteSpace: 'nowrap' }}>{STATUS_LABEL[c.status]}</span>
+      </div>
+      <p data-summary style={{ color: 'var(--rbl-title)', fontSize: 14.2, lineHeight: 1.55, margin: '8px 0 0', fontWeight: 700 }}>
+        <span style={{ color: 'var(--rbl-text-muted)', fontWeight: 800 }}>In short: </span>{c.summary}
+      </p>
+      <p style={{ color: 'var(--rbl-text-body)', fontSize: 13.8, lineHeight: 1.6, margin: '6px 0 0' }}>{c.finding}</p>
+      {c.votes && c.votes.length > 0 && (
+        <div style={{ overflowX: 'auto', marginTop: 8 }}>
+          <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 12.5 }}>
+            <thead><tr style={{ borderBottom: '1px solid var(--rbl-border-subtle)' }}>
+              <th style={th}>Resolution</th><th style={th}>What it did</th><th style={th}>Result</th><th style={th}>Halpin</th><th style={th}>How they voted</th>
+            </tr></thead>
+            <tbody>
+              {c.votes.map((v) => (
+                <tr key={v.resolution} style={{ borderBottom: '1px solid var(--rbl-border-subtle)' }}>
+                  <td style={{ ...td, whiteSpace: 'nowrap', fontWeight: 700 }}>{v.resolution}<div style={{ color: 'var(--rbl-text-muted)', fontWeight: 400 }}>{v.date}</div></td>
+                  <td style={td}>{v.action}</td>
+                  <td style={{ ...td, whiteSpace: 'nowrap' }}>{v.result}</td>
+                  <td style={{ ...td, fontWeight: 800 }}>{v.halpin === 'Aye' ? 'Yes' : v.halpin}</td>
+                  <td style={{ ...td, color: 'var(--rbl-text-body)' }}>
+                    <div style={{ color: 'var(--rbl-text-muted)' }}>Moved by {v.mover}</div>
+                    {v.ayes && <div>Yes: {v.ayes}</div>}
+                    {v.nays && <div>No: {v.nays}</div>}
+                    {v.abstain && <div>Abstained: {v.abstain}</div>}
+                    {!v.ayes && !v.nays && !v.abstain && <span>All five voted yes</span>}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+      {c.roster && (
+        <div data-roster style={{ marginTop: 8 }}>
+          <div style={{ color: 'var(--rbl-text-muted)', fontSize: 12, marginBottom: 4 }}>{c.roster.caption}</div>
+          <div style={{ overflowX: 'auto' }}>
+          <table aria-label={c.roster.caption} style={{ width: '100%', minWidth: 520, borderCollapse: 'collapse', fontSize: 12.5 }}>
+            <thead><tr style={{ borderBottom: '1px solid var(--rbl-border-subtle)' }}>
+              <th style={th}>Position</th><th style={{ ...th, textAlign: 'right' }}>2025</th><th style={{ ...th, textAlign: 'right' }}>2026</th><th style={{ ...th, textAlign: 'right' }}>Change</th>
+            </tr></thead>
+            <tbody>
+              {c.roster.rows.map((r) => {
+                const d = r.y2026 - r.y2025
+                const strong = r.kind === 'subtotal' || r.kind === 'total'
+                return (
+                  <tr key={r.label} data-row={r.kind} style={{ borderBottom: '1px solid var(--rbl-border-subtle)', fontWeight: strong ? 800 : 400, fontStyle: r.kind === 'estimate' ? 'italic' : undefined, background: r.kind === 'total' ? 'var(--rbl-surface-2)' : undefined }}>
+                    <td style={td}>{r.label}{r.mark && <sup>{r.mark}</sup>}</td>
+                    <td style={{ ...td, textAlign: 'right', whiteSpace: 'nowrap' }}>
+                      {r.holder2025 && <div style={{ color: 'var(--rbl-text-muted)' }}>{r.holder2025}</div>}{usd(r.y2025)}
+                    </td>
+                    <td style={{ ...td, textAlign: 'right', whiteSpace: 'nowrap' }}>
+                      {r.holder2026 && <div style={{ color: 'var(--rbl-text-muted)' }}>{r.holder2026}</div>}{usd(r.y2026)}
+                    </td>
+                    <td style={{ ...td, textAlign: 'right', whiteSpace: 'nowrap' }}>
+                      {Math.abs(d) < 0.5 ? 'No change' : `${d > 0 ? '+' : '−'}${usd(Math.abs(d))}${r.y2025 > 0 ? ` · ${d > 0 ? '+' : '−'}${Math.abs((d / r.y2025) * 100).toFixed(1)}%` : ''}`}
+                    </td>
+                  </tr>
+                )
+              })}
+            </tbody>
+          </table>
+          </div>
+          {c.roster.notes.map((n, j) => (
+            <p key={j} style={{ color: 'var(--rbl-text-muted)', fontSize: 12, lineHeight: 1.5, margin: '6px 0 0' }}>{n}</p>
+          ))}
+        </div>
+      )}
+      {c.records.length > 0 && (
+        <div style={{ color: 'var(--rbl-text-muted)', fontSize: 12, marginTop: 6 }}>Sources: {c.records.join('; ')}</div>
+      )}
+      {c.documents && c.documents.length > 0 && (
+        <div style={{ color: 'var(--rbl-text-muted)', fontSize: 12, marginTop: 4 }}>
+          Read the documents: {c.documents.map((s, j) => (
+            <span key={s.url}>{j > 0 && '; '}<a href={s.url} style={{ color: 'var(--rbl-accent)' }}>{s.label}</a>, {s.date}</span>
+          ))}
+        </div>
+      )}
+    </article>
+  )
 }
 
 export default function SupervisorPromisesPage() {
@@ -226,93 +314,21 @@ export default function SupervisorPromisesPage() {
           vote decided something, we show how everyone voted, and the result belongs to the members who carried it.
         </p>
         <div style={{ display: 'grid', gap: 16 }}>
-          {claims.map((c, i) => {
-            const st = STATUS_STYLE[c.status]
-            return (
-              <article key={i} style={{ border: '1px solid var(--rbl-border-subtle)', borderRadius: 12, padding: 14, minWidth: 0 }}>
-                <div style={{ display: 'flex', gap: 10, alignItems: 'flex-start', justifyContent: 'space-between', flexWrap: 'wrap' }}>
-                  <div style={{ color: 'var(--rbl-title)', fontWeight: 800, fontSize: 14.5, flex: '1 1 320px' }}>“{c.claim}”</div>
-                  <span data-status={c.status} style={{ background: st.bg, color: st.fg, fontWeight: 800, fontSize: 12, padding: '3px 10px', borderRadius: 999, whiteSpace: 'nowrap' }}>{STATUS_LABEL[c.status]}</span>
-                </div>
-                <p data-summary style={{ color: 'var(--rbl-title)', fontSize: 14.2, lineHeight: 1.55, margin: '8px 0 0', fontWeight: 700 }}>
-                  <span style={{ color: 'var(--rbl-text-muted)', fontWeight: 800 }}>In short: </span>{c.summary}
-                </p>
-                <p style={{ color: 'var(--rbl-text-body)', fontSize: 13.8, lineHeight: 1.6, margin: '6px 0 0' }}>{c.finding}</p>
-                {c.votes && c.votes.length > 0 && (
-                  <div style={{ overflowX: 'auto', marginTop: 8 }}>
-                    <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 12.5 }}>
-                      <thead><tr style={{ borderBottom: '1px solid var(--rbl-border-subtle)' }}>
-                        <th style={th}>Resolution</th><th style={th}>What it did</th><th style={th}>Result</th><th style={th}>Halpin</th><th style={th}>How they voted</th>
-                      </tr></thead>
-                      <tbody>
-                        {c.votes.map((v) => (
-                          <tr key={v.resolution} style={{ borderBottom: '1px solid var(--rbl-border-subtle)' }}>
-                            <td style={{ ...td, whiteSpace: 'nowrap', fontWeight: 700 }}>{v.resolution}<div style={{ color: 'var(--rbl-text-muted)', fontWeight: 400 }}>{v.date}</div></td>
-                            <td style={td}>{v.action}</td>
-                            <td style={{ ...td, whiteSpace: 'nowrap' }}>{v.result}</td>
-                            <td style={{ ...td, fontWeight: 800 }}>{v.halpin === 'Aye' ? 'Yes' : v.halpin}</td>
-                            <td style={{ ...td, color: 'var(--rbl-text-body)' }}>
-                              <div style={{ color: 'var(--rbl-text-muted)' }}>Moved by {v.mover}</div>
-                              {v.ayes && <div>Yes: {v.ayes}</div>}
-                              {v.nays && <div>No: {v.nays}</div>}
-                              {v.abstain && <div>Abstained: {v.abstain}</div>}
-                              {!v.ayes && !v.nays && !v.abstain && <span>All five voted yes</span>}
-                            </td>
-                          </tr>
-                        ))}
-                      </tbody>
-                    </table>
-                  </div>
-                )}
-                {c.roster && (
-                  <div data-roster style={{ marginTop: 8 }}>
-                    <div style={{ color: 'var(--rbl-text-muted)', fontSize: 12, marginBottom: 4 }}>{c.roster.caption}</div>
-                    <div style={{ overflowX: 'auto' }}>
-                    <table aria-label={c.roster.caption} style={{ width: '100%', minWidth: 520, borderCollapse: 'collapse', fontSize: 12.5 }}>
-                      <thead><tr style={{ borderBottom: '1px solid var(--rbl-border-subtle)' }}>
-                        <th style={th}>Position</th><th style={{ ...th, textAlign: 'right' }}>2025</th><th style={{ ...th, textAlign: 'right' }}>2026</th><th style={{ ...th, textAlign: 'right' }}>Change</th>
-                      </tr></thead>
-                      <tbody>
-                        {c.roster.rows.map((r) => {
-                          const d = r.y2026 - r.y2025
-                          const strong = r.kind === 'subtotal' || r.kind === 'total'
-                          return (
-                            <tr key={r.label} data-row={r.kind} style={{ borderBottom: '1px solid var(--rbl-border-subtle)', fontWeight: strong ? 800 : 400, fontStyle: r.kind === 'estimate' ? 'italic' : undefined, background: r.kind === 'total' ? 'var(--rbl-surface-2)' : undefined }}>
-                              <td style={td}>{r.label}{r.mark && <sup>{r.mark}</sup>}</td>
-                              <td style={{ ...td, textAlign: 'right', whiteSpace: 'nowrap' }}>
-                                {r.holder2025 && <div style={{ color: 'var(--rbl-text-muted)' }}>{r.holder2025}</div>}{usd(r.y2025)}
-                              </td>
-                              <td style={{ ...td, textAlign: 'right', whiteSpace: 'nowrap' }}>
-                                {r.holder2026 && <div style={{ color: 'var(--rbl-text-muted)' }}>{r.holder2026}</div>}{usd(r.y2026)}
-                              </td>
-                              <td style={{ ...td, textAlign: 'right', whiteSpace: 'nowrap' }}>
-                                {Math.abs(d) < 0.5 ? 'No change' : `${d > 0 ? '+' : '−'}${usd(Math.abs(d))}${r.y2025 > 0 ? ` · ${d > 0 ? '+' : '−'}${Math.abs((d / r.y2025) * 100).toFixed(1)}%` : ''}`}
-                              </td>
-                            </tr>
-                          )
-                        })}
-                      </tbody>
-                    </table>
-                    </div>
-                    {c.roster.notes.map((n, j) => (
-                      <p key={j} style={{ color: 'var(--rbl-text-muted)', fontSize: 12, lineHeight: 1.5, margin: '6px 0 0' }}>{n}</p>
-                    ))}
-                  </div>
-                )}
-                {c.records.length > 0 && (
-                  <div style={{ color: 'var(--rbl-text-muted)', fontSize: 12, marginTop: 6 }}>Sources: {c.records.join('; ')}</div>
-                )}
-                {c.documents && c.documents.length > 0 && (
-                  <div style={{ color: 'var(--rbl-text-muted)', fontSize: 12, marginTop: 4 }}>
-                    Read the documents: {c.documents.map((s, j) => (
-                      <span key={s.url}>{j > 0 && '; '}<a href={s.url} style={{ color: 'var(--rbl-accent)' }}>{s.label}</a>, {s.date}</span>
-                    ))}
-                  </div>
-                )}
-              </article>
-            )
-          })}
+          {claims.map((c) => <ClaimCard key={c.claim} c={c} />)}
         </div>
+      </section>
+
+      <section id="swearing-in" style={{ ...card, marginBottom: 16 }}>
+        <h3 style={{ marginTop: 0, color: 'var(--rbl-title)' }}>A claim from his office: the January 2027 swearing-in</h3>
+        <p style={{ color: 'var(--rbl-text-body)', fontSize: 14.5, lineHeight: 1.6, marginTop: 0 }}>
+          This one comes from a Town press release, not his campaign website, so it isn’t in the count at the top of the page.
+        </p>
+        <div style={{ display: 'grid', gap: 16 }}>
+          {officeClaims.map((c) => <ClaimCard key={c.claim} c={c} />)}
+        </div>
+        <p style={{ color: 'var(--rbl-text-body)', fontSize: 14.5, lineHeight: 1.6, margin: '12px 0 0' }}>
+          <a href={`${base}/state-of-the-town/#ceremonies`} style={{ color: 'var(--rbl-accent)' }}>Each ceremony since 2018, and what the records show it cost</a>
+        </p>
       </section>
 
       <section id="levers" style={{ ...card, marginBottom: 16 }}>

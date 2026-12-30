@@ -15,8 +15,22 @@ export type SupervisorRecord = {
   inaugurationYears: number[]; addressYears: number[]
 }
 type LawItem = { text: string; cite: string; url: string }
+/** One swearing-in ceremony: where it was held, and the Town bill for it that this site found in the Board's records, if any. */
+export type Ceremony = {
+  date: string; supervisor: string; term: string; where: string; source: AddressSource
+  bill: { amount: number; hours: number; rate: number; for: string; resolution: string; url: string } | null
+}
 type File = {
   asOf: string; termNote: string
+  ceremonies: {
+    /** The day the Board's records were last searched for a bill. */
+    searchedOn: string
+    oath: { quote: string; cite: string; url: string }
+    billsPaid: { cite: string; url: string }
+    /** The Buildings and Grounds overtime line, and the whole years shown from it. */
+    overtime: { account: string; years: number[] }
+    rows: Ceremony[]
+  }
   law: { governor: LawItem; townReport: LawItem; finding: string }
   format: { before2018: string; change2018: string; source: AddressSource }
   supervisors: SupervisorRecord[]
@@ -28,6 +42,10 @@ export const addressLaw = data.law
 export const addressFormat = data.format
 export const supervisors = data.supervisors
 export const termNote = data.termNote
+export const ceremonies = data.ceremonies
+/** The ceremonies already held when the records were searched, and the one Town bill found for them. */
+export const heldCeremonies = ceremonies.rows.filter((c) => c.date <= ceremonies.searchedOn)
+export const ceremonyBills = heldCeremonies.filter((c) => c.bill)
 
 export const kindLabel: Record<SourceKind, string> = {
   town: 'Town record', news: 'News coverage', video: 'Video', transcript: 'Machine transcript',
