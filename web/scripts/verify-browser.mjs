@@ -10,6 +10,7 @@ import { checkCampaign } from './campaign-checks.mjs'
 import { checkHolidays } from './holiday-checks.mjs'
 import { checkHomePhotos } from './home-photo-checks.mjs'
 import { checkMenu } from './menu-checks.mjs'
+import { checkPay } from './pay-checks.mjs'
 import { steady } from './steady.mjs'
 import { checkWaking } from './wake-checks.mjs'
 import { checkWeather } from './weather-checks.mjs'
@@ -38,6 +39,7 @@ const menuIssues = []
 const holidayIssues = []
 let homePhotos = { problems: [], measured: 0, photos: 0 }
 let waking = { problems: [], pages: 0 }
+let pay = { problems: [], finished: 0 }
 let campaign = { problems: [], panels: 0 }
 let appearance = { problems: [], cases: 0 }
 let weather = { problems: [], measured: 0 }
@@ -153,6 +155,8 @@ try {
   waking = await checkWaking(browser, `${origin}${basePath}`)
   // Campaign finance: every person's panel, and their donors and years from the State.
   campaign = await checkCampaign(browser, `${origin}${basePath}`)
+  // The salary lookup on /pay-and-inflation/: a job, a name, both views, every kind and order.
+  pay = await checkPay(browser, `${origin}${basePath}`)
   // Light and dark as the sun rises and sets, and as a reader chooses.
   appearance = await checkAppearance(browser, `${origin}${basePath}`)
   // Riverhead's weather: how little it shows, the words in front of it, the line under it, and what happens when the Weather Service is silent.
@@ -177,6 +181,7 @@ const report = {
   homePhotoIssues: homePhotos.problems,
   wakingIssues: waking.problems,
   campaignIssues: campaign.problems,
+  payIssues: pay.problems,
   appearanceIssues: appearance.problems,
   weatherIssues: weather.problems,
   weatherPageIssues: weatherPage.problems,
@@ -190,11 +195,12 @@ console.log(`Easter eggs: ${holidayIssues.length} problem(s) with the holidays, 
 console.log(`Home page photos: ${homePhotos.problems.length} problem(s) with ${homePhotos.measured} lines of words over ${homePhotos.photos} photos.`)
 console.log(`Waking up: ${waking.problems.length} problem(s) with ${waking.pages} pages opened on a later day, in another time zone and language.`)
 console.log(`Campaign page: ${campaign.problems.length} problem(s) with ${campaign.panels} people's panels, their donors and years.`)
+console.log(`Salary lookup: ${pay.problems.length} problem(s) on a laptop and a phone.`)
 console.log(`Appearance: ${appearance.problems.length} problem(s) in ${appearance.cases} cases by day, by night and as the sun sets.`)
 console.log(`Weather: ${weather.problems.length} problem(s) with how much it shows, ${weather.measured} lines of words in front of it, and the line under it.`)
 console.log(`Weather page: ${weatherPage.problems.length} problem(s) in ${weatherPage.cases} kinds of day and of trouble.`)
 console.log(`Visual QA screenshots and full accessibility report: ${reportPath}`)
-if (failures.length || layoutIssues.length || accessibility.problems.length || accessibility.pages === 0 || accessibility.popups === 0 || menuIssues.length || holidayIssues.length || homePhotos.problems.length || homePhotos.measured === 0 || waking.problems.length || waking.pages === 0 || campaign.problems.length || appearance.problems.length || appearance.cases === 0 || weather.problems.length || weather.measured === 0 || weatherPage.problems.length || weatherPage.cases === 0) {
+if (failures.length || layoutIssues.length || accessibility.problems.length || accessibility.pages === 0 || accessibility.popups === 0 || menuIssues.length || holidayIssues.length || homePhotos.problems.length || homePhotos.measured === 0 || waking.problems.length || waking.pages === 0 || pay.problems.length || pay.finished < 2 || campaign.problems.length || appearance.problems.length || appearance.cases === 0 || weather.problems.length || weather.measured === 0 || weatherPage.problems.length || weatherPage.cases === 0) {
   for (const issue of failures) console.error(`BROWSER VERIFY FAILED: ${issue.route}: ${issue.issue}`)
   for (const issue of layoutIssues) console.error(`LAYOUT ISSUE: ${issue.route}: ${JSON.stringify(issue)}`)
   for (const a of accessibility.problems) console.error(`ACCESSIBILITY: ${a}`)
@@ -207,6 +213,8 @@ if (failures.length || layoutIssues.length || accessibility.problems.length || a
   for (const w of waking.problems) console.error(`WAKING UP: ${w}`)
   if (waking.pages === 0) console.error('WAKING UP: no pages were opened')
   for (const c of campaign.problems) console.error(`CAMPAIGN PAGE: ${c}`)
+  for (const p of pay.problems) console.error(`SALARY LOOKUP: ${p}`)
+  if (pay.finished < 2) console.error('SALARY LOOKUP: it was not tried at both widths')
   for (const a of appearance.problems) console.error(`APPEARANCE: ${a}`)
   if (appearance.cases === 0) console.error('APPEARANCE: no cases were tried')
   for (const w of weather.problems) console.error(`WEATHER: ${w}`)

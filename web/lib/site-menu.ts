@@ -68,10 +68,13 @@ export const GROUPS: Topic[] = [
   ] },
   { label: 'Pay and staff', key: 'pay', hint: 'What employees earn and who works where', sections: [
     { title: 'Pay', links: [
-      ['Employee pay and overtime', `${base}/payroll/`], ['Top earners and overtime', `${base}/top-earners/`], ['Management pay and benefits', `${base}/management-compensation/`], ['Supervisor’s office pay compared', `${base}/supervisor-office-pay/`], ['Elected officials and pensions', `${base}/officials/`],
+      ['Employee pay and overtime', `${base}/payroll/`], ['Top earners and overtime', `${base}/top-earners/`], ['Pay and inflation', `${base}/pay-and-inflation/`], ['Management pay and benefits', `${base}/management-compensation/`], ['Supervisor’s office pay compared', `${base}/supervisor-office-pay/`],
     ] },
-    { title: 'Jobs and benefits', links: [
-      ['Town jobs and staffing', `${base}/workforce-by-title/`], ['Organization chart', `${base}/workforce-by-title/#organization`], ['Information and budget officers', `${base}/information-and-budget-officers/`], ['Fringe benefits', `${base}/fringe-benefits/`], ['2026 retirement buyout', `${base}/buyout/`],
+    { title: 'Benefits', links: [
+      ['Elected officials and pensions', `${base}/officials/`], ['Fringe benefits', `${base}/fringe-benefits/`], ['2026 retirement buyout', `${base}/buyout/`],
+    ] },
+    { title: 'Jobs', links: [
+      ['Town jobs and staffing', `${base}/workforce-by-title/`], ['Organization chart', `${base}/workforce-by-title/#organization`], ['Information and budget officers', `${base}/information-and-budget-officers/`],
     ] },
   ] },
   { label: 'Town Board', key: 'board', hint: 'Votes, meetings and the people in office', sections: [

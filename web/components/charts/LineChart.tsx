@@ -34,6 +34,8 @@ type Props = {
   height?: number
   /** Money series should start at zero; an indexed or rate series need not. */
   zeroBaseline?: boolean
+  /** A level to measure the lines against, drawn across the plot with its name: "Keeping up with prices" at 100. */
+  mark?: { value: number; label: string }
   yTicks?: number
   /** What the categories are, for the table's first heading. */
   xLabel?: string
@@ -55,7 +57,7 @@ export default function LineChart(props: Props) {
 
 function Lines({
   title, lede, source, categories, series, format,
-  height = 300, zeroBaseline = true, yTicks = 4, xLabel = 'Year', view, change,
+  height = 300, zeroBaseline = true, mark, yTicks = 4, xLabel = 'Year', view, change,
 }: Props & { view?: ChartView; change?: RealChange }) {
   const all = series.flatMap((s) => s.values.filter((v): v is number => v != null))
   const rawMax = Math.max(...all, zeroBaseline ? 1 : -Infinity)
@@ -67,8 +69,10 @@ function Lines({
     const n = rough / mag
     return (n <= 1 ? 1 : n <= 2 ? 2 : n <= 2.5 ? 2.5 : n <= 5 ? 5 : 10) * mag
   }
-  const bottom = zeroBaseline ? Math.min(0, rawMin) : rawMin - (rawMax - rawMin) * 0.08
-  const step = niceStep((rawMax * 1.02 - bottom) / yTicks)
+  const least = zeroBaseline ? Math.min(0, rawMin) : rawMin
+  const step = niceStep((rawMax * 1.02 - least) / yTicks)
+  // An axis that doesn't start at zero starts at the round number below the data.
+  const bottom = zeroBaseline ? least : Math.floor(least / step) * step
   // Stop at the first gridline above the data, so no empty band sits over it.
   const count = Math.max(2, Math.ceil((rawMax * 1.02 - bottom) / step))
   const span = step * count || 1
@@ -124,6 +128,7 @@ function Lines({
            style={{ '--gl': `${gutterL}px`, '--gr': `${gutterR}px`, '--h': `${height}px`, '--hn': `${narrowHeight}px` } as React.CSSProperties}>
         <div className="rbl-lines-plot">
           {ticks.map((t) => <span key={t} className="rbl-lines-tick" style={{ bottom: `${y(t)}%` }}><i>{format(t)}</i></span>)}
+          {mark && <span className="rbl-lines-mark" style={{ bottom: `${y(mark.value)}%` }}><i>{mark.label}</i></span>}
           <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
             {series.map((s) => {
               const p = points(s)
