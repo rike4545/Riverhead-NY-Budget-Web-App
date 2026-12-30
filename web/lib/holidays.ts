@@ -161,15 +161,22 @@ export function inSeason(day: number): Holiday[] {
   return [next.filter((x) => x.start > day).sort((a, b) => a.start - b.start)[0].h]
 }
 
-/** Not a holiday: an F-14 flies over (components/Flyby.tsx). The last is what one resident called it. */
-const TOMCAT = ['tomcat', 'f14', 'f14tomcat', 'grumman', 'grummanmemorialpark', 'topgun', 'f16tomcat']
-/** Nor is this: it snows on the page (components/Snowfall.tsx). */
-const SNOW = ['snow', 'letitsnow', 'snowing', 'snowfall', 'snowflake', 'snowflakes', 'snowday']
-/** What a reader typed, if it is one of these: a holiday, "festive" for whatever is in season, the Tomcat or snow. Anything else is a search. */
-export function commandOf(typed: string): HolidayKey | 'festive' | 'tomcat' | 'snow' | null {
+/** What else a reader can type, none of it a holiday: a show that plays once (components/Festive.tsx has each one's file), or a hat for the site's mark (components/HatTip.tsx). */
+const EXTRAS = {
+  tomcat: ['tomcat', 'f14', 'f14tomcat', 'grumman', 'grummanmemorialpark', 'topgun', 'f16tomcat'], // the last is what one resident called it
+  snow: ['snow', 'letitsnow', 'snowing', 'snowfall', 'snowflake', 'snowflakes', 'snowday'],
+  midnight: ['midnight', 'balldrop', 'theballdrop', 'droptheball', 'countdown', 'nye', 'newyearseve', 'timessquare'],
+  duck: ['duck', 'bigduck', 'thebigduck', 'quack', 'egg', 'easteregg', 'eastereggs'],
+  history: ['history', 'historicalsociety', 'suffolkcountyhistoricalsociety', 'riverheadhistoricalsociety', 'tophat', 'hat', 'hatsoff'],
+  chamber: ['chamber', 'chamberofcommerce', 'riverheadchamber', 'riverheadchamberofcommerce', 'boatrace', 'cardboardboatrace', 'captain'],
+}
+export type Extra = keyof typeof EXTRAS
+export const isExtra = (command: string): command is Extra => command in EXTRAS
+/** What a reader typed, if it is one of these: a holiday, "festive" for whatever is in season, or one of the extras. Anything else is a search. */
+export function commandOf(typed: string): HolidayKey | 'festive' | Extra | null {
   if (!typed.trim().startsWith('/')) return null
   const word = typed.toLowerCase().normalize('NFD').replace(/ł/g, 'l').replace(/[^a-z0-9]/g, '')
-  if (TOMCAT.includes(word)) return 'tomcat'
-  if (SNOW.includes(word)) return 'snow'
+  const extra = (Object.keys(EXTRAS) as Extra[]).find((k) => EXTRAS[k].includes(word))
+  if (extra) return extra
   return ['festive', 'holiday', 'holidays'].includes(word) ? 'festive' : HOLIDAYS.find((h) => h.commands.includes(word))?.key ?? null
 }

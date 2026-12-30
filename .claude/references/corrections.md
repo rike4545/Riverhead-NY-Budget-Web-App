@@ -22,6 +22,11 @@ copy.
   view. (2026-11-21: `FundDetailView.swift` failed with "Main actor-isolated
   static property 'moneyFormatter0'".)
 
+- Before rewording text in many files at once, find the code that looks something up by those
+  words, such as a column's name, and leave them as they are. (2026-12-30, from the review of
+  iOS #111: "vs" became "vs." in two of the salary file's column names, and every
+  year-over-year figure would have disappeared.)
+
 ## Data
 
 - Match job titles across salary lists only after spelling out abbreviations
@@ -76,6 +81,10 @@ copy.
   decoration one too. (2026-12-24: the first weather drawing covered up to 12% of
   the top of a page and moved on every page, and the owner asked for one that isn't
   too distracting.)
+
+- When one answer sets several saved choices, leave alone any the reader has already made.
+  (2026-12-30, from the review of #272: the answer to the decorations card also changed the
+  weather setting of a reader who had chosen one.)
 
 ## Writing
 

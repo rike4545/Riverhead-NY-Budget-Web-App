@@ -401,10 +401,20 @@ accents don't matter.
 | Simchat Torah | `/simchattorah` | October 4 | Torah scrolls and flags |
 | Hanukkah | `/hanukkah` | December 5 to 12 | the candles, with the right number lit each night |
 
-Two more are not holidays. `/tomcat` flies an F-14 over the page, for the ones Grumman
-finished and tested at Calverton, and says where to see one: Grumman Memorial Park. `/snow`
-lets it snow on the page for twelve seconds, whatever the weather, and says what the Town's
-budget sets aside for the real kind.
+**Six more that are not holidays**
+
+| Type | What happens | What the note says |
+| --- | --- | --- |
+| `/tomcat` | an F-14 flies over the page, for the ones Grumman finished and tested at Calverton | where to see one: Grumman Memorial Park |
+| `/snow` | it snows on the page for twelve seconds, whatever the weather | what the Town's budget sets aside for the real kind |
+| `/midnight` | the New Year's ball drops while the last ten seconds are counted, and fireworks go off | how long until the new year, and the size of the budget that starts with it |
+| `/duck` | the Big Duck walks along the foot of the page and leaves an egg | the Riverhead duck farmer who had it built in 1931 |
+| `/history` | the "RB" at the top puts on a tall silk hat and tips it | the Suffolk County Historical Society, whose museum is on West Main Street |
+| `/chamber` | the "RB" puts on a captain's cap made of cardboard, and three cardboard boats race | the Riverhead Chamber of Commerce, which runs the Cardboard Boat Race |
+
+The ball also drops by itself, at midnight on New Year's Eve in Riverhead, if you have a page
+open and the decorations on Full. That takes five seconds. A hat stays on until you take it
+off or close the tab. Neither group has a part in this site.
 
 `web/lib/holidays.ts` works the dates out for any year: the Jewish holidays by the Hebrew
 calendar's own arithmetic, the federal ones by the law that names them, and Diwali by the
@@ -881,7 +891,8 @@ and committees.
   [Social Security and Riverhead](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/social-security/)
 - One page that isn't in the menu. Look for the leaf.
 - Decorations for 27 holidays, season's greetings for Riverhead's communities among them, if you
-  know [what to type](#a-surprise-in-the-search-box). There is a Tomcat, and snow, too.
+  know [what to type](#holiday-decorations). There is a Tomcat, too, and snow, a New Year's
+  ball drop, the Big Duck and hats for two Riverhead groups.
 - [Paid parking downtown](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/downtown-parking/),
   [Train station project](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/train-station/) and
   [Downtown Arts District](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/arts-district/)

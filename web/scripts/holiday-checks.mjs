@@ -1,16 +1,17 @@
 // Drives the holiday decorations (components/Festive.tsx) in a browser: going up by themselves on a holiday, the question
 // that asks a reader once how much they want (components/AskEffects.tsx), and the easter eggs in the search boxes, /festive,
-// the Tomcat flyby and snow, on days that are and are not holidays.
-// verify-browser.mjs runs this on every pull request; to run it alone against a server already serving the built site:
-//   node scripts/holiday-checks.mjs http://localhost:4319/Riverhead-NY-Budget-Web-App
+// the Tomcat flyby, snow, the New Year's ball, the Big Duck and the two hats, on days that are and are not holidays.
+// verify-browser.mjs runs this on every pull request; to run it alone against a server already serving the built site, all of
+// it or the visits whose names match a pattern (a third argument is axe-core's address on that server, for its rules too):
+//   node scripts/holiday-checks.mjs http://localhost:4319/Riverhead-NY-Budget-Web-App 'ball|duck|hat'
 import { plain } from './steady.mjs'
 
 const PAGE = '/top-earners/', NEXT = '/reserves/'
 
-export async function checkHolidays(browser, site, axeUrl) {
+export async function checkHolidays(browser, site, axeUrl, only = /./) {
   const problems = [], visits = []
   /** Adds a visit: a page on a day, in New York, and what to check there. Nothing goes up by itself unless it says `auto`, so the rest see only what a reader asks for. The question has been asked before unless it says `ask`. */
-  const run = (...visit) => visits.push(visit)
+  const run = (...visit) => { if (only.test(visit[0])) visits.push(visit) }
   const make = async (name, day, path, { auto, ask, flows, contrast, saveData, ...options }, body) => {
     const context = await browser.newContext({ deviceScaleFactor: 1, viewport: { width: 1280, height: 760 }, ...options })
     const page = await context.newPage(), when = new Date(day.includes('T') ? day : `${day}T19:00:00Z`)
@@ -41,19 +42,29 @@ export async function checkHolidays(browser, site, axeUrl) {
   const garland = (p) => p.locator('.fest-garland > svg')
   const goesUp = (p) => garland(p).waitFor({ state: 'attached' }).then(() => true, () => false)
   const isDown = async (p) => { await p.waitForTimeout(150); return (await p.locator('.fest-garland, .fest-wrap').count()) === 0 }
-  const note = (p) => p.locator('.fest-note')
+  const note = (p) => p.locator('.fest-note'), shown = (p) => p.locator('.fest-note:visible')
   const greeting = async (p, words) => note(p).getByRole('status').filter({ hasText: words }).waitFor().then(() => true, () => false)
   /** Scrolls to the footer and gives its icon time to load: longer when it should be there, on a busy machine. */
   const offered = async (p, time = 2500) => { await p.locator('.rbl-foot').scrollIntoViewIfNeeded(); return p.locator('.rbl-foot-fest').waitFor({ timeout: time }).then(() => true, () => false) }
   /** When the last thing to move stops, in milliseconds. It is read from the styles, so it doesn't matter whether that has passed. */
-  const longest = (p) => p.evaluate(() => Math.max(0, ...[...document.querySelectorAll('.fest-garland *, .fest-wrap *, .fly *, .snow *')].flatMap((el) => {
+  const longest = (p) => p.evaluate(() => Math.max(0, ...[...document.querySelectorAll('.fest-garland *, .fest-wrap *, .fly *, .snow *, .midnight *, .duck *, .boats *, .hat')].flatMap((el) => {
     const c = getComputedStyle(el), each = (v) => v.split(', ').map((t) => (t.endsWith('ms') ? parseFloat(t) : parseFloat(t) * 1000))
     const [length, delay, times] = [each(c.animationDuration), each(c.animationDelay), c.animationIterationCount.split(', ').map(Number)]
     return c.animationName === 'none' || !el.checkVisibility() ? [0] : c.animationName.split(', ').map((_, i) => delay[i % delay.length] + length[i % length.length] * times[i % times.length])
   })))
+  /** Holds a show at a moment, by the start of its animations' names, and says where one of its parts is and whether that is in the way of clicks. */
+  const held = (p, names, ms, part) => p.evaluate(([names, ms, part]) => {
+    document.getAnimations().filter((a) => a.animationName?.startsWith(names)).forEach((a) => { a.pause(); a.currentTime = ms })
+    const { left, right, top, bottom } = document.querySelector(part).getBoundingClientRect(), within = (v, most) => Math.min(most - 5, Math.max(5, v))
+    return { left, right, top, bottom, blocks: Boolean(document.elementFromPoint(within((left + right) / 2, innerWidth), within((top + bottom) / 2, innerHeight))?.closest('.midnight, .duck, .boats')) }
+  }, [names, ms, part])
+  /** Lets a show that was held run from a moment close to its end. */
+  const letGo = (p, names, ms) => p.evaluate(([names, ms]) => document.getAnimations().filter((a) => a.animationName?.startsWith(names)).forEach((a) => { a.currentTime = ms; a.play() }), [names, ms])
   const axe = async (p, is, what, where = '.fest-note') => {
     if (!axeUrl) return
     await p.addScriptTag({ url: axeUrl })
+    // Words that are still fading in are pale for a moment, so what is measured is what is there once they have.
+    await p.evaluate((where) => Promise.all([...document.querySelectorAll(where)].flatMap((e) => e.getAnimations({ subtree: true })).filter((a) => a.playState === 'running' && Number.isFinite(a.effect.getComputedTiming().endTime)).map((a) => a.finished.catch(() => {}))), where)
     const bad = await p.evaluate(async (where) => (await window.axe.run(where, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'] } })).violations.map((v) => `${v.id}: ${v.nodes[0].html.slice(0, 120)}`), where)
     is(bad.length === 0, `axe, ${what}: ${bad.join(' | ')}`)
   }
@@ -278,6 +289,116 @@ export async function checkHolidays(browser, site, axeUrl) {
     await type(p.locator('.home-search input'), '/snow'); await note(p).waitFor()
     is(await longest(p) === 0 && await p.locator('.snow').isHidden() && await p.locator('.snow-still').isVisible(), 'something moves, or there are no flakes in the note'); is(await note(p).getByRole('button').count() === 1, 'it offers to stop or start something that never moves'); await axe(p, is, 'the note about snow in dark mode')
   })
+  // The New Year's ball, the Big Duck and the hats.
+  run('the ball drop', '2026-12-31T15:00:00-05:00', '/', { auto: true, flows: true }, async (p, is) => {
+    const field = p.locator('.home-search input'), ball = p.locator('.midnight'), left = async () => Number(await ball.locator('b').innerText()), button = (name) => shown(p).getByRole('button', { name })
+    await goesUp(p); await type(field, '/Ball drop'); await ball.waitFor()
+    is((await field.inputValue()) === '' && !p.url().includes('search'), 'the command is still in the box, or was searched for')
+    const first = await left(); await p.clock.runFor(4000); const then = await left(); is(first >= 8 && then <= first - 4 && then > 2, `it does not count down from ten: ${first}, then ${then} four seconds later`)
+    const [start, middle, end] = [await held(p, 'midnight-', 0, '.midnight-ball'), await held(p, 'midnight-', 5000, '.midnight-ball'), await held(p, 'midnight-', 10_000, '.midnight-ball')]
+    is(start.top > 40 && start.top < middle.top && middle.top < end.top && end.bottom < p.viewportSize().height && !middle.blocks, `the ball does not come down the pole, or it is in the way of clicks: ${JSON.stringify([start, middle, end])}`)
+    await p.clock.runFor(6000); is(await ball.locator('.midnight-year').innerText() === '2027' && await ball.locator('b').count() === 0 && await ball.locator('i').count() === 9, 'the year and the fireworks do not come when the count is over')
+    is(await greeting(p, '2027 begins at midnight. Keep a page open tonight and the ball drops here too.'), 'the note does not say what happens tonight')
+    const adopted = await p.evaluate(async (from) => (await (await fetch(from)).json()).years['2027'].totals.adopted, `${site}/data/history/budget-adoption.json`)
+    is(adopted > 1e8 && (await shown(p).innerText()).includes(`The Town’s 2027 budget begins with the year: $${adopted.toLocaleString('en-US')} across all its funds.`), `the note’s budget is not the adopted one, $${adopted}`)
+    is(await shown(p).getByRole('link', { name: 'Where it goes' }).getAttribute('href').then((h) => h.endsWith('/budget-flow/')), 'the note does not link where the budget goes'); await axe(p, is, 'the note about the ball', '.fest-note:not([hidden])')
+    await p.clock.runFor(3700); is(await ball.count() === 0, 'it is still on after fourteen seconds'); await button('Drop it again').click(); is(await ball.waitFor().then(() => true, () => false), 'it does not drop again')
+    await button('Stop the ball').click(); is(await ball.count() === 0, 'it does not stop when asked'); await button('Drop it again').click(); await ball.waitFor(); await button('Hide this note').click()
+    is(await ball.count() === 0 && await shown(p).count() === 0 && await garland(p).count() === 1 && await field.evaluate((e) => e === document.activeElement), 'closing its note leaves the ball, takes the decorations down, or does not return the keyboard to the search box')
+  })
+  for (const [day, scheme, says, budget] of [['2026-07-15', 'dark', '2027 is 170 days away.', true], ['2026-12-31', 'light', '2027 begins at midnight.', true], ['2027-01-01', 'light', 'Happy New Year.', true], ['2027-01-02', 'light', '2028 is 364 days away.', false]]) run(`the ball drop on ${day}`, day, '/', { colorScheme: scheme }, async (p, is) => {
+    await type(p.locator('.home-search input'), '/nye'); is(await greeting(p, says), `the note does not say “${says}”`)
+    const all = await shown(p).innerText(); is(all.includes('budget begins with the year') === budget, 'it gives a budget for a year that has none, or leaves out the one it has'); is(!all.includes('tonight'), 'it promises a ball tonight to a reader who has decorations off')
+    if (scheme === 'dark') await axe(p, is, 'the note about the ball in dark mode')
+  })
+  // By itself, at midnight in Riverhead, on a page left open all evening. The page looks at the clock once an hour, so the evening passes an hour at a time.
+  const EVE = '2026-12-31T20:20:00-05:00', to = (p, when) => p.clock.pauseAt(new Date(when)), ready = (p) => p.evaluate(() => new Promise((done) => requestIdleCallback(() => setTimeout(done, 900), { timeout: 3000 })))
+  const evening = async (p) => { await ready(p); for (const hour of ['21:21', '22:22', '23:23']) await to(p, `2026-12-31T${hour}:00-05:00`); await p.waitForTimeout(700) }
+  run('the ball at midnight, by itself', EVE, PAGE, { auto: true, flows: true }, async (p, is) => {
+    const ball = p.locator('.midnight'); await goesUp(p); await evening(p); await to(p, '2026-12-31T23:59:56-05:00'); is(await ball.count() === 0, 'it drops early')
+    await p.clock.runFor(1200); is(await ball.waitFor({ timeout: 5000 }).then(() => true, () => false), 'it does not drop')
+    is(await ball.locator('b').innerText() === '3' && await shown(p).count() === 0, 'it does not start at three, or a note opens without anyone asking')
+    await p.clock.runFor(3000); is(await ball.locator('.midnight-year').innerText().catch(() => '') === '2027', 'the year does not come at midnight')
+    const last = await ball.locator('i').evaluateAll((all) => Math.max(...all.map((e) => { const c = getComputedStyle(e); return (parseFloat(c.animationDuration) + parseFloat(c.animationDelay)) * 1000 }))), ends = 3000 + last
+    is(last > 1000 && ends < 5000, `the last firework ends ${Math.round(ends)} ms after it began; it must be over within five seconds`)
+    await p.clock.runFor(2000); await p.waitForTimeout(200); is(await ball.count() === 0 && await garland(p).count() === 1, 'it is still on five seconds after it began, or it takes the decorations down')
+  })
+  const LATE = '2027-01-01T08:00:00-05:00'
+  for (const [why, options, first] of [
+    ['chose “A little”', {}, (p) => p.evaluate(() => localStorage.setItem('rbl-decorations', 'little')).then(() => p.reload({ waitUntil: 'networkidle' }))],
+    ['turned decorations off', { auto: false }], ['asks for reduced motion', { reducedMotion: 'reduce' }], ['has gone to another tab', {}, (p) => p.evaluate(() => Object.defineProperty(document, 'hidden', { get: () => true }))],
+    ['took them down', {}, async (p, is) => {
+      await type(await box(p), '/new year'); await shown(p).getByRole('button', { name: 'Take them down' }).click(); await type(await box(p), '/midnight')
+      is(await greeting(p, '2027 begins at midnight.') && !(await shown(p).innerText()).includes('tonight'), 'the note promises a ball that will not drop'); await shown(p).getByRole('button', { name: 'Hide this note' }).click()
+    }], ['had the computer asleep', { until: LATE }],
+  ]) run(`no ball at midnight for a reader who ${why}`, EVE, PAGE, { auto: true, flows: true, ...options, until: undefined }, async (p, is) => {
+    await ready(p); await first?.(p, is); await evening(p)
+    if (options.until) await to(p, options.until); else { await to(p, '2026-12-31T23:59:56-05:00'); await p.clock.runFor(2000) }
+    await p.waitForTimeout(700); is(await p.locator('.midnight').count() === 0, 'it drops')
+  })
+  run('the Big Duck', '2026-07-15', '/', {}, async (p, is) => {
+    const field = p.locator('.home-search input'), duck = p.locator('.duck'), button = (name) => note(p).getByRole('button', { name }); await type(field, '/Big Duck'); await duck.waitFor()
+    is((await field.inputValue()) === '' && !p.url().includes('search'), 'the command is still in the box, or was searched for')
+    const egg = async (ms) => { await held(p, 'duck-', ms, '.duck-egg'); return Number(await p.locator('.duck-egg').evaluate((e) => getComputedStyle(e).opacity)) }, at = (ms) => held(p, 'duck-', ms, '.duck-path')
+    const [start, middle, end] = [await at(0), await at(3700), await at(7399)]; is(start.right <= 1 && middle.left > 300 && middle.right < 900 && end.left >= 1279 && !middle.blocks, `it does not cross the foot of the window, or it is in the way of clicks: ${JSON.stringify([start, middle, end])}`)
+    is(await egg(2500) === 0 && await egg(4500) === 1, 'it leaves no egg behind it'); is(await greeting(p, 'A Riverhead duck farmer had it built in 1931.'), 'the note does not say who built it'); await axe(p, is, 'the duck’s note')
+    await letGo(p, 'duck-', 7380); is(await duck.waitFor({ state: 'detached', timeout: 4000 }).then(() => true, () => false), 'it stays after it has crossed')
+    await button('Another egg').click(); is(await duck.waitFor().then(() => true, () => false), 'it does not come again'); await button('Stop the duck').click(); is(await duck.count() === 0, 'it does not stop when asked')
+    await button('Hide this note').click(); is(await note(p).count() === 0 && await field.evaluate((e) => e === document.activeElement), 'closing its note does not return the keyboard to the search box')
+  })
+  /** Whether the hat is inside the window and clear of the letters under it, at moments while it is tipped and when it is at rest. */
+  const fits = (p, moments) => p.evaluate((moments) => moments.map((ms) => {
+    if (ms !== null) document.getAnimations().filter((a) => a.animationName === 'hat-tip').forEach((a) => { a.pause(); a.currentTime = ms })
+    const all = [...document.querySelectorAll('.hat path, .hat circle')].map((e) => e.getBoundingClientRect()), letters = document.createRange(); letters.selectNodeContents([...document.querySelector('.rbl-brand-mark').childNodes].find((n) => n.nodeType === 3))
+    return { top: Math.min(...all.map((r) => r.top)), left: Math.min(...all.map((r) => r.left)), clear: letters.getBoundingClientRect().top + 4 - Math.max(...all.map((r) => r.bottom)) }
+  }), moments)
+  for (const [command, typed, says, group, scheme] of [
+    ['history', '/Riverhead Historical Society', 'A tall silk hat for the Suffolk County Historical Society, founded in 1886.', 'The Society has no part in this site.', 'light'],
+    ['chamber', '/Riverhead Chamber of Commerce', 'A cardboard cap for the Riverhead Chamber of Commerce, which runs the Cardboard Boat Race.', 'The Chamber has no part in this site.', 'dark'],
+  ]) run(`the hat, /${command}`, '2026-07-15', PAGE, { colorScheme: scheme }, async (p, is, open, context) => {
+    const hat = p.locator('.rbl-brand-mark .hat'), field = await box(p), button = (name) => note(p).getByRole('button', { name }), isOn = () => hat.waitFor().then(() => true, () => false); await type(field, typed)
+    // The race is held at its start, so a slow machine can't miss it.
+    const boats = p.locator('.boats'), at = (ms) => held(p, 'boat-race', ms, '.boat'), start = command === 'chamber' && await boats.waitFor().then(() => at(0), () => null)
+    is(await isOn() && await greeting(p, says) && (await note(p).innerText()).includes(group), 'no hat goes on, or the note does not say whose it is and that they have no part in this site')
+    is(await field.isHidden() && await p.evaluate(() => document.activeElement?.matches('.nav-find-button')), 'the menu stays open in front of it, or closing the menu leaves the keyboard nowhere')
+    const [tipped, rest] = await fits(p, [1000, 1900]); is(tipped.top >= 0 && rest.top >= 0 && rest.left >= 0 && rest.clear >= 0, `it is cut off by the window, or covers the letters: ${JSON.stringify([tipped, rest])}`); await axe(p, is, `the note for /${command}`)
+    if (command === 'chamber') {
+      is(start && await p.locator('.boat').count() === 3, 'three boats do not race')
+      const [middle, end] = [await at(3000), await at(5590)]; is(start.right <= 1 && middle.left > 100 && end.left > 1100 && !middle.blocks, `a boat does not cross the foot of the window, or it is in the way of clicks: ${JSON.stringify([start, middle, end])}`)
+      await letGo(p, 'boat-race', 6990); is(await boats.waitFor({ state: 'detached', timeout: 4000 }).then(() => true, () => false), 'the boats stay after the race')
+      await button('Race again').click(); is(await boats.waitFor().then(() => true, () => false), 'they do not race again'); await button('Stop the race').click(); is(await boats.count() === 0, 'they do not stop when asked')
+      await button('Race again').click(); await boats.waitFor(); await button('Hide this note').click(); is(await boats.count() === 0 && await hat.count() === 1, 'closing the note leaves the boats racing, or takes the hat off')
+      const race = p.locator('.vote-row, article, li, tr').filter({ hasText: '2026-447' }).filter({ hasText: 'Cardboard Boat Race' }).first(); await open('/meetings/?meeting=2026-05-05&q=2026-447'); is(await race.waitFor().then(() => true, () => false), 'the note’s link does not show the Board’s vote on the race')
+    } else { await button('Tip it again').click(); is(await isOn(), 'tipping it again takes it off'); await button('Hide this note').click() }
+    await open(NEXT); is(await isOn() && await longest(p) === 0 && await note(p).count() === 0 && await p.locator('.boats').count() === 0, 'on the next page the hat is gone or moves, the note opens again, or the boats race again')
+    const still = (await fits(p, [null]))[0]; is(still.top >= 0 && still.clear >= 0, `at rest it is cut off, or covers the letters: ${JSON.stringify(still)}`)
+    const later = await context.newPage(); await later.goto(`${site}${PAGE}`, { waitUntil: 'networkidle' }); await later.waitForTimeout(500); is(await later.locator('.hat').count() === 0, 'it is on in a new tab too'); await later.close()
+    await type(await box(p), `/${command}`); await p.waitForTimeout(200); is(await hat.count() === 0, 'the same command does not take it off'); await type(await box(p), `/${command}`); await isOn(); await button('Take it off').click(); is(await hat.count() === 0 && await note(p).count() === 0, 'the button does not take it off')
+    await open(PAGE); await p.waitForTimeout(500); is(await hat.count() === 0, 'it is back on the page after')
+  })
+  run('one note at a time', '2026-07-15', '/', {}, async (p, is) => {
+    const field = p.locator('.home-search input')
+    for (const [command, title] of [['/purim', 'Happy Purim.'], ['/duck', 'The Big Duck'], ['/history', 'Hats off to history'], ['/midnight', 'The ball drop'], ['/chamber', 'Aye aye, captain'], ['/tomcat', 'F-14 Tomcat'], ['/snow', 'Let it snow'], ['/history', 'Hats off to history'], ['/passover', 'Happy Passover.']]) {
+      await type(field, command); is(await shown(p).filter({ hasText: title }).waitFor().then(() => true, () => false), `${command} does not open its note`); is(await shown(p).count() === 1, `${command} leaves another note open`)
+    }
+    is(await garland(p).count() === 1 && await p.locator('.hat').count() === 1 && await p.locator('.midnight, .duck, .boats, .fly, .snow').count() === 0, 'a show takes the decorations or the hat down, or one is still on under a holiday’s note')
+  })
+  run('decorations turned off with a hat on', '2026-12-30', PAGE, { auto: true }, async (p, is, open) => {
+    await goesUp(p); await type(await box(p), '/history'); await p.locator('.hat').waitFor(); await p.locator('.display-settings-trigger').click(); await setting(p).getByRole('button', { name: 'A little' }).click(); await p.waitForTimeout(150)
+    is(await p.locator('.hat').count() === 1, '“A little” takes the hat off'); await setting(p).getByRole('button', { name: 'Off' }).click(); is(await isDown(p) && await p.locator('.hat').count() === 0 && await shown(p).count() === 0, '“Off” leaves the hat on, or its note open')
+    await open(NEXT); is(await staysDown(p) && await p.locator('.hat').count() === 0, 'the hat is back on the next page')
+  })
+  run('the question, then a show', '2026-12-30', PAGE, { auto: true, ask: true }, async (p, is, open) => {
+    is(await asks(p), 'it does not come'); await type(await box(p), '/duck'); is(await shown(p).waitFor().then(() => true, () => false) && await card(p).count() === 0 && await garland(p).count() === 1, 'the question stays up beside a show’s note, or the show takes the decorations down')
+    is(await saved(p) === ',', 'it saves an answer nobody gave'); await open(NEXT); is(await goesUp(p) && await silent(p), 'it asks again on the next page')
+  })
+  run('the ball, the duck and the hats under reduced motion', '2026-12-31', '/', { auto: true, reducedMotion: 'reduce' }, async (p, is) => {
+    await goesUp(p); const field = p.locator('.home-search input')
+    for (const [command, show, still, buttons] of [['/midnight', '.midnight', '.midnight-still', 1], ['/duck', '.duck', '.duck-still', 1], ['/history', '.boats', '.hat-still', 2], ['/chamber', '.boats', '.hat-still', 2]]) {
+      await type(field, command); await shown(p).filter({ has: p.locator(still) }).waitFor(); is(await longest(p) === 0 && await p.locator(show).isHidden() && await p.locator(still).isVisible(), `${command}: something moves, or the note has no picture of it`)
+      is(await shown(p).getByRole('button').count() === buttons, `${command}: it offers to start or stop something that never moves`); is(!(await shown(p).innerText()).includes('tonight'), `${command}: it promises a ball that will not drop`)
+    }
+  })
   run('a holiday by name, on the home page', '2026-12-23', '/', {}, async (p, is) => {
     const field = p.locator('.home-search input')
     await field.fill('/Purim'); await p.locator('.home-search button').click()
@@ -327,13 +448,22 @@ export async function checkHolidays(browser, site, axeUrl) {
     await again.press('Enter'); await p.waitForURL(/\/search\//).catch(() => is(false, 'the Tomcat’s command is not treated as an ordinary search'))
     await open(PAGE); const third = await box(p); await third.fill('/snow'); await p.waitForTimeout(150)
     await third.press('Enter'); await p.waitForURL(/\/weather\//).catch(() => is(false, 'the command for snow is not treated as an ordinary search, which finds the weather page')); is(await p.locator('.snow').count() === 0, 'it snows')
+    for (const command of ['/midnight', '/duck', '/history', '/chamber']) {
+      await open(PAGE); const box4 = await box(p); await box4.fill(command); await p.waitForTimeout(150); await box4.press('Enter')
+      await p.waitForURL((u) => !u.pathname.endsWith(PAGE)).catch(() => is(false, `${command} is not treated as an ordinary search`)); is(await p.locator('.fest-note, .hat, .midnight, .duck, .boats').count() === 0, `${command} works there`)
+    }
   })
-  for (const [key, width, zoom] of [['hanukkah', 320, '130'], ['greetings', 320, '130'], ['kwanzaa', 320, '100'], ['tomcat', 390, '130'], ['snow', 320, '130']]) run(`/${key} at ${width}px, text at ${zoom}%`, '2026-12-23', '/', { viewport: { width, height: 700 }, isMobile: true, hasTouch: true }, async (p, is) => {
+  for (const [key, width, zoom] of [['hanukkah', 320, '130'], ['greetings', 320, '130'], ['kwanzaa', 320, '100'], ['tomcat', 390, '130'], ['snow', 320, '130'], ['midnight', 390, '100'], ['midnight', 320, '130'], ['duck', 390, '100'], ['duck', 320, '130'], ['history', 320, '130'], ['chamber', 390, '100'], ['chamber', 320, '130']]) run(`/${key} at ${width}px, text at ${zoom}%`, '2026-12-23', '/', { viewport: { width, height: 700 }, isMobile: true, hasTouch: true }, async (p, is) => {
     await p.evaluate((z) => document.documentElement.setAttribute('data-zoom', z), zoom)
-    await type(p.locator('.home-search input'), `/${key}`); await note(p).waitFor(); if (!['tomcat', 'snow'].includes(key)) await goesUp(p)
+    await type(p.locator('.home-search input'), `/${key}`); await note(p).waitFor(); if (!['tomcat', 'snow', 'midnight', 'duck', 'history', 'chamber'].includes(key)) await goesUp(p)
     const r = await note(p).evaluate((e) => { const b = e.getBoundingClientRect(); return { left: b.left, right: b.right, top: b.top, bottom: b.bottom, w: innerWidth, h: innerHeight } })
     is(r.left >= 0 && r.right <= r.w + 1 && r.top >= 0 && r.bottom <= r.h + 1, `the note runs off the screen: ${JSON.stringify(r)}`)
     is(await p.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1), 'the page scrolls sideways')
+    // The note fills the foot of a phone's window, so what plays has to be above it.
+    const part = { midnight: ['midnight-', 10_000, '.midnight-ball'], duck: ['duck-', 3700, '.duck-path'], chamber: ['boat-race', 3000, '.boat'] }[key]
+    if (part) { const it = await held(p, ...part); is(it.bottom <= r.top + 3 && it.top >= 0 && it.left > 0 && it.right < r.w, `what plays is behind the note or off the screen: ${JSON.stringify([it, r])}`) }
+    if (part || key === 'history') is(await p.evaluate(() => document.activeElement === document.body), 'the phone’s keyboard stays up, or something is left with the focus ring')
+    if (key === 'history' || key === 'chamber') { const rest = (await fits(p, [1900]))[0]; is(rest.top >= 0 && rest.left >= 0 && rest.clear >= 0, `the hat is cut off, or covers the letters: ${JSON.stringify(rest)}`) }
   })
   // Six at a time, so a small machine keeps up.
   await Promise.all(Array.from({ length: 6 }, async () => { while (visits.length) await make(...visits.shift()) }))
@@ -343,7 +473,7 @@ export async function checkHolidays(browser, site, axeUrl) {
 if (process.argv[1]?.endsWith('holiday-checks.mjs')) {
   const { chromium } = (await import('node:module')).createRequire(import.meta.url)('playwright')
   const browser = await chromium.launch()
-  const problems = await checkHolidays(browser, process.argv[2] ?? 'http://localhost:4319/Riverhead-NY-Budget-Web-App', process.argv[3])
+  const problems = await checkHolidays(browser, process.argv[2] ?? 'http://localhost:4319/Riverhead-NY-Budget-Web-App', process.argv[4], new RegExp(process.argv[3] ?? '.'))
   await browser.close()
   for (const p of problems) console.error(`HOLIDAYS: ${p}`)
   console.log(problems.length ? `${problems.length} problem(s)` : 'Holidays: every check passed.')
