@@ -17,8 +17,9 @@ import type { HatKey } from './HatTip'
 //
 // The others put on a short show, and close the menu so that it can be seen. /tomcat flies an F-14 over the page, for the
 // ones Grumman finished and tested at Calverton; /snow lets it snow; /midnight drops the New Year's ball; /duck sends the
-// Big Duck by. /history and /chamber put a hat on the "RB" at the top, for two Riverhead groups, and it stays on until the
-// tab closes. The ball also drops by itself, for five seconds and with no note, at midnight on New Year's Eve.
+// Big Duck by. Each Town Board member has one too, by last name (BoardShow.tsx). /history and /chamber put a hat on the
+// "RB" at the top, for two Riverhead groups, and it stays on until the tab closes. The ball also drops by itself, for five
+// seconds and with no note, at midnight on New Year's Eve.
 //
 // This part is on every page, so it only listens and looks at the calendar. The drawings are fetched when they are wanted:
 // once the page is idle on a holiday, when a reader types a command, or when they reach the footer in a holiday's season.
@@ -27,7 +28,8 @@ import type { HatKey } from './HatTip'
 const Decorations = lazy(() => import('./FestiveDecorations')), AskEffects = lazy(() => import('./AskEffects'))
 /** How long the decorations have been up before the question comes: most have settled. */
 const PAUSE = 1500
-const SHOWS = { tomcat: lazy(() => import('./Flyby')), snow: lazy(() => import('./Snowfall')), midnight: lazy(() => import('./Midnight')), duck: lazy(() => import('./BigDuck')) }
+const Board = lazy(() => import('./BoardShow'))
+const SHOWS = { tomcat: lazy(() => import('./Flyby')), snow: lazy(() => import('./Snowfall')), midnight: lazy(() => import('./Midnight')), duck: lazy(() => import('./BigDuck')), halpin: Board, kern: Board, merrifield: Board, rothwell: Board, waski: Board }
 const HatTip = lazy(() => import('./HatTip'))
 
 // What lasts until the tab closes: the holiday a reader put up, or "none" once they have taken one down, the last one the
@@ -152,7 +154,7 @@ export default function Festive() {
       field.current = at
       empty(at)
       if (command === 'history' || command === 'chamber') wear(worn.current === command ? null : command)
-      else if (command === 'tomcat' || command === 'snow' || command === 'midnight' || command === 'duck') start(command)
+      else if (isExtra(command)) start(command)
       else if (command === 'festive') festive(); else put(now.current?.asked && now.current.key === command ? null : command)
       if (isExtra(command)) at.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })) // closes the menu, if that is where the box is: a show plays on the page
       if (matchMedia('(pointer: coarse)').matches) (document.activeElement as HTMLElement | null)?.blur() // puts a phone's keyboard away, so the lights can be seen
@@ -192,7 +194,7 @@ export default function Festive() {
       </Suspense>
       <Suspense fallback={null}>{asking && up && <AskEffects holiday={up.key} onClose={() => setAsking(false)} />}</Suspense>
       {/* Its own boundary, so decorations that are up don't blink out while the show is fetched. */}
-      <Suspense fallback={null}>{Show && <Show key={stage.count} live={stage.live} tonight={mayDrop()} onClose={() => { curtain(); if (!stage.live) back() }} />}</Suspense>
+      <Suspense fallback={null}>{Show && <Show key={stage.count} on={stage.on ?? undefined} live={stage.live} tonight={mayDrop()} onClose={() => { curtain(); if (!stage.live) back() }} />}</Suspense>
       <Suspense fallback={null}>{hat && <HatTip key={hat.count} hat={hat.key} fresh={hat.fresh} note={hat.note} onOff={() => { wear(null); back() }} onClose={() => { hatNote(false); back() }} />}</Suspense>
     </>
   )

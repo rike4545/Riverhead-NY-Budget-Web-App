@@ -1,9 +1,10 @@
-// The holiday decorations, and the easter eggs in the search boxes, /festive, /tomcat and /snow (lib/holidays.ts, lib/holiday-notes.ts,
-// components/Festive.tsx, FestiveDecorations.tsx, festive-shapes.tsx, Flyby.tsx and Snowfall.tsx).
+// The holiday decorations, and the easter eggs in the search boxes: /festive, the shows, the hats and the Town Board's
+// (lib/holidays.ts, lib/holiday-notes.ts, lib/board-eggs.ts and components/Festive.tsx, which names the file of each).
 // - the Jewish holidays' dates are Hebcal's, the federal ones the Office of Personnel Management's, and Diwali's Drik Panchang's;
 // - the right one goes up by itself at the right hour, each on its own days, and none on a solemn day;
 // - /festive has something to put up on every day of five years, and each season starts and ends when it should;
-// - a command needs its slash and belongs to one holiday, and the README lists them all;
+// - a command needs its slash and belongs to one thing, and the README lists them all;
+// - every Town Board member has one until the last day of their term, and what it says is in the Town's minutes;
 // - every holiday has a greeting, a drawing and an icon, and every fact in a note links its source;
 // - every ancestry the Census data lists, with a language of its own, is greeted in it;
 // - the commands stay a surprise, and the drawings cost nothing until they are wanted: no built page mentions or loads them.
@@ -127,13 +128,31 @@ for (const [key, day, want] of [
 ]) if (N.when(H.holiday(key), H.dayOf(day)) !== want) fail(`${key} on ${day} says “${N.when(H.holiday(key), H.dayOf(day))}”`)
 
 // ── The commands ──
-const words = H.HOLIDAYS.flatMap((h) => h.commands)
-if (new Set(words).size !== words.length) fail('two holidays share a command')
-for (const w of words) { if (!/^[a-z0-9]+$/.test(w)) fail(`“/${w}” should be plain letters and digits; anything else is ignored when it is typed`); if (['festive', 'holiday', 'holidays', 'tomcat', 'f14', 'grumman', 'snow', 'letitsnow'].includes(w)) fail(`“/${w}” means something else`) }
+const words = [...H.HOLIDAYS.flatMap((h) => h.commands), ...Object.values(H.EXTRAS).flat()]
+for (const w of words) if (words.indexOf(w) !== words.lastIndexOf(w)) fail(`“/${w}” means two things`)
+for (const w of words) { if (!/^[a-z0-9]+$/.test(w)) fail(`“/${w}” should be plain letters and digits; anything else is ignored when it is typed`); if (['festive', 'holiday', 'holidays'].includes(w)) fail(`“/${w}” means something else`) }
 for (const [typed, want] of [['/festive', 'festive'], [' /Festive ', 'festive'], ['/Rosh Hashanah', 'rosh-hashanah'], ['/yom-kippur', 'yom-kippur'], ['/July 4th', 'independence-day'], ['/4th of July', 'independence-day'], ['/Wesołych Świąt', 'polish-town'], ['/Season’s Greetings', 'greetings'], ['/F-14 Tomcat', 'tomcat'], ['/tomcat', 'tomcat'], ['/snow', 'snow'], ['/Let it snow!', 'snow'], ['snow', null], ['snow removal', null], ['/snow removal', null], ['hanukkah', null], ['festive', null], ['tomcat', null], ['/budget', null], ['/', null], ['', null]])
   if (H.commandOf(typed) !== want) fail(`typing “${typed}” gives ${H.commandOf(typed)}, not ${want}`)
 const readme = read('../README.md')
-for (const word of [...H.HOLIDAYS.map((h) => h.commands[0]), 'tomcat', 'snow']) if (!readme.includes(`\`/${word}\``)) fail(`the README does not list /${word}`)
+for (const word of [...H.HOLIDAYS.map((h) => h.commands[0]), ...Object.values(H.EXTRAS).map((all) => all[0])]) if (!readme.includes(`\`/${word}\``)) fail(`the README does not list /${word}`)
+
+// ── The Town Board ──
+// Every term here that isn't over, so a new member needs an easter egg as soon as their term is entered, not on the day it starts.
+const { BOARD_EGGS, MEMBERS } = load('lib/board-eggs.ts'), { terms, offices } = JSON.parse(read('public/data/office-terms.json'))
+const now = new Date().toLocaleDateString('en-CA', { timeZone: 'America/New_York' }), serving = terms.filter((t) => ['supervisor', 'council'].includes(t.office) && t.ends >= now)
+if (serving.length < 5) fail(`only ${serving.length} Town Board terms run past today in office-terms.json`)
+for (const { last, name, office } of serving) {
+  const key = last.toLowerCase(), egg = BOARD_EGGS[key], ends = H.dayOf(serving.filter((t) => t.last === last).map((t) => t.ends).sort().pop())
+  if (!egg || H.EXTRAS[key]?.[0] !== key) { fail(`${name} is on the Town Board and has no easter egg, though the others do`); continue }
+  if (egg.name !== name || egg.office !== offices[office].title) fail(`/${key} says “${egg.office} ${egg.name}”, not “${offices[office].title} ${name}”`)
+  if (!H.serves(key, ends) || H.serves(key, ends + 1)) fail(`/${key} does not stop on the last day of ${name}’s term (SERVES in lib/holidays.ts)`)
+}
+for (const key of MEMBERS) {
+  const { said, office, name, meeting, words: quoted, url } = BOARD_EGGS[key], minutes = join(root, `../etl/data/meetings/${meeting}-minutes.txt`)
+  if (!said.includes(`${office} ${name}`)) fail(`/${key} does not say whose it is`)
+  if (!existsSync(minutes) || !readFileSync(minutes, 'utf8').replace(/\s+/g, ' ').includes(quoted)) fail(`/${key}: the minutes of ${meeting} do not say “${quoted}”`)
+  if (!url.includes(`fileId=${JSON.parse(read(`public/data/meetings/${meeting}.json`)).officialRecord.minutes.fileId},`)) fail(`/${key} does not link the minutes of ${meeting}`)
+}
 
 // ── The words ──
 const LINKS = ['www.townofriverheadny.gov', 'data.census.gov', 'riverheadlocal.com', 'www.wgpfoundation.org', 'www.cem.va.gov']
@@ -181,13 +200,14 @@ const chunks = join(root, 'out/_next/static/chunks')
 if (!existsSync(chunks)) fail('the site was not built')
 else {
   const holding = (text) => [...files(chunks, '.js')].filter((f) => readFileSync(f, 'utf8').includes(text)).map((f) => f.split('/').pop())
-  const drawn = [...new Set(['fest-garland', 'fly-wing', 'snow-still', 'Umoja'].flatMap(holding))]
-  if (drawn.length < 3) fail('the built scripts do not hold the drawings, the plane and the snow')
+  const marks = ['fest-garland', 'fly-wing', 'snow-still', 'Umoja', 'midnight-still', 'duck-egg', 'hat-again', 'tb-gavel'], drawn = [...new Set(marks.flatMap(holding))]
+  for (const mark of marks) if (!holding(mark).length) fail(`no built script holds the drawing marked ${mark}`)
+  const given = new RegExp(`["'>]/(${Object.values(H.EXTRAS).map((all) => all[0]).join('|')})["'<]`)
   let pages = 0
   for (const f of files(join(root, 'out'), '.html')) {
     const html = readFileSync(f, 'utf8'), page = f.slice(join(root, 'out').length)
     pages++
-    if (/\/festive|\/tomcat|["'>]\/snow|fest-(garland|wrap|note)|fly-path|snow-still/.test(html)) fail(`${page} gives the surprise away, or was built with decorations up`)
+    if (/\/festive|\/tomcat|fest-(garland|wrap|note)|fly-path|snow-still/.test(html) || given.test(html)) fail(`${page} gives the surprise away, or was built with decorations up`)
     for (const c of drawn) if (new RegExp(`(src|href)="[^"]*${c.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}"`).test(html)) fail(`${page} loads the drawings (${c}) before anyone asks for them`)
   }
   if (!process.exitCode) console.log(`Holidays verified: ${compared} dates match Hebcal, the federal government and Drik Panchang; ${H.HOLIDAYS.length} holidays each have a command, a greeting, a drawing and an icon; and none of ${pages} built pages mentions them.`)

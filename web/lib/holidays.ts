@@ -162,21 +162,30 @@ export function inSeason(day: number): Holiday[] {
 }
 
 /** What else a reader can type, none of it a holiday: a show that plays once (components/Festive.tsx has each one's file), or a hat for the site's mark (components/HatTip.tsx). */
-const EXTRAS = {
+export const EXTRAS = {
   tomcat: ['tomcat', 'f14', 'f14tomcat', 'grumman', 'grummanmemorialpark', 'topgun', 'f16tomcat'], // the last is what one resident called it
   snow: ['snow', 'letitsnow', 'snowing', 'snowfall', 'snowflake', 'snowflakes', 'snowday'],
   midnight: ['midnight', 'balldrop', 'theballdrop', 'droptheball', 'countdown', 'nye', 'newyearseve', 'timessquare'],
   duck: ['duck', 'bigduck', 'thebigduck', 'quack', 'egg', 'easteregg', 'eastereggs'],
   history: ['history', 'historicalsociety', 'suffolkcountyhistoricalsociety', 'riverheadhistoricalsociety', 'tophat', 'hat', 'hatsoff'],
   chamber: ['chamber', 'chamberofcommerce', 'riverheadchamber', 'riverheadchamberofcommerce', 'boatrace', 'cardboardboatrace', 'captain'],
+  // The Town Board, the Supervisor first (components/BoardShow.tsx).
+  halpin: ['halpin', 'jerryhalpin', 'supervisorhalpin', 'supervisor', 'gavel'],
+  kern: ['kern', 'robertkern', 'bobkern', 'steamroller', 'steamrollerart'],
+  merrifield: ['merrifield', 'denisemerrifield', 'pumpkin', 'pumpkinsmash'],
+  rothwell: ['rothwell', 'kennethrothwell', 'kenrothwell', 'ambulance'],
+  waski: ['waski', 'joannwaski', 'litter', 'litterpickup', 'cleanup', 'cleanupday'],
 }
 export type Extra = keyof typeof EXTRAS
 export const isExtra = (command: string): command is Extra => command in EXTRAS
+/** The last day of each Town Board member's term, from public/data/office-terms.json (scripts/verify-holidays.mjs compares them). After it, their command is an ordinary search. */
+const SERVES: Partial<Record<Extra, string>> = { halpin: '2028-12-31', kern: '2028-12-31', merrifield: '2027-12-31', rothwell: '2028-12-31', waski: '2027-12-31' }
+export const serves = (key: Extra, day = today()) => { const last = SERVES[key]; return !last || day <= dayOf(last) }
 /** What a reader typed, if it is one of these: a holiday, "festive" for whatever is in season, or one of the extras. Anything else is a search. */
 export function commandOf(typed: string): HolidayKey | 'festive' | Extra | null {
   if (!typed.trim().startsWith('/')) return null
   const word = typed.toLowerCase().normalize('NFD').replace(/ł/g, 'l').replace(/[^a-z0-9]/g, '')
-  const extra = (Object.keys(EXTRAS) as Extra[]).find((k) => EXTRAS[k].includes(word))
+  const extra = (Object.keys(EXTRAS) as Extra[]).find((k) => EXTRAS[k].includes(word) && serves(k))
   if (extra) return extra
   return ['festive', 'holiday', 'holidays'].includes(word) ? 'festive' : HOLIDAYS.find((h) => h.commands.includes(word))?.key ?? null
 }

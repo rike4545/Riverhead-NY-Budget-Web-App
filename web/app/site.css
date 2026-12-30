@@ -1129,6 +1129,40 @@ html:has(.fest-ask){scroll-padding-bottom:260px}
 @keyframes duck-walk{from{transform:translateX(-110%)}to{transform:translateX(calc(100vw/var(--rbl-zoom,1) + 10%))}}
 @keyframes duck-waddle{from{transform:rotate(-3.5deg)}to{transform:rotate(3.5deg)}}
 @keyframes duck-egg{0%,48%{opacity:0;transform:translateY(-12px) scale(.6)}52%{opacity:1;transform:none}55%{transform:rotate(8deg)}58%{transform:rotate(-6deg)}61%,95%{opacity:1;transform:none}to{opacity:0}}
+/* The Town Board's shows (components/BoardShow.tsx): a gavel, a steamroller and its print, pumpkins, an ambulance, and a bag that picks up litter. */
+.tb{position:fixed;z-index:55;inset:0 0 0;overflow:hidden;pointer-events:none}
+.tb-along{position:absolute;bottom:2px;left:0;animation:tb-along var(--for) linear both}
+.tb-along>svg{display:block;width:100%}
+.tb-wheel{transform-box:fill-box;transform-origin:50% 50%;animation:tb-wheel 1.5s linear infinite}
+.tb-desk{position:absolute;bottom:6px;left:38%;width:clamp(150px,17vw,230px);animation:tb-in .3s ease-out}
+.tb-desk>svg{display:block;width:100%;overflow:visible}
+.tb-desk .tb-gavel{transform-origin:12px 74px;animation:tb-gavel 2.7s ease-in both}
+.tb-knock{opacity:.9}.tb-desk .tb-knock{animation:tb-knock 2.7s linear both}
+.tb-roller{width:clamp(130px,14vw,190px);bottom:0}.tb-roller .tb-wheel{animation-duration:2.6s}
+.tb-print{position:absolute;bottom:0;left:0;width:100%;height:50px;--roller:clamp(130px,14vw,190px);animation:tb-print 8s linear both,tb-out .8s 8s linear both}
+.tb-drives{width:clamp(130px,14vw,190px)}
+.tb-drop{position:absolute;bottom:4px;width:clamp(76px,9vw,116px)}
+.tb-whole{display:block;width:100%;transform-origin:50% 100%;animation:tb-whole 4.3s var(--after) linear both}
+.tb-pieces{position:absolute;bottom:4px;left:50%;width:190%;translate:-50% 0;overflow:visible}
+.tb-piece{animation:tb-piece 4.3s var(--after) ease-out both}
+.tb-shoot{transform-origin:0 12px;animation:tb-shoot 4.3s var(--after) ease-out both}
+.tb-bag>svg{transform-origin:50% 100%;animation:tb-hop .5s ease-in-out infinite alternate}
+.tb-litter{position:absolute;bottom:2px;width:40px;overflow:visible;animation:tb-litter .62s var(--when) ease-in both}
+.tb-shine{position:absolute;width:22px;animation:tb-shine .9s 7s ease-out both}
+.tb-still{display:block;width:132px;margin:4px auto 8px}
+@keyframes tb-along{from{transform:translateX(-110%)}to{transform:translateX(calc(100vw/var(--rbl-zoom,1) + 10%))}}
+@keyframes tb-wheel{to{transform:rotate(360deg)}}
+@keyframes tb-in{from{opacity:0;transform:translateY(14px)}}
+@keyframes tb-out{to{opacity:0}}
+@keyframes tb-gavel{0%{transform:rotate(-38deg)}13%{transform:none}30%{transform:rotate(-30deg)}43%{transform:none}60%{transform:rotate(-30deg)}73%,to{transform:none}}
+@keyframes tb-knock{0%,12%{opacity:0}13%{opacity:1}24%,42%{opacity:0}43%{opacity:1}54%,72%{opacity:0}73%{opacity:1}90%,to{opacity:0}}
+@keyframes tb-print{from{clip-path:inset(0 calc(100% + var(--roller)*1.1) 0 0)}to{clip-path:inset(0 calc(var(--roller)*-.1) 0 0)}}
+@keyframes tb-whole{0%{transform:translateY(calc(-100vh/var(--rbl-zoom,1)))}15%{transform:none}17%{transform:scale(1.16,.78);opacity:1}18.5%,to{transform:scale(1.2,.6);opacity:0}}
+@keyframes tb-piece{0%,17.9%{opacity:0;transform:none}18%{opacity:1;transform:translate(0,-12px)}28%{transform:translate(calc(var(--x)*.75),var(--y)) rotate(calc(var(--turn)*.7))}40%{transform:translate(var(--x),4px) rotate(var(--turn))}86%{opacity:1;transform:translate(var(--x),4px) rotate(var(--turn))}to{opacity:0;transform:translate(var(--x),4px) rotate(var(--turn))}}
+@keyframes tb-shoot{0%,46%{opacity:0;transform:scale(.1)}48%{opacity:1}66%{transform:scale(1.12)}72%,90%{opacity:1;transform:none}to{opacity:0;transform:none}}
+@keyframes tb-hop{to{transform:translateY(-9px) rotate(3deg)}}
+@keyframes tb-litter{0%{transform:none}55%{transform:translate(8px,-104px) rotate(170deg);opacity:1}99%{transform:translate(18px,-70px) rotate(250deg) scale(.35);opacity:1}to{transform:translate(18px,-70px) scale(.35);opacity:0}}
+@keyframes tb-shine{0%{opacity:0;transform:scale(.2)}40%{opacity:1;transform:none}to{opacity:0;transform:none}}
 /* A hat on the site's mark, and the Chamber's cardboard boats (components/HatTip.tsx). The hat stands on the mark's top edge, clear of its letters, and the mark moves down a little so all of it is inside the window. */
 .rbl-brand-mark{position:relative}
 .rbl-brand-mark:has(.hat){transform:translateY(5px)}
@@ -1144,8 +1178,8 @@ html:has(.fest-ask){scroll-padding-bottom:260px}
 @keyframes boat-bob{from{transform:rotate(-3deg)}to{transform:translateY(-4px) rotate(3deg)}}
 @keyframes boat-oar{from{transform:rotate(-14deg)}to{transform:rotate(16deg)}}
 /* On a phone the note fills the foot of the window, so the duck and the boats go along its top edge. */
-@media (max-width:640px){:is(.duck,.boats){bottom:calc(var(--note,0px) + 16px)}.hat-still{width:92px;margin:0 auto 6px}}
-@media (max-width:640px) and (prefers-reduced-motion:no-preference){:is(.duck-still,.midnight-still){display:none}}
+@media (max-width:640px){:is(.duck,.boats,.tb){bottom:calc(var(--note,0px) + 16px)}.hat-still{width:92px;margin:0 auto 6px}}
+@media (max-width:640px) and (prefers-reduced-motion:no-preference){:is(.duck-still,.midnight-still,.tb-still){display:none}}
 /* Snow on request (components/Snowfall.tsx). Each flake is a strip as tall as the window with the flake at its head, so it falls by its own height. */
 .snow{--snow:#e8f2fc;--snow-edge:#8ab5e0;position:fixed;z-index:55;inset:0;overflow:hidden;color:#86b0da;pointer-events:none}
 [data-theme=dark] .snow{--snow:#e3ecf6;--snow-edge:transparent;color:#dfeaf6}
@@ -1286,5 +1320,5 @@ html:has(.fest-ask){scroll-padding-bottom:260px}
 .nws-week .nws-degrees{grid-area:1/2/auto/4;grid-template-columns:auto minmax(0,1fr) auto}
 .nws-week summary>svg{grid-area:1/4/span 2}
 }
-@media (prefers-reduced-motion:reduce){:is(.fly,.fly-again,.snow,.snow-again,.midnight,.midnight-again,.duck,.duck-again,.boats,.hat-again){display:none}.hat{animation:none}.fest-garland{transition:none}:is(.fest-item,.fest-lit,.fest-glow,.fest-flame,.fest-ask){animation:none}}
-@media print{:is(.fest-garland,.fest-wrap,.fest-note,.fest-ask,.fly,.snow,.midnight,.duck,.boats,.hat){display:none}}
+@media (prefers-reduced-motion:reduce){:is(.fly,.fly-again,.snow,.snow-again,.midnight,.midnight-again,.duck,.duck-again,.boats,.hat-again,.tb,.tb-again){display:none}.hat{animation:none}.fest-garland{transition:none}:is(.fest-item,.fest-lit,.fest-glow,.fest-flame,.fest-ask){animation:none}}
+@media print{:is(.fest-garland,.fest-wrap,.fest-note,.fest-ask,.fly,.snow,.midnight,.duck,.boats,.hat,.tb){display:none}}

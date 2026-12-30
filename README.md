@@ -401,7 +401,7 @@ accents don't matter.
 | Simchat Torah | `/simchattorah` | October 4 | Torah scrolls and flags |
 | Hanukkah | `/hanukkah` | December 5 to 12 | the candles, with the right number lit each night |
 
-**Six more that are not holidays**
+**Eleven more that are not holidays**
 
 | Type | What happens | What the note says |
 | --- | --- | --- |
@@ -411,10 +411,17 @@ accents don't matter.
 | `/duck` | the Big Duck walks along the foot of the page and leaves an egg | the Riverhead duck farmer who had it built in 1931 |
 | `/history` | the "RB" at the top puts on a tall silk hat and tips it | the Suffolk County Historical Society, whose museum is on West Main Street |
 | `/chamber` | the "RB" puts on a captain's cap made of cardboard, and three cardboard boats race | the Riverhead Chamber of Commerce, which runs the Cardboard Boat Race |
+| `/halpin` | a gavel bangs | Supervisor Halpin calls the Town Board's meetings to order |
+| `/kern` | a steamroller prints a strip of pictures | the steamroller printing Council Member Kern told residents about |
+| `/merrifield` | pumpkins drop and smash | the pumpkin smash Council Member Merrifield reminded residents about |
+| `/rothwell` | an ambulance drives by | the ambulance corps' building fund, which Council Member Rothwell spoke about |
+| `/waski` | a bag hops along and picks up the litter | the clean-up day Council Member Waski reminds residents about |
 
 The ball also drops by itself, at midnight on New Year's Eve in Riverhead, if you have a page
 open and the decorations on Full. That takes five seconds. A hat stays on until you take it
-off or close the tab. Neither group has a part in this site.
+off or close the tab. The last five are one for each member of the Town Board, all in the same
+form. What each says is in the minutes it links, and the command stops on the last day of the
+member's term. Neither the two groups nor the members have a part in this site.
 
 `web/lib/holidays.ts` works the dates out for any year: the Jewish holidays by the Hebrew
 calendar's own arithmetic, the federal ones by the law that names them, and Diwali by the
@@ -892,7 +899,7 @@ and committees.
 - One page that isn't in the menu. Look for the leaf.
 - Decorations for 27 holidays, season's greetings for Riverhead's communities among them, if you
   know [what to type](#holiday-decorations). There is a Tomcat, too, and snow, a New Year's
-  ball drop, the Big Duck and hats for two Riverhead groups.
+  ball drop, the Big Duck, hats for two Riverhead groups and one for each Town Board member.
 - [Paid parking downtown](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/downtown-parking/),
   [Train station project](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/train-station/) and
   [Downtown Arts District](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/arts-district/)

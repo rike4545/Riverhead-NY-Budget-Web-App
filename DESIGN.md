@@ -306,8 +306,9 @@ When a page feels empty, the fix is a clearer sentence, not more chrome.
 
 Holiday decorations (`components/Festive.tsx`) and everything else a reader can type keep to
 these rules. The rest are four shows, `/tomcat`, `/snow`, `/midnight` and `/duck`
-(`Flyby.tsx`, `Snowfall.tsx`, `Midnight.tsx` and `BigDuck.tsx`), and two hats, `/history`
-and `/chamber` (`HatTip.tsx`).
+(`Flyby.tsx`, `Snowfall.tsx`, `Midnight.tsx` and `BigDuck.tsx`), one for each Town Board
+member, by last name (`BoardShow.tsx`), and two hats, `/history` and `/chamber`
+(`HatTip.tsx`).
 
 - On a holiday's own days a string of shapes goes up along the masthead by itself
   (`onItsOwn` in `web/lib/holidays.ts`): Christmas and New Year's from the day before, a
@@ -330,7 +331,7 @@ and `/chamber` (`HatTip.tsx`).
   follows a reader up the page.
 - Everything stops within five seconds. Decorations then hold still, and the plane is gone.
   A few shows run longer, because a reader asked for them: snow for twelve seconds, the New
-  Year's ball for fourteen, and the duck and the cardboard boats for about seven. A button in
+  Year's ball for fourteen, and the rest for nine or less. A button in
   each one's note stops it. Under reduced motion nothing moves at all, and the note has a
   still picture instead.
 - A show plays in front of the words, and closes the menu so that it can be seen. On a phone
@@ -340,6 +341,11 @@ and `/chamber` (`HatTip.tsx`).
   reader who has a page open and the decorations on Full. It takes under five seconds, opens
   no note and is never late, as it would be on a computer that wakes up the next morning.
   Nothing else may pass in front of words unasked.
+- Every Town Board member in office has one, or none does. They all have the same form: a
+  drawing, two or three sentences, the minutes they come from, how the Board votes and a
+  button for the next member. The drawing is a thing, never a likeness. Nothing is about a
+  vote, a party or a private life, and each note says that the member has no part in this
+  site. A member's command stops on the last day of their term.
 - A hat is for a group in Riverhead. It sits on the "RB" in the masthead, clear of the
   letters, until the reader takes it off or closes the tab. Its note names the group, links
   its site and says that the group has no part in this one. The hats are drawn here: no
