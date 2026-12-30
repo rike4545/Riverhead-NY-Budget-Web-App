@@ -3,7 +3,7 @@
 import { useEffect, useId, useMemo, useState, type ReactNode } from 'react'
 import { CircleAlert, Printer, TrendingDown, TrendingUp, Ban } from 'lucide-react'
 import QualityInputs from './QualityInputs'
-import { GROUPS, SURVEY_SCALE, surveyKit, type Department, type SurveyQuestion } from '../lib/dept-efficiency'
+import { GROUPS, SURVEY_SCALE, spread, surveyKit, type Department, type SurveyQuestion } from '../lib/dept-efficiency'
 import { lineStageLabel } from '../lib/budget-stages'
 
 const card = { background: 'var(--rbl-surface)', border: '1px solid var(--rbl-border-subtle)', borderRadius: 16, padding: 20, marginBottom: 16 } as const
@@ -100,7 +100,7 @@ export default function DepartmentEfficiency({ departments, lastYear, currentYea
             <tbody>
               {shown.map((d) => (
                 <tr key={d.key} aria-current={d.key === key ? 'true' : undefined}>
-                  <th scope="row" style={{ ...td, fontWeight: 400 }}>
+                  <th scope="row" style={{ ...td, textAlign: 'left', fontWeight: 400 }}>
                     <button type="button" onClick={() => choose(d.key)} style={{ background: 'none', border: 0, padding: '4px 0', minHeight: 24, color: 'var(--rbl-link)', fontWeight: 700, cursor: 'pointer', textAlign: 'left', fontSize: 'inherit', fontFamily: 'inherit', textDecoration: 'underline' }}>{d.name}</button>
                     <div style={{ ...help, fontSize: 12.5 }}>{d.fund}-{d.fn}, {d.fundName}{d.key === key ? ' · shown below' : ''}</div>
                   </th>
@@ -154,6 +154,8 @@ function DepartmentPanel({ d, lastYear, currentYear, budgetYear }: { d: Departme
     { label: 'Other', v: d.mix.other, color: 'var(--rbl-series-slate, #64748b)' },
   ].filter((m) => m.v > 0)
   const questions = reviewQuestions(d, lastYear)
+  const rateYear = d.proposed ? budgetYear : currentYear
+  const rate = spread(d.proposed || d.currentBudget, rateYear)
   return (
     <section id="eff-dept" style={{ ...card, scrollMarginTop: 80 }} aria-labelledby="eff-dept-h" data-eff-department={d.key}>
       <h2 id="eff-dept-h" style={h2}>{d.name}</h2>
@@ -161,6 +163,7 @@ function DepartmentPanel({ d, lastYear, currentYear, budgetYear }: { d: Departme
       <div style={{ display: 'grid', gap: 10, gridTemplateColumns: 'repeat(auto-fit,minmax(min(170px,100%),1fr))' }}>
         <Tile label={`Spent in ${lastYear}`} value={usd(d.latestActual)} note={`Budget ${usd(d.latestBudget)}`} />
         <Tile label={`${currentYear} budget`} value={usd(d.currentBudget)} note={d.proposed ? `${budgetYear} ${lineStageLabel(budgetYear)} ${usd(d.proposed)}` : undefined} />
+        {rate.year > 0 && <Tile label="A day, on average" value={usd(rate.day)} note={`${usd(rate.month)} a month, ${rateYear} budget`} />}
         <Tile label="Growth per year" value={d.growth?.perYear == null ? '—' : pct(d.growth.perYear)} note={d.growth ? `${usd(d.growth.from)} in ${d.growth.first} to ${usd(d.growth.to)} in ${d.growth.last}` : undefined} />
         <Tile label="From budget, on average" value={pct(d.avgVariance, false)} note={d.yearsCompared ? `Over budget ${d.yearsOver} of ${d.yearsCompared} years` : undefined} />
         <Tile label="Overtime share of pay" value={pct(d.overtimeShare, false)} note={d.overtimeShare === null ? 'No payroll lines here' : `${lastYear}`} />
@@ -173,14 +176,14 @@ function DepartmentPanel({ d, lastYear, currentYear, budgetYear }: { d: Departme
           <tbody>
             {d.execution.map((e) => (
               <tr key={e.year}>
-                <th scope="row" style={{ ...td, fontWeight: 600 }}>{e.year}</th>
+                <th scope="row" style={{ ...td, textAlign: 'left', fontWeight: 600 }}>{e.year}</th>
                 <td style={num}>{usd(e.budget)}</td>
                 <td style={num}>{usd(e.actual)}</td>
                 <td style={{ ...num, color: e.ratio !== null && e.ratio > 1 ? 'var(--rbl-warn-strong)' : undefined, fontWeight: e.ratio !== null && e.ratio > 1 ? 700 : undefined }}>{e.ratio === null ? '—' : `${(e.ratio * 100).toFixed(0)}%`}</td>
               </tr>
             ))}
-            <tr><th scope="row" style={{ ...td, fontWeight: 600 }}>{currentYear}</th><td style={num}>{usd(d.currentBudget)}</td><td style={{ ...td, ...help }} colSpan={2}>Year in progress</td></tr>
-            {d.proposed > 0 && <tr><th scope="row" style={{ ...td, fontWeight: 600 }}>{budgetYear}</th><td style={num}>{usd(d.proposed)}</td><td style={{ ...td, ...help }} colSpan={2}>{lineStageLabel(budgetYear)} budget</td></tr>}
+            <tr><th scope="row" style={{ ...td, textAlign: 'left', fontWeight: 600 }}>{currentYear}</th><td style={num}>{usd(d.currentBudget)}</td><td style={{ ...td, ...help }} colSpan={2}>Year in progress</td></tr>
+            {d.proposed > 0 && <tr><th scope="row" style={{ ...td, textAlign: 'left', fontWeight: 600 }}>{budgetYear}</th><td style={num}>{usd(d.proposed)}</td><td style={{ ...td, ...help }} colSpan={2}>{lineStageLabel(budgetYear)} budget</td></tr>}
           </tbody>
         </table>
       </div>
