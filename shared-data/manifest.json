@@ -88,6 +88,13 @@
       "android": "payroll/titles-by-year.json"
     },
     {
+      "id": "payroll/summary",
+      "web": "payroll/summary.json",
+      "android": "payroll/summary.json",
+      "sha256": "870cefdc1ee3fe084ef940c44eef7feb54272033f00c622426d6db0b0e70369b",
+      "note": "Each year's payroll totals and its highest paid, with the job each held that year. Android's Payroll Explorer reads it. It was not listed here until December 31, 2026, so that app kept older titles."
+    },
+    {
       "id": "budget-2027-preliminary-lines",
       "web": "budget-2027-preliminary-lines.json",
       "ios": "BudgetHistory/budget-2027-preliminary-lines.json",
@@ -139,6 +146,13 @@
       "ios": "price-index.json",
       "sha256": "43f1520882dd1eeb9b09c829633dbc9448e8c0c9d5d15bc94e801355391bba3e",
       "note": "The New York-area Consumer Price Index by year (etl/fetch_price_index.py). update-price-index.yml refreshes this hash with each new month."
+    },
+    {
+      "id": "private-pay",
+      "web": "private-pay.json",
+      "ios": "private-pay.json",
+      "sha256": "35027b4c60357c1c454db2f38f835bfe459f0f64fa7878d29f87a48d188bf36e",
+      "note": "Raises at private companies in the New York area, by quarter: the Bureau of Labor Statistics' Employment Cost Index. iOS reads it with pay-and-inflation for the Pay and inflation view. Entered by hand when the Bureau publishes a quarter."
     },
     {
       "id": "salary/peer-title-pay",

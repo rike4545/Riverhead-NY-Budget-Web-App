@@ -14,7 +14,7 @@ Keep it under ~40 lines. Update it at the end of every working session. This rep
 - Live since December 30, 2026 (PR #273): four more surprises in the search box, `/midnight`, `/duck`, `/history` and `/chamber`. Website only: the iPhone app shows none of them, and Android's web view has the website's own.
 - Live since December 30, 2026 (PR #275, with Android PR #82 and iOS PR #112): a sitemap with every public page (it had 58 of 132), a surprise for each Town Board member in the search box, `/pay-and-inflation/` with the 2027 salaries proposed for January 5, pay by the hour and every step, and on `/capital-debt/` the borrowing approved but not yet in bonds and what a borrowing costs.
 - Live since December 31, 2026 (PR #276, with Android PR #83 and iOS PR #113): job titles for 2018 to 2021 from each year's own resolutions, what SeeThroughNY leaves out (`/payroll/#seethroughny`), and row counts on `/downloads/` taken from the files.
-- Next (this branch's pull request, then its iPhone and Android ones): `/job-history/`, every title and promotion since 2009; each payroll title is the job held that year, 2022 to 2025 too; the salary files have the sewer district; and `/pay-and-inflation/` in plainer words, with raises at private companies and first salaries back to 2009.
+- In review (PR #277; its iPhone and Android pull requests merge after it): `/job-history/`, every title and promotion since 2009; each payroll title is the job held that year, 2022 to 2025 too; the salary files have the sewer district; and `/pay-and-inflation/` in plainer words, with raises at private companies and first salaries back to 2009.
 
 ## Decisions locked
 - 2027 budget adoption reflected (PR #224).
@@ -82,6 +82,6 @@ CI's browser check (`scripts/verify-browser.mjs`) holds every page to WCAG 2.2 A
 - Render-blocking CSS (70 to 140 ms), legacy JavaScript (about 12 KiB) and Google Analytics main-thread cost: product and analytics decisions.
 
 ## Pick up here
-Merge the titles-and-promotions pull request, then its iPhone and Android ones. After January 5, add the 2027 salary list and that night's appointments (above), update `/state-of-the-town/` and do the `followUps` for the four items voted on that day. After that, look at next month's prices when they come in (about January 13): the workflow should commit December and leave 2026 as the base year. Still ahead: the County's certified count when it comes, and the State's flood grant deadline (January 29).
+Merge #277 (titles and promotions), then its iPhone and Android pull requests. After January 5, add the 2027 salary list and that night's appointments (above), update `/state-of-the-town/` and do the `followUps` for the four items voted on that day. After that, look at next month's prices when they come in (about January 13): the workflow should commit December and leave 2026 as the base year. Still ahead: the County's certified count when it comes, and the State's flood grant deadline (January 29).
 
 _Last updated: 2026-12-31_
