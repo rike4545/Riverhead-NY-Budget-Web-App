@@ -77,7 +77,8 @@ def role(r: dict) -> str:
 def shaped(year: int, row: dict, rec: dict) -> dict:
     stipend = row["per"] == "stipend"
     return {
-        "name": rec["name"], "grade": rec["grade"], "title": rec["title"], "department": rec["department"] or row["department"] or None,
+        # Always text, empty where the list gives none: the iPhone app reads these files live, and a null stops it loading the list.
+        "name": rec["name"], "grade": rec["grade"], "title": rec["title"], "department": rec["department"] or row["department"] or "",
         "group": row["group"], "resolution": row["resolution"], "annual": rec["annual"], "hourly": None if stipend else rec["hourly"],
         "isStipend": stipend, "person": row["person"],
     }
