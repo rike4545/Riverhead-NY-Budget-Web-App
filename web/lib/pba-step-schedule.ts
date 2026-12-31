@@ -57,9 +57,10 @@ export const source = {
 // listings (web/public/data/salary/comparison-2025-2026.json), grouped by identical
 // before/after dollar pairs and matched to the step each group is moving from. Verified:
 // every group's actual 2026 pay equals (the contract step schedule's next-step 2026 rate)
-// plus a flat $2,550 that isn't itemized in Article XXXVI's base table — likely a holiday-pay
-// or similar stipend the Board's authorized listing folds into "annual salary" but the base
-// step schedule doesn't. Not confirmed against contract text beyond Article XXXVI/Appendix B.
+// plus $2,550, which is the body-camera pay in the July 28, 2025 agreement the Board ratified
+// on August 5, 2025 (Resolution 2025-674, packet page 255): $2,000 "incorporated into base
+// salary" for 2025, raised 2.5% with the rest in 2026, and "an additional $500" for 2026.
+// etl/test_pay_and_inflation.py checks the sum against the record.
 export type RealRaiseExample = {
   fromStep: string
   toStep: string
@@ -86,6 +87,12 @@ export const realRaiseExamples: RealRaiseExample[] = [
 // were missing from them until September 30, 2026.
 const stayedAtTop = realRaiseExamples.find((r) => r.fromStep === r.toStep)!
 const reachedTop = realRaiseExamples.find((r) => r.toStep === stayedAtTop.toStep && r.fromStep !== r.toStep)!
+
+/** The agreement behind the $2,550 on top of the 2026 schedule. */
+export const CAMERA_PAY = {
+  resolution: '2025-674', approved: 'August 5, 2025', url: 'https://riverheadny.portal.civicclerk.com/event/7/files/agenda/230',
+  first: 2_000, added2026: 500, inPay2026: 2_550,
+} as const
 
 export const realRaiseSource = {
   title: 'Town of Riverhead Board-authorized salary listings for 2025 and 2026 (January 2026 agenda packet)',

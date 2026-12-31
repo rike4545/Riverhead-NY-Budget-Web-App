@@ -66,6 +66,16 @@ copy.
   Brookhaven Airport reported would have read as Riverhead's own when Gabreski's
   report said nothing about the sky.)
 
+- When one status stands for several votes, give it words for the night when only some
+  are on record, and test that state as well as all and none. (2026-12-31, from the
+  review of #275: with five of eight salary lists recorded, the pages would have said
+  that no 2027 salary was official.)
+
+- Show an hourly rate of pay to four decimals, as the Town prints one ($31.0611), on
+  the website and in both apps: `perHour` in `web/lib/pay-and-inflation.ts` and in the
+  iPhone app's `PayAndInflationView.swift`. A rate quoted from a resolution stays as the
+  resolution has it. (2026-12-31: the salary lookup rounded each rate to the cent.)
+
 ## Design
 
 - Check every new or changed control in dark mode as well as light, and put

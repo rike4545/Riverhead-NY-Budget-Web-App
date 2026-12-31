@@ -25,24 +25,36 @@ for (const item of registry) {
   const file = join(root, `public/data/meetings/${item.meetingDate}-fiscal.json`)
   let expected = 'pending'
   let number = null
+  let each = []
   if (existsSync(file)) {
     const hits = JSON.parse(readFileSync(file, 'utf8')).resolutions.filter((x) => (x.title ?? '').toLowerCase().includes(item.match.toLowerCase()))
-    if (hits.length === 1) { expected = statusOf(hits[0].vote); number = hits[0].number }
-    if (hits.length > 1) fail(`${item.id}: ${hits.length} resolutions on ${item.meetingDate} match "${item.match}"; make it more specific`)
+    if (item.every) {
+      // An item for a set of resolutions is decided when each has a vote, and "mixed" if the votes differ.
+      each = hits.map((x) => ({ number: x.number, status: statusOf(x.vote) }))
+      const found = new Set(each.map((x) => x.status))
+      if (each.length && !found.has('pending')) expected = found.size > 1 ? 'mixed' : [...found][0]
+    } else {
+      if (hits.length === 1) { expected = statusOf(hits[0].vote); number = hits[0].number }
+      if (hits.length > 1) fail(`${item.id}: ${hits.length} resolutions on ${item.meetingDate} match "${item.match}"; make it more specific`)
+    }
   }
   if (r.status !== expected) fail(`${item.id}: the resolved file says ${r.status}, the meeting record says ${expected}; run etl/resolve_watched.py`)
+  if (item.every && JSON.stringify((r.each ?? []).map(({ number: n, status }) => ({ number: n, status }))) !== JSON.stringify(each)) fail(`${item.id}: the resolved file and the meeting record list different votes; run etl/resolve_watched.py`)
   if (expected !== 'pending' && r.number !== number) fail(`${item.id}: resolution number ${r.number}, the meeting record has ${number}`)
 
   // Every page it names says so.
   // A pending item reads "proposed, not yet voted on" before its meeting and
-  // "with no vote in the published record yet" after it (lib/watched-resolutions.ts).
-  const phrases = r.status === 'pending' ? ['proposed, not yet voted on', 'with no vote in the published record yet'] : [{ adopted: 'approved by the Town Board', tabled: 'tabled by the Town Board', failed: 'not approved by the Town Board' }[r.status]]
+  // "with no vote in the published record yet" after it (lib/watched-resolutions.ts). A set with some of its votes
+  // recorded says how many, so that a page can't say none was voted on.
+  const partly = r.status === 'pending' && each.some((x) => x.status !== 'pending')
+  const phrases = partly ? [`only partly in the published record: of ${each.length} on the Town Board’s`] : r.status === 'pending' ? ['proposed, not yet voted on', 'with no vote in the published record yet'] : [{ adopted: 'approved by the Town Board', mixed: 'approved by the Town Board. Not approved:', tabled: 'tabled by the Town Board', failed: 'not approved by the Town Board' }[r.status]]
   for (const page of item.pages) {
     const html = join(root, 'out', page, 'index.html')
     if (!existsSync(html)) { fail(`${item.id}: ${page} was not built`); continue }
     const text = readFileSync(html, 'utf8').replace(/<!-- -->/g, '')
     if (!phrases.some((p) => text.includes(p))) fail(`${item.id}: ${page} does not say "${phrases.join('" or "')}"`)
     if (r.number && !text.includes(r.number)) fail(`${item.id}: ${page} does not give Resolution ${r.number}`)
+    if (r.status === 'mixed') for (const x of each) if (x.status !== 'adopted' && !text.includes(x.number)) fail(`${item.id}: ${page} does not say Resolution ${x.number} was not approved`)
   }
 }
 

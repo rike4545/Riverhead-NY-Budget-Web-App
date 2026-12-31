@@ -205,6 +205,8 @@ export const AUDIT_2025 = {
     efcBonds: 10_853_858,
     bans: 21_975_000,
   },
+  /** The Town Hall note's renewal in 2026, from Note 5, Subsequent Events (packet p. 174, statements p. 81). */
+  noteRenewal: { page: 174, issued: '2026-02-19', amount: 18_500_000, ratePct: 3.25, premium: 170_000, matures: '2027-02-19' },
 } as const
 
 export const AUDITED_YEARS = Object.keys(AUDITED_GENERAL_FUND).map(Number).sort((a, b) => a - b)

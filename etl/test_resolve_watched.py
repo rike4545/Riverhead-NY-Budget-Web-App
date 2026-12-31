@@ -65,6 +65,41 @@ class Statuses(unittest.TestCase):
         self.assertIn("2 resolutions match", out["note"])
 
 
+class Every(unittest.TestCase):
+    """One item for a set of resolutions, such as the January salary lists."""
+
+    def run_with(self, *votes):
+        item = {**ITEM, "match": "Sets Salaries of", "every": True}
+        rows = [{"number": f"2027-{8 + i}", "title": f"Sets Salaries of Group {i}", "vote": v} for i, v in enumerate(votes)]
+        with tempfile.TemporaryDirectory() as tmp:
+            write(tmp, rows + [{"number": "2027-40", "title": "Pays Bills", "vote": {"adopted": True}}])
+            return rw.resolve(item, Path(tmp))
+
+    yes = {"adopted": True, "tag": "unanimous"}
+    tabled = {"adopted": False, "tag": "tabled"}
+
+    def test_all_adopted(self):
+        out = self.run_with(self.yes, self.yes)
+        self.assertEqual((out["status"], [r["number"] for r in out["each"]]), ("adopted", ["2027-8", "2027-9"]))
+
+    def test_one_without_a_vote_keeps_it_pending(self):
+        out = self.run_with(self.yes, None)
+        self.assertEqual(out["status"], "pending")
+        self.assertIn("1 of 2", out["note"])
+
+    def test_different_votes_are_mixed(self):
+        out = self.run_with(self.yes, self.tabled, self.yes)
+        self.assertEqual((out["status"], [r["status"] for r in out["each"]]), ("mixed", ["adopted", "tabled", "adopted"]))
+
+    def test_all_tabled(self):
+        self.assertEqual(self.run_with(self.tabled, self.tabled)["status"], "tabled")
+
+    def test_before_the_meeting(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            out = rw.resolve({**ITEM, "every": True}, Path(tmp))
+        self.assertEqual((out["status"], out["each"]), ("pending", []))
+
+
 class Registry(unittest.TestCase):
     def test_registry_ids_are_unique_and_complete(self):
         items = json.loads(rw.REGISTRY.read_text())["items"]

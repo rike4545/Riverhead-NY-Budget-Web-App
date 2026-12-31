@@ -1,18 +1,17 @@
 // What is already set for 2027 pay, person by person where a contract or a
 // public notice sets it, for the Payroll page's "Raises 2026 → 2027" section.
 //
-// Per-person 2027 salaries are set by the Board's salary resolution at its
-// January 2027 organizational meeting, so none is official yet. What the record
-// does fix:
+// Per-person 2027 salaries are set by the Board's salary lists on January 5,
+// 2027, and the page reads how that vote went from lib/watched-resolutions.ts.
+// The draft lists are on /pay-and-inflation/. What the record fixes without them:
 //   - CSEA: the executed 2026–2029 agreement, Article 15(2), raises every step
 //     of the salary schedule 2.5% and then adds $1,000 in 2027 (the same terms
 //     etl/predict_2027.py uses). Applied to each person's 2026 authorized salary,
 //     that is the schedule increase; moving up a step adds more for anyone not
 //     at the top, so it is the least a CSEA member's base should rise.
-//   - PBA and SOA: both agreements expire December 31, 2026. Successor
-//     stipulations are on the November 17, 2026 agenda, not yet voted on
-//     (police-stipulations-2027.ts). Until one is approved, the Triborough
-//     Amendment keeps the 2026 schedule and step movement continues.
+//   - PBA and SOA: both agreements expire December 31, 2026. The Board
+//     approved successor stipulations for 2027 to 2030 on November 17, 2026
+//     (police-stipulations-2027.ts).
 //   - Elected officials: the public notice of the November 5, 2026 budget
 //     hearing, attached to Resolution 2026-923, proposes every 2027 salary at
 //     its 2026 amount.

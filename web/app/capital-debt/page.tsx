@@ -4,21 +4,58 @@ import ProposalLineStageNotice from '../../components/ProposalLineStageNotice'
 import LineChart from '../../components/charts/LineChart'
 import PlainCallout from '../../components/PlainCallout'
 import CapitalDebtCalculator from '../../components/CapitalDebtCalculator'
+import BorrowingCost from '../../components/BorrowingCost'
 import {
   debtIssueTotals, debtIssues, debtProfile, debtProfileTotals, longTermObligations,
   longTermObligationsTotal, opebLiability, sinceBalanceSheet, conduitDebt,
   type DebtIssue,
 } from '../../lib/debt-profile'
 import { debtPlan2027, principalBelowSchedule } from '../../lib/debt-2027-plan'
+import { EARLIER, NOT_BORROWED, PACKET, TIES, UNISSUED, UNISSUED_TOTAL, byUse, packetUrl, type Use } from '../../lib/unissued-debt'
+import { LAST_NOTE, TOWN_HALL_INTEREST, TOWN_HALL_NOTES, TOWN_HALL_PREMIUM, cost, type Kind } from '../../lib/borrowing-costs'
+import { isDecided, statusWithVerb, watched } from '../../lib/watched-resolutions'
 
 const base = process.env.NEXT_PUBLIC_BASE_PATH || ''
 const card = { background: 'var(--rbl-surface)', border: '1px solid var(--rbl-border-subtle)', borderRadius: 16, padding: 20 } as const
+const prose = { color: 'var(--rbl-text-body)', fontSize: 15.5, lineHeight: 1.65, margin: '0 0 12px', maxWidth: '78ch' } as const
+const link = { color: 'var(--rbl-link)', fontWeight: 700 } as const
+const cellHead = { textAlign: 'right', padding: '7px 10px', borderBottom: '1px solid var(--rbl-border)', color: 'var(--rbl-text-strong)', fontWeight: 700, verticalAlign: 'bottom' } as const
+const cell = { textAlign: 'right', padding: '9px 10px', borderBottom: '1px solid var(--rbl-border-subtle)', color: 'var(--rbl-text-body)', verticalAlign: 'top', fontVariantNumeric: 'tabular-nums' } as const
 const usd = (n: number) => new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(n)
 
 // "2023-02-21" → "Feb 21, 2023". Parsed at noon UTC so the date never slips a
 // day backwards in a western timezone.
 const day = (iso: string) =>
   new Date(`${iso}T12:00:00Z`).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' })
+
+const longDay = (iso: string) =>
+  new Date(`${iso}T12:00:00Z`).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' })
+
+const votes = { counsel: watched('bond-counsel-2027'), ambulance: watched('ambulance-bond-2027') }
+const townHallNote = byUse('townHall')
+
+/** The list of approved borrowing, by what it is for. */
+const WAITING: { use: Use; what: string; detail: string }[] = [
+  { use: 'biosolids', what: 'Sewer plant: shrinking its sludge', detail: 'Approved in three steps, in 2022, 2024 and 2026. In May 2026 the Board put a $2,000,000 federal grant and $800,000 of sewer savings in place of some of these bonds.' },
+  { use: 'townHall', what: 'Town Hall, bought in 2023', detail: `Borrowed already, on a note due ${longDay(LAST_NOTE.due)}.` },
+  { use: 'water', what: 'Water district: wells, plants and tanks', detail: 'Ten lines, approved from 2019 to 2025.' },
+  { use: 'ambulance', what: 'Ambulance building', detail: 'Approved September 1, 2026. The bond resolution itself is on the January 5, 2027 agenda. See below.' },
+  { use: 'court', what: 'Justice Court at 200 Howell Avenue', detail: 'Approved October 7, 2025.' },
+  { use: 'highway', what: 'Highway barn in Wading River', detail: 'Approved April 7, 2026.' },
+  { use: 'parking', what: 'Parking district lots', detail: 'Left from a 2021 approval.' },
+]
+
+/** What a few borrowings would cost. The bond rate is the highest on the Town's newest bonds, sold in December 2024. */
+const BOND_RATE = 0.04
+const EXAMPLES: { what: string; kind: Kind; amount: number; rate: number; length: number }[] = [
+  { what: `Renew the ${usd(townHallNote)} Town Hall note for a year`, kind: 'ban', amount: townHallNote, rate: LAST_NOTE.rate, length: 12 },
+  { what: `Turn that note into 20-year bonds`, kind: 'bond', amount: townHallNote, rate: BOND_RATE, length: 20 },
+  { what: `Sell ${usd(byUse('ambulance'))} of 25-year bonds for the ambulance building`, kind: 'bond', amount: byUse('ambulance'), rate: BOND_RATE, length: 25 },
+  { what: `Sell ${usd(byUse('highway'))} of 15-year bonds for the highway barn to one buyer`, kind: 'smallBond', amount: byUse('highway'), rate: BOND_RATE, length: 15 },
+  { what: 'Borrow $10,000,000 for six months until taxes come in', kind: 'tan', amount: 10_000_000, rate: LAST_NOTE.rate, length: 6 },
+]
+const examples = EXAMPLES.map((e) => ({ ...e, ...cost(e.kind, e.amount, e.rate, e.length) }))
+const ratios = examples.map((e) => e.orrick / e.hawkins)
 
 const ACTIVITY_LABEL: Record<DebtIssue['activity'], string> = {
   governmental: 'Governmental: counts against the debt limit',
@@ -72,8 +109,8 @@ export default function CapitalDebtPage() {
 
       <section style={{ ...card, display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(180px,1fr))', gap: 12, marginBottom: 16 }}>
         <Stat label="Bonds outstanding" value={usd(debtProfile.totalBondedDebt)} sub={`${bonds.length} issues`} />
-        <Stat label="Bond Anticipation Notes" value={usd(debtProfile.bondAnticipationNotes)} sub={`${bans.length} notes, both matured in 2026`} accent />
-        <Stat label="Authorized, not yet issued" value={usd(debtProfile.debtLimit.bondsAuthorizedUnissued)} sub={`Board-approved, as of ${debtProfile.debtLimit.asOf}`} />
+        <Stat label="Bond Anticipation Notes" value={usd(debtProfile.bondAnticipationNotes)} sub={`${bans.length} notes. In 2026 the Town paid one off and renewed the other.`} accent />
+        <Stat label="Approved, not yet in bonds" value={usd(UNISSUED_TOTAL)} sub={`${usd(townHallNote)} of it is the Town Hall note. As of December 31, 2026`} />
         <Stat label="Debt limit used" value={`${debtProfile.debtLimit.debtLimitExhaustedPct}%`} sub={`of ${debtProfile.debtLimit.limitStated ? '' : '~'}${usd(debtProfile.debtLimit.constitutionalDebtLimit)}, as of ${debtProfile.debtLimit.asOf}`} />
         <Stat label="Credit rating" value={debtProfile.moodyRating} sub={`Moody's, ${debtProfile.moodyRatingAsOf}`} />
       </section>
@@ -81,9 +118,9 @@ export default function CapitalDebtPage() {
       {/* The itemised list — the heart of the page. */}
       <h2 style={{ color: 'var(--rbl-title)' }}>Every bond and note, one by one</h2>
       <p style={{ color: 'var(--rbl-text-body)', fontSize: 14.5, lineHeight: 1.6, marginTop: 0, maxWidth: 900 }}>
-        Balances are as of {debtProfile.asOf}, from the Town&apos;s Statement of Indebtedness. Interest rates and
-        formal issue names come from the last independent audit, a year earlier: the Annual Financial Report
-        doesn&apos;t print them. Sorted largest balance first. For what the money bought, see{' '}
+        Balances are as of {debtProfile.asOf}, from the Town&apos;s Statement of Indebtedness. It doesn&apos;t print interest
+        rates or formal issue names. The two notes&apos; rates are from the 2025 audit, and the bonds&apos; are from the one a year
+        earlier. Sorted largest balance first. For what the money bought, see{' '}
         <a href={`${base}/capital-spending/`} style={{ color: 'var(--rbl-link)', fontWeight: 700 }}>capital spending, 2019 to 2025</a>.
       </p>
       <p style={{ color: 'var(--rbl-text-body)', fontSize: 14.5, lineHeight: 1.6, marginTop: 0, maxWidth: 900 }}>
@@ -213,10 +250,92 @@ export default function CapitalDebtPage() {
         <p style={{ color: 'var(--rbl-text-body)', fontSize: 13.8, lineHeight: 1.6, marginBottom: 0 }}>
           Bond principal by fund in the Tentative:{' '}
           {debtPlan2027.bonds.principal.byFund.filter((f) => f.tentative > 0).map((f) => `${f.fund} ${usd(f.tentative)}`).join(', ')}. The
-          notes have no schedule because they are renewed year to year: the 2027 budget still has{' '}
-          {usd(debtPlan2027.notes.interest.tentative2027)} of note interest, so the $19,250,000 Town Hall note is expected to be
-          outstanding in 2027. It must be converted to bonds by February 2028. No resolution renewing it is in the meeting records
-          this site reads. Figures are the 2027 Budget Supplement&apos;s lines, which add up to the Tentative to the dollar.
+          notes have no schedule because they are renewed year to year. The Town Hall note was renewed at {usd(LAST_NOTE.amount)} on{' '}
+          {longDay(LAST_NOTE.sold)}, at {(LAST_NOTE.rate * 100).toFixed(2)}%, and is due on {longDay(LAST_NOTE.due)}, with about{' '}
+          {usd(LAST_NOTE.amount * LAST_NOTE.rate)} of interest. The 2027 budget has {usd(debtPlan2027.notes.interest.tentative2027)} for note
+          interest and {usd(debtPlan2027.notes.principal.tentative2027)} for principal, so it expects to renew the other{' '}
+          {usd(LAST_NOTE.amount - debtPlan2027.notes.principal.tentative2027)}. Bonds must replace the note by February 2028. Figures are the 2027 Budget Supplement&apos;s lines, which add up to the Tentative to the dollar.
+        </p>
+      </section>
+
+      <section id="unissued" data-unissued data-dollars="none" style={{ ...card, marginBottom: 18, scrollMarginTop: 16 }}>
+        <h2 style={{ marginTop: 0, marginBottom: 6, color: 'var(--rbl-title)', fontSize: 21 }}>Approved, but not yet in bonds</h2>
+        <p style={prose}>
+          The Board approves a borrowing first. The bonds are sold later, sometimes years later. The Town’s own list of what is still waiting is in
+          the <a href={packetUrl} target="_blank" rel="noopener noreferrer" style={link}>draft agenda for January 5, 2027 ↗</a> (page {PACKET.schedulePage}). It has {UNISSUED.length} lines
+          for December 31, 2026. The Town prints no total. They add up to <strong>{usd(UNISSUED_TOTAL)}</strong>.
+        </p>
+        <p style={prose}>
+          The list marks one line as borrowed already: {usd(townHallNote)} for Town Hall, on a short-term note. The other <strong>{usd(NOT_BORROWED)}</strong> is
+          permission, not debt.
+        </p>
+        <table className="rbl-stack" style={{ width: '100%', maxWidth: 820, borderCollapse: 'collapse', fontSize: 14.5 }}>
+          <caption className="rbl-sr-only">Borrowing the Board has approved that is not in bonds, by what it is for, December 31, 2026</caption>
+          <thead>
+            <tr>
+              <th scope="col" style={{ ...cellHead, textAlign: 'left' }}>What it is for</th>
+              <th scope="col" style={cellHead}>Not yet in bonds</th>
+            </tr>
+          </thead>
+          <tbody>
+            {WAITING.map((w) => (
+              <tr key={w.use}>
+                <th scope="row" style={{ ...cell, textAlign: 'left', fontWeight: 400 }}>
+                  <strong style={{ color: 'var(--rbl-title)' }}>{w.what}</strong>
+                  <span style={{ display: 'block', color: 'var(--rbl-text-muted)', fontSize: 13.5, lineHeight: 1.5, maxWidth: '64ch' }}>{w.detail}</span>
+                </th>
+                <td data-label="Not yet in bonds" style={{ ...cell, fontWeight: 700, color: 'var(--rbl-title)' }}>{usd(byUse(w.use))}</td>
+              </tr>
+            ))}
+            <tr>
+              <th scope="row" style={{ ...cell, textAlign: 'left', fontWeight: 800, color: 'var(--rbl-title)' }}>In all</th>
+              <td data-label="Not yet in bonds" style={{ ...cell, fontWeight: 800, color: 'var(--rbl-title)' }}>{usd(UNISSUED_TOTAL)}</td>
+            </tr>
+          </tbody>
+        </table>
+        <details className="rbl-more" style={{ margin: '12px 0' }}>
+          <summary>All {UNISSUED.length} lines, in the Town’s words</summary>
+          <table className="rbl-stack" style={{ width: '100%', borderCollapse: 'collapse', fontSize: 14, marginTop: 8 }}>
+            <thead>
+              <tr>
+                <th scope="col" style={{ ...cellHead, textAlign: 'left' }}>Purpose</th>
+                <th scope="col" style={cellHead}>Approved</th>
+                <th scope="col" style={cellHead}>Resolution</th>
+                <th scope="col" style={cellHead}>Expires</th>
+                <th scope="col" style={cellHead}>Bond counsel</th>
+                <th scope="col" style={cellHead}>Amount</th>
+              </tr>
+            </thead>
+            <tbody>
+              {UNISSUED.map((u) => (
+                <tr key={`${u.resolution}-${u.purpose}`}>
+                  <th scope="row" style={{ ...cell, textAlign: 'left', fontWeight: 600, color: 'var(--rbl-title)' }}>{u.purpose}</th>
+                  <td data-label="Approved" style={cell}>{day(u.authorized)}</td>
+                  <td data-label="Resolution" style={cell}>{u.resolution}</td>
+                  <td data-label="Expires" style={cell}>{u.expires}</td>
+                  <td data-label="Bond counsel" style={cell}>{u.counsel}</td>
+                  <td data-label="Amount" style={{ ...cell, fontWeight: 700 }}>{usd(u.amount)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </details>
+        <p style={prose}>
+          <strong>It ties to the audit, to the dollar.</strong> The 2025 audit counted {usd(TIES.audited)}. The Board approved {usd(TIES.approved2026)} more in 2026, and
+          the Town paid {usd(TIES.paid2026.townHall + TIES.paid2026.townSquare)} on its two notes. At the end of {EARLIER[0].year} the balance was {usd(EARLIER[0].amount)}.
+        </p>
+        <h3 style={{ margin: '18px 0 6px', color: 'var(--rbl-title)', fontSize: 17 }}>Who is expected to pay for the ambulance building</h3>
+        <p style={prose}>
+          The Board’s order of September 1, 2026 (Resolution 2026-833) put up to {usd(byUse('ambulance'))} of bonds toward a $14,100,000 building. Charges on property
+          in the ambulance district back them. But the order said “it is expected that funds received by the Town from the Lessee pursuant to the
+          Lease Agreement shall be sufficient to pay debt service.” The lessee is the ambulance corps, which was also to bring the other
+          $6,000,000 from private funding.
+        </p>
+        <p style={{ ...prose, marginBottom: 0 }}>
+          The bond resolution for the same amounts {statusWithVerb(votes.ambulance)}. The draft names the charges on property. It doesn’t mention
+          the lease payments, and it calls the $6,000,000 “available funds.” This site can’t tell whether the plan has changed or only the wording.
+          Residents can ask the Board to say who is expected to pay. More on the{' '}
+          <a href={`${base}/rvac-funding/`} style={link}>ambulance corps’ funding</a>.
         </p>
       </section>
 
@@ -358,7 +477,105 @@ export default function CapitalDebtPage() {
         </div>
       </section>
 
-      <h2 style={{ color: 'var(--rbl-title)' }}>Try a hypothetical project</h2>
+      <section id="cost-of-borrowing" data-borrowing-cost data-dollars="none" style={{ ...card, marginBottom: 18, scrollMarginTop: 16 }}>
+        <h2 style={{ marginTop: 0, marginBottom: 6, color: 'var(--rbl-title)', fontSize: 21 }}>What it costs the Town to borrow</h2>
+        <p style={prose}>
+          Each time the Town borrows, it pays interest, and it pays two firms. Bond counsel is the law firm that vouches for the borrowing. The
+          financial advisor helps the Town plan the sale. The <a href={packetUrl} target="_blank" rel="noopener noreferrer" style={link}>January 5, 2027 draft agenda ↗</a> prints
+          prices for both (pages 153 and 229 to 232).
+        </p>
+        <p style={prose}>
+          {!isDecided(votes.counsel) && 'The Town’s law firm may change. '}Hiring Orrick, Herrington &amp; Sutcliffe for 2027 to 2029 {statusWithVerb(votes.counsel)}. Hawkins Delafield
+          &amp; Wood, the firm for 2025 and 2026, would finish the five projects it already has. The draft doesn’t compare their prices, so here they
+          are side by side.
+        </p>
+        <table className="rbl-stack" style={{ width: '100%', borderCollapse: 'collapse', fontSize: 14.5 }}>
+          <caption className="rbl-sr-only">What five borrowings would cost, at each law firm’s prices</caption>
+          <thead>
+            <tr>
+              <th scope="col" style={{ ...cellHead, textAlign: 'left' }}>The borrowing</th>
+              <th scope="col" style={cellHead}>Interest</th>
+              <th scope="col" style={cellHead}>Orrick, 2027–2029 prices</th>
+              <th scope="col" style={cellHead}>Hawkins, 2026 prices</th>
+              <th scope="col" style={cellHead}>Financial advisor, at most</th>
+            </tr>
+          </thead>
+          <tbody>
+            {examples.map((e) => (
+              <tr key={e.what}>
+                <th scope="row" style={{ ...cell, textAlign: 'left', fontWeight: 600, color: 'var(--rbl-title)' }}>{e.what}, at {(e.rate * 100).toFixed(2)}%</th>
+                <td data-label="Interest" style={cell}>{usd(e.interest)}</td>
+                <td data-label="Orrick" style={cell}>{usd(e.orrick)}</td>
+                <td data-label="Hawkins" style={cell}>{usd(e.hawkins)}</td>
+                <td data-label="Financial advisor, at most" style={cell}>{e.advisor === null ? 'No price listed' : usd(e.advisor)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <p style={{ ...prose, marginTop: 14 }}>
+          <strong>Interest is nearly all of the cost.</strong> Orrick’s prices are {Math.min(...ratios).toFixed(1)} to {Math.max(...ratios).toFixed(1)} times Hawkins’s
+          in these examples. Hawkins’s fee stops at $10,000 for a public bond sale and $5,000 for a note or a private sale, however much is
+          borrowed. Orrick’s keeps rising with the amount. Orrick’s list rules out hourly charges, and Hawkins’s allows $215 an hour for unusual
+          matters. For scale, a tenth of a percentage point of interest on the Town Hall note is {usd(townHallNote / 1000)} a year.
+        </p>
+
+        <h3 style={{ margin: '18px 0 8px', color: 'var(--rbl-title)', fontSize: 17 }}>Work out a borrowing</h3>
+        <BorrowingCost
+          noteRate={LAST_NOTE.rate}
+          bondRate={BOND_RATE}
+          bondYears={20}
+          presets={[
+            { name: 'Town Hall note', amount: townHallNote, kind: 'ban' },
+            { name: 'Sewer plant', amount: byUse('biosolids'), kind: 'bond' },
+            { name: 'Ambulance building', amount: byUse('ambulance'), kind: 'bond' },
+            { name: 'Justice Court', amount: byUse('court'), kind: 'bond' },
+          ]}
+        />
+
+        <h3 style={{ margin: '22px 0 6px', color: 'var(--rbl-title)', fontSize: 17 }}>What the Town Hall note has cost so far</h3>
+        <p style={prose}>
+          The Town bought its Town Hall in 2023 with a one-year note, and has sold a new note each February since. The interest comes to
+          about {usd(TOWN_HALL_INTEREST)}. Buyers paid {usd(TOWN_HALL_PREMIUM)} more than the notes’ face value, which the Town keeps, so the
+          net cost is about <strong>{usd(TOWN_HALL_INTEREST - TOWN_HALL_PREMIUM)}</strong>, plus the fees. The latest note is due {longDay(LAST_NOTE.due)}.
+        </p>
+        <table className="rbl-stack" style={{ width: '100%', maxWidth: 720, borderCollapse: 'collapse', fontSize: 14.5 }}>
+          <caption className="rbl-sr-only">Each Town Hall note, with its interest rate and a year’s interest</caption>
+          <thead>
+            <tr>
+              <th scope="col" style={{ ...cellHead, textAlign: 'left' }}>Sold</th>
+              <th scope="col" style={cellHead}>Amount</th>
+              <th scope="col" style={cellHead}>Rate</th>
+              <th scope="col" style={cellHead}>A year’s interest</th>
+              <th scope="col" style={cellHead}>Paid above face value</th>
+            </tr>
+          </thead>
+          <tbody>
+            {TOWN_HALL_NOTES.map((n) => (
+              <tr key={n.sold}>
+                <th scope="row" style={{ ...cell, textAlign: 'left', fontWeight: 600, color: 'var(--rbl-title)' }}>{longDay(n.sold)}</th>
+                <td data-label="Amount" style={cell}>{usd(n.amount)}</td>
+                <td data-label="Rate" style={cell}>{(n.rate * 100).toFixed(2)}%</td>
+                <td data-label="A year’s interest" style={cell}>{usd(n.amount * n.rate)}</td>
+                <td data-label="Paid above face value" style={cell}>{usd(n.premium)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <details className="rbl-more" style={{ marginTop: 14 }}>
+          <summary>What these figures count, and what they leave out</summary>
+          <ul style={{ margin: '8px 0 0', paddingLeft: 20, color: 'var(--rbl-text-body)', fontSize: 14.5, lineHeight: 1.6, maxWidth: '78ch' }}>
+            <li><strong>Rates.</strong> Notes use the Town Hall note’s rate from {longDay(LAST_NOTE.sold)}. Bonds use {(BOND_RATE * 100).toFixed(0)}%, the highest rate on the Town’s newest bonds, sold in December 2024. The next sale’s rate isn’t known until it happens.</li>
+            <li><strong>Bonds.</strong> Interest assumes even yearly payments.</li>
+            <li><strong>Bond counsel.</strong> A public sale includes the firm’s charges for reviewing the official statement, the disclosure papers and, at Orrick, the tax papers. A private sale includes only Orrick’s tax review.</li>
+            <li><strong>Hawkins’s maximum.</strong> Its list says “the above calculation” is limited, which is read here as the whole fee. If the limit covers only the part that grows with the amount, add up to $3,000 for bonds or $700 for a note.</li>
+            <li><strong>Left out.</strong> The rating agency’s fee, printing and legal notices, and a one-time charge for writing each bond resolution ($260 at Orrick, $300 at Hawkins).</li>
+            <li><strong>Cash-flow notes.</strong> The Town’s audits for 2019, 2020 and 2022 to 2025 show no tax, revenue or budget notes, so those prices are only a what-if. The 2021 audit is a scan, and only parts of it could be read.</li>
+            <li><strong>Sources.</strong> Orrick’s list is on pages 229 to 232 of the January 5, 2027 draft packet, and the advisor’s, Munistat Services, on page 153. Hawkins’s was adopted January 6, 2026 (Resolution 2026-37, pages 118 and 119 of that packet). The Town Hall notes are in the “subsequent events” note of the 2022, 2023, 2024 and 2025 audits.</li>
+          </ul>
+        </details>
+      </section>
+
+      <h2 style={{ color: 'var(--rbl-title)' }}>Bond now, or a note first?</h2>
       <p style={{ color: 'var(--rbl-text-muted)', fontSize: 13.5, marginTop: 0, marginBottom: 12 }}>
         The rate fields below are assumptions you set, not a quoted Town borrowing rate. Nobody, including the Town,
         knows what a future bond or BAN would price at until it&apos;s actually sold; this shows the mechanics of the
@@ -372,7 +589,7 @@ export default function CapitalDebtPage() {
           Balances, issue and maturity dates, and the repayment schedule: <strong>{debtProfile.source.title}</strong>,{' '}
           {debtProfile.source.detail}. Interest rates, formal issue names and the governmental/water-sewer split:{' '}
           <strong>{debtProfile.auditSource.title}</strong>, {debtProfile.auditSource.detail}, one year older than the
-          balances. The authorized-but-unissued balance and the debt limit:{' '}
+          balances. The approved borrowing that isn’t in bonds yet: the January 5, 2027 draft agenda. The debt limit:{' '}
           <a href={debtProfile.debtLimit.source.url} target="_blank" rel="noopener noreferrer" style={{ color: 'var(--rbl-link)', fontWeight: 700 }}>
             {debtProfile.debtLimit.source.title}
           </a>

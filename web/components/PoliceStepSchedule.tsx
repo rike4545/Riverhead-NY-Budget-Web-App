@@ -4,6 +4,7 @@ import {
   officerTopStepHiredBefore20121203,
   detectiveSchedule,
   academyRuleExample,
+  CAMERA_PAY,
   source,
   realRaiseExamples,
   realRaiseSource,
@@ -137,7 +138,7 @@ export default function PoliceStepSchedule() {
         <p style={{ color: 'var(--rbl-text-body)', fontSize: 14, lineHeight: 1.6 }}>
           The table above is the theoretical schedule. Here&apos;s what actually happened: every currently-serving Police
           Officer&apos;s 2025 and 2026 Board-authorized salary, grouped by officers who saw the exact same before-and-after
-          pay. Every group lines up with a step move, plus one thing the base contract table doesn&apos;t show.
+          pay. Every group lines up with a step move, plus pay the contract&apos;s table doesn&apos;t include: extra base pay for wearing body cameras.
         </p>
         <div style={{ overflowX: 'auto' }}>
           <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 13.5 }}>
@@ -147,7 +148,7 @@ export default function PoliceStepSchedule() {
                 <th style={{ ...th, textAlign: 'right' }}>2025 actual</th>
                 <th style={{ ...th, textAlign: 'right' }}>2026 actual</th>
                 <th style={{ ...th, textAlign: 'right' }}>Contract schedule says</th>
-                <th style={{ ...th, textAlign: 'right' }}>Unexplained add-on</th>
+                <th style={{ ...th, textAlign: 'right' }}>Body-camera pay</th>
                 <th style={{ ...th, textAlign: 'right' }}>Officers</th>
                 <th style={th}>Example</th>
               </tr>
@@ -170,11 +171,11 @@ export default function PoliceStepSchedule() {
           </table>
         </div>
         <p style={{ color: 'var(--rbl-text-body)', fontSize: 13, marginTop: 10, marginBottom: 0, lineHeight: 1.5 }}>
-          Every single group, from Academy rookies to {realRaiseExamples.find((r) => r.fromStep === r.toStep)?.officerCount} officers already at the top step: landed exactly{' '}
-          <strong>$2,550 above</strong> what the base Article XXXVI step schedule alone predicts for 2026. That&apos;s too
-          precise and too universal to be a coincidence, but it isn&apos;t itemized anywhere in the salary article we have.
-          It&apos;s likely a holiday-pay or other stipend the Board&apos;s authorized-salary listing folds into
-          &quot;annual salary&quot; that the base step table doesn&apos;t separately break out. Source: {realRaiseSource.title}.
+          Every group, from Academy recruits to the {realRaiseExamples.find((r) => r.fromStep === r.toStep)?.officerCount} officers already at the top step, landed{' '}
+          <strong>{usd(CAMERA_PAY.inPay2026)} above</strong> the contract&apos;s 2026 schedule. That is the pay officers get for wearing body cameras. An
+          agreement the Board approved on {CAMERA_PAY.approved} (<a href={CAMERA_PAY.url} style={{ color: 'var(--rbl-link)', fontWeight: 600 }}>Resolution {CAMERA_PAY.resolution}</a>,
+          packet page 255) put {usd(CAMERA_PAY.first)} into base pay for 2025 and {usd(CAMERA_PAY.added2026)} more for 2026. The {usd(CAMERA_PAY.first)} also got the 2.5% raise for 2026,
+          which makes {usd(CAMERA_PAY.inPay2026)}. Source: {realRaiseSource.title}.
           {' '}{realRaiseSource.note}
         </p>
       </section>
@@ -185,9 +186,10 @@ export default function PoliceStepSchedule() {
       </section>
 
       <p style={{ color: 'var(--rbl-text-muted)', fontSize: 13, lineHeight: 1.5 }}>
-        Source: {source.title}. {source.note} See the{' '}
-        <a href={`${base}/predict-2027/`} style={{ color: 'var(--rbl-accent)', fontWeight: 700 }}>2027 budget prediction</a> for how PBA&apos;s
-        2027 rate is estimated now that the contract has expired.
+        Source: {source.title}. {source.note} More on that contract is under{' '}
+        <a href={`${base}/payroll/#raises-2027`} style={{ color: 'var(--rbl-accent)', fontWeight: 700 }}>2027 raises</a> on this page.{' '}
+        <a href={`${base}/pay-and-inflation/`} style={{ color: 'var(--rbl-accent)', fontWeight: 700 }}>Pay and inflation</a> shows
+        how police pay has kept up with prices.
       </p>
     </div>
   )

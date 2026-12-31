@@ -966,7 +966,8 @@ export default function Predict2027Page() {
         <p style={{ margin: '0 0 10px', color: 'var(--rbl-text-body)', fontSize: 14.5, lineHeight: 1.6 }}>For the years after 2027, see the <a href={`${base}/three-year-outlook/`} style={{ color: 'var(--rbl-link)', fontWeight: 700 }}>three-year outlook, 2028 to 2030</a>.</p>
         <div style={{ display: 'grid', gap: 8 }}>
           {p.watchList.map((w) => (adoptedBook && /Town Hall BAN has to become bonds/.test(w.item) ? {
-            item: w.item,
+            // The model's own words have the $19.25 million owed at the end of 2025; the Town renewed $18.5 million of it in February 2026.
+            item: 'The Town Hall note, $18.5 million since February 2026, has to become bonds by February 2028',
             effect: 'still ahead, and not in this model',
             detail: 'State law gives a capital bond anticipation note five years from its original issue date to convert to long-term debt. This one was issued February 21, 2023. Bonds would cost roughly $1.3M–$1.6M a year on a 15-to-20-year term. The adopted 2027 budget already pays $1,557,270 on the note ($800,000 of principal and $757,270 of interest), so the bonds would mostly replace a cost the Town has now. The interest rate they will carry isn’t known.',
           } : adoptedBook && modelMiss && /bond anticipation notes matured/.test(w.item) ? {

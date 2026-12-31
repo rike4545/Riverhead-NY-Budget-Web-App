@@ -1,0 +1,162 @@
+Union contracts and the pay they set, 2016 to 2026: the pages of the Town Board’s agenda packets that say so.
+Kept for etl/build_pay_and_inflation.py. Its test holds every quotation on /pay-and-inflation/ to this file.
+The packets are on the Town’s CivicClerk portal, https://riverheadny.portal.civicclerk.com. Downloaded December 30, 2026:
+- file 6373, 98 pages, sha256 f6cbf82a6691769c5c177548804fd158a44ae1a85177ba61b038b8ca4997e319, https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=6373,plainText=false)
+- file 4990, 122 pages, sha256 a879f8c43ad66db715cab9bc615fce4d72a66b1b8f8414c8200344dfbd88e183, https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=4990,plainText=false)
+- file 5454, 208 pages, sha256 f2da917e6452cdea40bcf8b9a5dd0bae1f75f0c22b3893832b642010859737d0, https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=5454,plainText=false)
+- file 5641, 90 pages, sha256 cac0a6d5c886aeefc1e8338c56c248902fb853ec09f49578a55536abd00eac7c, https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=5641,plainText=false)
+- file 6281, 191 pages, sha256 f2d90e39f7cf2f6e7197918b7cc7935f83c433e4065255d09652649fc41195a7, https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=6281,plainText=false)
+- file 3665, 198 pages, sha256 2646b2ff33edab61d96518d7c98ae55427ca89f720e470aeb64b6692adb8ae66, https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=3665,plainText=false)
+- file 5350, 218 pages, sha256 d75e8ad88297665205dd4c8791866a57c423ac1475d73fc166c8bd77f6ffe1c6, https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=5350,plainText=false)
+- file 7251, 188 pages, sha256 0aee93ccbc4b72d94ce0de6ed385ac5c35f7e2965038117c4f8bcb540148ba7f, https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=7251,plainText=false)
+- file 6153, 206 pages, sha256 f55393dfe3ce56c2c8ec6c7f9f9986c08d1ae3217b748c44dc3beb85fb6e55ec, https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=6153,plainText=false)
+- file 230, 424 pages, sha256 acd4b365fba5499964bf3d3c24927a17f632624b5d0c00e862e5b3a71b468c47, https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=230,plainText=false)
+Text is as pdftotext reads it. A page marked “scanned” is a picture in the packet: its words were typed from the picture on December 30, 2026.
+
+===== October 16, 2018, packet page 32 (file 6373) =====
+TOWN OF RIVERHEAD
+Resolution 2018-789
+AUTHORIZES THE SUPERVISOR TO EXECUTE A STIPULATION OF AGREEMENT
+WITH THE RIVERHEAD TOWN POLICE BENEVOLENT ASSOCIATION
+Councilman Wooten offered the following resolution,
+which was seconded by Councilwoman Giglio
+NOW THEREFORE BE IT RESOLVED, that the Town Board ratifies and
+approves the memorandum of agreement between the Riverhead Town Police
+Benevolent Association (“PBA”) and the Town of Riverhead for the contract period
+January 1, 2016 through December 31, 2020 and authorizes the Town Supervisor to
+execute same
+
+===== July 2, 2019, packet page 87 (file 4990) =====
+TOWN OF RIVERHEAD
+Resolution 2019-531
+AUTHORIZES THE SUPERVISOR TO EXECUTE A STIPULATION OF AGREEMENT
+WITH THE CIVIL SERVICE EMPLOYEES ASSOCIATION, INC., LOCAL 1000,
+AFSCME, AFL-CIO, RIVERHEAD UNIT OF THE SUFFOLK LOCAL, #852
+Councilman Hubbard offered the following resolution,
+which was seconded by Councilwoman Kent
+NOW THEREFORE BE IT RESOLVED, that the Town Board ratifies and
+approves the memorandum of agreement between the Civil Service Employees
+Association, Inc., Local 1000 (“CSEA”) and the Town of Riverhead for the
+contract period January 1, 2019 through December 31, 2022 and authorizes the Town
+Supervisor to execute same
+
+===== August 6, 2019, packet page 78 (file 5454) =====
+Resolution 2019-595, a promotion effective July 19, 2019: reassigning her rate of pay from Group 1, Step 10 of the
+CSEA Public Safety Dispatchers Salary Schedule which is $56,012.75 per annum to
+Group 2, Step 10A of that schedule which is $57,703.01 per annum
+
+===== August 20, 2019, packet page 73 (file 5641) =====
+Resolution 2019-655, a reinstatement effective September 3, 2019: at a rate of pay as found in Group 17, Step 19 the CSEA Operational
+and Technical Salary Schedule which is $79,838.49 per annum
+
+===== October 6, 2020, packet page 106 (file 6281) =====
+TOWN OF RIVERHEAD
+Resolution 2020-519
+AUTHORIZES THE SUPERVISOR TO EXECUTE A STIPULATION OF AGREEMENT
+WITH THE RIVERHEAD TOWN POLICE BENEVOLENT ASSOCIATION
+Councilwoman Kent offered the following resolution,
+which was seconded by Councilman Beyrodt Jr.
+NOW THEREFORE BE IT RESOLVED, that the Town Board approves the
+memorandum of agreement between the Riverhead Town Police Benevolent Association
+("PBA") and the Town of Riverhead for the contract period January 1, 2021 through
+December 31, 2022 and authorizes the Town Supervisor to execute same
+
+===== October 6, 2020, packet page 111 (file 6281) =====
+TOWN OF RIVERHEAD
+Resolution 2020-520
+AUTHORIZES THE SUPERVISOR TO EXECUTE A STIPULATION OF AGREEMENT
+WITH THE RIVERHEAD TOWN SUPERIOR OFFICERS ASSOCIATION, INC.
+Councilman Beyrodt Jr. offered the following resolution,
+which was seconded by Councilwoman Giglio
+NOW THEREFORE BE IT RESOLVED, that the Town Board approves the
+memorandum of agreement between the Riverhead Town Superior Officers Association,
+Inc. ("SOA") and the Town of Riverhead for the contract period January 1, 2021 through
+December 31, 2022 and authorizes the Town Supervisor to execute same
+
+===== March 22, 2023, packet page 176 (file 3665) =====
+TOWN OF RIVERHEAD
+TB Resolution 2023-235
+APPROVES CSEA 2023-2025 CONTRACT
+Councilman Kern offered the following resolution,
+which was seconded by Councilman Hubbard
+RESOLVED, that the Town Board hereby ratifies and approves the 2023-2025
+Memorandum of Agreement by and between the Civil Service Employees Association
+and the Town of Riverhead
+
+===== August 1, 2023, packet page 43 (file 5350) =====
+Resolution 2023-568, an appointment effective July 30, 2023: sets his salary at a rate of pay as found on Group 9, Step 4 of the CSEA
+Operational and Technical Salary Schedule which is $55,358.19 per annum
+
+===== August 1, 2023, packet page 210 (file 5350) =====
+TOWN OF RIVERHEAD
+TB Resolution 2023-592
+AUTHORIZES THE SUPERVISOR TO EXECUTE A STIPULATION OF AGREEMENT
+WITH THE RIVERHEAD TOWN POLICE BENEVOLENT ASSOCIATION
+Councilman Rothwell offered the following resolution,
+which was seconded by Councilman Beyrodt Jr.
+NOW THEREFORE BE IT RESOLVED, that the Town Board approves the
+memorandum of agreement between the Riverhead Town Police Benevolent Association
+("PBA") and the Town of Riverhead for the contract period January 1, 2023 through
+December 31, 2026 and authorizes the Town Supervisor to execute same
+
+===== August 1, 2023, packet page 215 (file 5350), scanned =====
+13. Article XXXII (Term of Agreement). Revise to reflect January 1, 2023 through December 31, 2026, inclusive.
+14. Article XXXVII (Salaries). For all employees hired before December 3, 2012: Effective January 1, 2023, the base salary rates will be increased by 6%. Effective January 1, 2024, the base salary rates will be increased by an additional 2.5%. Effective January 1, 2025, the base salary rates will be increased by an additional 2.5%. Effective January 1, 2026, the base salary rates will be increased by an additional 2.5%. For all employees hired on or after December 3, 2012: Effective January 1, 2023, the Academy Rate and the 6th Year Officer base salary rates will be increased by 6% and the remaining steps will be made equidistant pursuant to CBA Article XXXVII. Effective January 1, 2024, the Academy Rate and the 6th Year Officer base salary rates will be increased by an additional 2.5% and the remaining steps will be made equidistant pursuant to CBA Article XXXVII. Effective January 1, 2025, the Academy Rate and the 6th Year Officer base salary rates will be increased by an additional 2.5% and the remaining steps will be made equidistant pursuant to CBA Article XXXVII. Effective January 1, 2026, the Academy Rate and the 6th Year Officer base salary rates will be increased by 2.5% and the remaining steps will be made equidistant pursuant to CBA Article XXXVII. The 2023-2026 salary schedules are attached as “Appendix B.”
+
+===== August 1, 2023, packet page 218 (file 5350), scanned =====
+APPENDIX B
+PBA SALARY SCHEDULE 2023 TO 2026
+POLICE OFFICER SALARY SCHEDULE, Hired On or After 12/3/12
+                     2023          2024          2025          2026
+ACADEMY              $ 49,540.66   $ 50,779.18   $ 52,048.66   $ 53,349.88
+1ST YEAR OFFICER     $ 64,553.14   $ 66,166.97   $ 67,821.14   $ 69,516.67
+2ND YEAR OFFICER     $ 79,565.62   $ 81,554.76   $ 83,593.63   $ 85,683.47
+3RD YEAR OFFICER     $ 94,578.10   $ 96,942.55   $ 99,366.11   $ 101,850.27
+4TH YEAR OFFICER     $ 109,590.57  $ 112,330.34  $ 115,138.60  $ 118,017.06
+5TH YEAR OFFICER     $ 124,603.05  $ 127,718.13  $ 130,911.08  $ 134,183.86
+6TH YEAR OFFICER     $ 139,615.53  $ 143,105.92  $ 146,683.57  $ 150,350.66
+DETECTIVE SALARY SCHEDULE
+DETECTIVE GRADE III  $ 149,793.15  $ 153,537.98  $ 157,376.43  $ 161,310.84
+DETECTIVE GRADE II   $ 156,194.43  $ 160,099.29  $ 164,101.77  $ 168,204.31
+DETECTIVE GRADE I    $ 160,211.65  $ 164,216.95  $ 168,322.37  $ 172,530.43
+
+===== December 19, 2023, packet page 166 (file 7251) =====
+TOWN OF RIVERHEAD
+TB Resolution 2023-933
+RATIFIES AGREEMENT WITH RIVERHEAD TOWN SUPERIOR OFFICERS
+ASSOCIATION, INC.
+Councilman Kern offered the following resolution,
+which was seconded by Councilman Hubbard
+NOW, THEREFORE, BE IT RESOLVED, that the Town Board hereby approves
+a Stipulation of Agreement with the Riverhead Town Superior Officers Association, Inc.
+(“SOA”) and ratifies the same
+
+===== December 19, 2023, packet page 171 (file 7251), scanned =====
+14. Article XXVI (Binding Effect). January 1, 2023 through December 31, 2026.
+15. Article XXXII (Salaries). Effective July 30, 2023, the January 1, 2022 salary schedules for Sergeant, Detective Sergeant and Lieutenant will be increased by 6%. Effective January 1, 2024, the July 30, 2023 salary schedules for Sergeant, Detective Sergeant and Lieutenant will be increased by an additional 2%. Effective January 1, 2025, the salary schedules for Sergeant, Detective Sergeant and Lieutenant will be increased by an additional 4%. Effective January 1, 2026, the salary schedules for Sergeant, Detective Sergeant and Lieutenant will be increased by an additional 6%. See Attachment A. Probationary sergeants’ salaries will be as per Attachment A.
+
+===== December 19, 2023, packet page 172 (file 7251), scanned =====
+Year                   2023          2024          2025          2026
+Probationary Sergeant  $ 152,082.45  $ 155,124.10  $ 161,329.06  $ 171,008.81
+Sergeant               $ 164,549.37  $ 167,840.35  $ 174,553.97  $ 185,027.21
+Det. Sergeant          $ 168,697.69  $ 172,071.64  $ 178,954.51  $ 189,691.78
+Lieutenant             $ 176,897.29  $ 180,435.24  $ 187,652.65  $ 198,911.81
+
+===== October 1, 2024, packet page 97 (file 6153) =====
+TOWN OF RIVERHEAD
+TB Resolution 2024-838
+APPROVES THE FINAL VERSION OF THE CSEA 2023-2025 CONTRACT
+Councilwoman Waski offered the following resolution,
+which was seconded by Councilman Rothwell
+WHEREAS, resolution 2023-235 accepted the CSEA contract for the years
+2023-2025 and since that resolution, subsequent MOAs for that contract were ratified
+and accepted;
+RESOLVED, that the Town Board hereby ratifies and approves the final version
+of the 2023-2025 Collective Bargaining Agreement for print by and between the Civil
+Service Employees Association, Inc. Local 1000 AFSCME, AFL-CIO Riverhead Unit of
+the Suffolk Local #852 and the Town of Riverhead
+
+===== August 5, 2025, packet page 255 (file 230), scanned =====
+b. For the 2025 calendar year, effective upon the first day of the first payroll period following the complete ratification and approval of this Agreement, receive $2,000 (prorated for the 2025 calendar year) to be incorporated into base salary and the hourly rate for all compensation-related purposes, but also prorated for partial service, including time off of the payroll.
+c. For the 2026 calendar year: i. Receive an additional $500 to be incorporated into base salary and the hourly rate for all compensation-related purposes, but prorated for partial service (including time off of the payroll).
+d. For the 2027 calendar year and thereafter: i. Receive an additional $500 to be incorporated into base salary and the hourly rate for all compensation-related purposes, but prorated for partial service (including time off of the payroll).

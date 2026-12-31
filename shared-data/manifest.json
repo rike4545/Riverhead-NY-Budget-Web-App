@@ -122,10 +122,23 @@
     {
       "id": "payroll/purchasing-power",
       "web": "payroll/purchasing-power.json",
-      "ios": "purchasing-power.json",
       "sha256": "1ec84d6b51142b5705f5b3f10b9037957f161eaea6e5273fabb8e43ee2977ba4",
       "android": "payroll/purchasing-power.json",
-      "note": "Each 2026 authorized salary against the first salary on file for the same person, carried forward by the New York-area CPI-U (etl/build_purchasing_power.py). iOS reads it for the Purchasing Power view."
+      "note": "Each 2026 authorized salary against the first salary on file for the same person, carried forward by the New York-area CPI-U (etl/build_purchasing_power.py). Superseded by salary/pay-and-inflation. iOS versions up to December 2026 ship their own copy for the Purchasing Power view."
+    },
+    {
+      "id": "salary/pay-and-inflation",
+      "web": "salary/pay-and-inflation.json",
+      "ios": "pay-and-inflation.json",
+      "sha256": "ceb997ee655c8d5e5869875a62105da9a1afdf42a90a970fa0581322452bccf9",
+      "note": "What each 2026 salary's job paid in 2019, and each person's own pay since, before inflation (etl/build_pay_and_inflation.py). iOS reads it with price-index.json for the Pay and inflation view. Android gets it with the salary folder."
+    },
+    {
+      "id": "price-index",
+      "web": "price-index.json",
+      "ios": "price-index.json",
+      "sha256": "43f1520882dd1eeb9b09c829633dbc9448e8c0c9d5d15bc94e801355391bba3e",
+      "note": "The New York-area Consumer Price Index by year (etl/fetch_price_index.py). update-price-index.yml refreshes this hash with each new month."
     },
     {
       "id": "salary/peer-title-pay",

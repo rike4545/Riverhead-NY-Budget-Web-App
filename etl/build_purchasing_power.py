@@ -1,6 +1,11 @@
 #!/usr/bin/env python3
 """Purchasing power of each Town salary against the Consumer Price Index.
 
+SUPERSEDED by build_pay_and_inflation.py, which /pay-and-inflation/ and new versions
+of the apps read. This one measures from the January 2018 list, whose police pay is
+2015's (the contract had run out), so it makes police look level with prices. The file
+stays for the iPhone app already out and for build_peer_title_pay.py's price index.
+
 Writes web/public/data/payroll/purchasing-power.json from three records:
 
 - the Town Board's January salary resolutions, 2018 to 2026

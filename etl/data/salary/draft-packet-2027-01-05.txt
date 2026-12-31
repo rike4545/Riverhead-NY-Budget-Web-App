@@ -1,0 +1,1926 @@
+Salary pages from the Town Board's draft agenda packet for January 5, 2027.
+Source: "Pre-Final Draft Agenda Packet 1-5-2027", published December 30, 2026.
+Page: https://riverheadny.portal.civicclerk.com/event/6446/files/agenda/12718
+File: https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=12718,plainText=false)
+SHA-256 02347b660b6a5fa4ed03432b5755331a459bc0b19c30283c0ad50785aa990f28, 352 pages.
+Kept here: pages 118 to 147 (the salary lists, without the boards'), 158 to 183 (raises for one employee at a time) and
+324 to 339 (raises for named employees in three departments).
+Text: pdftotext -layout, one page at a time. Lines that held only a letter or two of the diagonal "Pre-Final Draft" mark, and blank
+lines, are left out. Nothing here has been voted on.
+
+===== packet page 118
+1/5/2027                                                                                   X.8.
+                                   TOWN OF RIVERHEAD
+                                        TB Resolution
+                  SETS SALARIES OF ELECTED OFFICIALS FOR THE YEAR 2027
+                             None offered the following resolution,
+                                which was seconded by None
+       RESOLVED, that the salaries of the following Elected Officials of the Town of Riverhead
+for the year 2027 be and are hereby set as follows on the attached:
+                                           THE VOTE
+ RESULT:
+ MOVER:    None
+ SECONDER: None
+ AYES:     None
+ NAYS:     None
+                                                                                       Page 118 of 352
+
+===== packet page 119
+                                 FISCAL IMPACT STATEMENT
+                       OF PROPOSED RIVERHEAD TOWN BOARD LEGISLATION
+A.   Type of Legislation: Resolution
+B.   Title of Proposed Legislation: Sets Salaries of Elected Officials for the Year 2027
+C.    Purpose of Proposed Legislation: Sets Salaries of Elected Officials for the Year 2027
+D.    Will the Proposed Legislation have a Fiscal Impact: Yes
+E.   If the answer above is "yes", select (a) or (b) below and initial or detail as applicable
+          (a)   The fiscal impact can be absorbed by Town/Department existing resources set forth in
+                approved Town Annual Budget (example: routine and budgeted procurement of
+                goods/services)*if selecting E (a), please initial then skip items F,G and complete H,I and J
+                   Detail/Initials: AST
+          (b)   The description/explanation of fiscal impact is set forth as follows:
+F.   If the answer to E required description/explanation of fiscal impact (E(b)), please describe
+     total Financial Cost of Funding over ___
+G.    Proposed Source of Funding:
+     Appropriation Account to be Charged:
+     Grant or other Revenue Source:
+     Appropriation Transfer (list account(s) and amount):
+H. Typed Name & Title of Preparer         I. Signature of Preparer                J. Date
+Ashley Striplin-Tio, Town Personnel       Ashley Striplin-Tio
+Officer
+K. Accounting Staff Name & Title          L. Signature of Accounting Staff        M. Date
+[SPONSOR]                                 Jeanette DiPaola                        12/23/2026
+                                                                                                            Page 119 of 352
+
+===== packet page 120
+                 EMPLOYEE                               TITLE                ANNUAL SALARY
+Halpin, Jerry                                Town Supervisor                     $110,000.00*
+Wooten, James                                Town Clerk                            $96,085.00
+Wooten, James                                Registrar of Vital Statistics          $5,000.00
+Zaleski, Michael                             Superintendent of Hwys               $107,967.00
+Hulse, Lori                                  Town Justice                          $96,872.00
+Walter, Sean                                 Town Justice                          $96,872.00
+Tennenberg, Laverne                          Assessor, Chairperson                $110,663.00
+Brown, Dana                                  Assessor                              $96,085.00
+Lipinsky, Meredith                           Assessor                              $96,085.00
+Zaneski, Laurie                              Receiver of Taxes                     $96,085.00
+Kern, Robert                                 Councilman                            $50,558.00
+Merrifield, Denise                           Councilwoman                          $50,558.00
+Rothwell, Kenneth                            Councilman                            $50,558.00
+Waski, Joann                                 Councilwoman                          $50,558.00
+* reduced from budgeted amount of $118,919
+                                                                                       Page 120 of 352
+
+===== packet page 121
+1/5/2027                                                                                 X.9.
+                                  TOWN OF RIVERHEAD
+                                       TB Resolution
+             SETS SALARIES OF GENERAL TOWN EMPLOYEES FOR THE YEAR 2027
+                            None offered the following resolution,
+                               which was seconded by None
+      RESOLVED, that the salaries of the following employees of the Town of Riverhead for the
+year 2027 be and are hereby set as follows on the attached:
+                                          THE VOTE
+ RESULT:
+ MOVER:    None
+ SECONDER: None
+ AYES:     None
+ NAYS:     None
+                                                                                     Page 121 of 352
+
+===== packet page 122
+                                 FISCAL IMPACT STATEMENT
+                       OF PROPOSED RIVERHEAD TOWN BOARD LEGISLATION
+A.   Type of Legislation: Resolution
+B.   Title of Proposed Legislation: Sets Salaries of General Town Employees for the Year 2027
+C.    Purpose of Proposed Legislation: Sets Salaries of General Town Employees for the Year 2027
+D.    Will the Proposed Legislation have a Fiscal Impact: Yes
+E.   If the answer above is "yes", select (a) or (b) below and initial or detail as applicable
+          (a)   The fiscal impact can be absorbed by Town/Department existing resources set forth in
+                approved Town Annual Budget (example: routine and budgeted procurement of
+                goods/services)*if selecting E (a), please initial then skip items F,G and complete H,I and J
+                   Detail/Initials: AST
+          (b)   The description/explanation of fiscal impact is set forth as follows:
+F.   If the answer to E required description/explanation of fiscal impact (E(b)), please describe
+     total Financial Cost of Funding over ___
+G.    Proposed Source of Funding:
+     Appropriation Account to be Charged:
+     Grant or other Revenue Source:
+     Appropriation Transfer (list account(s) and amount):
+H. Typed Name & Title of Preparer         I. Signature of Preparer                J. Date
+Ashley Striplin-Tio, Town Personnel       Ashley Striplin-Tio                     12/22/2026
+Officer
+K. Accounting Staff Name & Title          L. Signature of Accounting Staff        M. Date
+[SPONSOR]                                 Jeanette DiPaola                        12/30/2026
+                                                                                                            Page 122 of 352
+
+===== packet page 123
+      EMPLOYEE              GROUP/STEP               TITLE               ANNUAL SALARY       HOURLY
+                                         ASSESSORS
+Hazzard, Rebecca                  9/11A Senior Assessment Clerk                  66,225.76
+Passafiume, Lisa                   5/5A Assessment Clerk                         51,467.41
+Squillace-Neal, Annamaria          5/9A Assessment Clerk                        56,226.21
+                                 BUILDINGS & GROUNDS
+Allen, Tyler                        1/P Custodial Worker I                       53,068.14
+Ayala, Juan                       7/18A Maintenance Mechanic II                  82,206.99
+Blackmore, Andrew                   7/5 Maintenance Mechanic II                  62,140.14
+Bowe, Howard                       3/11 Groundskeeper I                          66,129.82
+Carragher, James                   1/4A Custodial Worker I                       55,052.36
+Colon, Michael                      7/5 Maintenance Mechanic II                  62,140.14
+Falisi, Robert                     7/5A Maintenance Mechanic II                  62,883.36
+Henderson, Damion                  3/6A Custodial Worker II                      59,927.56
+Hubbard, Robert                    7/19 Maintenance Mechanic II                  82,950.20
+Linnen, Brian                      7/10 Custodial Worker III                     69,572.31
+MacIntosh, George                 12/8A Maintenance Mechanic IV                  73,220.70
+McKay, Steven                     16/19 Grounds Maintenance Supervisor           95,961.34
+                                   12/8 Maintenance Mechanic IV
+Neff, Christopher                                                                72,405.38
+Noulis, Nicholas                    7/4 Maintenance Mechanic II                  60,653.71
+Pietramala, Payton                  7/4 Maintenance Mechanic II                  60,653.71
+Rambo, Kevin                       8/11 Maintenance Mechanic III                 72,283.56
+Ramos, Christopher                  7/P Maintenance Mechanic II                  59,167.28
+Stoddard, John                     7/10 Maintenance Mechanic II                  69,572.31
+Sulzer, Scott                      8/19 Maintenance Mechanic III                 84,374.69
+Vance, Thomas                      8/14 Maintenance Mechanic III                 76,817.73
+Zebrowski, David                    9/7 Building Maintenance Manager            103,941.65
+                                ECONOMIC DEVELOPMENT
+ Thomas, Dawn                            Community Dev Admin                    159,790.82
+ Thomas, Dawn                            Stipend                                 20,000.00
+Collins, Carissa                   7/11 Associate Administrator                 101,625.87
+Keller, Elizabeth                   4/9 Community Development Program Analyst    77,249.67
+Maiorana, Joseph                  9/16A Asst Community Dev Project Super        130,998.34
+Messina, Frank                    6/13A Grants Analyst                          100,495.07
+Thompson, Daniel                  5/14A Housing Inspector                        95,485.66
+                                          BUILDING
+                                                                                        Page 123 of 352
+
+===== packet page 124
+       EMPLOYEE        GROUP/STEP                  TITLE         ANNUAL SALARY       HOURLY
+Hodun, Heather                11/7 Principal Office Assistant           63,410.61
+Inghingolo, Michael            6/8 Building Inspector                   87,804.93
+Letkovsky, Andreas             5/P Building Plans Examiner              70,865.23
+Muller, Robert               8/11A Sr. Building Inspector              109,804.54
+Prevette, Dominique            8/4 Sr. Office Assistant                 54,387.87
+Schwarz, Christopher           6/5 Electrical Inspector                 80,883.03
+Sullivan, Maria                4/4 Office Assistant                     48,128.05
+                                        PLANNING
+Bergman, Gregory              10/10A Senior Planner                     120,696.01
+Charters, Matthew              10/7A Senior Planner                     111,611.02
+Danowski, Marisa                7/4A Site Plan Reviewer                  85,438.73
+Trojanowski, Heather            9/6A Planner                            102,517.62
+                                     ENGINEERING
+Dillingham, Drew                     Town Engineer                      180,655.38
+Testa, Kenneth                       Town Engineer                      168,249.16
+Rutt, Joseph                     7/4 Junior Civil Engineer               84,193.57
+Clifford, Shannon               2/13 Administrative Assistant            70,625.50
+Piccione, Kenda                  8/8 Senior Office Assistant             59,668.03
+                                        FINANCE
+DiPaola, Jeanette                     Chief Accountant                  177,490.22
+Montella, Michael                     Principal Accountant              112,539.09
+Peeker, Melissa                       Payroll Supervisor                105,036.48
+Barkley, Isabel                  7/P Accountant                          81,703.24
+Blackmore, Melissa              10/4 Senior Accountant                  101,011.87
+Miller, Brittany                 7/4 Accountant                          84,193.57
+Dinizio, Melanie                4/4A Principal Account Clerk             68,401.79
+Narvaez, Ashley                   9/4 Account Clerk                      55,971.87
+                                   HARBORMASTER
+Popino, Donald                    6/4 Harbormaster I                     78,575.74
+Derek Paulsen                         P/T Harbormaster                                28.0000
+                                      HISTORIAN
+Case, Georgette                       Town Historian                     10,200.00
+                                 HUMAN RESOURCES
+                                                                                Page 124 of 352
+
+===== packet page 125
+        EMPLOYEE         GROUP/STEP                  TITLE                   ANNUAL SALARY       HOURLY
+Marshak, Dionne                       Personnel Assistant                           80,091.90
+Striplin-Tio, Ashley                  Town Personnel Officer                        93,828.13
+                            INFORMATION TECHNOLOGY
+Kreymborg, Henry                      Network and Systems Coordinator               166,129.13
+West, John                            Network and Systems Administrator             106,874.81
+Fisher, Justin                  2/4A Technical Support Aide                          56,995.24
+McNamara, Logan                  6/P Network and Systems Specialist II               76,268.44
+Triebwasser, Anna                6/7 GIS Technician III                              85,497.63
+                               JUVENILE AID BUREAU
+Behr, Cheryl                   9/11A Account Clerk                                   66,225.76
+Adams, Erin                      4/P Youth Counselor                                 65,452.50
+                                   JUSTICE COURT
+Avelar Gonzalez, Yenci          11/5 Justice Court Clerk- Spanish Speaking           60,526.49
+Biancospino, Kathleen           11/5 Justice Court Clerk                             60,526.49
+Burgess, Sarah                 6/15A Justice Court Director                         105,109.67
+Chabla, Jennifer               11/4A Justice Court Clerk- Spanish Speaking           59,805.46
+Girolamo, Laine                 11/P Justice Court Clerk                             57,642.37
+Mabanta, Kristen                11/6 Justice Court Clerk                             61,968.55
+Waskowiak, Lauren              12/7A Senior Justice Court Clerk                      65,856.24
+Berardino, Christopher                P/T Court Officer                                             25.00
+Czawursky, Steven                     P/T Court Officer                                             25.00
+Mansibang, Randy                      P/T Court Officer                                             25.00
+Ott, Ryan                             P/T Court Officer                                             25.00
+Ruis, Michael                         P/T Court Officer                                             25.00
+Sanchez, Daniel                       P/T Court Officer                                             25.00
+                                      LEGISLATIVE
+Boulier, Stamintina                   Legislative Secretary                          62,867.55
+                          MUNICIPAL GARAGE EMPLOYEES
+Curtis, Michael                12/19 Auto Mechanic IV                                90,342.41
+Enaya, Mahmoud                  8/7A Auto Mechanic II                                66,993.69
+Ritter, Jaime                  9/14A Account Clerk                                   70,327.31
+Rogers, Thomas                 9/13A Auto Mechanic III                               77,479.77
+Schwarz, Brian                  9/10 Auto Mechanic III                               72,054.01
+                                                                                            Page 125 of 352
+
+===== packet page 126
+      EMPLOYEE             GROUP/STEP                 TITLE           ANNUAL SALARY     HOURLY
+                                    POLICE CIVILIAN
+Jaeger, Billie Jo                 9/18 Account Clerk                        75,112.46
+Kornafel, Cheryl                  9/19 Account Clerk                        76,479.65
+Levanti, Samantha                  9/4 Account Clerk                        55,971.87
+Moore, Tammy                     11/10 Principal Office Assistant           67,736.80
+Acevedo, Camille                   1/6 Public Safety Dispatcher I           63,634.87
+Baird, Kim                         1/8 Public Safety Dispatcher I           66,613.28
+Caliguri III, Paul                1/5A Public Safety Dispatcher I           62,890.27
+Chester, Erin                     1/19 Public Safety Dispatcher I           82,994.55
+Eibs-Stankaitis, Jessica         1/10A Public Safety Dispatcher I           70,336.30
+Elco, Melissa                     3/18 Public Safety Dispatcher III         84,393.47
+Felice, Olivia                     1/6 Public Safety Dispatcher I           63,634.87
+Fleming, Christopher              1/5A Public Safety Dispatcher I           62,890.27
+Fleming, William                 2/11A Public Safety Dispatcher II          73,082.84
+Gabriele, Patrick                  1/7 Public Safety Dispatcher I           65,124.07
+Hulse, Courtney                   1/5A Public Safety Dispatcher I           62,890.27
+Lopez, Patricia                   1/10 Public Safety Dispatcher I           69,591.69
+Maichin, Jordyn                    1/6 Public Safety Dispatcher I           63,634.87
+Newman, Tanya                     1/19 Public Safety Dispatcher I           82,994.55
+Reid, Bryce                       1/5A Public Safety Dispatcher I           62,890.27
+Wicklund, Hunter                   1/6 Public Safety Dispatcher I           63,634.87
+Criscuolo, Tyler                       P/T Police Officer                                  28.00
+Franco, Lorecy                         P/T Police Officer                                  28.00
+McIntyre, Gavin                        P/T Police Officer                                  28.00
+Ott, Ryan                              P/T Police Officer                                  28.00
+Ricketts, James                        P/T Police Officer                                  28.00
+Santa Maria, Cullen                    P/T Police Officer                                  28.00
+Fusco, Marie                           Crossing Guard                                      20.00
+Galka Madeline                         Crossing Guard                                      20.00
+Diego Marida, Yasmin                   Detention Attendent                                 28.00
+Sykes, Deontae                         Detention Attendent                                 28.00
+Adlah, Kaiden                          Traffic Control Specialist                          21.00
+Ajcuc, Nicolena                        Traffic Control Specialist                          21.00
+Brumsey, Ronnie                        Traffic Control Specialist                          21.00
+Diego Merida, Yasmin                   Traffic Control Specialist                          21.00
+Downey, Thomas                         Traffic Control Specialist                          21.00
+Fideli, Baycan                         Traffic Control Specialist                          21.00
+Freeborn, Emma                         Traffic Control Specialist                          21.00
+Goetz, Brandon                         Traffic Control Specialist                          21.00
+Herrera, Danny                         Traffic Control Specialist                          21.00
+Miller, James                          Traffic Control Specialist                          21.00
+Montaperto, Andrea                     Traffic Control Specialist                          21.00
+Ott, Ryan                              Traffic Control Specialist                          21.00
+Rothwell, Cameron                      Traffic Control Specialist                          21.00
+                                                                                   Page 126 of 352
+
+===== packet page 127
+       EMPLOYEE             GROUP/STEP                   TITLE               ANNUAL SALARY      HOURLY
+Santa Maria, Cullen                      Traffic Control Specialist                                21.00
+Trent, Justine                           Traffic Control Specialist                                21.00
+Zaleski, Ryan                            Traffic Control Specialist                                21.00
+                                         PURCHASING
+Baldinucci, Teresa                      Senior Purchasing Agent                    101,835.02
+Gregorovius, Eva                    4/5 Purchasing Technician                       69,384.89
+                                         RECREATION
+Schandel, Ashley                        Superintendent of Recreation I             103,781.25
+Eastwood, Colleen                       Recreation Supervisor                      101,966.05
+Adams-Korn Rebecca                 4/6A Cultural Affairs Supervisor                 72,334.18
+Harden, Jordan                    3/10A Assistant Recreation Program Coordinator    73,401.42
+Petraco, Kaylee                     9/4 Account Clerk                               55,971.87
+Strange, Doris                   11/18A Account Clerk                               79,994.32
+                             REGISTRAR OF VITAL STATISTICS
+Del Vecchio, Carol                       Sub-Registrar                                 500.00
+LeCann, Vanessa                          Deputy Registrar                            1,000.00
+                      SANITATION DEPARTMENT & YARD WASTE PROGRAM
+Sostre, Angelo                     6/4A Automotive Equipment Operator               60,360.52
+Stark, John                        6/4A Automotive Equipment Operator               60,360.52
+Turpin, Eric                       6/13 Automotive Equipment Operator               72,830.19
+                                  SENIORS DEPARTMENT
+                          SENIOR CITIZEN PROGRAMS ADMINISTRATION
+Tocci, Kelly                            Senior Citizens Program Director           135,689.91
+Westwood, Karen                   1/18A Senior Citizens Program Supervisor          71,750.64
+                          SENIOR CITIZEN PROGRAMS BUS OPERATIONS
+Buckman, Stephanie                 4/5A Mini-Bus Driver                             49,858.53
+Griffin, Ethel                     4/7A Mini-Bus Driver                             52,165.82
+Magee, Penelope                   4/12A Mini-Bus Driver                             57,934.07
+Widener, Paulette                   4/8 Mini-Bus Driver                             52,742.65
+White, Anthony                    4/11A Mini-Bus Driver                             56,780.42
+                                                                                           Page 127 of 352
+
+===== packet page 128
+      EMPLOYEE          GROUP/STEP                 TITLE          ANNUAL SALARY      HOURLY
+                        SENIOR CITIZEN PROGRAMS NUTRITION
+Brown, Carl                         Recreation Aide                                   22.9539
+Danowski, Donna                2/9A Senior Citizen Aide                  50,876.67
+Sawaya, Joanna                 2/11 Senior Citizen Aide                  52,478.19
+Klein, Charles                4/13A Senior Cook                          59,087.72
+Giordano, Nancy                 2/7 Cook                                 48,207.46
+Schwarz, Melissa              2/16A Cook                                 58,350.43
+                        SENIORS HELPING SENIORS PROGRAM
+Curven, Austin                  4/5 Maintenance Mechanic I               58,935.15
+Foley, Patrick                      P/T Maintenance Mechanic II                       27.3790
+                                   EISEP PROGRAM
+Ellington Ligon, Lisa                P/T Homemaker                                      19.50
+Lagun, Magdalena                     P/T Homemaker                                    22.9539
+                              SUPERVISOR’S OFFICE
+Higgins, Devon                       Deputy Town Supervisor             105,526.77
+Cote, David                          Secretary                           59,740.45
+                             TAX RECEIVER’S OFFICE
+Miller, Bailey                      PT Office Assistant                                 17.25
+Richards, Lisa                      Deputy Tax Receiver                  70,848.79
+Vankurin, Rachel               9/9A Account Clerk                        63,491.38
+                                 TOWN ATTORNEY
+Howard, Erik                        Town Attorney                       182,420.77
+Pilo, Victoria                      Deputy Town Attorney                132,605.80
+Prudenti, Annemarie                 Deputy Town Attorney                177,918.22
+Occhiogrosso, Karen            7/9A Paralegal                            97,890.38
+Seebeck, Catherine              7/7 Paralegal                            91,664.55
+Buckner, Nicole                 9/6 Town Investigator                   101,093.58
+Downs, Richard                 12/9 Senior Town Investigator            129,218.23
+Hulse, Pamla                   4/4A Code Compliance Coordinator          68,401.79
+Prevette, Natalie                   PT Senior Office Assistant                          31.00
+Reatz, John                     5/P Ordinance Inspector                  70,865.23
+                                                                                Page 128 of 352
+
+===== packet page 129
+       EMPLOYEE        GROUP/STEP                 TITLE                ANNUAL SALARY      HOURLY
+Ruales, Hernan                 5/4 Ordinance Inspector- Spanish Speaking      73,006.14
+Soto, Ivan                    5/4A Ordinance Inspector-Spanish Speaking       74,076.59
+Burns, William                 6/P Fire Marshal I                             76,268.44
+Froelich, Shaye-Ann           9/4A Account Clerk                              56,655.46
+Palmer, Jordan                 6/4 Fire Marshal I                             78,575.74
+Smith, Andrew                10/9A Chief Fire Marshal                        117,667.68
+                                    TOWN CLERK
+LeCann, Vanessa                     Deputy Town Clerk                         60,879.63
+Del Vecchio, Carol           15/18A Senior Account Clerk                      87,822.82
+Romero Ochoa, Anneth                Clerk-Spanish Speaking                                   20.00
+                       TRANSPORTATION ADMINISTRATION
+Dick, Andrew                         Deputy Highway Superintendent            95,631.31
+Waithiani, Nicole                2/P Administrative Assistant (HWY)           54,590.88
+                                                                                     Page 129 of 352
+
+===== packet page 130
+1/5/2027                                                                                X.10.
+                                  TOWN OF RIVERHEAD
+                                       TB Resolution
+           SETS SALARIES OF THE HIGHWAY DEPARTMENT FOR THE YEAR 2027
+                            None offered the following resolution,
+                               which was seconded by None
+      RESOLVED, that the salaries of the following employees of the Town of Riverhead for the
+year 2027 be and are hereby set as follows on the attached:
+                                          THE VOTE
+ RESULT:
+ MOVER:    None
+ SECONDER: None
+ AYES:     None
+ NAYS:     None
+                                                                                     Page 130 of 352
+
+===== packet page 131
+                                 FISCAL IMPACT STATEMENT
+                       OF PROPOSED RIVERHEAD TOWN BOARD LEGISLATION
+A.   Type of Legislation: Resolution
+B.   Title of Proposed Legislation: Sets Salaries of the Highway Department for the Year 2027
+C.    Purpose of Proposed Legislation: Sets Salaries of the Highway Department for the Year 2027
+D.    Will the Proposed Legislation have a Fiscal Impact: Yes
+E.   If the answer above is "yes", select (a) or (b) below and initial or detail as applicable
+          (a)   The fiscal impact can be absorbed by Town/Department existing resources set forth in
+                approved Town Annual Budget (example: routine and budgeted procurement of
+                goods/services)*if selecting E (a), please initial then skip items F,G and complete H,I and J
+                   Detail/Initials: AST
+          (b)   The description/explanation of fiscal impact is set forth as follows:
+F.   If the answer to E required description/explanation of fiscal impact (E(b)), please describe
+     total Financial Cost of Funding over ___
+G.    Proposed Source of Funding:
+     Appropriation Account to be Charged:                       DA1-5-5110-101-NON-00000 - Highway -
+                                                                F/T
+     Grant or other Revenue Source:
+     Appropriation Transfer (list account(s) and amount):
+H. Typed Name & Title of Preparer         I. Signature of Preparer                J. Date
+Ashley Striplin-Tio, Town Personnel       Ashley Striplin-Tio                     12/21/2026
+Officer
+K. Accounting Staff Name & Title          L. Signature of Accounting Staff        M. Date
+[SPONSOR]                                 Jeanette DiPaola                        12/28/2026
+                                                                                                            Page 131 of 352
+
+===== packet page 132
+EMPLOYEE                 GROUP/STEP                  TITLE             ANNUAL SALARY
+David      Arteaga              9/15 Construction Equipment Operator   $     79,805.10
+Parker     Bakowski              6/6 Automotive Equipment Operator     $     62,561.05
+Richard    Bates               12/19 Highway Labor Crew Leader         $     90,342.41
+Christopher Bugge              9/14A Construction Equipment Operator   $     79,029.99
+Elrod      Coach               9/14A Construction Equipment Operator   $     79,029.99
+Neil       D'Amara              9/14 Construction Equipment Operator   $     78,254.88
+Keith      Davis                 6/9 Automotive Equipment Operator     $     66,962.11
+Ryan       Deon                 6/5A Automotive Equipment Operator     $     61,827.54
+Keith      Fink                12/12 Maintenance Mechanic IV HWY       $     78,927.93
+Arthur     Fogal               12/19 Highway Labor Crew Leader         $     90,342.41
+Frank      Greenwood            7/10 Heavy Equipment Operator          $     69,572.31
+Peter      Guido Jr.             6/5 Automotive Equipment Operator          $61,094.03
+John       Hallock               6/5 Automotive Equipment Operator          $61,094.03
+Jarrod     Hayes               9/14A Construction Equipment Operator   $     79,029.99
+Louis      Kaiser               7/8A Heavy Equipment Operator          $     67,342.66
+Christopher Lescenski           9/15 Construction Equipment Operator   $     79,805.10
+Nicholas   Mammina               6/6 Automotive Equipment Operator     $     62,561.05
+Margaret   McKay               9/18A Account Clerk                     $     75,796.05
+Ryan       McWilliams            6/6 Automotive Equipment Operator     $     62,561.05
+Joseph     Moreno              9/14A Construction Equipment Operator   $     79,029.99
+Kenneth    Nagy                12/19 Highway Labor Crew Leader         $     90,342.41
+David      Osman                9/12 Construction Equipment Operator   $     75,154.45
+Peter      Riboni                6/5 Automotive Equipment Operator          $61,094.03
+Nicholas   Rogers                6/5 Automotive Equipment Operator          $61,094.03
+Eric       Shaw                 7/11 Heavy Equipment Operator          $     71,058.74
+Joseph     Sheppard              7/9 Heavy Equipment Operator          $     68,085.88
+Edward     Smith                 6/5 Automotive Equipment Operator          $61,094.03
+Steven     Sostre               6/5A Automotive Equipment Operator     $     61,827.54
+Robert     Stettner             6/6A Automotive Equipment Operator     $     63,294.56
+Robert     Tedesco             9/13A Construction Equipment Operator   $     77,479.77
+Darian     Trent                 6/5 Automotive Equipment Operator          $61,094.03
+Scott      Vance                6/9A Automotive Equipment Operator     $     67,695.62
+William    Wandolowski          6/6A Automotive Equipment Operator     $     63,294.56
+Elliot     Ward                  6/5 Automotive Equipment Operator          $61,094.03
+James      Wignington            6/6 Automotive Equipment Operator     $     62,561.05
+Jeffrey    Witt                9/13A Construction Equipment Operator   $     77,479.77
+Anthony    Zarcone               6/5 Automotive Equipment Operator          $61,094.03
+                                                                                         Page 132 of 352
+
+===== packet page 133
+1/5/2027                                                                                X.11.
+                                  TOWN OF RIVERHEAD
+                                       TB Resolution
+                  SETS SALARIES OF POLICE OFFICERS FOR THE YEAR 2027
+                            None offered the following resolution,
+                               which was seconded by None
+RESOLVED, that the salaries of the following employees of the Town of Riverhead for the year
+2027 be and are hereby set as follows on the attached:
+                                          THE VOTE
+ RESULT:
+ MOVER:    None
+ SECONDER: None
+ AYES:     None
+ NAYS:     None
+                                                                                     Page 133 of 352
+
+===== packet page 134
+                                 FISCAL IMPACT STATEMENT
+                       OF PROPOSED RIVERHEAD TOWN BOARD LEGISLATION
+A.   Type of Legislation: Resolution
+B.   Title of Proposed Legislation: Sets Salaries of Police Officers for the Year 2027
+C.    Purpose of Proposed Legislation: Sets Salaries of Police Officers for the Year 2027
+D.    Will the Proposed Legislation have a Fiscal Impact: Yes
+E.   If the answer above is "yes", select (a) or (b) below and initial or detail as applicable
+          (a)   The fiscal impact can be absorbed by Town/Department existing resources set forth in
+                approved Town Annual Budget (example: routine and budgeted procurement of
+                goods/services)*if selecting E (a), please initial then skip items F,G and complete H,I and J
+                   Detail/Initials: AST
+          (b)   The description/explanation of fiscal impact is set forth as follows:
+F.   If the answer to E required description/explanation of fiscal impact (E(b)), please describe
+     total Financial Cost of Funding over ___
+G.    Proposed Source of Funding:
+     Appropriation Account to be Charged:                       A01-3-3120-101-UNI-00000 - Police Dept -
+                                                                F/T
+     Grant or other Revenue Source:
+     Appropriation Transfer (list account(s) and amount):
+H. Typed Name & Title of Preparer         I. Signature of Preparer                J. Date
+Ashley Striplin-Tio, Town Personnel       Ashley Striplin-Tio                     12/16/2026
+Officer
+K. Accounting Staff Name & Title          L. Signature of Accounting Staff        M. Date
+[SPONSOR]                                 Jeanette DiPaola                        12/23/2026
+                                                                                                            Page 134 of 352
+
+===== packet page 135
+                                    POLICE OFFICERS
+      EMPLOYEE         GROUP/STEP                 TITLE                    ANNUAL SALARY
+Frost, Edward                         Chief                            $          248,300.51
+Frost, Edward                         Emergency Services Coordinator   $            6,000.00
+Willsey, Danielle                     Captain                          $          225,202.79
+Adla, Taleb                           Police Officer                   $           159,134.43
+Ady, Stephan                          Police Officer                   $           159,134.43
+Anasky, Lauren                        Police Officer                   $            58,496.13
+Anderson, Peter                       Police Officer                   $           159,134.43
+Bianco, William                       Police Officer                   $           159,134.43
+Boden, Bryan                          Police Officer                   $            142,361.38
+Buczynski, Julia                      Police Officer                   $           108,815.28
+Burns, Christopher                    Police Officer                   $           159,134.43
+Carey, Nicholas                       Police Officer                   $           159,134.43
+Cassidy, Christie                     Police Officer                   $           159,134.43
+Castantine, Kaley                     Police Officer                   $           159,134.43
+Chiaramonte, Anthony                  Police Officer                   $           159,134.43
+Cichanowicz, Charles                  Sergeant                         $            195,183.98
+Clark, Daniel                         Police Officer                   $           159,134.43
+Clarkin, Christian                    Police Officer                   $           159,134.43
+Clements, Brian                       Lieutenant                       $            209,589.25
+Cohen, Eric                           Police Officer                   $           159,134.43
+Concannon, Daniel                     Police Officer                   $             75,269.17
+Conyers, Karli                        Sergeant                         $            195,183.98
+Costantini, Sabina                    Police Officer                   $            142,361.38
+Crohan, Matthew                       Police Officer                   $            58,496.13
+Dahlem, John                          Police Officer                   $            125,588.34
+Dempsey, Ian                          Police Officer                   $           159,134.43
+Devereaux, Jonathan                   Lieutenant                       $            209,589.25
+Doscinski, Brett                      Police Officer                   $            108,815.28
+Drost, Brett                          Police Officer                   $           159,134.43
+Fitzgerald, Kieran                    Police Officer                   $            125,588.34
+Frati, Logan                          Police Officer                   $           159,134.43
+Heller, Branden                       Police Officer                   $           159,134.43
+Hoffman, Daniel                       Police Officer                   $           159,134.43
+Isgro, Dino                           Lieutenant                       $            209,589.25
+Keegan, William                       Police Officer                   $           159,134.43
+Kitz, Michael                         Police Officer                   $           159,134.43
+Kolyer, Zachary                       Police Officer                   $            125,588.34
+Krause, William                       Police Officer                   $            125,588.34
+Kuhnle, Justine                       Police Officer                   $            58,496.13
+Lazar, Anthony                        Police Officer                   $           108,815.28
+Lennon, Patrick                       Police Officer                   $           159,134.43
+Leonardi, William                     Police Officer                   $           108,815.28
+                                                                                                 Page 135 of 352
+
+===== packet page 136
+Loszewski, Patryk         Police Officer       $    159,134.43
+Luppens, James            Police Officer       $     142,361.38
+Mackie, Sean              Police Officer       $    159,134.43
+Mcdermott, Patrick        Detective Sergeant   $     200,023.47
+Mcguire, Lauren           Police Officer       $    159,134.43
+ Mettrock, James          Police Officer       $     142,361.38
+Montalbano, Anthony       Sergeant             $     195,183.98
+Meyer, Gina               Police Officer       $     92,042.23
+Montefusco, Cole          Sergeant             $    177,159.20
+Monti, Thomas             Police Officer       $    159,134.43
+Morris, John              Police Officer       $    159,134.43
+Mudzinski, Matthew        Police Officer       $    159,134.43
+Murphy, Timothy           Sergeant             $    177,159.20
+Nava, Eduardo             Police Officer       $    159,134.43
+Neknez, Katerina          Police Officer       $    159,134.43
+Neknez, Matthew           Police Officer       $    159,134.43
+Oswald, Cameron           Police Officer       $    159,134.43
+Pendzick, Christopher     Sergeant             $     195,183.98
+Perez Avalos, Nelson      Police Officer       $    159,134.43
+Polak, Jared              Police Officer       $    108,815.28
+Romer, Krista             Police Officer       $     92,042.23
+Rosini, Giuseppe          Sergeant             $     195,183.98
+Schlichting, Ryan         Police Officer       $     58,496.13
+Seal Jr., John            Police Officer       $    159,134.43
+Selock, Joanna            Police Officer       $    159,134.43
+Serio, Samantha           Police Officer       $     58,496.13
+Sproston, Robert          Police Officer       $    159,134.43
+Staker, Matthew           Police Officer       $    159,134.43
+Stasiukiewiczi, Allison   Police Officer       $    159,134.43
+Stasiukiewicz, Cole       Police Officer       $    159,134.43
+Stevens, William          Police Officer       $     142,361.38
+Sullivan, Matthew         Police Officer       $     108,815.28
+Suprina, Matthew          Sergeant             $    177,159.20
+Tam Christopher           Sergeant             $     195,183.98
+ Thomas, Kevin            Police Officer       $    159,134.43
+Thomas, Rachel            Police Officer       $     125,588.34
+Treadwell, James          Police Officer       $    159,134.43
+Trivelli, Joseph          Police Officer       $    159,134.43
+VonVoigt, David           Police Officer       $    159,134.43
+VonVoigt, Richard         Police Officer       $    159,134.43
+Walther, Daniel           Police Officer       $    159,134.43
+Waski, Andrew             Police Officer       $    108,815.28
+Waski, Ryan               Police Officer       $     92,042.23
+Weiss, Mark               Police Officer       $     125,588.34
+Welsh, James              Sergeant             $     195,183.98
+Widercrantz, Tyler        Police Officer       $      75,269.17
+Williams, Brandon         Police Officer       $     125,588.34
+                                                                  Page 136 of 352
+
+===== packet page 137
+Wilson, Timothy        Police Officer        $    159,134.43
+Wnorowski, Sebastian   Police Officer        $     92,042.23
+Wooten, Travis         Sergeant              $    177,159.20
+Yeager, Blaze          Police Officer        $     125,588.34
+                       DETECTIVES
+Freeborn, Richard      Detective Grade I     $    182,145.95
+Mauceri, Charles       Detective Grade I     $    182,145.95
+Carrieri, Michael      Detective Grade II    $     177,657.60
+Hogan, Daniel          Detective Grade II    $     177,657.60
+Evans, Sean            Detective Grade III   $     170,505.62
+LaPorte, Raymond       Detective Grade III   $     170,505.62
+Perez, Byron           Detective Grade III   $     170,505.62
+                                                                Page 137 of 352
+
+===== packet page 138
+1/5/2027                                                                                   X.12.
+                                  TOWN OF RIVERHEAD
+                                       TB Resolution
+           SETS SALARIES OF SEWER/SCAVENGER WASTE DISTRICT FOR THE YEAR 2027
+                            None offered the following resolution,
+                               which was seconded by None
+      RESOLVED, that the salaries of the following employees of the Town of Riverhead
+Sewer/Scavenger Waste District for the year 2027 be and are hereby set as follows on the
+attached:
+                                          THE VOTE
+ RESULT:
+ MOVER:    None
+ SECONDER: None
+ AYES:     None
+ NAYS:     None
+                                                                                     Page 138 of 352
+
+===== packet page 139
+                                 FISCAL IMPACT STATEMENT
+                       OF PROPOSED RIVERHEAD TOWN BOARD LEGISLATION
+A.   Type of Legislation: Resolution
+B.   Title of Proposed Legislation: Sets Salaries of Sewer/Scavenger Waste District for the Year 2027
+C.    Purpose of Proposed Legislation: Sets Salaries of Sewer/Scavenger Waste District for the Year 2027
+D.    Will the Proposed Legislation have a Fiscal Impact: Yes
+E.   If the answer above is "yes", select (a) or (b) below and initial or detail as applicable
+          (a)   The fiscal impact can be absorbed by Town/Department existing resources set forth in
+                approved Town Annual Budget (example: routine and budgeted procurement of
+                goods/services)*if selecting E (a), please initial then skip items F,G and complete H,I and J
+                   Detail/Initials: AST
+          (b)   The description/explanation of fiscal impact is set forth as follows:
+F.   If the answer to E required description/explanation of fiscal impact (E(b)), please describe
+     total Financial Cost of Funding over ___
+G.    Proposed Source of Funding:
+     Appropriation Account to be Charged:
+     Grant or other Revenue Source:
+     Appropriation Transfer (list account(s) and amount):
+H. Typed Name & Title of Preparer         I. Signature of Preparer                J. Date
+Ashley Striplin-Tio, Town Personnel       Ashley Striplin-Tio                     12/21/2026
+Officer
+K. Accounting Staff Name & Title          L. Signature of Accounting Staff        M. Date
+[SPONSOR]                                 Jeanette DiPaola                        12/30/2026
+                                                                                                            Page 139 of 352
+
+===== packet page 140
+     EMPLOYEE
+                         %
+                     RS/SCA/CS
+Allen, Timothy        70/15/15
+Cybulski, Brian       70/25/5
+Arrigo, John          0/100/0    14/18A
+Attridge, Douglas     0/100/0     18/16
+Berry, Justin         95/0/5      12/8A
+Crohan, Tyler         95/0/5       17/8
+Ferrara, Angelo       100/0/0      7/4
+Gallo, Thomas         100/0/0     17/9A
+Hartmann, Joseph      100/0/0      9/4A
+Hodun, Mark           90/10/0      14/6
+Hubbard, Gina         35/60/5    11/16A
+Kirsch, Alex          100/0/0      18/9
+Levanti, Salvatore    0/0/100       9/4
+Quesada, Caeser       0/0/100       9/5
+Van der Loos, Skye    100/0/0      7/4A
+Pray, Michelle        0/100/0
+                                                    Page 140 of 352
+
+===== packet page 141
+                                 TITLE             ANNUAL SALARY
+Wastewater Dist. Super.                            $   173,631.74
+Assistant Wastewater Dist. Super.                  $   115,218.59
+Wastewater Tmt Plant Oper II                       $    92,334.76
+Sr Waste Water Trmt Plant Operator IIIA            $    93,529.82
+Maintenance Mechanic IV                            $    73,220.70
+Wastewater Treatment Plant Operator 3A             $    78,110.27
+Maintenance Mechanic II                            $    60,653.71
+Wastewater Treatment Plant Operator 3A             $    80,743.42
+Wastewater Treatment Plant Operator Trainee        $    63,527.83
+Wastewater Treatment Plant Operator Trainee        $    71,327.80
+Senior Account Clerk                               $    77,110.20
+Sr. Wastewater Treatment Plant Operator 3A         $    81,047.67
+Wastewater Treatment Plant Operator Trainee        $    62,752.72
+Wastewater Trt Plnt Operator Trainee               $    64,302.93
+Maintenance Mechanic II                            $    61,396.93
+P/T Clerk
+                                                                    Page 141 of 352
+
+===== packet page 142
+1/5/2027                                                                                X.13.
+                                  TOWN OF RIVERHEAD
+                                       TB Resolution
+              SETS SALARIES OF STREET LIGHTING DISTRICT FOR THE YEAR 2027
+                            None offered the following resolution,
+                               which was seconded by None
+       RESOLVED, that the salaries of the following employees of the Town of Riverhead Street
+Lighting District for the year 2027 be and are hereby set as follows on the attached:
+                                          THE VOTE
+ RESULT:
+ MOVER:    None
+ SECONDER: None
+ AYES:     None
+ NAYS:     None
+                                                                                     Page 142 of 352
+
+===== packet page 143
+                                 FISCAL IMPACT STATEMENT
+                       OF PROPOSED RIVERHEAD TOWN BOARD LEGISLATION
+A.   Type of Legislation: Resolution
+B.   Title of Proposed Legislation: Sets Salaries of Street Lighting District for the Year 2027
+C.    Purpose of Proposed Legislation: Sets Salaries of Street Lighting District for the Year 2027
+D.    Will the Proposed Legislation have a Fiscal Impact: Yes
+E.   If the answer above is "yes", select (a) or (b) below and initial or detail as applicable
+          (a)   The fiscal impact can be absorbed by Town/Department existing resources set forth in
+                approved Town Annual Budget (example: routine and budgeted procurement of
+                goods/services)*if selecting E (a), please initial then skip items F,G and complete H,I and J
+                   Detail/Initials: AST
+          (b)   The description/explanation of fiscal impact is set forth as follows:
+F.   If the answer to E required description/explanation of fiscal impact (E(b)), please describe
+     total Financial Cost of Funding over ___
+G.    Proposed Source of Funding:
+     Appropriation Account to be Charged:                       SL1-5-5182-101-NON-00000 - Street
+                                                                Lighting - F/T
+     Grant or other Revenue Source:
+     Appropriation Transfer (list account(s) and amount):
+H. Typed Name & Title of Preparer         I. Signature of Preparer                J. Date
+Ashley Striplin-Tio, Town Personnel       Ashley Striplin-Tio                     12/16/2026
+Officer
+K. Accounting Staff Name & Title          L. Signature of Accounting Staff        M. Date
+[SPONSOR]                                 Jeanette DiPaola                        12/23/2026
+                                                                                                            Page 143 of 352
+
+===== packet page 144
+   EMPLOYEE                GROUP/STEP               TITLE                ANNUAL SALARY
+                      %
+                   GF/STLT
+Commins, Michael  50/50    15/19        Electrical Services Supervisor   $     94,680.15
+Merker, William   50/50    12/17A       Maintenance Mechanic III         $     87,896.45
+Merker, William                         License Stipend                  $     3,000.00
+Pressgrove, Andrew 0/100   8/5A         Maintenance Mechanic III         $    63,970.90
+Smith, James       0/100   12/16        Maintenance Mechanic III         $     85,450.49
+Smith, James                            License Stipend                  $     3,000.00
+                                                                                           Page 144 of 352
+
+===== packet page 145
+1/5/2027                                                                               X.14.
+                                  TOWN OF RIVERHEAD
+                                       TB Resolution
+                SETS SALARIES OF THE WATER DISTRICT FOR THE YEAR 2027
+                            None offered the following resolution,
+                               which was seconded by None
+       RESOLVED, that the salaries of the following employees of the Town of Riverhead Water
+District for the year 2027 be and are hereby set as follows on the attached:
+                                          THE VOTE
+ RESULT:
+ MOVER:    None
+ SECONDER: None
+ AYES:     None
+ NAYS:     None
+                                                                                    Page 145 of 352
+
+===== packet page 146
+                                 FISCAL IMPACT STATEMENT
+                       OF PROPOSED RIVERHEAD TOWN BOARD LEGISLATION
+A.   Type of Legislation: Resolution
+B.   Title of Proposed Legislation: Sets Salaries of the Water District for the Year 2027
+C.    Purpose of Proposed Legislation: Sets Salaries of the Water District for the Year 2027
+D.    Will the Proposed Legislation have a Fiscal Impact: Yes
+E.   If the answer above is "yes", select (a) or (b) below and initial or detail as applicable
+          (a)   The fiscal impact can be absorbed by Town/Department existing resources set forth in
+                approved Town Annual Budget (example: routine and budgeted procurement of
+                goods/services)*if selecting E (a), please initial then skip items F,G and complete H,I and J
+                   Detail/Initials: AST
+          (b)   The description/explanation of fiscal impact is set forth as follows:
+F.   If the answer to E required description/explanation of fiscal impact (E(b)), please describe
+     total Financial Cost of Funding over ___
+G.    Proposed Source of Funding:
+     Appropriation Account to be Charged:
+     Grant or other Revenue Source:
+     Appropriation Transfer (list account(s) and amount):
+H. Typed Name & Title of Preparer         I. Signature of Preparer                J. Date
+Ashley Striplin-Tio, Town Personnel       Ashley Striplin-Tio                     12/21/2026
+Officer
+K. Accounting Staff Name & Title          L. Signature of Accounting Staff        M. Date
+[SPONSOR]                                 Jeanette DiPaola                        12/29/2026
+                                                                                                            Page 146 of 352
+
+===== packet page 147
+                             WATER DISTRICT
+Mancini, Frank                  Water District Superintendant Type I B       $   198,207.33
+Flynn, John                     Asst Water Dist Superintendent Type I B      $   163,781.73
+Albee, Keith            16/10A Water Treatment Plant Operator Type II B      $    81,275.88
+Block, Brian              7/10 Maintenance Mechanic II                       $    69,572.31
+Cain, Victoria             3/16 Water Meter Reader                           $     73,021.21
+Calderon, Christopher      16/7 Water Treatment Plant Operator IIB           $     75,228.93
+Caparros, Paul          16/10A Water Treatment Plant Operator Type II B      $    81,275.88
+Coome, Melissa          11/14A Sr. Account Clerk                             $     74,226.08
+Guglielmo, Philip        13/6A Water Treatment Plant Operator Trainee        $     71,070.02
+Halpin, Robin            4/11A Principal Account Clerk                       $     82,165.16
+Hubbard, Jason          18/18A Sr Water Trt. Plant Operator IIB              $     97,987.73
+Kellar, John              16/18 Water Treatment Plant Operator Type II B     $     94,233.64
+Keller, Daniel          20/18A Sr. Water Treatment Plant Operator Type I B   $    100,919.73
+LaRocco, Paul              16/7 Water Treatment Plant Operator IIB           $     75,228.93
+May, Nicholas              16/9 Water Treatment Plant Operator IIB           $     78,684.33
+Rocco, Travis           16/10A Water Treatment Plant Operator IIB            $    81,275.88
+Shine, Kevin              7/9A Maintenance Mechanic II                       $    68,829.09
+Visek, Jonathan           8/15 Maintenance Mechanic III                      $    78,329.12
+Wulffraat, Nicholas       16/12 Water Treatment Plant Operator Type II B     $     83,867.44
+                                                                                     Page 147 of 352
+
+===== packet page 158
+1/5/2027                                                                                        X.19.
+                                     TOWN OF RIVERHEAD
+                                          TB Resolution
+               APPROVES SALARY INCREASE FOR AN ACCOUNT CLERK ELLWOOD
+                              None offered the following resolution,
+                                 which was seconded by None
+WHEREAS, Tax Receiver Laurie Zaneski has requested a salary increase for Account Clerk,
+Rachel Ellwood; and
+WHEREAS, during budget discussions, the Town Board did meet with Tax Receiver, Laurie
+Zaneski, to review and discuss her request for the salary increase.
+NOW THEREFORE BE IT RESOLVED, in recognition of Account Clerk Rachel Ellwood’s
+dedication and hard work, the Town Board hereby approves an increase in annual salary
+effective January 1, 2027 in addition to the salary set forth in resolution setting salaries for 2027
+with no other change to her terms or conditions of employment to group 9 step 11 on the CSEA
+Clerical and Supervisory salary schedule of $65,542.16; and
+BE IT FURTHER RESOLVED, that the Town Clerk provide a copy of this resolution to the
+Accounting Department, Tax Receiver Laurie Zaneski, and Account Clerk Rachel Ellwood; and,
+BE IT FURTHER RESOLVED, all Town Hall Departments may review and obtain a copy of this
+resolution from the electronic storage device and if needed, a certified copy of same from the
+Office of the Town Clerk.
+                                              THE VOTE
+ RESULT:
+ MOVER:    None
+ SECONDER: None
+ AYES:     None
+ NAYS:     None
+                                                                                             Page 158 of 352
+
+===== packet page 159
+                                 FISCAL IMPACT STATEMENT
+                       OF PROPOSED RIVERHEAD TOWN BOARD LEGISLATION
+A.   Type of Legislation: Resolution
+B.   Title of Proposed Legislation: Approves Salary Increase for an Account Clerk Ellwood
+C.    Purpose of Proposed Legislation: Approves Salary Increase for an Account Clerk Ellwood
+D.    Will the Proposed Legislation have a Fiscal Impact: Yes
+E.   If the answer above is "yes", select (a) or (b) below and initial or detail as applicable
+          (a)   The fiscal impact can be absorbed by Town/Department existing resources set forth in
+                approved Town Annual Budget (example: routine and budgeted procurement of
+                goods/services)*if selecting E (a), please initial then skip items F,G and complete H,I and J
+                   Detail/Initials: AST
+          (b)   The description/explanation of fiscal impact is set forth as follows:
+F.   If the answer to E required description/explanation of fiscal impact (E(b)), please describe
+     total Financial Cost of Funding over ___
+G.    Proposed Source of Funding:
+     Appropriation Account to be Charged:                       A01-1-1330-101-NON-00000 - Tax
+                                                                Receiver - F/T
+     Grant or other Revenue Source:
+     Appropriation Transfer (list account(s) and amount):
+H. Typed Name & Title of Preparer         I. Signature of Preparer                J. Date
+Ashley Striplin-Tio, Town Personnel       Ashley Striplin-Tio                     12/22/2026
+Officer
+K. Accounting Staff Name & Title          L. Signature of Accounting Staff        M. Date
+[SPONSOR]                                 Jeanette DiPaola                        12/29/2026
+                                                                                                            Page 159 of 352
+
+===== packet page 160
+1/5/2027                                                                                        X.20.
+                                     TOWN OF RIVERHEAD
+                                          TB Resolution
+                 APPROVES SALARY INCREASE FOR AN ACCOUNT CLERK RITTER
+                              None offered the following resolution,
+                                 which was seconded by None
+      WHEREAS, Town Engineer, Ken Testa, has requested a salary increase for Account
+Clerk Jaime Ritter; and
+     WHEREAS, during budget discussions, the Town Board did meet with Town Engineer,
+Ken Testa to review and discuss his request for the salary increase.
+       NOW THEREFORE BE IT RESOLVED, in recognition of Account Clerk Jaime Ritter’s
+dedication and hard work, the Town Board hereby approves an increase in annual salary
+effective January 1, 2027 in addition to the salary set forth in resolution setting salaries for 2027
+with no other change to her terms or conditions of employment to group 9 step 17 on the CSEA
+Clerical & Supervisory salary schedule of $73,745.27; and
+     BE IT FURTHER RESOLVED, that the Town Clerk provide a copy of this resolution to the
+Accounting Department, Town Engineer, Ken Testa, and Account Clerk Jaime Ritter; and,
+       BE IT FURTHER RESOLVED, all Town Hall Departments may review and obtain a copy
+of this resolution from the electronic storage device and if needed, a certified copy of same from
+the Office of the Town Clerk.
+                                              THE VOTE
+ RESULT:
+ MOVER:    None
+ SECONDER: None
+ AYES:     None
+ NAYS:     None
+                                                                                             Page 160 of 352
+
+===== packet page 161
+                                 FISCAL IMPACT STATEMENT
+                       OF PROPOSED RIVERHEAD TOWN BOARD LEGISLATION
+A.   Type of Legislation: Resolution
+B.   Title of Proposed Legislation: Approves Salary Increase for an Account Clerk Ritter
+C.    Purpose of Proposed Legislation: Approves Salary Increase for an Account Clerk Ritter
+D.    Will the Proposed Legislation have a Fiscal Impact: Yes
+E.   If the answer above is "yes", select (a) or (b) below and initial or detail as applicable
+          (a)   The fiscal impact can be absorbed by Town/Department existing resources set forth in
+                approved Town Annual Budget (example: routine and budgeted procurement of
+                goods/services)*if selecting E (a), please initial then skip items F,G and complete H,I and J
+                   Detail/Initials: AST
+          (b)   The description/explanation of fiscal impact is set forth as follows:
+F.   If the answer to E required description/explanation of fiscal impact (E(b)), please describe
+     total Financial Cost of Funding over ___
+G.    Proposed Source of Funding:
+     Appropriation Account to be Charged:                       A01-1-1690-101-NON-00000 - Municipal
+                                                                Garage F/T
+     Grant or other Revenue Source:
+     Appropriation Transfer (list account(s) and amount):
+H. Typed Name & Title of Preparer         I. Signature of Preparer                J. Date
+Ashley Striplin-Tio, Town Personnel       Ashley Striplin-Tio                     12/22/2026
+Officer
+K. Accounting Staff Name & Title          L. Signature of Accounting Staff        M. Date
+[SPONSOR]                                 Jeanette DiPaola                        12/29/2026
+                                                                                                            Page 161 of 352
+
+===== packet page 162
+1/5/2027                                                                                     X.21.
+                                    TOWN OF RIVERHEAD
+                                         TB Resolution
+           APPROVES SALARY INCREASE FOR AN ADMINISTRATIVE ASSISTANT CLIFFORD
+                             None offered the following resolution,
+                                which was seconded by None
+     WHEREAS, Town Engineer, Ken Testa, has requested a salary increase for
+Administrative Assistant Shannon Clifford; and
+     WHEREAS, during budget discussions, the Town Board did meet with Town Engineer,
+Ken Testa to review and discuss his request for the salary increase.
+       NOW THEREFORE BE IT RESOLVED, in recognition of Administrative Assistant
+Shannon Clifford’s dedication and hard work, the Town Board hereby approves an increase in
+annual salary effective January 1, 2027 in addition to the salary set forth in resolution setting
+salaries for 2027 with no other change to her terms or conditions of employment to group 2 step
+15 on the CSEA Administrative salary schedule of $73,831.31; and
+       BE IT FURTHER RESOLVED, that the Town Clerk provide a copy of this resolution to the
+Accounting Department, Town Engineer, Ken Testa, and Administrative Assistant Shannon
+Clifford; and,
+       BE IT FURTHER RESOLVED, all Town Hall Departments may review and obtain a copy
+of this resolution from the electronic storage device and if needed, a certified copy of same from
+the Office of the Town Clerk.
+                                            THE VOTE
+ RESULT:
+ MOVER:    None
+ SECONDER: None
+ AYES:     None
+ NAYS:     None
+                                                                                          Page 162 of 352
+
+===== packet page 163
+                                 FISCAL IMPACT STATEMENT
+                       OF PROPOSED RIVERHEAD TOWN BOARD LEGISLATION
+A.   Type of Legislation: Resolution
+B.   Title of Proposed Legislation: Approves Salary Increase for an Administrative Assistant Clifford
+C.    Purpose of Proposed Legislation: Approves Salary Increase for an Administrative Assistant Clifford
+D.    Will the Proposed Legislation have a Fiscal Impact: Yes
+E.   If the answer above is "yes", select (a) or (b) below and initial or detail as applicable
+          (a)   The fiscal impact can be absorbed by Town/Department existing resources set forth in
+                approved Town Annual Budget (example: routine and budgeted procurement of
+                goods/services)*if selecting E (a), please initial then skip items F,G and complete H,I and J
+                   Detail/Initials: AST
+          (b)   The description/explanation of fiscal impact is set forth as follows:
+F.   If the answer to E required description/explanation of fiscal impact (E(b)), please describe
+     total Financial Cost of Funding over ___
+G.    Proposed Source of Funding:
+     Appropriation Account to be Charged:                       A01-1-1440-101-NON-00000 -
+                                                                Engineering - F/T
+     Grant or other Revenue Source:
+     Appropriation Transfer (list account(s) and amount):
+H. Typed Name & Title of Preparer         I. Signature of Preparer                J. Date
+Ashley Striplin-Tio, Town Personnel       Ashley Striplin-Tio                     12/22/2026
+Officer
+K. Accounting Staff Name & Title          L. Signature of Accounting Staff        M. Date
+[SPONSOR]                                 Jeanette DiPaola                        12/29/2026
+                                                                                                            Page 163 of 352
+
+===== packet page 164
+1/5/2027                                                                                     X.22.
+                                    TOWN OF RIVERHEAD
+                                         TB Resolution
+APPROVES SALARY INCREASE FOR AN AUTOMOTIVE EQUIPMENT OPERATOR IN THE SANITATION
+                            DIVISION OF ENGINEERING
+                             None offered the following resolution,
+                                which was seconded by None
+     WHEREAS, Town Engineer, Ken Testa, has requested a salary increase for an
+Automotive Equipment Operator in the yard waste facility, Angelo Sostre; and
+      WHEREAS, during budget discussions, the Town Board did meet Town Engineer, Ken
+Testa, to review and discuss his request for the salary increase.
+       NOW THEREFORE BE IT RESOLVED, in recognition of Automotive Equipment Operator
+Angelo Sostre’s dedication and hard work, the Town Board hereby approves an increase in
+annual salary effective January 1, 2027 in addition to the salary set forth in resolution setting
+salaries for 2027 with no other change to his terms or conditions of employment to group 6 step
+6A on the CSEA Operational & Technical salary schedule of $63,294.56; and
+     BE IT FURTHER RESOLVED, that the Town Clerk provide a copy of this resolution to the
+Accounting Department, Town Engineer, Ken Testa, and Automotive Equipment Operator
+Angelo Sostre; and,
+       BE IT FURTHER RESOLVED, all Town Hall Departments may review and obtain a copy
+of this resolution from the electronic storage device and if needed, a certified copy of same from
+the Office of the Town Clerk.
+                                            THE VOTE
+ RESULT:
+ MOVER:    None
+ SECONDER: None
+ AYES:     None
+ NAYS:     None
+                                                                                          Page 164 of 352
+
+===== packet page 165
+                                 FISCAL IMPACT STATEMENT
+                       OF PROPOSED RIVERHEAD TOWN BOARD LEGISLATION
+A.   Type of Legislation: Resolution
+B.   Title of Proposed Legislation: Approves Salary Increase for an Automotive Equipment Operator in the
+Sanitation Division of Engineering
+C. Purpose of Proposed Legislation: Approves Salary Increase for an Automotive Equipment Operator in the
+Sanitation Division of Engineering
+D.    Will the Proposed Legislation have a Fiscal Impact: Yes
+E.   If the answer above is "yes", select (a) or (b) below and initial or detail as applicable
+          (a)   The fiscal impact can be absorbed by Town/Department existing resources set forth in
+                approved Town Annual Budget (example: routine and budgeted procurement of
+                goods/services)*if selecting E (a), please initial then skip items F,G and complete H,I and J
+                   Detail/Initials: AST
+          (b)   The description/explanation of fiscal impact is set forth as follows:
+F.   If the answer to E required description/explanation of fiscal impact (E(b)), please describe
+     total Financial Cost of Funding over ___
+G.    Proposed Source of Funding:
+     Appropriation Account to be Charged:                       A01-8-8160-101-NON-00000 - Refuse &
+                                                                Garbage - F/T
+     Grant or other Revenue Source:
+     Appropriation Transfer (list account(s) and amount):
+H. Typed Name & Title of Preparer         I. Signature of Preparer                J. Date
+Ashley Striplin-Tio, Town Personnel       Ashley Striplin-Tio                     12/22/2026
+Officer
+K. Accounting Staff Name & Title          L. Signature of Accounting Staff        M. Date
+[SPONSOR]                                 Jeanette DiPaola                        12/29/2026
+                                                                                                            Page 165 of 352
+
+===== packet page 166
+1/5/2027                                                                                        X.23.
+                                     TOWN OF RIVERHEAD
+                                          TB Resolution
+               APPROVES SALARY INCREASE FOR DEPUTY TOWN ATTORNEY PILO
+                              None offered the following resolution,
+                                 which was seconded by None
+WHEREAS, Town Attorney Erik Howard, has requested a salary increase for Deputy Town
+Attorney Victoria Pilo; and
+     WHEREAS, the Town Board did meet with the Town Attorney to review and discuss his
+request for the salary increase.
+      NOW, THEREFORE, BE IT RESOLVED, the Town Board recognizes Pilo's dedicated
+service and professional value and therefore approves a five percent (5%) increase in annual
+salary effective January 1, 2027 to the salary set forth in resolution setting salaries for 2027 for
+Deputy Town Attorney Victoria Pilo with no other change to her terms or conditions of
+employment such that her 2027 salary will be $139,236.09; and
+     BE IT FURTHER RESOLVED, that the Town Clerk provide a copy of this resolution to the
+Accounting Department, the Town Attorney and Deputy Town Attorney Victoria Pilo; and,
+       BE IT FURTHER RESOLVED, all Town Hall Departments may review and obtain a copy
+of this resolution from the electronic storage device and if needed, a certified copy of same from
+the Office of the Town Clerk.
+                                              THE VOTE
+ RESULT:
+ MOVER:    None
+ SECONDER: None
+ AYES:     None
+ NAYS:     None
+                                                                                             Page 166 of 352
+
+===== packet page 167
+                                 FISCAL IMPACT STATEMENT
+                       OF PROPOSED RIVERHEAD TOWN BOARD LEGISLATION
+A.   Type of Legislation: Resolution
+B.   Title of Proposed Legislation: Approves Salary Increase for Deputy Town Attorney Pilo
+C.    Purpose of Proposed Legislation: Approves Salary Increase for Deputy Town Attorney Pilo
+D.    Will the Proposed Legislation have a Fiscal Impact: Yes
+E.   If the answer above is "yes", select (a) or (b) below and initial or detail as applicable
+          (a)   The fiscal impact can be absorbed by Town/Department existing resources set forth in
+                approved Town Annual Budget (example: routine and budgeted procurement of
+                goods/services)*if selecting E (a), please initial then skip items F,G and complete H,I and J
+                   Detail/Initials: AST
+          (b)   The description/explanation of fiscal impact is set forth as follows:
+F.   If the answer to E required description/explanation of fiscal impact (E(b)), please describe
+     total Financial Cost of Funding over ___
+G.    Proposed Source of Funding:
+     Appropriation Account to be Charged:                       A01-1-1420-101-NON-00000 - Town
+                                                                Attorney - F/T
+     Grant or other Revenue Source:
+     Appropriation Transfer (list account(s) and amount):
+H. Typed Name & Title of Preparer         I. Signature of Preparer                J. Date
+Ashley Striplin-Tio, Town Personnel       Ashley Striplin-Tio                     12/22/2026
+Officer
+K. Accounting Staff Name & Title          L. Signature of Accounting Staff        M. Date
+[SPONSOR]                                 Jeanette DiPaola                        12/29/2026
+                                                                                                            Page 167 of 352
+
+===== packet page 168
+1/5/2027                                                                                       X.24.
+                                     TOWN OF RIVERHEAD
+                                          TB Resolution
+                APPROVES SALARY INCREASE FOR A MAINTENANCE MECHANIC III
+                              None offered the following resolution,
+                                 which was seconded by None
+WHEREAS, Town Engineer, Ken Testa, has requested a salary increase for a Maintenance
+Mechanic III in the street lighting division, Andrew Pressgrove; and
+      WHEREAS, during budget discussions, the Town Board did meet Town Engineer, Ken
+Testa, to review and discuss his request for the salary increase.
+       NOW THEREFORE BE IT RESOLVED, in recognition of Maintenance Mechanic III
+Andrew Pressgrove’s dedication and hard work, the Town Board hereby approves an increase
+in annual salary effective January 1, 2027 in addition to the salary set forth in resolution setting
+salaries for 2027 with no other change to his terms or conditions of employment to group 8 step
+7A on the CSEA Operational & Technical salary schedule of $66,993.69; and
+     BE IT FURTHER RESOLVED, that the Town Clerk provide a copy of this resolution to the
+Accounting Department, Town Engineer, Ken Testa, and Maintenance Mechanic III Andrew
+Pressgrove; and,
+       BE IT FURTHER RESOLVED, all Town Hall Departments may review and obtain a copy
+of this resolution from the electronic storage device and if needed, a certified copy of same from
+the Office of the Town Clerk.
+                                             THE VOTE
+ RESULT:
+ MOVER:    None
+ SECONDER: None
+ AYES:     None
+ NAYS:     None
+                                                                                            Page 168 of 352
+
+===== packet page 169
+                                 FISCAL IMPACT STATEMENT
+                       OF PROPOSED RIVERHEAD TOWN BOARD LEGISLATION
+A.   Type of Legislation: Resolution
+B.   Title of Proposed Legislation: Approves Salary Increase for a Maintenance Mechanic III
+C.    Purpose of Proposed Legislation: Approves Salary Increase for a Maintenance Mechanic III
+D.    Will the Proposed Legislation have a Fiscal Impact: Yes
+E.   If the answer above is "yes", select (a) or (b) below and initial or detail as applicable
+          (a)   The fiscal impact can be absorbed by Town/Department existing resources set forth in
+                approved Town Annual Budget (example: routine and budgeted procurement of
+                goods/services)*if selecting E (a), please initial then skip items F,G and complete H,I and J
+                   Detail/Initials: AST
+          (b)   The description/explanation of fiscal impact is set forth as follows:
+F.   If the answer to E required description/explanation of fiscal impact (E(b)), please describe
+     total Financial Cost of Funding over ___
+G.    Proposed Source of Funding:
+     Appropriation Account to be Charged:                       SL1-5-5182-101-NON-00000 - Street
+                                                                Lighting - F/T
+     Grant or other Revenue Source:
+     Appropriation Transfer (list account(s) and amount):
+H. Typed Name & Title of Preparer         I. Signature of Preparer                J. Date
+Ashley Striplin-Tio, Town Personnel       Ashley Striplin-Tio                     12/22/2026
+Officer
+K. Accounting Staff Name & Title          L. Signature of Accounting Staff        M. Date
+[SPONSOR]                                 Jeanette DiPaola                        12/28/2026
+                                                                                                            Page 169 of 352
+
+===== packet page 170
+1/5/2027                                                                                     X.25.
+                                    TOWN OF RIVERHEAD
+                                         TB Resolution
+                   APPROVES SALARY INCREASE FOR PAYROLL SUPERVISOR
+                             None offered the following resolution,
+                                which was seconded by None
+      WHEREAS, Financial Administrator Jeanette DiPaola, has requested a salary increase
+for Payroll Supervisor Melissa Peeker; and
+      WHEREAS, the Town Board did meet with the Financial Administrator to review and
+discuss her request for the salary increase.
+       NOW THEREFORE BE IT RESOLVED, the Town Board hereby approves a seven
+percent (7%) increase in annual salary effective January 1, 2027 on to the salary set forth in
+resolution setting salaries for 2027 for Payroll Supervisor Melissa Peeker with no other change
+to her terms or conditions of employment bringing her 2027 salary to $112,389.03; and
+     BE IT FURTHER RESOLVED, that the Town Clerk provide a copy of this resolution to the
+Accounting Department, the Financial Administrator and Payroll Supervisor Melissa Peeker;
+and,
+       BE IT FURTHER RESOLVED, all Town Hall Departments may review and obtain a copy
+of this resolution from the electronic storage device and if needed, a certified copy of same from
+the Office of the Town Clerk.
+                                            THE VOTE
+ RESULT:
+ MOVER:    None
+ SECONDER: None
+ AYES:     None
+ NAYS:     None
+                                                                                          Page 170 of 352
+
+===== packet page 171
+                                 FISCAL IMPACT STATEMENT
+                       OF PROPOSED RIVERHEAD TOWN BOARD LEGISLATION
+A.   Type of Legislation: Resolution
+B.   Title of Proposed Legislation: Approves Salary Increase for Payroll Supervisor
+C.    Purpose of Proposed Legislation: Approves Salary Increase for Payroll Supervisor
+D.    Will the Proposed Legislation have a Fiscal Impact: Yes
+E.   If the answer above is "yes", select (a) or (b) below and initial or detail as applicable
+          (a)   The fiscal impact can be absorbed by Town/Department existing resources set forth in
+                approved Town Annual Budget (example: routine and budgeted procurement of
+                goods/services)*if selecting E (a), please initial then skip items F,G and complete H,I and J
+                   Detail/Initials: AST
+          (b)   The description/explanation of fiscal impact is set forth as follows:
+F.   If the answer to E required description/explanation of fiscal impact (E(b)), please describe
+     total Financial Cost of Funding over ___
+G.    Proposed Source of Funding:
+     Appropriation Account to be Charged:                       A01-1-1310-101-NON-00000 - Accounting
+                                                                - F/T
+     Grant or other Revenue Source:
+     Appropriation Transfer (list account(s) and amount):
+H. Typed Name & Title of Preparer         I. Signature of Preparer                J. Date
+Ashley Striplin-Tio, Town Personnel       Ashley Striplin-Tio                     12/22/2026
+Officer
+K. Accounting Staff Name & Title          L. Signature of Accounting Staff        M. Date
+[SPONSOR]                                 Jeanette DiPaola                        12/29/2026
+                                                                                                            Page 171 of 352
+
+===== packet page 172
+1/5/2027                                                                                       X.26.
+                                     TOWN OF RIVERHEAD
+                                          TB Resolution
+           APPROVES SALARY INCREASE FOR A PRINCIPAL OFFICE ASSISTANT HODUN
+                              None offered the following resolution,
+                                 which was seconded by None
+      WHEREAS, Community Development Project Supervisor, Dawn Thomas has requested a
+salary increase for Principal Office Assistant, Heather Hodun; and
+      WHEREAS, during budget discussions, the Town Board did meet with Community
+Development Project Supervisor, Dawn Thomas to review and discuss her request for the salary
+increase.
+       NOW THEREFORE BE IT RESOLVED, in recognition of Principal Office Assistant,
+Heather Hodun’s dedication and hard work, the Town Board hereby approves an increase in
+annual salary effective January 1, 2027 in addition to the salary set forth in resolution setting
+salaries for 2027 with no other change to her terms or conditions of employment to group 11
+step 10 on the CSEA Clerical and Supervisory salary schedule of $67,736.80; and
+      BE IT FURTHER RESOLVED, that the Town Clerk provide a copy of this resolution to the
+Accounting Department, Community Development Project Supervisor Dawn Thomas, and
+Principal Office Assistant Heather Hodun; and,
+       BE IT FURTHER RESOLVED, all Town Hall Departments may review and obtain a copy
+of this resolution from the electronic storage device and if needed, a certified copy of same from
+the Office of the Town Clerk.
+                                              THE VOTE
+ RESULT:
+ MOVER:    None
+ SECONDER: None
+ AYES:     None
+ NAYS:     None
+                                                                                            Page 172 of 352
+
+===== packet page 173
+                                 FISCAL IMPACT STATEMENT
+                       OF PROPOSED RIVERHEAD TOWN BOARD LEGISLATION
+A.   Type of Legislation: Resolution
+B.   Title of Proposed Legislation: Approves Salary Increase for a Principal Office Assistant Hodun
+C.    Purpose of Proposed Legislation: Approves Salary Increase for a Principal Office Assistant Hodun
+D.    Will the Proposed Legislation have a Fiscal Impact: Yes
+E.   If the answer above is "yes", select (a) or (b) below and initial or detail as applicable
+          (a)   The fiscal impact can be absorbed by Town/Department existing resources set forth in
+                approved Town Annual Budget (example: routine and budgeted procurement of
+                goods/services)*if selecting E (a), please initial then skip items F,G and complete H,I and J
+                   Detail/Initials: AST
+          (b)   The description/explanation of fiscal impact is set forth as follows:
+F.   If the answer to E required description/explanation of fiscal impact (E(b)), please describe
+     total Financial Cost of Funding over ___
+G.    Proposed Source of Funding:
+     Appropriation Account to be Charged:                       A01-3-3620-101-NON-00000 - Building
+                                                                Safety Inspection - F/T
+     Grant or other Revenue Source:
+     Appropriation Transfer (list account(s) and amount):
+H. Typed Name & Title of Preparer         I. Signature of Preparer                J. Date
+Ashley Striplin-Tio, Town Personnel       Ashley Striplin-Tio                     12/22/2026
+Officer
+K. Accounting Staff Name & Title          L. Signature of Accounting Staff        M. Date
+[SPONSOR]                                 Jeanette DiPaola                        12/29/2026
+                                                                                                            Page 173 of 352
+
+===== packet page 174
+1/5/2027                                                                                       X.27.
+                                     TOWN OF RIVERHEAD
+                                          TB Resolution
+           APPROVES SALARY INCREASE FOR A SENIOR ACCOUNT CLERK HUBBARD
+                              None offered the following resolution,
+                                 which was seconded by None
+      WHEREAS, Sewer District Superintendent, Tim Allen, has requested a salary increase for
+Sr. Account Clerk, Gina Hubbard; and
+     WHEREAS, during budget discussions, the Town Board did meet with Sewer District
+Superintendent, Tim Allen, to review and discuss his request for the salary increase.
+      NOW THEREFORE BE IT RESOLVED, in recognition of Sr. Account Clerk Gina
+Hubbard’s dedication and hard work, the Town Board hereby approves an increase in annual
+salary effective January 1, 2027 in addition to the salary set forth in resolution setting salaries
+for 2027 with no other change to her terms or conditions of employment to group 11 step 18 on
+the CSEA Clerical and Supervisory salary schedule of $79,273.29; and
+     BE IT FURTHER RESOLVED, that the Town Clerk provide a copy of this resolution to the
+Accounting Department, Sewer District Superintendent, Tim Allen, and Sr. Account Clerk Gina
+Hubbard; and,
+       BE IT FURTHER RESOLVED, all Town Hall Departments may review and obtain a copy
+of this resolution from the electronic storage device and if needed, a certified copy of same from
+the Office of the Town Clerk.
+                                             THE VOTE
+ RESULT:
+ MOVER:    None
+ SECONDER: None
+ AYES:     None
+ NAYS:     None
+                                                                                            Page 174 of 352
+
+===== packet page 175
+                                 FISCAL IMPACT STATEMENT
+                       OF PROPOSED RIVERHEAD TOWN BOARD LEGISLATION
+A.   Type of Legislation: Resolution
+B.   Title of Proposed Legislation: Approves Salary Increase for a Senior Account Clerk Hubbard
+C.    Purpose of Proposed Legislation: Approves Salary Increase for a Senior Account Clerk Hubbard
+D.    Will the Proposed Legislation have a Fiscal Impact: Yes
+E.   If the answer above is "yes", select (a) or (b) below and initial or detail as applicable
+          (a)   The fiscal impact can be absorbed by Town/Department existing resources set forth in
+                approved Town Annual Budget (example: routine and budgeted procurement of
+                goods/services)*if selecting E (a), please initial then skip items F,G and complete H,I and J
+                   Detail/Initials: AST
+          (b)   The description/explanation of fiscal impact is set forth as follows:
+F.   If the answer to E required description/explanation of fiscal impact (E(b)), please describe
+     total Financial Cost of Funding over ___
+G.    Proposed Source of Funding:
+     Appropriation Account to be Charged:                       ES1, ES3, ES5
+     Grant or other Revenue Source:
+     Appropriation Transfer (list account(s) and amount):
+H. Typed Name & Title of Preparer         I. Signature of Preparer                J. Date
+Ashley Striplin-Tio, Town Personnel       Ashley Striplin-Tio                     12/22/2026
+Officer
+K. Accounting Staff Name & Title          L. Signature of Accounting Staff        M. Date
+[SPONSOR]                                 Jeanette DiPaola                        12/28/2026
+                                                                                                            Page 175 of 352
+
+===== packet page 176
+1/5/2027                                                                                      X.28.
+                                     TOWN OF RIVERHEAD
+                                          TB Resolution
+                   APPROVES SALARY INCREASE FOR A SENIOR CITIZEN AIDE
+                              None offered the following resolution,
+                                 which was seconded by None
+      WHEREAS, Senior Citizens Program Director, Kelly Tocci has requested a salary
+increase for Senior Citizen Aide Joanna Sawaya; and
+      WHEREAS, during budget discussions, the Town Board did meet with Senior Citizens
+Program Director, Kelly Tocci to review and discuss her request for the salary increase.
+      NOW THEREFORE BE IT RESOLVED, in recognition of Senior Citizen Aide Joanna
+Sawaya’s dedication and hard work, the Town Board hereby approves an increase in annual
+salary effective January 1, 2027 in addition to the salary set forth in resolution setting salaries
+for 2027 with no other change to her terms or conditions of employment to group 2 step 12A on
+the CSEA Clerical and Supervisory salary schedule of $54,079.71; and
+     BE IT FURTHER RESOLVED, that the Town Clerk provide a copy of this resolution to the
+Accounting Department, Senior Citizens Program Director, Kelly Tocci and Senior Citizen Aide
+Joanna Sawaya; and,
+       BE IT FURTHER RESOLVED, all Town Hall Departments may review and obtain a copy
+of this resolution from the electronic storage device and if needed, a certified copy of same from
+the Office of the Town Clerk.
+                                             THE VOTE
+ RESULT:
+ MOVER:    None
+ SECONDER: None
+ AYES:     None
+ NAYS:     None
+                                                                                           Page 176 of 352
+
+===== packet page 177
+                                 FISCAL IMPACT STATEMENT
+                       OF PROPOSED RIVERHEAD TOWN BOARD LEGISLATION
+A.   Type of Legislation: Resolution
+B.   Title of Proposed Legislation: Approves Salary Increase for a Senior Citizen Aide
+C.    Purpose of Proposed Legislation: Approves Salary Increase for a Senior Citizen Aide
+D.    Will the Proposed Legislation have a Fiscal Impact: Yes
+E.   If the answer above is "yes", select (a) or (b) below and initial or detail as applicable
+          (a)   The fiscal impact can be absorbed by Town/Department existing resources set forth in
+                approved Town Annual Budget (example: routine and budgeted procurement of
+                goods/services)*if selecting E (a), please initial then skip items F,G and complete H,I and J
+                   Detail/Initials: AST
+          (b)   The description/explanation of fiscal impact is set forth as follows:
+F.   If the answer to E required description/explanation of fiscal impact (E(b)), please describe
+     total Financial Cost of Funding over ___
+G.    Proposed Source of Funding:
+     Appropriation Account to be Charged:                       A01-6-6772-101-NON-00000 - Prog For
+                                                                The Aging - Nutrition F/T
+     Grant or other Revenue Source:
+     Appropriation Transfer (list account(s) and
+     amount):
+H. Typed Name & Title of Preparer         I. Signature of Preparer                J. Date
+Ashley Striplin-Tio, Town Personnel       Ashley Striplin-Tio                     12/22/2026
+Officer
+K. Accounting Staff Name & Title          L. Signature of Accounting Staff        M. Date
+[SPONSOR]                                 Jeanette DiPaola                        12/29/2026
+                                                                                                            Page 177 of 352
+
+===== packet page 178
+1/5/2027                                                                                     X.29.
+                                    TOWN OF RIVERHEAD
+                                         TB Resolution
+             APPROVES SALARY INCREASE FOR A SENIOR JUSTICE COURT CLERK
+                             None offered the following resolution,
+                                which was seconded by None
+      WHEREAS, the Town Justices, the honorable Sean Walter and the honorable Lori Hulse
+have requested a salary increase for Senior Justice Court Clerk Lauren Waskowiak; and
+      WHEREAS, during budget discussions, the Town Board did meet with Town Justices to
+review and discuss their request for the salary increase.
+       NOW THEREFORE BE IT RESOLVED, in recognition of Senior Justice Court Clerk
+Lauren Waskowiak’s dedication and hard work, the Town Board hereby approves an increase in
+annual salary effective January 1, 2027 in addition to the salary set forth in resolution setting
+salaries for 2027 with no other change to her terms or conditions of employment to group 12
+step 10A on the CSEA Clerical & Supervisory salary schedule of $70,315.54; and
+      BE IT FURTHER RESOLVED, that the Town Clerk provide a copy of this resolution to the
+Accounting Department, the Town Justices, the honorable Sean Walter and the honorable Lori
+Hulse, and Senior Justice Court Clerk Lauren Waskowiak; and,
+       BE IT FURTHER RESOLVED, all Town Hall Departments may review and obtain a copy
+of this resolution from the electronic storage device and if needed, a certified copy of same from
+the Office of the Town Clerk.
+                                            THE VOTE
+ RESULT:
+ MOVER:    None
+ SECONDER: None
+ AYES:     None
+ NAYS:     None
+                                                                                          Page 178 of 352
+
+===== packet page 179
+                                 FISCAL IMPACT STATEMENT
+                       OF PROPOSED RIVERHEAD TOWN BOARD LEGISLATION
+A.   Type of Legislation: Resolution
+B.   Title of Proposed Legislation: Approves Salary Increase for a Senior Justice Court Clerk
+C.    Purpose of Proposed Legislation: Approves Salary Increase for a Senior Justice Court Clerk
+D.    Will the Proposed Legislation have a Fiscal Impact: Yes
+E.   If the answer above is "yes", select (a) or (b) below and initial or detail as applicable
+          (a)   The fiscal impact can be absorbed by Town/Department existing resources set forth in
+                approved Town Annual Budget (example: routine and budgeted procurement of
+                goods/services)*if selecting E (a), please initial then skip items F,G and complete H,I and J
+                   Detail/Initials: AST
+          (b)   The description/explanation of fiscal impact is set forth as follows:
+F.   If the answer to E required description/explanation of fiscal impact (E(b)), please describe
+     total Financial Cost of Funding over ___
+G.    Proposed Source of Funding:
+     Appropriation Account to be Charged:                       A01-1-1110-101-NON-00000 - Justice
+                                                                Court - F/T
+     Grant or other Revenue Source:
+     Appropriation Transfer (list account(s) and amount):
+H. Typed Name & Title of Preparer         I. Signature of Preparer                J. Date
+Ashley Striplin-Tio, Town Personnel       Ashley Striplin-Tio                     12/22/2026
+Officer
+K. Accounting Staff Name & Title          L. Signature of Accounting Staff        M. Date
+[SPONSOR]                                 Jeanette DiPaola                        12/29/2026
+                                                                                                            Page 179 of 352
+
+===== packet page 180
+1/5/2027                                                                                     X.30.
+                                    TOWN OF RIVERHEAD
+                                         TB Resolution
+                APPROVES SALARY INCREASE FOR SENIOR PURCHASING AGENT
+                             None offered the following resolution,
+                                which was seconded by None
+      WHEREAS, Senior Purchasing Agent Teresa Baldinucci, has requested a salary
+increase; and
+      WHEREAS, the Town Board did meet with Senior Purchasing Agent Teresa Baldinucci to
+review and discuss her request for the salary increase.
+       NOW THEREFORE BE IT RESOLVED, the Town Board hereby approves a five percent
+(5%) increase in annual salary effective January 1, 2027 on to the salary set forth in resolution
+setting salaries for 2027 for Senior Purchasing Agent Teresa Baldinucci, with no other change to
+her terms or conditions of employment bringing her 2027 salary to $106,926.80; and
+     BE IT FURTHER RESOLVED, that the Town Clerk provide a copy of this resolution to the
+Accounting Department, and the Senior Purchasing Agent Teresa Baldinucci; and,
+       BE IT FURTHER RESOLVED, all Town Hall Departments may review and obtain a copy
+of this resolution from the electronic storage device and if needed, a certified copy of same from
+the Office of the Town Clerk.
+                                            THE VOTE
+ RESULT:
+ MOVER:    None
+ SECONDER: None
+ AYES:     None
+ NAYS:     None
+                                                                                          Page 180 of 352
+
+===== packet page 181
+                                 FISCAL IMPACT STATEMENT
+                       OF PROPOSED RIVERHEAD TOWN BOARD LEGISLATION
+A.   Type of Legislation: Resolution
+B.   Title of Proposed Legislation: Approves Salary Increase for Senior Purchasing Agent
+C.    Purpose of Proposed Legislation: Approves Salary Increase for Senior Purchasing Agent
+D.    Will the Proposed Legislation have a Fiscal Impact: Yes
+E.   If the answer above is "yes", select (a) or (b) below and initial or detail as applicable
+          (a)   The fiscal impact can be absorbed by Town/Department existing resources set forth in
+                approved Town Annual Budget (example: routine and budgeted procurement of
+                goods/services)*if selecting E (a), please initial then skip items F,G and complete H,I and J
+                   Detail/Initials: AST
+          (b)   The description/explanation of fiscal impact is set forth as follows:
+F.   If the answer to E required description/explanation of fiscal impact (E(b)), please describe
+     total Financial Cost of Funding over ___
+G.    Proposed Source of Funding:
+     Appropriation Account to be Charged:                       A01-1-1345-101-NON-00000 - Central
+                                                                Purchasing - F/T
+     Grant or other Revenue Source:
+     Appropriation Transfer (list account(s) and amount):
+H. Typed Name & Title of Preparer         I. Signature of Preparer                J. Date
+Ashley Striplin-Tio, Town Personnel       Ashley Striplin-Tio                     12/22/2026
+Officer
+K. Accounting Staff Name & Title          L. Signature of Accounting Staff        M. Date
+[SPONSOR]                                 Jeanette DiPaola                        12/29/2026
+                                                                                                            Page 181 of 352
+
+===== packet page 182
+1/5/2027                                                                                     X.31.
+                                    TOWN OF RIVERHEAD
+                                         TB Resolution
+                      APPROVES SALARY INCREASE FOR TOWN ENGINEER
+                             None offered the following resolution,
+                                which was seconded by None
+      WHEREAS, Town Engineer Ken Testa, has requested a salary increase; and
+      WHEREAS, the Town Board did meet with Town Engineer Ken Testa to review and
+discuss his request for the salary increase.
+      NOW THEREFORE BE IT RESOLVED, the Town Board hereby approves a Seven
+Percent (7%) increase in annual salary effective January 1, 2027 on to the salary set forth in
+resolution setting salaries for 2027 for Town Engineer Ken Testa with no other change to his
+terms or conditions of employment bringing his 2027 salary to $180,026.60; and
+     BE IT FURTHER RESOLVED, that the Town Clerk provide a copy of this resolution to the
+Accounting Department, and Town Engineer Ken Testa; and,
+       BE IT FURTHER RESOLVED, all Town Hall Departments may review and obtain a copy
+of this resolution from the electronic storage device and if needed, a certified copy of same from
+the Office of the Town Clerk.
+                                            THE VOTE
+ RESULT:
+ MOVER:    None
+ SECONDER: None
+ AYES:     None
+ NAYS:     None
+                                                                                          Page 182 of 352
+
+===== packet page 183
+                                 FISCAL IMPACT STATEMENT
+                       OF PROPOSED RIVERHEAD TOWN BOARD LEGISLATION
+A.   Type of Legislation: Resolution
+B.   Title of Proposed Legislation: Approves Salary Increase for Town Engineer
+C.    Purpose of Proposed Legislation: Approves Salary Increase for Town Engineer
+D.    Will the Proposed Legislation have a Fiscal Impact: Yes
+E.   If the answer above is "yes", select (a) or (b) below and initial or detail as applicable
+          (a)   The fiscal impact can be absorbed by Town/Department existing resources set forth in
+                approved Town Annual Budget (example: routine and budgeted procurement of
+                goods/services)*if selecting E (a), please initial then skip items F,G and complete H,I and J
+                   Detail/Initials: AST
+          (b)   The description/explanation of fiscal impact is set forth as follows:
+F.   If the answer to E required description/explanation of fiscal impact (E(b)), please describe
+     total Financial Cost of Funding over ___
+G.    Proposed Source of Funding:
+     Appropriation Account to be Charged:                       A01-1-1440-101-NON-00000 -
+                                                                Engineering - F/T
+     Grant or other Revenue Source:
+     Appropriation Transfer (list account(s) and amount):
+H. Typed Name & Title of Preparer         I. Signature of Preparer                J. Date
+Ashley Striplin-Tio, Town Personnel       Ashley Striplin-Tio                     12/22/2026
+Officer
+K. Accounting Staff Name & Title          L. Signature of Accounting Staff        M. Date
+[SPONSOR]                                 Jeanette DiPaola                        12/29/2026
+                                                                                                            Page 183 of 352
+
+===== packet page 324
+1/5/2027                                                                                        X.68.
+                                      TOWN OF RIVERHEAD
+                                           TB Resolution
+      APPROVES SALARY ADJUSTMENTS FOR NAMED BUILDINGS & GROUNDS EMPLOYEES
+                               None offered the following resolution,
+                                  which was seconded by None
+WHEREAS, the Town of Riverhead recognizes the increased need to attract and retain
+employees; and
+      WHEREAS, the Town Board discussed increasing starting salaries for identified positions
+in specific departments in order to continue to attract talent, while also, recognizing that to retain
+employees in those same positions and departments, would require salary adjustments; and
+       WHEREAS, the Buildings and Grounds division of the Engineering department has been
+identified as an impacted department.
+      NOW THEREFORE BE IT RESOLVED, the Town Board hereby approves a one-time
+adjustment to the named employees effective January 1, 2027 on the accompanying
+spreadsheet; and
+      BE IT FURTHER RESOLVED, that the Town Clerk provide a copy of this resolution to
+Payroll and Personnel; and
+       BE IT FURTHER RESOLVED, all Town Hall Departments may review and obtain a copy
+of this resolution from the electronic storage device and if needed, a certified copy of same from
+the Office of the Town Clerk.
+                                              THE VOTE
+ RESULT:
+ MOVER:    None
+ SECONDER: None
+ AYES:     None
+ NAYS:     None
+                                                                                             Page 324 of 352
+
+===== packet page 325
+                                 FISCAL IMPACT STATEMENT
+                       OF PROPOSED RIVERHEAD TOWN BOARD LEGISLATION
+A.   Type of Legislation: Resolution
+B.   Title of Proposed Legislation: Approves Salary Adjustments for Named Buildings & Grounds Employees
+C.  Purpose of Proposed Legislation: Approves Salary Adjustments for Named Buildings & Grounds
+Employees
+D.    Will the Proposed Legislation have a Fiscal Impact: Yes
+E.   If the answer above is "yes", select (a) or (b) below and initial or detail as applicable
+          (a)   The fiscal impact can be absorbed by Town/Department existing resources set forth in
+                approved Town Annual Budget (example: routine and budgeted procurement of
+                goods/services)*if selecting E (a), please initial then skip items F,G and complete H,I and J
+                   Detail/Initials: AST
+          (b)   The description/explanation of fiscal impact is set forth as follows:
+F.   If the answer to E required description/explanation of fiscal impact (E(b)), please describe
+     total Financial Cost of Funding over ___
+G.    Proposed Source of Funding:
+     Appropriation Account to be Charged:
+     Grant or other Revenue Source:
+     Appropriation Transfer (list account(s) and amount):
+H. Typed Name & Title of Preparer         I. Signature of Preparer                J. Date
+Ashley Striplin-Tio, Town Personnel       Ashley Striplin-Tio                     12/28/2026
+Officer
+K. Accounting Staff Name & Title          L. Signature of Accounting Staff        M. Date
+[SPONSOR]                                 Jeanette DiPaola                        12/29/2026
+                                                                                                            Page 325 of 352
+
+===== packet page 326
+Employee Name         Titles                          New Group/Step
+Ayala, Juan           Maintenance Mechanic II BLDG    7/19
+Rambo,Kevin J         Maintenance Mechanic III BLDG   8/12
+Stoddard,John L       Maintenance Mechanic II BLDG    7/11
+Blackmore,Andrew P    Maintenance Mechanic II BLDG    7/6
+Vance,Thomas E        Maintenance Mechanic III BLDG   8/15
+Bowe,Howard M         Groundskeeper I                 3/12
+Pietramala,Payton G   Maintenance Mechanic II BLDG    7/5
+Falisi,Robert T       Maintenance Mechanic II BLDG    7/6A
+Linnen,Brian A        Custodial Worker III            7/11
+Allen, Tyler          Custodial Worker I              1/4A
+Ramos, Christopher    Maintenance Mechanic II BLDG    7/4A
+Carragher,James H     Custodial Worker I              1/5A
+Neff,Christopher J    Maintenance Mechanic IV BLDG    12/9
+Colon,Michael J       Maintenance Mechanic II BLDG    7/6
+MacIntosh,George J    Maintenance Mechanic IV BLDG    12/9A
+Henderson,Damion D    Custodial Worker II             3/7A
+Noulis,Nicholas J     Maintenance Mechanic II BLDG    7/5
+                                                                       Page 326 of 352
+
+===== packet page 327
+Annual Salary
+      $82,950.20
+     $73,794.95
+     $71,058.74
+     $63,626.58
+     $78,329.12
+     $67,508.09
+     $62,140.14
+     $64,369.79
+     $71,058.74
+     $55,052.36
+     $61,396.93
+     $56,375.18
+     $74,036.02
+      $63,626.58
+     $74,851.34
+     $61,305.84
+     $62,140.14
+                                  Page 327 of 352
+
+===== packet page 328
+1/5/2027                                                                                        X.69.
+                                      TOWN OF RIVERHEAD
+                                           TB Resolution
+             APPROVES SALARY ADJUSTMENTS FOR NAMED HIGHWAY EMPLOYEES
+                               None offered the following resolution,
+                                  which was seconded by None
+     WHEREAS, the Town of Riverhead recognizes the increased need to attract and retain
+employees; and
+      WHEREAS, the Town Board discussed increasing starting salaries for identified positions
+in specific departments in order to continue to attract talent, while also, recognizing that to retain
+employees in those same positions and departments, would require salary adjustments; and
+      WHEREAS, the Highway department has been identified as an impacted department.
+      NOW, THEREFORE, BE IT RESOLVED, the Town Board hereby approves a one-time
+adjustment to the named employees in the accompanying spreadsheet effective January 1,
+2027; and
+      BE IT FURTHER RESOLVED, that the Town Clerk provide a copy of this resolution to
+Payroll and Personnel; and,
+       BE IT FURTHER RESOLVED, all Town Hall Departments may review and obtain a copy
+of this resolution from the electronic storage device and if needed, a certified copy of same from
+the Office of the Town Clerk.
+                                              THE VOTE
+ RESULT:
+ MOVER:    None
+ SECONDER: None
+ AYES:     None
+ NAYS:     None
+                                                                                             Page 328 of 352
+
+===== packet page 329
+                                 FISCAL IMPACT STATEMENT
+                       OF PROPOSED RIVERHEAD TOWN BOARD LEGISLATION
+A.   Type of Legislation: Resolution
+B.   Title of Proposed Legislation: Approves Salary Adjustments for Named Highway Employees
+C.    Purpose of Proposed Legislation: Approves Salary Adjustments for Named Highway Employees
+D.    Will the Proposed Legislation have a Fiscal Impact: Yes
+E.   If the answer above is "yes", select (a) or (b) below and initial or detail as applicable
+          (a)   The fiscal impact can be absorbed by Town/Department existing resources set forth in
+                approved Town Annual Budget (example: routine and budgeted procurement of
+                goods/services)*if selecting E (a), please initial then skip items F,G and complete H,I and J
+                   Detail/Initials: AST
+          (b)   The description/explanation of fiscal impact is set forth as follows:
+F.   If the answer to E required description/explanation of fiscal impact (E(b)), please describe
+     total Financial Cost of Funding over ___
+G.    Proposed Source of Funding:
+     Appropriation Account to be Charged:
+     Grant or other Revenue Source:
+     Appropriation Transfer (list account(s) and amount):
+H. Typed Name & Title of Preparer         I. Signature of Preparer                J. Date
+Ashley Striplin-Tio, Town Personnel       Ashley Striplin-Tio                     12/28/2026
+Officer
+K. Accounting Staff Name & Title          L. Signature of Accounting Staff        M. Date
+[SPONSOR]                                 Jeanette DiPaola                        12/29/2026
+                                                                                                            Page 329 of 352
+
+===== packet page 330
+Employee Name             Titles
+Deon,Ryan A               Automotive Equipment Operator
+Arteaga,David             Construction Equipment Operator
+Lescenski,Christopher J   Construction Equipment Operator
+Hayes,Jarrod P            Highway Labor Crew Leader
+Moreno,Joseph A           Construction Equipment Operator
+Rogers,Nicholas T         Automotive Equipment Operator
+Coach,Elrod H             Construction Equipment Operator
+Smith,Edward L            Automotive Equipment Operator
+Mammina,Nicholas S.       Automotive Equipment Operator
+Sostre,Steven             Automotive Equipment Operator
+Bugge,Christopher M       Sign Painter II
+D'Amara,Neil              Construction Equipment Operator
+Tedesco,Robert L          Construction Equipment Operator
+Witt,Jeffrey E            Construction Equipment Operator
+Osman,David A             Construction Equipment Operator
+Fink,Keith V              Maintenance Mechanic IV HWY
+Shaw,Eric J               Heavy Equipment Operator
+Greenwood,Frank           Heavy Equipment Operator
+Davis,Keith A             Automotive Equipment Operator
+Vance,Scott R             Automotive Equipment Operator
+Sheppard,Joseph M         Heavy Equipment Operator
+Kaiser,Louis A            Heavy Equipment Operator
+Hallock,John L            Automotive Equipment Operator
+Stettner,Robert W         Automotive Equipment Operator
+Bakowski,Parker J         Heavy Equipment Operator
+Wandolowski,William W     Heavy Equipment Operator
+Ward, Elliot              Automotive Equipment Operator
+Guido, Peter              Automotive Equipment Operator
+Zarcone, Anthony          Automotive Equipment Operator
+Wigington,James E         Heavy Equipment Operator
+Riboni, Peter             Automotive Equipment Operator
+Trent, Darian             Automotive Equipment Operator
+McWilliams,Ryan D         Automotive Equipment Operator
+                                                             Page 330 of 352
+
+===== packet page 331
+New Group/Step   Annual Salary
+6/6A                  $63,294.56
+9/16                  $81,355.31
+9/16                  $81,355.31
+12/15                 $83,819.85
+9/15A                 $80,580.20
+6/6                    $62,561.05
+9/15A                 $80,580.20
+6/6                    $62,561.05
+6/7                   $64,028.07
+6/6A                   $63,294.56
+12/15                 $83,819.85
+9/15                   $79,805.10
+9/14A                 $79,029.99
+9/14A                 $79,029.99
+9/13                  $76,704.66
+12/13                  $80,558.57
+7/12                   $72,545.17
+7/11                   $71,058.74
+6/10                   $68,429.13
+6/10A                  $69,162.64
+7/10                   $69,572.31
+7/9A                   $68,829.09
+6/6                    $62,561.05
+6/7A                   $64,761.58
+7/8A                   $67,342.66
+7/8A                   $67,342.66
+6/6                    $62,561.05
+6/6                    $62,561.05
+6/6                    $62,561.05
+7/8A                   $67,342.66
+6/6                    $62,561.05
+6/6                    $62,561.05
+6/7                    $64,028.07
+                                               Page 331 of 352
+
+===== packet page 332
+1/5/2027                                                                                        X.70.
+                                      TOWN OF RIVERHEAD
+                                           TB Resolution
+            APPROVES SALARY ADJUSTMENTS FOR CLERICAL HIGHWAY EMPLOYEES
+                               None offered the following resolution,
+                                  which was seconded by None
+WHEREAS, the Town of Riverhead recognizes the increased need to attract and retain
+employees; and
+      WHEREAS, the Town Board discussed increasing starting salaries for identified positions
+in specific departments in order to continue to attract talent, while also, recognizing that to retain
+employees in those same positions and departments, would require salary adjustments; and
+     WHEREAS, the clerical positions in the Highway department have been identified as an
+impacted area; and
+      NOW THEREFORE BE IT RESOLVED, the Town Board hereby approves a one-time
+adjustment to the named employees in the accompanying spreadsheet effective January 1,
+2027:
+      BE IT FURTHER RESOLVED, that the Town Clerk provide a copy of this resolution to
+Payroll and Personnel; and,
+       BE IT FURTHER RESOLVED, all Town Hall Departments may review and obtain a copy
+of this resolution from the electronic storage device and if needed, a certified copy of same from
+the Office of the Town Clerk.
+                                              THE VOTE
+ RESULT:
+ MOVER:    None
+ SECONDER: None
+ AYES:     None
+ NAYS:     None
+                                                                                             Page 332 of 352
+
+===== packet page 333
+                                 FISCAL IMPACT STATEMENT
+                       OF PROPOSED RIVERHEAD TOWN BOARD LEGISLATION
+A.   Type of Legislation: Resolution
+B.   Title of Proposed Legislation: Approves Salary Adjustments for Clerical Highway Employees
+C.    Purpose of Proposed Legislation: Approves Salary Adjustments for Clerical Highway Employees
+D.    Will the Proposed Legislation have a Fiscal Impact: No
+E.   If the answer above is "yes", select (a) or (b) below and initial or detail as applicable
+          (a)   The fiscal impact can be absorbed by Town/Department existing resources set forth in
+                approved Town Annual Budget (example: routine and budgeted procurement of
+                goods/services)*if selecting E (a), please initial then skip items F,G and complete H,I and J
+                   Detail/Initials: AST
+          (b)   The description/explanation of fiscal impact is set forth as follows:
+F.   If the answer to E required description/explanation of fiscal impact (E(b)), please describe
+     total Financial Cost of Funding over ___
+G.    Proposed Source of Funding:
+     Appropriation Account to be Charged:
+     Grant or other Revenue Source:
+     Appropriation Transfer (list account(s) and amount):
+H. Typed Name & Title of Preparer         I. Signature of Preparer                J. Date
+Ashley Striplin-Tio, Town Personnel       Ashley Striplin-Tio                     12/28/2026
+Officer
+K. Accounting Staff Name & Title          L. Signature of Accounting Staff        M. Date
+[SPONSOR]                                 Jeanette DiPaola                        12/28/2026
+                                                                                                            Page 333 of 352
+
+===== packet page 334
+Employee Name       Titles                     New Group/Step
+McKay, Margaret     Account Clerk              9/19
+Waithiani, Nicole   Administrative Assistant   2/4A
+                                                                Page 334 of 352
+
+===== packet page 335
+Annual Salary
+     $76,479.65
+     $56,995.24
+                                 Page 335 of 352
+
+===== packet page 336
+1/5/2027                                                                                        X.71.
+                                      TOWN OF RIVERHEAD
+                                           TB Resolution
+           APPROVES SALARY ADJUSTMENTS FOR NAMED SENIOR CENTER EMPLOYEES
+                               None offered the following resolution,
+                                  which was seconded by None
+WHEREAS, the Town of Riverhead recognizes the increased need to attract and retain
+employees; and
+      WHEREAS, the Town Board discussed increasing starting salaries for identified positions
+in specific departments in order to continue to attract talent, while also, recognizing that to retain
+employees in those same positions and departments, would require salary adjustments; and
+      WHEREAS, the Seniors department has been identified as an impacted department.
+      NOW, THEREFORE, BE IT RESOLVED, the Town Board hereby approves a one-time
+adjustment to the named employees in the accompanying spreadsheet effective January 1,
+2027; and
+      BE IT FURTHER RESOLVED, that the Town Clerk provide a copy of this resolution to
+Payroll and Personnel; and,
+       BE IT FURTHER RESOLVED, all Town Hall Departments may review and obtain a copy
+of this resolution from the electronic storage device and if needed, a certified copy of same from
+the Office of the Town Clerk.
+                                              THE VOTE
+ RESULT:
+ MOVER:    None
+ SECONDER: None
+ AYES:     None
+ NAYS:     None
+                                                                                             Page 336 of 352
+
+===== packet page 337
+                                 FISCAL IMPACT STATEMENT
+                       OF PROPOSED RIVERHEAD TOWN BOARD LEGISLATION
+A.   Type of Legislation: Resolution
+B.   Title of Proposed Legislation: Approves Salary Adjustments for Named Senior Center Employees
+C.    Purpose of Proposed Legislation: Approves Salary Adjustments for Named Senior Center Employees
+D.    Will the Proposed Legislation have a Fiscal Impact: Yes
+E.   If the answer above is "yes", select (a) or (b) below and initial or detail as applicable
+          (a)   The fiscal impact can be absorbed by Town/Department existing resources set forth in
+                approved Town Annual Budget (example: routine and budgeted procurement of
+                goods/services)*if selecting E (a), please initial then skip items F,G and complete H,I and J
+                   Detail/Initials: AST
+          (b)   The description/explanation of fiscal impact is set forth as follows:
+F.   If the answer to E required description/explanation of fiscal impact (E(b)), please describe
+     total Financial Cost of Funding over ___
+G.    Proposed Source of Funding:
+     Appropriation Account to be Charged:
+     Grant or other Revenue Source:
+     Appropriation Transfer (list account(s) and amount):
+H. Typed Name & Title of Preparer         I. Signature of Preparer                J. Date
+Ashley Striplin-Tio, Town Personnel       Ashley Striplin-Tio                     12/28/2026
+Officer
+K. Accounting Staff Name & Title          L. Signature of Accounting Staff        M. Date
+[SPONSOR]                                 Jeanette DiPaola                        12/29/2026
+                                                                                                            Page 337 of 352
+
+===== packet page 338
+Employee Name             Titles                           New Group/Step
+White,Anthony M           Mini-Bus Driver                  4/12A
+Schwarz,Melissa A         Cook                             2/17A
+Magee,Penelope M          Mini-Bus Driver                  4/13A
+Danowski,Donna            Senior Citizen Aide              2/10A
+Sawaya, Joanna            Senior Citizen Aide              2/13A
+Klein,Charles             Senior Cook                      4/14A
+Giordano,Nancy L          Cook                             2/8
+Widener,Paulette M        Mini-Bus Driver                  4/9
+Griffin,Ethel Elizabeth   Mini-Bus Driver                  4/8A
+Curven,Austin C           Maintenance Mechanic I SENIORS   4/6
+                                                                            Page 338 of 352
+
+===== packet page 339
+Annual Salary
+     $57,934.07
+     $59,418.11
+      $59,087.72
+      $51,944.35
+      $55,147.39
+      $60,241.37
+      $49,275.15
+      $53,896.30
+      $53,319.47
+      $60,343.93
+                                  Page 339 of 352
