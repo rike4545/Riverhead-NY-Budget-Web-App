@@ -20,7 +20,7 @@ import { CSEA_2027, ELECTED_2027, raises2027, type Authorized, type PayrollRow }
 import { policeSettled, triborough, units as laborUnits } from '../../lib/labor-contracts-2027'
 import { PoliceStipulations2027 } from '../../components/PoliceStipulations2027'
 import { WATCH } from '../../lib/police-stipulations-2027'
-import { isDecided, statusPhrase, statusWithVerb, watched } from '../../lib/watched-resolutions'
+import { isDecided, isPartly, statusPhrase, statusWithVerb, watched } from '../../lib/watched-resolutions'
 import { AMENDMENTS, VOTES as AMENDMENT_VOTES } from '../../lib/budget-amendments-2027'
 import lineHistory from '../../public/data/budget-supplement/line-history.json'
 import { UNIFORM_OT, policeOvertimeBudget, type HistoryLine } from '../../lib/police-overtime-budget'
@@ -379,7 +379,7 @@ function Raises2027() {
       </summary>
       <div style={{ padding: '0 18px 18px', color: 'var(--rbl-text-body)', fontSize: 14, lineHeight: 1.6 }}>
         <p style={{ marginTop: 0 }}>
-          {!isDecided(lists) && 'No one’s 2027 salary is official yet. '}The Board’s salary lists for 2027 {statusWithVerb(lists, true)}.{' '}
+          {!isDecided(lists) && !isPartly(lists) && 'No one’s 2027 salary is official yet. '}The Board’s salary lists for 2027 {statusWithVerb(lists, true)}.{' '}
           <a href={`${process.env.NEXT_PUBLIC_BASE_PATH || ''}/pay-and-inflation/#next-year`} style={{ color: 'var(--rbl-link)', fontWeight: 700 }}>What the draft lists would pay each person</a>.
           Contracts and the budget-hearing notice already fix much of it. Of the {r.listed} salaried people on the 2026
           authorized list, outside the elected officials:
@@ -440,7 +440,7 @@ function Raises2027() {
                 <td data-label="People" style={cell}><span>{r.others + r.unmatched}</span></td>
                 <td data-label="2027" className="rbl-stack-prose" style={cell}>
                   <span>
-                    {isDecided(lists) ? 'Set by the January salary lists.' : 'Not set until the Board approves the January salary lists.'} This includes {r.unmatched} whose name could not be matched to a single
+                    {isDecided(lists) ? 'Set by the January salary lists.' : isPartly(lists) ? 'Partly set, by the January salary lists on record so far.' : 'Not set until the Board approves the January salary lists.'} This includes {r.unmatched} whose name could not be matched to a single
                     union in the {r.payrollYear} payroll export.
                   </span>
                 </td>

@@ -44,8 +44,10 @@ for (const item of registry) {
 
   // Every page it names says so.
   // A pending item reads "proposed, not yet voted on" before its meeting and
-  // "with no vote in the published record yet" after it (lib/watched-resolutions.ts).
-  const phrases = r.status === 'pending' ? ['proposed, not yet voted on', 'with no vote in the published record yet'] : [{ adopted: 'approved by the Town Board', mixed: 'approved by the Town Board. Not approved:', tabled: 'tabled by the Town Board', failed: 'not approved by the Town Board' }[r.status]]
+  // "with no vote in the published record yet" after it (lib/watched-resolutions.ts). A set with some of its votes
+  // recorded says how many, so that a page can't say none was voted on.
+  const partly = r.status === 'pending' && each.some((x) => x.status !== 'pending')
+  const phrases = partly ? [`only partly in the published record: of ${each.length} on the Town Board’s`] : r.status === 'pending' ? ['proposed, not yet voted on', 'with no vote in the published record yet'] : [{ adopted: 'approved by the Town Board', mixed: 'approved by the Town Board. Not approved:', tabled: 'tabled by the Town Board', failed: 'not approved by the Town Board' }[r.status]]
   for (const page of item.pages) {
     const html = join(root, 'out', page, 'index.html')
     if (!existsSync(html)) { fail(`${item.id}: ${page} was not built`); continue }

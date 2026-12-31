@@ -43,6 +43,9 @@ const authorized = JSON.parse(readFileSync(path('public/data/salary/authorized-2
 const payroll = JSON.parse(readFileSync(path('public/data/payroll/records.json'), 'utf8')).records
 const r = raises2027(authorized, payroll)
 const lists = JSON.parse(readFileSync(path('public/data/watched-resolutions.json'), 'utf8')).items.find((w) => w.id === 'salary-lists-2027')
+// Before a vote no 2027 salary is official; once the record has some of the votes, the page must not still say so.
+const partly = lists.status === 'pending' && lists.each.some((r) => r.status !== 'pending')
+const salaryLine = partly ? 'The Board’s salary lists for 2027 are only partly in the published record' : lists.status === 'pending' ? 'No one’s 2027 salary is official yet. The Board’s salary lists for 2027 are' : 'The Board’s salary lists for 2027 were'
 if (r.csea.length < 100) fail(`only ${r.csea.length} CSEA members matched to the payroll; the name match has broken`)
 if (r.cseaPctRange && r.cseaPctRange[1] > 6) fail(`a CSEA raise of ${r.cseaPctRange[1].toFixed(1)}% means a stipend or part-time rate got the flat $1,000`)
 const built = 'out/payroll/index.html'
@@ -52,9 +55,10 @@ else {
   const i = html.indexOf('data-raises-2027')
   const text = i === -1 ? '' : html.slice(i).replace(/<!-- -->/g, '').replace(/<[^>]+>/g, ' ').replace(/&#x27;/g, "'").replace(/&amp;/g, '&').replace(/\s+/g, ' ')
   if (!text) fail('/payroll/ has no 2027 raises section')
-  for (const s of [money(r.cseaTotal), `${r.csea.length}`, `${r.pba} PBA, ${r.soa} SOA`, ...ELECTED_2027.rows.map((e) => money(e.y2027)), lists.status === 'pending' ? 'No one’s 2027 salary is official yet. The Board’s salary lists for 2027 are' : 'The Board’s salary lists for 2027 were']) {
+  for (const s of [money(r.cseaTotal), `${r.csea.length}`, `${r.pba} PBA, ${r.soa} SOA`, ...ELECTED_2027.rows.map((e) => money(e.y2027)), salaryLine]) {
     if (text && !text.includes(s)) fail(`the 2027 raises section does not show ${s}`)
   }
+  if (partly && text.includes('No one’s 2027 salary is official yet')) fail('the page says no 2027 salary is official, but the record has some of the lists approved')
   for (const c of r.csea) if (text && !text.includes(c.name)) fail(`the CSEA list leaves out ${c.name}`)
 }
 

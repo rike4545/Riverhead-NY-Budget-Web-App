@@ -43,6 +43,9 @@ const longDate = (iso: string) =>
 /** True once the meeting day is over (the site is rebuilt after every meeting sync). */
 const meetingPassed = (w: Watched) => new Date().toISOString().slice(0, 10) > w.meetingDate
 
+/** True while the record has the votes on some of a set of resolutions and not yet the others. */
+export const isPartly = (w: Watched) => w.status === 'pending' && (w.each ?? []).some((r) => r.status !== 'pending')
+
 /** "Resolutions 2027-8 to 2027-15" when the numbers run on, or the list of them. */
 function numbered(each: NonNullable<Watched['each']>): string {
   const nums = each.map((r) => r.number).filter((n): n is string => n !== null)
@@ -69,6 +72,12 @@ export function statusPhrase(w: Watched): string {
     // passed, "not yet voted on" may be untrue: the minutes may simply not be
     // out yet, so say only what the record shows.
     default: {
+      if (isPartly(w)) {
+        const count = (...s: WatchStatus[]) => w.each!.filter((r) => s.includes(r.status)).length
+        const said = (n: number, one: string, more: string) => `${n} ${n === 1 ? one : more}`
+        const not = count('tabled', 'failed')
+        return `only partly in the published record: of ${w.each!.length} on the Town Board’s ${longDate(w.meetingDate)} agenda, ${said(count('adopted'), 'was', 'were')} approved, ${not ? `${said(not, 'was', 'were')} not, ` : ''}and ${said(count('pending'), 'has', 'have')} no vote recorded yet`
+      }
       const num = w.number ? ` (Resolution ${w.number})` : ''
       return meetingPassed(w)
         ? `on the Town Board’s ${longDate(w.meetingDate)} agenda${num}, with no vote in the published record yet`
@@ -83,4 +92,4 @@ export const isDecided = (w: Watched) => w.status !== 'pending'
 export const statusWithVerb = (w: Watched, many = false) => `${isDecided(w) ? (many ? 'were' : 'was') : many ? 'are' : 'is'} ${statusPhrase(w)}`
 
 /** Before the meeting, the Board "votes"; after it, with or without a published result, it "voted" or had the item on its agenda. */
-export const isAhead = (w: Watched) => w.status === 'pending' && !meetingPassed(w)
+export const isAhead = (w: Watched) => w.status === 'pending' && !isPartly(w) && !meetingPassed(w)
