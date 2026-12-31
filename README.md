@@ -143,7 +143,7 @@ file, `web/lib/site-menu.ts`.
 
 - [Savings and reserves](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/reserves/): the five kinds of fund balance, the Town's own reserve rules beside its neighbors', what the Board has already committed, and one way to use what is left, once.
 - [How savings were used](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/fund-balance-draws/): every 2026 resolution that spent savings, and what it paid for.
-- [Projects and borrowing](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/capital-debt/): every bond and note the Town owed at the close of 2025, the repayment schedule through 2053, and a calculator for two ways to pay for a project.
+- [Projects and borrowing](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/capital-debt/): every bond and note the Town owed at the close of 2025, the $66.4 million of borrowing the Board has approved that isn't in bonds yet, the repayment schedule through 2053, and what a new borrowing would cost at each law firm's prices.
 - [Capital spending, 2019 to 2025](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/capital-spending/): seven years of the Capital Projects Fund, $41,503,945, reconciled to the audits: what it bought, who paid, why it ran below zero, how the first reports to the State differ, and what 13 finished projects cost. No published record gives spending for every project, and the page has the request that would get it.
 - [Credit rating](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/credit-rating/): Riverhead's Aa2 beside Brookhaven's AAA and other Suffolk towns, the State Comptroller's fiscal stress score, and steps that match what the rating agencies weigh.
 
@@ -187,7 +187,7 @@ file, `web/lib/site-menu.ts`.
 
 - [Employee pay and overtime](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/payroll/): what each employee was paid, 2018–2025 (base, overtime and total), the salaries the Board set for 2025 and 2026, and every raise between them. Other tabs cover overtime and staffing, payments for unused leave and police pay steps.
 - [Top earners and overtime](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/top-earners/): how many people the Town paid $100,000 and $200,000 or more, how much of it was overtime and buy-outs, and how Riverhead compares with Newsday's 2025 count of Long Island's towns and cities.
-- [Pay and inflation](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/pay-and-inflation/): every salary on the Town's 2026 list beside what the same job paid in 2019, in today's dollars. Which jobs buy less now, which buy more, whether the Town is saving money by it, and what the contracts through 2030 need to keep up.
+- [Pay and inflation](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/pay-and-inflation/): every salary on the Town's 2026 list beside what the same job paid in 2019, in today's dollars. Which jobs buy less now, which buy more, whether the Town is saving money by it, the raises proposed for 2027, pay by the hour, every step on the pay scales, and what the contracts through 2030 need to keep up.
 - [Management pay and benefits](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/management-compensation/): the December 2025 vote that made health premiums fully Town-paid for four appointed positions, and the raises two of them got three weeks later.
 - [Supervisor's office pay compared](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/supervisor-office-pay/): the 2026 salaries of five roles in the Supervisor's office, beside the same roles in Southampton, Southold, Smithtown, Huntington and Brookhaven, each from that town's own records.
 
@@ -747,7 +747,8 @@ resolutions and their votes off the site.
 | `parse_salary_schedule.py` / `parse_salary_2026.py` | The salaries the Board set each January, 2018 to 2026, and the raises from 2025 to 2026 |
 | `parse_payroll.py` | Per-employee actual pay 2018–2025 (from slimmed CSVs in `etl/data/`) |
 | `build_top_earners.py` | Who the Town paid the most, counted the way Newsday counts it |
-| `build_pay_and_inflation.py` | What each 2026 salary's job paid in 2019, from the Board's salary lists and the union contracts |
+| `build_pay_and_inflation.py` | What each 2026 salary's job paid in 2019, from the Board's salary lists and the union contracts, with the pay proposed for 2027, the hours behind an hourly rate and the pay scales |
+| `salary_rows_missed.py` / `salary_draft_2027.py` / `pay_scale.py` | Read by the script above: the salaries the list parsers skip (the sewer district's), the draft 2027 lists and raises, and the civilian contract's steps and work weeks |
 | `analyze_buyout.py` | Cost and likely savings of the 2026 retirement incentive |
 
 **Elections, campaign money and land**
