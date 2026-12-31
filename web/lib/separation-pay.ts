@@ -9,11 +9,10 @@
 // ---------------------------------------------------------------------------
 // A reasonable suspicion about municipal payroll is that overtime functions as
 // informal salary inflation — that people run up overtime late in a career to
-// lift a pension. In Riverhead's data that is NOT what happens: median
-// final-year overtime is well under the same person's own prior average, so
-// overtime FALLS at the end of a career (see lib/overtime-staffing.ts).
+// lift a pension. Riverhead's data doesn't show that either way: very few
+// officers have a full last year to compare (see lib/overtime-staffing.ts).
 //
-// The end-of-career money is in a different column. Every payroll record has a
+// The end-of-career money that does show up is in a different column. Every payroll record has a
 // residual — gross minus base minus overtime — and in a separation year that
 // residual is frequently many times the person's own career norm. That residual
 // is where accrued-leave payouts live.

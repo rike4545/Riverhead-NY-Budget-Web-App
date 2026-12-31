@@ -28,6 +28,7 @@
 // staffing by premium rather than by headcount.
 
 import recordsJson from '../public/data/payroll/records.json'
+import { count } from './office-terms'
 import { personOf } from './payroll'
 
 // FLSA / contract overtime premium. Overtime hours cost 1.5x the straight-time
@@ -197,38 +198,39 @@ export const individualRatioCheck = (() => {
 })()
 
 // ---------------------------------------------------------------------------
-// The pension-spike test: does overtime climb at the end of a career?
+// Does overtime climb at the end of a career?
 // ---------------------------------------------------------------------------
-// If overtime were being used to inflate a final average salary, a person's last
-// years would run hot against their own history. Measured per person against
-// their own baseline, so a habitually high earner doesn't register as a spike.
-export const finalYearOvertimeCheck = (() => {
+// If officers ran up overtime to lift a final average salary, their last year
+// would run high against their own history. Each one who left is set against
+// their own earlier years, so a habitually high earner doesn't count as climbing.
+// Most leave partway through a year, which can't be compared, so very few are
+// left to judge by. The page gives that number and claims no more than it shows.
+const FULL_YEAR = 40_000
+export const endOfCareerOvertime = (() => {
   const byPerson: Record<string, Raw[]> = {}
-  for (const r of records) {
-    if (!(SWORN_UNIONS as readonly string[]).includes(r.u)) continue
-    byPerson[personOf(r)] = (byPerson[personOf(r)] ?? []).concat(r)
-  }
-  const ratios: number[] = []
+  for (const r of records) byPerson[personOf(r)] = (byPerson[personOf(r)] ?? []).concat(r)
+  let left = 0, compared = 0, above = 0
   for (const name of Object.keys(byPerson)) {
-    const ys = byPerson[name].slice().sort((a, b) => a.y - b.y)
+    const all = byPerson[name].slice().sort((a, b) => a.y - b.y)
+    const ys = all.filter((r) => (SWORN_UNIONS as readonly string[]).includes(r.u))
+    if (all[all.length - 1].y >= latestYear || ys.length < 3) continue // still employed, or too short
+    left += 1
     const last = ys[ys.length - 1]
-    if (last.y >= 2025 || ys.length < 3) continue // still employed, or too short
-    // Part-year records distort the ratio at both ends; require full-year pay.
-    const prior = ys.slice(0, -1).filter((r) => r.r > 40_000).map((r) => r.o)
-    if (!prior.length || last.r < 40_000) continue
-    const avg = prior.reduce((s, x) => s + x, 0) / prior.length
-    if (avg > 0) ratios.push(last.o / avg)
+    const prior = ys.slice(0, -1).filter((r) => r.r > FULL_YEAR).map((r) => r.o)
+    const average = prior.reduce((s, x) => s + x, 0) / (prior.length || 1)
+    if (last.r < FULL_YEAR || average <= 0) continue
+    compared += 1
+    if (last.o > average) above += 1
   }
-  ratios.sort((a, b) => a - b)
-  const mid = Math.floor(ratios.length / 2)
-  const medianRatio = ratios.length
-    ? (ratios.length % 2 ? ratios[mid] : (ratios[mid - 1] + ratios[mid]) / 2)
-    : 0
-  return {
-    sampleSize: ratios.length,
-    medianRatio,
-    shareAboveOwnAverage: ratios.length ? ratios.filter((r) => r > 1).length / ratios.length : 0,
-  }
+  return { left, compared, above }
+})()
+
+/** The same in words, for the Separation Pay tab. */
+export const endOfCareerFinding = (() => {
+  const { left, compared, above } = endOfCareerOvertime
+  if (compared * 2 > left || above === 0 || above === compared) throw new Error('overtime-staffing: the end-of-career figures no longer fit the sentence about them')
+  const cap = (s: string) => s[0].toUpperCase() + s.slice(1)
+  return `Riverhead’s records don’t show that either way. Of the ${left} police officers who left with at least three years on record, most went partway through a year, so only ${count(compared)} have a full last year to compare. ${cap(count(above))} had more overtime in it than in their average earlier year, and ${count(compared - above)} had less.`
 })()
 
 // ---------------------------------------------------------------------------

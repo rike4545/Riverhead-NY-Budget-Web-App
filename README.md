@@ -864,7 +864,9 @@ from other projects.
   another way from one year to the next, such as a middle initial added in 2022 or a new
   surname. The site had counted most of them as one person leaving and another being hired.
   Turnover for 2022 is 13.4%, not 18.9%. The Separation Pay tab now looks at 235 departures,
-  not 260.
+  not 260. It also said overtime falls at the end of a career, from ten police officers.
+  Seven of them still worked for the Town, and the other three are too few to show a pattern
+  either way, so the tab says that instead.
 
 #### Everyone the Town has hired since 2009
 - **[Titles and promotions](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/job-history/)**

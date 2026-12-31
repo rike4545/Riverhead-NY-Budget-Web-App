@@ -35,7 +35,7 @@ export type SeparationPayProps = {
   caveats: string[]
   whatWouldSettleIt: { document: string; line: string; ask: string }
   unionLabels: Record<string, string>
-  overtimeFinalYearRatio: number
+  endOfCareerFinding: string
 }
 
 const usd = (n: number) => new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(n)
@@ -71,12 +71,9 @@ export default function SeparationPay(p: SeparationPayProps) {
       <section style={{ background: 'var(--rbl-info-bg)', border: '1px solid var(--rbl-info-border)', borderRadius: 14, padding: '16px 18px' }}>
         <strong style={{ color: 'var(--rbl-title)', fontSize: 16 }}>Where end-of-career money shows up</strong>
         <p style={{ color: 'var(--rbl-info-text)', fontSize: 14.5, lineHeight: 1.65, margin: '6px 0 0' }}>
-          A common suspicion about municipal payroll is that people run up overtime late in a career to lift a pension.
-          In Riverhead&apos;s records that is <strong>not</strong> what happens: median final-year overtime is about{' '}
-          <strong>{p.overtimeFinalYearRatio.toFixed(2)}×</strong> the same person&apos;s own prior average, meaning
-          overtime <em>falls</em> at the end of a career. The end-of-career money is in a different column entirely:
-          the residual left when you subtract base pay and overtime from gross pay. That is where accrued-leave payouts
-          live.
+          A common suspicion about municipal payroll is that people run up overtime late in a career to lift a pension.{' '}
+          {p.endOfCareerFinding} The money that does show up is in a different column: what is left when you subtract
+          base pay and overtime from gross pay. Payments for unused leave are in it.
         </p>
       </section>
 

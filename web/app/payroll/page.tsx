@@ -7,7 +7,7 @@ import SeeThroughNY from '../../components/SeeThroughNY'
 import { payrollYears, unionLabels } from '../../lib/payroll'
 import {
   rankTrends, flaggedRanks, costComparisons, individualRatioCheck, totalOpportunityMid,
-  BENEFIT_LOAD, OT_PREMIUM, latestYear, caveats, sourceNote, finalYearOvertimeCheck,
+  BENEFIT_LOAD, OT_PREMIUM, latestYear, caveats, sourceNote, endOfCareerFinding,
 } from '../../lib/overtime-staffing'
 import {
   separationSummary, compensatedAbsences, liabilityOneYearChange, liabilityTwoYearChange,
@@ -83,7 +83,7 @@ export default function PayrollPage() {
           caveats: separationCaveats,
           whatWouldSettleIt,
           unionLabels,
-          overtimeFinalYearRatio: finalYearOvertimeCheck.medianRatio,
+          endOfCareerFinding,
         }}
       />
       <PayrollPrivacy />
