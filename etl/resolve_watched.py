@@ -16,6 +16,11 @@ Status is only what the official record says:
   tabled    the record shows it tabled
   failed    the record shows a vote that did not adopt it
 
+An item with "every": true covers each resolution its phrase matches, such as the
+January salary lists, instead of the one it must otherwise single out. It stays
+pending until all of them have a vote, and reads "mixed" if they went different
+ways; "each" lists them.
+
 Run after refresh_meeting_records.py (sync-meetings.yml does):
     python3 etl/resolve_watched.py
 """
@@ -44,6 +49,8 @@ def status_of(vote):
 def resolve(item, meetings_dir=MEETINGS):
     out = {k: item[k] for k in ("id", "meetingDate", "agendaItem", "match", "pages", "followUps")}
     out.update(status="pending", number=None, title=None, voteTag=None, ayes=None, nays=None, note=None)
+    if item.get("every"):
+        out["each"] = []
     record = meetings_dir / f"{item['meetingDate']}-fiscal.json"
     if not record.exists():
         out["note"] = "The meeting has no parsed record yet."
@@ -53,6 +60,13 @@ def resolve(item, meetings_dir=MEETINGS):
     hits = [r for r in resolutions if phrase in (r.get("title") or "").lower()]
     if not hits:
         out["note"] = "The meeting's record has no resolution with this title."
+        return out
+    if item.get("every"):
+        out["each"] = [{"number": r.get("number"), "title": r.get("title"), "status": status_of(r.get("vote"))} for r in hits]
+        found = {r["status"] for r in out["each"]}
+        out["status"] = "pending" if "pending" in found else "mixed" if len(found) > 1 else found.pop()
+        if out["status"] == "pending":
+            out["note"] = f"{sum(r['status'] == 'pending' for r in out['each'])} of {len(hits)} resolutions have no vote recorded yet."
         return out
     if len(hits) > 1:
         # Two resolutions sharing the phrase is ambiguous: say so rather than pick one.
