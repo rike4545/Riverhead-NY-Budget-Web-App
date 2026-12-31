@@ -66,6 +66,11 @@ copy.
   Brookhaven Airport reported would have read as Riverhead's own when Gabreski's
   report said nothing about the sky.)
 
+- Show an hourly rate of pay to four decimals, as the Town prints one ($31.0611), on
+  the website and in both apps: `perHour` in `web/lib/pay-and-inflation.ts` and in the
+  iPhone app's `PayAndInflationView.swift`. A rate quoted from a resolution stays as the
+  resolution has it. (2026-12-31: the salary lookup rounded each rate to the cent.)
+
 ## Design
 
 - Check every new or changed control in dark mode as well as light, and put
