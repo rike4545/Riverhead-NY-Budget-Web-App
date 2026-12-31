@@ -99,6 +99,12 @@ python3 etl/build_search_index.py && python3 etl/write_meta.py
   them. Update it after an election, an appointment or a resignation:
   `/board-attendance/` counts by it, and would show someone who has left office
   as absent.
+- Who has held which Town job since 2009 is in `etl/data/salary/january-lists.csv` and
+  `job-changes.json` (read through `etl/job_records.py`), checked by hand against the
+  resolutions. Correct a title or add a vote there, never in a built file. Then run
+  `parse_salary_schedule.py`, `parse_salary_2026.py`, `parse_payroll.py`,
+  `build_job_history.py`, `build_pay_and_inflation.py` and `build_top_earners.py`,
+  in that order.
 - `draft-board-followups` runs a Claude agent on decided watched resolutions
   and new on-topic resolutions (`etl/data/agent-topics.json`) and opens a
   draft PR for the owner. It never merges; review its PRs like any other.
