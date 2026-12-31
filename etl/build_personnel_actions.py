@@ -43,6 +43,8 @@ OUT = ROOT / "web/public/data/meetings/personnel-actions.json"
 
 # The kinds of action, by the words of the resolution's title, most specific first.
 KINDS = (
+    # First, because a vote to let someone return to work also recites the charges.
+    ("reinstatement", re.compile(r"reinstat|return to (?:work|duty)", re.I)),
     ("discipline", re.compile(r"disciplin|charges", re.I)),
     ("suspension", re.compile(r"suspen", re.I)),
     ("termination", re.compile(r"terminat", re.I)),
@@ -79,7 +81,8 @@ def resolutions(text):
             if re.search(r"offered the following", line, re.I):
                 break
             title.append(line)
-        result = re.search(r"RESULT:\s*([^\n]*)", body)
+        # On its own line: an agenda packet can leave it blank, and the next line names the mover.
+        result = re.search(r"RESULT:[ \t]*([^\n]*)", body)
         yield {
             "number": h.group(1),
             "title": re.sub(r"\s+", " ", " ".join(title)).strip(),
@@ -88,12 +91,15 @@ def resolutions(text):
         }
 
 
-def quote(body, number):
-    """The resolution's own sentence that names the file number."""
+def quote(body, number, act=False):
+    """The resolution's own sentence that names the file number: the first, or with
+    `act` the first that does something (RESOLVED) rather than recites (WHEREAS)."""
     flat = re.sub(r"\s+([,;])", r"\1", re.sub(r"\s+", " ", body))
-    at = re.search(r"GFZ\s*#?\s*" + number, flat)
-    if not at:
+    named = list(re.finditer(r"GFZ\s*#?\s*" + number, flat))
+    if not named:
         return None
+    acts = [m for m in named if flat.rfind("RESOLVED", 0, m.start()) > flat.rfind("WHEREAS", 0, m.start())]
+    at = acts[0] if act and acts else named[0]
     start = max(flat.rfind("WHEREAS", 0, at.start()), flat.rfind("RESOLVED", 0, at.start()))
     stop = flat.find(";", at.end())
     stop2 = flat.find(". ", at.end())
@@ -297,6 +303,14 @@ def review_state(action, reviews, today):
     return "publish", r
 
 
+def published_result(date, number):
+    """The vote on a resolution as this site's meeting record has it, from the minutes, for a packet that leaves it blank."""
+    path = OUT.parent / f"{date}.json"
+    if not path.exists():
+        return None
+    return next(((r.get("result") or "").strip() or None for r in json.loads(path.read_text()).get("resolutions") or [] if r.get("number") == number), None)
+
+
 def build():
     roster = load_roster()
     jobs = load_latest_jobs()
@@ -336,8 +350,9 @@ def build():
                     "title": r["title"],
                     "kind": kind,
                     "fileNumber": number,
-                    "quote": quote(r["body"], number),
-                    "result": r["result"],
+                    # A reinstatement opens by reciting the charges, so its quotation is what the Board did.
+                    "quote": quote(r["body"], number, act=kind == "reinstatement"),
+                    "result": r["result"] or published_result(meeting_date(path), r["number"]),
                     "people": people,
                     "source": path.relative_to(ROOT).as_posix(),
                 }

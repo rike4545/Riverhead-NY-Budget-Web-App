@@ -164,6 +164,7 @@ type PersonnelAction = Omit<(typeof personnelActions.actions)[number], 'later' |
 }
 
 const KIND_LABEL: Record<string, string> = {
+  reinstatement: 'Reinstatement',
   discipline: 'Disciplinary charges',
   suspension: 'Suspension',
   termination: 'Termination',
@@ -195,10 +196,10 @@ function PersonnelActions() {
       </summary>
       <div style={{ padding: '0 18px 18px', color: 'var(--rbl-text-body)', fontSize: 14, lineHeight: 1.6 }}>
         <p style={{ marginTop: 0 }}>
-          These Town Board resolutions take a disciplinary, termination, separation or similar action and name the employee only by payroll
+          These Town Board resolutions take a disciplinary, reinstatement, termination, separation or similar action and name the employee only by payroll
           file number. Where the Town’s payroll roster gives that number to one person, and a review has checked the match, the name is shown
           with that person’s latest title and department in the payroll exports. {named} of the {actions.length} are named
-          {waiting > 0 ? `; ${waiting} await review and show no name` : ''}.
+          {waiting > 0 ? `; ${waiting} ${waiting === 1 ? 'awaits review and shows' : 'await review and show'} no name` : ''}.
         </p>
         <p>
           <strong>A resolution is an action, not a finding.</strong> Disciplinary charges are allegations until they are decided, and a

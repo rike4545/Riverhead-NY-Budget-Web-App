@@ -140,6 +140,9 @@ for (const a of personnel.actions) {
   if (!want.length && a.review?.state !== 'no-match') fail(`${a.resolution}: GFZ${a.fileNumber} is not on the roster but is marked ${a.review?.state}`)
   for (const re of REDACTABLE) if (re.test(a.quote ?? '')) fail(`${a.resolution}: the quotation carries something the law requires police agencies to redact`)
   if (!KIND_CONTEXT[a.kind]) fail(`${a.resolution}: no note on what a ${a.kind} means`)
+  // A vote to let someone return to work also recites the charges, and must not be listed as charges.
+  if (/reinstat/i.test(a.title) && a.kind !== 'reinstatement') fail(`${a.resolution} is a reinstatement, listed as ${a.kind}`)
+  if (a.result && !/adopted|approved|unanimous|failed|defeated|tabled|withdrawn/i.test(a.result)) fail(`${a.resolution}: “${a.result}” is not the result of a vote`)
   if (!readFileSync(path('..', a.source), 'utf8').includes(a.fileNumber)) fail(`${a.resolution}: ${a.source} does not cite GFZ${a.fileNumber}`)
 }
 // Every review is for an action still in the table.
