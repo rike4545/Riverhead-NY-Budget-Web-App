@@ -3,10 +3,11 @@
 // payroll they are built from.
 //
 // The two tables list only the years the Town's own export reports a title or a
-// department. Every earlier value in this dataset was carried back from a later
-// year (etl/parse_payroll.py, carry_forward_static_fields), and counting those
-// years once published a 2018 roster of only the people still employed in 2022,
-// with a "change since 2018" built on it.
+// department. Earlier years take theirs from the Board's resolutions or from
+// another year (etl/payroll_titles.py; departments, etl/parse_payroll.py), in
+// other words than the export's and not for everyone. Counting those years once
+// published a 2018 roster of only the people still employed in 2022, with a
+// "change since 2018" built on it.
 //
 // The organization chart (lib/org-chart.ts) places the payroll's department
 // codes into the Town's offices and departments by hand, so a code the Town

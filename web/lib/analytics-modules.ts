@@ -4,6 +4,7 @@ import { AUDIT_2025 } from './audits'
 // NOTE: import the small payroll summary directly — pulling in lib/payroll.ts
 // would drag the full 500KB records file into every page that shows KPIs.
 import payrollSummary from '../public/data/payroll/summary.json'
+import meetingIndex from '../public/data/meetings/index.json'
 
 export type AnalyticsModule = {
   name: string
@@ -24,7 +25,7 @@ export const analyticsModules: AnalyticsModule[] = [
   {
     name: 'Town Board Voting Records',
     status: 'active',
-    description: 'Every recorded Town Board vote since January 2025 (39 meetings and 1,672 resolutions with results, movers, seconders, and how each member voted) plus per-member career records listing every dissent and abstention.',
+    description: `Every Town Board vote on record since January 2025, and at the first meetings of 2022, 2023 and 2024: ${meetingIndex.totals.votes.toLocaleString()} votes, with the result, mover, seconder and how each member voted. Each member has a career record listing every dissent and abstention.`,
     sourceBasis: 'Official meeting minutes, fetched automatically every week from the Town’s CivicClerk portal and parsed into structured votes.',
     nextStep: 'Extend backfill to pre-2025 meetings and tag budget-related resolutions.',
   },

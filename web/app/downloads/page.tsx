@@ -2,6 +2,7 @@ import PageShell from '../../components/PageShell'
 import PlainCallout from '../../components/PlainCallout'
 import { generalFund } from '../../lib/general-fund'
 import { budgetHistory } from '../../lib/budget-history'
+import { downloadRows } from '../../lib/download-files'
 
 const base = process.env.NEXT_PUBLIC_BASE_PATH || ''
 const card = { background: 'var(--rbl-surface)', border: '1px solid var(--rbl-border-subtle)', borderRadius: 16, padding: 18 } as const
@@ -11,60 +12,65 @@ export const metadata = {
   description: 'Download Riverhead budget, payroll, salary, voting and financial-report data as CSV, JSON or curated ZIP research packets.',
 }
 
+// Each count is taken from the file itself when the site is built
+// (scripts/verify-downloads.mjs counts them again on the finished page).
+const rows = (file: string) => `${downloadRows(file).length.toLocaleString()} rows`
+const different = (file: string, column: string) => new Set(downloadRows(file).map((r) => r[column])).size
+
 const datasets = [
   {
     file: 'payroll_actual_2018_2025.csv',
     title: 'Actual payroll, 2018–2025',
-    rows: '5,993 rows',
-    desc: 'Every employee-year: base pay, overtime, gross pay, union, and (from 2022) department and title.',
+    rows: `${rows('payroll_actual_2018_2025.csv')}, one for each person in each year`,
+    desc: 'Everyone the Town paid in each year: base pay, overtime, gross pay, union, department and title. The Town’s own report has titles from 2022 on. For 2018 to 2021 the last column, title_source, says which Board resolution, January list or other year each title is from. A title is blank where no record settles it.',
     json: `${base}/data/payroll/records.json`,
   },
   {
     file: 'authorized_salary_2026.csv',
     title: 'Board-authorized salaries, 2026',
-    rows: '362 rows',
+    rows: rows('authorized_salary_2026.csv'),
     desc: 'The base salary the Town Board set for each position in the January 2026 salary resolutions.',
     json: `${base}/data/salary/authorized-2026.json`,
   },
   {
     file: 'authorized_salary_2025.csv',
     title: 'Board-authorized salaries, 2025',
-    rows: '345 rows',
+    rows: rows('authorized_salary_2025.csv'),
     desc: 'Same, from the January 2025 salary resolutions (2025-8 through 2025-18).',
     json: `${base}/data/salary/authorized-2025.json`,
   },
   {
     file: 'salary_raises_2025_to_2026.csv',
     title: 'Raises, 2025 → 2026',
-    rows: '362 rows',
+    rows: rows('salary_raises_2025_to_2026.csv'),
     desc: 'Each position’s authorized salary in both years, the raise in dollars and percent, and whether the title changed (promotion).',
     json: `${base}/data/salary/comparison-2025-2026.json`,
   },
   {
     file: 'town_board_votes.csv',
     title: 'Town Board voting record',
-    rows: '1,672 votes · 39 meetings',
-    desc: 'Every resolution voted on since January 2025: the result, mover, seconder, and how each member voted.',
+    rows: `${downloadRows('town_board_votes.csv').length.toLocaleString()} votes at ${different('town_board_votes.csv', 'meeting_date')} meetings`,
+    desc: 'Every resolution voted on since January 2025, and at the first meetings of 2022, 2023 and 2024: the result, mover, seconder, and how each member voted.',
     json: `${base}/data/meetings/index.json`,
   },
   {
     file: 'board_member_voting_records.csv',
     title: 'Board member career records',
-    rows: '6 members, by year',
+    rows: `${different('board_member_voting_records.csv', 'member')} members, by year`,
     desc: 'Each member’s yes/no/abstain/absent tallies per year, aggregated from every meeting on record.',
     json: `${base}/data/meetings/members.json`,
   },
   {
     file: 'budget_line_items_2020_2026.csv',
     title: 'Budget line items, 2020–2026',
-    rows: '848 rows',
+    rows: rows('budget_line_items_2020_2026.csv'),
     desc: 'Every account line in the 2026 adopted budget with its adopted amount in each year back to 2020.',
     json: `${base}/data/subaccounts/index.json`,
   },
   {
     file: 'fund_appropriations_2020_2026.csv',
     title: `Fund appropriations, ${budgetHistory.years[0]}–${budgetHistory.years[budgetHistory.years.length - 1]}`,
-    rows: '19 funds',
+    rows: `${rows('fund_appropriations_2020_2026.csv').replace(' rows', '')} funds`,
     desc: 'Total adopted spending for every operating fund, each year.',
     json: `${base}/data/history/fund-appropriations.json`,
   },
@@ -79,7 +85,7 @@ const datasets = [
   {
     file: 'afr_actual_results_2023_2025.csv',
     title: 'Actual results (AFR), 2023–2025',
-    rows: '14 funds × 3 years',
+    rows: `${different('afr_actual_results_2023_2025.csv', 'fund_code')} funds × ${different('afr_actual_results_2023_2025.csv', 'year')} years`,
     desc: 'Actual year-end revenues, spending, surplus/deficit, and ending fund balance from the Annual Financial Report.',
     json: `${base}/data/afr/2025.json`,
   },

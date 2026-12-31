@@ -39,16 +39,26 @@ def build():
         years = sorted({r["y"] for r in p["records"]})
         span = f"{years[0]}_{years[-1]}" if years else "actual"
 
+        def title_source(r):
+            flags = r.get("i", "")
+            if not r["t"]:
+                return ""
+            if "t" in flags:
+                return "carried from another year"
+            if "T" in flags:
+                return f"Resolution {r['q']}" if r.get("q") else "January salary list"
+            return "payroll export"
+
         def payroll_row(r):
             k = r.get("k") or [0, 0, 0, 0, 0]
             other = round(r["g"] - r["r"] - r["o"], 2)
             misc = round(other - sum(k), 2)
             return [r["y"], r["n"], r["d"], r["t"], r["c"], r["u"], r["r"], r["o"],
-                    k[0], k[1], k[2], k[3], k[4], misc, r["g"]]
+                    k[0], k[1], k[2], k[3], k[4], misc, r["g"], title_source(r)]
 
         write(f"payroll_actual_{span}.csv",
               ["year", "name", "department", "title", "pay_class", "union", "regular", "overtime",
-               "longevity", "holiday_differential", "stipends", "buyouts", "retro", "other_adjustments", "gross"],
+               "longevity", "holiday_differential", "stipends", "buyouts", "retro", "other_adjustments", "gross", "title_source"],
               [payroll_row(r) for r in p["records"]])
 
     # Authorized salaries

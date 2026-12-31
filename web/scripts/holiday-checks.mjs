@@ -15,7 +15,7 @@ export async function checkHolidays(browser, site, axeUrl, only = /./) {
   const problems = [], visits = []
   /** Adds a visit: a page on a day, in New York, and what to check there. Nothing goes up by itself unless it says `auto`, so the rest see only what a reader asks for. The question has been asked before unless it says `ask`. */
   const run = (...visit) => { if (only.test(visit[0])) visits.push(visit) }
-  const make = async (name, day, path, { auto, ask, flows, contrast, saveData, ...options }, body) => {
+  const make = async (name, day, path, { auto, ask, flows, contrast, saveData, late, ...options }, body) => {
     const context = await browser.newContext({ deviceScaleFactor: 1, viewport: { width: 1280, height: 760 }, ...options })
     const page = await context.newPage(), when = new Date(day.includes('T') ? day : `${day}T19:00:00Z`)
     if (contrast) await page.emulateMedia({ contrast })
@@ -23,6 +23,8 @@ export async function checkHolidays(browser, site, axeUrl, only = /./) {
     if (ask) await context.route(/api\.weather\.gov/, (route) => route.abort()); else await plain(context, auto && 'rbl-decorations')
     if (!ask) await context.addInitScript(() => { try { localStorage.setItem('rbl-effects-asked', 'yes') } catch { /* a page with no storage */ } })
     if (saveData) await context.addInitScript(() => Object.defineProperty(navigator, 'connection', { value: { saveData: true } }))
+    // A phone so slow that nothing hears of a change in size before the first frame is drawn.
+    if (late) await context.addInitScript(() => { window.ResizeObserver = class { observe() {} unobserve() {} disconnect() {} } })
     page.setDefaultTimeout(8000)
     const is = (ok, what) => { if (!ok) problems.push(`${name}: ${what}`) }
     page.on('pageerror', (e) => problems.push(`${name}: ${String(e).slice(0, 200)}`))
@@ -473,7 +475,7 @@ export async function checkHolidays(browser, site, axeUrl, only = /./) {
       await p.waitForURL((u) => !u.pathname.endsWith(PAGE)).catch(() => is(false, `${command} is not treated as an ordinary search`)); is(await p.locator('.fest-note, .hat, .midnight, .duck, .boats, .tb').count() === 0, `${command} works there`)
     }
   })
-  for (const [key, width, zoom] of [['hanukkah', 320, '130'], ['greetings', 320, '130'], ['kwanzaa', 320, '100'], ['tomcat', 390, '130'], ['snow', 320, '130'], ['midnight', 390, '100'], ['midnight', 320, '130'], ['duck', 390, '100'], ['duck', 320, '130'], ['history', 320, '130'], ['chamber', 390, '100'], ['chamber', 320, '130'], ...MEMBERS.map((who, i) => [who, i % 2 ? 320 : 390, i % 2 ? '130' : '100'])]) run(`/${key} at ${width}px, text at ${zoom}%`, '2026-12-23', '/', { viewport: { width, height: 700 }, isMobile: true, hasTouch: true }, async (p, is) => {
+  for (const [key, width, zoom, late] of [['duck', 390, '100', true], ['midnight', 390, '100', true], ['chamber', 390, '100', true], [MEMBERS[0], 390, '100', true], ['hanukkah', 320, '130'], ['greetings', 320, '130'], ['kwanzaa', 320, '100'], ['tomcat', 390, '130'], ['snow', 320, '130'], ['midnight', 390, '100'], ['midnight', 320, '130'], ['duck', 390, '100'], ['duck', 320, '130'], ['history', 320, '130'], ['chamber', 390, '100'], ['chamber', 320, '130'], ...MEMBERS.map((who, i) => [who, i % 2 ? 320 : 390, i % 2 ? '130' : '100'])]) run(`/${key} at ${width}px, text at ${zoom}%${late ? ', on a slow phone' : ''}`, '2026-12-23', '/', { viewport: { width, height: 700 }, isMobile: true, hasTouch: true, late }, async (p, is) => {
     await p.evaluate((z) => document.documentElement.setAttribute('data-zoom', z), zoom)
     await type(p.locator('.home-search input'), `/${key}`); await note(p).waitFor(); if (!['tomcat', 'snow', 'midnight', 'duck', 'history', 'chamber', ...MEMBERS].includes(key)) await goesUp(p)
     const r = await note(p).evaluate((e) => { const b = e.getBoundingClientRect(); return { left: b.left, right: b.right, top: b.top, bottom: b.bottom, w: innerWidth, h: innerHeight } })

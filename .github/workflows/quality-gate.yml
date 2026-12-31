@@ -84,6 +84,7 @@ jobs:
           python etl/test_pdf_limits.py
           python etl/test_price_index.py
           python etl/test_pay_and_inflation.py
+          python etl/test_payroll_titles.py
           python - <<'PY'
           import bs4
           import cryptography

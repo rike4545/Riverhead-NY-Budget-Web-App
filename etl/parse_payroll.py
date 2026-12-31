@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build a SeeThroughNY-style payroll dataset from the Town of Riverhead
+"""Build the payroll dataset from the Town of Riverhead
 "Gross Earnings" reports (actual paid earnings, including overtime, by
 employee and year).
 
@@ -21,6 +21,8 @@ import json
 import re
 from collections import Counter
 from pathlib import Path
+
+import payroll_titles
 
 try:
     import xlrd  # for the .xls exports (2024, 2025)
@@ -411,7 +413,10 @@ def _derive_hourly(wage_by_title, reso_source):
 #      back-filling a promotion would invent a history that never happened.
 #   2. Every filled value is flagged in the record's "i" string, so the site can
 #      mark it as inferred and any analysis that needs ground truth can drop it.
-CARRY_FIELDS = [("department", "d"), ("title", "t"), ("pay_class", "c"), ("union", "u")]
+#
+# Titles are not among these fields: payroll_titles.py fills them from the
+# Board's resolutions of the same year first, and has its own rule for carrying.
+CARRY_FIELDS = [("department", "d"), ("pay_class", "c"), ("union", "u")]
 
 
 def carry_hire_dates(rows, file_numbers):
@@ -528,59 +533,35 @@ def union_from_pay_class(rows):
     return filled
 
 
-# The 2018-2021 exports have no titles or departments at all, and the carry-back
-# above can only reach people who stayed into 2022 with one unchanging value. The
-# Board's January salary resolution for each of those years names every
-# scheduled employee with a title and a pay group (parse_salary_schedule.py ->
-# web/public/data/salary/authorized-<year>.json). That is the Town's own record
-# for the same year, so it beats a value carried back from a later one: it fills
-# a blank title and replaces a carried one, which can be a later promotion
-# written into an earlier year. The schedule's group fills a blank department
-# only where the group is itself a department.
+# The 2018-2021 exports have no titles or departments. payroll_titles.py takes the
+# titles from the Board's resolutions of the same year: the January salary list,
+# which names every job on the Town's payroll with its pay group, and for anyone
+# hired or named later the year's other resolutions. The list's pay group fills a
+# blank department where the group is itself a department.
 #
 # Flags are upper-case, T and D, so the site can say where the value came from
 # and every analysis that counts only the export's own fields can still drop it.
-SCHEDULE_YEARS = (2018, 2019, 2020, 2021)
 GROUP_DEPARTMENTS = {
     "Police": "Police", "Highway": "Highway", "Water District": "Water District",
     "Sewer / Scavenger Waste": "Sewer / Scavenger Waste", "Street Lighting": "Street Lighting",
 }
 
 
-def fields_from_salary_resolutions(rows):
-    from parse_salary_schedule import match_key
-    filled = Counter()
-    for year in SCHEDULE_YEARS:
-        path = ROOT / f"web/public/data/salary/authorized-{year}.json"
-        if not path.exists():
-            continue
-        schedule = {}
-        for s in json.loads(path.read_text())["records"]:
-            if s["isStipend"] or "stipend" in s["title"].lower():
-                continue
-            schedule.setdefault(match_key(s["name"]), []).append(s)
-        year_rows = [r for r in rows if r["year"] == year]
-        keys = Counter(match_key(r["name"]) for r in year_rows)
-        for r in year_rows:
-            k = match_key(r["name"])
-            # A name two people share, in the payroll or in the schedule, is
-            # left alone rather than guessed.
-            if keys[k] > 1 or k not in schedule or len({s["name"] for s in schedule[k]}) > 1:
-                continue
-            best = max(schedule[k], key=lambda s: s["annual"])
-            inferred = r.get("_inferred", "")
-            if not (r.get("title") or "").strip() or "t" in inferred:
-                filled["replaced" if "t" in inferred else "title"] += 1
-                r["title"] = best["title"]
-                r["_inferred"] = inferred.replace("t", "") + "T"
-            dept = GROUP_DEPARTMENTS.get(best["group"])
-            if dept and not (r.get("department") or "").strip():
-                r["department"] = dept
-                r["_inferred"] = r.get("_inferred", "") + "D"
-                filled["department"] += 1
-    print(f"From the 2018-2021 salary resolutions: {filled['title']} blank titles filled, "
-          f"{filled['replaced']} carried titles replaced, {filled['department']} departments filled")
-    return filled
+def fields_from_resolutions(rows, file_numbers):
+    def identity(row):
+        key = name_key(row["name"])
+        return file_numbers.get(key) or key
+    counts = payroll_titles.fill(rows, identity)
+    departments = 0
+    for r in rows:
+        dept = GROUP_DEPARTMENTS.get(r.get("_group"))
+        if dept and not (r.get("department") or "").strip():
+            r["department"] = dept
+            r["_inferred"] = r.get("_inferred", "") + "D"
+            departments += 1
+    print(f"Titles for 2018-2021: {counts['january']} from the January lists, {counts['resolution']} from the year's other "
+          f"resolutions; {counts['carried']} carried from another year; {counts['none']} left blank. {departments} departments filled")
+    return counts
 
 
 def build():
@@ -609,7 +590,7 @@ def build():
     # values that carry-forward can then propagate to the person's other years.
     union_from_pay_class(all_rows)
     inferred_counts = carry_forward_static_fields(all_rows, file_numbers)
-    fields_from_salary_resolutions(all_rows)
+    fields_from_resolutions(all_rows, file_numbers)
     hire_filled = carry_hire_dates(all_rows, file_numbers)
     print(f"Hire dates carried from the same person's other years: {hire_filled}")
 
@@ -628,6 +609,8 @@ def build():
             d["h"] = str(r["hire_year"])
         if r.get("_inferred"):
             d["i"] = r["_inferred"]
+        if r.get("_title_res"):
+            d["q"] = ", ".join(r["_title_res"])
         k = [round(r.get(b, 0) or 0, 2) for b in BUCKETS]
         if any(k):
             d["k"] = k
@@ -640,8 +623,9 @@ def build():
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "records.json").write_text(json.dumps({
         "source": {"title": "Town of Riverhead Gross Earnings reports", "url": "https://www.townofriverheadny.gov/206/Financial-Reports"},
-        "note": "Actual paid earnings (including overtime) by employee and year. The Town's export only carries department, title, and pay class from 2022 onward; for 2018-2021 a title comes from the Board's January salary resolution for that year where the person is on it, otherwise from the same person's one unchanging value in later years; both are flagged in \"i\".",
-        "fields": {"y": "year", "n": "name", "f": "payroll file number", "d": "department", "t": "title", "c": "pay class", "u": "union", "r": "regular earnings", "o": "overtime", "g": "gross pay", "k": "[longevity, holiday/differential, stipends, buy-outs, retro] breakdown of other pay", "h": "hire date from the export's Hire Date column (YYYY-MM-DD), or the hire year alone (YYYY) where only the year is on file", "i": "fields not in this year's export: lower case carried back from the same person's other years (d=department, t=title, c=pay class, u=union, h=hire date); upper case taken from the Board's January salary resolution for the year (T=title, D=department, from the schedule's pay group)"},
+        # The iPhone app shows this note to readers as it is, so it names no field.
+        "note": "Actual paid earnings (including overtime) by employee and year. The Town's export has department, title and pay class only from 2022 on. For 2018 to 2021, a title comes from the Town Board's own resolutions at the time: the January salary list or, for anyone it leaves out, the resolution that appointed them, set their pay or accepted their resignation. Where no resolution names the person, the title can be from another year, if the record supports it. Each is marked.",
+        "fields": {"y": "year", "n": "name", "f": "payroll file number", "d": "department", "t": "title", "c": "pay class", "u": "union", "r": "regular earnings", "o": "overtime", "g": "gross pay", "k": "[longevity, holiday/differential, stipends, buy-outs, retro] breakdown of other pay", "h": "hire date from the export's Hire Date column (YYYY-MM-DD), or the hire year alone (YYYY) where only the year is on file", "i": "fields not in this year's export: lower case carried from the same person's other years (d=department, t=title, c=pay class, u=union, h=hire date); upper case taken from a Board resolution of the year (T=title; D=department, from the January salary list's pay group)", "q": "the resolution a title comes from, when it is not the January salary list"},
         "unionLabels": UNION_LABELS,
         "count": len(records),
         "records": records,
@@ -711,12 +695,18 @@ def build():
         "yearSummaries": years_summary,
     }, separators=(",", ":")))
 
+    # The counts by title below are in the export's own wording. A few people have
+    # no title in a 2022+ export and take one here from an earlier resolution;
+    # their titles are shown on /payroll/ and left out of the counts.
+    for r in all_rows:
+        if r.get("_resolution_wording"):
+            r["title"] = ""
+
     # Headcount by title and year (for the "Workforce by Title" view — how each
     # job's staffing changes over time). The Town's exports carry titles from
-    # 2022 onward. Every earlier title in this dataset was carried back from a
-    # later year by carry_forward_static_fields, so those years are left out, as
-    # they are for departments below: counting them published a 2018 roster of
-    # only the people still employed in 2022, and a change since 2018 built on it.
+    # 2022 onward. The earlier years' titles come from Board resolutions, in the
+    # resolutions' wording (payroll_titles.py), so those years are left out, as
+    # they are for departments below.
     title_years = sorted({
         r["year"] for r in all_rows
         if (r["title"] or "").strip() and "t" not in (r.get("_inferred") or "").lower()
