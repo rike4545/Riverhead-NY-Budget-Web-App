@@ -6,6 +6,8 @@
 // - a few jobs are followed from the 2019 list to the 2026 list by hand, one of each kind;
 // - the counts, the gap, the whole list's cost and the break-even rates are the ones the page states;
 // - the claims made in words still hold: which jobs lost most and least, when the ground was lost, that the total rose;
+// - the 2027 section's raises, counts and totals come out the same from the draft agenda's own pages;
+// - each hourly rate is the yearly pay over the hours of the week payroll gives, and every pay-scale step is even and complete;
 // - the contracts are quoted and linked, and no amount on the page is one the inflation button would change again;
 // - the payroll page explains the body-camera pay the same way.
 import { existsSync, readFileSync } from 'node:fs'
@@ -18,8 +20,17 @@ const fail = (m) => { console.error(`PAY AND INFLATION VERIFY FAILED: ${m}`); fa
 const read = (p) => JSON.parse(readFileSync(join(root, p), 'utf8'))
 const d = read('public/data/salary/pay-and-inflation.json')
 const index = read('public/data/price-index.json').years
-const list = (y) => read(`public/data/salary/authorized-${y}.json`).records.filter((r) => !r.isStipend && r.group !== 'Boards' && r.annual >= 20000 && !/\d/.test(r.name))
-const [then, now] = [list(2019), list(2026)]
+// The site's salary files, and the rows they leave out: the sewer district's and two others (etl/salary_rows_missed.py). Those
+// come from the page's file, and each has to be in the Town's own record, by name and by amount.
+const kept = (y) => read(`public/data/salary/authorized-${y}.json`).records.filter((r) => !r.isStipend && r.group !== 'Boards' && r.annual >= 20000 && !/\d/.test(r.name))
+const packet2026 = readFileSync(join(root, '../etl/data/salary/agenda-packet-2026.txt'), 'utf8')
+const money = (n) => n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+const then = kept(2019)
+const onFile = new Set(kept(2026).map((r) => r.name))
+const added = d.salaries.filter((s) => !onFile.has(s.name)).map((s) => ({ name: s.name, title: s.title, annual: s.pay, group: 'Added', grade: s.step ? s.step.replace('Group ', '').replace(', starting step', '/P').replace(', step ', '/') : '' }))
+for (const r of added) if (!packet2026.includes(r.name) || !packet2026.includes(money(r.annual))) fail(`${r.name}: not in the 2026 packet at $${money(r.annual)}`)
+if (added.length !== 17) fail(`${added.length} salaries aren't in the site's 2026 file, expected the sewer district's 16 and one other`)
+const now = [...kept(2026), ...added]
 
 // The page as a reader gets it.
 const file = join(root, 'out/pay-and-inflation/index.html')
@@ -79,9 +90,9 @@ has(`Of the ${jobs.length} jobs that can be compared, ${less} pay less than they
 has(`Prices in the New York area are up ${pct(rise - 1)} since 2019`)
 const people = d.salaries.filter((s) => s.first).map((s) => ({ ...s, change: s.pay / (s.first.pay * index[2026].index / index[s.first.year].index) - 1 }))
 has(`Of ${people.length} people, ${count(people, (p) => p.change > 0.02)} can buy more`)
-const kept = sum(jobs, (j) => j.then) * rise, paid = sum(jobs, (j) => j.pay)
-has(`${`$${((kept - paid) / 1e6).toFixed(2)} million`} a year less`)
-has(`${`$${((kept - paid) / 1e6).toFixed(1)} million`} more a year`)
+const upTo = sum(jobs, (j) => j.then) * rise, paid = sum(jobs, (j) => j.pay)
+has(`${`$${((upTo - paid) / 1e6).toFixed(2)} million`} a year less`)
+has(`${`$${((upTo - paid) / 1e6).toFixed(1)} million`} more a year`)
 for (const [kind, phrase] of [['civilian', 'Civilian staff account for'], ['police', 'police for'], ['elected', 'elected offices for']]) {
   const rows = jobs.filter((j) => j.kind === kind)
   has(`${phrase} ${four(sum(rows, (r) => r.then) * rise - sum(rows, (r) => r.pay))}`)
@@ -89,13 +100,17 @@ for (const [kind, phrase] of [['civilian', 'Civilian staff account for'], ['poli
 const civilian = jobs.filter((j) => j.kind === 'civilian')
 has(`${civilian.length} jobs together ${signed(sum(civilian, (j) => j.pay) / (sum(civilian, (j) => j.then) * rise) - 1)}`)
 
+// Hours in a year of 261 work days.
+const HOURS = { 35: 261 * 7, 40: 261 * 8 }
+if (d.hours[35] !== HOURS[35] || d.hours[40] !== HOURS[40]) fail('the hours in a work year are not 261 days of seven and eight hours')
+
 // The lookup's first rows, as they are before any script runs: biggest loss first, and every figure right.
 const table = html.slice(html.indexOf('pi-table'), html.indexOf('</table>', html.indexOf('pi-table')))
 const rows = table.split('<tr').slice(2).map((r) => ({ name: words(/<th[\s\S]*?<\/th>/.exec(r)[0]).trim(), cells: [...r.matchAll(/<td[\s\S]*?<\/td>/g)].map((c) => words(c[0]).replace(/ %/g, '%').trim()) }))
 if (rows.length !== 10) fail(`the lookup opens with ${rows.length} rows, expected 10`)
 let before = -Infinity
 for (const r of rows) {
-  const j = jobs.find((x) => r.name.startsWith(x.title) && usd(x.then) === r.cells[0] && usd(x.pay) === r.cells[2])
+  const j = jobs.find((x) => r.name.startsWith(x.title) && usd(x.then) === r.cells[0] && r.cells[2] === `${usd(x.pay)}${x.week ? ` $${(x.pay / HOURS[x.week]).toFixed(4)} an hour` : ''}`)
   if (!j) { fail(`the lookup’s “${r.name}” row matches no salary: ${r.cells.join(', ')}`); continue }
   if (r.cells[1] !== four(j.then * rise)) fail(`${r.name}: ${r.cells[1]} in 2026 dollars, worked out as ${four(j.then * rise)}`)
   const said = `${pct(j.change, 1)} less ${usd(Math.round(Math.abs(j.pay - j.then * rise) / 100) * 100)} a year`
@@ -105,18 +120,22 @@ for (const r of rows) {
 }
 if (rows.length && !jobs.some((j) => rows[0].name.startsWith(j.title) && j.change === Math.min(...jobs.map((x) => x.change)))) fail('the lookup doesn’t open with the biggest loss')
 
-// The whole list, without the sewer district, which the 2026 list leaves out.
-const inTown = then.filter((r) => !/^Sewer/.test(r.group))
-if (now.some((r) => /^Sewer/.test(r.group))) fail('the 2026 list now has sewer staff: compare the whole list with them in')
+// The whole list. The 2019 file has part of the sewer district's table; the minutes' own table has 14 salaries, one of them in
+// two parts, and one police officer the file leaves out.
+const minutes2019 = readFileSync(join(root, '../etl/data/salary/minutes-2019-01-03.txt'), 'utf8')
+const sewerPage = minutes2019.slice(minutes2019.indexOf('RS/SCA/CS'), minutes2019.indexOf('Packet Pg. 63'))
+const sewer2019 = [...sewerPage.matchAll(/([\d,]+\.\d{2})\$/g)].map((m) => Number(m[1].replace(/,/g, ''))).filter((n) => n >= 20000)
+if (!/Tam Christopher Police Officer 97,904\.12/.test(minutes2019)) fail('the 2019 minutes no longer have the officer the file leaves out')
+const in2019 = then.filter((r) => !/^Sewer/.test(r.group)).length + (sewer2019.length - 1) + 1
 const listed2019 = d.lists.find((l) => l.year === 2019)
-if (listed2019.salaries !== inTown.length) fail(`${listed2019.salaries} salaries for 2019 in the file, ${inTown.length} on the list`)
-has(`the Town’s list has grown by ${now.length - inTown.length} salaries`)
-has(`had ${inTown.length} salaries in 2019 and has ${now.length} now`)
+if (listed2019.salaries !== in2019) fail(`${listed2019.salaries} salaries for 2019 in the file, ${in2019} on the list`)
+has(`the Town’s list has grown by ${now.length - in2019} salaries`)
+has(`had ${in2019} salaries in 2019 and has ${now.length} now`)
 const whole = sum(now, (r) => r.annual) - listed2019.pay * rise
 has(`so the whole list costs $${(whole / 1e6).toFixed(1)} million a year more than in 2019, after inflation`)
 
 // What the page says in words has to stay true as prices change.
-if (!(whole > kept - paid - 1e6 && whole > 0)) fail('the whole list no longer costs more than in 2019: rewrite “not on the total”')
+if (!(whole > upTo - paid - 1e6 && whole > 0)) fail('the whole list no longer costs more than in 2019: rewrite “not on the total”')
 const bars = [...html.slice(html.indexOf('class="pi-bars"'), html.indexOf('</ul>', html.indexOf('class="pi-bars"'))).matchAll(/<strong>([−+])([\d.]+)%<\/strong>/g)].map((m) => (m[1] === '−' ? -1 : 1) * Number(m[2]))
 if (bars.length !== 14 || bars.some((b, i) => i && b < bars[i - 1])) fail(`the bars are not 14 in order: ${bars.join(' ')}`)
 const elected = jobs.filter((j) => j.kind === 'elected'), others = jobs.filter((j) => j.kind === 'civilian' || j.kind === 'police')
@@ -147,6 +166,54 @@ for (const r of [0.02, 0.05]) {
   const [c, p] = [by2029 / middle / (1 + r) ** 3 - 1, top[4] / top[0] / (1 + r) ** 4 - 1]
   has(`${pct(r)} a year ${pct(c, 1)} ${c < 0 ? 'less' : 'more'} ${pct(p, 1)} ${p < 0 ? 'less' : 'more'}`)
 }
+
+// Pay by the hour: payroll's own week for each person, from the Town's 2025 export, and the count and range the page gives.
+const pay2025 = readFileSync(join(root, '../etl/data/payroll/gross-earnings-2025.csv'), 'utf8').split('\n').slice(1)
+const weekOf = new Map(pay2025.map((l) => /^\d{4},"([^"]+)",(?:"[^"]*"|[^,]*),(?:"[^"]*"|[^,]*),(?:\S+ )*?(?:CSEA|PSD|PBA|SOA) \d+-(35|40)\b/.exec(l)).filter(Boolean).map((m) => [m[1].replace(/ [A-Z]\.?$/, ''), Number(m[2])]))
+let weeksSeen = 0
+for (const s of d.salaries) { const w = weekOf.get(s.name); if (w) { weeksSeen++; if (s.week !== w) fail(`${s.name}: a ${s.week}-hour week in the file, ${w} in payroll`) } }
+if (weeksSeen < 200) fail(`only ${weeksSeen} work weeks could be checked against payroll`)
+const hourly = d.salaries.filter((s) => s.week).map((s) => s.pay / HOURS[s.week])
+const unset = d.salaries.filter((s) => !s.week)
+has(`${hourly.length} salaries have an hourly rate, from $${Math.min(...hourly).toFixed(4)} to $${Math.max(...hourly).toFixed(4)}. The ${count(unset, (s) => s.kind === 'elected')} elected offices, the police chief and captain, and three managers have no set hours on record`)
+if (unset.length !== count(unset, (s) => s.kind === 'elected') + 5) fail('other salaries now have no set hours')
+
+// The pay scales: 33 even steps a group, as the contract prints them, and everyone on one of them.
+const groups = d.scale.schedules.flatMap((s) => s.groups)
+if (groups.length !== 61 || d.scale.steps.length !== 33 || groups.some((g) => !(g.start > 30000 && g.half > 300 && g.half < 2500))) fail('the pay scales are not 61 groups of 33 steps')
+has(`with ${groups.length} groups and ${d.scale.steps.length} steps in each`)
+const opens = d.scale.schedules[0], stepTable = html.slice(html.indexOf('class="ps-table"'), html.indexOf('</table>', html.indexOf('class="ps-table"')))
+const cells = [...stepTable.matchAll(/\$([\d,]+)<span/g)].map((m) => Number(m[1].replace(/,/g, '')))
+if (cells.length !== 33 || cells.some((c, i) => i && c <= cells[i - 1])) fail(`the first pay scale shows ${cells.length} steps, expected 33, each above the last`)
+if (!opens.groups.some((g) => Math.round(g.start) === cells[0] && Math.round(g.start + 32 * g.half) === cells[32])) fail('the pay scale the page opens with is not one of the contract’s')
+
+// The draft 2027 lists, from the agenda's own pages: what each part of the section says.
+const draft = readFileSync(join(root, '../etl/data/salary/draft-packet-2027-01-05.txt'), 'utf8').split(/^===== packet page (\d+)$/m)
+const page = Object.fromEntries(draft.slice(1).reduce((a, x, i, all) => (i % 2 ? a : [...a, [x, all[i + 1]]]), []))
+const listPages = [120, 123, 124, 125, 126, 127, 128, 129, 132, 135, 136, 137, 141, 144, 147]
+const amounts = listPages.flatMap((p) => page[p].split('\n')).filter((l) => !/Page \d+ of|Stipend/.test(l)).map((l) => /\$?\s*([\d,]+\.\d{2})\*?\s*$/.exec(l)).filter(Boolean).map((m) => Number(m[1].replace(/,/g, ''))).filter((n) => n >= 20000)
+const N = d.next.salaries, ends = (s) => s.raised ?? s.list
+if (amounts.length !== N.length || Math.abs(sum(amounts, (x) => x) - sum(N, (s) => s.list)) > 0.02) fail(`${N.length} draft salaries in the file, ${amounts.length} in the agenda`)
+const lifted = index[2026].index / index[2025].index - 1
+const pair = N.filter((s) => s.was).map((s) => ends(s) / s.was - 1).sort((a, b) => a - b)
+has(`Of the ${pair.length} people on both lists, ${count(pair, (x) => x >= lifted)} would get at least ${pct(lifted, 1)}, ${count(pair, (x) => x < lifted && x > 0)} would get less, and ${count(pair, (x) => x <= 0)} would get nothing`)
+const mid27 = pair.length % 2 ? pair[(pair.length - 1) / 2] : (pair[pair.length / 2 - 1] + pair[pair.length / 2]) / 2
+has(`Half would get ${pct(mid27, 1)} or more`)
+const extra = N.filter((s) => s.raised)
+has(`${extra.length} people would get a raise on top of the lists, about ${four(sum(extra, (s) => s.raised - s.list))} a year in all`)
+has(`${N.length} salaries would come to $${(sum(N, ends) / 1e6).toFixed(1)} million, ${pct(sum(N, ends) / sum(now, (r) => r.annual) - 1, 1)} more than in 2026`)
+has(`“recognizes the increased need to attract and retain employees.”`)
+if (!/recognizes the increased need to attract and retain\s+employees/.test(page[324])) fail('the agenda doesn’t give the reason the page quotes')
+const civ27 = N.filter((s) => s.kind === 'civilian'), sameStep = civ27.flatMap((s) => { const a = d.salaries.find((x) => x.scale === s.scale && x.step === s.step); return a ? [Math.abs(a.pay * 1.025 + 1000 - s.list)] : [] })
+if (sameStep.length < 60 || Math.max(...sameStep) > 0.03) fail(`the civilian raise isn't 2.5% plus $1,000 on every shared step (${sameStep.length} compared)`)
+const raise27 = d.salaries.filter((s) => s.next).map((s) => ({ ...s, up: s.next / s.pay - 1 })), range = (rows) => [Math.min(...rows.map((r) => r.up)), Math.max(...rows.map((r) => r.up))]
+const [cl, ch] = range(raise27.filter((s) => s.kind === 'civilian')), [pl, ph] = range(raise27.filter((s) => s.kind === 'police' && !/Chief|Captain/.test(s.title)))
+has(`2.5% plus $1,000, which is ${pct(cl, 1)} to ${pct(ch, 1)}`)
+has(`3.75% plus $500, which is ${pct(pl, 1)} to ${pct(ph, 1)} Only officers on the 1st and 2nd year steps`)
+const keepUp = [...new Set(raise27.filter((s) => s.title === 'Police Officer' && s.up >= lifted).map((s) => s.step))].sort().join('; ')
+if (keepUp !== '1st year; 2nd year') fail(`the police steps that keep up with prices are ${keepUp}`)
+if (raise27.some((s) => s.kind === 'elected' && s.up !== 0)) fail('an elected office has a 2027 raise, and the page says none does')
+has(`${count(raise27, (s) => s.kind === 'manager' && Math.abs(s.up - 0.0378) < 0.0002)} other managers 3.8% No`)
 
 // The contracts, in their own words.
 for (const c of d.contracts) {

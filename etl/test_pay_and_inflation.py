@@ -1,11 +1,15 @@
 #!/usr/bin/env python3
 """Checks on web/public/data/salary/pay-and-inflation.json (etl/build_pay_and_inflation.py)."""
+import collections
 import json
 import re
 import unittest
 from pathlib import Path
 
 import build_pay_and_inflation as b
+import pay_scale
+import salary_draft_2027 as draft
+import salary_rows_missed as missed
 
 ROOT = Path(__file__).resolve().parent.parent
 DOC = json.loads(b.OUT.read_text())
@@ -135,12 +139,194 @@ class PayAndInflationTest(unittest.TestCase):
         for r in DOC["salaries"]:
             self.assertEqual(r["own"][str(b.NOW)], r["pay"], r["name"])
 
-    def test_lists_leave_the_sewer_district_out_every_year(self):
-        self.assertFalse([r for r in b.salaries(2026) if r["group"].startswith("Sewer")])
+    def test_no_salary_is_missing_from_the_first_and_last_lists(self):
+        # Every amount of $20,000 or more in a salary table of the record, read here without either parser.
+        for year in (b.START, b.NOW):
+            text = (ROOT / missed.SOURCES[year]).read_text(errors="ignore")
+            printed = []
+            for page in missed.PAGE_END.split(text):
+                # Two lists, the police one and the water district's, run on without a column header.
+                table = re.search(r"ANNUAL\s+SALARY|GROUP/STEP|WATER DISTRICT\s*\n", page) or re.search(r"(?m)^\s*[A-Z][\w'’.-]+, [A-Z][a-z]+ (?:Police Officer|Detective|Sergeant)", page)
+                for line in page.split("\n") if table else []:
+                    amounts = re.findall(r"\d{2,3},\d{3}\.\d{2}", line)
+                    pay = float(amounts[-1].replace(",", "")) if amounts else 0
+                    if 20_000 <= pay <= 400_000 and "Stipend" not in line:
+                        printed.append(pay)
+            if year == 2019:  # the sewer superintendent's pay, printed in two parts
+                printed = [p for p in printed if p not in (105_105.55, 23_924.97)] + [129_030.52]
+            self.assertEqual(sorted(printed), sorted(r["annual"] for r in b.salaries(year)), year)
+        self.assertEqual([(x["year"], x["salaries"]) for x in DOC["lists"]], [(y, len(b.salaries(y))) for y in (b.START, b.NOW)])
         for row in DOC["lists"]:
-            rows = [r for r in b.salaries(row["year"]) if not r["group"].startswith("Sewer")]
-            self.assertEqual(row["salaries"], len(rows), row["year"])
-            self.assertAlmostEqual(row["pay"], sum(b.settled(r, row["year"]) for r in rows), delta=0.02)
+            self.assertAlmostEqual(row["pay"], sum(b.settled(r, row["year"]) for r in b.salaries(row["year"])), delta=0.02)
+
+    def test_sewer_names_and_pay_belong_together(self):
+        # From 2025 the names and the pay are on separate pages. Matched right, each step's pay fits its group's old entries.
+        old = collections.defaultdict(set)
+        for r in b.salaries(2018) + b.salaries(2019):
+            if b.grade(r):
+                group, step, a, probation = b.STEP.match(b.grade(r)).groups()
+                old[int(group)].add((None if probation else 2 * int(step) + bool(a), r["annual"]))
+        rows = [r for r in missed.rows(2026) if r["grade"]]
+        fits = lambda pays: sum(b.on_the_line(r, b.step_pay(p)[2019], old) for r, p in zip(rows, pays))
+        pays = [r["annual"] for r in rows]
+        self.assertEqual(len(rows), 14)
+        self.assertGreaterEqual(fits(pays), 12)
+        # One row out of step and nearly nothing fits.
+        self.assertLess(fits(pays[1:] + pays[:1]), 4)
+
+
+class PayScaleTest(unittest.TestCase):
+    """The civilian contract's step tables, and the hours behind each hourly rate."""
+
+    def test_every_civilian_salary_is_a_printed_step(self):
+        # find() stops unless a salary is on one schedule, and only one, to within 5 cents.
+        now = [(b.grade(r), r["annual"]) for r in b.salaries(2026) if b.grade(r)]
+        coming = [(r["grade"], r["annual"]) for r in draft.lists() + draft.raises() if r["grade"]]
+        self.assertEqual((len(now), len(coming)), (185, 263))
+        found = {pay_scale.find(g, p, y) for y, rows in ((2026, now), (2027, coming)) for g, p in rows}
+        self.assertEqual(found, set(pay_scale.SCHEDULES))
+        with self.assertRaises(SystemExit):
+            pay_scale.find("9/14", 74_000.00)
+
+    def test_the_tables_as_printed(self):
+        self.assertEqual([len(s["groups"]) for s in pay_scale.SCHEDULES.values()], [20, 14, 24, 3])
+        self.assertEqual((len(pay_scale.STEPS), pay_scale.STEPS[:4], pay_scale.STEPS[-1]), (33, ["P", "3A", "4", "4A"], "19"))
+        # Read by eye from the scans: first and last steps, and the one break in the spacing.
+        for schedule, group, step, pay in [
+            ("dispatch", "3", "P", 58_759.91), ("dispatch", "3", "19", 82_866.11),
+            ("operational", "13", "P", 62_698.26), ("operational", "13", "19", 88_585.03), ("operational", "20", "19", 98_380.91),
+            ("administrative", "1", "P", 47_427.91), ("administrative", "1", "19", 69_721.70), ("administrative", "12", "11", 131_714.15),
+            ("administrative", "2", "11", 64_794.28), ("administrative", "2", "11A", 65_581.60), ("administrative", "2", "19", 77_310.19),
+            ("clerical", "14", "19", 83_355.40), ("clerical", "16", "P", 61_786.12), ("clerical", "16", "19", 87_716.18),
+        ]:
+            self.assertAlmostEqual(pay_scale.rate(schedule, group, step), pay, delta=0.03, msg=f"{schedule} {group}/{step}")
+        terms = (ROOT / "web/lib/raises-2027.ts").read_text()
+        self.assertEqual({int(y): (round(float(p) * 100, 4), int(f.replace("_", ""))) for y, p, f in re.findall(r"\{ year: (\d+), pct: ([\d.]+), flat: ([\d_]+) \}", terms) if y != "2026"},
+                         pay_scale.TERMS)
+
+    def test_the_water_districts_printed_hourly_rates(self):
+        text = (ROOT / missed.SOURCES[2026]).read_text(errors="ignore")
+        page = text[text.index("Albee, Keith"):]
+        staff = re.findall(r"(?m)^([A-Z][\w' ]+, [A-Z][a-z]+) \d+/\w+ .*?\$ ([\d,]+\.\d{2})", page[:1500])[:16]
+        rates = [float(x) for x in re.findall(r"(?m)^\$ (\d+\.\d{4})", page[:2500])]
+        self.assertEqual((len(staff), len(rates)), (16, 16))
+        off = [name for (name, pay), rate in zip(staff, rates)
+               if f"{float(pay.replace(',', '')) / pay_scale.HOURS[ROWS[name]['week']]:.4f}" != f"{rate:.4f}"]
+        self.assertEqual(off, ["Horl, Dennis"])  # printed over 1,827 hours; payroll has the job on a 40-hour week
+
+    def test_work_weeks_come_from_payroll(self):
+        payroll = pay_scale.weeks()
+        seen = {}
+        for r in DOC["salaries"]:
+            own = payroll.get(draft.key(b.SAME_PERSON.get(r["name"], r["name"])))
+            if r["kind"] == "civilian" and own:
+                self.assertEqual(r["week"], own, r["name"])
+                seen.setdefault(r["scale"], []).append((own, r["title"]))
+        self.assertGreaterEqual(sum(map(len, seen.values())), 175)
+        # Each schedule has one work week, but for one job.
+        apart = {t for s, rows in seen.items() for w, t in rows if w != pay_scale.SCHEDULES[s]["week"]}
+        self.assertEqual(apart, {"Building Maintenance Manager"})
+        none = {r["title"] for r in DOC["salaries"] if r["week"] is None and r["kind"] != "elected"}
+        self.assertEqual(none, {"Chief of Police", "Police Captain", "Legislative Secretary", "Secretary, Supervisor’s office", "Network and Systems Specialist II, acting deputy"})
+        self.assertEqual({r["week"] for r in DOC["salaries"] if r["kind"] == "elected"}, {None})
+
+
+class Draft2027Test(unittest.TestCase):
+    """The salaries in the draft agenda for January 5, 2027, before any vote."""
+
+    book = draft.pages()
+    lists = draft.lists()
+    raises = draft.raises()
+    coming = DOC["next"]
+    people = {draft.key(r["name"]): r for r in coming["salaries"]}
+
+    def test_every_salary_in_the_lists_is_read(self):
+        # Every amount of $20,000 or more on the list pages is a salary here, but for one stipend.
+        pages = [p for _, _, ps in draft.LISTS.values() for p in ps]
+        printed = [draft.amount(x) for p in pages for x in self.book[p] if (draft.amount(x) or 0) >= 20_000]
+        self.assertEqual(sorted(printed), sorted([r["annual"] for r in self.lists] + [20_000.00]))
+        self.assertEqual(len(self.lists), len(self.people))
+        self.assertEqual(sum(x["salaries"] for x in self.coming["lists"]), len(self.lists))
+        for item, (_, page, _) in draft.LISTS.items():
+            self.assertIn(item + ".", self.book[page][0])
+            self.assertIn("FOR THE YEAR 2027", " ".join(self.book[page]))
+
+    def test_civilian_steps_rise_by_the_contract(self):
+        terms = (ROOT / "web/lib/raises-2027.ts").read_text()
+        m = re.search(r"\{ year: 2027, pct: ([\d.]+), flat: ([\d_]+) \}", terms)
+        self.assertEqual((float(m[1]) * 100, int(m[2].replace("_", ""))), b.CSEA_NEXT)
+        now = {(b.clean(r["title"]), b.grade(r)): r["annual"] for r in b.salaries(2026) if b.grade(r)}
+        both = [(now[k], r["annual"]) for r in self.lists if r["grade"] for k in [(b.clean(r["title"]), r["grade"])] if k in now]
+        self.assertGreaterEqual(len(both), 45)
+        for was, pay in both:
+            self.assertAlmostEqual(b.raise_by(was, b.CSEA_NEXT), pay, delta=0.03)
+
+    def test_police_rates_are_the_approved_contracts(self):
+        record = flat((ROOT / "etl/data/meetings/2026-11-17-police-stipulations-excerpt.txt").read_text())
+        rates = {r["annual"] for r in self.lists if r["item"] == "X.11" and r["title"] not in ("Chief", "Captain")}
+        self.assertGreater(len(rates), 10)
+        for rate in rates:
+            self.assertIn(f"{rate:,.2f}", record)
+        site = (ROOT / "web/lib/police-stipulations-2027.ts").read_text().replace("_", "")
+        for rate in b.OFFICER_NEXT:
+            self.assertIn(f"{rate:.2f}", site)
+
+    def test_no_raise_for_elected_offices(self):
+        now = {r["name"]: r["annual"] for r in b.salaries(2026) if r["title"] in b.ELECTED}
+        self.assertEqual({r["name"]: r["annual"] for r in self.lists if r["item"] == "X.8"}, now)
+        self.assertEqual({r["next"] - r["pay"] for r in DOC["salaries"] if r["kind"] == "elected"}, {0})
+        self.assertIn("* reduced from budgeted amount of $118,919", " ".join(self.book[120]))
+
+    def test_raises_land_on_the_pay_scale(self):
+        # Every step's 2027 rate on file: the draft's, and the 2026 list's with the contract's raise.
+        rates = {}
+        last_year = [{"grade": b.grade(r), "annual": b.raise_by(r["annual"], b.CSEA_NEXT)} for r in b.salaries(2026) if b.grade(r)]
+        for r in self.lists + self.raises + last_year:
+            if r["grade"]:
+                rates.setdefault(int(r["grade"].split("/")[0]), {}).setdefault(r["grade"], set()).add(r["annual"])
+        by_person = {draft.key(r["name"]): r for r in self.lists}
+        for x in self.raises:
+            person = by_person.get(draft.key(x["name"])) or by_person[("wignington", "james")]
+            self.assertGreater(x["annual"], person["annual"], x["name"])
+            if x["percent"]:
+                self.assertAlmostEqual(person["annual"] * (1 + x["percent"] / 100), x["annual"], delta=0.05, msg=x["name"])
+                continue
+            # A step's rate: someone else on it is paid the same, or it is on the line through two others in the group.
+            self.assertTrue(x["grade"], x["name"])
+            group, step, a, probation = b.STEP.match(x["grade"]).groups()
+            half = lambda g: (lambda m: None if m[4] else 2 * int(m[2]) + bool(m[3]))(b.STEP.match(g))
+            others = [(half(g), p) for g, ps in rates[int(group)].items() for p in ps if half(g) is not None and g != x["grade"]]
+            shared = sum(r["grade"] == x["grade"] and r["annual"] == x["annual"] for r in self.lists + self.raises) > 1
+            line = any(h1 != h2 and abs(p1 + (p2 - p1) * (half(x["grade"]) - h1) / (h2 - h1) - x["annual"]) < 1.5 for h1, p1 in others for h2, p2 in others)
+            self.assertTrue(shared or line, x)
+
+    def test_people_and_counts(self):
+        self.assertEqual((len(self.coming["raises"]["one"]), [g["people"] for g in self.coming["raises"]["groups"]]), (13, [17, 33, 2, 10]))
+        self.assertEqual(self.coming["raises"]["people"], sum(r["raised"] is not None for r in self.coming["salaries"]))
+        self.assertEqual(self.coming["raises"]["people"], 74)
+        now = {r["name"]: r["annual"] for r in b.salaries(2026)}
+        for r in self.coming["salaries"]:
+            if r["was"] is not None:
+                name = r["name"] if r["name"] in now else b.SAME_NEXT.get(r["name"]) or next(n for n in now if draft.key(n) == draft.key(r["name"]))
+                self.assertEqual(r["was"], now[name], r["name"])
+        # The three people the draft has under another surname keep the title they had.
+        titles = {r["name"]: r["title"] for r in b.salaries(2026)}
+        for new, old in b.SAME_NEXT.items():
+            if "Wigington" not in new:
+                self.assertEqual(next(r["title"] for r in self.lists if r["name"] == new), titles[old])
+        self.assertIn("Rachel Ellwood", " ".join(self.book[158]))
+        self.assertIn("Tax Receiver", " ".join(self.book[158]))
+
+    def test_the_words_and_the_file(self):
+        self.assertIn(draft.WHY["words"], flat(" ".join(self.book[draft.WHY["page"]])))
+        head = (ROOT / draft.EXCERPT).read_text()[:900]
+        for part in (str(draft.SOURCE["file"]), str(draft.SOURCE["event"]), draft.SOURCE["packet"]):
+            self.assertIn(part, head)
+        self.assertNotRegex((ROOT / draft.EXCERPT).read_text(), r"@|\(\d{3}\) ?\d{3}-\d{4}")
+        for x in self.raises:
+            if x["group"] is None:
+                self.assertIn("in addition to the salary set forth in resolution setting salaries for 2027" if not x["percent"] else "salary set forth in resolution setting salaries for 2027",
+                              flat(" ".join(self.book[x["page"]])), x["item"])
 
 
 if __name__ == "__main__":

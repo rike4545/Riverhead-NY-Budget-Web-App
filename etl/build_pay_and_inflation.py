@@ -8,7 +8,12 @@ rebuild here.
 
 Records used:
 - the Town Board's January salary lists, 2018 to 2026
-  (web/public/data/salary/authorized-YYYY.json);
+  (web/public/data/salary/authorized-YYYY.json, and etl/salary_rows_missed.py for
+  the sewer district and two other rows those files leave out);
+- the salaries proposed for 2027 in the draft agenda for January 5, 2027
+  (etl/salary_draft_2027.py);
+- the civilian contract's step tables, and the hours a week payroll has each person
+  on (etl/pay_scale.py), for the pay scale and the hourly rates;
 - the union contracts and the pay they set, from the Board's agenda packets
   (etl/data/salary/union-contracts-excerpt.txt), with the 2026 to 2029 civilian
   terms from web/lib/raises-2027.ts.
@@ -40,6 +45,10 @@ import json
 import re
 from pathlib import Path
 
+import pay_scale
+import salary_draft_2027 as draft
+import salary_rows_missed as missed
+
 ROOT = Path(__file__).resolve().parent.parent
 LISTS = ROOT / "web/public/data/salary"
 OUT = LISTS / "pay-and-inflation.json"
@@ -47,12 +56,14 @@ OUT = LISTS / "pay-and-inflation.json"
 START, NOW = 2019, 2026
 YEARS = range(2018, NOW + 1)
 MIN_ANNUAL = 20_000  # below this a line is a part-time stipend, not a salary
-CENTS = 0.15  # the lists round each step, so a carried figure can be off by a few cents
+CENTS = 0.35  # a carried step is within 3 cents of the next list, but for two on the 2025 list, off by 11 and 30 cents
 
 # The civilian (CSEA) raises: every step rises by the percentage, then by the flat
 # amount. 2019 to 2025 are what the lists and the Board's dated appointments show;
 # 2026 is the contract's own Article 15(2) (CSEA_TERMS in web/lib/raises-2027.ts).
 CSEA = {2019: (1.25, 0), 2020: (1, 0), 2021: (1, 0), 2022: (0.25, 0), 2023: (5, 1500), 2024: (2, 0), 2025: (2, 0), 2026: (2, 1500)}
+# The same contract's terms for 2027, which the draft 2027 lists match to the cent.
+CSEA_NEXT = (2.5, 1000)
 
 # Officers climb seven steps. These are the 2019 list's seven rates and the 2023
 # to 2026 contract's schedule, Appendix B, which the 2026 list exceeds by the
@@ -68,10 +79,13 @@ OFFICER_CONTRACT = {
 }
 SERGEANT_CONTRACT = {2023: 164_549.37, 2024: 167_840.35, 2025: 174_553.97, 2026: 185_027.21}
 CAMERA = {"PBA": round(2000 * 1.025 + 500, 2), "SOA": round(2000 * 1.06 + 500, 2)}
+# 2027, from the contract approved on November 17, 2026 (web/lib/police-stipulations-2027.ts).
+OFFICER_NEXT = [58_496.13, 75_269.17, 92_042.23, 108_815.28, 125_588.34, 142_361.38, 159_134.43]
 
 # Managers' pay is set one person at a time, so a title is compared only when one
 # person held it in 2019. 2026 title: 2019 title.
 MANAGERS = {
+    "Assistant Wastewater Dist. Super.": "Assistant Wastewater Dist. Super.",
     "Asst Water Dist Superintendent Type I B": "Assistant Water Dist Superintendent",
     "Chief Accountant": "Chief Accountant",
     "Community Dev Admin": "Community Dev Admin",
@@ -86,6 +100,7 @@ MANAGERS = {
     "Town Budget Officer": "Budget Officer",
     "Town Engineer": "Town Engineer",
     "Town Personnel Officer": "Town Personnel Officer",
+    "Wastewater Dist. Super.": "Wastewater Dist. Super.",
     "Water District Superintendent Type I B": "Water Dist Superintendent",
 }
 NEW_TITLE = "The 2019 list has no such title."
@@ -97,6 +112,7 @@ NOT_COMPARED = {
     "Deputy Town Clerk": NEW_TITLE,
     "Deputy Town Supervisor": NEW_TITLE,
     "Network and Systems Coordinator": NEW_TITLE,
+    "Network and Systems Specialist II; Acting Deputy": OFF_THE_SCALE,
     "Personnel Assistant": NEW_TITLE,
     "Senior Purchasing Agent": NEW_TITLE,
 }
@@ -107,6 +123,7 @@ TIDY = {
     "Administrative Assistant (HWY)": "Administrative Assistant, Highway",
     "Assessor, Chairperson": "Assessor, chair",
     "Assistant Superintendent of Recreatiob": "Assistant Superintendent of Recreation",
+    "Assistant Wastewater Dist. Super.": "Assistant Wastewater District Superintendent",
     "Asst Community Dev Project Super": "Assistant Community Development Project Supervisor",
     "Asst Water Dist Superintendent Type I B": "Assistant Water District Superintendent",
     "Captain": "Police Captain",
@@ -121,20 +138,32 @@ TIDY = {
     "Justice Court Clerk- Spanish Speaking": "Justice Court Clerk, Spanish speaking",
     "Lieutenant": "Police Lieutenant",
     "Maintenance Mechanic IV HWY": "Maintenance Mechanic IV, Highway",
+    "Network and Systems Specialist II; Acting Deputy": "Network and Systems Specialist II, acting deputy",
     "Ordinance Inspector- Spanish Speaking": "Ordinance Inspector, Spanish speaking",
     "Ordinance Inspector-Spanish Speaking": "Ordinance Inspector, Spanish speaking",
     "Secretary": "Secretary, Supervisor’s office",
     "Sergeant": "Police Sergeant",
+    "Sr Waste Water Trmt Plant Operator IIIA": "Senior Wastewater Treatment Plant Operator IIIA",
     "Sr Water Trt. Plant Operator IIB": "Senior Water Treatment Plant Operator IIB",
+    "Sr. Account Clerk": "Senior Account Clerk",
     "Sr. Building Inspector": "Senior Building Inspector",
+    "Sr. Office Assistant": "Senior Office Assistant",
+    "Sr. Wastewater Treatment Plant Operator 3A": "Senior Wastewater Treatment Plant Operator IIIA",
     "Sr. Water Treatment Plant Operator Type I B": "Senior Water Treatment Plant Operator IB",
     "Superintendent of Hwys": "Superintendent of Highways",
     "Superintendent of Recreation I": "Superintendent of Recreation",
+    "Wastewater Dist. Super.": "Wastewater District Superintendent",
+    "Wastewater Tmt Plant Oper II": "Wastewater Treatment Plant Operator II",
+    "Wastewater Treatment Plant Operator 3A": "Wastewater Treatment Plant Operator IIIA",
+    "Wastewater Trt Plnt Operator Trainee": "Wastewater Treatment Plant Operator Trainee",
+    "Water District Superintendant Type I B": "Water District Superintendent",
     "Water District Superintendent Type I B": "Water District Superintendent",
     "Water Treatment Plant Operator Type II B": "Water Treatment Plant Operator IIB",
 }
 # The same person, spelled one way through 2025 and another in 2026.
-SAME_PERSON = {"Adla, Taleb": "Adlah, Taleb"}
+SAME_PERSON = {"Adla, Taleb": "Adlah, Taleb", "Christopher, Tam": "Tam, Christopher"}
+# And on the 2026 list and in the 2027 draft: three people the draft has under another surname, and one spelling.
+SAME_NEXT = {"Froelich, Shaye-Ann": "Cassara, Shaye-Ann", "Pilo, Victoria": "Ceru, Victoria", "Tam, Christopher": "Christopher, Tam", "Wigington, James E": "Wignington, James"}
 
 ELECTED = {
     "Assessor", "Assessor, Chairperson", "Councilman", "Councilwoman", "Receiver of Taxes",
@@ -171,7 +200,8 @@ CONTRACTS = [
 STEP = re.compile(r"(\d+)/(?:(\d+)(A?)|(P))$")
 ABBREVIATIONS = [
     (r"\bsr\b\.?", "senior"), (r"\bass'?t\b\.?", "assistant"), (r"\bmaint\b\.?", "maintenance"), (r"\bmech\b\.?", "mechanic"),
-    (r"\bequip\b\.?", "equipment"), (r"\boper\w*\b", "operator"), (r"\bwtr\b", "water"), (r"\btrt\b\.?", "treatment"),
+    (r"\bequip\b\.?", "equipment"), (r"\boper\w*\b", "operator"), (r"\bwtr\b", "water"), (r"\bt(?:rt|mt|rmt)\b\.?", "treatment"),
+    (r"\b(?:waste water|ww)\b", "wastewater"), (r"\bplnt\b", "plant"), (r"\b3a\b", "iiia"),
     (r"\btypist\b", ""), (r"[^a-z0-9 ]", " "), (r"\s+", " "),
 ]
 
@@ -191,7 +221,9 @@ def grade(rec: dict) -> str | None:
 
 def salaries(year: int) -> list[dict]:
     doc = json.loads((LISTS / f"authorized-{year}.json").read_text())
-    return [r for r in doc["records"] if not r["isStipend"] and r["group"] != "Boards" and r["annual"] >= MIN_ANNUAL and not re.search(r"\d", r["name"])]
+    kept = [r for r in doc["records"] if not r["isStipend"] and r["group"] != "Boards" and r["annual"] >= MIN_ANNUAL and not re.search(r"\d", r["name"])]
+    # From 2019 on the sewer district's rows come whole from salary_rows_missed, not from the part of them this file has.
+    return [r for r in kept if year == START - 1 or r["group"] != missed.SEWER] + missed.rows(year)
 
 
 def is_officer(rec: dict) -> bool:
@@ -265,6 +297,115 @@ def on_the_line(rec: dict, then: float, old: dict[int, set]) -> bool:
                for (h1, p1), (h2, p2) in itertools.combinations(others, 2))
 
 
+def step_name(g: str) -> str:
+    return "Group " + g.replace("/P", ", starting step").replace("/", ", step ")
+
+
+def kind_of(title: str, g: str | None) -> str:
+    if g:
+        return "civilian"
+    if is_police({"title": title}):
+        return "police"
+    return "elected" if title in ELECTED else "manager"
+
+
+class Weeks:
+    """How many hours a week each salary is for: 35, 40, or None where no record says or the job has no set hours."""
+
+    def __init__(self, latest: list[dict]):
+        self.payroll = pay_scale.weeks()
+        self.titles: dict[str, set[int]] = collections.defaultdict(set)
+        for r in latest:
+            week = self.payroll.get(draft.key(SAME_PERSON.get(r["name"], r["name"])))
+            if week and grade(r):
+                self.titles[clean(r["title"])].add(week)
+        split = [t for t, w in self.titles.items() if len(w) > 1]
+        if split:
+            raise SystemExit(f"payroll has these titles on both work weeks: {split}")
+
+    def of(self, name: str, title: str, kind: str, schedule: str | None) -> int | None:
+        if kind == "elected" or title in ("Chief", "Captain"):
+            return None  # no set hours: elected, or a department head by payroll's class
+        if kind == "police":
+            return 40  # payroll: "PBA 8-40", "PBA 10-40" and the same for superior officers
+        own = self.payroll.get(draft.key(SAME_PERSON.get(name, name)))
+        if kind == "manager":
+            return own
+        # Someone hired since the last payroll file has the week of others in the title, or of the pay schedule.
+        return own or next(iter(self.titles.get(clean(title), ())), None) or pay_scale.SCHEDULES[schedule]["week"]
+
+
+def proposed(latest: list[dict], weeks: Weeks) -> tuple[dict, list]:
+    """The draft 2027 lists beside the 2026 one: a block for the page, and the same job's draft pay for each 2026 salary."""
+    found = draft.lists()
+    now = {draft.key(SAME_NEXT.get(n, n)): r for r in latest for n in [r["name"]]}
+    people = {}
+    for r in found:
+        k = draft.key(SAME_NEXT.get(r["name"], r["name"]))
+        if k in people:
+            raise SystemExit(f"{r['name']} is on the draft lists twice")
+        people[k] = {**r, "raised": None, "raise": None}
+    # A person can be in two of the raises. The higher one is where the pay ends up.
+    extra = draft.raises()
+    for x in extra:
+        name = next((SAME_NEXT[n] for n in SAME_NEXT if draft.key(n) == draft.key(x["name"])), x["name"])
+        p = people[draft.key(name)]
+        if x["annual"] <= p["annual"]:
+            raise SystemExit(f"{x['item']}: {x['name']}'s raise is not above the list's ${p['annual']:,.2f}")
+        if p["raised"] is None or x["annual"] > p["raised"]:
+            p.update(raised=x["annual"], **{"raise": x["item"]})
+
+    # What the same job pays on the draft lists.
+    police = collections.defaultdict(set)
+    elected = collections.defaultdict(set)
+    for p in people.values():
+        (police if is_police(p) else elected)[p["title"]].add(p["annual"])
+    jobs = []
+    for r in latest:
+        title, k = r["title"], draft.key(r["name"])
+        kind = kind_of(title, grade(r))
+        if kind == "civilian":
+            pay = round(raise_by(r["annual"], CSEA_NEXT), 2)
+        elif title == "Police Officer":
+            pay = OFFICER_NEXT[min(range(7), key=lambda i: abs(OFFICER_CONTRACT[NOW][i] + CAMERA["PBA"] - r["annual"]))]
+        elif kind == "police":
+            pay = (max if r["annual"] == max(x["annual"] for x in latest if x["title"] == title) else min)(police[title])
+        elif kind == "elected":
+            (pay,) = elected[title]
+        else:
+            # One person at a time: only someone who keeps the title has the job's pay to compare.
+            p = people.get(k)
+            pay = p["annual"] if p and TIDY.get(p["title"], p["title"]) == TIDY.get(title, title) else None
+        jobs.append(pay)
+
+    def row(k, p) -> dict:
+        kind = kind_of(p["title"], p["grade"])
+        schedule = pay_scale.find(p["grade"], p["annual"], draft.SOURCE["year"]) if p["grade"] else None
+        return {
+            "name": p["name"],
+            "title": TIDY.get(p["title"], p["title"]),
+            "step": step_name(p["grade"]) if p["grade"] else STEPS[OFFICER_NEXT.index(p["annual"])] if p["title"] == "Police Officer" else None,
+            "kind": kind,
+            "scale": schedule,
+            "week": weeks.of(SAME_NEXT.get(p["name"], p["name"]), p["title"], kind, schedule),
+            "was": now[k]["annual"] if k in now else None,
+            "list": p["annual"],
+            "raised": p["raised"],
+            "raise": p["raise"],
+        }
+
+    groups = [{"item": item, "group": name, "page": page, "people": sum(x["item"] == item for x in extra)} for item, (name, page, _, _) in draft.GROUPS.items()]
+    block = {
+        **draft.SOURCE,
+        "excerpt": draft.EXCERPT,
+        "civilian": {"percent": CSEA_NEXT[0], "flat": CSEA_NEXT[1]},
+        "lists": [{"item": item, "list": name, "page": page, "salaries": sum(r["item"] == item for r in found)} for item, (name, page, _) in draft.LISTS.items()],
+        "raises": {"one": [{"item": i, "page": page} for i, (page, _) in draft.SINGLE.items()], "groups": groups, "people": sum(p["raised"] is not None for p in people.values()), "why": draft.WHY},
+        "salaries": [row(k, p) for k, p in sorted(people.items(), key=lambda kp: kp[1]["name"])],
+    }
+    return block, jobs
+
+
 def build() -> dict:
     lists = {y: salaries(y) for y in YEARS}
     first_list, latest = lists[START], lists[NOW]
@@ -285,13 +426,16 @@ def build() -> dict:
     officer_now = [round(p + CAMERA["PBA"], 2) for p in OFFICER_CONTRACT[NOW]]
 
     rows, confirmed, tested = [], 0, 0
-    for r in sorted(latest, key=lambda r: r["name"]):
+    latest = sorted(latest, key=lambda r: r["name"])
+    weeks = Weeks(latest)
+    coming, jobs_next = proposed(latest, weeks)
+    for r, job_next in zip(latest, jobs_next):
         title, pay = r["title"], r["annual"]
         then, note, step = None, None, None
         if grade(r):
             kind = "civilian"
             group = grade(r).split("/")[0]
-            step = "Group " + grade(r).replace("/P", ", starting step").replace("/", ", step ")
+            step = step_name(grade(r))
             was = groups.get(clean(title))
             if was and group not in was:
                 note = MOVED_GROUP
@@ -337,8 +481,11 @@ def build() -> dict:
             first = {"year": since, "pay": settled(was, since),
                      "same": was["title"] == title and grade(was) == grade(r) and (title != "Police Officer" or since == START and abs(was["annual"] - OFFICER_2019[-1]) < 0.02)}
         own = {str(y): settled(people[y][name], y) for y in range(START, NOW) if name in people[y]} | {str(NOW): pay}
-        rows.append({"name": r["name"], "title": TIDY.get(title, title), "step": step, "kind": kind, "pay": pay,
-                     "then": then, "note": note, "first": first, "own": own})
+        if kind != kind_of(title, grade(r)):
+            raise SystemExit(f"{r['name']}, {title}: {kind} here, {kind_of(title, grade(r))} in the 2027 comparison")
+        schedule = pay_scale.find(grade(r), pay, NOW) if grade(r) else None
+        rows.append({"name": r["name"], "title": TIDY.get(title, title), "step": step, "kind": kind, "scale": schedule, "week": weeks.of(r["name"], title, kind, schedule), "pay": pay,
+                     "then": then, "next": job_next, "note": note, "first": first, "own": own})
 
     # The same civilian steps, every year: what the compared jobs would have cost.
     scale = [step_pay(r["pay"]) for r in rows if r["kind"] == "civilian" and r["then"]]
@@ -347,11 +494,9 @@ def build() -> dict:
     sergeant = {y: max(x["annual"] for x in lists[y] if x["title"] == "Sergeant") for y in range(START, NOW + 1)}
     council = {y: max(x["annual"] for x in lists[y] if x["title"] in ("Councilman", "Councilwoman")) for y in range(START, NOW + 1)}
 
-    whole = []
-    for y in range(START, NOW + 1):
-        # The sewer district's own list is missing for 2025 and 2026, so it is left out of every year.
-        rows_y = [r for r in lists[y] if r["group"] != "Sewer / Scavenger Waste"]
-        whole.append({"year": y, "salaries": len(rows_y), "pay": round(sum(settled(r, y) for r in rows_y), 2)})
+    # The first and last years only: the lists between them have rows neither parser reads (two salaries for one person in 2021,
+    # for example), and nothing on the page needs their totals.
+    whole = [{"year": y, "salaries": len(lists[y]), "pay": round(sum(settled(r, y) for r in lists[y]), 2)} for y in (START, NOW)]
 
     return {
         "title": "Town salaries in 2019 and 2026, before inflation",
@@ -361,7 +506,9 @@ def build() -> dict:
         "note": (
             "Pay is each job's yearly base salary, without overtime, longevity or other pay, and nothing here is adjusted "
             "for inflation. 'then' is what the same step, rank, office or title paid in 2019, with the raises approved "
-            "later that year. 'first' is the person's own first salary on a January list from 2019 on, and 'own' every one since."
+            "later that year. 'first' is the person's own first salary on a January list from 2019 on, and 'own' every one since. "
+            "'next' is what the draft agenda for January 5, 2027 would pay the same job in 2027, before any vote. "
+            "'scale' is the civilian pay schedule the salary is on, and 'week' the hours a week it is for, where a record says."
         ),
         "raises": [{"year": y, "percent": p, "flat": f} for y, (p, f) in CSEA.items()],
         "checked": {**checks(lists), "carriedBack": tested, "confirmed": confirmed},
@@ -375,6 +522,15 @@ def build() -> dict:
             {"id": "council", "pay": {str(y): v for y, v in council.items()}},
         ],
         "lists": whole,
+        "hours": pay_scale.HOURS,
+        "scale": {
+            "link": pay_scale.SCALE["link"],
+            "years": [NOW, *pay_scale.TERMS],
+            "terms": [{"year": y, "percent": p, "flat": f} for y, (p, f) in pay_scale.TERMS.items()],
+            "steps": pay_scale.STEPS,
+            "schedules": pay_scale.SCALE["schedules"],
+        },
+        "next": coming,
         "salaries": rows,
     }
 

@@ -1,17 +1,19 @@
 import PageShell from '../../components/PageShell'
 import PayLookup from '../../components/PayLookup'
+import PayScale from '../../components/PayScale'
 import PlainCallout from '../../components/PlainCallout'
 import LineChart from '../../components/charts/LineChart'
 import {
-  AHEAD, ALL, BARS, BY_KIND, CHECKED, CONTRACTS, COUNCIL, EVEN, JOBS, LIST, LISTED, LOOKUP, MANAGERS, NOT_COMPARED, NOW, PEOPLE, PRICES, SERIES,
-  START, SUPERVISOR, SUPERVISOR_OFFICE, WORTH, YEARS, priceRise, worth,
+  AHEAD, ALL, BARS, BY_KIND, CHECKED, CONTRACTS, COUNCIL, EVEN, HOURLY, HOURS, JOBS, LIST, LISTED, LOOKUP, MANAGERS, NEXT, NEXT_LOOKUP, NOT_COMPARED, NOW,
+  PEOPLE, PRICES, RUNGS, SCALE_LINK, SCALES, SERIES, START, SUPERVISOR, SUPERVISOR_OFFICE, WORTH, YEARS, perHour, priceRise, worth,
 } from '../../lib/pay-and-inflation'
 import { ended } from '../../lib/ended'
-import { ELECTED_2027 } from '../../lib/raises-2027'
+import { isAhead, statusWithVerb, watched } from '../../lib/watched-resolutions'
 
 // Has Town pay kept up with prices? Every 2026 salary beside what the same job paid in 2019, in 2026 dollars
 // (lib/pay-and-inflation.ts). The answer first, then a lookup, which jobs lost most and when, whether the Town saves money by
-// it, why most people are ahead when their jobs are not, what is agreed next, and how it was all worked out.
+// it, why most people are ahead when their jobs are not, what the draft 2027 lists would pay, what is agreed after that, every
+// step of the pay scales, and how it was all worked out. The 2027 lists' vote comes from lib/watched-resolutions.ts.
 // The page is its own "adjust for inflation", so its amounts are marked data-dollars="none" and that button leaves them alone.
 
 const base = process.env.NEXT_PUBLIC_BASE_PATH || ''
@@ -37,6 +39,8 @@ const say1 = (n: number) => say(n).replace(/^./, (c) => c.toUpperCase())
 const packet = (c: { event: number; file: number }) => `https://riverheadny.portal.civicclerk.com/event/${c.event}/files/agenda/${c.file}`
 
 const rise = worth(START) - 1
+const votes = { lists: watched('salary-lists-2027'), raises: watched('salary-raises-2027') }
+const ahead = isAhead(votes.lists)
 const more = LIST.now.salaries - LIST.then.salaries
 const grew = LIST.now.pay - LIST.then.pay
 const why = (note: string) => NOT_COMPARED.filter((s) => s.note === note).length
@@ -82,12 +86,16 @@ export default function PayAndInflationPage() {
             <strong>The Town: a saving on each job, but not on the total.</strong> Pay that had kept up would cost about {millions(ALL.saved)} more a
             year. But the Town’s list has grown by {more} salaries, so the whole list costs {millions(grew)} a year more than in {START}, after inflation.
           </p>
+          <p style={{ margin: '10px 0 0' }}>
+            <strong>{NEXT.year}: much the same.</strong> {ahead ? `The salary lists the Board votes on ${longDate(NEXT.meeting).replace(/, \d{4}$/, '')} would give` : `The ${NEXT.year} salary lists give`} most
+            jobs a little less than the {pct(NEXT.rise, 1)} prices rose in {NOW}, and elected offices no raise. <a href="#next-year" style={link}>See the {NEXT.year} raises</a>.
+          </p>
         </PlainCallout>
       </div>
 
       <section style={card} aria-labelledby="look-up" data-dollars="none">
         <h2 id="look-up" style={h2}>Look up a salary</h2>
-        <PayLookup rows={LOOKUP} worth={WORTH} start={START} now={NOW} even={EVEN} />
+        <PayLookup rows={LOOKUP} next={NEXT_LOOKUP} worth={WORTH} hours={HOURS} start={START} now={NOW} even={EVEN} rise={NEXT.rise} status={statusWithVerb(votes.lists, true)} />
       </section>
 
       <section style={card} aria-labelledby="which-jobs" data-dollars="none">
@@ -176,7 +184,8 @@ export default function PayAndInflationPage() {
         <p style={{ ...prose, margin: '14px 0 0' }}>
           This is base pay only. <a href={`${base}/payroll/`} style={link}>Overtime and other pay</a>, health insurance, pensions and
           other <a href={`${base}/fringe-benefits/`} style={link}>benefits</a> come on top, so the Town’s whole cost of staff is higher. There is also a risk to
-          weigh: when pay falls behind prices, it can get harder to hire people and keep them. These lists can’t show whether that has happened here.
+          weigh: when pay falls behind prices, it can get harder to hire people and keep them. The Town gives that need as its reason
+          for <a href="#next-year" style={link}>extra raises in {NEXT.year}</a> in three departments.
         </p>
       </section>
 
@@ -197,6 +206,61 @@ export default function PayAndInflationPage() {
           </div>
         </div>
         <p style={{ ...help, margin: '12px 0 0' }}>The {PEOPLE.sinceStart} people who are on both the {START} and the {NOW} list.</p>
+      </section>
+
+      <section style={card} aria-labelledby="next-year" data-dollars="none">
+        <h2 id="next-year" style={h2}>Most {NEXT.year} raises are a little smaller than the rise in prices</h2>
+        <p style={prose}>
+          The Board’s salary lists for {NEXT.year} {statusWithVerb(votes.lists, true)}. These figures are from the <a href={packet(NEXT)} style={link}>draft
+          agenda</a> the Town published on {longDate(NEXT.published)}, so a final list could differ. Prices in {NOW} were {pct(NEXT.rise, 1)} higher than in {NOW - 1}.
+        </p>
+        <div style={{ overflowX: 'auto' }}>
+          <table className="rbl-stack" style={{ width: '100%', maxWidth: 760, borderCollapse: 'collapse', fontSize: 15 }}>
+            <caption style={{ ...help, textAlign: 'left', paddingBottom: 6 }}>What the lists add to each job’s pay</caption>
+            <thead>
+              <tr>
+                <th scope="col" style={{ ...th, textAlign: 'left' }}>Who</th>
+                <th scope="col" style={{ ...th, textAlign: 'left' }}>Raise</th>
+                <th scope="col" style={{ ...th, textAlign: 'left' }}>More than {pct(NEXT.rise, 1)}?</th>
+              </tr>
+            </thead>
+            <tbody>
+              {[
+                { who: 'Civilian staff', raise: `${NEXT.civilian.percent}% plus ${usd(NEXT.civilian.flat)}, which is ${pct(NEXT.civilian.low, 1)} to ${pct(NEXT.civilian.high, 1)}`, beats: `Only below about ${usd(Math.round(NEXT.civilian.below / 1000) * 1000)} a year` },
+                { who: 'Police, up to lieutenant', raise: `3.75% plus $500, which is ${pct(NEXT.police.low, 1)} to ${pct(NEXT.police.high, 1)}`, beats: 'Only officers on the 1st and 2nd year steps' },
+                { who: 'The police chief and captain, and the two water superintendents', raise: pct(NEXT.chief, 1), beats: 'Yes' },
+                { who: `${NEXT.managers.jobs} other managers`, raise: pct(NEXT.managers.raise, 1), beats: 'No' },
+                { who: 'The Legislative Secretary', raise: pct(NEXT.legislative, 1), beats: 'Yes' },
+                { who: 'Elected offices, the Deputy Supervisor and the Supervisor’s secretary', raise: 'None', beats: 'No' },
+              ].map((r) => (
+                <tr key={r.who}>
+                  <th scope="row" style={{ ...td, textAlign: 'left', color: 'var(--rbl-text-strong)', fontWeight: 700 }}>{r.who}</th>
+                  <td data-label="Raise" style={td}>{r.raise}</td>
+                  <td data-label={`More than ${pct(NEXT.rise, 1)}?`} style={td}>{r.beats}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p style={{ ...prose, margin: '14px 0 12px' }}>
+          So the gap since {START} would stay about where it is. Together these jobs pay {pct(NEXT.gap.now, 1)} less than in {START}, after inflation. If prices
+          rise {pct(NEXT.rise, 1)} again in {NEXT.year}, that becomes {pct(NEXT.gap.then, 1)} less.
+        </p>
+        <p style={prose}>
+          <strong>Most people get more than their job does,</strong> because they also move up a step. Of the {NEXT.people.both} people on both
+          lists, {NEXT.people.keepUp} would get at least {pct(NEXT.rise, 1)}, {NEXT.people.less} would get less, and {NEXT.people.none} would get nothing. Half would
+          get {pct(NEXT.people.median, 1)} or more.
+        </p>
+        <p style={prose}>
+          <strong>{NEXT.extra.people} people would get a raise on top of the lists,</strong> about {four(NEXT.extra.cost)} a year in all. {NEXT.extra.moved} of them work in the
+          highway department, buildings and grounds or the senior center, and would move up the pay scale. The Town’s reason is that
+          it “{NEXT.extra.why.words.replace('the Town of Riverhead ', '')}.” Another {NEXT.extra.single} raises are for one person at a time; one of those people is in both groups. The
+          largest are 7%, for a Town Engineer and the Payroll Supervisor. These raises {statusWithVerb(votes.raises, true)}.
+        </p>
+        <p style={{ ...prose, marginBottom: 0 }}>
+          In all, {NEXT.whole.salaries} salaries would come to {millions(NEXT.whole.pay)}, {pct(NEXT.whole.change, 1)} more than in {NOW}. The Town’s fiscal statements
+          say its approved {NEXT.year} budget covers them.
+        </p>
       </section>
 
       <section style={card} aria-labelledby="next" data-dollars="none">
@@ -230,9 +294,18 @@ export default function PayAndInflationPage() {
           </table>
         </div>
         <p style={{ ...help, margin: '12px 0 0' }}>
-          This only does the sums. Nobody knows how fast prices will rise. The middle civilian salary is {usd(AHEAD.civilian.pay)}. No raise was proposed for elected
-          offices in {NOW + 1}: the {ELECTED_2027.source} lists each salary at its {NOW} amount.
+          This only does the sums. Nobody knows how fast prices will rise. The middle civilian salary is {usd(AHEAD.civilian.pay)}.
         </p>
+      </section>
+
+      <section style={card} aria-labelledby="steps" data-dollars="none">
+        <h2 id="steps" style={h2}>Every step on the pay scales</h2>
+        <p style={prose}>
+          Civilian staff are on one of four pay scales in their contract, with {RUNGS.groups} groups and {RUNGS.steps} steps in each. A job sets the group, and the step rises
+          with time. Police have their own scales. Elected offices and managers have no steps. Pick a scale to see what each step pays a year and an
+          hour, and how many people are on it.
+        </p>
+        <PayScale scales={SCALES} hours={HOURS} now={NOW} />
       </section>
 
       <section style={{ ...card, marginBottom: 0 }} aria-labelledby="how" data-dollars="none">
@@ -253,7 +326,24 @@ export default function PayAndInflationPage() {
             the {usd(2550)} for wearing body cameras that is now part of an officer’s base pay ({usd(2620)} for sergeants and lieutenants).
           </li>
           <li>
-            <strong>Elected offices and managers.</strong> The same office or title. A manager’s title is compared only if one person held it in {START}.
+            <strong>Elected offices and managers.</strong> The same office or title. A manager’s title is compared only if one person held it in {START}. The
+            sewer superintendent’s {START} pay came in two parts, which are added together.
+          </li>
+          <li>
+            <strong>Pay by the hour.</strong> Yearly base pay over the hours in a work year: {HOURS[35].toLocaleString('en-US')} on a 35-hour week and {HOURS[40].toLocaleString('en-US')} on a 40-hour one,
+            to four decimals, as the Town prints a rate. Town payroll says which week each person is on. Of the 16 hourly rates on the Town’s own water district
+            list, 15 come out the same. The other is figured on {HOURS[35].toLocaleString('en-US')} hours, though payroll has that job on 40 hours a week. {HOURLY.count} salaries have an hourly rate, from {perHour(HOURLY.low.rate)} to {perHour(HOURLY.high.rate)}. The {HOURLY.elected} elected offices, the police chief and captain, and three managers have no set
+            hours on record. Managers’ agreements set a shortest week and pay nothing extra for a longer one, so their real rate can be lower. The police
+            officers’ contract schedules fewer days than a 40-hour week would, so <a href={`${base}/workforce-by-title/`} style={link}>an hour on duty</a> pays them more.
+          </li>
+          <li>
+            <strong>Steps.</strong> The <a href={SCALE_LINK} style={link}>civilian contract</a> prints every step for {SCALES[0].years[0]} to {SCALES[0].years[SCALES[0].years.length - 1]} (packet pages 94 to 117). Every
+            civilian salary on the {NOW} and draft {NEXT.year} lists is one of them, to within 5 cents. The police steps are in the contracts approved
+            in November {NOW}.
+          </li>
+          <li>
+            <strong>{NEXT.year}.</strong> Each civilian step on both lists goes up {NEXT.civilian.percent}% plus {usd(NEXT.civilian.flat)} to within 3 cents, and each police rate is the one in the
+            approved contract. People are matched by name. {NEXT.whole.salaries - NEXT.people.both} on the {NEXT.year} lists weren’t on the {NOW} one.
           </li>
           <li>
             <strong>Late raises.</strong> The January 2019 and January 2023 lists came out before contracts that raised that year’s pay. The raises are
@@ -270,9 +360,8 @@ export default function PayAndInflationPage() {
             Suffolk County: {PRICES.then.toFixed(1)} for {START} and {PRICES.now.toFixed(1)} for {NOW}, {PRICES.months}.
           </li>
           <li>
-            <strong>The lists.</strong> The Town Board’s <a href={`${base}/payroll/`} style={link}>January salary resolutions</a>. A raise given to one person in
-            the middle of a year shows up the next January. The sewer district isn’t on the {NOW - 1} or {NOW} list, so its staff are left out of the totals for
-            every year.
+            <strong>The lists.</strong> The Town Board’s <a href={`${base}/payroll/`} style={link}>January salary resolutions</a>, with every salary of $20,000 or
+            more. Part-time and hourly pay and stipends are left out. A raise given to one person in the middle of a year shows up the next January.
           </li>
         </ul>
         <details className="pi-contracts">
@@ -287,7 +376,7 @@ export default function PayAndInflationPage() {
           </ul>
           <p>
             CSEA is the civilian staff’s union. The PBA is the officers’ and detectives’, and the SOA the sergeants’ and lieutenants’. The percentages for
-            civilian staff from {START} to 2025 come from comparing the Town’s lists, which match them to the cent. The packets don’t print them.
+            civilian staff from {START} to 2025 come from comparing the Town’s lists, which match them to within 30 cents. The packets don’t print them.
           </p>
         </details>
       </section>

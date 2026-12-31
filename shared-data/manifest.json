@@ -130,7 +130,7 @@
       "id": "salary/pay-and-inflation",
       "web": "salary/pay-and-inflation.json",
       "ios": "pay-and-inflation.json",
-      "sha256": "a19ff0e3d9a07189370ee2e706b14c337e328019532f3e3cf230ec94a7c056ab",
+      "sha256": "ceb997ee655c8d5e5869875a62105da9a1afdf42a90a970fa0581322452bccf9",
       "note": "What each 2026 salary's job paid in 2019, and each person's own pay since, before inflation (etl/build_pay_and_inflation.py). iOS reads it with price-index.json for the Pay and inflation view. Android gets it with the salary folder."
     },
     {
