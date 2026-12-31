@@ -481,7 +481,7 @@ export default function CapitalDebtPage() {
         <h2 style={{ marginTop: 0, marginBottom: 6, color: 'var(--rbl-title)', fontSize: 21 }}>What it costs the Town to borrow</h2>
         <p style={prose}>
           Each time the Town borrows, it pays interest, and it pays two firms. Bond counsel is the law firm that vouches for the borrowing. The
-          financial advisor runs the sale. The <a href={packetUrl} target="_blank" rel="noopener noreferrer" style={link}>January 5, 2027 draft agenda ↗</a> prints
+          financial advisor helps the Town plan the sale. The <a href={packetUrl} target="_blank" rel="noopener noreferrer" style={link}>January 5, 2027 draft agenda ↗</a> prints
           prices for both (pages 153 and 229 to 232).
         </p>
         <p style={prose}>

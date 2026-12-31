@@ -2,7 +2,7 @@
 //
 // Bond counsel is the law firm that certifies a borrowing. The draft agenda for January 5, 2027 would hire Orrick, Herrington &
 // Sutcliffe for 2027 to 2029 (packet pages 225 to 233). Hawkins Delafield & Wood is the counsel now, on the 2026 price list the Board
-// adopted on January 6, 2026 (Resolution 2026-37, packet pages 118 and 119). The financial advisor, Munistat, runs the sale; its
+// adopted on January 6, 2026 (Resolution 2026-37, packet pages 118 and 119). The financial advisor, Munistat, helps plan the sale; its
 // 2027 prices are page 153, each a "not to exceed" amount. Every price below is typed from those pages, and
 // scripts/verify-capital-debt.mjs finds each one there again and works out the page's examples itself. The pages are kept in
 // etl/data/capital-projects (draft-packet-2027-01-05-debt.txt and packet-2026-01-06-bond-counsel.txt).
