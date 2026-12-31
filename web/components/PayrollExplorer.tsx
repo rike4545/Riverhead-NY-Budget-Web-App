@@ -279,7 +279,7 @@ function Details({ p, at }: { p: Paid; at: number }) {
   return (
     <div className="pt-body">
       <h3>Town service</h3>
-      {service && data ? <Service all={data} p={service} onPayroll />
+      {service && data ? <Service all={data} p={service} onPayroll={[p.person, ...other]} />
         : has ? (error ? <LoadError what="The job records didn’t load." still="Each year’s pay below is unaffected." error={error} onRetry={retry} /> : <LoadingCard label="Loading the job records…" />)
         : (
           <p>

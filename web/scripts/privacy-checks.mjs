@@ -57,6 +57,8 @@ export async function checkPrivacy(browser, site, axeUrl) {
       await open.locator('.jh-jobs > li').first().waitFor()
       const details = flat(await open.innerText())
       is(details.includes('Town service') && details.includes('What each year’s pay was made of') && /Resolution \d/.test(details), `the details read “${details.slice(0, 160)}”`)
+      const also = details.match(/Also in the records as (.+?)\. (?:Payroll|What)/)?.[1].split('; ') ?? []
+      is(also.includes(old) && !also.includes(two[0]), `under “${two[0]}”, the other names given are “${also.join('; ')}”, expected “${old}” among them and not the name shown`)
       is(await open.locator('.pt-year').count() === years.length, `the details have ${await open.locator('.pt-year').count()} years, expected ${years.length}`)
       const latest = two[1].find((r) => r.y === years[0]), parts = await open.locator('.pt-year[open] li b').allInnerTexts()
       is(parts.at(-1) === usd(latest.g) && Math.abs(parts.slice(0, -1).reduce((s, t) => s + Number(t.replace(/[$,]/g, '')), 0) - latest.g) <= parts.length, `the parts of a year’s pay are ${parts.join(' + ')}`)

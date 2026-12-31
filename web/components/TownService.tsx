@@ -144,10 +144,14 @@ function Years({ all, p, open }: { all: History; p: Person; open: boolean }) {
   )
 }
 
-/** Everything on record about one person's work for the Town. On the payroll page the kinds of pay follow it, so it doesn't link there. */
-export function Service({ all, p, onPayroll = false }: { all: History; p: Person; onPayroll?: boolean }) {
+/**
+ * Everything on record about one person's work for the Town. On the payroll page the kinds of pay follow it, so it doesn't link
+ * there. That page gives payroll's forms of the name as `onPayroll`, the one it shows first.
+ */
+export function Service({ all, p, onPayroll }: { all: History; p: Person; onPayroll?: string[] }) {
   const events = [...(p.q ?? []).map((q) => ({ s: q.s, q, j: null })), ...p.j.map((j) => ({ s: j.s, q: null, j }))].sort((a, b) => a.s.localeCompare(b.s))
   const lastLeft = p.q?.[p.q.length - 1]
+  const others = Array.from(new Set([...(onPayroll ?? []), p.n, ...(p.a ?? [])])).filter((name) => name !== (onPayroll?.[0] ?? p.n))
   return (
     <div className="jh-body">
       <ol className="jh-jobs">{events.map((x, i) => (x.q ? <Left key={i} all={all} q={x.q} late={x.q === lastLeft ? p.late ?? [] : []} /> : <Entry key={i} all={all} j={x.j!} />))}</ol>
@@ -166,7 +170,7 @@ export function Service({ all, p, onPayroll = false }: { all: History; p: Person
         </details>
       )}
       <p style={{ ...help, margin: '10px 0 0' }}>
-        {p.a && <>Also in the records as {p.a.join('; ')}. </>}
+        {others.length > 0 && <>Also in the records as {others.join('; ')}. </>}
         {p.h && <>Payroll gives the hire date as {p.h.length === 4 ? p.h : longDate(p.h)}. </>}
         {p.c && <>Payroll has this person under an individual contract, not a union agreement, {p.c[0] === p.c[1] ? `in ${p.c[0]}` : `from ${p.c[0]} to ${p.c[1]}`}. </>}
         {p.k && !onPayroll && <a href={`${base}/payroll/?tab=actual&year=all&q=${encodeURIComponent(p.k)}&open=all`} style={link}>Overtime and other pay of {p.n.split(', ').reverse().join(' ')} each year</a>}
