@@ -6,6 +6,7 @@ import { useFetchJson, LoadingCard } from './useFetchJson'
 import { SALARY_COMPARISON_URL, type SalaryComparison, type RaiseRecord } from '../lib/salary'
 import type { PayrollLink } from '../lib/payroll-link'
 
+const base = process.env.NEXT_PUBLIC_BASE_PATH || ''
 const usd = (n: number | null | undefined) =>
   n == null ? '—' : new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(n)
 const card = { background: 'var(--rbl-surface)', border: '1px solid var(--rbl-border-subtle)', borderRadius: 16, padding: 18 } as const
@@ -22,8 +23,26 @@ const SORT_PRESETS: { label: string; sort: Sort<SortKey> }[] = [
 ]
 
 const EMPTY_SUMMARY = {
-  count2026: 0, matched: 0, raised: 0, promotions: 0,
+  count2026: 0, matched: 0, compared: 0, raised: 0, promotions: 0, retitled: 0,
   totalRaise: 0, avgRaise: 0, medianRaisePct: null, topRaises: [],
+}
+
+/** "2025-03-22" as "March 22, 2025". */
+const longDate = (iso: string) =>
+  new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' })
+
+/** What a change of job is called beside a name: a promotion only where the Board moved the person to a higher-paid job. */
+const tagFor = (r: Pick<RaiseRecord, 'promoted' | 'how'> & { comparable?: boolean }) =>
+  r.promoted ? 'promotion' : r.comparable === false ? null : r.how === 'reclassified' ? 'new title' : r.how === 'transferred' ? 'transfer' : null
+const DID: Record<NonNullable<RaiseRecord['how']>, string> = {
+  promoted: 'Promoted', appointed: 'Appointed', reclassified: 'Job reclassified', transferred: 'Transferred',
+  elected: 'Elected', designated: 'Designated', reinstated: 'Reinstated', reassigned: 'Reassigned',
+}
+function Tag({ of }: { of: Parameters<typeof tagFor>[0] }) {
+  const tag = tagFor(of)
+  if (!tag) return null
+  const promoted = tag === 'promotion'
+  return <span style={{ marginLeft: 6, whiteSpace: 'nowrap', background: promoted ? 'var(--rbl-violet-bg)' : 'var(--rbl-surface-3)', color: promoted ? 'var(--rbl-violet)' : 'var(--rbl-text-strong)', fontSize: 11, fontWeight: 800, padding: '1px 7px', borderRadius: 999 }}>{tag}</span>
 }
 
 export default function SalaryRaises({ link }: { link?: PayrollLink }) {
@@ -36,6 +55,7 @@ export default function SalaryRaises({ link }: { link?: PayrollLink }) {
   const [sort, sortBy, setSort] = useSort<SortKey>({ key: 'raise', dir: 'desc' }, TEXT_KEYS)
   const [limit, setLimit] = useState(60)
   const yq = q.trim().toLowerCase()
+  const listed = useMemo(() => records.filter((r) => r.listed2025 !== undefined && r.comparable && r.listed2025 < (r.annual2025 ?? 0)).length, [records])
 
   const rows = useMemo(() => {
     const list = records.filter((r) => {
@@ -72,11 +92,12 @@ export default function SalaryRaises({ link }: { link?: PayrollLink }) {
   return (
     <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0,1fr)', gap: 16 }}>
       <section style={{ ...card, display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(150px,1fr))', gap: 12 }}>
-        <Stat label="Got a raise" value={`${summary.raised}`} sub={`of ${summary.matched} matched`} />
+        <Stat label="Got a raise" value={`${summary.raised}`} sub={`of ${summary.compared} with a salary both years`} />
         <Stat label="Typical raise" value={summary.medianRaisePct != null ? `${summary.medianRaisePct}%` : '—'} sub="median" accent />
         <Stat label="Average raise" value={usd(summary.avgRaise)} />
         <Stat label="Total of raises" value={usd(summary.totalRaise)} />
-        <Stat label="Promotions" value={`${summary.promotions}`} sub="title changed" />
+        <Stat label="Promotions" value={`${summary.promotions}`} sub="to a higher-paid job, by a vote" />
+        <Stat label="New titles" value={`${summary.retitled}`} sub="the Board reclassified the job" />
       </section>
 
       {/* Biggest raises highlight */}
@@ -90,7 +111,7 @@ export default function SalaryRaises({ link }: { link?: PayrollLink }) {
                 <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', gap: '2px 10px', fontSize: 13.5 }}>
                   <span style={{ color: 'var(--rbl-title)', fontWeight: 700 }}>
                     {r.name} <span style={{ color: 'var(--rbl-text-muted)', fontWeight: 600 }}>· {r.title2026}</span>
-                    {r.promoted && <span style={{ marginLeft: 6, background: 'var(--rbl-violet-bg)', color: 'var(--rbl-violet)', fontSize: 11, fontWeight: 800, padding: '1px 7px', borderRadius: 999 }}>promotion</span>}
+                    <Tag of={r} />
                   </span>
                   <strong style={{ marginLeft: 'auto', textAlign: 'right' }}>{usd(r.annual2025)} → {usd(r.annual2026)} <span style={{ color: 'var(--rbl-warn)', whiteSpace: 'nowrap' }}>(+{usd(r.raise)})</span></strong>
                 </div>
@@ -137,10 +158,15 @@ export default function SalaryRaises({ link }: { link?: PayrollLink }) {
                 <tr key={`${r.name}-${i}`} style={{ borderBottom: '1px solid var(--rbl-border-subtle)' }}>
                   <td style={td}>
                     <strong style={{ color: 'var(--rbl-title)' }}>{r.name}</strong>
-                    {r.promoted && <span style={{ marginLeft: 6, background: 'var(--rbl-violet-bg)', color: 'var(--rbl-violet)', fontSize: 11, fontWeight: 800, padding: '1px 7px', borderRadius: 999 }}>promotion</span>}
+                    <Tag of={r} />
                     <div style={{ color: 'var(--rbl-text-muted)', fontSize: 12.5 }}>
-                      {r.title2026}{r.promoted && r.title2025 ? ` (was ${r.title2025})` : ''} · {r.group}
+                      {r.title2026}{r.title2025 && r.title2025 !== r.title2026 ? ` (was ${r.title2025})` : ''} · {r.group}
                     </div>
+                    {r.how && r.changed && (
+                      <div style={{ color: 'var(--rbl-text-muted)', fontSize: 12.5 }}>
+                        {DID[r.how]} {longDate(r.changed)}, <a href={`${base}/job-history/?q=${encodeURIComponent(r.name)}`} style={{ color: 'var(--rbl-link)', fontWeight: 600 }}>Resolution {r.resolution}</a>
+                      </div>
+                    )}
                   </td>
                   <td style={{ ...td, textAlign: 'right', color: 'var(--rbl-text-muted)' }}>{r.comparable ? usd(r.annual2025) : <span style={{ color: 'var(--rbl-text-faint)' }}>n/a</span>}</td>
                   <td style={{ ...td, textAlign: 'right', fontWeight: 700 }}>{usd(r.annual2026)}</td>
@@ -164,8 +190,10 @@ export default function SalaryRaises({ link }: { link?: PayrollLink }) {
 
       <p style={{ color: 'var(--rbl-text-muted)', fontSize: 13, lineHeight: 1.5 }}>
         Source: {comparison?.source.title ?? 'Town Board salary resolutions'}. {comparison?.note ?? ''} A raise here is the change in Board-authorized
-        base salary; it excludes overtime and stipends. People who were part-time or hourly in 2025 show &quot;n/a&quot; for
-        the 2025 salary because there was no comparable full-time figure.
+        base salary; it excludes overtime and stipends. &ldquo;n/a&rdquo; means there is no yearly salary on both lists to compare: most of those people
+        were hired during 2025 or sit on a part-time board.{' '}
+        {listed > 0 && <>For {listed} people the 2025 figure is higher than the list&apos;s, because the Board voted their raises the same night. </>}
+        For every change of job since 2009, see <a href={`${base}/job-history/`} style={{ color: 'var(--rbl-link)', fontWeight: 600 }}>titles and promotions</a>.
       </p>
     </div>
   )

@@ -74,7 +74,7 @@ export const GROUPS: Topic[] = [
       ['Elected officials and pensions', `${base}/officials/`], ['Fringe benefits', `${base}/fringe-benefits/`], ['2026 retirement buyout', `${base}/buyout/`],
     ] },
     { title: 'Jobs', links: [
-      ['Town jobs and staffing', `${base}/workforce-by-title/`], ['Organization chart', `${base}/workforce-by-title/#organization`], ['Information and budget officers', `${base}/information-and-budget-officers/`],
+      ['Titles and promotions', `${base}/job-history/`], ['Town jobs and staffing', `${base}/workforce-by-title/`], ['Organization chart', `${base}/workforce-by-title/#organization`], ['Information and budget officers', `${base}/information-and-budget-officers/`],
     ] },
   ] },
   { label: 'Town Board', key: 'board', hint: 'Votes, meetings and the people in office', sections: [

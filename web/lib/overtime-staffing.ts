@@ -42,24 +42,28 @@ export { BENEFIT_LOAD }
 
 export const SWORN_UNIONS = ['PBA', 'SOA'] as const
 
-type Raw = { y: number; n: string; d: string; t: string; c: string; u: string; r: number; o: number; g: number; i?: string }
+type Raw = { y: number; n: string; d: string; t: string; j?: string; c: string; u: string; r: number; o: number; g: number; i?: string }
 
-// A title carried back from another year is an inference, and this analysis
-// assigns dollars to a specific rank in a specific year. Using a carried title
-// here would let a since-promoted officer's current rank absorb overtime they
-// earned at a lower one. Rank figures use reported titles only.
-// Either case: t is carried from another year, T taken from a Board resolution of the year.
-const titleIsReported = (r: Raw) => (r.i ?? '').toLowerCase().indexOf('t') < 0
+// This analysis assigns dollars to a specific rank in a specific year, so it
+// goes by the rank held that year, which etl/payroll_titles.py takes from the
+// Board's records of the year. Someone promoted during it counts at the rank
+// held longer ("j"). A title carried from another year ("t") is left out: it
+// would let a since-promoted officer's rank absorb overtime earned at a lower one.
+const rankOf = (r: Raw) => (r.j ?? r.t ?? '').trim()
+const titleIsThatYears = (r: Raw) => !(r.i ?? '').includes('t')
 
-// A DERIVED UNION is treated differently, and deliberately so. Titles are
-// carried across years, which is where the promotion risk lives. A union code
-// filled from the row's own Pay Class is not a guess about a different year —
-// pay classes like "PBA 8-40" and "SOA 8-40" name the bargaining unit outright,
-// and the parser only maps one where >=95% of labeled records with that pay
-// class agree. Excluding those rows would drop genuinely sworn officers from
-// their own rank. Eleven sworn rows currently reach this analysis that way, and
-// including them raised the Police Officer figures for 2023-2025 (6.57 -> 6.65,
-// 7.99 -> 8.07, 5.29 -> 5.35) over what a reported-union-only cut produced.
+// The export's union code, like its title, is the one on file when the Town made
+// the report, so an officer made sergeant in 2024 can carry the sergeants' code
+// back to 2022. The code says who is a sworn officer; the rank says which unit.
+// The PBA is police officers and detectives (its agreement's Art. I), and the
+// Superior Officers are sergeants and up.
+const PBA_RANKS = /^(?:Police Officer|Detective)(?: P\/T Seasonal)?$/
+const unitOf = (title: string) => (PBA_RANKS.test(title) ? 'PBA' : 'SOA')
+
+// A blank union code filled from the row's own Pay Class counts too: pay classes
+// like "PBA 8-40" and "SOA 8-40" name the bargaining unit outright, and the
+// parser only maps one where >=95% of labeled records with that pay class agree.
+// Leaving those rows out would drop sworn officers from their own rank.
 
 const records = (recordsJson as { records: Raw[] }).records
 
@@ -88,8 +92,8 @@ export type RankTrend = {
   persistent: boolean
 }
 
-// Department/title fields are only populated from 2022 onward, so rank-level
-// analysis starts there. Earlier years still power the individual ratio check.
+// The reports give titles from 2022, so rank-level analysis starts there. Earlier
+// years still power the individual ratio check.
 export const TITLE_DATA_FROM = 2022
 
 export const analysisYears: number[] = records
@@ -104,14 +108,15 @@ function rankYears(): RankYear[] {
   const buckets: Record<string, RankYear> = {}
   for (const r of records) {
     if (r.y < TITLE_DATA_FROM) continue
-    if (!titleIsReported(r)) continue
+    if (!titleIsThatYears(r)) continue
     if (!(SWORN_UNIONS as readonly string[]).includes(r.u)) continue
     if (r.r <= 0) continue // no base pay recorded — can't form a ratio
-    const title = (r.t || '').trim()
+    const title = rankOf(r)
     if (!title) continue
-    const key = `${r.y}|${r.u}|${title}`
+    const union = unitOf(title)
+    const key = `${r.y}|${union}|${title}`
     const b = buckets[key] ?? {
-      year: r.y, union: r.u, title, headcount: 0, totalBase: 0, totalOvertime: 0,
+      year: r.y, union, title, headcount: 0, totalBase: 0, totalOvertime: 0,
       avgBase: 0, otShareOfBase: 0, fteCovered: 0,
     }
     b.headcount += 1
@@ -172,7 +177,7 @@ export const individualRatioCheck = (() => {
   let maxTitle = ''
   for (const r of sworn) {
     const ratio = r.o / r.r
-    if (ratio > max) { max = ratio; maxYear = r.y; maxTitle = (r.t || '').trim() }
+    if (ratio > max) { max = ratio; maxYear = r.y; maxTitle = rankOf(r) }
   }
   const over = sworn.filter((r) => r.o / r.r >= INDIVIDUAL_RATIO_THRESHOLD).length
   const overHalf = sworn.filter((r) => r.o / r.r >= 0.5).length
@@ -276,7 +281,7 @@ const load = (base: number) => ({
  *  that title's salary schedule. */
 function entryBaseFor(year: number, union: string, title: string, fallback: number): number {
   const peers = records.filter(
-    (r) => r.y === year && r.u === union && (r.t || '').trim() === title && r.r > FULL_YEAR_BASE_FLOOR,
+    (r) => r.y === year && (SWORN_UNIONS as readonly string[]).includes(r.u) && unitOf(rankOf(r)) === union && rankOf(r) === title && r.r > FULL_YEAR_BASE_FLOOR,
   )
   return peers.length ? Math.min.apply(null, peers.map((r) => r.r)) : fallback
 }
@@ -346,4 +351,4 @@ export const caveats = [
 ]
 
 export const sourceNote =
-  'Computed from the Town of Riverhead Gross Earnings reports already parsed for the Payroll Explorer: actual paid base and overtime by employee and year. Title and union are available from 2022 onward, so rank-level figures start there.'
+  'Computed from the Town of Riverhead Gross Earnings reports already parsed for the Payroll Explorer: actual paid base and overtime by employee and year. The reports give titles from 2022, so rank-level figures start there. Each officer counts at the rank held that year, or the one held longer if they were promoted during it.'

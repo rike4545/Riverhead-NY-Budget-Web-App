@@ -148,7 +148,7 @@ export default function SeparationPay(p: SeparationPayProps) {
           an individual agreement, which is a different accountability path for the same kind of cost. Where the Town
           reported no group at all, the pay class and job title are used to say at least whether the person was
           union-covered; the rows that remain unidentifiable are mostly people who left before 2022, when the
-          Town began reporting titles and departments at all.
+          Town&apos;s reports began giving a pay class.
         </div>
         <div style={{ overflowX: 'auto' }}>
           <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 14, minWidth: 520 }}>

@@ -54,7 +54,7 @@ export const ELECTED_2027 = {
   ],
 } as const
 
-export type Authorized = { name: string; title: string; department: string; group: string; annual: number | null; isStipend: boolean }
+export type Authorized = { name: string; person?: string | null; title: string; department: string; group: string; annual: number | null; isStipend: boolean }
 export type PayrollRow = { y: number; n: string; u: string }
 
 export type CseaRaise = { name: string; title: string; department: string; y2026: number; y2027: number; raise: number; pct: number }
@@ -86,7 +86,12 @@ export function raises2027(authorized: Authorized[], payroll: PayrollRow[]) {
   }
   // A stipend is not a salary on the schedule; some are listed without the flag
   // ("License Stipend"), so the title counts too.
-  const counted = authorized.filter((a) => !a.isStipend && !/stipend/i.test(a.title) && (a.annual ?? 0) > 0 && a.group !== 'Elected Officials')
+  const salaries = authorized.filter((a) => !a.isStipend && !/stipend/i.test(a.title) && (a.annual ?? 0) > 0 && a.group !== 'Elected Officials')
+  // One salary a person. A second post, such as Sub-Registrar at $500, is paid on top of the job and is not on the schedule.
+  const main = new Map<string, number>()
+  const whose = (a: Authorized) => a.person ?? a.name
+  for (const a of salaries) main.set(whose(a), Math.max(main.get(whose(a)) ?? 0, a.annual!))
+  const counted = salaries.filter((a) => a.annual === main.get(whose(a)))
   const csea: CseaRaise[] = counted
     .filter((a) => unionOf(a.name) === 'CSE')
     .map((a) => {

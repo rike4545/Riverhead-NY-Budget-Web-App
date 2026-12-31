@@ -12,6 +12,7 @@ import {
 } from '../lib/payroll'
 import type { PayrollLink } from '../lib/payroll-link'
 
+const base = process.env.NEXT_PUBLIC_BASE_PATH || ''
 const usd = (n: number) => new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(n)
 const card = { background: 'var(--rbl-surface)', border: '1px solid var(--rbl-border-subtle)', borderRadius: 16, padding: 18 } as const
 const sel = { maxWidth: '100%', padding: '9px 11px', border: '1px solid var(--rbl-border-strong)', borderRadius: 9, fontSize: 14, fontWeight: 700 } as const
@@ -167,9 +168,11 @@ export default function PayrollExplorer({ link }: { link?: PayrollLink }) {
           { term: 'Other pay', plain: 'Everything on top of base and overtime: longevity, holiday and shift differentials, stipends, retroactive pay, and leave/termination buy-outs. That last group mixes sick and vacation buy-backs with severance and health-insurance opt-out buy-backs: only the buy-backs are accrued leave. Hover the column heading, or click a row, for the breakdown.' },
           { term: 'Gross Pay', plain: 'Base pay + overtime + other pay, all added together: the total actually paid for the year.' },
           { term: 'Group', plain: 'The union or bargaining group the employee belongs to (for example PBA for police, CSEA for many town workers). Elected, appointed, management and part-time staff are not union-covered.' },
-          { term: 'Titles marked “·Jan. list”', plain: 'The Town’s payroll report has job titles and departments only from 2022 on. For 2018 to 2021, a title marked this way is from the salary list the Town Board adopted that January, which names everyone with a set salary or hourly rate. The list’s shorthand is spelled out, so “A.E.O.” reads Automotive Equipment Operator. Its pay group fills in the department where the group is one (Police, Highway, Water, Sewer, Street Lighting).' },
-          { term: 'Titles marked “·Res. 2018-522”', plain: 'For people the January list leaves out, such as lifeguards, summer recreation staff and anyone hired later, the title is from the Board resolution that appointed them, set their pay or accepted their resignation. The number is that resolution’s; a few are from the year just before or after, such as a December vote on a job that began in January. Someone given more than one job in a year has each of them listed.' },
-          { term: 'Titles and departments marked “·carried”', plain: 'No resolution of that year names the person, so the title is from another year. It is used only where the person’s other years agree on the job, where a later appointment shows when it changed, or where the Town was still paying someone who had left. Where the record doesn’t settle it, the title is blank. A department marked this way is from the person’s other years, and only where they all agree.' },
+          { term: 'Title', plain: 'The job the person held that year. Someone who changed jobs during the year has each one, in order. The Town’s payroll report has no titles before 2022, and since then it gives the job held when the report was made, which can be a later one. So a title comes from the Town Board’s records of the year where they name the person, and is marked to say so. A title with no mark is the report’s.' },
+          { term: 'Titles marked “·Jan. list”', plain: 'From the salary list the Town Board adopts each January, which names everyone with a set salary or hourly rate. The list’s shorthand is spelled out, so “A.E.O.” reads Automotive Equipment Operator. For 2018 to 2021 its pay group also fills in the department where the group is one (Police, Highway, Water, Sewer, Street Lighting).' },
+          { term: 'Titles marked “·Res. 2018-522”', plain: 'From the Town Board resolution with that number: one that appointed or promoted the person, set their pay or accepted their resignation. A few are from the year just before or after, such as a December vote on a job that began in January. A title marked with both the list and a resolution is part from each.' },
+          { term: 'Titles and departments marked “·carried”', plain: 'No record of that year names the person, so the title is from another year. It is used only where the person’s other years agree on the job, where a later appointment shows when it changed, or where the Town was still paying someone who had left. Where the record doesn’t settle it, the title is blank. A department marked this way is from the person’s other years, and only where they all agree.' },
+          { term: 'Department', plain: 'From 2022 on, the one on file when the Town made the payroll report, and so is the group. Someone promoted since then can show a later department or union beside the title they held that year.' },
           { term: 'Hired', plain: 'When the Town’s payroll report says the person was hired. The 2024 and 2025 reports on file give only the year, so for those years the full date comes from the person’s earlier report and is marked “·carried”. People hired in 2024 or 2025 show just the year. Someone who left and came back may show their first hire date.' },
         ]} />
         <div style={{ color: 'var(--rbl-text-body)', fontSize: 13, marginBottom: 8, lineHeight: 1.5 }}>
@@ -225,7 +228,7 @@ export default function PayrollExplorer({ link }: { link?: PayrollLink }) {
                         {r.fileNumber && <div style={{ fontSize: 11, color: 'var(--rbl-text-muted)', fontWeight: 600 }}>File #{r.fileNumber}</div>}
                         {r.hireDate && <div style={{ fontSize: 11, color: 'var(--rbl-text-muted)', fontWeight: 600 }} title={r.inferredHireDate ? 'From this person’s earlier payroll report' : undefined}>Hired {formatHireDate(r.hireDate)}{r.inferredHireDate ? ' ·carried' : ''}</div>}
                       </td>
-                      <td style={{ ...td, minWidth: 170 }}><Inferred value={r.title} inferred={r.inferredTitle} resolution={r.titleResolution} /></td>
+                      <td style={{ ...td, minWidth: 170 }}><Inferred value={r.title} inferred={r.inferredTitle} resolution={r.titleResolution} title={r} /></td>
                       <td style={td}><Inferred value={r.department} inferred={r.inferredDepartment} /></td>
                       <td style={{ ...td, color: 'var(--rbl-text-body)' }}>{r.union || '—'}</td>
                       <td style={{ ...td, textAlign: 'right', color: 'var(--rbl-text-muted)' }}>{usd(r.regular)}</td>
@@ -313,8 +316,9 @@ export default function PayrollExplorer({ link }: { link?: PayrollLink }) {
         Source: {payrollSource.title}. {payrollNote} Overtime is summed from the detailed overtime pay codes, and each
         gross is broken into base pay, overtime, and the additions on top (longevity, holiday &amp; shift differentials,
         stipends, buy-outs, retroactive pay, and smaller adjustments): click any row to see the parts add up to the
-        total. The export reports department, title, and pay class from 2022 onward; earlier titles are marked with where they came from.
-        The Town Clerk’s index of each year’s resolutions says whom each one named:{' '}
+        total. The report gives departments and pay classes from 2022 onward. A title from anywhere but the report is marked with where it came
+        from, and <a href={`${base}/job-history/`} style={{ color: 'var(--rbl-link)', fontWeight: 700 }}>titles and promotions</a> has every job
+        since 2009 with the vote behind it. For 2018 to 2021, the Town Clerk’s index of each year’s resolutions says whom each one named:{' '}
         {RESOLUTION_INDEXES.map(({ year, url }, i) => (
           <Fragment key={year}>{i > 0 && (i === RESOLUTION_INDEXES.length - 1 ? ' and ' : ', ')}<a href={url} target="_blank" rel="noreferrer" style={{ color: 'var(--rbl-link)', fontWeight: 700 }}>{year}</a></Fragment>
         ))}. Verify against the official records before relying on them.
@@ -365,6 +369,16 @@ function PayBreakdown({ record }: { record: PayrollRecord }) {
         It isn&apos;t always small: in a year someone retires it can be much of their pay.
         Figures are the actual amounts paid under each code in the Town&apos;s Gross Earnings export; the parts add up to gross pay.
       </div>
+      {(record.reportedTitle || record.hasHistory) && (
+        <div style={{ color: 'var(--rbl-text-body)', fontSize: 13.5, lineHeight: 1.5 }}>
+          {record.reportedTitle && <>The payroll report has another title, &ldquo;{record.reportedTitle.replace(/\s+/g, ' ')}&rdquo;, the one on file when it was made. </>}
+          {record.hasHistory && (
+            <a href={`${base}/job-history/?q=${encodeURIComponent(record.name)}`} style={{ display: 'inline-block', padding: '3px 0', color: 'var(--rbl-link)', fontWeight: 700 }}>
+              Every job {record.name.split(', ').reverse().join(' ')} has held since 2009
+            </a>
+          )}
+        </div>
+      )}
     </div>
   )
 }
@@ -453,19 +467,25 @@ function OtherPayTip({ rows }: { rows: PayrollRecord[] }) {
   )
 }
 
-// The Town's export only carries title/department from 2022 on. For 2018-2021 a
-// value is taken from a Board resolution of that year (the January salary list,
-// or the resolution named) or carried from the same person's other years. Each
-// is shown in italic with a dotted underline and a word saying which, so none
-// reads as something the export reported.
-function Inferred({ value, inferred, resolution }: { value: string; inferred: PayrollRecord['inferredTitle']; resolution?: string }) {
+// A title is the job held that year, from the Board's records (the January
+// salary list, or the resolution named) where they name the person; the export
+// has none before 2022 and can give a later job after that. A department before
+// 2022 is the list's pay group, or the person's in every other year. Anything
+// that isn't the export's own is shown in italic with a dotted underline and a
+// word saying where it came from.
+function Inferred({ value, inferred, resolution, title }: { value: string; inferred: PayrollRecord['inferredTitle']; resolution?: string; title?: PayrollRecord }) {
   if (!value) return <>—</>
   if (!inferred) return <>{value}</>
+  const report = !title ? '' : title.reportedTitle ? ` The payroll report has another title, ${title.reportedTitle.replace(/\s+/g, ' ')}, the one on file when it was made.` : title.year < 2022 ? ' The payroll report has no titles before 2022.' : ''
+  const list = 'the salary list the Town Board adopted that January'
+  const votes = `Town Board Resolution${resolution?.includes(', ') ? 's' : ''} ${resolution}`
   const [mark, why] = inferred === 'schedule'
-    ? ['Jan. list', 'Not in this year’s payroll report. From the salary list the Town Board adopted that January, with its shorthand spelled out. A department is the list’s pay group.']
+    ? ['Jan. list', title ? `From ${list}, with its shorthand spelled out.${report}` : `Not in this year’s payroll report. It is the pay group on ${list}.`]
     : inferred === 'resolution'
-      ? ['Res. ', `Not in this year’s payroll report. From Town Board Resolution ${resolution}, with shorthand spelled out.`]
-      : ['carried', 'Not on record for this year. From another year’s record of the same person.']
+      ? ['Res. ', `From ${votes}, with shorthand spelled out.${report}`]
+      : inferred === 'both'
+        ? ['Jan. list, Res. ', `From ${list} and ${votes}, with shorthand spelled out.${report}`]
+        : ['carried', 'Not on record for this year. From another year’s record of the same person.']
   return (
     <span title={why} style={{ fontStyle: 'italic', color: 'var(--rbl-text-muted)', borderBottom: '1px dotted var(--rbl-border-strong)', cursor: 'help' }}>
       {value}

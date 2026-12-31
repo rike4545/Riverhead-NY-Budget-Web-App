@@ -22,7 +22,7 @@ const datasets = [
     file: 'payroll_actual_2018_2025.csv',
     title: 'Actual payroll, 2018–2025',
     rows: `${rows('payroll_actual_2018_2025.csv')}, one for each person in each year`,
-    desc: 'Everyone the Town paid in each year: base pay, overtime, gross pay, union, department and title. The Town’s own report has titles from 2022 on. For 2018 to 2021 the last column, title_source, says which Board resolution, January list or other year each title is from. A title is blank where no record settles it.',
+    desc: 'Everyone the Town paid in each year: base pay, overtime, gross pay, union, department and title. The title is the job held that year, and title_source says where it is from: the January salary list, a Board resolution, the Town’s payroll report or another year. A title is blank where no record settles it.',
     json: `${base}/data/payroll/records.json`,
   },
   {
@@ -43,8 +43,15 @@ const datasets = [
     file: 'salary_raises_2025_to_2026.csv',
     title: 'Raises, 2025 → 2026',
     rows: rows('salary_raises_2025_to_2026.csv'),
-    desc: 'Each position’s authorized salary in both years, the raise in dollars and percent, and whether the title changed (promotion).',
+    desc: 'Each person’s authorized salary in both years, the raise in dollars and percent, and the vote behind any promotion or change of title.',
     json: `${base}/data/salary/comparison-2025-2026.json`,
+  },
+  {
+    file: 'titles_and_promotions_2009_2026.csv',
+    title: 'Titles and promotions, 2009–2026',
+    rows: `${rows('titles_and_promotions_2009_2026.csv')}, one for each job ${downloadRows('titles_and_promotions_2009_2026.csv').filter((r) => r.job_number === '1').length.toLocaleString()} people have held`,
+    desc: 'Every job held by anyone on a January salary list since 2009: the day it began, the pay before and after, and the resolution, document and page behind it.',
+    json: `${base}/data/payroll/job-history.json`,
   },
   {
     file: 'town_board_votes.csv',

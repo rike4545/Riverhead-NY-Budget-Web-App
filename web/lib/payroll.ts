@@ -14,13 +14,17 @@ import summaryJson from '../public/data/payroll/summary.json'
 export const PAYROLL_RECORDS_URL = `${process.env.NEXT_PUBLIC_BASE_PATH || ''}/data/payroll/records.json`
 
 export type PayrollRecordRaw = {
-  y: number; n: string; d: string; t: string; c: string; u: string
+  y: number; n: string; d: string; c: string; u: string
+  t: string      // the job held that year; "Clerk; Senior Clerk" for someone who changed jobs in it
+  j?: string     // the one of those held longest
   r: number; o: number; g: number
   f?: string     // payroll file number (employee ID), joined from the Town roster
   k?: number[]   // [longevity, holiday, stipend, buyout, retro] breakdown of "other"
   h?: string     // hire date (YYYY-MM-DD) from the export, or the hire year alone (YYYY)
-  i?: string     // fields not in this year's export: d/t/c/u/h carried from the person's other years, D/T from a Board resolution of the year
-  q?: string     // the resolution a title comes from ("2018-522"), when it isn't the January salary list
+  i?: string     // fields not from this year's export: d/t/c/u/h carried from the person's other years, D/T/L from the Board's records of the year
+  q?: string     // the resolution a title comes from ("2018-522"), when it isn't simply the January salary list
+  x?: string     // the export's title, where it is a different job from the one held that year
+  l?: 1          // on staff on a January salary list since 2009, so /job-history/ has every job they held
 }
 
 export type PayComponent = { key: string; label: string; amount: number }
@@ -30,7 +34,12 @@ export type PayrollRecord = {
   name: string
   fileNumber: string   // payroll file number (employee ID); '' when not in the roster
   department: string
+  /** The job held that year, or each one in order for someone who changed jobs in it. */
   title: string
+  /** The title in the Town's export, where it is a different job: the one held when the export was made. */
+  reportedTitle: string
+  /** /job-history/ has this person's jobs since 2009. */
+  hasHistory: boolean
   payClass: string
   union: string
   regular: number
@@ -39,16 +48,17 @@ export type PayrollRecord = {
   gross: number
   // Additive breakdown that sums EXACTLY to gross (misc absorbs the remainder).
   components: PayComponent[]
-  // The Town's export carries department/title/pay class only from 2022 on. For
-  // earlier years a title comes from the Board's resolutions of that year, or
-  // else is carried from the same person's other years where the record supports
-  // it (etl/payroll_titles.py). Each is flagged rather than silently merged with
-  // reported data.
-  /** Not in this year's export: carried from the person's other years, or
-   *  taken from a Board resolution of the year ('schedule' is the January salary list). */
+  // The Town's export carries department and pay class only from 2022 on, and its
+  // title is the job held when it was made. So a title comes from the Board's
+  // records of the year, or else the export, or else the same person's other
+  // years where the record supports it (etl/payroll_titles.py). Each is flagged
+  // rather than silently merged with reported data.
+  /** Not this year's export's: carried from the person's other years, or taken
+   *  from the Board's records of the year. 'schedule' is the January salary list,
+   *  'resolution' a vote, and 'both' a list title along with a vote's. */
   inferredDepartment: false | 'carried' | 'schedule'
-  inferredTitle: false | 'carried' | 'schedule' | 'resolution'
-  /** The resolution, or resolutions, behind a 'resolution' title: "2018-522". */
+  inferredTitle: false | 'carried' | 'schedule' | 'resolution' | 'both'
+  /** The resolution, or resolutions, behind a 'resolution' or 'both' title: "2018-522". */
   titleResolution: string
   inferredPayClass: boolean
   inferredUnion: boolean
@@ -115,7 +125,7 @@ export const payrollSource = {
 export const payrollNote =
   'Actual paid earnings (including overtime) by employee and year: retired, deceased, terminated, and on-leave people ' +
   'who earned nothing that year are excluded, so the count reflects who was actually paid, not the Town’s full roster. ' +
-  'The Town’s export reports department, title, and pay class from 2022 onward. For 2018–2021, titles come from the Board’s January salary resolution for each year where the person is on it, marked as such.'
+  'A title is the job held that year, from the Town Board’s January salary list and its votes during the year where they name the person.'
 
 // Matches UNION_LABELS in etl/parse_payroll.py.
 export const unionLabels: Record<string, string> = {
@@ -153,10 +163,10 @@ export function mapRawRecords(raw: PayrollRecordRaw[]): PayrollRecord[] {
     if (Math.abs(misc) >= 1) components.push({ key: 'misc', label: 'Other pay & adjustments', amount: misc })
     const inf = r.i ?? ''
     return {
-      year: r.y, name: r.n, fileNumber: r.f ?? '', department: r.d, title: r.t, payClass: r.c, union: r.u,
+      year: r.y, name: r.n, fileNumber: r.f ?? '', department: r.d, title: r.t, reportedTitle: r.x ?? '', hasHistory: r.l === 1, payClass: r.c, union: r.u,
       regular: r.r, overtime: r.o, gross: r.g, other, components,
       inferredDepartment: inf.indexOf('D') >= 0 ? 'schedule' : inf.indexOf('d') >= 0 ? 'carried' : false,
-      inferredTitle: r.q ? 'resolution' : inf.indexOf('T') >= 0 ? 'schedule' : inf.indexOf('t') >= 0 ? 'carried' : false,
+      inferredTitle: inf.indexOf('L') >= 0 ? 'both' : r.q ? 'resolution' : inf.indexOf('T') >= 0 ? 'schedule' : inf.indexOf('t') >= 0 ? 'carried' : false,
       titleResolution: r.q ?? '',
       inferredPayClass: inf.indexOf('c') >= 0,
       inferredUnion: inf.indexOf('u') >= 0,

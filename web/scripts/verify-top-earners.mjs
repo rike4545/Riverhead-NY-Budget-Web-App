@@ -1,7 +1,9 @@
 // /top-earners/ (lib/top-earners.ts, data from etl/build_top_earners.py).
 // - every year's counts and totals, recounted here from the payroll files the
 //   site keeps (etl/data/payroll/gross-earnings-<year>.csv), match
-//   top-earners.json, so the file can't go stale;
+//   top-earners.json, so the file can't go stale. Titles are the ones /payroll/
+//   shows for the year (records.json), not the reports' own, which are blank
+//   before 2022 and can be a later job after that;
 // - the people listed are the year's highest paid, highest overtime and largest
 //   buy-outs, and each one's parts add up to gross pay;
 // - the police department's figures (everyone paid in its units) recount too,
@@ -24,6 +26,9 @@ const POLICE = /\b(police|detective)\b/i
 const POLICE_UNITS = /\b(police|detectives?|squad)\b|^(headquarters|k-9)$/i
 const PART_TIME = 'Police Part Time'
 const LEFT = new Set(['Retired', 'Terminated', 'Deceased'])
+// The job each person held longest that year. A title carried into 2022 or later from an earlier year isn't counted.
+const jobs = new Map(JSON.parse(readFileSync(join(root, 'public/data/payroll/records.json'), 'utf8')).records
+  .map((r) => [`${r.y}|${r.n}`, { title: r.t.split(/\s+/).join(' '), job: r.y >= 2022 && (r.i ?? '').includes('t') ? '' : r.j ?? r.t }]))
 
 // A small CSV reader: the files quote names ("Acevedo, Camille") and nothing else needs it.
 const parse = (text) => {
@@ -52,6 +57,12 @@ for (const f of files) {
   const rows = parse(readFileSync(join(dir, f), 'utf8')).filter((r) => money(r.gross) > 0)
   const y = d.years.find((x) => x.year === year)
   if (!y) { fail(`${year} is missing from top-earners.json`); continue }
+  for (const r of rows) {
+    const held = jobs.get(`${year}|${r.name.trim()}`)
+    if (!held) fail(`${year}: ${r.name} is paid but isn't in the payroll records`)
+    r.title = held?.job ?? ''
+    r.titles = held?.title ?? ''
+  }
   const over = (t, list = rows) => list.filter((r) => money(r.gross) >= t).length
   if (y.paid !== rows.length) fail(`${year}: ${y.paid} paid in the file, ${rows.length} in the payroll report`)
   for (const t of [100000, 200000, 300000]) if (y.over[t] !== over(t)) fail(`${year}: ${y.over[t]} at $${t}+ in the file, ${over(t)} in the report`)
@@ -74,9 +85,10 @@ for (const f of files) {
     const unit = rows.filter((r) => POLICE_UNITS.test(unitOf(r)))
     for (const r of rows) if (POLICE.test(r.title) && !POLICE_UNITS.test(unitOf(r))) fail(`${year}: ${r.name} (${r.title}) is in “${r.department}”, outside the police units; add the unit to POLICE_UNITS here and in build_top_earners.py`)
     const sum = (list, k) => list.reduce((s, r) => s + money(r[k]), 0)
-    const full = unit.filter((r) => POLICE.test(r.title) && r.pay_class.trim() !== PART_TIME)
+    const regular = unit.filter((r) => r.pay_class.trim() !== PART_TIME)
+    const full = regular.filter((r) => POLICE.test(r.title))
     const p = y.policeDept
-    const counts = { paid: unit.length, civilians: unit.filter((r) => !POLICE.test(r.title)).length, partTime: unit.filter((r) => r.pay_class.trim() === PART_TIME).length, over200k: over(200000, unit) }
+    const counts = { paid: unit.length, civilians: regular.length - full.length, partTime: unit.length - regular.length, over200k: over(200000, unit) }
     for (const [k, v] of Object.entries(counts)) if (p[k] !== v) fail(`${year}: police department ${k} is ${p[k]} in the file, ${v} in the report`)
     for (const [k, col] of [['gross', 'gross'], ['regular', 'regular'], ['overtime', 'overtime'], ['buyouts', 'buyout'], ['holiday', 'holiday'], ['longevity', 'longevity'], ['stipend', 'stipend'], ['retro', 'retro']]) {
       if (!close(p[k], sum(unit, col))) fail(`${year}: police department ${k} is ${p[k]} in the file, ${sum(unit, col).toFixed(2)} in the report`)
@@ -97,7 +109,9 @@ same(d.topOvertime, 'overtime', 'most overtime')
 same(d.topBuyouts, 'buyout', 'largest buy-outs')
 for (const p of [...d.top, ...d.topOvertime, ...d.topBuyouts]) {
   if (!close(p.regular + p.overtime + p.buyouts + p.other, p.gross)) fail(`${p.name}: the parts don't add up to gross pay`)
-  if (p.police !== POLICE.test(p.title)) fail(`${p.name}: police is ${p.police} for “${p.title}”`)
+  if (p.police !== POLICE.test(p.job)) fail(`${p.name}: police is ${p.police} for “${p.job}”`)
+  const held = latestRows.find((r) => r.name.trim() === p.name)
+  if (held && (held.titles !== p.title || held.title.split(/\s+/).join(' ') !== p.job)) fail(`${p.name}: listed as “${p.title}”, but the payroll records have “${held.titles}”`)
 }
 
 // Newsday's figures: each one is in the sentence it is quoted from.

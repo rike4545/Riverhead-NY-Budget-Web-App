@@ -56,25 +56,39 @@ export type RaiseRecord = {
   title2025: string | null
   department: string
   group: string
+  /** The pay the Board had set as of that January's list, raises effective that January 1 included. */
   annual2026: number
   annual2025: number | null
+  /** What the list itself printed, where a vote had set another figure. */
+  listed2026?: number
+  listed2025?: number
   raise?: number
   raisePct?: number | null
+  /** Moved to a higher-paid job by a resolution that promotes or appoints. */
   promoted?: boolean
+  /** The last vote on the person's job between the two lists: the resolution's verb, the day it took effect, and its number. */
+  how?: 'promoted' | 'appointed' | 'reclassified' | 'transferred' | 'elected' | 'designated' | 'reinstated' | 'reassigned'
+  changed?: string
+  resolution?: string
+  /** Has a yearly salary on both sides. */
   comparable: boolean
 }
 
 export type RaiseSummary = {
   count2026: number
   matched: number
+  /** People with a yearly salary in both years, whose raise can be measured. */
+  compared: number
   raised: number
   promotions: number
+  /** Positions the Board reclassified to another title. */
+  retitled: number
   totalRaise: number
   avgRaise: number
   medianRaisePct: number | null
   topRaises: {
     name: string; title2026: string; annual2025: number; annual2026: number
-    raise: number; raisePct: number | null; promoted: boolean
+    raise: number; raisePct: number | null; promoted: boolean; how?: RaiseRecord['how']
   }[]
 }
 

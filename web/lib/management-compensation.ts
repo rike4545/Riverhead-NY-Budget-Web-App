@@ -188,8 +188,8 @@ export const contributionRateModeled = healthcareContributionRate
  * the secondhand account in three ways rather than merely confirming it.
  *
  * The count was 14 resolutions, not 11. The reported total of roughly $48,000
- * was close: the eleven that can be priced against the adopted schedule come to
- * $48,713.
+ * was close: the twelve that can be priced against the adopted schedule come to
+ * $50,226.
  *
  * Drew Dillingham's award was a flat $7,500 (Resolution 2023-21), not the 5.5%
  * recorded here before. The dollar figure was right and the mechanism was not,
