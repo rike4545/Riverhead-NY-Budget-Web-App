@@ -226,9 +226,10 @@ def build():
         for r in sal["records"]:
             change = ""
             # The raise is on the main job, so a stipend or a second post under
-            # the same name does not repeat it.
+            # the same name does not repeat it. A vote the same night can set
+            # another figure than the list prints, which is then "listed2026".
             c = comparison.get(r["name"])
-            if c and c["annual2026"] != r["annual"]:
+            if c and c.get("listed2026", c["annual2026"]) != r["annual"]:
                 c = None
             compared = bool(c and c.get("comparable") and c.get("raise"))
             if compared:
@@ -236,6 +237,8 @@ def build():
                 change = f" · ${abs(amount):,.0f} {'raise' if amount > 0 else 'cut'} from 2025 ({c.get('raisePct', 0):+.1f}%)"
                 if c.get("promoted") and c.get("title2025"):
                     change += f" · promoted from {c['title2025']}"
+                elif c.get("how") == "reclassified" and c.get("title2025"):
+                    change += f" · job reclassified from {c['title2025']}"
             # A result that reports a raise or cut opens the 2025-to-2026
             # comparison; the rest open the 2026 salary list. Either way the
             # search box holds the name.

@@ -65,7 +65,6 @@ export default function TopEarnersPage() {
   const first = years[0]
   const top = d.top[0]
   const police200 = now.police?.over['200000'] ?? 0
-  const titledYears = years.filter((y) => y.police)
   const ny = newsdayYears()
   const dept = ny.dept
   const deptYears = years.filter((y) => y.policeDept)
@@ -99,7 +98,7 @@ export default function TopEarnersPage() {
     ['over200k-2020', 'Paid $200,000 or more in 2020', num(f.over200k2020.value), num(ny.y2020.over['200000'])],
     ['over300k', 'Paid $300,000 or more', num(f.over300k.value), num(ny.y.over['300000'])],
     ...(d.latest === nd.year
-      ? [['top', 'Highest paid', `Three Long Beach police lieutenants, each more than ${f.topFloor.text}`, `${usd(top.gross)}, ${article(top.title)} ${top.title.toLowerCase()}`] as [string, string, string, string]]
+      ? [['top', 'Highest paid', `Three Long Beach police lieutenants, each more than ${f.topFloor.text}`, `${usd(top.gross)}, ${article(top.job)} ${top.job.toLowerCase()}`] as [string, string, string, string]]
       : []),
   ]
 
@@ -121,7 +120,7 @@ export default function TopEarnersPage() {
         {f.nextPoliceAverage.text} in East Hampton, the next highest.{sameAverage ? " The Town's own payroll report gives the same figure." : ''} In{' '}
         {d.latest} the Town paid {num(now.paid)} people {usd(now.gross)}. <strong>{num(now.over['100000'])}</strong> were paid $100,000 or more,
         and <strong>{num(now.over['200000'])}</strong> were paid $200,000 or more; {police200} of those {now.over['200000']} hold police titles. The
-        highest paid, {article(top.title)} {top.title.toLowerCase()}, received {usd(top.gross)}
+        highest paid, {article(top.job)} {top.job.toLowerCase()}, received {usd(top.gross)}
         {top.buyouts > 0 ? <>, including {usd(top.buyouts)} in buy-outs</> : null}.
       </PlainCallout>
 
@@ -277,7 +276,7 @@ export default function TopEarnersPage() {
         <p style={prose}>
           In {first.year} the Town paid {num(first.over['200000'])} people $200,000 or more; in {now.year}, {num(now.over['200000'])}. Over the same
           years its total pay went from {millions(first.gross)} to {millions(now.gross)}, and the number of people it paid from {num(first.paid)} to{' '}
-          {num(now.paid)}. Titles are on file from {titledYears[0]?.year}, so earlier years have no police count.
+          {num(now.paid)}. Police counts go by the job each person held that year.
         </p>
         <div style={{ overflowX: 'auto' }}>
           <table className="rbl-stack" style={{ width: '100%', borderCollapse: 'collapse', fontSize: 15 }}>
@@ -369,8 +368,13 @@ export default function TopEarnersPage() {
           </li>
           <li>
             Police titles and police department are two groups. The $200,000 counts use titles, which take in the chief and captains wherever they
-            are listed. The department figures use the report&apos;s departments, which take in civilian staff too. Both are on file from{' '}
-            {titledYears[0]?.year}.
+            are listed. The department figures use the report&apos;s departments, which take in civilian staff too, and are on file from{' '}
+            {deptYears[0].year}.
+          </li>
+          <li>
+            A person&apos;s title is the job they held that year, from the Town Board&apos;s salary lists and votes. The reports give no titles
+            before {deptYears[0].year}, and after that they can give a later job. Someone who changed jobs during the year counts by the one they
+            held longer. The <a href={`${base}/job-history/`} style={link}>titles and promotions page</a> has everyone&apos;s jobs since 2009.
           </li>
           <li>Rebuilt by <code>etl/build_top_earners.py</code> whenever the payroll records are.</li>
         </ul>

@@ -27,7 +27,7 @@
 
 import recordsJson from '../public/data/payroll/records.json'
 
-type Raw = { y: number; n: string; d: string; t: string; c: string; u: string; r: number; o: number; g: number; f?: string }
+type Raw = { y: number; n: string; d: string; t: string; j?: string; c: string; u: string; r: number; o: number; g: number; f?: string }
 const records = (recordsJson as { records: Raw[] }).records
 
 const LAST_FULL_YEAR = 2025
@@ -58,8 +58,8 @@ const MATERIAL_EXCESS = 5_000
 
 const residual = (r: Raw) => r.g - r.r - r.o
 
-// A blank union code is not one thing. Most of these people are pre-2022 leavers
-// whose records predate the Town reporting a group at all — genuinely unknown.
+// A blank union code is not one thing. Most of these people left before 2022,
+// when the reports began giving a pay class, and nothing says their group.
 // But the largest separation payouts in the whole dataset sit in this bucket and
 // are NOT unknown: they are department heads and appointed officials, who are not
 // union-covered by definition. Lumping a police chief in with an unidentifiable
@@ -71,13 +71,19 @@ const residual = (r: Raw) => r.g - r.r - r.o
 // blank code doesn't make someone a different kind of person, and showing both
 // produced two rows for what is really one group. Only "department head /
 // contractual" has no corresponding raw code, so it keeps its own derived bucket.
+//
+// Titles before 2022 are the Board's own words for the job ("Councilwoman",
+// "Chair, Planning Board"); later ones can be the report's ("Town Tax Receiver",
+// "Member of Planning Board"). Riverhead elects all of these.
+const ELECTED = /^(?:(?:town )?supervisor|council(?:man|woman|person| member)|town (?:clerk|justice)|assessor|member of board of assessors|superintendent of highways|receiver of taxes|town tax receiver)\b/
+const BOARD_SEAT = /^(?:member|chair|vice chair)\b/
 function groupOf(r: Raw): string {
   const union = (r.u || '').trim()
   if (union) return union
   const payClass = (r.c || '').trim().toLowerCase()
-  const title = (r.t || '').trim().toLowerCase()
-  if (payClass === 'elected' || title === 'town clerk' || title === 'supervisor') return 'ELE'
-  if (title.indexOf('member of') === 0) return 'APT'
+  const title = (r.j ?? r.t ?? '').trim().toLowerCase()
+  if (payClass === 'elected' || ELECTED.test(title)) return 'ELE'
+  if (BOARD_SEAT.test(title)) return 'APT'
   if (payClass.indexOf('dept head') >= 0 || payClass.indexOf('contractual') >= 0) return '~appointed'
   return '~unknown'
 }

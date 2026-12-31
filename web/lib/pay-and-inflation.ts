@@ -1,12 +1,15 @@
-// Has Town pay kept up with prices? (/pay-and-inflation/)
+// Has Town pay kept up with prices, and with raises at private companies? (/pay-and-inflation/)
 //
 // The pay comes from etl/build_pay_and_inflation.py as the records give it: what every salary on the January 2026 list
-// pays, what the same step, rank, office or title paid in 2019, and each person's own first salary since then. This file
-// puts the earlier pay in 2026 dollars with the site's price index and compares. No result is typed in, here or on the
-// page, so a new month of prices reaches them at the next build. scripts/verify-pay-and-inflation.mjs works them out again.
+// pays, what the same step, rank, office or title paid in 2019, each person's own first salary on a list since 2009, and a
+// few jobs' pay every year since 2009. This file sets the earlier pay against two federal measures: prices (the site's price
+// index) and the raises private companies in the New York area gave for the same jobs (private-pay.json). No result is typed
+// in, here or on the page, so a new month of prices reaches them at the next build. scripts/verify-pay-and-inflation.mjs
+// works them out again.
 
 import data from '../public/data/salary/pay-and-inflation.json'
 import prices from '../public/data/price-index.json'
+import privatePay from '../public/data/private-pay.json'
 import { PBA, SOA, YEARS as POLICE_YEARS } from './police-stipulations-2027'
 import { CSEA_TERMS } from './raises-2027'
 
@@ -26,7 +29,12 @@ type Salary = {
   /** What the draft 2027 lists would pay the same job, where it is on them. */
   next: number | null
   note: string | null
+  /** The person's own first salary from 2019 on. `same`: on the same step, rank and job as now. */
   first: { year: number; pay: number; same: boolean } | null
+  /** Their key on /job-history/, their hire date in payroll, and their first yearly salary on a January list since 2009. */
+  person: string
+  hired: string | null
+  began: { year: number; pay: number; title: string } | null
 }
 export type Contract = { union: string; years: string; resolution: string; approved: string; event: number; file: number; page: number; words: string; did: string }
 
@@ -48,6 +56,18 @@ export const PRICES = {
   /** Which months the latest year's figure averages. */
   months: INDEX[NOW].through === 12 ? 'the yearly average' : `the average of January to ${MONTHS[INDEX[NOW].through - 1]}`,
 }
+
+const CHANGES = privatePay.years as Record<string, number[]>
+/**
+ * How many times over private companies' pay for the same jobs has grown since `year`. The Bureau gives a local area's change
+ * over 12 months, four times a year, so each quarter's changes are multiplied from year to year, and the quarters published
+ * for the latest year are averaged.
+ */
+export const privateGrowth = (year: number) => {
+  const quarters = CHANGES[NOW].map((_, q) => Array.from({ length: NOW - year }, (_, i) => 1 + CHANGES[year + 1 + i][q] / 100).reduce((a, b) => a * b, 1))
+  return quarters.reduce((a, b) => a + b, 0) / quarters.length
+}
+export const PRIVATE = { source: privatePay.source, url: privatePay.url, through: `${privatePay.quarters[CHANGES[NOW].length - 1]} ${NOW}` }
 
 /** How many 2026 dollars one of `year`'s comes to. */
 export const worth = (year: number) => INDEX[NOW].index / INDEX[year].index
@@ -90,6 +110,9 @@ function together(rows: Compared[]) {
 export const ALL = together(compared)
 export const BY_KIND = Object.fromEntries((['civilian', 'police', 'elected', 'manager'] as const).map((k) => [k, together(compared.filter((s) => s.kind === k))])) as Record<Kind, ReturnType<typeof together>>
 
+/** What the same jobs would cost now, over what they do, had their pay grown as private companies' did. */
+export const PRIVATE_COST = total(compared.map((s) => s.then)) * privateGrowth(START) - total(compared.map((s) => s.pay))
+
 const job = (title: string, step?: string) => {
   const s = compared.find((x) => x.title === title && (step === undefined || x.step === step))
   if (!s) throw new Error(`pay-and-inflation: no ${title}${step ? `, ${step}` : ''} to compare`)
@@ -120,19 +143,56 @@ export const BARS: { label: string; note?: string; change: number }[] = [
   { label: 'Managers', note: `${BY_KIND.manager.jobs} jobs together`, change: BY_KIND.manager.change },
 ].sort((a, b) => a.change - b.change)
 
-/** Buying power by year, 2019 = 100. */
-export const YEARS = Array.from({ length: NOW - START + 1 }, (_, i) => START + i)
-export const SERIES = data.series.map((s) => {
-  const pay = s.pay as Record<string, number>
-  return { id: s.id, values: YEARS.map((y) => (pay[y] * worth(y)) / (pay[START] * worth(START)) * 100) }
-})
+// ---- How much each has gone up, beside prices and private companies
+
+export const SINCE = data.long.first
+const LONG = Object.fromEntries(data.long.series.map((l) => [l.id, l.pay as Record<string, number>]))
+const rose = (id: string) => (from: number, to = NOW) => LONG[id][to] / LONG[id][from] - 1
+/** The two yardsticks, then five Town jobs. `rose(from)` is the rise from that January's list to the latest. */
+export const GROWTH: { id: string; label: string; yardstick?: true; rose: (from: number, to?: number) => number }[] = [
+  { id: 'prices', label: 'Prices', yardstick: true, rose: (from, to = NOW) => worth(from) / worth(to) - 1 },
+  { id: 'private', label: 'Raises at private companies', yardstick: true, rose: (from, to = NOW) => privateGrowth(from) / privateGrowth(to) - 1 },
+  { id: 'sergeant', label: 'Police sergeant', rose: rose('sergeant') },
+  { id: 'officer', label: 'Police officer, top step', rose: rose('officer') },
+  { id: 'civilian', label: 'Civilian staff', rose: rose('civilian') },
+  { id: 'council', label: 'Council member', rose: rose('council') },
+  { id: 'supervisor', label: 'Town Supervisor', rose: rose('supervisor') },
+]
+const growth = (id: string, from: number) => GROWTH.find((g) => g.id === id)!.rose(from)
+export const ROSE = { prices: growth('prices', START), private: growth('private', START), sergeant: growth('sergeant', START), officer: growth('officer', START), civilian: growth('civilian', START), council: growth('council', START), civilianLong: growth('civilian', SINCE), privateLong: growth('private', SINCE), pricesLong: growth('prices', SINCE) }
+export const LONG_YEARS = Array.from({ length: NOW - SINCE + 1 }, (_, i) => SINCE + i)
+/** Each one's rise since the first list, year by year, for the chart. The Supervisor's pay moves with the Council's, so it is left out. */
+export const RISES = GROWTH.filter((g) => g.id !== 'supervisor' && g.id !== 'sergeant').map((g) => ({ id: g.id, label: g.label, values: LONG_YEARS.map((y) => g.rose(SINCE, y)) }))
+export const LISTED_RAISES = data.long.raises
+// The page says these in words.
+if (!(ROSE.private < ROSE.prices && ROSE.sergeant < ROSE.prices && ROSE.officer < ROSE.sergeant && ROSE.civilian < ROSE.officer && ROSE.council < ROSE.civilian)) throw new Error('pay-and-inflation: the order of the raises since 2019 has changed')
 
 // ---- The people
 
-const people = SALARIES.filter((s): s is Salary & { first: NonNullable<Salary['first']> } => s.first !== null)
-const own = (rows: typeof people) => count(rows.map((s) => change(s.pay, s.first.pay, s.first.year)))
-const since2019 = people.filter((s) => s.first.year === START)
-export const PEOPLE = { all: own(people), moved: own(since2019.filter((s) => !s.first.same)), stayed: own(since2019.filter((s) => s.first.same)), sinceStart: since2019.length }
+type Known = Salary & { began: NonNullable<Salary['began']> }
+const people = SALARIES.filter((s): s is Known => s.began !== null)
+const against = (s: Known) => change(s.pay, s.began.pay, s.began.year)
+/** The same salary against private companies' raises since then. */
+const againstPrivate = (s: Known) => s.pay / (s.began.pay * privateGrowth(s.began.year)) - 1
+const own = (rows: Known[]) => ({ ...count(rows.map(against)), aheadOfPrivate: rows.filter((s) => side(againstPrivate(s)) === 'more').length })
+const since2019 = SALARIES.filter((s): s is Salary & { first: NonNullable<Salary['first']> } => s.first !== null && s.first.year === START)
+const settled = (rows: typeof since2019) => count(rows.map((s) => change(s.pay, s.first.pay, s.first.year)))
+/** By the January list they first show up on with a yearly salary. */
+const joined = (from: number, to: number) => own(people.filter((s) => s.began.year >= from && s.began.year <= to))
+export const PEOPLE = {
+  all: own(people),
+  before: people.filter((s) => s.began.year < START).length,
+  groups: [
+    { from: SINCE, to: SINCE, label: `${SINCE} or before`, ...joined(SINCE, SINCE) },
+    { from: 2010, to: 2014, label: '2010 to 2014', ...joined(2010, 2014) },
+    { from: 2015, to: 2018, label: '2015 to 2018', ...joined(2015, 2018) },
+    { from: START, to: NOW - 1, label: `${START} to ${NOW - 1}`, ...joined(START, NOW - 1) },
+  ],
+  moved: settled(since2019.filter((s) => !s.first.same)),
+  stayed: settled(since2019.filter((s) => s.first.same)),
+  sinceStart: since2019.length,
+}
+if (PEOPLE.groups.reduce((n, g) => n + g.count, 0) !== PEOPLE.all.count) throw new Error('pay-and-inflation: someone is in none of the groups, or in two')
 
 // ---- The whole list
 
@@ -294,11 +354,11 @@ if (RUNGS.people !== SALARIES.filter((s) => s.kind === 'civilian' || (s.kind ===
 
 // ---- For the lookup (components/PayLookup.tsx), which works out both of its views from one row a person
 
-/** One salary: name, title, step, kind, 2026 pay, hours a week, the job's 2019 pay, a note, and the person's first year and salary since. */
-export type LookupRow = [name: string, title: string, step: string | null, kind: Kind, pay: number, week: Week, then: number | null, note: string | null, year: number | null, first: number | null]
-export const LOOKUP: LookupRow[] = SALARIES.map((s) => [s.name, s.title, s.step, s.kind, s.pay, s.week, s.then, s.note, s.first?.year ?? null, s.first?.pay ?? null])
+/** One salary: name, title, step, kind, 2026 pay, hours a week, the job's 2019 pay, a note, and the person's first list, salary and job there. */
+export type LookupRow = [name: string, title: string, step: string | null, kind: Kind, pay: number, week: Week, then: number | null, note: string | null, year: number | null, first: number | null, as: string | null]
+export const LOOKUP: LookupRow[] = SALARIES.map((s) => [s.name, s.title, s.step, s.kind, s.pay, s.week, s.then, s.note, s.began?.year ?? null, s.began?.pay ?? null, s.began && s.began.title !== s.title ? s.began.title : null])
 /** One salary on the draft 2027 lists: name, title, step, kind, hours a week, 2026 pay, the list's 2027 pay, and the pay with a raise the draft adds to it. */
 export type NextRow = [name: string, title: string, step: string | null, kind: Kind, week: Week, was: number | null, list: number, raised: number | null]
 export const NEXT_LOOKUP: NextRow[] = coming.map((s) => [s.name, s.title, s.step, s.kind, s.week, s.was, s.list, s.raised])
-/** 2026 dollars for one of each year's, for the lookup. */
-export const WORTH = Object.fromEntries(YEARS.map((y) => [y, worth(y)])) as Record<number, number>
+/** For one dollar of each year's pay: what it takes to keep up with prices, and with private companies' raises. */
+export const WORTH = Object.fromEntries(LONG_YEARS.map((y) => [y, [worth(y), privateGrowth(y)]])) as Record<number, [prices: number, companies: number]>

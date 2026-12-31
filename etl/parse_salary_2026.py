@@ -1,23 +1,42 @@
 #!/usr/bin/env python3
 """Extract the 2026 authorized salary schedule from the January 6, 2026 Town
-Board agenda packet, and compute each employee's raise from 2025 to 2026.
+Board agenda packet, and set each person's pay beside a year earlier.
 
-The 2025 schedule comes from etl/parse_salary_schedule.py (authorized-2025.json).
-Matching 2025 and 2026 by name gives the concrete "who got a raise, and by how
-much" picture, and title changes flag likely promotions.
+The rows are parsed from the packet's text, then set beside the checked copy of
+the lists (salary_rows_missed.py), which adds the sewer district's and corrects
+a few names.
+
+THE COMPARISON goes by person and by vote (job_records.py), not by wording. It
+used to match names between two printouts and call any reworded title a
+promotion, so "Clerk Typist" becoming "Clerk" counted as one. It also took the
+January 2025 list as that year's pay, though the Board voted 48 raises the same
+night, on top of the list. Now each side is the pay the Board had set as of that
+year's list, votes that took effect January 1 included, and a promotion is a
+move to a higher-paid job that a resolution made.
 
 Input:  etl/data/salary/agenda-packet-2026.txt (committed extracted text)
-Output: web/public/data/salary/comparison-2025-2026.json
+        etl/data/salary/january-lists.csv and job-changes.json, through job_records.py
+Output: web/public/data/salary/authorized-2026.json
+        web/public/data/salary/comparison-2025-2026.json
 """
 
 import json
 import re
 from pathlib import Path
 
+import job_records
+from salary_rows_missed import complete
+
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "etl/data/salary/agenda-packet-2026.txt"
-SAL25 = ROOT / "web/public/data/salary/authorized-2025.json"
 OUT = ROOT / "web/public/data/salary"
+
+# The nights the Board adopted the two years' lists.
+LISTED = {2025: "2025-01-07", 2026: "2026-01-06"}
+# Verbs that move someone to another job. "reclassified" gives someone's position another title, and "transferred" is a move
+# without a promotion.
+MOVED_UP = {"promoted", "appointed", "elected"}
+MIN_COMPARED = 20_000  # below this a yearly figure is a part-time post's, and a "raise" on it says nothing
 
 MONEY = re.compile(r"[\d,]+\.\d{2}")
 GRADE = re.compile(r"\b(\d{1,2}/[A-Z0-9]{1,3})\b")
@@ -60,8 +79,8 @@ HDR_NOISE = re.compile(r"ANNUAL SALARY|^EMPLOYEE\b|FISCAL IMPACT|LEGISLATION|THE
 RESOLUTION_START = re.compile(r"^TB Resolution \d{4}-\d+")
 # The Sewer/Scavenger schedule prints its names on one page and its titles and
 # salaries on the next, as two lists. Read a line at a time, "Maintenance
-# Mechanic II $ 56,748.57" is a person named "Mechanic, Maintenance", so the
-# schedule is left out, as it is for 2025, and the dataset's note says so.
+# Mechanic II $ 56,748.57" is a person named "Mechanic, Maintenance", so this
+# reads past the schedule and salary_rows_missed.py adds its rows.
 NAMELESS_SCHEDULE = re.compile(r"^SETS SALARIES OF SEWER/SCAVENGER")
 
 
@@ -170,28 +189,10 @@ def enrich_with_actual(records):
             rec["actualGross"] = a["g"]
 
 
-def main_jobs(rows, name, pay):
-    """Each person's main job: the largest of the salaries printed under their name."""
-    best = {}
-    for r in rows:
-        k = key(name(r))
-        if k not in best or pay(r) > pay(best[k]):
-            best[k] = r
-    return best
-
-
-def write_authorized_2026(rows, r25):
+def write_authorized_2026(rows):
     """Emit a standalone 2026 authorized-salary dataset (same shape as 2025):
     every row of the schedules, so a second post or a stipend has its own."""
-    recs = []
-    for a in rows:
-        b = r25.get(key(a["name"]))
-        recs.append({
-            "name": a["name"], "grade": a["grade"], "title": a["title"],
-            "department": a["department"], "group": b["group"] if b else "New in 2026",
-            "resolution": None, "annual": a["annual2026"], "hourly": None,
-            "isStipend": a["title"].lower() == "stipend",
-        })
+    recs = [dict(r) for r in rows]
     enrich_with_actual(recs)
     by_group = {}
     for r in recs:
@@ -203,8 +204,7 @@ def write_authorized_2026(rows, r25):
                    "url": "https://www.townofriverheadny.gov/AgendaCenter"},
         "year": 2026,
         "note": "Board-authorized annual base salaries for 2026, from the January 6, 2026 agenda packet. "
-                "This is authorized pay, not actual pay. Sewer/Scavenger and purely seasonal/hourly staff "
-                "are not included.",
+                "This is authorized pay, not actual pay. Hourly and seasonal staff are not included.",
         "count": len(recs),
         "totalAuthorized": round(sum(r["annual"] for r in recs if not r["isStipend"]), 2),
         "byGroup": [{"group": g, **{k: round(v, 2) for k, v in d.items()}} for g, d in
@@ -246,77 +246,84 @@ def parse_2026():
     return rows
 
 
-def build():
-    rows26 = parse_2026()
-    sal25 = json.loads(SAL25.read_text())
-    # A raise compares one main job with the other, not whichever row came last.
-    r25 = main_jobs([r for r in sal25["records"] if not r["isStipend"]], lambda r: r["name"], lambda r: r["annual"])
-    r26 = main_jobs(rows26, lambda r: r["name"], lambda r: r["annual2026"])
-
-    records = []
-    for kk, a in r26.items():
-        b = r25.get(kk)
+def compare(rows):
+    """Each person on the 2026 lists: the main job and yearly pay the Board had set as of that list and the 2025 one, and what changed between."""
+    out = []
+    people = job_records.by_person()
+    for person in dict.fromkeys(r["person"] for r in rows if not r["isStipend"]):
+        years = people[person]
+        line = job_records.main_line(years[2026])
+        row = next(r for r in rows if r["person"] == person and not r["isStipend"] and r["annual"] == line["amount"])
+        now = job_records.pay_on(person, LISTED[2026]) or line["amount"]
+        before = job_records.main_line(years[2025]) if 2025 in years else None
+        then = job_records.pay_on(person, LISTED[2025]) if before and before["per"] == "year" else None
         rec = {
-            "name": a["name"],
-            "title2026": a["title"],
-            "department": a["department"],
-            "annual2026": a["annual2026"],
-            "annual2025": b["annual"] if b else None,
-            "title2025": b["title"] if b else None,
-            "group": b["group"] if b else "New in 2026",
+            "name": row["name"], "title2026": job_records.job_on(person, LISTED[2026]), "department": row["department"] or "", "group": row["group"],
+            "annual2026": now, "annual2025": then, "title2025": job_records.job_on(person, LISTED[2025]) if then else None,
         }
-        if b:
-            rec["raise"] = round(a["annual2026"] - b["annual"], 2)
-            rec["raisePct"] = round((a["annual2026"] - b["annual"]) / b["annual"] * 100, 1) if b["annual"] else None
-            rec["promoted"] = bool(b["title"]) and b["title"].lower() != a["title"].lower()
-        records.append(rec)
+        # What the list itself printed, where a vote effective January 1 set another figure.
+        if now != line["amount"]:
+            rec["listed2026"] = line["amount"]
+        if then and then != before["amount"]:
+            rec["listed2025"] = before["amount"]
+        moves = [c for c in job_records.changes_by_person().get(person, [])
+                 if c.get("resolution") and not c.get("second") and LISTED[2025] < job_records.starts(c) <= LISTED[2026]]
+        if moves:
+            last = moves[-1]
+            rec.update({"how": last["how"], "changed": job_records.starts(last), "resolution": last["resolution"]})
+        if then:
+            rec["raise"] = round(now - then, 2)
+            rec["raisePct"] = round((now - then) / then * 100, 1)
+            rec["promoted"] = bool(moves) and any(c["how"] in MOVED_UP for c in moves) and rec["title2025"] != rec["title2026"] and now > then
+        # Two yearly salaries. Someone who retired and now has a board seat, or the other way round, has no raise to measure.
+        rec["comparable"] = then is not None and min(then, now) >= MIN_COMPARED
+        out.append(rec)
+    return out
 
-    # Only treat a year-over-year change as a comparable raise when the 2025
-    # figure is a real full-time salary. A tiny 2025 value means the person was
-    # part-time/hourly then, so the "raise" is spurious.
-    for r in records:
-        r["comparable"] = r["annual2025"] is not None and r["annual2025"] >= 20000
+
+def build():
+    rows = complete(2026, [{"name": r["name"], "grade": r["grade"], "title": r["title"], "department": r["department"],
+                            "annual": r["annual2026"], "hourly": None} for r in parse_2026()])
+    records = compare(rows)
     matched = [r for r in records if r["annual2025"] is not None]
-    raised = [r for r in matched if r["comparable"] and (r.get("raise") or 0) > 1]
-    promotions = [r for r in raised if r.get("promoted")]
+    raised = [r for r in matched if r["comparable"] and r["raise"] > 1]
+    promotions = [r for r in raised if r["promoted"]]
     raises_sorted = sorted(raised, key=lambda r: r["raise"], reverse=True)
-
-    pcts = sorted(r["raisePct"] for r in raised if r["raisePct"] is not None)
-    median_pct = pcts[len(pcts) // 2] if pcts else None
+    pcts = sorted(r["raisePct"] for r in raised)
 
     summary = {
         "count2026": len(records),
         "matched": len(matched),
+        "compared": sum(1 for r in records if r["comparable"]),
         "raised": len(raised),
         "promotions": len(promotions),
+        "retitled": sum(1 for r in raised if r.get("how") == "reclassified"),
         "totalRaise": round(sum(r["raise"] for r in raised), 2),
         "avgRaise": round(sum(r["raise"] for r in raised) / len(raised), 2) if raised else 0,
-        "medianRaisePct": median_pct,
-        "topRaises": [{"name": r["name"], "title2026": r["title2026"], "annual2025": r["annual2025"],
-                       "annual2026": r["annual2026"], "raise": r["raise"], "raisePct": r["raisePct"],
-                       "promoted": r["promoted"]} for r in raises_sorted[:15]],
+        "medianRaisePct": pcts[len(pcts) // 2] if pcts else None,
+        "topRaises": [{k: r[k] for k in ("name", "title2026", "annual2025", "annual2026", "raise", "raisePct", "promoted", "how") if k in r}
+                      for r in raises_sorted[:15]],
     }
 
     OUT.mkdir(parents=True, exist_ok=True)
     payload = {
-        "source": {"title": "2026 salary resolutions (Town Board agenda packet, Jan 6, 2026) vs 2025 salary resolutions",
+        "source": {"title": "2025 and 2026 salary resolutions, and the Town Board's votes on jobs and pay in between",
                    "url": "https://www.townofriverheadny.gov/AgendaCenter"},
-        "note": "Board-authorized annual base salaries for 2026 compared with 2025. A large jump usually means a "
-                "promotion or reclassification (the title changes), not a cost-of-living raise. Sewer/Scavenger and "
-                "purely seasonal/hourly staff are not included on either side.",
+        "note": "Yearly base salaries the Board had set as of its January 7, 2025 and January 6, 2026 salary lists, counting raises "
+                "that took effect that January 1. A promotion is a move to a higher-paid job, by a resolution that promotes or "
+                "appoints the person. A new title is a position the Board reclassified. Hourly and seasonal staff are not included.",
         "summary": summary,
         "records": sorted(records, key=lambda r: r["annual2026"], reverse=True),
     }
     (OUT / "comparison-2025-2026.json").write_text(json.dumps(payload, separators=(",", ":")))
-    n26, tot26 = write_authorized_2026(rows26, r25)
+    n26, tot26 = write_authorized_2026(rows)
     print(f"authorized-2026.json: {n26} positions, ${tot26:,.0f} total base")
 
-    print(f"2026 people: {len(records)} | matched to 2025: {len(matched)} | raised: {len(raised)} | promotions: {len(promotions)}")
+    print(f"2026 people: {len(records)} | matched to 2025: {len(matched)} | two salaries: {summary['compared']} | raised: {len(raised)} | promotions: {len(promotions)} | retitled: {summary['retitled']}")
     print(f"avg raise ${summary['avgRaise']:,.0f} | median {summary['medianRaisePct']}% | total ${summary['totalRaise']:,.0f}")
     print("Biggest changes 2025 -> 2026:")
     for r in raises_sorted[:8]:
-        tag = " (promotion)" if r["promoted"] else ""
-        print(f"  {r['name']:<24} ${r['annual2025']:,.0f} -> ${r['annual2026']:,.0f}  +${r['raise']:,.0f} ({r['raisePct']}%){tag}  {r['title2026'][:30]}")
+        print(f"  {r['name']:<24} ${r['annual2025']:,.0f} -> ${r['annual2026']:,.0f}  +${r['raise']:,.0f} ({r['raisePct']}%) {r.get('how', '')}  {r['title2026'][:40]}")
 
 
 if __name__ == "__main__":

@@ -7,19 +7,22 @@ import unittest
 from pathlib import Path
 
 import build_pay_and_inflation as b
+import job_records as jr
 import pay_scale
 import salary_draft_2027 as draft
-import salary_rows_missed as missed
 
 ROOT = Path(__file__).resolve().parent.parent
 DOC = json.loads(b.OUT.read_text())
 ROWS = {r["name"]: r for r in DOC["salaries"]}
 flat = lambda s: re.sub(r"\s+", " ", s)
 RECORD = flat((ROOT / b.EXCERPT).read_text())
+# The lists as the Town printed them, for the checks that read no parser's work.
+PRINTED = {2019: ROOT / "etl/data/salary/minutes-2019-01-03.txt", 2026: ROOT / "etl/data/salary/agenda-packet-2026.txt"}
+PAGE_END = re.compile(r"Packet Pg\. \d+|Page \d+ of \d+")
 
 
-def listed(year, name):
-    return next(r for r in b.salaries(year) if r["name"] == name)
+def listed(year, person):
+    return next(r for r in b.salaries(year) if r["person"] == person)
 
 
 class PayAndInflationTest(unittest.TestCase):
@@ -41,12 +44,36 @@ class PayAndInflationTest(unittest.TestCase):
         self.assertGreater(len(compared), 0.9 * len(DOC["salaries"]))
         self.assertGreater(min(r["then"] for r in compared), 25_000)
 
+    def test_a_job_that_changed_pay_group_is_not_compared(self):
+        """The lists shorten a title one year and not another, so jobs are matched by what the title means."""
+        group = lambda r: r["step"].split("/")[0]
+        then = collections.defaultdict(set)
+        for r in jr.rows():
+            if r["year"] in (2018, 2019) and b.STEP.match(r["step"]):
+                then[r["title"].replace(" Typist", "")].add(group(r))
+        moved = {r["person"] for r in jr.rows() if r["year"] == b.NOW and b.STEP.match(r["step"]) and r["amount"] >= b.MIN_ANNUAL
+                 and then.get(r["title"].replace(" Typist", "")) and group(r) not in then[r["title"].replace(" Typist", "")]}
+        # One of them has the new job's pay beside the old title. The page gives the job the Board voted.
+        self.assertIn("tedesco-robert", moved)
+        self.assertEqual((ROWS["Tedesco, Robert"]["title"], ROWS["Tedesco, Robert"]["step"]), ("Construction Equipment Operator", "Group 9, step 13"))
+        self.assertEqual({r["person"] for r in DOC["salaries"] if r["note"] == b.MOVED_GROUP}, moved - {"tedesco-robert"})
+        # "Asst Comm Dev Pro Sup" in group 7 in 2019, "Asst Community Dev Project Super" in group 9 now.
+        self.assertIn("maiorana-joseph", moved)
+
+    def test_an_old_title_stands_where_the_old_pay_does(self):
+        """Two others were given new jobs the night the 2026 list was adopted, and it has their old jobs' pay."""
+        self.assertEqual(ROWS["Berry, Justin"]["title"], "Maintenance Mechanic III")
+        self.assertEqual(ROWS["Hodun, Mark"]["title"], "Wastewater Treatment Plant Operator Trainee")
+        coming = {r["name"]: r for r in DOC["next"]["salaries"]}
+        self.assertEqual((coming["Berry, Justin"]["title"], coming["Hodun, Mark"]["title"]), ("Maintenance Mechanic IV", "Wastewater Treatment Plant Operator IIA"))
+        self.assertEqual(coming["Hodun, Mark"]["step"], "Group 14, step 6")
+
     def test_raises_reproduce_every_list(self):
         for c in DOC["checked"]["lists"]:
             self.assertGreaterEqual(c["matched"], 15, c)
             self.assertLess(c["largestMiss"], b.CENTS, c)
         # Without the raises between them, 2018 and 2019 are the same list: the 2019 raise came that July.
-        self.assertEqual(DOC["checked"]["lists"][0], {"list": 2019, "matched": 29, "largestMiss": 0.0})
+        self.assertEqual(DOC["checked"]["lists"][0], {"list": 2019, "matched": 32, "largestMiss": 0.0})
         self.assertGreater(DOC["checked"]["confirmed"], 0.85 * DOC["checked"]["carriedBack"])
 
     def test_late_raises_match_dated_appointments(self):
@@ -111,7 +138,8 @@ class PayAndInflationTest(unittest.TestCase):
             page = next(p for p in pages if f"packet page {c['page']} (file {c['file']})" in p)
             self.assertIn(c["words"], page, c["resolution"])
             for n in c["resolution"].split(" and "):
-                self.assertTrue(n in RECORD or n == "2025-674", n)
+                # The two older packets print "Resolution # 363" with no year; the page's heading has the date.
+                self.assertTrue(n in RECORD or n == "2025-674" or f"Resolution # {n.split('-')[1]} " in page or n == "2009-363" and "Resolution # 363 " in RECORD, n)
         kept = json.loads((ROOT / "etl/data/meetings/union-agreement-excerpts.json").read_text())
         self.assertIn("2025-674", kept["2025-08-05"]["resolutions"])
 
@@ -128,23 +156,79 @@ class PayAndInflationTest(unittest.TestCase):
         for r in DOC["salaries"]:
             if not r["first"]:
                 continue
-            name = b.SAME_PERSON.get(r["name"], r["name"])
+            who = r["person"]
             y = r["first"]["year"]
-            rec = listed(y, name)
-            self.assertAlmostEqual(r["first"]["pay"], b.settled(rec, y), places=2, msg=name)
+            rec = listed(y, who)
+            self.assertAlmostEqual(r["first"]["pay"], b.settled(rec, y), places=2, msg=who)
             for earlier in range(b.START, y):
-                self.assertNotIn(name, {x["name"] for x in b.salaries(earlier)}, name)
-            self.assertEqual(r["own"][str(y)], r["first"]["pay"], name)
-            self.assertEqual(min(r["own"]), str(y), name)
+                self.assertNotIn(who, {x["person"] for x in b.salaries(earlier)}, who)
+            self.assertEqual(r["own"][str(y)], r["first"]["pay"], who)
+            self.assertEqual(min(r["own"]), str(y), who)
         for r in DOC["salaries"]:
             self.assertEqual(r["own"][str(b.NOW)], r["pay"], r["name"])
+
+    def test_a_first_salary_can_go_back_to_2009(self):
+        """'began' is the pay the person's first January list gives, whatever the job was."""
+        before = 0
+        for r in DOC["salaries"]:
+            start, who = r["began"], r["person"]
+            if not start:
+                self.assertFalse(r["first"], who)
+                continue
+            lines = [x for x in jr.by_person()[who][start["year"]] if x["per"] == "year" and x["group"] != "Boards"] if start["year"] < b.START else []
+            if lines:
+                before += 1
+                self.assertIn(start["title"], {x["title"] for x in lines}, who)
+                self.assertAlmostEqual(start["pay"], max(x["amount"] for x in lines), delta=0.01 if len(lines) == 1 else 30_000, msg=who)
+                # No earlier list has a yearly salary for them.
+                for y, rows in jr.by_person()[who].items():
+                    if y < start["year"]:
+                        self.assertFalse([x for x in rows if x["per"] == "year" and x["group"] != "Boards" and x["amount"] >= b.MIN_ANNUAL], (who, y))
+            else:
+                self.assertEqual((start["year"], start["pay"]), (r["first"]["year"], r["first"]["pay"]), who)
+        self.assertGreater(before, 150)
+        known = {r["person"]: r["began"] for r in DOC["salaries"]}
+        self.assertEqual(known["frost-edward"]["year"], 2009)
+        self.assertGreater(sum(x is not None and x["year"] == 2009 for x in known.values()), 80)
+
+    def test_raises_before_2019_reproduce_the_lists(self):
+        long = DOC["long"]
+        self.assertEqual([(x["list"], x["percent"]) for x in long["raises"]], [(y, p) for y, p in b.LISTED_RAISES.items()])
+        for c in long["checked"]:
+            self.assertGreaterEqual(c["matched"], 20, c)
+            self.assertLessEqual(c["largestMiss"], 0.02, c)
+        self.assertEqual([c["list"] for c in long["checked"]], list(range(2010, 2019)))
+        # The contract behind the 2010 list says the same, for each of three years, so the 2009 list is at settled pay.
+        for y in (2009, 2010):
+            self.assertIn(f"Effective January 1, {y}, each step of the {y - 1} salary schedule shall be increased 3.8%", RECORD)
+
+    def test_the_long_series_are_the_lists(self):
+        long = {s["id"]: s["pay"] for s in DOC["long"]["series"]}
+        self.assertEqual(set(long), {"civilian", "officer", "sergeant", "council", "supervisor"})
+        for name, titles in (("officer", {"Police Officer"}), ("sergeant", {"Police Sergeant"}), ("council", {"Councilman", "Councilwoman"}), ("supervisor", {"Town Supervisor"})):
+            for y in range(2009, 2019):
+                printed = {r["amount"] for r in jr.rows() if r["year"] == y and r["title"] in titles and r["per"] == "year"}
+                self.assertEqual(long[name][str(y)], max(printed), (name, y))
+        # From 2019 on they are the same figures as the shorter comparison's.
+        for s in DOC["series"]:
+            self.assertEqual({y: long[s["id"]][y] for y in s["pay"]}, s["pay"], s["id"])
+        # The Supervisor's office kept one salary, to the dollar, from 2009 through 2024.
+        self.assertLess(max(long["supervisor"][str(y)] for y in range(2009, 2025)) - long["supervisor"]["2009"], 1)
+
+    def test_everyone_is_one_person_through_the_years(self):
+        people = [r["person"] for r in DOC["salaries"]]
+        self.assertEqual(len(people), len(set(people)))
+        for r in DOC["salaries"]:
+            self.assertIn(b.NOW, jr.by_person()[r["person"]], r["name"])
+            if r["hired"]:
+                self.assertRegex(r["hired"], r"^(?:19|20)\d\d(?:-\d\d-\d\d)?$")
 
     def test_no_salary_is_missing_from_the_first_and_last_lists(self):
         # Every amount of $20,000 or more in a salary table of the record, read here without either parser.
         for year in (b.START, b.NOW):
-            text = (ROOT / missed.SOURCES[year]).read_text(errors="ignore")
+            text = PRINTED[year].read_text(errors="ignore")
             printed = []
-            for page in missed.PAGE_END.split(text):
+            for page in PAGE_END.split(text):
                 # Two lists, the police one and the water district's, run on without a column header.
                 table = re.search(r"ANNUAL\s+SALARY|GROUP/STEP|WATER DISTRICT\s*\n", page) or re.search(r"(?m)^\s*[A-Z][\w'’.-]+, [A-Z][a-z]+ (?:Police Officer|Detective|Sergeant)", page)
                 for line in page.split("\n") if table else []:
@@ -166,7 +250,7 @@ class PayAndInflationTest(unittest.TestCase):
             if b.grade(r):
                 group, step, a, probation = b.STEP.match(b.grade(r)).groups()
                 old[int(group)].add((None if probation else 2 * int(step) + bool(a), r["annual"]))
-        rows = [r for r in missed.rows(2026) if r["grade"]]
+        rows = [r for r in b.salaries(2026) if r["group"] == "Sewer / Scavenger Waste" and b.grade(r)]
         fits = lambda pays: sum(b.on_the_line(r, b.step_pay(p)[2019], old) for r, p in zip(rows, pays))
         pays = [r["annual"] for r in rows]
         self.assertEqual(len(rows), 14)
@@ -205,7 +289,7 @@ class PayScaleTest(unittest.TestCase):
                          pay_scale.TERMS)
 
     def test_the_water_districts_printed_hourly_rates(self):
-        text = (ROOT / missed.SOURCES[2026]).read_text(errors="ignore")
+        text = PRINTED[2026].read_text(errors="ignore")
         page = text[text.index("Albee, Keith"):]
         staff = re.findall(r"(?m)^([A-Z][\w' ]+, [A-Z][a-z]+) \d+/\w+ .*?\$ ([\d,]+\.\d{2})", page[:1500])[:16]
         rates = [float(x) for x in re.findall(r"(?m)^\$ (\d+\.\d{4})", page[:2500])]
@@ -216,9 +300,12 @@ class PayScaleTest(unittest.TestCase):
 
     def test_work_weeks_come_from_payroll(self):
         payroll = pay_scale.weeks()
+        names = collections.defaultdict(list)
+        for name, person in jr.payroll_names().items():
+            names[person].append(name)
         seen = {}
         for r in DOC["salaries"]:
-            own = payroll.get(draft.key(b.SAME_PERSON.get(r["name"], r["name"])))
+            own = next((payroll[draft.key(n)] for n in [r["name"], *names[r["person"]]] if draft.key(n) in payroll), None)
             if r["kind"] == "civilian" and own:
                 self.assertEqual(r["week"], own, r["name"])
                 seen.setdefault(r["scale"], []).append((own, r["title"]))

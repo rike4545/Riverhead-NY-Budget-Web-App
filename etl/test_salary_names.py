@@ -13,6 +13,11 @@ Until December 23, 2026 the 2026 parser also kept one row for each name, the
 last. Six people with a stipend or a second post lost their salary to it: the
 Police Chief read $6,000, "down 97.3%". And it read nine job titles in the
 sewer district's schedule, which prints no names beside its pay, as people.
+
+Until December 31, 2026 the comparison went by names and wording. It called 29
+people promoted, six of them only because the Board had given their job another
+title, and took the January 2025 list as that year's pay, though 48 raises voted
+the same night came on top of it. It goes by person and by vote now.
 """
 
 import json
@@ -20,11 +25,14 @@ import re
 import unittest
 from pathlib import Path
 
-from parse_salary_2026 import key, main_jobs, parse_2026, parse_row_2026
+import job_records as jr
+from parse_salary_2026 import LISTED, MIN_COMPARED, key, parse_2026, parse_row_2026
 from parse_salary_schedule import match_key, parse_row
 
 ROOT = Path(__file__).resolve().parent.parent
 SALARY = ROOT / "web/public/data/salary"
+COMPARISON = json.loads((SALARY / "comparison-2025-2026.json").read_text())
+RAISES, SUMMARY = COMPARISON["records"], COMPARISON["summary"]
 # A check-register fund code ("5-A01", "X-EW3") or its "All Funds" total line.
 FUND_CODE = re.compile(r"\b[0-9X]-[A-Z]{1,3}\d{1,2}\b|All Funds")
 
@@ -66,8 +74,10 @@ class TwoRowsForOnePerson(unittest.TestCase):
         self.assertEqual(rows, [("Town Clerk", 96085.0), ("Registrar of Vital Statistics", 5000.0)])
 
     def test_the_main_job_is_the_larger_salary_in_either_order(self):
-        rows = [{"n": "Lee, Ann", "pay": 1000.0}, {"n": "Lee, Ann", "pay": 58661.49}, {"n": "Lee, Ann", "pay": 3000.0}]
-        self.assertEqual(main_jobs(rows, lambda r: r["n"], lambda r: r["pay"])[key("Lee, Ann")]["pay"], 58661.49)
+        line = lambda title, amount: {"title": title, "amount": amount, "per": "year", "group": "General Fund", "since": ""}
+        rows = [line("Registrar of Vital Statistics", 5000.0), line("Town Clerk", 96085.0), line("Account Clerk", 1000.0)]
+        for order in (rows, rows[::-1]):
+            self.assertEqual(jr.main_line(order)["title"], "Town Clerk")
 
     def test_a_schedule_without_names_is_left_out(self):
         titles = re.compile(r"^(?:Mechanic|Treatment|Trt|Tmt|Waste|Wastewater|Account|Dist),")
@@ -105,24 +115,55 @@ class Datasets(unittest.TestCase):
                 self.assertIsNone(re.match(r"[A-Z]\.? ", r["title"]), where)
                 self.assertIsNone(FUND_CODE.search(r["title"]), where)
 
-    def test_no_one_is_shown_a_pay_cut_the_schedules_do_not_make(self):
-        # Each person's largest 2025 and 2026 salaries, worked out here from the two files.
-        def largest(year):
-            best = {}
-            for r in json.loads((SALARY / f"authorized-{year}.json").read_text())["records"]:
-                if year == 2026 or not r["isStipend"]:
-                    best[key(r["name"])] = max(best.get(key(r["name"]), 0), r["annual"])
-            return best
-        before, after = largest(2025), largest(2026)
-        records = json.loads((SALARY / "comparison-2025-2026.json").read_text())["records"]
-        self.assertEqual(len(records), len(after))
-        for r in records:
-            self.assertEqual((r["annual2025"], r["annual2026"]), (before.get(key(r["name"])), after[key(r["name"])]), r["name"])
+    def test_each_row_is_the_pay_the_board_had_set(self):
+        """Worked out again here from the lists and the votes, person by person."""
+        lines = {(r["person"], r["year"], r["amount"]) for r in jr.rows()}
+        self.assertEqual(len(RAISES), len({r["name"] for r in RAISES}))
+        by_name = {(r["name"], r["year"]): r["person"] for r in jr.rows()}
+        for r in RAISES:
+            person = by_name.get((r["name"], 2026)) or next(p for (n, y), p in by_name.items() if y == 2026 and key(n) == key(r["name"]))
+            for year in (2025, 2026):
+                pay, printed = r[f"annual{year}"], r.get(f"listed{year}", r[f"annual{year}"])
+                if pay is None:
+                    continue
+                self.assertIn((person, year, printed), lines, r["name"])
+                # Where the figures differ, a vote that took effect by the night of the list explains it.
+                if pay != printed:
+                    votes = [v for v in jr.pay_votes().get(person, []) if printed and v["effective"][:4] == str(year) or v["effective"] < LISTED[year]]
+                    moves = [c for c in jr.changes_by_person().get(person, []) if jr.starts(c) <= LISTED[year] and "pay" in c]
+                    self.assertTrue(votes or moves, r["name"])
+            if r["comparable"]:
+                self.assertGreaterEqual(min(r["annual2025"], r["annual2026"]), MIN_COMPARED)
+                self.assertAlmostEqual(r["raise"], r["annual2026"] - r["annual2025"], places=2)
+        # The only one paid less in 2026 retired and kept a seat on a board, so there is no raise to measure.
+        self.assertEqual([r["name"] for r in RAISES if r["comparable"] and r["raise"] < 0], [])
+
+    def test_a_promotion_is_a_vote(self):
+        promoted = [r for r in RAISES if r.get("promoted") and r["comparable"]]
+        self.assertEqual((len(promoted), SUMMARY["promotions"]), (23, 23))
+        for r in promoted:
+            self.assertIn(r["how"], ("promoted", "appointed"), r["name"])
+            self.assertGreater(r["raise"], 0, r["name"])
+            self.assertNotEqual(r["title2025"], r["title2026"], r["name"])
+        # Six jobs the Board reclassified, each called a promotion before.
+        retitled = {r["name"] for r in RAISES if r.get("how") == "reclassified"}
+        self.assertEqual(retitled, {"Witt, Jeffrey", "Berry, Justin", "Ruales, Hernan", "Sheppard, Joseph", "Pressgrove, Andrew", "Hodun, Heather"})
+        self.assertFalse([r["name"] for r in RAISES if r["name"] in retitled and r["promoted"]])
+        # A title that changed has a vote behind it.
+        for r in RAISES:
+            if r["comparable"] and r["title2025"] != r["title2026"]:
+                self.assertTrue(r.get("resolution") and LISTED[2025] < r["changed"] <= LISTED[2026], r["name"])
+
+    def test_the_summary_adds_up(self):
+        raised = [r for r in RAISES if r["comparable"] and r["raise"] > 1]
+        self.assertEqual((SUMMARY["count2026"], SUMMARY["compared"], SUMMARY["raised"]), (len(RAISES), sum(r["comparable"] for r in RAISES), len(raised)))
+        self.assertAlmostEqual(SUMMARY["totalRaise"], sum(r["raise"] for r in raised), places=1)
+        self.assertAlmostEqual(SUMMARY["avgRaise"], SUMMARY["totalRaise"] / len(raised), places=1)
+        self.assertEqual(SUMMARY["medianRaisePct"], sorted(r["raisePct"] for r in raised)[len(raised) // 2])
 
     def test_2026_matches_the_officers_it_used_to_miss(self):
-        comparison = json.loads((SALARY / "comparison-2025-2026.json").read_text())["records"]
-        by_name = {r["name"]: r for r in comparison}
-        for name in ("Seal Jr., John", "Perez Avalos, Nelson", "Anderson Jr., Richard"):
+        by_name = {r["name"]: r for r in RAISES}
+        for name in ("Seal Jr., John", "Perez Avalos, Nelson", "Anderson Jr., Richard", "Tam, Christopher", "Adla, Taleb", "Stasiukiewicz, Allison"):
             self.assertIn(name, by_name)
             self.assertIsNotNone(by_name[name]["annual2025"], f"{name} should match a 2025 salary")
 

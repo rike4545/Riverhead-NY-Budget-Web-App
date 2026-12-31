@@ -1,6 +1,8 @@
-Union contracts and the pay they set, 2016 to 2026: the pages of the Town Board’s agenda packets that say so.
+Union contracts and the pay they set, 2008 to 2026: the pages of the Town Board’s agenda packets that say so.
 Kept for etl/build_pay_and_inflation.py. Its test holds every quotation on /pay-and-inflation/ to this file.
 The packets are on the Town’s CivicClerk portal, https://riverheadny.portal.civicclerk.com. Downloaded December 30, 2026:
+- file 4085, 159 pages, sha256 b54ed9a660987620d11b52df5aeefc483ef29ce06f58ba9cc7fa09cc5c18f00a, https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=4085,plainText=false)
+- file 6775, 78 pages, sha256 edaa419ded43f2d9f7fa2a8b4a4bff54496f97a1795ccd315bb5c41194248257, https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=6775,plainText=false)
 - file 6373, 98 pages, sha256 f6cbf82a6691769c5c177548804fd158a44ae1a85177ba61b038b8ca4997e319, https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=6373,plainText=false)
 - file 4990, 122 pages, sha256 a879f8c43ad66db715cab9bc615fce4d72a66b1b8f8414c8200344dfbd88e183, https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=4990,plainText=false)
 - file 5454, 208 pages, sha256 f2da917e6452cdea40bcf8b9a5dd0bae1f75f0c22b3893832b642010859737d0, https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=5454,plainText=false)
@@ -12,6 +14,35 @@ The packets are on the Town’s CivicClerk portal, https://riverheadny.portal.ci
 - file 6153, 206 pages, sha256 f55393dfe3ce56c2c8ec6c7f9f9986c08d1ae3217b748c44dc3beb85fb6e55ec, https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=6153,plainText=false)
 - file 230, 424 pages, sha256 acd4b365fba5499964bf3d3c24927a17f632624b5d0c00e862e5b3a71b468c47, https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=230,plainText=false)
 Text is as pdftotext reads it. A page marked “scanned” is a picture in the packet: its words were typed from the picture on December 30, 2026.
+
+===== April 21, 2009, packet page 13 (file 4085), scanned =====
+TOWN OF RIVERHEAD
+Resolution # 363
+AUTHORIZES THE SUPERVISOR TO EXECUTE A COLLECTIVE
+BARGAINING AGREEMENT WITH THE CIVIL SERVICE EMPLOYEES
+ASSOCIATION, INC., LOCAL 1000, AFSCME, AFL-CIO, RIVERHEAD
+UNIT OF THE SUFFOLK LOCAL #852
+NOW, THEREFORE, BE IT RESOLVED that the Supervisor is hereby authorized to
+execute a collective bargaining agreement between the Town of Riverhead and the Civil
+Service Employees Association, Inc., Local 1000, AFSCME, AFL-CIO, Riverhead Unit of
+the Suffolk Local #852, for the period commencing January 1, 2008 and ending on
+December 31, 2010
+
+===== April 21, 2009, packet page 40 (file 4085), scanned =====
+ARTICLE XVI
+WAGES
+2. Effective January 1, 2008, each step of the 2007 salary schedule shall be increased
+3.8%. Effective January 1, 2009, each step of the 2008 salary schedule shall be
+increased 3.8%. Effective January 1, 2010, each step of the 2009 salary schedule
+shall be increased 3.8%.
+
+===== November 15, 2016, packet page 76 (file 6775) =====
+TOWN OF RIVERHEAD
+Resolution # 856
+RATIFIES AND APPROVES MEMORANDUM OF AGREEMENT
+RESOLVED, that the Town Board hereby ratifies and approves the 2015-2018
+Memorandum of Agreement by and between the Civil Service Employees Association and
+the Town of Riverhead
 
 ===== October 16, 2018, packet page 32 (file 6373) =====
 TOWN OF RIVERHEAD

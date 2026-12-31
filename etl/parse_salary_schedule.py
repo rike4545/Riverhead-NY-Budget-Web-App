@@ -15,7 +15,12 @@ seasonal/call-in schedules that the earlier years do not publish separately.
 Getting this wrong silently mislabels whole funds rather than failing, so each
 year's map is written out rather than derived.
 
+Some rows defeat the parser (most of the sewer district's, and a few that wrap
+or are misspelled). salary_rows_missed.py sets the rows beside the checked copy
+of the lists, adds those and corrects the names.
+
 Input:  etl/data/meetings/<date>-minutes.txt
+        etl/data/salary/january-lists.csv, through salary_rows_missed.py
 Output: web/public/data/salary/authorized-<year>.json
 """
 
@@ -23,6 +28,8 @@ import json
 import re
 import sys
 from pathlib import Path
+
+from salary_rows_missed import complete
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "web/public/data/salary"
@@ -356,6 +363,8 @@ def build(year):
         seen.add(key)
         uniq.append(r)
 
+    uniq = complete(year, uniq)
+
     # Enrich with the most recent ACTUAL pay per employee (from the payroll
     # dataset) so authorized-vs-actual is available without client-side matching.
     enrich_with_actual(uniq, year)
@@ -368,12 +377,10 @@ def build(year):
 
     OUT.mkdir(parents=True, exist_ok=True)
     res_lo, res_hi = min(group_names, key=int), max(group_names, key=int)
-    # Name the schedules that actually produced rows, and name the ones that did
-    # not. Several schedules are adopted by resolution every year but carry no
-    # dollar figures this parser can read -- Sewer/Scavenger lists fund-allocation
-    # percentages, and the seasonal and call-in schedules are hourly rate cards.
-    # Listing every configured group as though it were present would claim
-    # coverage the file does not have.
+    # Name the schedules that have salaries, and the ones that are rate cards: the
+    # seasonal and call-in schedules are adopted by resolution every year at an
+    # hourly rate, and listing them as present would claim coverage the file does
+    # not have.
     present = sorted({r["group"] for r in uniq})
     absent = sorted(set(group_names.values()) - set(present))
     payload = {
@@ -385,8 +392,8 @@ def build(year):
         "year": year,
         "note": f"Board-authorized annual salaries set by resolutions {year}-{res_lo} through "
                 f"{year}-{res_hi}. Schedules carried here: {', '.join(present)}."
-                + (f" Adopted but carrying no annual dollar figures this parser reads, so absent"
-                   f" from the totals: {', '.join(absent)}." if absent else "")
+                + (f" Set at hourly rates, so not in these totals: {', '.join(absent)}." if absent else "")
+                + " Hourly and seasonal workers on the other schedules are left out too."
                 + " This is authorized pay, not actual pay, and it is the schedule as adopted in"
                   " January: a mid-year salary resolution changes what a position is paid without"
                   " changing this file.",

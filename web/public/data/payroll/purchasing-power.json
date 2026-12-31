@@ -116,11 +116,11 @@
  },
  "evenBandPct": 2.0,
  "summary": {
-  "people": 278,
-  "ahead": 223,
-  "even": 40,
-  "behind": 15,
-  "medianRealChangePct": 10.58
+  "people": 294,
+  "ahead": 237,
+  "even": 41,
+  "behind": 16,
+  "medianRealChangePct": 10.34
  },
  "byGroup": {
   "Elected Officials": {
@@ -131,25 +131,32 @@
    "medianRealChangePct": -9.59
   },
   "General Fund": {
-   "people": 120,
-   "ahead": 103,
+   "people": 122,
+   "ahead": 104,
    "even": 13,
-   "behind": 4,
+   "behind": 5,
    "medianRealChangePct": 8.2
   },
   "Highway": {
-   "people": 31,
+   "people": 30,
    "ahead": 24,
-   "even": 7,
+   "even": 6,
    "behind": 0,
-   "medianRealChangePct": 6.1
+   "medianRealChangePct": 6.04
   },
   "Police": {
-   "people": 96,
-   "ahead": 78,
+   "people": 97,
+   "ahead": 79,
    "even": 18,
    "behind": 0,
    "medianRealChangePct": 33.01
+  },
+  "Sewer / Scavenger Waste": {
+   "people": 14,
+   "ahead": 12,
+   "even": 2,
+   "behind": 0,
+   "medianRealChangePct": 7.63
   },
   "Street Lighting": {
    "people": 4,
@@ -168,19 +175,19 @@
  },
  "byFirstYear": {
   "2018": {
-   "people": 130,
-   "ahead": 94,
-   "even": 28,
+   "people": 141,
+   "ahead": 103,
+   "even": 30,
    "behind": 8,
-   "medianRealChangePct": 6.91,
+   "medianRealChangePct": 7.66,
    "cumulativeInflationPct": 31.44
   },
   "2019": {
-   "people": 14,
-   "ahead": 13,
+   "people": 11,
+   "ahead": 10,
    "even": 0,
    "behind": 1,
-   "medianRealChangePct": 11.1,
+   "medianRealChangePct": 10.75,
    "cumulativeInflationPct": 29.3
   },
   "2020": {
@@ -192,16 +199,16 @@
    "cumulativeInflationPct": 27.12
   },
   "2021": {
-   "people": 9,
-   "ahead": 8,
+   "people": 16,
+   "ahead": 14,
    "even": 0,
-   "behind": 1,
-   "medianRealChangePct": 7.9,
+   "behind": 2,
+   "medianRealChangePct": 8.44,
    "cumulativeInflationPct": 23.04
   },
   "2022": {
-   "people": 28,
-   "ahead": 26,
+   "people": 26,
+   "ahead": 24,
    "even": 0,
    "behind": 2,
    "medianRealChangePct": 93.61,
@@ -212,23 +219,23 @@
    "ahead": 18,
    "even": 0,
    "behind": 0,
-   "medianRealChangePct": 18.55,
+   "medianRealChangePct": 24.14,
    "cumulativeInflationPct": 11.7
   },
   "2024": {
-   "people": 26,
-   "ahead": 22,
+   "people": 28,
+   "ahead": 24,
    "even": 3,
    "behind": 1,
-   "medianRealChangePct": 5.99,
+   "medianRealChangePct": 6.23,
    "cumulativeInflationPct": 7.61
   },
   "2025": {
-   "people": 34,
-   "ahead": 27,
-   "even": 7,
+   "people": 35,
+   "ahead": 29,
+   "even": 6,
    "behind": 0,
-   "medianRealChangePct": 7.37,
+   "medianRealChangePct": 7.08,
    "cumulativeInflationPct": 4.09
   }
  },
@@ -242,16 +249,6 @@
    "median2018InTodayDollars": 64344.05,
    "nominalChangePct": 3.27,
    "realChangePct": -21.43
-  },
-  {
-   "title": "Public Safety Dispatcher I",
-   "count2018": 7,
-   "count2026": 12,
-   "median2018": 54691.6,
-   "median2026": 62560.07,
-   "median2018InTodayDollars": 71883.96,
-   "nominalChangePct": 14.39,
-   "realChangePct": -12.97
   },
   {
    "title": "Justice Court Clerk",
@@ -295,13 +292,33 @@
   },
   {
    "title": "Police Officer",
-   "count2018": 60,
+   "count2018": 63,
    "count2026": 77,
    "median2018": 115796.36,
    "median2026": 136733.86,
    "median2018InTodayDollars": 152197.06,
    "nominalChangePct": 18.08,
    "realChangePct": -10.16
+  },
+  {
+   "title": "Public Safety Dispatcher I",
+   "count2018": 10,
+   "count2026": 12,
+   "median2018": 50913.79,
+   "median2026": 62560.07,
+   "median2018InTodayDollars": 66918.59,
+   "nominalChangePct": 22.87,
+   "realChangePct": -6.51
+  },
+  {
+   "title": "Maintenance Mechanic III",
+   "count2018": 6,
+   "count2026": 7,
+   "median2018": 58236.49,
+   "median2026": 73231.25,
+   "median2018InTodayDollars": 76543.18,
+   "nominalChangePct": 25.75,
+   "realChangePct": -4.33
   },
   {
    "title": "Mini-Bus Driver",
@@ -342,16 +359,6 @@
    "median2018InTodayDollars": 48648.15,
    "nominalChangePct": 36.39,
    "realChangePct": 3.77
-  },
-  {
-   "title": "Maintenance Mechanic III",
-   "count2018": 5,
-   "count2026": 6,
-   "median2018": 56319.44,
-   "median2026": 77286.21,
-   "median2018InTodayDollars": 74023.51,
-   "nominalChangePct": 37.23,
-   "realChangePct": 4.41
   },
   {
    "title": "Lieutenant",
@@ -468,7 +475,7 @@
    "name": "Acevedo, Camille",
    "title": "Public Safety Dispatcher I",
    "department": "Police Civilian",
-   "group": "New in 2026",
+   "group": "General Fund",
    "hireDate": "2025",
    "firstYear": 2026,
    "firstSalary": 60380.75,
@@ -489,10 +496,54 @@
    ]
   },
   {
+   "name": "Adams-Korn, Rebecca",
+   "title": "Cultural Affairs Supervisor",
+   "department": "Recreation",
+   "group": "General Fund",
+   "hireDate": "2021-09-27",
+   "firstYear": 2022,
+   "firstSalary": 53657.34,
+   "firstIsStartingSalary": true,
+   "salary": 68635.2,
+   "cumulativeInflationPct": 15.97,
+   "cumulativeInflationUsPct": 13.71,
+   "firstInTodayDollars": 62224.42,
+   "nominalChangePct": 27.91,
+   "realChangePct": 10.3,
+   "status": "ahead",
+   "series": [
+    {
+     "year": 2022,
+     "salary": 53657.34,
+     "parity": 53657.34
+    },
+    {
+     "year": 2023,
+     "salary": 55378.86,
+     "parity": 55708.71
+    },
+    {
+     "year": 2024,
+     "salary": 61762.63,
+     "parity": 57821.33
+    },
+    {
+     "year": 2025,
+     "salary": 63938.2,
+     "parity": 59776.69
+    },
+    {
+     "year": 2026,
+     "salary": 68635.2,
+     "parity": 62224.42
+    }
+   ]
+  },
+  {
    "name": "Adla, Taleb",
    "title": "Police Officer",
    "department": "Police Officers",
-   "group": "New in 2026",
+   "group": "Police",
    "hireDate": "2008-10-20",
    "firstYear": 2026,
    "firstSalary": 152900.66,
@@ -582,6 +633,70 @@
      "year": 2026,
      "salary": 68859.34,
      "parity": 59200.82
+    }
+   ]
+  },
+  {
+   "name": "Allen, Timothy",
+   "title": "Wastewater Dist. Super.",
+   "department": "",
+   "group": "Sewer / Scavenger Waste",
+   "hireDate": "1986-01-27",
+   "firstYear": 2018,
+   "firstSalary": 95558.97,
+   "firstIsStartingSalary": false,
+   "salary": 167305.5,
+   "cumulativeInflationPct": 31.44,
+   "cumulativeInflationUsPct": 32.52,
+   "firstInTodayDollars": 125598.03,
+   "nominalChangePct": 75.08,
+   "realChangePct": 33.21,
+   "status": "ahead",
+   "series": [
+    {
+     "year": 2018,
+     "salary": 95558.97,
+     "parity": 95558.97
+    },
+    {
+     "year": 2019,
+     "salary": 96753.46,
+     "parity": 97138.81
+    },
+    {
+     "year": 2020,
+     "salary": 105264.39,
+     "parity": 98799.68
+    },
+    {
+     "year": 2021,
+     "salary": 107632.84,
+     "parity": 102076.35
+    },
+    {
+     "year": 2022,
+     "salary": 124540.5,
+     "parity": 108305.64
+    },
+    {
+     "year": 2023,
+     "salary": 126097.25,
+     "parity": 112446.27
+    },
+    {
+     "year": 2024,
+     "salary": 136738.29,
+     "parity": 116710.52
+    },
+    {
+     "year": 2025,
+     "salary": 141216.47,
+     "parity": 120657.34
+    },
+    {
+     "year": 2026,
+     "salary": 167305.5,
+     "parity": 125598.03
     }
    ]
   },
@@ -699,9 +814,73 @@
    ]
   },
   {
+   "name": "Arrigo, John",
+   "title": "Wastewater Tmt Plant Oper II",
+   "department": "",
+   "group": "Sewer / Scavenger Waste",
+   "hireDate": "2000-05-30",
+   "firstYear": 2018,
+   "firstSalary": 68157.89,
+   "firstIsStartingSalary": false,
+   "salary": 88287.3,
+   "cumulativeInflationPct": 31.44,
+   "cumulativeInflationUsPct": 32.52,
+   "firstInTodayDollars": 89583.39,
+   "nominalChangePct": 29.53,
+   "realChangePct": -1.45,
+   "status": "even",
+   "series": [
+    {
+     "year": 2018,
+     "salary": 68157.89,
+     "parity": 68157.89
+    },
+    {
+     "year": 2019,
+     "salary": 68868.43,
+     "parity": 69284.72
+    },
+    {
+     "year": 2020,
+     "salary": 71153.19,
+     "parity": 70469.34
+    },
+    {
+     "year": 2021,
+     "salary": 72598.61,
+     "parity": 72806.45
+    },
+    {
+     "year": 2022,
+     "salary": 73515.82,
+     "parity": 77249.51
+    },
+    {
+     "year": 2023,
+     "salary": 74251.53,
+     "parity": 80202.84
+    },
+    {
+     "year": 2024,
+     "salary": 81841.34,
+     "parity": 83244.34
+    },
+    {
+     "year": 2025,
+     "salary": 84281.88,
+     "parity": 86059.42
+    },
+    {
+     "year": 2026,
+     "salary": 88287.3,
+     "parity": 89583.39
+    }
+   ]
+  },
+  {
    "name": "Arteaga, David",
    "title": "Construction Equipment Operator",
-   "department": "",
+   "department": "Transportation Administration",
    "group": "Highway",
    "hireDate": "2003-02-17",
    "firstYear": 2018,
@@ -759,6 +938,70 @@
      "year": 2026,
      "salary": 76126.82,
      "parity": 70604.2
+    }
+   ]
+  },
+  {
+   "name": "Attridge, Douglas",
+   "title": "Sr Waste Water Trmt Plant Operator IIIA",
+   "department": "",
+   "group": "Sewer / Scavenger Waste",
+   "hireDate": "2000-06-26",
+   "firstYear": 2018,
+   "firstSalary": 68777.99,
+   "firstIsStartingSalary": false,
+   "salary": 89403.16,
+   "cumulativeInflationPct": 31.44,
+   "cumulativeInflationUsPct": 32.52,
+   "firstInTodayDollars": 90398.42,
+   "nominalChangePct": 29.99,
+   "realChangePct": -1.1,
+   "status": "even",
+   "series": [
+    {
+     "year": 2018,
+     "salary": 68777.99,
+     "parity": 68777.99
+    },
+    {
+     "year": 2019,
+     "salary": 69531.91,
+     "parity": 69915.07
+    },
+    {
+     "year": 2020,
+     "salary": 71876.05,
+     "parity": 71110.47
+    },
+    {
+     "year": 2021,
+     "salary": 73373.5,
+     "parity": 73468.84
+    },
+    {
+     "year": 2022,
+     "salary": 74337.57,
+     "parity": 77952.33
+    },
+    {
+     "year": 2023,
+     "salary": 75118.2,
+     "parity": 80932.52
+    },
+    {
+     "year": 2024,
+     "salary": 82817.65,
+     "parity": 84001.69
+    },
+    {
+     "year": 2025,
+     "salary": 85326.79,
+     "parity": 86842.39
+    },
+    {
+     "year": 2026,
+     "salary": 89403.16,
+     "parity": 90398.42
     }
    ]
   },
@@ -907,7 +1150,7 @@
   {
    "name": "Bakowski, Parker",
    "title": "Automotive Equipment Operator",
-   "department": "",
+   "department": "Transportation Administration",
    "group": "Highway",
    "hireDate": "2022-12-19",
    "firstYear": 2023,
@@ -995,7 +1238,7 @@
   {
    "name": "Bates, Richard",
    "title": "Highway Labor Crew Leader",
-   "department": "",
+   "department": "Transportation Administration",
    "group": "Highway",
    "hireDate": "2000-02-28",
    "firstYear": 2018,
@@ -1185,6 +1428,65 @@
    ]
   },
   {
+   "name": "Berry, Justin",
+   "title": "Maintenance Mechanic III",
+   "department": "",
+   "group": "Sewer / Scavenger Waste",
+   "hireDate": "2018-03-19",
+   "firstYear": 2019,
+   "firstSalary": 46506.37,
+   "firstIsStartingSalary": true,
+   "salary": 66595.88,
+   "cumulativeInflationPct": 29.3,
+   "cumulativeInflationUsPct": 30.16,
+   "firstInTodayDollars": 60131.56,
+   "nominalChangePct": 43.2,
+   "realChangePct": 10.75,
+   "status": "ahead",
+   "series": [
+    {
+     "year": 2019,
+     "salary": 46506.37,
+     "parity": 46506.37
+    },
+    {
+     "year": 2020,
+     "salary": 48843.94,
+     "parity": 47301.53
+    },
+    {
+     "year": 2021,
+     "salary": 49981.48,
+     "parity": 48870.28
+    },
+    {
+     "year": 2022,
+     "salary": 50757.17,
+     "parity": 51852.62
+    },
+    {
+     "year": 2023,
+     "salary": 51407.9,
+     "parity": 53835.0
+    },
+    {
+     "year": 2024,
+     "salary": 61150.85,
+     "parity": 55876.56
+    },
+    {
+     "year": 2025,
+     "salary": 63096.68,
+     "parity": 57766.15
+    },
+    {
+     "year": 2026,
+     "salary": 66595.88,
+     "parity": 60131.56
+    }
+   ]
+  },
+  {
    "name": "Bianco, William",
    "title": "Police Officer",
    "department": "Police Officers",
@@ -1320,7 +1622,7 @@
    "name": "Blackmore, Melissa",
    "title": "Accountant",
    "department": "Finance",
-   "group": "New in 2026",
+   "group": "General Fund",
    "hireDate": "2025",
    "firstYear": 2026,
    "firstSalary": 92097.61,
@@ -1385,10 +1687,34 @@
    ]
   },
   {
+   "name": "Bonilla Guerra, Joseph",
+   "title": "Automotive Equipment Operator",
+   "department": "Transportation Administration",
+   "group": "Highway",
+   "hireDate": null,
+   "firstYear": 2026,
+   "firstSalary": 58628.32,
+   "firstIsStartingSalary": false,
+   "salary": 58628.32,
+   "cumulativeInflationPct": 0.0,
+   "cumulativeInflationUsPct": 0.0,
+   "firstInTodayDollars": 58628.32,
+   "nominalChangePct": 0.0,
+   "realChangePct": null,
+   "status": "new",
+   "series": [
+    {
+     "year": 2026,
+     "salary": 58628.32,
+     "parity": 58628.32
+    }
+   ]
+  },
+  {
    "name": "Boulier, Stamintina",
    "title": "Legislative Secretary",
    "department": "Legislative",
-   "group": "New in 2026",
+   "group": "General Fund",
    "hireDate": null,
    "firstYear": 2026,
    "firstSalary": 59829.12,
@@ -1696,7 +2022,7 @@
   {
    "name": "Bugge, Christopher",
    "title": "Construction Equipment Operator",
-   "department": "",
+   "department": "Transportation Administration",
    "group": "Highway",
    "hireDate": "2009-12-14",
    "firstYear": 2018,
@@ -2051,7 +2377,7 @@
    "name": "Calderon, Christopher",
    "title": "Water Treatment Plant Operator Trainee",
    "department": "Water District",
-   "group": "New in 2026",
+   "group": "Water District",
    "hireDate": "2025",
    "firstYear": 2026,
    "firstSalary": 58734.15,
@@ -2585,30 +2911,6 @@
    ]
   },
   {
-   "name": "Christopher, Tam",
-   "title": "Sergeant",
-   "department": "Police Officers",
-   "group": "New in 2026",
-   "hireDate": null,
-   "firstYear": 2026,
-   "firstSalary": 187647.21,
-   "firstIsStartingSalary": false,
-   "salary": 187647.21,
-   "cumulativeInflationPct": 0.0,
-   "cumulativeInflationUsPct": 0.0,
-   "firstInTodayDollars": 187647.21,
-   "nominalChangePct": 0.0,
-   "realChangePct": null,
-   "status": "new",
-   "series": [
-    {
-     "year": 2026,
-     "salary": 187647.21,
-     "parity": 187647.21
-    }
-   ]
-  },
-  {
    "name": "Cichanowicz, Charles",
    "title": "Sergeant",
    "department": "Police Officers",
@@ -2901,7 +3203,7 @@
   {
    "name": "Coach, Elrod",
    "title": "Construction Equipment Operator",
-   "department": "",
+   "department": "Transportation Administration",
    "group": "Highway",
    "hireDate": "2008-03-03",
    "firstYear": 2018,
@@ -3319,7 +3621,7 @@
    "name": "Cote, David",
    "title": "Secretary",
    "department": "Supervisor’s Office",
-   "group": "New in 2026",
+   "group": "General Fund",
    "hireDate": null,
    "firstYear": 2026,
    "firstSalary": 59740.45,
@@ -3400,6 +3702,55 @@
      "year": 2026,
      "salary": 137948.05,
      "parity": 136869.65
+    }
+   ]
+  },
+  {
+   "name": "Crohan, Tyler",
+   "title": "Wastewater Treatment Plant Operator 3A",
+   "department": "",
+   "group": "Sewer / Scavenger Waste",
+   "hireDate": "2020-01-02",
+   "firstYear": 2021,
+   "firstSalary": 49811.68,
+   "firstIsStartingSalary": true,
+   "salary": 74373.22,
+   "cumulativeInflationPct": 23.04,
+   "cumulativeInflationUsPct": 22.81,
+   "firstInTodayDollars": 61289.89,
+   "nominalChangePct": 49.31,
+   "realChangePct": 21.35,
+   "status": "ahead",
+   "series": [
+    {
+     "year": 2021,
+     "salary": 49811.68,
+     "parity": 49811.68
+    },
+    {
+     "year": 2022,
+     "salary": 55858.67,
+     "parity": 52851.47
+    },
+    {
+     "year": 2023,
+     "salary": 56594.38,
+     "parity": 54872.04
+    },
+    {
+     "year": 2024,
+     "salary": 65928.18,
+     "parity": 56952.93
+    },
+    {
+     "year": 2025,
+     "salary": 70604.82,
+     "parity": 58878.91
+    },
+    {
+     "year": 2026,
+     "salary": 74373.22,
+     "parity": 61289.89
     }
    ]
   },
@@ -3502,9 +3853,73 @@
    ]
   },
   {
+   "name": "Cybulski, Brian",
+   "title": "Assistant Wastewater Dist. Super.",
+   "department": "",
+   "group": "Sewer / Scavenger Waste",
+   "hireDate": "2013-07-29",
+   "firstYear": 2018,
+   "firstSalary": 53947.14,
+   "firstIsStartingSalary": false,
+   "salary": 111020.63,
+   "cumulativeInflationPct": 31.44,
+   "cumulativeInflationUsPct": 32.52,
+   "firstInTodayDollars": 70905.48,
+   "nominalChangePct": 105.8,
+   "realChangePct": 56.58,
+   "status": "ahead",
+   "series": [
+    {
+     "year": 2018,
+     "salary": 53947.14,
+     "parity": 53947.14
+    },
+    {
+     "year": 2019,
+     "salary": 54657.67,
+     "parity": 54839.03
+    },
+    {
+     "year": 2020,
+     "salary": 56620.92,
+     "parity": 55776.66
+    },
+    {
+     "year": 2021,
+     "salary": 60745.65,
+     "parity": 57626.48
+    },
+    {
+     "year": 2022,
+     "salary": 61666.01,
+     "parity": 61143.18
+    },
+    {
+     "year": 2023,
+     "salary": 62434.5,
+     "parity": 63480.75
+    },
+    {
+     "year": 2024,
+     "salary": 69220.41,
+     "parity": 65888.1
+    },
+    {
+     "year": 2025,
+     "salary": 76798.98,
+     "parity": 68116.25
+    },
+    {
+     "year": 2026,
+     "salary": 111020.63,
+     "parity": 70905.48
+    }
+   ]
+  },
+  {
    "name": "D'Amara, Neil",
    "title": "Construction Equipment Operator",
-   "department": "",
+   "department": "Transportation Administration",
    "group": "Highway",
    "hireDate": "2009-12-21",
    "firstYear": 2018,
@@ -3715,7 +4130,7 @@
   {
    "name": "Davis, Keith",
    "title": "Automotive Equipment Operator",
-   "department": "",
+   "department": "Transportation Administration",
    "group": "Highway",
    "hireDate": "2015-05-06",
    "firstYear": 2018,
@@ -3926,8 +4341,8 @@
   {
    "name": "Deon, Ryan",
    "title": "Automotive Equipment Operator",
-   "department": "",
-   "group": "New in 2026",
+   "department": "Transportation Administration",
+   "group": "Highway",
    "hireDate": "2025",
    "firstYear": 2026,
    "firstSalary": 58628.32,
@@ -4054,7 +4469,7 @@
    "name": "Dick, Andrew",
    "title": "Deputy Highway Superintendent",
    "department": "Transportation Administration",
-   "group": "Highway",
+   "group": "General Fund",
    "hireDate": "2008-03-24",
    "firstYear": 2018,
    "firstSalary": 51857.15,
@@ -4448,56 +4863,61 @@
    "department": "Police Civilian",
    "group": "General Fund",
    "hireDate": "2012-08-07",
-   "firstYear": 2019,
-   "firstSalary": 48395.25,
+   "firstYear": 2018,
+   "firstSalary": 47765.61,
    "firstIsStartingSalary": false,
    "salary": 66918.72,
-   "cumulativeInflationPct": 29.3,
-   "cumulativeInflationUsPct": 30.16,
-   "firstInTodayDollars": 62573.83,
-   "nominalChangePct": 38.28,
-   "realChangePct": 6.94,
+   "cumulativeInflationPct": 31.44,
+   "cumulativeInflationUsPct": 32.52,
+   "firstInTodayDollars": 62780.78,
+   "nominalChangePct": 40.1,
+   "realChangePct": 6.59,
    "status": "ahead",
    "series": [
     {
+     "year": 2018,
+     "salary": 47765.61,
+     "parity": 47765.61
+    },
+    {
      "year": 2019,
      "salary": 48395.25,
-     "parity": 48395.25
+     "parity": 48555.3
     },
     {
      "year": 2020,
      "salary": 50134.07,
-     "parity": 49222.7
+     "parity": 49385.49
     },
     {
      "year": 2021,
      "salary": 51285.73,
-     "parity": 50855.17
+     "parity": 51023.36
     },
     {
      "year": 2022,
      "salary": 52065.89,
-     "parity": 53958.64
+     "parity": 54137.09
     },
     {
      "year": 2023,
      "salary": 52717.84,
-     "parity": 56021.53
+     "parity": 56206.81
     },
     {
      "year": 2024,
      "salary": 58689.04,
-     "parity": 58146.01
+     "parity": 58338.32
     },
     {
      "year": 2025,
      "salary": 60575.01,
-     "parity": 60112.35
+     "parity": 60311.15
     },
     {
      "year": 2026,
      "salary": 66918.72,
-     "parity": 62573.83
+     "parity": 62780.78
     }
    ]
   },
@@ -4569,7 +4989,7 @@
    "name": "Enaya, Mahmoud",
    "title": "Auto Mechanic II",
    "department": "Municipal Garage Employees",
-   "group": "New in 2026",
+   "group": "General Fund",
    "hireDate": "2025",
    "firstYear": 2026,
    "firstSalary": 63646.82,
@@ -4657,7 +5077,7 @@
    "name": "Falci, Javier",
    "title": "Maintenance Mechanic II",
    "department": "Buildings & Grounds",
-   "group": "New in 2026",
+   "group": "General Fund",
    "hireDate": null,
    "firstYear": 2026,
    "firstSalary": 56748.57,
@@ -4730,7 +5150,7 @@
    "name": "Felice, Olivia",
    "title": "Public Safety Dispatcher I",
    "department": "Police Civilian",
-   "group": "New in 2026",
+   "group": "General Fund",
    "hireDate": "2025",
    "firstYear": 2026,
    "firstSalary": 60380.75,
@@ -4751,9 +5171,33 @@
    ]
   },
   {
+   "name": "Ferrara, Angelo",
+   "title": "Maintenance Mechanic II",
+   "department": "",
+   "group": "Sewer / Scavenger Waste",
+   "hireDate": "2025",
+   "firstYear": 2026,
+   "firstSalary": 56748.57,
+   "firstIsStartingSalary": true,
+   "salary": 56748.57,
+   "cumulativeInflationPct": 0.0,
+   "cumulativeInflationUsPct": 0.0,
+   "firstInTodayDollars": 56748.57,
+   "nominalChangePct": 0.0,
+   "realChangePct": null,
+   "status": "new",
+   "series": [
+    {
+     "year": 2026,
+     "salary": 56748.57,
+     "parity": 56748.57
+    }
+   ]
+  },
+  {
    "name": "Fink, Keith",
    "title": "Maintenance Mechanic IV HWY",
-   "department": "",
+   "department": "Transportation Administration",
    "group": "Highway",
    "hireDate": "2012-10-01",
    "firstYear": 2018,
@@ -4937,48 +5381,53 @@
    "department": "Water District",
    "group": "Water District",
    "hireDate": "2020-02-03",
-   "firstYear": 2022,
-   "firstSalary": 124540.5,
-   "firstIsStartingSalary": false,
+   "firstYear": 2021,
+   "firstSalary": 120000.0,
+   "firstIsStartingSalary": true,
    "salary": 156639.0,
-   "cumulativeInflationPct": 15.97,
-   "cumulativeInflationUsPct": 13.71,
-   "firstInTodayDollars": 144424.99,
-   "nominalChangePct": 25.77,
-   "realChangePct": 8.46,
+   "cumulativeInflationPct": 23.04,
+   "cumulativeInflationUsPct": 22.81,
+   "firstInTodayDollars": 147651.85,
+   "nominalChangePct": 30.53,
+   "realChangePct": 6.09,
    "status": "ahead",
    "series": [
     {
+     "year": 2021,
+     "salary": 120000.0,
+     "parity": 120000.0
+    },
+    {
      "year": 2022,
      "salary": 124540.5,
-     "parity": 124540.5
+     "parity": 127323.09
     },
     {
      "year": 2023,
      "salary": 134535.46,
-     "parity": 129301.81
+     "parity": 132190.77
     },
     {
      "year": 2024,
      "salary": 138786.78,
-     "parity": 134205.27
+     "parity": 137203.79
     },
     {
      "year": 2025,
      "salary": 151671.75,
-     "parity": 138743.71
+     "parity": 141843.63
     },
     {
      "year": 2026,
      "salary": 156639.0,
-     "parity": 144424.99
+     "parity": 147651.85
     }
    ]
   },
   {
    "name": "Fogal, Arthur",
    "title": "Highway Labor Crew Leader",
-   "department": "",
+   "department": "Transportation Administration",
    "group": "Highway",
    "hireDate": "2001-03-12",
    "firstYear": 2018,
@@ -5042,8 +5491,8 @@
   {
    "name": "Franks, Matthew",
    "title": "Automotive Equipment Operator",
-   "department": "",
-   "group": "New in 2026",
+   "department": "Transportation Administration",
+   "group": "Highway",
    "hireDate": "2025",
    "firstYear": 2026,
    "firstSalary": 58628.32,
@@ -5270,6 +5719,70 @@
    ]
   },
   {
+   "name": "Gallo, Thomas",
+   "title": "Wastewater Treatment Plant Operator 3A",
+   "department": "",
+   "group": "Sewer / Scavenger Waste",
+   "hireDate": "2013-02-06",
+   "firstYear": 2018,
+   "firstSalary": 53947.14,
+   "firstIsStartingSalary": false,
+   "salary": 76942.15,
+   "cumulativeInflationPct": 31.44,
+   "cumulativeInflationUsPct": 32.52,
+   "firstInTodayDollars": 70905.48,
+   "nominalChangePct": 42.63,
+   "realChangePct": 8.51,
+   "status": "ahead",
+   "series": [
+    {
+     "year": 2018,
+     "salary": 53947.14,
+     "parity": 53947.14
+    },
+    {
+     "year": 2019,
+     "salary": 54657.67,
+     "parity": 54839.03
+    },
+    {
+     "year": 2020,
+     "salary": 56620.92,
+     "parity": 55776.66
+    },
+    {
+     "year": 2021,
+     "salary": 57921.01,
+     "parity": 57626.48
+    },
+    {
+     "year": 2022,
+     "salary": 60897.51,
+     "parity": 61143.18
+    },
+    {
+     "year": 2023,
+     "salary": 61666.01,
+     "parity": 63480.75
+    },
+    {
+     "year": 2024,
+     "salary": 68397.35,
+     "parity": 65888.1
+    },
+    {
+     "year": 2025,
+     "salary": 73123.37,
+     "parity": 68116.25
+    },
+    {
+     "year": 2026,
+     "salary": 76942.15,
+     "parity": 70905.48
+    }
+   ]
+  },
+  {
    "name": "Giordano, Nancy",
    "title": "Cook",
    "department": "Senior Citizen Programs Nutrition",
@@ -5355,7 +5868,7 @@
   {
    "name": "Greenwood, Frank",
    "title": "Heavy Equipment Operator",
-   "department": "",
+   "department": "Transportation Administration",
    "group": "Highway",
    "hireDate": "2015-02-09",
    "firstYear": 2018,
@@ -5505,34 +6018,10 @@
    ]
   },
   {
-   "name": "Guerra, Joseph",
-   "title": "Automotive Equipment Operator",
-   "department": "",
-   "group": "New in 2026",
-   "hireDate": null,
-   "firstYear": 2026,
-   "firstSalary": 58628.32,
-   "firstIsStartingSalary": false,
-   "salary": 58628.32,
-   "cumulativeInflationPct": 0.0,
-   "cumulativeInflationUsPct": 0.0,
-   "firstInTodayDollars": 58628.32,
-   "nominalChangePct": 0.0,
-   "realChangePct": null,
-   "status": "new",
-   "series": [
-    {
-     "year": 2026,
-     "salary": 58628.32,
-     "parity": 58628.32
-    }
-   ]
-  },
-  {
    "name": "Halpin, Jerry",
    "title": "Town Supervisor",
    "department": "",
-   "group": "New in 2026",
+   "group": "Elected Officials",
    "hireDate": null,
    "firstYear": 2026,
    "firstSalary": 110000.0,
@@ -5681,9 +6170,38 @@
    ]
   },
   {
+   "name": "Hartmann, Joseph",
+   "title": "Wastewater Treatment Plant Operator Trainee",
+   "department": "",
+   "group": "Sewer / Scavenger Waste",
+   "hireDate": "2024",
+   "firstYear": 2025,
+   "firstSalary": 56111.91,
+   "firstIsStartingSalary": true,
+   "salary": 60246.55,
+   "cumulativeInflationPct": 4.09,
+   "cumulativeInflationUsPct": 3.36,
+   "firstInTodayDollars": 58409.58,
+   "nominalChangePct": 7.37,
+   "realChangePct": 3.14,
+   "status": "ahead",
+   "series": [
+    {
+     "year": 2025,
+     "salary": 56111.91,
+     "parity": 56111.91
+    },
+    {
+     "year": 2026,
+     "salary": 60246.55,
+     "parity": 58409.58
+    }
+   ]
+  },
+  {
    "name": "Hayes, Jarrod",
    "title": "Construction Equip Operator",
-   "department": "",
+   "department": "Transportation Administration",
    "group": "Highway",
    "hireDate": "2007-06-11",
    "firstYear": 2018,
@@ -6069,6 +6587,50 @@
    ]
   },
   {
+   "name": "Hodun, Mark",
+   "title": "Wastewater Treatment Plant Operator Trainee",
+   "department": "",
+   "group": "Sewer / Scavenger Waste",
+   "hireDate": "2021-10-12",
+   "firstYear": 2022,
+   "firstSalary": 48154.24,
+   "firstIsStartingSalary": true,
+   "salary": 62515.16,
+   "cumulativeInflationPct": 15.97,
+   "cumulativeInflationUsPct": 13.71,
+   "firstInTodayDollars": 55842.68,
+   "nominalChangePct": 29.82,
+   "realChangePct": 11.95,
+   "status": "ahead",
+   "series": [
+    {
+     "year": 2022,
+     "salary": 48154.24,
+     "parity": 48154.24
+    },
+    {
+     "year": 2023,
+     "salary": 49455.71,
+     "parity": 49995.22
+    },
+    {
+     "year": 2024,
+     "salary": 57192.19,
+     "parity": 51891.17
+    },
+    {
+     "year": 2025,
+     "salary": 59077.71,
+     "parity": 53645.99
+    },
+    {
+     "year": 2026,
+     "salary": 62515.16,
+     "parity": 55842.68
+    }
+   ]
+  },
+  {
    "name": "Hoffman, Daniel",
    "title": "Police Officer",
    "department": "Police Officers",
@@ -6190,7 +6752,7 @@
    "name": "Horl, Dennis",
    "title": "Maintenance Mechanic II",
    "department": "Water District",
-   "group": "New in 2026",
+   "group": "Water District",
    "hireDate": "2025",
    "firstYear": 2026,
    "firstSalary": 56748.57,
@@ -6271,6 +6833,70 @@
      "year": 2026,
      "salary": 175774.31,
      "parity": 118291.59
+    }
+   ]
+  },
+  {
+   "name": "Hubbard, Gina",
+   "title": "Senior Account Clerk",
+   "department": "",
+   "group": "Sewer / Scavenger Waste",
+   "hireDate": "2001-08-27",
+   "firstYear": 2018,
+   "firstSalary": 54209.14,
+   "firstIsStartingSalary": false,
+   "salary": 73550.41,
+   "cumulativeInflationPct": 31.44,
+   "cumulativeInflationUsPct": 32.52,
+   "firstInTodayDollars": 71249.84,
+   "nominalChangePct": 35.68,
+   "realChangePct": 3.23,
+   "status": "ahead",
+   "series": [
+    {
+     "year": 2018,
+     "salary": 54209.14,
+     "parity": 54209.14
+    },
+    {
+     "year": 2019,
+     "salary": 54787.18,
+     "parity": 55105.36
+    },
+    {
+     "year": 2020,
+     "salary": 56617.87,
+     "parity": 56047.54
+    },
+    {
+     "year": 2021,
+     "salary": 57781.08,
+     "parity": 57906.35
+    },
+    {
+     "year": 2022,
+     "salary": 58524.06,
+     "parity": 61440.13
+    },
+    {
+     "year": 2023,
+     "salary": 59122.59,
+     "parity": 63789.05
+    },
+    {
+     "year": 2024,
+     "salary": 67900.34,
+     "parity": 66208.09
+    },
+    {
+     "year": 2025,
+     "salary": 69948.0,
+     "parity": 68447.06
+    },
+    {
+     "year": 2026,
+     "salary": 73550.41,
+     "parity": 71249.84
     }
    ]
   },
@@ -6730,7 +7356,7 @@
    "name": "Jones, Jeremy",
    "title": "Building Plans Examiner",
    "department": "Building",
-   "group": "New in 2026",
+   "group": "General Fund",
    "hireDate": "2025",
    "firstYear": 2026,
    "firstSalary": 68161.2,
@@ -6753,7 +7379,7 @@
   {
    "name": "Kaiser, Louis",
    "title": "Automotive Equipment Operator",
-   "department": "",
+   "department": "Transportation Administration",
    "group": "Highway",
    "hireDate": "2020-10-13",
    "firstYear": 2021,
@@ -7134,6 +7760,55 @@
    ]
   },
   {
+   "name": "Kirsch, Alex",
+   "title": "Sr. Wastewater Treatment Plant Operator 3A",
+   "department": "",
+   "group": "Sewer / Scavenger Waste",
+   "hireDate": "2020-01-02",
+   "firstYear": 2021,
+   "firstSalary": 49811.68,
+   "firstIsStartingSalary": true,
+   "salary": 77225.45,
+   "cumulativeInflationPct": 23.04,
+   "cumulativeInflationUsPct": 22.81,
+   "firstInTodayDollars": 61289.89,
+   "nominalChangePct": 55.03,
+   "realChangePct": 26.0,
+   "status": "ahead",
+   "series": [
+    {
+     "year": 2021,
+     "salary": 49811.68,
+     "parity": 49811.68
+    },
+    {
+     "year": 2022,
+     "salary": 55858.67,
+     "parity": 52851.47
+    },
+    {
+     "year": 2023,
+     "salary": 56594.38,
+     "parity": 54872.04
+    },
+    {
+     "year": 2024,
+     "salary": 65928.18,
+     "parity": 56952.93
+    },
+    {
+     "year": 2025,
+     "salary": 70604.82,
+     "parity": 58878.91
+    },
+    {
+     "year": 2026,
+     "salary": 77225.45,
+     "parity": 61289.89
+    }
+   ]
+  },
+  {
    "name": "Kitz, Michael",
    "title": "Police Officer",
    "department": "Police Officers",
@@ -7441,7 +8116,7 @@
    "name": "LaRocco, Paul",
    "title": "Water Treatment Plant Operator Trainee",
    "department": "Water District",
-   "group": "New in 2026",
+   "group": "Water District",
    "hireDate": "2025",
    "firstYear": 2026,
    "firstSalary": 58734.15,
@@ -7679,59 +8354,88 @@
   {
    "name": "Lescenski, Christopher",
    "title": "Construction Equipment Operator",
-   "department": "",
+   "department": "Transportation Administration",
    "group": "Highway",
    "hireDate": "2007-02-26",
-   "firstYear": 2019,
-   "firstSalary": 53097.66,
+   "firstYear": 2018,
+   "firstSalary": 52477.41,
    "firstIsStartingSalary": false,
    "salary": 76126.82,
-   "cumulativeInflationPct": 29.3,
-   "cumulativeInflationUsPct": 30.16,
-   "firstInTodayDollars": 68653.93,
-   "nominalChangePct": 43.37,
-   "realChangePct": 10.88,
+   "cumulativeInflationPct": 31.44,
+   "cumulativeInflationUsPct": 32.52,
+   "firstInTodayDollars": 68973.73,
+   "nominalChangePct": 45.07,
+   "realChangePct": 10.37,
    "status": "ahead",
    "series": [
     {
+     "year": 2018,
+     "salary": 52477.41,
+     "parity": 52477.41
+    },
+    {
      "year": 2019,
      "salary": 53097.66,
-     "parity": 53097.66
+     "parity": 53345.0
     },
     {
      "year": 2020,
      "salary": 54933.29,
-     "parity": 54005.51
+     "parity": 54257.09
     },
     {
      "year": 2021,
      "salary": 56123.25,
-     "parity": 55796.6
+     "parity": 56056.51
     },
     {
      "year": 2022,
      "salary": 56905.79,
-     "parity": 59201.63
+     "parity": 59477.4
     },
     {
      "year": 2023,
      "salary": 59867.41,
-     "parity": 61464.96
+     "parity": 61751.28
     },
     {
      "year": 2024,
      "salary": 66344.92,
-     "parity": 63795.88
+     "parity": 64093.05
     },
     {
      "year": 2025,
      "salary": 72422.17,
-     "parity": 65953.27
+     "parity": 66260.5
     },
     {
      "year": 2026,
      "salary": 76126.82,
-     "parity": 68653.93
+     "parity": 68973.73
+    }
+   ]
+  },
+  {
+   "name": "Levanti, Salvatore",
+   "title": "Wastewater Treatment Plant Operator Trainee",
+   "department": "",
+   "group": "Sewer / Scavenger Waste",
+   "hireDate": "2025",
+   "firstYear": 2026,
+   "firstSalary": 58734.15,
+   "firstIsStartingSalary": true,
+   "salary": 58734.15,
+   "cumulativeInflationPct": 0.0,
+   "cumulativeInflationUsPct": 0.0,
+   "firstInTodayDollars": 58734.15,
+   "nominalChangePct": 0.0,
+   "realChangePct": null,
+   "status": "new",
+   "series": [
+    {
+     "year": 2026,
+     "salary": 58734.15,
+     "parity": 58734.15
     }
    ]
   },
@@ -7739,7 +8443,7 @@
    "name": "Levanti, Samantha",
    "title": "Account Clerk",
    "department": "Police Civilian",
-   "group": "New in 2026",
+   "group": "General Fund",
    "hireDate": "2025",
    "firstYear": 2026,
    "firstSalary": 52297.25,
@@ -7762,7 +8466,7 @@
   {
    "name": "Liles, Charles",
    "title": "Automotive Equipment Operator",
-   "department": "",
+   "department": "Transportation Administration",
    "group": "Highway",
    "hireDate": "2024",
    "firstYear": 2025,
@@ -8391,7 +9095,7 @@
    "name": "Maichin, Jordyn",
    "title": "Public Safety Dispatcher I",
    "department": "Police Civilian",
-   "group": "New in 2026",
+   "group": "General Fund",
    "hireDate": "2025",
    "firstYear": 2026,
    "firstSalary": 60380.75,
@@ -8478,7 +9182,7 @@
   {
    "name": "Mammina, Nicholas",
    "title": "Automotive Equipment Operator",
-   "department": "",
+   "department": "Transportation Administration",
    "group": "Highway",
    "hireDate": "2019-05-22",
    "firstYear": 2025,
@@ -8733,8 +9437,8 @@
   {
    "name": "McGarrity, Brian",
    "title": "Automotive Equipment Operator",
-   "department": "",
-   "group": "New in 2026",
+   "department": "Transportation Administration",
+   "group": "Highway",
    "hireDate": "2025",
    "firstYear": 2026,
    "firstSalary": 58628.32,
@@ -8757,7 +9461,7 @@
   {
    "name": "McKay, Margaret",
    "title": "Account Clerk",
-   "department": "",
+   "department": "Transportation Administration",
    "group": "Highway",
    "hireDate": "2002-04-08",
    "firstYear": 2018,
@@ -8885,7 +9589,7 @@
   {
    "name": "McWilliams, Ryan",
    "title": "Automotive Equipment Operator",
-   "department": "",
+   "department": "Transportation Administration",
    "group": "Highway",
    "hireDate": "2024",
    "firstYear": 2025,
@@ -9224,7 +9928,7 @@
    "name": "Meyer, Gina",
    "title": "Police Officer",
    "department": "Police Officers",
-   "group": "New in 2026",
+   "group": "Police",
    "hireDate": "2024",
    "firstYear": 2026,
    "firstSalary": 72066.67,
@@ -9511,7 +10215,7 @@
   {
    "name": "Moreno, Joseph",
    "title": "Construction Equipment Operator",
-   "department": "",
+   "department": "Transportation Administration",
    "group": "Highway",
    "hireDate": "2008-02-25",
    "firstYear": 2018,
@@ -9831,7 +10535,7 @@
   {
    "name": "Muir, Michael",
    "title": "Automotive Equipment Operator",
-   "department": "",
+   "department": "Transportation Administration",
    "group": "Highway",
    "hireDate": "2024",
    "firstYear": 2025,
@@ -9958,7 +10662,7 @@
   {
    "name": "Nagy, Kenneth",
    "title": "Highway Labor Crew Leader",
-   "department": "",
+   "department": "Transportation Administration",
    "group": "Highway",
    "hireDate": "1999-08-02",
    "firstYear": 2018,
@@ -10023,7 +10727,7 @@
    "name": "Narvaez, Ashley",
    "title": "Account Clerk",
    "department": "Finance",
-   "group": "New in 2026",
+   "group": "General Fund",
    "hireDate": "2025",
    "firstYear": 2026,
    "firstSalary": 52297.25,
@@ -10309,48 +11013,53 @@
    "department": "Town Attorney",
    "group": "General Fund",
    "hireDate": "2012",
-   "firstYear": 2022,
-   "firstSalary": 69535.11,
+   "firstYear": 2021,
+   "firstSalary": 67000.0,
    "firstIsStartingSalary": false,
    "salary": 93312.4,
-   "cumulativeInflationPct": 15.97,
-   "cumulativeInflationUsPct": 13.71,
-   "firstInTodayDollars": 80637.28,
-   "nominalChangePct": 34.19,
-   "realChangePct": 15.72,
+   "cumulativeInflationPct": 23.04,
+   "cumulativeInflationUsPct": 22.81,
+   "firstInTodayDollars": 82438.95,
+   "nominalChangePct": 39.27,
+   "realChangePct": 13.19,
    "status": "ahead",
    "series": [
     {
+     "year": 2021,
+     "salary": 67000.0,
+     "parity": 67000.0
+    },
+    {
      "year": 2022,
      "salary": 69535.11,
-     "parity": 69535.11
+     "parity": 71088.72
     },
     {
      "year": 2023,
      "salary": 75517.37,
-     "parity": 72193.51
+     "parity": 73806.52
     },
     {
      "year": 2024,
      "salary": 83576.72,
-     "parity": 74931.27
+     "parity": 76605.45
     },
     {
      "year": 2025,
      "salary": 88821.18,
-     "parity": 77465.23
+     "parity": 79196.03
     },
     {
      "year": 2026,
      "salary": 93312.4,
-     "parity": 80637.28
+     "parity": 82438.95
     }
    ]
   },
   {
    "name": "Osman, David",
    "title": "Construction Equipment Operator",
-   "department": "",
+   "department": "Transportation Administration",
    "group": "Highway",
    "hireDate": "2012-10-01",
    "firstYear": 2018,
@@ -10469,7 +11178,7 @@
    "name": "Palmer, Jordan",
    "title": "Fire Marshal I",
    "department": "Town Attorney",
-   "group": "New in 2026",
+   "group": "General Fund",
    "hireDate": "2025",
    "firstYear": 2026,
    "firstSalary": 73432.62,
@@ -10559,56 +11268,61 @@
    "department": "Police Officers",
    "group": "Police",
    "hireDate": "2010-10-18",
-   "firstYear": 2019,
-   "firstSalary": 71080.95,
+   "firstYear": 2018,
+   "firstSalary": 53540.03,
    "firstIsStartingSalary": false,
    "salary": 187647.21,
-   "cumulativeInflationPct": 29.3,
-   "cumulativeInflationUsPct": 30.16,
-   "firstInTodayDollars": 91905.87,
-   "nominalChangePct": 163.99,
-   "realChangePct": 104.17,
+   "cumulativeInflationPct": 31.44,
+   "cumulativeInflationUsPct": 32.52,
+   "firstInTodayDollars": 70370.39,
+   "nominalChangePct": 250.48,
+   "realChangePct": 166.66,
    "status": "ahead",
    "series": [
     {
+     "year": 2018,
+     "salary": 53540.03,
+     "parity": 53540.03
+    },
+    {
      "year": 2019,
      "salary": 71080.95,
-     "parity": 71080.95
+     "parity": 54425.19
     },
     {
      "year": 2020,
      "salary": 85759.92,
-     "parity": 72296.28
+     "parity": 55355.74
     },
     {
      "year": 2021,
      "salary": 101360.13,
-     "parity": 74693.98
+     "parity": 57191.61
     },
     {
      "year": 2022,
      "salary": 117550.05,
-     "parity": 79252.23
+     "parity": 60681.77
     },
     {
      "year": 2023,
      "salary": 131712.76,
-     "parity": 82282.12
+     "parity": 63001.69
     },
     {
      "year": 2024,
      "salary": 143105.92,
-     "parity": 85402.47
+     "parity": 65390.88
     },
     {
      "year": 2025,
      "salary": 161329.06,
-     "parity": 88290.54
+     "parity": 67602.21
     },
     {
      "year": 2026,
      "salary": 187647.21,
-     "parity": 91905.87
+     "parity": 70370.39
     }
    ]
   },
@@ -10719,7 +11433,7 @@
    "name": "Petraco, Kaylee",
    "title": "Account Clerk",
    "department": "Recreation",
-   "group": "New in 2026",
+   "group": "General Fund",
    "hireDate": "2022-12-06",
    "firstYear": 2026,
    "firstSalary": 52297.25,
@@ -10796,7 +11510,7 @@
   {
    "name": "Pipczynski, James",
    "title": "Heavy Equipment Operator",
-   "department": "",
+   "department": "Transportation Administration",
    "group": "Highway",
    "hireDate": "2006-01-03",
    "firstYear": 2018,
@@ -10890,7 +11604,7 @@
    "name": "Popino, Donald",
    "title": "Harbormaster I",
    "department": "Harbormaster",
-   "group": "New in 2026",
+   "group": "General Fund",
    "hireDate": "2025",
    "firstYear": 2026,
    "firstSalary": 73432.62,
@@ -10943,7 +11657,7 @@
    "name": "Prevette, Dominique",
    "title": "Office Assistant",
    "department": "Building",
-   "group": "New in 2026",
+   "group": "General Fund",
    "hireDate": "2025",
    "firstYear": 2026,
    "firstSalary": 44853.07,
@@ -11028,6 +11742,40 @@
    ]
   },
   {
+   "name": "Quesada, Caeser",
+   "title": "Wastewater Trt Plnt Operator Trainee",
+   "department": "",
+   "group": "Sewer / Scavenger Waste",
+   "hireDate": "2023-10-30",
+   "firstYear": 2024,
+   "firstSalary": 53103.2,
+   "firstIsStartingSalary": true,
+   "salary": 61002.76,
+   "cumulativeInflationPct": 7.61,
+   "cumulativeInflationUsPct": 6.08,
+   "firstInTodayDollars": 57147.01,
+   "nominalChangePct": 14.88,
+   "realChangePct": 6.75,
+   "status": "ahead",
+   "series": [
+    {
+     "year": 2024,
+     "salary": 53103.2,
+     "parity": 53103.2
+    },
+    {
+     "year": 2025,
+     "salary": 57594.66,
+     "parity": 54899.0
+    },
+    {
+     "year": 2026,
+     "salary": 61002.76,
+     "parity": 57147.01
+    }
+   ]
+  },
+  {
    "name": "Rambo, Kevin",
    "title": "Maintenance Mechanic III",
    "department": "Buildings & Grounds",
@@ -11092,85 +11840,51 @@
    ]
   },
   {
-   "name": "Rebecca, Adams-Korn",
-   "title": "Cultural Affairs Supervisor",
-   "department": "Recreation",
-   "group": "General Fund",
-   "hireDate": null,
-   "firstYear": 2023,
-   "firstSalary": 55378.86,
-   "firstIsStartingSalary": false,
-   "salary": 68635.2,
-   "cumulativeInflationPct": 11.7,
-   "cumulativeInflationUsPct": 9.21,
-   "firstInTodayDollars": 61855.99,
-   "nominalChangePct": 23.94,
-   "realChangePct": 10.96,
-   "status": "ahead",
-   "series": [
-    {
-     "year": 2023,
-     "salary": 55378.86,
-     "parity": 55378.86
-    },
-    {
-     "year": 2024,
-     "salary": 61762.63,
-     "parity": 57478.97
-    },
-    {
-     "year": 2025,
-     "salary": 63938.2,
-     "parity": 59422.75
-    },
-    {
-     "year": 2026,
-     "salary": 68635.2,
-     "parity": 61855.99
-    }
-   ]
-  },
-  {
    "name": "Richards, Lisa",
    "title": "Deputy Tax Receiver",
    "department": "Tax Receiver’s Office",
    "group": "General Fund",
    "hireDate": "2020-01-13",
-   "firstYear": 2022,
-   "firstSalary": 49520.62,
-   "firstIsStartingSalary": false,
+   "firstYear": 2021,
+   "firstSalary": 65384.0,
+   "firstIsStartingSalary": true,
    "salary": 68267.43,
-   "cumulativeInflationPct": 15.97,
-   "cumulativeInflationUsPct": 13.71,
-   "firstInTodayDollars": 57427.22,
-   "nominalChangePct": 37.86,
-   "realChangePct": 18.88,
-   "status": "ahead",
+   "cumulativeInflationPct": 23.04,
+   "cumulativeInflationUsPct": 22.81,
+   "firstInTodayDollars": 80450.57,
+   "nominalChangePct": 4.41,
+   "realChangePct": -15.14,
+   "status": "behind",
    "series": [
+    {
+     "year": 2021,
+     "salary": 65384.0,
+     "parity": 65384.0
+    },
     {
      "year": 2022,
      "salary": 49520.62,
-     "parity": 49520.62
+     "parity": 69374.11
     },
     {
      "year": 2023,
      "salary": 56214.63,
-     "parity": 51413.84
+     "parity": 72026.35
     },
     {
      "year": 2024,
      "salary": 60958.44,
-     "parity": 53363.59
+     "parity": 74757.77
     },
     {
      "year": 2025,
      "salary": 62954.83,
-     "parity": 55168.19
+     "parity": 77285.87
     },
     {
      "year": 2026,
      "salary": 68267.43,
-     "parity": 57427.22
+     "parity": 80450.57
     }
    ]
   },
@@ -11521,7 +12235,7 @@
    "name": "Rutt, Joseph",
    "title": "Junior Civil Engineer",
    "department": "Engineering",
-   "group": "New in 2026",
+   "group": "General Fund",
    "hireDate": "2025",
    "firstYear": 2026,
    "firstSalary": 78734.86,
@@ -11611,56 +12325,61 @@
    "department": "Recreation",
    "group": "General Fund",
    "hireDate": "2015-05-18",
-   "firstYear": 2019,
-   "firstSalary": 56280.97,
+   "firstYear": 2018,
+   "firstSalary": 55527.05,
    "firstIsStartingSalary": false,
    "salary": 81000.0,
-   "cumulativeInflationPct": 29.3,
-   "cumulativeInflationUsPct": 30.16,
-   "firstInTodayDollars": 72769.87,
-   "nominalChangePct": 43.92,
-   "realChangePct": 11.31,
+   "cumulativeInflationPct": 31.44,
+   "cumulativeInflationUsPct": 32.52,
+   "firstInTodayDollars": 72982.03,
+   "nominalChangePct": 45.87,
+   "realChangePct": 10.99,
    "status": "ahead",
    "series": [
     {
+     "year": 2018,
+     "salary": 55527.05,
+     "parity": 55527.05
+    },
+    {
      "year": 2019,
      "salary": 56280.97,
-     "parity": 56280.97
+     "parity": 56445.06
     },
     {
      "year": 2020,
      "salary": 58325.3,
-     "parity": 57243.25
+     "parity": 57410.15
     },
     {
      "year": 2021,
      "salary": 59687.24,
-     "parity": 59141.72
+     "parity": 59314.15
     },
     {
      "year": 2022,
      "salary": 60617.1,
-     "parity": 62750.88
+     "parity": 62933.84
     },
     {
      "year": 2023,
      "salary": 61397.73,
-     "parity": 65149.91
+     "parity": 65339.86
     },
     {
      "year": 2024,
      "salary": 68123.03,
-     "parity": 67620.56
+     "parity": 67817.72
     },
     {
      "year": 2025,
      "salary": 70338.27,
-     "parity": 69907.3
+     "parity": 70111.12
     },
     {
      "year": 2026,
      "salary": 81000.0,
-     "parity": 72769.87
+     "parity": 72982.03
     }
    ]
   },
@@ -12005,7 +12724,7 @@
   {
    "name": "Shaw, Eric",
    "title": "Heavy Equipment Operator",
-   "department": "",
+   "department": "Transportation Administration",
    "group": "Highway",
    "hireDate": "2012-12-31",
    "firstYear": 2018,
@@ -12069,7 +12788,7 @@
   {
    "name": "Sheppard, Joseph",
    "title": "Heavy Equipment Operator",
-   "department": "",
+   "department": "Transportation Administration",
    "group": "Highway",
    "hireDate": "2019-04-29",
    "firstYear": 2020,
@@ -12151,6 +12870,55 @@
      "year": 2026,
      "salary": 61833.63,
      "parity": 57146.97
+    }
+   ]
+  },
+  {
+   "name": "Sloan, Daniel",
+   "title": "Wastewater Trt Plnt Operator Trainee",
+   "department": "",
+   "group": "Sewer / Scavenger Waste",
+   "hireDate": "2020-08-10",
+   "firstYear": 2021,
+   "firstSalary": 49811.68,
+   "firstIsStartingSalary": true,
+   "salary": 63271.37,
+   "cumulativeInflationPct": 23.04,
+   "cumulativeInflationUsPct": 22.81,
+   "firstInTodayDollars": 61289.89,
+   "nominalChangePct": 27.02,
+   "realChangePct": 3.23,
+   "status": "ahead",
+   "series": [
+    {
+     "year": 2021,
+     "salary": 49811.68,
+     "parity": 49811.68
+    },
+    {
+     "year": 2022,
+     "salary": 51293.51,
+     "parity": 52851.47
+    },
+    {
+     "year": 2023,
+     "salary": 51972.17,
+     "parity": 54872.04
+    },
+    {
+     "year": 2024,
+     "salary": 57919.03,
+     "parity": 56952.93
+    },
+    {
+     "year": 2025,
+     "salary": 59818.79,
+     "parity": 58878.91
+    },
+    {
+     "year": 2026,
+     "salary": 63271.37,
+     "parity": 61289.89
     }
    ]
   },
@@ -12299,8 +13067,8 @@
   {
    "name": "Sostre, Steven",
    "title": "Automotive Equipment Operator",
-   "department": "",
-   "group": "New in 2026",
+   "department": "Transportation Administration",
+   "group": "Highway",
    "hireDate": "2025",
    "firstYear": 2026,
    "firstSalary": 58628.32,
@@ -12556,6 +13324,30 @@
    ]
   },
   {
+   "name": "Stasiukiewicz, Allison",
+   "title": "Police Officer",
+   "department": "Police Officers",
+   "group": "Police",
+   "hireDate": "2017",
+   "firstYear": 2026,
+   "firstSalary": 152900.66,
+   "firstIsStartingSalary": false,
+   "salary": 152900.66,
+   "cumulativeInflationPct": 0.0,
+   "cumulativeInflationUsPct": 0.0,
+   "firstInTodayDollars": 152900.66,
+   "nominalChangePct": 0.0,
+   "realChangePct": null,
+   "status": "new",
+   "series": [
+    {
+     "year": 2026,
+     "salary": 152900.66,
+     "parity": 152900.66
+    }
+   ]
+  },
+  {
    "name": "Stasiukiewicz, Cole",
    "title": "Police Officer",
    "department": "Police Officers",
@@ -12610,33 +13402,9 @@
    ]
   },
   {
-   "name": "Stasiukiewiczi, Allison",
-   "title": "Police Officer",
-   "department": "Police Officers",
-   "group": "New in 2026",
-   "hireDate": null,
-   "firstYear": 2026,
-   "firstSalary": 152900.66,
-   "firstIsStartingSalary": false,
-   "salary": 152900.66,
-   "cumulativeInflationPct": 0.0,
-   "cumulativeInflationUsPct": 0.0,
-   "firstInTodayDollars": 152900.66,
-   "nominalChangePct": 0.0,
-   "realChangePct": null,
-   "status": "new",
-   "series": [
-    {
-     "year": 2026,
-     "salary": 152900.66,
-     "parity": 152900.66
-    }
-   ]
-  },
-  {
    "name": "Stettner, Robert",
    "title": "Automotive Equipment Operator",
-   "department": "",
+   "department": "Transportation Administration",
    "group": "Highway",
    "hireDate": "2022-08-01",
    "firstYear": 2023,
@@ -12887,7 +13655,7 @@
    "name": "Sullivan, Maria",
    "title": "Office Assistant",
    "department": "Building",
-   "group": "New in 2026",
+   "group": "General Fund",
    "hireDate": "2025",
    "firstYear": 2026,
    "firstSalary": 44853.07,
@@ -13060,9 +13828,73 @@
    ]
   },
   {
+   "name": "Tam, Christopher",
+   "title": "Sergeant",
+   "department": "Police Officers",
+   "group": "Police",
+   "hireDate": "2014-12-15",
+   "firstYear": 2018,
+   "firstSalary": 78442.56,
+   "firstIsStartingSalary": false,
+   "salary": 187647.21,
+   "cumulativeInflationPct": 31.44,
+   "cumulativeInflationUsPct": 32.52,
+   "firstInTodayDollars": 103101.05,
+   "nominalChangePct": 139.22,
+   "realChangePct": 82.0,
+   "status": "ahead",
+   "series": [
+    {
+     "year": 2018,
+     "salary": 78442.56,
+     "parity": 78442.56
+    },
+    {
+     "year": 2019,
+     "salary": 97904.12,
+     "parity": 79739.43
+    },
+    {
+     "year": 2020,
+     "salary": 112985.44,
+     "parity": 81102.8
+    },
+    {
+     "year": 2021,
+     "salary": 129130.16,
+     "parity": 83792.56
+    },
+    {
+     "year": 2022,
+     "salary": 131712.76,
+     "parity": 88906.06
+    },
+    {
+     "year": 2023,
+     "salary": 143474.01,
+     "parity": 92305.03
+    },
+    {
+     "year": 2024,
+     "salary": 167840.35,
+     "parity": 95805.47
+    },
+    {
+     "year": 2025,
+     "salary": 174553.97,
+     "parity": 99045.34
+    },
+    {
+     "year": 2026,
+     "salary": 187647.21,
+     "parity": 103101.05
+    }
+   ]
+  },
+  {
    "name": "Tedesco, Robert",
    "title": "Heavy Equipment Operator",
-   "department": "",
+   "department": "Transportation Administration",
    "group": "Highway",
    "hireDate": "2010-08-09",
    "firstYear": 2018,
@@ -13193,41 +14025,46 @@
    "department": "Engineering",
    "group": "General Fund",
    "hireDate": "1990-02-01",
-   "firstYear": 2022,
-   "firstSalary": 105245.02,
+   "firstYear": 2021,
+   "firstSalary": 101408.0,
    "firstIsStartingSalary": false,
    "salary": 162119.03,
-   "cumulativeInflationPct": 15.97,
-   "cumulativeInflationUsPct": 13.71,
-   "firstInTodayDollars": 122048.74,
-   "nominalChangePct": 54.04,
-   "realChangePct": 32.83,
+   "cumulativeInflationPct": 23.04,
+   "cumulativeInflationUsPct": 22.81,
+   "firstInTodayDollars": 124775.66,
+   "nominalChangePct": 59.87,
+   "realChangePct": 29.93,
    "status": "ahead",
    "series": [
     {
+     "year": 2021,
+     "salary": 101408.0,
+     "parity": 101408.0
+    },
+    {
      "year": 2022,
      "salary": 105245.02,
-     "parity": 105245.02
+     "parity": 107596.5
     },
     {
      "year": 2023,
      "salary": 106560.58,
-     "parity": 109268.64
+     "parity": 111710.02
     },
     {
      "year": 2024,
      "salary": 121330.61,
-     "parity": 113412.39
+     "parity": 115946.35
     },
     {
      "year": 2025,
      "salary": 156978.0,
-     "parity": 117247.68
+     "parity": 119867.33
     },
     {
      "year": 2026,
      "salary": 162119.03,
-     "parity": 122048.74
+     "parity": 124775.66
     }
    ]
   },
@@ -13793,8 +14630,8 @@
   {
    "name": "Urbinati, Frank",
    "title": "Automotive Equipment Operator",
-   "department": "",
-   "group": "New in 2026",
+   "department": "Transportation Administration",
+   "group": "Highway",
    "hireDate": "2025",
    "firstYear": 2026,
    "firstSalary": 58628.32,
@@ -13943,9 +14780,38 @@
    ]
   },
   {
+   "name": "Van der Loos, Skye",
+   "title": "Maintenance Mechanic II",
+   "department": "",
+   "group": "Sewer / Scavenger Waste",
+   "hireDate": "2024",
+   "firstYear": 2025,
+   "firstSalary": 54165.26,
+   "firstIsStartingSalary": true,
+   "salary": 58198.74,
+   "cumulativeInflationPct": 4.09,
+   "cumulativeInflationUsPct": 3.36,
+   "firstInTodayDollars": 56383.22,
+   "nominalChangePct": 7.45,
+   "realChangePct": 3.22,
+   "status": "ahead",
+   "series": [
+    {
+     "year": 2025,
+     "salary": 54165.26,
+     "parity": 54165.26
+    },
+    {
+     "year": 2026,
+     "salary": 58198.74,
+     "parity": 56383.22
+    }
+   ]
+  },
+  {
    "name": "Vance, Scott",
    "title": "Automotive Equipment Operator",
-   "department": "",
+   "department": "Transportation Administration",
    "group": "Highway",
    "hireDate": "2016-06-22",
    "firstYear": 2018,
@@ -14402,7 +15268,7 @@
   {
    "name": "Wandolowski, William",
    "title": "Automotive Equipment Operator",
-   "department": "",
+   "department": "Transportation Administration",
    "group": "Highway",
    "hireDate": "2023-03-13",
    "firstYear": 2025,
@@ -14663,6 +15529,45 @@
    ]
   },
   {
+   "name": "West, John",
+   "title": "Network and Systems Specialist II; Acting Deputy",
+   "department": "Information Technology",
+   "group": "General Fund",
+   "hireDate": null,
+   "firstYear": 2023,
+   "firstSalary": 63127.35,
+   "firstIsStartingSalary": false,
+   "salary": 102980.85,
+   "cumulativeInflationPct": 11.7,
+   "cumulativeInflationUsPct": 9.21,
+   "firstInTodayDollars": 70510.75,
+   "nominalChangePct": 63.13,
+   "realChangePct": 46.05,
+   "status": "ahead",
+   "series": [
+    {
+     "year": 2023,
+     "salary": 63127.35,
+     "parity": 63127.35
+    },
+    {
+     "year": 2024,
+     "salary": 71303.0,
+     "parity": 65521.3
+    },
+    {
+     "year": 2025,
+     "salary": 73832.51,
+     "parity": 67737.05
+    },
+    {
+     "year": 2026,
+     "salary": 102980.85,
+     "parity": 70510.75
+    }
+   ]
+  },
+  {
    "name": "Westwood, Karen",
    "title": "Senior Citizens Program Supervisor",
    "department": "Senior Citizen Programs Administration",
@@ -14794,7 +15699,7 @@
    "name": "Wicklund, Hunter",
    "title": "Public Safety Dispatcher I",
    "department": "Police Civilian",
-   "group": "New in 2026",
+   "group": "General Fund",
    "hireDate": "2022-05-18",
    "firstYear": 2026,
    "firstSalary": 60380.75,
@@ -14859,31 +15764,36 @@
    ]
   },
   {
-   "name": "Wignington, James",
+   "name": "Wigington, James",
    "title": "Automotive Equipment Operator",
-   "department": "",
+   "department": "Transportation Administration",
    "group": "Highway",
-   "hireDate": null,
-   "firstYear": 2025,
-   "firstSalary": 56008.16,
-   "firstIsStartingSalary": false,
+   "hireDate": "2023-11-28",
+   "firstYear": 2024,
+   "firstSalary": 52158.63,
+   "firstIsStartingSalary": true,
    "salary": 59343.94,
-   "cumulativeInflationPct": 4.09,
-   "cumulativeInflationUsPct": 3.36,
-   "firstInTodayDollars": 58301.58,
-   "nominalChangePct": 5.96,
-   "realChangePct": 1.79,
-   "status": "even",
+   "cumulativeInflationPct": 7.61,
+   "cumulativeInflationUsPct": 6.08,
+   "firstInTodayDollars": 56130.51,
+   "nominalChangePct": 13.78,
+   "realChangePct": 5.72,
+   "status": "ahead",
    "series": [
+    {
+     "year": 2024,
+     "salary": 52158.63,
+     "parity": 52158.63
+    },
     {
      "year": 2025,
      "salary": 56008.16,
-     "parity": 56008.16
+     "parity": 53922.49
     },
     {
      "year": 2026,
      "salary": 59343.94,
-     "parity": 58301.58
+     "parity": 56130.51
     }
    ]
   },
@@ -15052,7 +15962,7 @@
   {
    "name": "Witt, Jeffrey",
    "title": "Construction Equipment Operator",
-   "department": "",
+   "department": "Transportation Administration",
    "group": "Highway",
    "hireDate": "2010-08-16",
    "firstYear": 2018,

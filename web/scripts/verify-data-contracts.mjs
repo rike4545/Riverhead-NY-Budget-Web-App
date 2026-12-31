@@ -52,6 +52,28 @@ const safePath = (value) => text(value) && !value.split('/').includes('..') && !
   }
 }
 
+// Salary lists and the raises between the last two. The iPhone app reads both live, and a null where it expects text stops it
+// loading the whole list: a department nobody gives is '' and never null.
+{
+  const string = (value) => typeof value === 'string'
+  const maybe = (is) => (value) => value === undefined || value === null || is(value)
+  const rows = (path, data, fields) => {
+    if (!object(data) || !object(data.source) || !text(data.source.title) || !https(data.source.url) || !text(data.note)) fail(path, 'must give its source, an HTTPS URL and a note')
+    if (!Array.isArray(data?.records) || !data.records.length) { fail(path, 'records must be a filled array'); return }
+    data.records.forEach((row, i) => { for (const [key, is] of Object.entries(fields)) if (!is(row[key])) fail(path, `records[${i}].${key} (${row.name}) is ${JSON.stringify(row[key])}`) })
+  }
+  const flag = (value) => typeof value === 'boolean'
+  for (let year = 2018; year <= 2026; year++) {
+    const path = `public/data/salary/authorized-${year}.json`, data = read(path)
+    rows(path, data, { name: text, grade: string, title: text, department: string, group: text, resolution: maybe(text), annual: finite, hourly: maybe(finite), isStipend: flag, person: text, actualYear: maybe(Number.isInteger), actualRegular: maybe(finite), actualOvertime: maybe(finite), actualGross: maybe(finite) })
+    if (data && (data.year !== year || data.count !== data.records?.length || !finite(data.totalAuthorized))) fail(path, 'year, count or total does not fit its records')
+  }
+  const path = 'public/data/salary/comparison-2025-2026.json', data = read(path)
+  rows(path, data, { name: text, title2026: text, title2025: maybe(text), department: string, group: text, annual2026: finite, annual2025: maybe(finite), raise: maybe(finite), raisePct: maybe(finite), promoted: maybe(flag), comparable: flag })
+  for (const key of ['count2026', 'matched', 'raised', 'promotions']) if (!Number.isInteger(data?.summary?.[key])) fail(path, `summary.${key} must be a count`)
+  for (const key of ['totalRaise', 'avgRaise', 'medianRaisePct']) if (!finite(data?.summary?.[key])) fail(path, `summary.${key} must be a finite amount`)
+}
+
 // Meeting timeline: completed and upcoming collections remain distinct and traceable.
 {
   const path = 'public/data/meetings/upcoming.json'

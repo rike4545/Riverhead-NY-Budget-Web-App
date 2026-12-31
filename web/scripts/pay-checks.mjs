@@ -13,7 +13,7 @@ const data = join(dirname(fileURLToPath(import.meta.url)), '../public/data')
 const { salaries, next, hours, scale } = JSON.parse(readFileSync(join(data, 'salary/pay-and-inflation.json'), 'utf8'))
 const index = JSON.parse(readFileSync(join(data, 'price-index.json'), 'utf8')).years
 const change = (pay, was, year) => pay / (was * index[2026].index / index[year].index) - 1
-const said = (c) => (Math.abs(c) <= 0.02 ? 'About even' : `${(Math.abs(c) * 100).toFixed(1)}% ${c < 0 ? 'less' : 'more'}`)
+const said = (c) => (Math.abs(c) <= 0.02 ? 'About even' : `${(Math.abs(c) * 100).toFixed(1)}% ${c < 0 ? 'behind' : 'ahead'}`)
 
 const usd = (n) => `$${Math.round(n).toLocaleString('en-US')}`
 /** "$73.2283 an hour", from the yearly pay and the hours in the person's week. */
@@ -43,23 +43,28 @@ export async function checkPay(browser, site, axeUrl) {
       await find.fill('receiver of')
       is(await rows.count() === 1, `“receiver of” finds ${await rows.count()} rows, expected 1`)
       const receiver = salaries.find((s) => s.title === 'Receiver of Taxes')
-      is((await cell(rows.first(), 'What it buys')).startsWith(said(change(receiver.pay, receiver.then, 2019))), 'the Receiver of Taxes has the wrong figure')
+      is((await cell(rows.first(), 'Beside prices')).startsWith(said(change(receiver.pay, receiver.then, 2019))), 'the Receiver of Taxes has the wrong figure')
+      is((await cell(rows.first(), 'Kept up with prices')) === usd(Number((receiver.then * index[2026].index / index[2019].index).toPrecision(4))), `the Receiver of Taxes would have kept up at “${await cell(rows.first(), 'Kept up with prices')}”`)
 
       // A person who shares a line: the line says whose it is, and how many share it.
       const top = salaries.filter((s) => s.title === 'Police Officer' && s.step === 'Top step')
       await find.fill(top[3].name.split(',')[0])
       is((await box.innerText()).includes(`${top[3].name}, one of ${top.length} people`), `${top[3].name} isn’t shown as one of ${top.length} at the top step`)
 
-      // The person's own pay.
+      // The person's own pay, from their first salary on a list since 2009.
       await box.getByRole('button', { name: 'The person' }).click()
-      const own = rows.filter({ hasText: top[3].name })
+      const own = rows.filter({ hasText: top[3].name }), start = top[3].began
       is(await own.count() === 1, `${top[3].name} isn’t in the people view`)
-      is((await cell(own.first(), 'What it buys')).startsWith(said(change(top[3].pay, top[3].first.pay, top[3].first.year))), `${top[3].name} has the wrong figure for their own pay`)
+      is((await cell(own.first(), 'Beside prices')).startsWith(said(change(top[3].pay, start.pay, start.year))), `${top[3].name} has the wrong figure for their own pay`)
+      is((await cell(own.first(), 'First salary')).replace(/\s+/g, ' ') === `${usd(start.pay)} in ${start.year}`, `${top[3].name}’s first salary is “${await cell(own.first(), 'First salary')}”`)
       is((await cell(own.first(), 'Pays in 2026')).replace(/\s+/g, ' ') === `${usd(top[3].pay)} ${byHour(top[3].pay, top[3].week)}`, `${top[3].name} is shown at “${await cell(own.first(), 'Pays in 2026')}”`)
       // No hourly rate for an elected office, which has no set hours.
       await find.fill(salaries.find((s) => s.title === 'Receiver of Taxes').name)
       is(!(await rows.first().innerText()).includes('an hour'), 'an elected office has an hourly rate')
-      const fresh = salaries.find((s) => !s.first)
+      const old = salaries.find((s) => s.began?.year === 2009 && s.began.title !== s.title)
+      await find.fill(old.name)
+      is((await rows.first().innerText()).includes(`Started as ${old.began.title}`), `${old.name}’s first job isn’t shown`)
+      const fresh = salaries.find((s) => !s.began)
       await find.fill(fresh.name)
       is((await rows.first().innerText()).includes('First on the list in 2026'), `${fresh.name} isn’t shown as new`)
 

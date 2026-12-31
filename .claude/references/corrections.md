@@ -73,6 +73,43 @@ copy.
   owner sent three of the Clerk's indexes because titles for 2018 to 2020 were wrong. Later
   jobs had been written into earlier years, and the lists' hourly staff had been skipped.)
 
+- Read the resolution before putting anything on a person: its own words, in the packet or the
+  minutes. The Town Clerk's index can name the wrong one. (2026-12-31: the index gives Resolution
+  2020-379 to Michael Herold. The resolution makes Frank Greenwood a Fire Marshal, and the site had
+  shown Herold as one.)
+
+- A person's jobs come from every vote, whether or not they are already on the January list, and one
+  year can hold two. Look for each vote that made, corrected or undid a job, agreements and
+  stipulations included, and give the day it took effect. (2026-12-31: the owner asked for every
+  meeting since 2009 to be read, because the titles showed one job a year and missed who was
+  promoted, or moved back, in the middle of it.)
+
+- A payroll report gives the title on file on the day it was made, and a January list can lag a vote
+  or leave out a raise voted the same night. Say which day a title or a salary is for, and check it
+  against the votes. (2026-12-31: 100 of the payroll's titles for 2022 to 2025 were not the job held
+  that year.)
+
+- Compare a job across years by what its title means, never by its spelling, and check that its pay
+  group is the same. (2026-12-31: "Asst Comm Dev Pro Sup" in group 7 was compared with "Asst Community
+  Dev Project Super" in group 9 as if the job had always paid that.)
+
+- Match people by who they are, with a list of the other names the records use. A misspelling, a
+  married name or a missing suffix is not a new person, and two people can share a name.
+  (2026-12-31: the sewer district's staff and several misspelled names were missing from the salary
+  files.)
+
+- Check every figure a machine read, and whether it is by the year or by the hour, against the page
+  it came from. (2026-12-31: a $41,500 salary went in as $22.62 an hour, from another line of the
+  same resolution.)
+
+- Call a move what its resolution calls it: "promotes", "appoints", "reclassifies". Say "lower pay"
+  where the pay is lower, and never "demoted" or why, unless the record does. (2026-12-31: six
+  reclassified jobs had been counted as promotions.)
+
+- Set a comparison beside the ones a reader will ask about: private companies as well as prices, and
+  people hired before the first year shown. (2026-12-31: the owner asked for both on
+  /pay-and-inflation/, and for plainer words.)
+
 - When one status stands for several votes, give it words for the night when only some
   are on record, and test that state as well as all and none. (2026-12-31, from the
   review of #275: with five of eight salary lists recorded, the pages would have said

@@ -32,7 +32,7 @@ export const analyticsModules: AnalyticsModule[] = [
   {
     name: 'Payroll and Overtime Intelligence',
     status: 'active',
-    description: 'Actual pay for every employee 2018–2025 (base, overtime summed from detailed pay codes, gross), Board-authorized salaries for 2025 and 2026, and a raise-by-raise comparison with promotions flagged. The 2025 authorized figures now compare against same-year 2025 actual pay.',
+    description: 'Actual pay for every employee 2018–2025 (base, overtime summed from detailed pay codes, gross), Board-authorized salaries for 2025 and 2026, and a raise-by-raise comparison with the vote behind each promotion. The 2025 authorized figures now compare against same-year 2025 actual pay.',
     sourceBasis: 'Town Gross Earnings reports (2018–2025) and the Board’s annual salary resolutions.',
     nextStep: 'Add benefits-cost and retirement-pressure indicators from the payroll and budget data.',
   },

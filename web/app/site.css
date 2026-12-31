@@ -253,6 +253,13 @@ main code{overflow-wrap:anywhere}
 .pi-plot i{position:absolute;top:0;bottom:0;border-radius:0 4px 4px 0;background:var(--rbl-series-teal)}
 .pi-plot i.is-less{border-radius:4px 0 0 4px;background:var(--rbl-series-gold)}
 .pi-table strong{color:var(--rbl-text-strong)}
+.pi-table thead th{max-width:9rem;vertical-align:bottom}
+/* Raises side by side: each figure with a bar under it, and the two yardsticks set apart from the Town's jobs. */
+.pi-rises td{width:33%}
+.pi-rises td strong{display:block;color:var(--rbl-title);font-size:17px;font-variant-numeric:tabular-nums}
+.pi-rises td i{display:block;height:8px;margin-top:4px;border-radius:0 4px 4px 0;background:var(--rbl-series-blue)}
+.pi-rises .is-yardstick td i{background:var(--rbl-series-slate)}
+.pi-rises .is-yardstick>*{background:var(--rbl-surface-2)}
 .pi-pair{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));max-width:760px}
 .pi-pair>div{padding:14px;border:1px solid var(--rbl-border-subtle);border-radius:12px}
 .pi-pair strong{color:var(--rbl-title);font-size:17px}
@@ -263,9 +270,41 @@ main code{overflow-wrap:anywhere}
 .pi-contracts li span{display:block;color:var(--rbl-text-muted);font-size:14px}
 .pi-contracts p{margin:0 0 4px;color:var(--rbl-text-muted);font-size:14px}
 @media(max-width:560px){.pi-bars li{grid-template-columns:minmax(0,1fr) auto}.pi-plot{grid-row:2;grid-column:1/-1}
-.pi-table tr{display:grid!important;grid-template-columns:1fr 1.15fr 1fr;gap:8px 10px;padding:12px 0!important;border-bottom:1px solid var(--rbl-border-subtle)}.pi-table th[scope=row]{grid-column:1/3;grid-row:1;padding:0!important}
+.pi-table tr{display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px 10px;padding:12px 0!important;border-bottom:1px solid var(--rbl-border-subtle)}.pi-table th[scope=row]{grid-column:1/5;grid-row:1;padding:0!important}
 .pi-table td{display:block!important;padding:0!important;border:0!important;font-size:14.5px;text-align:left!important}.pi-table td::before{display:block;font-size:12.5px;font-weight:400!important;line-height:1.35}
-.pi-table td:last-child{grid-column:3;grid-row:1;text-align:right!important}.pi-table td:last-child::before{content:none}.pi-table .pi-blank{display:none!important}}
+.pi-table td{grid-column:span 3}.pi-table td:last-child{grid-column:5/7;grid-row:1;text-align:right!important}.pi-table td:last-child::before{content:none}.pi-table .pi-blank{display:none!important}}
+/* Titles and promotions (/job-history/, components/JobHistory.tsx): one fold a person, their jobs in order down a line, and the pay
+   on each January list. */
+.jh-try{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px}
+.jh-try button{min-height:36px;padding:5px 12px;border:1px solid var(--rbl-border);border-radius:999px;background:var(--rbl-surface);color:var(--rbl-link);cursor:pointer;font:inherit;font-size:15px;font-weight:600}
+.jh-person{border:1px solid var(--rbl-border-subtle);border-radius:12px}
+.jh-person+.jh-person{margin-top:8px}
+.jh-person>summary{display:flex;flex-wrap:wrap;gap:0 12px;align-items:baseline;min-height:44px;padding:10px 14px;cursor:pointer;color:var(--rbl-text-body);font-size:15px;line-height:1.5}
+.jh-person>summary::before{content:"";align-self:center;flex:none;width:7px;height:7px;margin-right:-2px;border-right:2px solid var(--rbl-text-muted);border-bottom:2px solid var(--rbl-text-muted);transform:rotate(-45deg)}
+.jh-person[open]>summary::before{transform:rotate(45deg)}
+.jh-person>summary::-webkit-details-marker{display:none}
+.jh-person>summary strong{color:var(--rbl-title);font-size:16px}
+.jh-body{padding:4px 14px 14px;color:var(--rbl-text-body);font-size:15px;line-height:1.55}
+.jh-body>p{margin:10px 0 0;max-width:75ch}
+.jh-body details{margin-top:6px}
+.jh-body details>summary{min-height:32px;padding:4px 0;color:var(--rbl-accent);cursor:pointer;font-weight:600}
+.jh-body details ul{margin:4px 0 6px;padding-left:20px}
+.jh-jobs{margin:0;padding:0;list-style:none}
+.jh-jobs li{position:relative;display:grid;grid-template-columns:9.5rem minmax(0,1fr);gap:0 28px;padding:0 0 16px}
+.jh-jobs li::before{content:"";position:absolute;top:.5em;bottom:-.5em;left:calc(9.5rem + 9px);width:2px;background:var(--rbl-border)}
+.jh-jobs li:last-child::before{display:none}
+.jh-jobs li::after{content:"";position:absolute;top:.42em;left:calc(9.5rem + 5px);width:10px;height:10px;border-radius:50%;background:var(--rbl-series-blue)}
+.jh-jobs .jh-when{color:var(--rbl-text-strong);font-weight:600}
+.jh-jobs div>*{display:block}
+.jh-jobs div a{display:inline}
+.jh-jobs strong{color:var(--rbl-title);font-size:16px}
+.jh-from{color:var(--rbl-text-muted);font-size:14px}
+.jh-body .jh-pay{display:grid;grid-template-columns:repeat(auto-fill,minmax(11.5rem,1fr));gap:2px 16px;padding:0;list-style:none}
+.jh-pay span{color:var(--rbl-text-muted)}
+.jh-pay strong{color:var(--rbl-text-strong);font-weight:600;font-variant-numeric:tabular-nums}
+.jh-name{min-height:28px;padding:0;border:0;background:none;color:var(--rbl-link);cursor:pointer;font:inherit;font-weight:700;text-align:left;text-decoration:underline;text-underline-offset:2px}
+@media(max-width:560px){.jh-jobs li{grid-template-columns:minmax(0,1fr);padding-left:22px}.jh-jobs li::before{left:4px}.jh-jobs li::after{left:0}
+.jh-table tr{padding:11px 0!important;border-bottom:1px solid var(--rbl-border-subtle)}.jh-table th[scope=row]{padding:0 0 3px!important}.jh-table td{display:block!important;padding:0!important;border:0!important;text-align:left!important}.jh-table td::before{content:none!important}}
 /* Vacant homes (/housing-vacancy/, components/VacancyCompare.tsx): what to compare Riverhead with, and its bars. */
 .rbl-choose{min-width:0;margin:0 0 20px;padding:0;border:0}
 .rbl-choose legend{margin:0 0 8px;padding:0;color:var(--rbl-text-strong);font-size:16px;font-weight:700}

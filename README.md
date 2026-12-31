@@ -30,12 +30,13 @@ number and see where it came from.
 | See what each Board member voted for, and what it cost | [Board votes](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/meetings/) · [Cost of Board decisions](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/fiscal-impact/) |
 | See who holds office, until when, and how many meetings they miss | [Elected officials and their terms](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/town-history/) · [Board attendance](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/board-attendance/) |
 | Look up what Town employees were paid, 2018–2025 | [Employee pay and overtime](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/payroll/) · [Top earners](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/top-earners/) · [Pay and inflation](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/pay-and-inflation/) |
+| See who has held a Town job since 2009, and the vote behind each promotion | [Titles and promotions](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/job-history/) |
 | Check the Town's savings, debt and credit rating | [Savings and reserves](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/reserves/) · [Projects and borrowing](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/capital-debt/) · [Capital spending](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/capital-spending/) · [Credit rating](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/credit-rating/) |
 | Follow what is planned for the Town's land | [Paid parking downtown](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/downtown-parking/) · [Town Square](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/town-square/) · [Train station project](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/train-station/) · [EPCAL](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/epcal/) |
 | See how your district voted, and who funds campaigns | [Election map](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/election-map/) · [Campaign finance](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/campaign-finance/) |
 | Read the original documents, or ask for one that isn't published | [Original documents](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/sources/) · [Records the Town has not published](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/records/) |
 
-The site menu sorts 111 pages into nine topics: **Taxes**, **2027 budget**,
+The site menu sorts 112 pages into nine topics: **Taxes**, **2027 budget**,
 **Finances**, **Spending**, **Pay and staff**, **Town Board**, **Land and
 projects**, **Elections** and **Help**. Each topic has its own colour, in the
 menu, behind its pages' titles and in both apps. The menu's search finds a page
@@ -185,9 +186,9 @@ file, `web/lib/site-menu.ts`.
 
 **Pay**
 
-- [Employee pay and overtime](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/payroll/): what each employee was paid, 2018–2025 (base, overtime and total), the salaries the Board set for 2025 and 2026, and every raise between them. Other tabs cover overtime and staffing, payments for unused leave and police pay steps.
+- [Employee pay and overtime](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/payroll/): what each employee was paid, 2018–2025 (base, overtime and total), the salaries the Board set for 2025 and 2026, and every raise between them. Each job title is the one held that year. Other tabs cover overtime and staffing, payments for unused leave and police pay steps.
 - [Top earners and overtime](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/top-earners/): how many people the Town paid $100,000 and $200,000 or more, how much of it was overtime and buy-outs, and how Riverhead compares with Newsday's 2025 count of Long Island's towns and cities.
-- [Pay and inflation](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/pay-and-inflation/): every salary on the Town's 2026 list beside what the same job paid in 2019, in today's dollars. Which jobs buy less now, which buy more, whether the Town is saving money by it, the raises proposed for 2027, pay by the hour, every step on the pay scales, and what the contracts through 2030 need to keep up.
+- [Pay and inflation](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/pay-and-inflation/): whether raises for Town jobs have kept up with prices, and with raises at private companies, since 2019 and since 2009. Look up any 2026 salary by job, or by person back to their first salary on file. Also whether the Town is saving money by it, the raises proposed for 2027, pay by the hour, every step on the pay scales, and what the contracts through 2030 need to keep up.
 - [Management pay and benefits](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/management-compensation/): the December 2025 vote that made health premiums fully Town-paid for four appointed positions, and the raises two of them got three weeks later.
 - [Supervisor's office pay compared](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/supervisor-office-pay/): the 2026 salaries of five roles in the Supervisor's office, beside the same roles in Southampton, Southold, Smithtown, Huntington and Brookhaven, each from that town's own records.
 
@@ -199,6 +200,7 @@ file, `web/lib/site-menu.ts`.
 
 **Jobs**
 
+- [Titles and promotions](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/job-history/): who has held which Town job since 2009, with the day each began, the vote behind it and the pay. Look up a person or a job, or list one year's promotions.
 - [Town jobs and staffing](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/workforce-by-title/): how many people hold each job title and work in each department, 2022 to 2025.
 - [Organization chart](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/workforce-by-title/#organization): the offices residents elect, the departments the Board oversees, and the job titles in each.
 - [Information and budget officers](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/information-and-budget-officers/): what a public information officer and a budget officer do for residents, how East Hampton and Brookhaven fill the two jobs, what East Hampton's deficits cost it, and where Riverhead stands now that both are open.
@@ -746,10 +748,13 @@ resolutions and their votes off the site.
 | --- | --- |
 | `parse_salary_schedule.py` / `parse_salary_2026.py` | The salaries the Board set each January, 2018 to 2026, and the raises from 2025 to 2026 |
 | `parse_payroll.py` | Per-employee actual pay 2018–2025 (from slimmed CSVs in `etl/data/`) |
-| `payroll_titles.py` / `january_titles.py` | Read by the script above: job titles for 2018 to 2021, which the Town's payroll report leaves out, from the January salary lists and the year's other resolutions |
+| `payroll_titles.py` | Read by the script above: the job each person held that year. The payroll report has no titles before 2022, and from 2022 it gives the title on file when it was made, which can be a later one |
+| `build_job_history.py` | Every job each person has held since 2009, with the vote behind it, for `/job-history/` |
+| `job_records.py` | Read by the two scripts above and the next ones: every January salary list since 2009, and every vote since then that gave someone a job or changed their pay. `january_titles.py` reads four of the lists a second way, to check it |
 | `build_top_earners.py` | Who the Town paid the most, counted the way Newsday counts it |
-| `build_pay_and_inflation.py` | What each 2026 salary's job paid in 2019, from the Board's salary lists and the union contracts, with the pay proposed for 2027, the hours behind an hourly rate and the pay scales |
-| `salary_rows_missed.py` / `salary_draft_2027.py` / `pay_scale.py` | Read by the script above: the salaries the list parsers skip (the sewer district's), the draft 2027 lists and raises, and the civilian contract's steps and work weeks |
+| `build_pay_and_inflation.py` | What each 2026 salary's job paid in 2019, and what each person first earned since 2009, from the Board's salary lists and the union contracts, with the pay proposed for 2027, the hours behind an hourly rate and the pay scales |
+| `salary_rows_missed.py` | Read by the two list parsers: the rows they skip or misread, put right from `job_records.py`'s copy |
+| `salary_draft_2027.py` / `pay_scale.py` | Read by `build_pay_and_inflation.py`: the draft 2027 lists and raises, and the civilian contract's steps and work weeks |
 | `analyze_buyout.py` | Cost and likely savings of the 2026 retirement incentive |
 
 **Elections, campaign money and land**
@@ -806,9 +811,16 @@ downloaded again from the Town's Financial Reports page on each run.
 - **Who holds each elected office, and until when:**
   `web/public/data/office-terms.json`, with its sources. Update it after an
   election, an appointment or a resignation; attendance is counted by it.
-- **Job titles named in resolutions, 2018 to 2021:**
-  `etl/data/salary/title-records.json`, each with the resolution, the page and
-  its words. It covers people the January salary lists leave out.
+- **Who held which Town job since 2009:** `etl/data/salary/january-lists.csv`,
+  every line of the salary lists the Board adopts each January, and
+  `etl/data/salary/job-changes.json`, every vote in between that gave someone a
+  job or changed their pay, each with the resolution, the page and its words.
+  Add a list each January, and the year's votes as they come.
+- **Other job titles named in resolutions, 2018 to 2021:**
+  `etl/data/salary/title-records.json`, for people who were never on a January
+  list, such as summer staff.
+- **Raises at private companies:** `web/public/data/private-pay.json`, from the
+  Bureau of Labor Statistics' New York-area release, four times a year.
 - **The 2026 election result:** `web/lib/election-results-2026.ts`, unofficial
   until the County certifies the count.
 - **The facts about each official on `/campaign-finance/`** (committees, salary
@@ -838,16 +850,37 @@ from other projects.
 
 ### December 2026
 
+#### Titles and promotions since 2009
+- **[Titles and promotions](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/job-history/)**
+  is new: 857 people on the Town's January salary lists since 2009, with every job each
+  held, the day it began, the vote behind it and the pay. It comes from 16,807
+  resolutions at 529 Town Board meetings. The Board voted 150 promotions in that time.
+- **Someone can start a year in one job and end it in another.** [Employee
+  pay](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/payroll/) now shows both, for every
+  year from 2018. For 2022 to 2025 it had shown the title on file when the Town made the
+  report, which in 100 cases was another job, nearly always a later one.
+- **Corrections.** One 2020 title was on the wrong person: Resolution 2020-379 made Frank
+  Greenwood a Fire Marshal, and this site had it under Michael Herold. The Clerk's index
+  has the wrong name, and the site had trusted it. The salary files now have the sewer
+  district's staff, who were missing. The raises list called 29 people promoted from 2025
+  to 2026; 23 were, and the Board gave six jobs a new title.
+- **[Downloads](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/downloads/)** has the whole
+  record as a spreadsheet.
+
 #### Has Town pay kept up with prices?
 - **[Pay and inflation](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/pay-and-inflation/)**
-  is new. Of the 292 jobs that can be compared with 2019, 268 pay less today once
+  is new. Of the 307 jobs that can be compared with 2019, 282 pay less today once
   inflation is counted: about 8% less for civilian staff, 5% for a police officer at the
   top step and 20% for a council member. Most people are still ahead, because they moved up steps or were promoted.
+- **Beside private companies.** Since 2009, raises for the same jobs at private companies in
+  the New York area came to 60%. Civilian staff got 31%, and a police officer at the top step
+  55%. Prices rose 52%.
 - **Is the Town saving money?** On each job, yes: about $1.8 million a year in all. On the
-  total, no. The list has 34 more salaries than in 2019, and costs $1.3 million a year more
+  total, no. The list has 36 more salaries than in 2019, and costs $1.3 million a year more
   after inflation.
-- **Why 2019 and not 2018.** The January 2018 list still had police at 2015 pay, because
-  their contract had run out. The page has each contract since then, in its own words.
+- **Why the jobs start in 2019.** The January 2018 list still had police at 2015 pay, because
+  their contract had run out. People hired earlier are followed from their own first salary,
+  back to 2009. The page has each contract behind the raises, in its own words.
 
 #### Two open jobs, and what a swearing-in costs
 - **[Information and budget officers](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/information-and-budget-officers/)**

@@ -21,6 +21,7 @@ export type Year = {
   overtime: number
   buyouts: number
   over: Thresholds
+  /** People whose job that year (the longer one, if they changed) has a police title. */
   police: { paid: number; over: Thresholds; overtime: number; gross: number } | null
   /** Everyone paid in the Police Department's units, civilians and part-timers included; null before 2022. */
   policeDept: PoliceDept | null
@@ -38,12 +39,15 @@ export type PoliceDept = {
   stipend: number
   retro: number
   over200k: number
-  /** Full-time officers of every rank: police titles outside the part-time pay class. */
+  /** Full-time officers of every rank: police titles outside the part-time pay class. Everyone else outside it is a civilian. */
   fullTime: { paid: number; gross: number; left: number }
 }
 export type Person = {
   name: string
+  /** Every job the person held that year, as /payroll/ has them. */
   title: string
+  /** The one held longest. */
+  job: string
   department: string
   status: string
   gross: number

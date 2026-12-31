@@ -45,6 +45,8 @@ def build():
                 return ""
             if "t" in flags:
                 return "carried from another year"
+            if "L" in flags:
+                return f"January salary list and Resolution {r['q']}"
             if "T" in flags:
                 return f"Resolution {r['q']}" if r.get("q") else "January salary list"
             return "payroll export"
@@ -54,11 +56,11 @@ def build():
             other = round(r["g"] - r["r"] - r["o"], 2)
             misc = round(other - sum(k), 2)
             return [r["y"], r["n"], r["d"], r["t"], r["c"], r["u"], r["r"], r["o"],
-                    k[0], k[1], k[2], k[3], k[4], misc, r["g"], title_source(r)]
+                    k[0], k[1], k[2], k[3], k[4], misc, r["g"], title_source(r), r.get("j") or r["t"], r.get("x", "")]
 
         write(f"payroll_actual_{span}.csv",
               ["year", "name", "department", "title", "pay_class", "union", "regular", "overtime",
-               "longevity", "holiday_differential", "stipends", "buyouts", "retro", "other_adjustments", "gross", "title_source"],
+               "longevity", "holiday_differential", "stipends", "buyouts", "retro", "other_adjustments", "gross", "title_source", "title_held_longest", "export_title_if_different"],
               [payroll_row(r) for r in p["records"]])
 
     # Authorized salaries
@@ -73,9 +75,31 @@ def build():
     c = load("salary/comparison-2025-2026.json")
     if c:
         write("salary_raises_2025_to_2026.csv",
-              ["name", "title_2025", "title_2026", "group", "annual_2025", "annual_2026", "raise", "raise_pct", "promoted"],
+              ["name", "title_2025", "title_2026", "group", "annual_2025", "annual_2026", "raise", "raise_pct", "promoted",
+               "job_change", "job_change_date", "job_change_resolution", "printed_on_2025_list", "printed_on_2026_list"],
               [[r["name"], r.get("title2025") or "", r["title2026"], r["group"], r.get("annual2025"),
-                r["annual2026"], r.get("raise"), r.get("raisePct"), r.get("promoted")] for r in c["records"]])
+                r["annual2026"], r.get("raise"), r.get("raisePct"), r.get("promoted"),
+                r.get("how"), r.get("changed"), r.get("resolution"), r.get("listed2025"), r.get("listed2026")] for r in c["records"]])
+
+    # Titles and promotions: every job each person has held, one row a job, in order.
+    h = load("payroll/job-history.json")
+    if h:
+        said = {"here": "already in this job on the first list", "first": "first job on record", "listed": "first seen on a list, no vote found",
+                "again": "came back", "promoted": "promoted", "appointed": "appointed to another job", "elected": "elected",
+                "transferred": "transferred", "retitled": "job given a new title", "back": "returned to an earlier job",
+                "list": "another job on a list, no vote found"}
+        titles, rows = h["titles"], []
+        for p in h["people"]:
+            for i, j in enumerate(p["j"]):
+                event, meeting, document = h["docs"][j["d"]] if "d" in j else ("", "", "")
+                dated = "day of the vote" if j.get("about") else "effective date" if "r" in j or j["k"] == "elected" else "January list"
+                rows.append([p["n"], i + 1, titles[j["t"]], j["s"], dated, said[j["k"]],
+                             titles[p["j"][i - 1]["t"]] if i else "", j.get("p"), {"h": "hour"}.get(j.get("u"), "year") if "p" in j else "",
+                             j.get("w"), "yes" if j.get("down") else "", j.get("r", ""), meeting, document, j.get("g"),
+                             h["link"].format(event=event) if event else ""])
+        write(f"titles_and_promotions_{h['first']}_{h['last']}.csv",
+              ["name", "job_number", "title", "began", "date_is", "change", "job_before", "pay", "pay_per", "pay_before", "to_lower_pay",
+               "resolution", "meeting_date", "document", "page", "link"], rows)
 
     # Town Board votes. Member columns are the UNION across meetings — the
     # board roster changes between years (e.g. Hubbard 2025 -> Halpin 2026),

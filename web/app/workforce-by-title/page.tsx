@@ -28,14 +28,15 @@ export default function WorkforceByTitlePage() {
         tips={[
           { label: 'What a count shows', text: 'the number of distinct employees paid under that title or in that department during the year.' },
           { label: 'Seasonal spikes', text: 'part-time and seasonal roles, such as lifeguards, recreation aides and beach attendants, run high because everyone paid during the summer counts for that year.' },
-          { label: 'Why it starts in 2022', text: 'the Town’s gross-earnings exports only carry job titles from 2022 onward; earlier years have pay but no title.' },
+          { label: 'Why it starts in 2022', text: 'the Town’s payroll reports give job titles only from 2022 on. Titles and promotions, linked here, goes back to 2009.' },
           { label: 'Hired vs. moved', text: 'a net change hides its two sides. “Hired” and “left” mean the person was not on the Town payroll at all in the other year; “moved” means they stayed and were retitled or reassigned.' },
         ]}
       >
         This is the staffing side of the payroll data: not what people are paid, but <strong>who does which job</strong>{' '}
         and whether that job is growing or shrinking. It starts with how the Town is organized, then counts the same staff{' '}
         <strong>by job title</strong> and <strong>by department</strong>. For individual pay, use the{' '}
-        <a href={`${base}/payroll/`} style={{ color: 'var(--rbl-link)', fontWeight: 600 }}>Payroll Explorer</a>.
+        <a href={`${base}/payroll/`} style={{ color: 'var(--rbl-link)', fontWeight: 600 }}>Payroll Explorer</a>. For each
+        person’s jobs since 2009, see <a href={`${base}/job-history/`} style={{ color: 'var(--rbl-link)', fontWeight: 600 }}>titles and promotions</a>.
       </PlainCallout>
 
       <nav aria-label="On this page" style={{ display: 'flex', flexWrap: 'wrap', gap: 8, margin: '16px 0 20px' }}>

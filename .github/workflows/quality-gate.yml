@@ -85,6 +85,9 @@ jobs:
           python etl/test_price_index.py
           python etl/test_pay_and_inflation.py
           python etl/test_payroll_titles.py
+          python etl/test_job_records.py
+          python etl/test_job_history.py
+          python etl/test_private_pay.py
           python - <<'PY'
           import bs4
           import cryptography

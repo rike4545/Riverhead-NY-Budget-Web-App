@@ -231,10 +231,9 @@ def build():
             "pricedTotal": round(sum(r["increase"] for r in priced), 2),
             "splitVotes": [r["resolution"] for r in round23 if r["vote"] != "unanimous"],
             # Named in a resolution but absent from the January schedule, so the
-            # award cannot be priced. David Bonne was promoted on November 7,
-            # 2022 and the resolution says that promotion "did not accurately
-            # reflect the desired salary" -- the January schedule had not caught
-            # up with him.
+            # award cannot be priced. None is since December 31, 2026, when the
+            # sewer district's schedule, with David Bonne on it, was added to the
+            # salary files (salary_rows_missed.py).
             "notInSchedule": unmatched,
             "resolutions": round23,
         },
