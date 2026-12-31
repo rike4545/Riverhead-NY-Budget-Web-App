@@ -7,7 +7,7 @@ import { ColumnGuide } from './PlainCallout'
 import { useFetchJson } from './useFetchJson'
 import {
   formatHireDate,
-  PAYROLL_RECORDS_URL, mapRawRecords, payrollYears, yearSummaries, yearSummary, unionLabel, payrollSource, payrollNote,
+  PAYROLL_RECORDS_URL, mapRawRecords, payrollYears, yearSummaries, yearSummary, unionLabel, payrollSource, payrollNote, RESOLUTION_INDEXES,
   type PayrollRecordRaw, type PayrollRecord,
 } from '../lib/payroll'
 import type { PayrollLink } from '../lib/payroll-link'
@@ -225,7 +225,7 @@ export default function PayrollExplorer({ link }: { link?: PayrollLink }) {
                         {r.fileNumber && <div style={{ fontSize: 11, color: 'var(--rbl-text-muted)', fontWeight: 600 }}>File #{r.fileNumber}</div>}
                         {r.hireDate && <div style={{ fontSize: 11, color: 'var(--rbl-text-muted)', fontWeight: 600 }} title={r.inferredHireDate ? 'From this person’s earlier payroll report' : undefined}>Hired {formatHireDate(r.hireDate)}{r.inferredHireDate ? ' ·carried' : ''}</div>}
                       </td>
-                      <td style={td}><Inferred value={r.title} inferred={r.inferredTitle} resolution={r.titleResolution} /></td>
+                      <td style={{ ...td, minWidth: 170 }}><Inferred value={r.title} inferred={r.inferredTitle} resolution={r.titleResolution} /></td>
                       <td style={td}><Inferred value={r.department} inferred={r.inferredDepartment} /></td>
                       <td style={{ ...td, color: 'var(--rbl-text-body)' }}>{r.union || '—'}</td>
                       <td style={{ ...td, textAlign: 'right', color: 'var(--rbl-text-muted)' }}>{usd(r.regular)}</td>
@@ -313,7 +313,11 @@ export default function PayrollExplorer({ link }: { link?: PayrollLink }) {
         Source: {payrollSource.title}. {payrollNote} Overtime is summed from the detailed overtime pay codes, and each
         gross is broken into base pay, overtime, and the additions on top (longevity, holiday &amp; shift differentials,
         stipends, buy-outs, retroactive pay, and smaller adjustments): click any row to see the parts add up to the
-        total. The export reports department, title, and pay class from 2022 onward; earlier titles are marked with where they came from. Verify against the official records before relying on them.
+        total. The export reports department, title, and pay class from 2022 onward; earlier titles are marked with where they came from.
+        The Town Clerk’s index of each year’s resolutions says whom each one named:{' '}
+        {RESOLUTION_INDEXES.map(({ year, url }, i) => (
+          <Fragment key={year}>{i > 0 && (i === RESOLUTION_INDEXES.length - 1 ? ' and ' : ', ')}<a href={url} target="_blank" rel="noreferrer" style={{ color: 'var(--rbl-link)', fontWeight: 700 }}>{year}</a></Fragment>
+        ))}. Verify against the official records before relying on them.
       </p>
     </div>
   )
@@ -460,12 +464,14 @@ function Inferred({ value, inferred, resolution }: { value: string; inferred: Pa
   const [mark, why] = inferred === 'schedule'
     ? ['Jan. list', 'Not in this year’s payroll report. From the salary list the Town Board adopted that January, with its shorthand spelled out. A department is the list’s pay group.']
     : inferred === 'resolution'
-      ? [`Res. ${resolution}`, `Not in this year’s payroll report. From Town Board Resolution ${resolution}, with shorthand spelled out.`]
+      ? ['Res. ', `Not in this year’s payroll report. From Town Board Resolution ${resolution}, with shorthand spelled out.`]
       : ['carried', 'Not on record for this year. From another year’s record of the same person.']
   return (
     <span title={why} style={{ fontStyle: 'italic', color: 'var(--rbl-text-muted)', borderBottom: '1px dotted var(--rbl-border-strong)', cursor: 'help' }}>
       {value}
-      <span style={{ color: 'var(--rbl-text-faint)', fontWeight: 700 }}> ·{mark}</span>
+      <span style={{ color: 'var(--rbl-text-faint)', fontWeight: 700 }}>
+        {' '}·{mark}{resolution?.split(', ').map((number, i) => <Fragment key={number}>{i > 0 && ', '}<span style={{ whiteSpace: 'nowrap' }}>{number}</span></Fragment>)}
+      </span>
     </span>
   )
 }

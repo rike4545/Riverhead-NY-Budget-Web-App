@@ -100,6 +100,14 @@ export type YearSummary = {
 
 const summary = summaryJson as { years: number[]; yearSummaries: YearSummary[] }
 
+/** The Town Clerk's index of each year's resolutions, with the meeting that holds it. It names the people the January salary lists leave out. */
+export const RESOLUTION_INDEXES = [
+  { year: 2018, url: 'https://riverheadny.portal.civicclerk.com/event/1262/files' },
+  { year: 2019, url: 'https://riverheadny.portal.civicclerk.com/event/1245/files' },
+  { year: 2020, url: 'https://riverheadny.portal.civicclerk.com/event/1219/files' },
+  { year: 2021, url: 'https://riverheadny.portal.civicclerk.com/event/1220/files' },
+]
+
 export const payrollSource = {
   title: 'Town of Riverhead Gross Earnings reports',
   url: 'https://www.townofriverheadny.gov/206/Financial-Reports',

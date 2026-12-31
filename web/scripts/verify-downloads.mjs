@@ -4,7 +4,8 @@
 //
 // It also holds the payroll file's last column, title_source, to the records the
 // site shows: each title is from the Town's payroll report, the January salary
-// list, a named resolution or another year, and a blank title has no source.
+// list, a named resolution or another year, and a blank title has no source. The
+// payroll page links to the Town Clerk's index of each year's resolutions.
 
 import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
@@ -51,5 +52,14 @@ records.forEach((r, i) => {
   // A December vote can fill a post from January, and a January one can ratify December's.
   if (r.q && !r.q.split(', ').every((n) => Math.abs(Number(n.slice(0, 4)) - r.y) <= 1)) fail(`${at}: Resolution ${r.q} is more than a year away`)
 })
+
+const { documents, link } = JSON.parse(readFileSync(join(root, '../etl/data/salary/title-records.json'), 'utf8'))
+const payrollPage = readFileSync(join(root, 'out/payroll/index.html'), 'utf8')
+const indexes = Object.values(documents).filter((d) => /^The Town Clerk’s index of \d{4} resolutions$/.test(d.title))
+if (indexes.length !== 4) fail(`title-records.json has ${indexes.length} of the Clerk's yearly indexes, not four`)
+for (const { title, event } of indexes) {
+  const url = link.replace('{event}', event)
+  if (!new RegExp(`href="${url}"[^>]*>${title.match(/\d{4}/)[0]}</a>`).test(payrollPage)) fail(`/payroll/ does not link to ${title}, ${url}`)
+}
 
 if (!process.exitCode) console.log(`Downloads hold: ${cards.length} files counted, ${records.length.toLocaleString()} payroll titles matched to their source.`)

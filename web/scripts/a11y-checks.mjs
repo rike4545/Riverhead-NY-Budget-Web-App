@@ -23,7 +23,8 @@ export function allPages(out) {
   const walk = (dir, rel) => {
     for (const name of readdirSync(dir)) {
       const full = join(dir, name)
-      if (statSync(full).isDirectory()) { if (!['_next', 'data', 'downloads', 'browser-snapshots'].includes(name)) walk(full, `${rel}${name}/`) }
+      // downloads is a page as well as a folder of files, so it is walked like any other.
+      if (statSync(full).isDirectory()) { if (!['_next', 'data', 'browser-snapshots'].includes(name)) walk(full, `${rel}${name}/`) }
       else if (name === 'index.html') pages.push(`/${rel}`)
     }
   }
@@ -206,6 +207,7 @@ function measureContrast() {
 
 if (process.argv[1]?.endsWith('a11y-checks.mjs')) {
   const pattern = new RegExp(process.argv[3] ?? '.'), pages = allPages(join(process.cwd(), 'out')).filter((p) => pattern.test(p))
+  if (!pages.length) { console.error(`ACCESSIBILITY: no page matches ${pattern}, so nothing was checked`); process.exit(1) }
   const browser = await createRequire(import.meta.url)('playwright').chromium.launch()
   const result = await checkAccessibility(browser, process.argv[2] ?? 'http://localhost:4319/Riverhead-NY-Budget-Web-App', pages)
   await browser.close()
