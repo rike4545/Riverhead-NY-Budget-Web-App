@@ -1,0 +1,30 @@
+What SeeThroughNY says about its own town payroll data, and the State Comptroller's rule on who must join the State retirement system.
+Kept so that the wording on /payroll/ can be checked against it (web/scripts/verify-seethroughny.mjs). Short passages only: no payroll figure is copied.
+Read December 31, 2026 (UTC). SeeThroughNY's robots file asks automated visitors to keep out of /tools, where its search results come from, so nothing here is from a search.
+
+===== https://www.seethroughny.net/payrolls/towns
+The Payrolls section provides a database of names, positions, salaries and/or total earnings for individuals who have been employed by New York State, New York City, state and regional public authorities, public school districts, and New York's county, city, town and village governments.
+
+===== https://www.seethroughny.net/data-notes/municipal/
+DATA NOTES: City, County, Special District, Town & Village
+New York county, city, town, village, and special district government data, as provided by the New York State Employees Retirement System by the state comptroller's office, includes names and pensionable earnings (including overtime and other extras) for municipal employees.
+(1) Fiscal Year End Date is March 31st.
+(2) Individuals who retired during a given fiscal year will not show up in that fiscal year's payroll because they are no longer classified as active employees.
+(3) Those employees who previously retired and came back to work for the state or a municipality are not reported to NYSERS and therefore will not be available in the database.
+(4) NYSLRS data reflects information that is current as of a particular point in time in the NYSLRS database:
+FY2026 data reflects information current in the NYSLRS database on 3/31/26.
+FY2009 data reflects information current in the NYSLRS database on 4/28/09.
+[The page has one such line for every year between.]
+
+===== https://www.seethroughny.net/ (foot of every page)
+The Empire Center is an independent, non-partisan, non-profit think tank located in Albany, New York. Our mission is to make New York a better place to live and work by promoting public policy reforms grounded in free-market principles, personal responsibility, and the ideals of effective and accountable government.
+The information on this website comes from official government sources, but the Empire Center cannot guarantee data accuracy or completeness.
+
+===== https://www.osc.ny.gov/retirement/members/mandatory-vs-optional-membership
+There are two types of membership in ERS, mandatory and optional. If you are a permanent, full-time employee of an employer that participates in the Retirement System, your membership is mandatory.
+Membership from July 27, 1976, to the present is optional if:
+You are appointed to a temporary or provisional position (under Civil Service Law);
+Your work schedule is less than 30 hours per week, or less than the standard number of hours for full-time employment as established by your employer for this position;
+Your employment duration is for less than one year, or on a less than 12 month per year basis; or
+Your annual compensation is less than the State’s minimum wage multiplied by 2,000 hours.
+Membership in PFRS is not optional. All police officers and paid firefighters working for employers that participate in the Retirement System must become members.

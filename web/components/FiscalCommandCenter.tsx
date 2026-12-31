@@ -98,9 +98,9 @@ export default function FiscalCommandCenter() {
           <section style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(260px,100%),1fr))', gap: 14, marginTop: 18 }}>
             <FeatureCard
               href={`${base}/payroll/`}
-              tag="New · SeeThroughNY-style"
+              tag="From the Town’s payroll records"
               title="Payroll Explorer"
-              body="Search 6,000+ employee earnings records (2018–2025): base pay, overtime, and total gross by name, title, department, and union."
+              body="Search what the Town paid each employee from 2018 to 2025: base pay, overtime, and total gross by name, title, department, and union."
             />
             <FeatureCard
               href={`${base}/funds/`}

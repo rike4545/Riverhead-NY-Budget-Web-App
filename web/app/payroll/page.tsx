@@ -2,6 +2,7 @@ import PageShell from '../../components/PageShell'
 import ProposalLineStageNotice from '../../components/ProposalLineStageNotice'
 import PayrollTabs from '../../components/PayrollTabs'
 import PlainCallout from '../../components/PlainCallout'
+import SeeThroughNY from '../../components/SeeThroughNY'
 import { payrollYears, unionLabels } from '../../lib/payroll'
 import {
   rankTrends, flaggedRanks, costComparisons, individualRatioCheck, totalOpportunityMid,
@@ -50,6 +51,7 @@ export default function PayrollPage() {
         ]}
       >
         <strong>Start with the public record.</strong> This page lets you search what Riverhead employees were actually paid, then move into salary, overtime, separation-pay, and police-step analysis. The analytical views are built on the underlying payroll data rather than replacing it.
+        {' '}Have you seen Riverhead’s pay on SeeThroughNY? <a href="#seethroughny" style={{ color: 'var(--rbl-link)', fontWeight: 700 }}>It covers only part of the Town’s payroll</a>.
       </PlainCallout>
       <PayrollTabs
         overtime={{
@@ -83,6 +85,7 @@ export default function PayrollPage() {
           overtimeFinalYearRatio: finalYearOvertimeCheck.medianRatio,
         }}
       />
+      <SeeThroughNY rows={payrollRecords.records} />
       <Raises2027 />
       <FileNumbers />
       <PersonnelActions />
