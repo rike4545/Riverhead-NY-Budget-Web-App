@@ -10,7 +10,7 @@
 // A reasonable suspicion about municipal payroll is that overtime functions as
 // informal salary inflation — that people run up overtime late in a career to
 // lift a pension. In Riverhead's data that is NOT what happens: median
-// final-year overtime is about 0.93x the same person's own prior average, so
+// final-year overtime is well under the same person's own prior average, so
 // overtime FALLS at the end of a career (see lib/overtime-staffing.ts).
 //
 // The end-of-career money is in a different column. Every payroll record has a
@@ -26,8 +26,9 @@
 // and the audited liability below is the document that would settle it.
 
 import recordsJson from '../public/data/payroll/records.json'
+import { personOf } from './payroll'
 
-type Raw = { y: number; n: string; d: string; t: string; j?: string; c: string; u: string; r: number; o: number; g: number; f?: string }
+type Raw = { y: number; n: string; d: string; t: string; j?: string; c: string; u: string; r: number; o: number; g: number; w?: string }
 const records = (recordsJson as { records: Raw[] }).records
 
 const LAST_FULL_YEAR = 2025
@@ -104,10 +105,9 @@ export const separationSummary: SeparationSummary = (() => {
   for (const r of records) {
     // Identity must not include a field this pipeline fills in. Keying on the
     // union code would split one person into two the moment a blank code got
-    // derived, inventing a separation that never happened. The payroll File
-    // Number is stable and even follows a name change; fall back to the name,
-    // which is 1:1 with File Number across this dataset.
-    const key = (r.f || '').trim() || r.n
+    // derived, inventing a separation that never happened. The same goes for a
+    // name written two ways, so this uses the person's latest one.
+    const key = personOf(r)
     byPerson[key] = (byPerson[key] ?? []).concat(r)
   }
 

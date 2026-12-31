@@ -1,6 +1,7 @@
 'use client'
 
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { Fragment, useEffect, useMemo, useRef, useState } from 'react'
+import { More } from './TownService'
 import { SortHeader, SortSelect, compareValues, useSort, type Sort } from './TableSort'
 import { useFetchJson, LoadingCard } from './useFetchJson'
 import { SALARY_COMPARISON_URL, type SalaryComparison, type RaiseRecord } from '../lib/salary'
@@ -54,6 +55,7 @@ export default function SalaryRaises({ link }: { link?: PayrollLink }) {
   const [only, setOnly] = useState<'all' | 'raised' | 'promotions'>('raised')
   const [sort, sortBy, setSort] = useSort<SortKey>({ key: 'raise', dir: 'desc' }, TEXT_KEYS)
   const [limit, setLimit] = useState(60)
+  const [open, setOpen] = useState<string | null>(null)
   const yq = q.trim().toLowerCase()
   const listed = useMemo(() => records.filter((r) => r.listed2025 !== undefined && r.comparable && r.listed2025 < (r.annual2025 ?? 0)).length, [records])
 
@@ -110,7 +112,7 @@ export default function SalaryRaises({ link }: { link?: PayrollLink }) {
               <div key={r.name}>
                 <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', gap: '2px 10px', fontSize: 13.5 }}>
                   <span style={{ color: 'var(--rbl-title)', fontWeight: 700 }}>
-                    {r.name} <span style={{ color: 'var(--rbl-text-muted)', fontWeight: 600 }}>· {r.title2026}</span>
+                    {r.name}
                     <Tag of={r} />
                   </span>
                   <strong style={{ marginLeft: 'auto', textAlign: 'right' }}>{usd(r.annual2025)} → {usd(r.annual2026)} <span style={{ color: 'var(--rbl-warn)', whiteSpace: 'nowrap' }}>(+{usd(r.raise)})</span></strong>
@@ -140,50 +142,60 @@ export default function SalaryRaises({ link }: { link?: PayrollLink }) {
       </section>
 
       {/* Table */}
-      <section style={card}>
+      <section style={card} className="pt-wrap">
         <div role="status" style={{ color: 'var(--rbl-text-body)', fontWeight: 700, marginBottom: 10, fontSize: 14 }}>Showing {Math.min(limit, rows.length)} of {rows.length}</div>
         <div style={{ overflowX: 'auto' }}>
-          <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 13.5 }}>
+          <table className="pt">
+            <caption className="rbl-sr-only">Each person’s authorized salary in 2025 and 2026</caption>
             <thead>
-              <tr style={{ textAlign: 'left', color: 'var(--rbl-text-muted)', borderBottom: '2px solid var(--rbl-border-subtle)' }}>
-                <SortHeader label="Employee / Position" column="name" sort={sort} onSort={sortBy} text />
+              <tr>
+                <SortHeader label="Employee" column="name" sort={sort} onSort={sortBy} text />
                 <SortHeader label="2025" column="annual2025" sort={sort} onSort={sortBy} align="right" />
                 <SortHeader label="2026" column="annual2026" sort={sort} onSort={sortBy} align="right" />
                 <SortHeader label="Raise" column="raise" sort={sort} onSort={sortBy} align="right" />
                 <SortHeader label="%" column="raisePct" sort={sort} onSort={sortBy} align="right" />
+                <th><span className="rbl-sr-only">Details</span></th>
               </tr>
             </thead>
             <tbody>
-              {rows.slice(0, limit).map((r, i) => (
-                <tr key={`${r.name}-${i}`} style={{ borderBottom: '1px solid var(--rbl-border-subtle)' }}>
-                  <td style={td}>
-                    <strong style={{ color: 'var(--rbl-title)' }}>{r.name}</strong>
-                    <Tag of={r} />
-                    <div style={{ color: 'var(--rbl-text-muted)', fontSize: 12.5 }}>
-                      {r.title2026}{r.title2025 && r.title2025 !== r.title2026 ? ` (was ${r.title2025})` : ''} · {r.group}
-                    </div>
-                    {r.how && r.changed && (
-                      <div style={{ color: 'var(--rbl-text-muted)', fontSize: 12.5 }}>
-                        {DID[r.how]} {longDate(r.changed)}, <a href={`${base}/job-history/?q=${encodeURIComponent(r.name)}`} style={{ color: 'var(--rbl-link)', fontWeight: 600 }}>Resolution {r.resolution}</a>
-                      </div>
+              {rows.slice(0, limit).map((r, i) => {
+                const key = `${r.name}-${i}`, on = open === key
+                return (
+                  <Fragment key={key}>
+                    <tr className={on ? 'pt-is-open' : undefined}>
+                      <th scope="row">{r.name}<Tag of={r} /></th>
+                      <td data-label="2025" data-dollars="2025">{r.comparable ? usd(r.annual2025) : <span className="pt-none">n/a</span>}</td>
+                      <td data-label="2026" data-dollars="2026" style={{ fontWeight: 700 }}>{usd(r.annual2026)}</td>
+                      <td data-label="Raise" data-dollars="none" style={{ fontWeight: 700, color: !r.comparable ? undefined : (r.raise ?? 0) > 0 ? 'var(--inc)' : (r.raise ?? 0) < 0 ? 'var(--dec)' : undefined }}>
+                        {!r.comparable || r.raise == null ? '—' : `${r.raise >= 0 ? '+' : '−'}${usd(Math.abs(r.raise))}`}
+                      </td>
+                      <td data-label="Percent">{!r.comparable || r.raisePct == null ? '—' : `${r.raisePct > 0 ? '+' : ''}${r.raisePct}%`}</td>
+                      <td className="pt-act">
+                        <button type="button" aria-expanded={on} aria-controls={on ? `raise-${i}` : undefined} aria-label={`${on ? 'Hide details' : 'See details'}: ${r.name}`} onClick={() => setOpen(on ? null : key)}><More /></button>
+                      </td>
+                    </tr>
+                    {on && (
+                      <tr className="pt-details">
+                        <td colSpan={6} id={`raise-${i}`}>
+                          <dl className="pt-facts">
+                            <div><dt>Job in 2026</dt><dd>{r.title2026}</dd></div>
+                            {r.title2025 && r.title2025 !== r.title2026 && <div><dt>Job in 2025</dt><dd>{r.title2025}</dd></div>}
+                            <div><dt>Group</dt><dd>{r.group}</dd></div>
+                            {r.how && r.changed && <div><dt>What changed</dt><dd>{DID[r.how]} {longDate(r.changed)}, by Resolution {r.resolution}</dd></div>}
+                          </dl>
+                          <a href={`${base}/job-history/?q=${encodeURIComponent(r.name)}`} style={{ color: 'var(--rbl-link)', fontWeight: 600 }}>Full Town service since 2009</a>
+                        </td>
+                      </tr>
                     )}
-                  </td>
-                  <td style={{ ...td, textAlign: 'right', color: 'var(--rbl-text-muted)' }}>{r.comparable ? usd(r.annual2025) : <span style={{ color: 'var(--rbl-text-faint)' }}>n/a</span>}</td>
-                  <td style={{ ...td, textAlign: 'right', fontWeight: 700 }}>{usd(r.annual2026)}</td>
-                  <td style={{ ...td, textAlign: 'right', fontWeight: 700, color: !r.comparable ? 'var(--rbl-text-faint)' : (r.raise ?? 0) > 0 ? 'var(--inc)' : (r.raise ?? 0) < 0 ? 'var(--dec)' : 'var(--rbl-text-muted)' }}>
-                    {!r.comparable || r.raise == null ? '—' : `${r.raise >= 0 ? '+' : '−'}${usd(Math.abs(r.raise))}`}
-                  </td>
-                  <td style={{ ...td, textAlign: 'right', color: !r.comparable ? 'var(--rbl-text-faint)' : 'var(--rbl-text-strong)', fontWeight: 700 }}>
-                    {!r.comparable || r.raisePct == null ? '—' : `${r.raisePct > 0 ? '+' : ''}${r.raisePct}%`}
-                  </td>
-                </tr>
-              ))}
+                  </Fragment>
+                )
+              })}
             </tbody>
           </table>
         </div>
         {limit < rows.length && (
           <div style={{ textAlign: 'center', marginTop: 14 }}>
-            <button onClick={() => setLimit((l) => l + 100)} style={{ padding: '10px 18px', borderRadius: 10, border: '1px solid var(--rbl-accent-border)', background: 'var(--rbl-fill-accent)', color: 'white', fontWeight: 800, cursor: 'pointer' }}>Show more</button>
+            <button onClick={() => setLimit((l) => l + 100)} style={{ padding: '10px 18px', borderRadius: 10, border: '1px solid var(--rbl-primary)', background: 'var(--rbl-primary)', color: 'var(--rbl-on-fill)', fontWeight: 800, cursor: 'pointer' }}>Show more</button>
           </div>
         )}
       </section>
@@ -198,9 +210,6 @@ export default function SalaryRaises({ link }: { link?: PayrollLink }) {
     </div>
   )
 }
-
-const th = { padding: '8px 9px' } as const
-const td = { padding: '7px 9px' } as const
 
 function Stat({ label, value, sub, accent }: { label: string; value: string; sub?: string; accent?: boolean }) {
   return (

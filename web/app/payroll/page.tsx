@@ -2,6 +2,7 @@ import PageShell from '../../components/PageShell'
 import ProposalLineStageNotice from '../../components/ProposalLineStageNotice'
 import PayrollTabs from '../../components/PayrollTabs'
 import PlainCallout from '../../components/PlainCallout'
+import PayrollPrivacy from '../../components/PayrollPrivacy'
 import SeeThroughNY from '../../components/SeeThroughNY'
 import { payrollYears, unionLabels } from '../../lib/payroll'
 import {
@@ -40,17 +41,17 @@ export default function PayrollPage() {
   return (
     <PageShell
       title="Riverhead Payroll Explorer"
-      subtitle={`Search the Town’s published payroll records for ${payrollYears[0]}–${payrollYears[payrollYears.length - 1]}. See each employee’s reported base pay, overtime, and total gross pay, with filters for job title, department, and union.`}
+      subtitle={`What the Town paid each employee in each year from ${payrollYears[0]} to ${payrollYears[payrollYears.length - 1]}. Start with the totals, then open anyone’s details for their jobs, dates, overtime and other pay.`}
     >
       <ProposalLineStageNotice />
       <PlainCallout
         tips={[
-          { label: 'Start with Employees & Pay', text: 'Search a name, title, or department to see what employees were actually paid. Click an employee name to follow that person across years.' },
+          { label: 'Employees & Pay', text: 'Search a name, a title or a department. Every person has one row, with a total for each year.' },
           { label: 'Actual vs. authorized', text: 'Actual pay is what the payroll records show was paid. Authorized salary is the employee’s approved base rate. Overtime, longevity payments, and payouts for unused time can make total pay higher.' },
           { label: 'Analysis layers', text: 'The other sections look more closely at salary changes, overtime, payments when employees leave, and police pay steps.' },
         ]}
       >
-        <strong>Start with the public record.</strong> This page lets you search what Riverhead employees were actually paid, then move into salary, overtime, separation-pay, and police-step analysis. The analytical views are built on the underlying payroll data rather than replacing it.
+        <strong>Start with the totals.</strong> This page shows what the Town paid each person in each year. Choose “See details” for someone’s jobs, dates, overtime and other pay. The other tabs have the salaries the Board set, raises, overtime and what the Town pays when people leave.
         {' '}Have you seen Riverhead’s pay on SeeThroughNY? <a href="#seethroughny" style={{ color: 'var(--rbl-link)', fontWeight: 700 }}>It covers only part of the Town’s payroll</a>.
       </PlainCallout>
       <PayrollTabs
@@ -85,6 +86,7 @@ export default function PayrollPage() {
           overtimeFinalYearRatio: finalYearOvertimeCheck.medianRatio,
         }}
       />
+      <PayrollPrivacy />
       <SeeThroughNY rows={payrollRecords.records} />
       <Raises2027 />
       <FileNumbers />
@@ -107,9 +109,8 @@ function FileNumbers() {
       <div style={{ padding: '0 18px 18px', color: 'var(--rbl-text-body)', fontSize: 14, lineHeight: 1.6 }}>
         <p style={{ marginTop: 0 }}>
           The Town Board often names an employee by payroll file number instead of by name: Resolution 2026-888 (October 6, 2026), for example,
-          sends “employee #GFZ000152” to a conference. {f.code} is the Town’s payroll company code, and the six digits are the person’s file number. You can
-          type one into the search box below, or into site search, in any form: “GFZ {f.example.number}”, “File # {f.example.number}” or
-          just “{Number(f.example.number)}”.
+          sends “employee #GFZ000152” to a conference. {f.code} is the Town’s payroll company code, and the six digits are the person’s file number. Site
+          search finds the resolutions that cite a number. The pay list doesn’t show anyone’s, and <a href="#privacy" style={{ color: 'var(--rbl-link)' }}>this is why</a>.
         </p>
         <p>
           The Town has not published how it assigns the numbers. Matching each of the {f.rosterPeople} numbers on its roster to
@@ -139,16 +140,16 @@ function FileNumbers() {
         </div>
         <p>
           So the numbering looks like it began around 2016. Everyone then working was numbered by seniority, then former
-          employees still drawing pay, and since then each new hire has taken the next number. {f.example.name}, {f.example.number},
-          was hired in {f.example.hired}; that year’s hires run from {f.example.yearFrom} to {f.example.yearTo}. A lower number
-          means longer service only within a block: 000700 belongs to someone hired in 1973, not to someone senior to 000600.
+          employees still drawing pay, and since then each new hire has taken the next number. The {f.example.hired} hires, for example, run
+          from {f.example.yearFrom} to {f.example.yearTo}. A lower number means longer service only within a block: 000700 belongs to someone hired
+          in 1973, not to someone senior to 000600.
         </p>
         <p style={{ marginBottom: 0 }}>
           Numbers stay with a person and are not reused: the {f.sharedNumbers} numbers that appear under two names each belong
           to one person whose name changed or was spelled two ways. The roster this site holds stops at {f.highestOnRoster}, people
-          hired through {f.highestHireYear}, so anyone hired since then has no file number here. The Board has cited numbers as
+          hired through {f.highestHireYear}. The Board has cited numbers as
           high as GFZ{f.latestCited.number} (Resolution {f.latestCited.resolution}, {f.latestCited.meeting}). The payroll exports
-          carry no file number, so this site links each number to a person by name, and the hire years are years, not dates. One
+          carry no file number, so the hire years come from matching the roster to them by name. One
           former employee’s hire year reads 1900 in the exports, an apparent placeholder left out of the ranges above.
         </p>
       </div>

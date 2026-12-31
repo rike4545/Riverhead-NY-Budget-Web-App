@@ -1,7 +1,7 @@
 {
- "generatedAt": "2026-12-31T20:11:47Z",
+ "generatedAt": "2026-12-31T20:20:30Z",
  "generatedAtDisplay": "December 31, 2026",
- "dataVersion": "b3729bae8498cbf4",
+ "dataVersion": "6f0149f6492af9b8",
  "datasets": {
   "meetings": 55,
   "votes": 2331,
@@ -17,7 +17,7 @@
    2024,
    2025
   ],
-  "searchEntries": 17703
+  "searchEntries": 17659
  },
  "datasetDetails": {
   "budget": {
@@ -97,7 +97,7 @@
    "asOf": "December 31, 2026",
    "status": "calculated",
    "cadence": "Regenerated with source datasets",
-   "records": 17703,
+   "records": 17659,
    "freshness": "current",
    "freshnessNote": "Source date is 0 days old, inside the expected window.",
    "freshnessPolicy": {
@@ -107,7 +107,7 @@
    },
    "sourceDate": "2026-12-31",
    "format": "sharded",
-   "bytes": 6031509
+   "bytes": 5970529
   }
  }
 }

@@ -77,21 +77,21 @@
       "id": "payroll/records",
       "web": "payroll/records.json",
       "ios": "payroll-records.json",
-      "sha256": "b55bbc8a3f25afbdf2a67c69c2b50abeacb829b26ce7fe5456bd2d432f0dccd4",
+      "sha256": "78bb1d864c006612728b1ed9a93a8711be4cab0c8a6679c96b4bc3953432892d",
       "android": "payroll/records.json"
     },
     {
       "id": "payroll/titles-by-year",
       "web": "payroll/titles-by-year.json",
       "ios": "titles-by-year.json",
-      "sha256": "7316393babdf928b566020817b0a0815d26151e31bf001fb0d383b6e219adb86",
+      "sha256": "4e9262bc9cf034471a20466ffeb2a93ffa8c883b4f1dc1eae75e8806aa1554b9",
       "android": "payroll/titles-by-year.json"
     },
     {
       "id": "payroll/summary",
       "web": "payroll/summary.json",
       "android": "payroll/summary.json",
-      "sha256": "870cefdc1ee3fe084ef940c44eef7feb54272033f00c622426d6db0b0e70369b",
+      "sha256": "404c2ea2195a8172db609bd8f3c47cfb702c21fc996b813f9d7fff8c95bf81f7",
       "note": "Each year's payroll totals and its highest paid, with the job each held that year. Android's Payroll Explorer reads it. It was not listed here until December 31, 2026, so that app kept older titles."
     },
     {
@@ -137,7 +137,7 @@
       "id": "salary/pay-and-inflation",
       "web": "salary/pay-and-inflation.json",
       "ios": "pay-and-inflation.json",
-      "sha256": "7f5ac5482c95cde5f1d34ebd2ff25717726790f459f2558f20af05888072d8ce",
+      "sha256": "b5f4d5af073a18e4a1245cea30eb7b410f811dd9e44c7ddc5118e2a6683058b6",
       "note": "What each 2026 salary's job paid in 2019, and each person's own pay since, before inflation (etl/build_pay_and_inflation.py). iOS reads it with price-index.json for the Pay and inflation view. Android gets it with the salary folder."
     },
     {

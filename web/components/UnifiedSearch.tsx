@@ -15,7 +15,7 @@ import {
   citationNumbers,
   RiverheadAIError,
 } from '../lib/riverheadSearchAI'
-import { rankForQuestion, searchEntries } from '../lib/search-rank'
+import { rankForQuestion, resultLine, searchEntries } from '../lib/search-rank'
 import { siteEntries } from '../lib/site-pages'
 import { readPayrollLink } from '../lib/payroll-link'
 import { SourceError } from '../lib/fetch-errors'
@@ -106,7 +106,7 @@ function opensTo(e: Entry): string | null {
   if (!link) return null
   if (link.tab === 'raises') return 'See the 2025 → 2026 change'
   if (link.tab === 'authorized') return `See the ${link.year ?? 2025} authorized salary list`
-  if (link.q) return e.y && e.y[0] !== e.y[1] ? `See pay for each year, ${e.y[0]}–${e.y[1]}` : 'See the pay breakdown'
+  if (link.q) return e.y && e.y[0] !== e.y[1] ? `See pay for each year, ${e.y[0]}–${e.y[1]}` : 'See this person’s pay'
   return 'See who was paid this overtime'
 }
 const hrefOf = (e: Entry) => (e.u ? (e.u.startsWith('http') ? e.u : `${base}${e.u}`) : undefined)
@@ -170,7 +170,7 @@ function SourceCard({ e, n, terms }: { e: Entry; n: number; terms: string[] }) {
       <div style={{ minWidth: 0, flex: 1 }}>
         <span style={kindChip}>{TYPE_META[e.t].label}</span>
         <div style={{ fontWeight: 700, color: 'var(--rbl-title)', marginTop: 6, lineHeight: 1.35 }}>{e.n}</div>
-        <div style={{ color: 'var(--rbl-text-muted)', fontSize: 14, marginTop: 3, lineHeight: 1.45 }}>{e.t === 'page' ? snippet(e.x, terms) : e.x}</div>
+        <div style={{ color: 'var(--rbl-text-muted)', fontSize: 14, marginTop: 3, lineHeight: 1.45 }}>{e.t === 'page' ? snippet(e.x, terms) : resultLine(e, terms)}</div>
       </div>
       {e.v != null && <strong style={{ color: 'var(--rbl-title)', whiteSpace: 'nowrap' }}>{usd(e.v)}</strong>}
     </a>
@@ -489,7 +489,7 @@ export default function UnifiedSearch() {
 
       {mode === 'find' && status === 'ready' && hasQuery && !searching && allScored.length === 0 && documentsLoaded && sites.length === 0 && <section style={card}><h2 style={{ margin: '0 0 6px', fontSize: 16, fontWeight: 700, color: 'var(--rbl-title)' }}>No matches for “{debounced}”</h2><p style={{ ...muted, margin: '0 0 10px' }}>None of those words appear anywhere in the indexed records. Try a single last name, a department or a project name, for example:</p><div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>{EXAMPLES.map((ex) => <button key={ex} type="button" onClick={() => { setQ(ex); setLimit(50) }} style={exampleChip}>{ex}</button>)}</div></section>}
 
-      {mode === 'find' && results.length > 0 && <section aria-label="Results" style={{ display: 'grid', gap: 10 }}>{results.slice(0, limit).map((e, i) => { const external = e.u.startsWith('http'); const ctx = e.t === 'page' ? snippet(e.x, marks) : e.x; const also = e.t === 'page' ? alsoOnPage(e, marks) : []; const opens = opensTo(e); return <a key={`${e.t}-${e.n}-${i}`} href={hrefOf(e)} target={external ? '_blank' : undefined} rel={external ? 'noreferrer' : undefined} style={{ ...card, padding: 14, textDecoration: 'none', color: 'inherit', display: 'block' }}><div style={{ display: 'flex', justifyContent: 'space-between', gap: 12, alignItems: 'start', flexWrap: 'wrap' }}><div style={{ minWidth: 0, flex: '1 1 320px' }}><span style={kindChip}>{TYPE_META[e.t].label}</span><div style={{ fontWeight: 700, color: 'var(--rbl-title)', marginTop: 6, lineHeight: 1.35 }}>{highlight(e.n, marks)}</div><div style={{ color: 'var(--rbl-text-muted)', fontSize: 14, marginTop: 3, lineHeight: 1.45 }}>{highlight(ctx, marks)}</div>{also.length > 0 && <div style={{ color: 'var(--rbl-text-muted)', fontSize: 13.5, marginTop: 4 }}>Also on this page: {highlight(also.join(', '), marks)}</div>}{opens && <div style={{ color: 'var(--rbl-link)', fontSize: 13.5, fontWeight: 600, marginTop: 6 }}>{opens} →</div>}</div>{e.v != null && <strong style={{ color: 'var(--rbl-title)', whiteSpace: 'nowrap' }}>{usd(e.v)}</strong>}</div></a> })}{results.length > limit && <div style={{ textAlign: 'center' }}><button type="button" onClick={() => setLimit((l) => l + 100)} style={{ padding: '10px 18px', borderRadius: 10, border: '1px solid var(--rbl-border-strong)', background: 'var(--rbl-surface)', color: 'var(--rbl-title)', fontWeight: 600, fontSize: 15, cursor: 'pointer' }}>Show {Math.min(100, results.length - limit).toLocaleString('en-US')} more <span style={{ color: 'var(--rbl-text-muted)', fontWeight: 400 }}>of {(results.length - limit).toLocaleString('en-US')} left</span></button></div>}</section>}
+      {mode === 'find' && results.length > 0 && <section aria-label="Results" style={{ display: 'grid', gap: 10 }}>{results.slice(0, limit).map((e, i) => { const external = e.u.startsWith('http'); const ctx = e.t === 'page' ? snippet(e.x, marks) : resultLine(e, marks); const also = e.t === 'page' ? alsoOnPage(e, marks) : []; const opens = opensTo(e); return <a key={`${e.t}-${e.n}-${i}`} href={hrefOf(e)} target={external ? '_blank' : undefined} rel={external ? 'noreferrer' : undefined} style={{ ...card, padding: 14, textDecoration: 'none', color: 'inherit', display: 'block' }}><div style={{ display: 'flex', justifyContent: 'space-between', gap: 12, alignItems: 'start', flexWrap: 'wrap' }}><div style={{ minWidth: 0, flex: '1 1 320px' }}><span style={kindChip}>{TYPE_META[e.t].label}</span><div style={{ fontWeight: 700, color: 'var(--rbl-title)', marginTop: 6, lineHeight: 1.35 }}>{highlight(e.n, marks)}</div><div style={{ color: 'var(--rbl-text-muted)', fontSize: 14, marginTop: 3, lineHeight: 1.45 }}>{highlight(ctx, marks)}</div>{also.length > 0 && <div style={{ color: 'var(--rbl-text-muted)', fontSize: 13.5, marginTop: 4 }}>Also on this page: {highlight(also.join(', '), marks)}</div>}{opens && <div style={{ color: 'var(--rbl-link)', fontSize: 13.5, fontWeight: 600, marginTop: 6 }}>{opens} →</div>}</div>{e.v != null && <strong style={{ color: 'var(--rbl-title)', whiteSpace: 'nowrap' }}>{usd(e.v)}</strong>}</div></a> })}{results.length > limit && <div style={{ textAlign: 'center' }}><button type="button" onClick={() => setLimit((l) => l + 100)} style={{ padding: '10px 18px', borderRadius: 10, border: '1px solid var(--rbl-border-strong)', background: 'var(--rbl-surface)', color: 'var(--rbl-title)', fontWeight: 600, fontSize: 15, cursor: 'pointer' }}>Show {Math.min(100, results.length - limit).toLocaleString('en-US')} more <span style={{ color: 'var(--rbl-text-muted)', fontWeight: 400 }}>of {(results.length - limit).toLocaleString('en-US')} left</span></button></div>}</section>}
     </div>
   )
 }

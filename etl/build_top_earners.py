@@ -157,7 +157,8 @@ def summarize(year: int, rows: list[dict]) -> dict:
     }
 
 
-LISTED_FIELDS = ("name", "title", "job", "department", "status", "gross", "regular", "overtime", "buyouts", "other")
+# Not the report's position status: its words ("Terminated", "Deceased") say more about someone than that they have left.
+LISTED_FIELDS = ("name", "title", "job", "department", "gross", "regular", "overtime", "buyouts", "other")
 
 
 def person(row: dict) -> dict:

@@ -28,6 +28,7 @@
 // staffing by premium rather than by headcount.
 
 import recordsJson from '../public/data/payroll/records.json'
+import { personOf } from './payroll'
 
 // FLSA / contract overtime premium. Overtime hours cost 1.5x the straight-time
 // rate, so overtime dollars must be divided by this to compare with base pay.
@@ -42,7 +43,7 @@ export { BENEFIT_LOAD }
 
 export const SWORN_UNIONS = ['PBA', 'SOA'] as const
 
-type Raw = { y: number; n: string; d: string; t: string; j?: string; c: string; u: string; r: number; o: number; g: number; i?: string }
+type Raw = { y: number; n: string; w?: string; d: string; t: string; j?: string; c: string; u: string; r: number; o: number; g: number; i?: string }
 
 // This analysis assigns dollars to a specific rank in a specific year, so it
 // goes by the rank held that year, which etl/payroll_titles.py takes from the
@@ -205,7 +206,7 @@ export const finalYearOvertimeCheck = (() => {
   const byPerson: Record<string, Raw[]> = {}
   for (const r of records) {
     if (!(SWORN_UNIONS as readonly string[]).includes(r.u)) continue
-    byPerson[r.n] = (byPerson[r.n] ?? []).concat(r)
+    byPerson[personOf(r)] = (byPerson[personOf(r)] ?? []).concat(r)
   }
   const ratios: number[] = []
   for (const name of Object.keys(byPerson)) {

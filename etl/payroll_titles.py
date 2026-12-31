@@ -191,6 +191,10 @@ def fill_no_titles(rows: list[dict], year: int, held: dict, who: dict) -> tuple[
             resolution += 1
         r["title"] = "; ".join(dict.fromkeys(titles))
         r["_titles"], r["_appointed"] = main, appointed
+        if numbers and all(year - int(n[:4]) > 1 for n in numbers) and not (one and one["january"]):
+            # Off the list and still paid, as in the weeks after a job ends. The vote that gave the job is years old, so the title is the last year's.
+            r["_inferred"] = r.get("_inferred", "") + "t"
+            continue
         on_list = one and one["january"] and len(numbers) < len(titles)
         r["_inferred"] = r.get("_inferred", "") + "T" + ("L" if on_list and numbers else "")
         if numbers:
@@ -216,15 +220,14 @@ def fill_export_years(rows: list[dict], year: int, held: dict, who: dict, words:
             continue
         said = [export if export and same_job(t, export) else words(t, r.get("department")) for t in one["titles"]]
         # A call-in cook who becomes a cook has two jobs that the export writes one way: the first keeps the Board's words.
-        ours = [t if said.count(s) > 1 and KIND.match(t) else s for t, s in zip(one["titles"], said)]
-        ours = list(dict.fromkeys(ours + [export if export and same_job(t, export) else t for t in one["second"]]))
+        jobs = [t if said.count(s) > 1 and KIND.match(t) else s for t, s in zip(one["titles"], said)]
+        ours = list(dict.fromkeys(jobs + [export if export and same_job(t, export) else t for t in one["second"]]))
         if export and export not in ours and not one["january"] and not any(same_job(t, export) for t in job_records.ever(who[r["name"]])):
             # Not on the January list, and the Board's records never give the person the export's job: it can be a second one.
             ours.append(export)
         if ours == [export]:
             continue
-        main = job_records.longest(one, year)
-        r["_job"] = export if export and same_job(main, export) else words(main, r.get("department"))
+        r["_job"] = jobs[one["titles"].index(job_records.longest(one, year))]
         r["_counted"] = words.counted(r["_job"], r.get("department"))
         if export and export not in ours:
             r["_export_title"] = export
@@ -242,7 +245,7 @@ def fill_export_years(rows: list[dict], year: int, held: dict, who: dict, words:
 def fill(rows: list[dict], identity) -> dict[str, int]:
     """Give the payroll's rows the titles held in each year.
 
-    "_listed" marks everyone who has been on staff on a January list since 2009, whose jobs /job-history/ has.
+    "_listed" marks everyone whose jobs /job-history/ has: on staff on a January list since 2009, or given a job by a vote.
 
     Flags, in "_inferred": T, from the Board's records of that year, with the resolutions in "_title_res" where it is not simply
     the January list; L, the list's title along with a resolution's; t, carried from another year. "_export_title" keeps the
@@ -254,7 +257,7 @@ def fill(rows: list[dict], identity) -> dict[str, int]:
     people = defaultdict(list)
     for r in rows:
         people[identity(r)].append(r)
-        r["_listed"] = bool(job_records.on_staff(who.get(r["name"], "")))
+        r["_listed"] = job_records.on_record(who.get(r["name"], ""))
     for year in sorted({r["year"] for r in rows}):
         paid, held = [r for r in rows if r["year"] == year], job_records.in_year(year)
         if year in NO_TITLES:

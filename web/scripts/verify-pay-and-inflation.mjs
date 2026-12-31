@@ -275,8 +275,8 @@ if (weeksSeen < 200) fail(`only ${weeksSeen} work weeks could be checked against
 const hourly = d.salaries.filter((s) => s.week).map((s) => s.pay / hours[s.week])
 const unset = d.salaries.filter((s) => !s.week)
 has(`${hourly.length} salaries, from $${Math.min(...hourly).toFixed(4)} to $${Math.max(...hourly).toFixed(4)}`)
-has(`The ${count(unset, (s) => s.kind === 'elected')} elected offices, the police chief and captain, and three managers have no set hours on record`)
-if (unset.length !== count(unset, (s) => s.kind === 'elected') + 5) fail('other salaries now have no set hours')
+has(`The ${count(unset, (s) => s.kind === 'elected')} elected offices, the police chief and captain, and two managers have no set hours on record`)
+if (unset.length !== count(unset, (s) => s.kind === 'elected') + 4) fail('other salaries now have no set hours')
 
 // The pay scales: 33 even steps a group, as the contract prints them, and everyone on one of them.
 const groups = d.scale.schedules.flatMap((s) => s.groups)

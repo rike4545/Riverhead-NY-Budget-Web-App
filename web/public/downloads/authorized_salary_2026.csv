@@ -4,7 +4,7 @@ name,grade,title,department,group,annual_salary,is_stipend
 "Clements, Brian",,Lieutenant,Police Officers,Police,201531.81,False
 "Devereaux, Jonathan",,Lieutenant,Police Officers,Police,201531.81,False
 "Isgro, Dino",,Lieutenant,Police Officers,Police,201531.81,False
-"Mcdermott, Patrick",,Detective Sergeant,Police Officers,Police,192311.78,False
+"McDermott, Patrick",,Detective Sergeant,Police Officers,Police,192311.78,False
 "Mancini, Frank",,Water District Superintendent Type I B,Water District,Water District,189563.24,False
 "Cichanowicz, Charles",,Sergeant,Police Officers,Police,187647.21,False
 "Conyers, Karli",,Sergeant,Police Officers,Police,187647.21,False
@@ -77,7 +77,7 @@ name,grade,title,department,group,annual_salary,is_stipend
 "Dempsey, Ian",,Police Officer,Police Officers,Police,136733.86,False
 "Drost, Brett",,Police Officer,Police Officers,Police,136733.86,False
 "Frati, Logan",,Police Officer,Police Officers,Police,136733.86,False
-"Mcguire, Lauren",,Police Officer,Police Officers,Police,136733.86,False
+"McGuire, Lauren",,Police Officer,Police Officers,Police,136733.86,False
 "Montefusco, Cole",,Police Officer,Police Officers,Police,136733.86,False
 "Monti, Thomas",,Police Officer,Police Officers,Police,136733.86,False
 "Neknez, Katerina",,Police Officer,Police Officers,Police,136733.86,False

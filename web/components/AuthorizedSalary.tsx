@@ -1,6 +1,7 @@
 'use client'
 
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { Fragment, useEffect, useMemo, useRef, useState } from 'react'
+import { More } from './TownService'
 import { SortHeader, SortSelect, compareValues, useSort, type Sort } from './TableSort'
 import { useFetchJson, LoadingCard } from './useFetchJson'
 import { authorizedSalaryUrl, actualYearFor, matchedCountFor, type AuthorizedSalary as AuthorizedSalaryData, type SalaryRecord } from '../lib/salary'
@@ -8,12 +9,13 @@ import type { PayrollLink } from '../lib/payroll-link'
 
 const usd = (n: number | null | undefined) =>
   n == null ? '—' : new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(n)
+const base = process.env.NEXT_PUBLIC_BASE_PATH || ''
 const card = { background: 'var(--rbl-surface)', border: '1px solid var(--rbl-border-subtle)', borderRadius: 16, padding: 18 } as const
 const sel = { padding: '9px 11px', border: '1px solid var(--rbl-border-strong)', borderRadius: 9, fontSize: 14, fontWeight: 700 } as const
 
-type SortKey = 'name' | 'group' | 'annual' | 'actualGross' | 'gap'
-const TEXT_KEYS: readonly SortKey[] = ['name', 'group']
-const SORT_LABELS: Record<SortKey, string> = { name: 'Employee', group: 'Group', annual: 'Authorized salary', actualGross: 'Actual pay', gap: 'Actual over authorized' }
+type SortKey = 'name' | 'annual' | 'actualGross' | 'gap'
+const TEXT_KEYS: readonly SortKey[] = ['name']
+const SORT_LABELS: Record<SortKey, string> = { name: 'Employee', annual: 'Authorized salary', actualGross: 'Actual pay', gap: 'Actual over authorized' }
 const SORT_PRESETS: { label: string; sort: Sort<SortKey> }[] = [
   { label: 'Sort: Authorized salary', sort: { key: 'annual', dir: 'desc' } },
   { label: 'Sort: Actual pay', sort: { key: 'actualGross', dir: 'desc' } },
@@ -27,6 +29,7 @@ export default function AuthorizedSalary({ link }: { link?: PayrollLink }) {
   const [group, setGroup] = useState('all')
   const [sort, sortBy, setSort] = useSort<SortKey>({ key: 'annual', dir: 'desc' }, TEXT_KEYS)
   const [limit, setLimit] = useState(100)
+  const [open, setOpen] = useState<string | null>(null)
   const yq = q.trim().toLowerCase()
 
   // Fetched at runtime (not bundled); cached across year switches.
@@ -129,40 +132,51 @@ export default function AuthorizedSalary({ link }: { link?: PayrollLink }) {
       </section>
 
       {/* table */}
-      <section style={card}>
+      <section style={card} className="pt-wrap">
         <div role="status" style={{ color: 'var(--rbl-text-body)', fontWeight: 700, marginBottom: 10, fontSize: 14 }}>
           Showing {Math.min(limit, rows.length).toLocaleString('en-US')} of {rows.length.toLocaleString('en-US')} positions · authorized base in view: {usd(totalAuth)}
         </div>
         <div style={{ overflowX: 'auto' }}>
-          <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 13.5 }}>
+          <table className="pt">
+            <caption className="rbl-sr-only">Each person’s authorized salary, beside what they were paid</caption>
             <thead>
-              <tr style={{ textAlign: 'left', color: 'var(--rbl-text-muted)', borderBottom: '2px solid var(--rbl-border-subtle)' }}>
-                <SortHeader label="Employee / Position" column="name" sort={sort} onSort={sortBy} text />
-                <SortHeader label="Group" column="group" sort={sort} onSort={sortBy} text />
+              <tr>
+                <SortHeader label="Employee" column="name" sort={sort} onSort={sortBy} text />
                 <SortHeader label={`Authorized ${year}`} column="annual" sort={sort} onSort={sortBy} align="right" />
-                <SortHeader label={`Actual ${actualYear ?? ''}`} column="actualGross" sort={sort} onSort={sortBy} align="right" />
-                <SortHeader label="Actual − Authorized" column="gap" sort={sort} onSort={sortBy} align="right" />
+                <SortHeader label={`Paid ${actualYear ?? ''}`} column="actualGross" sort={sort} onSort={sortBy} align="right" />
+                <SortHeader label="Difference" column="gap" sort={sort} onSort={sortBy} align="right" />
+                <th><span className="rbl-sr-only">Details</span></th>
               </tr>
             </thead>
             <tbody>
               {rows.slice(0, limit).map((r, i) => {
                 const gap = r.actualGross != null ? r.actualGross - r.annual : null
+                const key = `${r.name}-${r.title}-${i}`, on = open === key
                 return (
-                  <tr key={`${r.name}-${r.title}-${i}`} style={{ borderBottom: '1px solid var(--rbl-border-subtle)' }}>
-                    <td style={td}>
-                      <strong style={{ color: 'var(--rbl-title)' }}>{r.name}</strong>
-                      <div style={{ color: 'var(--rbl-text-muted)', fontSize: 12.5 }}>{r.title}{r.isStipend ? ' (stipend)' : ''}{r.grade ? ` · ${r.grade}` : ''}</div>
-                    </td>
-                    <td style={{ ...td, color: 'var(--rbl-text-body)' }}>{r.group}</td>
-                    <td style={{ ...td, textAlign: 'right', fontWeight: 700 }}>{usd(r.annual)}</td>
-                    <td style={{ ...td, textAlign: 'right', color: 'var(--rbl-text-body)' }}>
-                      {r.actualGross != null ? usd(r.actualGross) : <span style={{ color: 'var(--rbl-text-faint)' }}>no match</span>}
-                      {r.actualOvertime ? <div style={{ fontSize: 11.5, color: 'var(--rbl-warn)' }}>incl. {usd(r.actualOvertime)} OT</div> : null}
-                    </td>
-                    <td style={{ ...td, textAlign: 'right', fontWeight: 700, color: gap == null ? 'var(--rbl-text-faint)' : gap >= 0 ? 'var(--inc)' : 'var(--dec)' }}>
-                      {gap == null ? '—' : `${gap >= 0 ? '+' : '−'}${usd(Math.abs(gap))}`}
-                    </td>
-                  </tr>
+                  <Fragment key={key}>
+                    <tr className={on ? 'pt-is-open' : undefined}>
+                      <th scope="row">{r.name}{r.isStipend ? ' (stipend)' : ''}</th>
+                      <td data-label={`Authorized ${year}`} style={{ fontWeight: 700 }}>{usd(r.annual)}</td>
+                      <td data-label={`Paid ${actualYear ?? ''}`} data-dollars={actualYear ?? undefined}>{r.actualGross != null ? usd(r.actualGross) : <span className="pt-none">no match</span>}</td>
+                      <td data-label="Difference" data-dollars="none">{gap == null ? <span className="pt-none">—</span> : `${gap >= 0 ? '+' : '−'}${usd(Math.abs(gap))}`}</td>
+                      <td className="pt-act">
+                        <button type="button" aria-expanded={on} aria-controls={on ? `auth-${i}` : undefined} aria-label={`${on ? 'Hide details' : 'See details'}: ${r.name}`} onClick={() => setOpen(on ? null : key)}><More /></button>
+                      </td>
+                    </tr>
+                    {on && (
+                      <tr className="pt-details">
+                        <td colSpan={5} id={`auth-${i}`}>
+                          <dl className="pt-facts">
+                            <div><dt>Job</dt><dd>{r.title}</dd></div>
+                            <div><dt>Group</dt><dd>{r.group}</dd></div>
+                            {r.grade && <div><dt>Pay group and step</dt><dd>{r.grade}</dd></div>}
+                            {r.actualOvertime ? <div><dt>Overtime in {actualYear}</dt><dd data-dollars={actualYear ?? undefined}>{usd(r.actualOvertime)}</dd></div> : null}
+                          </dl>
+                          <a href={`${base}/job-history/?q=${encodeURIComponent(r.name)}`} style={{ color: 'var(--rbl-link)', fontWeight: 600 }}>Full Town service since 2009</a>
+                        </td>
+                      </tr>
+                    )}
+                  </Fragment>
                 )
               })}
             </tbody>
@@ -170,7 +184,7 @@ export default function AuthorizedSalary({ link }: { link?: PayrollLink }) {
         </div>
         {limit < rows.length && (
           <div style={{ textAlign: 'center', marginTop: 14 }}>
-            <button onClick={() => setLimit((l) => l + 200)} style={{ padding: '10px 18px', borderRadius: 10, border: '1px solid var(--rbl-accent-border)', background: 'var(--rbl-fill-accent)', color: 'white', fontWeight: 800, cursor: 'pointer' }}>Show more</button>
+            <button onClick={() => setLimit((l) => l + 200)} style={{ padding: '10px 18px', borderRadius: 10, border: '1px solid var(--rbl-primary)', background: 'var(--rbl-primary)', color: 'var(--rbl-on-fill)', fontWeight: 800, cursor: 'pointer' }}>Show more</button>
           </div>
         )}
       </section>
@@ -187,9 +201,6 @@ export default function AuthorizedSalary({ link }: { link?: PayrollLink }) {
     </div>
   )
 }
-
-const th = { padding: '8px 9px' } as const
-const td = { padding: '7px 9px' } as const
 
 function Stat({ label, value, accent }: { label: string; value: string; accent?: boolean }) {
   return (

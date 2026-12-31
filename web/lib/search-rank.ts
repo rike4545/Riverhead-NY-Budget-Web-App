@@ -79,8 +79,6 @@ const B_KW = 0.5
 // the context of pay and salary records; a site page's keywords are written
 // to be searched.
 const FIELD_W: Record<string, { name: number; ctx: number; kw: number }> = {
-  // Their only keywords are the payroll file number, so these weights move
-  // nothing but a search for one.
   payroll: { name: 3, ctx: 2, kw: 2 },
   salary: { name: 3, ctx: 2, kw: 2 },
   site: { name: 3, ctx: 1.2, kw: 1.5 },
@@ -421,8 +419,8 @@ function score<T extends RankEntry>(entries: T[], raw: string): Scoring<T> {
     }
     shown.sort((a, b) => b[1] - a[1]).slice(0, HIGHLIGHT_PER_TERM).forEach(([tok]) => highlight.add(tok))
     const all = new Set<number>(Array.from(name.keys()).concat(Array.from(ctx.keys()), Array.from(kw.keys())))
-    // A resolution number, account code or fund code typed exactly.
-    // A payroll file number is a keyword: shown on the payroll page, not in the result.
+    // A resolution number, account code or fund code typed exactly, or a payroll
+    // file number: a keyword of the resolutions that cite it, and of no person.
     const exact = /\d/.test(term) ? new Set([...(idx.nameIdx.get(term) ?? []), ...(idx.ctxIdx.get(term) ?? []), ...(idx.kwIdx.get(term) ?? [])]) : null
     return { name, ctx, kw, idf: idfOf(all.size), exact }
   })
@@ -580,14 +578,14 @@ const SITE_MIN_SHARE = 0.3
 const SITE_LIMIT = 3
 
 // A resident often types an identifier the way the Town prints it: "Resolution
-// 642", "Res. #2026-642", "File 3513", "GFZ 000980", or pastes a Document
+// 642", "Res. #2026-642", "File 3513", "GFZ 001716", or pastes a Document
 // Center or CivicClerk link. The words around the number say what kind of
 // record it is, but as search terms they match thousands of records and buried
 // the one asked for, so the number is searched alone, where an exact match
 // ranks first.
 const DOC_LINK = /documentcenter\/view\/(\d+)|fileid=(\d+)/i
 const DOC_PREFIX = /^\s*(?:town\s+)?(?:file|doc(?:ument)?|view)\s*(?:no\.?|number|#)?\s*#?\s*(\d{2,6})\s*$/i
-// A payroll file number with its company code: "GFZ 000980", "#GFZ000980".
+// A payroll file number with its company code, as a resolution cites one: "GFZ 001716", "#GFZ001716".
 const GFZ_PREFIX = /^\s*#?\s*(?:file\s*#?\s*)?gfz\s*[-#]?\s*(\d{1,6})\s*$/i
 const RES_PREFIX = /^\s*(?:tb\s+|town\s+board\s+)?(?:resolution|reso?\.?)\s*(?:no\.?|number|#)?\s*#?\s*((?:20\d\d\s*-\s*)?\d{1,4})\s*$/i
 
@@ -602,6 +600,19 @@ export function identifierQuery(raw: string): string | null {
   const res = raw.match(RES_PREFIX)
   if (res) return res[1].replace(/\s+/g, '')
   return null
+}
+
+/**
+ * What a result says under a name. An employee's pay starts with the year's total; their job, overtime or raise is there only
+ * when the search asked about it, as on the pay list itself (lib/payroll-privacy.ts). Every other record says all it has.
+ */
+export function resultLine(e: RankEntry, matched: string[]): string {
+  const parts = e.x.split(' · ')
+  const total = e.t === 'payroll' || e.t === 'salary' ? parts.findIndex((p) => /^20\d\d (gross pay|authorized salary)$/.test(p)) : -1
+  if (total < 0) return e.x
+  const asked = (text: string) => { const words = new Set(indexTokens(text)); return matched.some((m) => words.has(m)) }
+  const [job, rest] = [parts.slice(0, total), parts.slice(total + 1)].map((p) => (asked(p.join(' ')) ? p : []))
+  return [...job, parts[total], ...rest].join(' · ')
 }
 
 export function searchEntries<T extends RankEntry>(entries: T[], raw: string, pool = 60): SearchOutcome<T> {

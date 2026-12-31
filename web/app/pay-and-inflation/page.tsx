@@ -396,7 +396,7 @@ export default function PayAndInflationPage() {
               on {HOURS[35].toLocaleString('en-US')} hours, though payroll has that job on 40 hours a week.
             </p>
             <p>
-              The {HOURLY.elected} elected offices, the police chief and captain, and three managers have no set hours on record. Managers’ agreements set a shortest week and pay nothing
+              The {HOURLY.elected} elected offices, the police chief and captain, and two managers have no set hours on record. Managers’ agreements set a shortest week and pay nothing
               extra for a longer one, so their real rate can be lower. The police officers’ contract schedules fewer days than a 40-hour week would,
               so <a href={`${base}/workforce-by-title/`}>an hour on duty</a> pays them more.
             </p>
