@@ -3,11 +3,11 @@
 import { useId, useMemo, useState } from 'react'
 import type { Kind, LookupRow, NextRow, Week } from '../lib/pay-and-inflation'
 
-// "Look up a salary" (/pay-and-inflation/): every salary on the 2026 list beside what the same job paid in 2019, or beside
-// the person's own first salary since then, both in 2026 dollars. A third view has everyone on the draft 2027 lists, beside
-// their 2026 pay and with no inflation in it. The reader picks which, and finds a job or a name. Today's pay is given by the
-// hour too, where payroll says how many hours a week it is for.
-// Amounts put in 2026 dollars have four figures, as everywhere on the site: the price index has no more to give.
+// "Look up a job or a person" (/pay-and-inflation/): every salary on the 2026 list beside what the same job paid in 2019, or
+// beside the person's own first yearly salary on a list since 2009, with what that pay would be now had it kept up with prices,
+// and with raises at private companies. A third view has everyone on the draft 2027 lists, beside their 2026 pay and with no
+// inflation in it. Today's pay is given by the hour too, where payroll says how many hours a week it is for.
+// Amounts put in 2026 dollars have four figures, as everywhere on the site: the indexes have no more to give.
 // On a phone each row is a name with its figures listed under it (site.css, .rbl-stack).
 
 const help = { color: 'var(--rbl-text-muted)', fontSize: 14, lineHeight: 1.5 } as const
@@ -28,42 +28,43 @@ function Hour({ pay, week, hours }: { pay: number; week: Week; hours: Record<35 
 }
 
 type View = 'job' | 'person' | 'next'
-/** One line of the table. `was` is the earlier pay in 2026 dollars, and `change` how much more or less the pay buys. */
-type Line = { kind: Kind; title: string; step: string | null; people: string[]; pay: number; week: Week; then: number | null; year: number | null; was: number | null; change: number | null; note: string | null }
+type Worth = Record<number, [prices: number, companies: number]>
+/** One line of the table. `was` is the earlier pay in 2026 dollars, `like` that pay with private companies' raises since, and `change` how much more or less the pay buys. */
+type Line = { kind: Kind; title: string; step: string | null; people: string[]; pay: number; week: Week; then: number | null; year: number | null; was: number | null; like: number | null; change: number | null; note: string | null; as: string | null }
 
-function lines(rows: LookupRow[], view: View, start: number, now: number, worth: Record<number, number>): Line[] {
+function lines(rows: LookupRow[], view: View, start: number, now: number, worth: Worth): Line[] {
   const all = new Map<string, Line>()
-  for (const [name, title, step, kind, pay, week, job, note, year, first] of rows) {
+  for (const [name, title, step, kind, pay, week, job, note, year, first, as] of rows) {
     const [then, from] = view === 'job' ? [job, start] : [first, year]
-    const was = then === null || from === null ? null : then * worth[from]
+    const [was, like] = then === null || from === null ? [null, null] : worth[from].map((w) => then * w)
     // Jobs that pay the same for the same step, rank or office share a line. People each have their own.
     const key = view === 'job' ? [title, step, pay, week, then].join('|') : name
     const line = all.get(key)
     if (line) line.people.push(name)
-    else all.set(key, { kind, title, step, people: [name], pay, week, then, year: from, was, change: was === null ? null : pay / was - 1, note: view === 'job' ? note : was === null ? `First on the list in ${now}.` : null })
+    else all.set(key, { kind, title, step, people: [name], pay, week, then, year: from, was, like, change: was === null ? null : pay / was - 1, note: view === 'job' ? note : was === null ? `First on the list in ${now}.` : null, as: view === 'person' ? as : null })
   }
   return Array.from(all.values())
 }
 /** The draft 2027 lists: each person's pay in 2026, and what 2027 would bring with any raise the draft adds to the list's. */
 const ahead = (rows: NextRow[]): Line[] => rows.map(([name, title, step, kind, week, was, list, raised]) => {
   const pay = raised ?? list
-  return { kind, title, step, people: [name], pay, week, then: was, year: null, was, change: was === null ? null : pay / was - 1, note: raised === null ? null : `Includes a separate raise of ${usd(raised - list)}.` }
+  return { kind, title, step, people: [name], pay, week, then: was, year: null, was, like: null, change: was === null ? null : pay / was - 1, note: raised === null ? null : `Includes a separate raise of ${usd(raised - list)}.`, as: null }
 })
 type Sort = 'loss' | 'gain' | 'pay' | 'name'
-const SORTS: Record<Sort, string> = { loss: 'Biggest loss first', gain: 'Biggest gain first', pay: 'Highest pay first', name: 'A to Z' }
+const SORTS: Record<Sort, string> = { loss: 'Furthest behind prices first', gain: 'Furthest ahead of prices first', pay: 'Highest pay first', name: 'A to Z' }
 const RAISE_SORTS: Record<Sort, string> = { ...SORTS, loss: 'Smallest raise first', gain: 'Biggest raise first' }
 const KINDS: Record<Kind, string> = { civilian: 'Civilian staff', police: 'Police', elected: 'Elected offices', manager: 'Managers' }
 
 function Difference({ row, even }: { row: Line; even: number }) {
   if (row.change === null || row.was === null) return null
   const gap = Math.round(Math.abs(row.pay - row.was) / 100) * 100
-  const word = row.change < 0 ? 'less' : 'more'
+  const [word, side] = row.change < 0 ? ['behind', 'less'] : ['ahead', 'more']
   if (Math.abs(row.change) <= even) return <><strong>About even</strong><span style={{ ...help, display: 'block' }}>{(Math.abs(row.change) * 100).toFixed(1)}% {word}</span></>
-  return <><strong className={`pi-${word}`}>{(Math.abs(row.change) * 100).toFixed(1)}% {word}</strong><span style={{ ...help, display: 'block' }}>{usd(gap)} a year</span></>
+  return <><strong className={`pi-${side}`}>{(Math.abs(row.change) * 100).toFixed(1)}% {word}</strong><span style={{ ...help, display: 'block' }}>{usd(gap)} a year</span></>
 }
 
 /** `status` is how the vote on the 2027 lists stands, with its verb ("are proposed, not yet voted on"), and `rise` how much prices rose in the latest year. */
-export default function PayLookup({ rows, next, worth, hours, start, now, even, rise, status }: { rows: LookupRow[]; next: NextRow[]; worth: Record<number, number>; hours: Record<35 | 40, number>; start: number; now: number; even: number; rise: number; status: string }) {
+export default function PayLookup({ rows, next, worth, hours, start, since, now, even, rise, status }: { rows: LookupRow[]; next: NextRow[]; worth: Worth; hours: Record<35 | 40, number>; start: number; since: number; now: number; even: number; rise: number; status: string }) {
   const id = useId()
   const [view, setView] = useState<View>('job')
   const listed = useMemo(() => (view === 'next' ? ahead(next) : lines(rows, view, start, now, worth)), [rows, next, view, start, now, worth])
@@ -99,8 +100,8 @@ export default function PayLookup({ rows, next, worth, hours, start, now, even, 
         <button type="button" aria-pressed={view === 'next'} onClick={() => choose('next')}>{now + 1} raises</button>
       </div>
       <p style={prose}>
-        {view === 'job' && <>What the same step, rank, office or title paid in {start}, whoever held it. This shows whether the job keeps up with prices.</>}
-        {view === 'person' && <>What each person earned the first time they were on the list, from {start} on. Moving up a step or being promoted counts here.</>}
+        {view === 'job' && <>What the same job paid in {start}, whoever held it, and what it would pay now if it had kept up.</>}
+        {view === 'person' && <>Each person’s first yearly salary on a Town list, from {since} on, and what it would be now if it had kept up. Steps and promotions count here, so most people are ahead.</>}
         {view === 'next' && <>What the draft salary lists would pay each person in {now + 1}, beside their {now} pay. The lists {status}. A step up, a promotion or a separate raise counts here. Prices rose {(rise * 100).toFixed(1)}% in {now}.</>}
       </p>
       <div style={{ display: 'grid', gap: 12, gridTemplateColumns: 'repeat(auto-fit,minmax(min(200px,100%),1fr))', marginBottom: 14 }}>
@@ -123,12 +124,12 @@ export default function PayLookup({ rows, next, worth, hours, start, now, even, 
         </div>
       </div>
       <p role="status" style={{ ...help, margin: '0 0 6px' }}>
-        {found.length === 0 ? `Nothing matches “${find.trim()}”.` : `${shown.length === found.length ? found.length : `${shown.length} of ${found.length}`} ${view === 'job' ? 'lines. People paid the same for the same step share one.' : 'people.'}`}
+        {found.length === 0 ? `Nothing matches “${find.trim()}”.` : found.length === 1 ? `1 ${view === 'job' ? 'line' : 'person'}.` : `${shown.length === found.length ? found.length : `${shown.length} of ${found.length}`} ${view === 'job' ? 'lines. People paid the same for the same step share one.' : 'people.'}`}
       </p>
       {found.length > 0 && (
         <div data-scroll-region style={{ overflowX: 'auto' }}>
           <table className="rbl-stack pi-table" style={{ width: '100%', borderCollapse: 'collapse', fontSize: 15 }}>
-            <caption className="rbl-sr-only">{view === 'job' ? `Each job’s ${start} pay in ${now} dollars, beside its ${now} pay` : view === 'person' ? `Each person’s first salary in ${now} dollars, beside their ${now} pay` : `Each person’s ${now} pay, beside the pay proposed for ${now + 1}`}</caption>
+            <caption className="rbl-sr-only">{view === 'job' ? `Each job’s ${start} pay, its ${now} pay, and what it would be had it kept up` : view === 'person' ? `Each person’s first salary, their ${now} pay, and what it would be had it kept up` : `Each person’s ${now} pay, beside the pay proposed for ${now + 1}`}</caption>
             <thead>
               <tr>
                 <th scope="col" style={{ ...th, textAlign: 'left' }}>{view === 'job' ? 'Job' : 'Person'}</th>
@@ -141,9 +142,10 @@ export default function PayLookup({ rows, next, worth, hours, start, now, even, 
                 ) : (
                   <>
                     <th scope="col" style={th}>{view === 'job' ? `Paid in ${start}` : 'First salary'}</th>
-                    <th scope="col" style={th}>In {now} dollars</th>
                     <th scope="col" style={th}>Pays in {now}</th>
-                    <th scope="col" style={th}>What it buys</th>
+                    <th scope="col" style={th}>If it had kept up with prices</th>
+                    <th scope="col" style={th}>If it had grown like private pay</th>
+                    <th scope="col" style={th}>Beside prices</th>
                   </>
                 )}
               </tr>
@@ -154,6 +156,7 @@ export default function PayLookup({ rows, next, worth, hours, start, now, even, 
                   <th scope="row" style={{ ...td, textAlign: 'left', fontWeight: 400 }}>
                     <span style={{ display: 'block', color: 'var(--rbl-text-strong)', fontWeight: 700 }}>{view === 'job' ? r.title : r.people[0]}</span>
                     <span style={{ ...help, display: 'block' }}>{view === 'job' ? [r.step, several(r)].filter(Boolean).join(' · ') : [r.title, r.step && r.step[0].toLowerCase() + r.step.slice(1)].filter(Boolean).join(', ')}</span>
+                    {r.as && <span style={{ ...help, display: 'block' }}>Started as {r.as}</span>}
                     {r.note && <span style={{ ...help, display: 'block' }}>{r.note}</span>}
                   </th>
                   {view === 'next' ? (
@@ -169,19 +172,21 @@ export default function PayLookup({ rows, next, worth, hours, start, now, even, 
                         ))}
                       </td>
                     </>
-                  ) : r.then === null || r.was === null ? (
+                  ) : r.then === null || r.was === null || r.like === null ? (
                     <>
                       <td data-label={view === 'job' ? `Paid in ${start}` : 'First salary'} style={num}>Not compared</td>
-                      <td className="pi-blank" style={num} />
                       <td data-label={`Pays in ${now}`} style={num}>{usd(r.pay)}<Hour pay={r.pay} week={r.week} hours={hours} /></td>
+                      <td className="pi-blank" style={num} />
+                      <td className="pi-blank" style={num} />
                       <td className="pi-blank" style={num} />
                     </>
                   ) : (
                     <>
                       <td data-label={view === 'job' ? `Paid in ${start}` : 'First salary'} style={num}>{usd(r.then)}{view === 'person' && <span style={{ ...help, display: 'block' }}>in {r.year}</span>}</td>
-                      <td data-label={`In ${now} dollars`} style={num}>{four(r.was)}</td>
-                      <td data-label={`Pays in ${now}`} style={num}>{usd(r.pay)}<Hour pay={r.pay} week={r.week} hours={hours} /></td>
-                      <td data-label="What it buys" style={num}><Difference row={r} even={even} /></td>
+                      <td data-label={`Pays in ${now}`} style={num}><strong>{usd(r.pay)}</strong><Hour pay={r.pay} week={r.week} hours={hours} /></td>
+                      <td data-label="Kept up with prices" style={num}>{four(r.was)}</td>
+                      <td data-label="Grown like private pay" style={num}>{four(r.like)}</td>
+                      <td data-label="Beside prices" style={num}><Difference row={r} even={even} /></td>
                     </>
                   )}
                 </tr>
