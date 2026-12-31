@@ -253,7 +253,7 @@ export const deploymentOptions: DeploymentOption[] = [
     title: 'Pay down BAN principal ahead of schedule',
     amount: banPayments2027?.principal ?? 0,
     detail: banPayments2027?.principal
-      ? `The same fund budgets ${usd0(banPayments2027.principal)} of BAN principal for 2027. An extra payment of that size, on top of the scheduled one, would shrink what the Town must later convert to long-term bonds, and the interest on it. The Town retired its Town Square note in August 2026; its Town Hall note, $19,250,000 when it matured in February 2026, must be converted to bonds by February 2028.`
+      ? `The same fund budgets ${usd0(banPayments2027.principal)} of BAN principal for 2027. An extra payment of that size, on top of the scheduled one, would shrink what the Town must later convert to long-term bonds, and the interest on it. The Town retired its Town Square note in August 2026; its Town Hall note, renewed at $18,500,000 in February 2026, must be converted to bonds by February 2028.`
       : 'The 2027 Budget Supplement has not been read yet, so the BAN principal is not counted here.',
   },
   {

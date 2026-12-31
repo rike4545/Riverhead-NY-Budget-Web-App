@@ -62,6 +62,10 @@ if (!pageText(2025, o.page + 1).includes(fmt(o.netChange))) fail('OPEB net chang
 if (!pageText(2025, o.page + 1).includes(`${o.discountRatePct}% discount rate`)) fail(`OPEB discount rate ${o.discountRatePct}% is not on the next page`)
 const d = AUDIT_2025.debtLimit
 for (const v of [d.subjectToLimit, d.aggregate, d.authorizedUnissued]) { onPage(2025, d.page, v, 'debt-limit note'); figures++ }
+const n = AUDIT_2025.noteRenewal
+const inFull = (iso) => new Date(`${iso}T12:00:00Z`).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' })
+if (!squash(pageText(2025, n.page)).includes(`On ${inFull(n.issued)}, the Town issued a bond anticipation note in the amount of $${fmt(n.amount)} with an interest rate of ${n.ratePct}%, and a premium on issuance of $${fmt(n.premium)}. The bond anticipation note matures on ${inFull(n.matures)}.`)) fail(`the 2026 renewal of the Town Hall note is not on p. ${n.page} as typed`)
+figures += 4
 for (const v of [d.limit, d.governmentalBonds, d.waterBonds, d.efcBonds, d.bans]) { onPage(2025, d.limitPage, v, 'MD&A debt'); figures++ }
 if (!pageText(2025, d.page).includes(`${d.pct}%`)) fail(`The debt-limit share ${d.pct}% is not on p. ${d.page}`)
 if (d.governmentalBonds + d.bans !== d.subjectToLimit) fail('Governmental bonds and BANs do not add to the debt subject to the limit')

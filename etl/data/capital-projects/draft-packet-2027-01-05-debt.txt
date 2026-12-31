@@ -1,0 +1,350 @@
+Debt pages from the Town Board's draft agenda packet for January 5, 2027.
+Source: "Pre-Final Draft Agenda Packet 1-5-2027", published December 30, 2026.
+Page: https://riverheadny.portal.civicclerk.com/event/6446/files/agenda/12718
+SHA-256 02347b660b6a5fa4ed03432b5755331a459bc0b19c30283c0ad50785aa990f28, 352 pages.
+Kept here: page 153 (the financial advisor's fees), 225 (the resolution on bond counsel), 228 (Schedule A, Authorized And Unissued Debt),
+229 to 232 (Orrick's fees for 2027 to 2029) and 294 to 296 (the ambulance building's bond resolution and its notice).
+Text: pdftotext -layout, one page at a time. Lines that held only a letter or two of the diagonal "Pre-Final Draft" mark, blank lines and
+email addresses are left out. Nothing here has been voted on.
+
+===== packet page 153
+                                                  APPENDIX B
+                                             FEES AND EXPENSES
+         The fees for our services for capital project financings will not exceed the following: Serial Bonds - $9,700
+for each bond issue plus $0.60 per $1,000 thereafter, prior to the reduction of premium; Refunding Serial Bonds -
+$15,800 for each bond issue plus $1.75 per $1,000 thereafter, based on total proceeds; Bond Anticipation Notes –
+Base fee of $6,700 for each note plus $0.60 per $1,000 thereafter; Lease financings - $7,500; Environmental
+Facilities Corporation Financings plus $0.75 per $1,000 over $3,000,000. The fee for general consulting services
+will be $150 per hour with the terms of the service agreed upon prior to the engagement.
+        The fee for preparation and filing of the Statement of Annual Financial and Operating Information in
+accordance with SEC Rule 15c2-12, and the Town’s Continuing Disclosure Undertaking will be $2,650. There is
+no charge for the filing of material event notices.
+        All of the above fees represent our experience in working with local governments for the last several years,
+a general understanding of the capital project plans and the necessary time expected to execute each transaction. It
+should be noted that these fees represent a “not to exceed” amount. Munistat has historically discounted much of
+the above fees due to size, the issuance of more than one bond issue in a given year, or single-purpose borrowings.
+        The fee for our services includes all out-of-pocket expenses. Other normal issuing costs, such as bond
+counsel fees, rating agency fees and publication of resolutions and Notices of Sale are billed directly to the Town
+by the respective parties.
+        Munistat Services, Inc. will not charge to attend meetings of the Board, work sessions, meetings with bond
+counsel, ratings agencies, or any other meetings associated with a capital project. We do not charge any fees for
+services delivered prior to a referendum, including preparation of estimated debt service and tax rate impact
+schedules. There will be no charge until, and unless the closing of the bonds or notes take place.
+                                                                                                            Page 153 of 352
+
+===== packet page 225
+1/5/2027                                                                                   X.50.
+                                    TOWN OF RIVERHEAD
+                                        TB Resolution
+  AUTHORIZES THE SUPERVISOR TO EXECUTE A PROFESSIONAL SERVICES AGREEMENT FOR
+                                 BOND COUNSEL
+                             None offered the following resolution,
+                                which was seconded by None
+       WHEREAS, the Town of Riverhead, by and through the Office of the Financial
+Administrator, determined that the Town would like to utilize Bond Counsel services of Orrick,
+Herrington & Sutcliffe, LLP who have extensive experience in advising municipalities with regard
+to public sale bond issues, private and negotiated sale serial bond issues, statutory installment
+bonds, bond anticipation notes and cash flow financing; and
+        WHEREAS, the Financial Administrator and Town Attorney’s office recommend that the
+Town approve and authorize a professional services agreement with Orrick, Herrington &
+Sutcliffe, LLP for the services described above; and
+       WHEREAS, in addition to Orrick, Herrington & Sutcliffe, LLP, the Financial Administrator
+recommends that Hawkins, Delafield and Wood, LLP continue as bond counsel limited to the
+projects and completion of projects listed in Schedule A annexed hereto.
+        NOW, THEREFORE, BE IT RESOLVED, that the Town Board hereby authorizes the
+Supervisor to execute an agreement with Orrick, Herrington & Sutcliffe, LLP, subject to approval
+by the Office of the Town Attorney; and be it further,
+      RESOLVED, that the Town shall continue to retain Hawkins, Delafield and Wood, LLP as
+bond counsel limited to the projects and completion of projects as noted in Schedule A annexed
+hereto; and be it further,
+        RESOLVED, that the Town Clerk is hereby directed to forward a certified copy of this
+resolution to Hawkins, Delafield and Wood, LLP, [email left out] Orrick, Herrington &
+Sutcliffe, LLP, [email left out] and the Finance Department and the Office of the Town
+Attorney; and be it further
+         RESOLVED, that all Town Hall Departments may review and obtain a copy of this
+resolution from the electronic storage device and, if needed, a certified copy of same may be
+obtained from the Office of the Town Clerk.
+                                                                                        Page 225 of 352
+
+===== packet page 228
+                                          SCHEDULE A
+                                       Town of Riverhead
+                                  Authorized And Unissued Debt
+   Date                               Projects to be Funded                       Project              Unissued           Bond
+Authorized                                   Purpose                     TBR        #       Expires   12/31/2026         Counsel
+3/19/2019    Plant #5 Manganese Removal                               2019-209    81951      2029       2,772,772.00      Orrick
+ 5/7/2019    Test Well Program                                        2019-352    81851      2029         74,969.00       Orrick
+ 5/7/2019    Plant 4 Rehab                                            2019-352    81953      2029        113,903.00       Orrick
+ 5/7/2019    Well #2A and Plant Rehab                                 2019-352    81855      2029           4,000.00      Orrick
+12/1/2020    Water District Plant 10 Storage Tank                     2020-621    82055      2030        186,387.00       Orrick
+ 4/6/2021    Parking District Parking Lots                            2021-201    52104      2031         76,886.00       Orrick
+10/19/2021   PFOS at Well 5-1 (Water Project List #11A)               2021-652    82050      2031       1,316,000.00      Orrick
+10/19/2021   Rehab of Route 58 Elevated Storage Tank                  2021-652    82124      2031        280,000.00       Orrick
+10/19/2021   Increase and Improvements of the Water District          2021-652    82124      2031        890,000.00       Orrick
+5/18/2022    Class A Biosolids Facility                               2022-385    82210      2032      10,500,000.00      Orrick
+ 8/2/2022    4-6 West Second Street Purchase (BAN)                    2022-548    12223      2032      18,500,000.00      Orrick
+ 6/4/2024    Class A Biosolids Facility-amended bond authorization    2024-552    82210      2032       8,150,000.00      Orrick
+ 7/2/2024    Wellhead treatment for removal of PFA at Well 5-2A       2024-629    82308      2034       2,260,000.00     Hawkins
+                                                                                                        2,350,000.00
+3/18/2025    Rehab of electrical systems at Plant 7                   2025-273    82424      2035                        Hawkins
+10/7/2025    Improvements to 200 Howell Ave for Town Justice Court    2025-856    12407      2035       6,500,000.00     Hawkins
+ 4/7/2026    Construction of a New Highway Barn in Wading River       2026-357    12503      2036       1,880,000.00     Hawkins
+5/20/2026    Class A Biosolids Facility-amended bond authorization    2026-472    82210      2036       2,476,840.00      Orrick
+ 9/1/2026
+ 1/5/2027    Ambulance Building Project
+                                                                      2026-833/
+                                                                      2027-TBD    12506      2036       8,100,000.00     Hawkins
+                                                                                                                       Page 228 of 352
+
+===== packet page 229
+                           ORRICK, HERRINGTON & SUTCLIFFE LLP
+                        GENERAL OBLIGATION FEE SCHEDULE (2027-2029)
+                                       TOWN OF RIVERHEAD
+                                    BOND ANTICIPATION NOTES
+Principal Amount                       Fee
+Up to                    $ 99,000      $ 730
+$100,000           to    $299,000      $ 955
+$300,000           to    $599,000      $1,065
+$600,000           to    $799,000      $1,300
+$800,000           to    $999,999      $2,265
+$1,000,000 to $1,999,999            $ 2,265     plus $0.75 per $1,000 on amount over $1,000,000
+$2,000,000 to $2,999,999            $ 3,090     plus $0.65 per $1,000 on amount over $2,000,000
+$3,000,000 to $3,999,999            $ 4,340     plus $0.55 per $1,000 on amount over $3,000,000
+$4,000,000 to $19,999,999           $ 7,215     plus $0.50 per $1,000 on amount over $4,000,000
+$20,000,000 to $49,999,999          $17,735     plus $0.40 per $1,000 on amount over $20,000,000
+$50,000,000 and up                  $31,760     plus $0.35 cents per $1,000 on amount over $50,000,000
+PLUS           $225 for each extra set of closing papers (separate purchasers).
+PLUS           A one-time charge of $260 for the drafting of any bond resolution, $700 for multipurpose
+               bond resolutions (if not previously billed).
+PLUS           $655 for review of Notice of Sale/Official Statement.
+PLUS           $300 for Material Events or Continuing Disclosure certification.
+PLUS           $300 for bond tax law review including Construction Election Certificate determining to
+                    pay penalty or arbitrage rebate for construction projects, if applicable.
+                          NO INCIDENTAL FEES OR EXPENSE CHARGES
+                                         NO HOURLY RATES
+                                       24/7/365 ACCESSIBILITY
+4208-6787-8263.1
+                                                                                                   Page 229 of 352
+
+===== packet page 230
+                                    CASH FLOW FINANCINGS
+    Budget or Deficiency Notes:      Base fee $3,750 plus $0.75 per $1,000.
+    RANs:                            Base fee $3,750, plus $0.75 per $1,000 for the first $10,000,000,
+                                     55 cents per $1,000 for the next $30,000,000 and 45 cents per
+                                     $1,000 thereafter.
+    TANs:                            Base fee $3,750, plus $1.00 per $1,000 for the first $10,000,000,
+                                     55 cents per $1,000 for the next $30,000,000 and 45 cents per
+                                     $1,000 thereafter.
+PLUS           $655 for review of Notice of Sale/Official Statement.
+PLUS           $300 for Material Events or Continuing Disclosure (SEC Rule 15c2-12) certification.
+PLUS           $300 for bond tax law review. (IRS Arbitrage rules)
+               No charge for RAN/TAN resolutions.
+                         NO INCIDENTAL FEES OR EXPENSE CHARGES
+                                        NO HOURLY RATES
+                                      24/7/365 ACCESSIBILITY
+4208-6787-8263.1
+                                                                                                 Page 230 of 352
+
+===== packet page 231
+                                   BOND ISSUES (PUBLIC SALE)
+               $6,375    base fee PLUS (if applicable):
+1)             $655      Review of Official Statement.
+2)             $375      Review of bond insurance documents, if applicable.
+3)             $300      Continuing Disclosure certification (SEC Rule 15c2-12).
+4)             $300      Bond Tax Law Review including Construction Election Certificate (IRS
+                         Arbitrage Rule) determining to pay penalty or arbitrage rebate for construction
+                         projects, with Arbitrage Certificate, if applicable.
+5)             $1.30/$1,000 principal amount of the issue up to and including the first $15,000,000
+                     principal amount of the bond issue.
+6)             $1.10/$1,000 principal amount above $15,000,000 to $50,000,000.
+7)             $0.95/$1,000 thereafter.
+8)             A one-time charge of $260 for the drafting of any bond resolution, $525 for multipurpose
+               bond resolutions (if not previously billed).
+                          NO INCIDENTAL FEES OR EXPENSE CHARGES
+                                           NO HOURLY RATES
+                                          24/7/365 ACCESSIBILITY
+               SERIAL BOND ISSUES LESS THAN $5,000,000 (PRIVATE SALE)
+The same fee schedule and billing procedure set forth for Bond Issues (Public Sale) shall apply for
+bond issues with a principal amount of less than $5,000,000 sold at private sale, except that the base
+fee shall be $5,060 for issues sold on a non-competitive basis (hence, no Notice of Bond Sale) and
+$5,625 for issues sold on a competitive basis (necessitating a Notice of Bond Sale). Additional fee for
+sale of bonds to DASNY or EFC, to be approved in advance.
+             SERIAL BOND ISSUES $5,000,000 AND OVER (NEGOTIATED SALE)
+            (E.G., ADVANCE REFUNDINGS, DISCOUNT, DASNY OR EFC BONDS)
+Same as for public sale with the addition of negotiated fee for time expended in connection with
+documents, conferences and other matters relating to issue. To be approved in advance. Additional
+fee for sale of bonds to DASNY or EFC, to be approved in advance.
+                          NO INCIDENTAL FEES OR EXPENSE CHARGES
+                                           NO HOURLY RATES
+                                          24/7/365 ACCESSIBILITY
+4208-6787-8263.1
+                                                                                                   Page 231 of 352
+
+===== packet page 232
+                                 STATUTORY INSTALLMENT BONDS
+              $3,560 base fee.
+PLUS          $1.10/$1,000 principal amount of the issue.
+PLUS          A one-time charge of $260 for the drafting of any bond resolution, $525 for multi-purpose
+              bond resolutions (if not previously billed).
+                          NO INCIDENTAL FEES OR EXPENSE CHARGES
+                                         NO HOURLY RATES
+                                       24/7/365 ACCESSIBILITY
+                     DISTRICT PROCEEDINGS/ELECTION PROCEEDINGS
+$5,625        for Town or County district formation proceedings.
+$2,625        to assist Town or County Attorney with Application for State Comptroller to approve
+              district establishment
+$5,625        for Town district consolidation proceedings.
+$1,875        for Town district Section 202-b or County district Section 268 improvement proceedings.
+$1,875        for School District proposition election proceedings or Town, Village or Fire District
+              election proceedings for bond resolution referendum, or Town district establishment
+              referendum.
+$5,625        for BOCES unanimous consent election proceedings and intermunicipal agreement.
+                          NO INCIDENTAL FEES OR EXPENSE CHARGES
+                                         NO HOURLY RATES
+                                       24/7/365 ACCESSIBILITY
+                                           HOURLY RATES
+All billings will be on the basis of this fee schedule without the addition of hourly rates for attorneys
+or paralegals, unless the express written permission of the client, in advance of performance of any
+duties to be based on hourly rates, has been obtained.
+                     NO TIME CHARGES TO TALK ON THE TELEPHONE OR
+                           VIDEO CALLS OR EXCHANGE EMAILS
+                          NO INCIDENTAL FEES OR EXPENSE CHARGES
+                                       24/7/365 ACCESSIBILITY
+4208-6787-8263.1
+                                                                                                       Page 232 of 352
+
+===== packet page 294
+1/5/2027                                                                                       X.61.
+                                     TOWN OF RIVERHEAD
+                                          TB Resolution
+   BOND RESOLUTION OF THE TOWN OF RIVERHEAD, NEW YORK, ADOPTED JANUARY 5, 2027,
+ APPROPRIATING $14,100,000.00 FOR THE INCREASE AND IMPROVEMENT OF FACILITIES OF THE
+ RIVERHEAD AMBULANCE DISTRICT, INCLUDING THE EXPENDITURE OF $6,000,000.00 AVAILABLE
+    FUNDS TO PAY A PART OF SAID APPROPRIATION; AND AUTHORIZING THE ISSUANCE OF
+         $8,100,000.00 BONDS TO FINANCE THE BALANCE OF SAID APPROPRIATION
+                              None offered the following resolution,
+                                 which was seconded by None
+        WHEREAS, following preparation of a report and an estimate of cost for the increase and
+improvement of facilities of the Riverhead Ambulance District (herein referred to as the
+“District”), in the Town of Riverhead (herein called the “Town”), in the County of Suffolk, New
+York, and after a public hearing duly called and held, the Town Board of the Town determined
+that it is in the public interest to increase and improve the facilities of the District, and ordered
+that such facilities be so increased and improved.
+       NOW, THEREFORE, BE IT RESOLVED, BY THE TOWN BOARD OF THE TOWN OF
+RIVERHEAD, IN THE COUNTY OF SUFFOLK, NEW YORK (by the favorable vote of not less
+than two-thirds of all the members of said Board) AS FOLLOWS:
+         Section 1. The Town hereby appropriates the amount of $14,100,000.00, for the increase
+and improvement of facilities of the District, consisting of the construction of a new ambulance
+building to be located on the site as the existing ambulance building, including any ancillary or
+related work in connection therewith. The estimated maximum cost thereof, including
+preliminary costs and costs incidental thereto and the financing thereof, is $14,100,000.00. The
+plan of financing includes the expenditure of $6,000,000.00 in available funds to pay a part of
+said appropriation and the issuance of bonds in the amount of $8,100,000.00 to pay the balance
+of said cost and the assessment, levy and collection of assessments upon the several lots and
+parcels of land within the District which the Town Board shall deem especially benefited by said
+facilities, so much upon and from each as shall be in just proportion to the amount of benefit
+which the improvement shall confer upon the same.
+        Section 2. Bonds of the Town are hereby authorized to be issued in the principal amount
+of not to exceed $8,100,000.00 pursuant to the provisions of the Local Finance Law, constituting
+Chapter 33-a of the Consolidated Laws of the State of New York (herein called the “Law”).
+       Section 3. The following additional matters are hereby determined and stated:
+(a) The period of probable usefulness of the object or purpose for which said bonds are
+authorized to be issued, within the limitations of Section 11.00 a. 11 (a) (2) of the Law, is twenty-
+five (25) years.
+(b) The proceeds of the bonds herein authorized and any bond anticipation notes issued in
+anticipation of said bonds may be applied to reimburse the Town for expenditures made after
+the effective date of this resolution. The foregoing statement of intent with respect to
+reimbursement is made in conformity with Treasury Regulation Section 1.150-2 of the United
+States Treasury Department.
+                                                                                            Page 294 of 352
+
+===== packet page 295
+(d) The proposed maturity of the serial bonds authorized by this resolution will exceed five (5)
+years.
+       Section 4. Each of the bonds authorized by this resolution and any bond anticipation
+notes issued in anticipation of the sale of said bonds shall contain the recital of validity as
+prescribed by Section 52.00 of the Law and said bonds and any notes issued in anticipation of
+said bonds shall be general obligations of the Town, payable as to both principal and interest by
+general tax upon all the taxable real property within the Town. The faith and credit of the Town
+are hereby irrevocably pledged to the punctual payment of the principal of and interest on said
+bonds and any notes issued in anticipation of the sale of said bonds and provision shall be
+made annually in the budget of the Town by appropriation for (a) the amortization and
+redemption of the bonds and any notes in anticipation thereof to mature in such year and (b) the
+payment of interest to be due and payable in such year.
+       Section 5. Subject to the provisions of this resolution and of the Law and pursuant to the
+provisions of Section 21.00 of the Law relative to the authorization of the issuance of bonds with
+substantially level or declining annual debt service, Section 30.00 relative to the authorization of
+the issuance of bond anticipation notes and Section 50.00 and Sections 56.00 to 60.00 and
+168.00 of the Law, the powers and duties of the Town Board as to authorizing bond anticipation
+notes and prescribing the terms, form and contents and as to the sale and issuance of the
+bonds herein authorized, and of any bond anticipation notes issued in anticipation of said bonds,
+and the renewals of said bond anticipation notes, and as to executing contracts for credit
+enhancements and providing for substantially level or declining annual debt service, are hereby
+delegated to the Supervisor, the chief fiscal officer of the Town.
+        Section 6. The validity of the bonds authorized by this resolution, and of any notes issued
+in anticipation of said bonds, may be contested only if:
+               (a) such obligations are authorized for an object or purpose for which the Town is
+                      not authorized to expend money, or
+              (b) the provisions of law which should be complied with at the date of the
+                     publication of such resolution, or a summary thereof, are not substantially
+                     complied with, and
+an action, suit or proceeding contesting such validity is commenced within twenty days after the
+date of such publication, or
+              (c) such obligations are authorized in violation of the provisions of the constitution.
+       Section 7. This resolution shall take effect immediately and the Town Clerk is hereby
+authorized and directed to publish this bond resolution, in summary, in the official newspaper(s)
+of the Town, together with the Town Clerk’s statutory notice in the form prescribed by Section
+81.00 of the Local Finance Law of the State of New York.
+       The adoption of the foregoing Resolution was duly put to a vote on roll call, which
+resulted as follows:
+       Supervisor Jerome Halpin voting______________
+       Board Member Kenneth Rothwell voting______________
+       Board Member Robert Kern voting______________
+       Board Member Denise Merrifield voting______________
+       Board Member Joann Waski voting______________
+The Resolution was declared adopted.
+                                                                                            Page 295 of 352
+
+===== packet page 296
+                                         CERTIFICATE
+I, JAMES M. WOOTEN, Town Clerk of the Town of Riverhead, in the County of Suffolk, State of
+New York, HEREBY CERTIFY that the foregoing annexed resolution of the Town Board of said
+Town adopted at a meeting duly called and held on January 5, 2027, has been compared by me
+with the original resolution as officially recorded in my office in the Minute Book of said Town
+Board and is a true, complete and correct copy thereof and of the whole of said resolution.
+               IN WITNESS WHEREOF, I have hereunto set my hand and affixed the corporate
+                                            seal of said Town this 5th day of January, 2027.
+                                      (SEAL)
+                                      James M. Wooten, Town Clerk
+                                      Town of Riverhead
+                                                        NOTICE
+The resolution, a summary of which is published herewith, has been adopted on the 5th day of
+January, 2027, and the validity of the obligations authorized by such resolution may be hereafter
+contested only if such obligations were authorized for an object or purpose for which the Town
+of Riverhead, in the County of Suffolk, New York is not authorized to expend money or if the
+provisions of law which should have been complied with as of the date of publication of this
+notice were not substantially complied with, and an action, suit or proceeding contesting such
+validity is commenced within twenty days after the publication of this notice, or such obligations
+were authorized in violation of the provisions of the constitution.
+                               BY ORDER OF THE TOWN BOARD
+                                 OF THE TOWN OF RIVERHEAD
+                                         James M. Wooten
+                                             Town Clerk
+BOND RESOLUTION OF THE TOWN OF RIVERHEAD, NEW YORK, ADOPTED
+JANUARY 5, 2027, APPROPRIATING $14,100,000 FOR THE INCREASE AND
+IMPROVEMENT OF FACILITIES OF THE RIVERHEAD AMBULANCE DISTRICT,
+INCLUDING THE EXPENDITURE OF $6,000,000 AVAILABLE FUNDS TO PAY A
+PART OF SAID APPROPRIATION; AND AUTHORIZING THE ISSUANCE OF
+$8,100,000 BONDS TO FINANCE THE BALANCE OF SAID APPROPRIATION
+The object or purpose for which the bonds are authorized is the increase and improvement of
+facilities of the Riverhead Ambulance District at the estimated total cost of $14,100,000.00,
+consisting of the construction of a new ambulance building to be located on the site as the
+existing ambulance building, including any ancillary or related work in connection therewith at
+the estimated maximum cost of $14,100,000.00.
+The amount of obligations to be issued is $8,100,000.00, with available funds in the amount of
+$6,000,000 to pay the balance of said appropriation.
+The period of probable usefulness is twenty-five (25) years.
+A complete copy of the Bond Resolution summarized above shall be available for public
+inspection during normal business hours at the office of the Town Clerk, Town Hall, 4 West
+Second Street, Riverhead, New York.
+                                                                                         Page 296 of 352

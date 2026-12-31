@@ -65,9 +65,10 @@ export const debtIssues: DebtIssue[] = [
     beginning2025: 20_000_000,
     principalPaid2025: 750_000,
     outstanding: 19_250_000,
+    rate: '3.50%',
     activity: 'governmental',
     note:
-      'The single largest thing the Town owes. State law gives a capital BAN five years from its original issue date to be converted into long-term bonds, which puts the conversion deadline at February 2028. The COVID-era seven-year extension (Chapter 157 of the Laws of 2020) does not reach this note: it applies only to BANs originally issued in calendar years 2015 through 2021, and this one was issued in 2023.',
+      'The single largest thing the Town owes. The Town paid $750,000 of it in February 2026 and renewed the other $18,500,000 for a year at 3.25%, so it next comes due on February 19, 2027. State law gives a capital BAN five years from its original issue date to be converted into long-term bonds, which puts the conversion deadline at February 2028. The COVID-era seven-year extension (Chapter 157 of the Laws of 2020) does not reach this note: it applies only to BANs originally issued in calendar years 2015 through 2021, and this one was issued in 2023.',
   },
   {
     kind: 'bond',
@@ -170,6 +171,7 @@ export const debtIssues: DebtIssue[] = [
     beginning2025: 2_800_000,
     principalPaid2025: 75_000,
     outstanding: 2_725_000,
+    rate: '4.00%',
     activity: 'governmental',
     note:
       'Issued August 2021, so the usual five-year conversion limit did not bind it: a BAN first issued between 2015 and 2021 may be renewed for seven years under Chapter 157 of the Laws of 2020. The Town could have carried it to 2028 and chose not to, retiring it in August 2026 with the proceeds of the Petrocelli parcel sale.',
@@ -281,7 +283,7 @@ export const debtProfile = {
 // things the Town's own record shows happening after the shutter closed, and
 // they matter because both notes reached their maturity dates during 2026.
 export const sinceBalanceSheet = {
-  asOf: 'December 15, 2026',
+  asOf: 'December 30, 2026',
   events: [
     {
       date: 'March 18, 2025',
@@ -296,10 +298,22 @@ export const sinceBalanceSheet = {
       source: 'Town Board meeting of October 7, 2025: adopted unanimously.',
     },
     {
-      date: 'February 20, 2026',
-      what: 'The $19,250,000 Town Hall BAN reached its maturity date',
-      why: 'A note that matures is either paid off or renewed. The Town has until February 2028, five years from the original 2023 issue, to convert it into long-term bonds.',
-      source: '2025 Annual Financial Report, Statement of Indebtedness Debt Records.',
+      date: 'February 19, 2026',
+      what: 'The Town Hall BAN was renewed for another year, at $18,500,000',
+      why: 'The $19,250,000 note came due on February 20, 2026. The Town sold a new one for $750,000 less, at 3.25% interest, and buyers paid $170,000 above its face value. It comes due on February 19, 2027. The Town has until February 2028, five years from the original 2023 issue, to turn it into long-term bonds.',
+      source: '2025 audited financial statements, Note 5, Subsequent Events (September 1, 2026 agenda packet, page 174).',
+    },
+    {
+      date: 'April 7, 2026',
+      what: 'Resolution 2026-357: up to $1,880,000 of bonds for a new highway barn in Wading River',
+      why: 'Authorized, not yet issued.',
+      source: 'Town Board meeting of April 7, 2026: adopted unanimously.',
+    },
+    {
+      date: 'May 20, 2026',
+      what: 'Resolution 2026-472: up to $2,476,840 more of bonds for the sewer plant’s sludge project',
+      why: 'The third approval for the same project, after $10,500,000 in 2022 and $8,150,000 in 2024. The State agency that lends for sewer work asked for a cushion against rising construction costs. The same night, Resolution 2026-473 put a $2,000,000 federal grant and $800,000 of sewer savings toward it. Authorized, not yet issued.',
+      source: 'Town Board meeting of May 20, 2026: both adopted unanimously.',
     },
     {
       date: 'July 7, 2026',
@@ -339,7 +353,7 @@ export const sinceBalanceSheet = {
     },
   ],
   caveat:
-    'The budget adjustments name the money moved: $7,305,000 toward the 2018 refunding bonds (resolution 2026-642) and $1,996,718 to debt service for the Town Square note (resolution 2026-762). But no financial report covering 2026 has been filed yet, so the balances on this page are the audited December 31, 2025 figures, and the true figures today are lower by whatever was paid.',
+    'The budget adjustments name the money moved: $7,305,000 toward the 2018 refunding bonds (resolution 2026-642) and $1,996,718 to debt service for the Town Square note (resolution 2026-762). But no financial report covering 2026 has been filed yet, so the balances on this page are the audited December 31, 2025 figures, and the true figures today are lower by whatever was paid. The Town’s own list of December 30, 2026, below, has the Town Hall note at $18,500,000 and no longer has the Town Square note.',
 }
 
 // Bonds with "Riverhead" in the issuer's name that are not the Town's debt.

@@ -1,0 +1,93 @@
+Bond counsel for 2026: Town Board Resolution 2026-37 and the price list it adopted, from the agenda packet for January 6, 2026.
+Source: https://riverheadny.portal.civicclerk.com/ (CivicClerk file 10512), 252 pages, SHA-256 33212f3feddab115e83323c8f53344a4c01469ef20f19a3da0b68cb6d0e8065c.
+Kept here: packet pages 116 (the resolution and its vote), 118 and 119 (the price list).
+Text: pdftotext -layout, one page at a time, without blank lines. The price list is a scan with a text layer, so some dollar signs read
+as "S" ("S.65" is $.65) and one amount reads "$2.1 OO" ($2,100).
+
+===== packet page 116
+1/6/2026                                                                            VIII.37.
+                                                                                  ADOPTED
+                                  TOWN OF RIVERHEAD
+                                  TB Resolution 2026-37
+                                 APPOINTS BOND COUNSEL
+                    Councilman Rothwell offered the following resolution,
+                        which was seconded by Councilman Kern
+      NOW THEREFORE BE IT RESOLVED, that Hawkins, Delafield and Wood, LLP is
+hereby reappointed as Bond Counsel to the Town of Riverhead and that the Town Board hereby
+approves the attached rate schedule, and be it further
+       RESOLVED, that all Town Hall Departments may review and obtain a copy of this
+resolution from the electronic storage device and, if needed, a certified copy of same may be
+obtained from the Office of the Town Clerk.
+                                          THE VOTE
+ RESULT:   Adopted
+ MOVER:    Councilman Kenneth Rothwell
+ SECONDER: Councilman Robert Kern
+ AYES:     Jerry Halpin, Kenneth Rothwell, Robert Kern, Denise Merrifield, Joann Waski
+ NAYS:     None
+                                                                                    Page 116 of 252
+
+===== packet page 118
+Proposed Fee Schedule - 2026
+                                              Bonds
+      Our fee relating to a publicly sold serial bond issue would include a base charge of
+$3,000 for the preparation of proceedings relating to the sale and issuance of the bonds. In
+addition, we would charge a bond issuance fee of:
+       $0.85 per $1,000 for the first $5,000,000 financed
+       S.65 per $1,000 for the next $5,000,000 financed
+       S.45 per $1,000 thereafter.
+       The above calculation would be limited to a maximum of $10,000.
+                                                  Notes
+        Our fee for publicly sold note issues, including bond anticipation notes, tax anticipation
+notes, revenue anticipation notes, capital notes, budget notes and deficiency notes, whether
+original or renewal issues, or issues which combine new obligations with renewal obligations,
+would include a base charge of $700, plus a fee of:
+       $ .50 per $1,000 for the first $5,000,000 financed
+       S .40 per $1,000 for the next $5,000,000 financed
+       S .30 per $1,000 thereafter.
+       The above calculation would be limited to a maximum of $5,000.
+                             Bonds Sold by Private Sale or Negotiated Sale
+       For statutory installment bonds or bonds sold by private sale or negotiated sale, the base
+charge would be reduced to $1,500 and the maximum fee would be $5,000.
+                                      Bond Resolution Preparation Fees
+        Our fee for the preparation of bond resolutions would be $300 per bond resolution. Such
+fee would generally be billed together with our fees for the initial serial bonds or bond
+anticipation notes issued pursuant to such bond resolution(s).
+                                                                                     4056626.1 047550
+                                                                                                Page 118 of 252
+
+===== packet page 119
+                                           Disclosure Review
+        In the event that an Official Statement is prepared and circulated in connection with a
+particular issuance of bonds or notes, we would request to be compensated in the amount of $950
+for any time spent reviewing such disclosure document. This fee would include preparation of
+the Continuing Disclosure or Material Events Undertaking and any related advice and.
+                       Refunding Bonds and Issues Sold by Negotiated Sale
+       Due to many variables involved with refunding bond issues (whether sold by competitive
+or negotiated sale) and other bond and note issues which may be sold by negotiated sale (e.g.,
+issues not subject to public sale requirements), we would propose that the fees for such issues be
+mutually agreed upon on a per-transaction basis, based on the nature and complexity of the
+financing, prior to commencing work on any such particular transaction.
+                                       District Proceedings
+          In relation to the preparation of proceedings pursuant to Town Law §202-b for the
+increase and improvement of facilities of an existing Town district, or pursuant to Town Law
+§209-h for increasing the maximum amount to be expended for a Town district project, our fee
+would be $1,850. For the establishment of a new Town district or improvement area pursuant to
+Town Law Articles 12, 12-A or 12-C, our fee for preparing the necessary proceedings would be
+$2.1 OO
+                                              Hourly Fees
+        In the normal course, we would not expect to bill the Town for any additional hourly
+time. However, the scope of bond counsel services required in connection with a particular
+financing sometimes requires additional services. In such event, we would propose to charge a
+fee of $215 per hour for attorney time spent on unusual matters, other than those expected to be
+encountered in the usual course of a bond or note issue. If circumstances dictate that a different
+rate (lower or higher) be used, we would discuss an alternate rate with the Town prior to
+commencing work.
+        If the Town should request specialized federal securities law or tax law services,
+including services relating to the preparation of arbitrage rebate reports or related work, or
+services relating to IRS or SEC audits or inquiries, we would propose charging for our services
+in accordance with our usual fee schedule for these specific services but we would discuss the
+specific fees with the Town prior to the commencement of any work.
+                                           Incidental Expenses
+          We would not bill the Town for any out-of-pocket expenses or disbursements.
+                                                                                     4056626.1 047550
+                                                                                                Page 119 of 252
