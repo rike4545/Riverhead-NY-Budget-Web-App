@@ -1,4 +1,4 @@
-// SeeThroughNY-style payroll dataset built by etl/parse_payroll.py from the
+// The Town's payroll, built by etl/parse_payroll.py from the
 // Town of Riverhead Gross Earnings reports (actual paid earnings incl. overtime).
 //
 // Only the small summary file is imported at build time. The full per-employee
@@ -19,7 +19,8 @@ export type PayrollRecordRaw = {
   f?: string     // payroll file number (employee ID), joined from the Town roster
   k?: number[]   // [longevity, holiday, stipend, buyout, retro] breakdown of "other"
   h?: string     // hire date (YYYY-MM-DD) from the export, or the hire year alone (YYYY)
-  i?: string     // fields carried back from the person's other years: d/t/c/u/h
+  i?: string     // fields not in this year's export: d/t/c/u/h carried from the person's other years, D/T from a Board resolution of the year
+  q?: string     // the resolution a title comes from ("2018-522"), when it isn't the January salary list
 }
 
 export type PayComponent = { key: string; label: string; amount: number }
@@ -39,14 +40,16 @@ export type PayrollRecord = {
   // Additive breakdown that sums EXACTLY to gross (misc absorbs the remainder).
   components: PayComponent[]
   // The Town's export carries department/title/pay class only from 2022 on. For
-  // earlier years a title or department comes from that year's January salary
-  // resolution, or else is carried back from the same person's other years when
-  // every observed value agreed — an inference, so it's flagged rather than
-  // silently merged with reported data.
-  /** Not in this year's export: carried back from the person's other years, or
-   *  taken from the Board's January salary resolution for the year. */
+  // earlier years a title comes from the Board's resolutions of that year, or
+  // else is carried from the same person's other years where the record supports
+  // it (etl/payroll_titles.py). Each is flagged rather than silently merged with
+  // reported data.
+  /** Not in this year's export: carried from the person's other years, or
+   *  taken from a Board resolution of the year ('schedule' is the January salary list). */
   inferredDepartment: false | 'carried' | 'schedule'
-  inferredTitle: false | 'carried' | 'schedule'
+  inferredTitle: false | 'carried' | 'schedule' | 'resolution'
+  /** The resolution, or resolutions, behind a 'resolution' title: "2018-522". */
+  titleResolution: string
   inferredPayClass: boolean
   inferredUnion: boolean
   /** The export's Hire Date: YYYY-MM-DD, or YYYY where only the year is on file, or ''. */
@@ -145,7 +148,8 @@ export function mapRawRecords(raw: PayrollRecordRaw[]): PayrollRecord[] {
       year: r.y, name: r.n, fileNumber: r.f ?? '', department: r.d, title: r.t, payClass: r.c, union: r.u,
       regular: r.r, overtime: r.o, gross: r.g, other, components,
       inferredDepartment: inf.indexOf('D') >= 0 ? 'schedule' : inf.indexOf('d') >= 0 ? 'carried' : false,
-      inferredTitle: inf.indexOf('T') >= 0 ? 'schedule' : inf.indexOf('t') >= 0 ? 'carried' : false,
+      inferredTitle: r.q ? 'resolution' : inf.indexOf('T') >= 0 ? 'schedule' : inf.indexOf('t') >= 0 ? 'carried' : false,
+      titleResolution: r.q ?? '',
       inferredPayClass: inf.indexOf('c') >= 0,
       inferredUnion: inf.indexOf('u') >= 0,
       hireDate: r.h ?? '',

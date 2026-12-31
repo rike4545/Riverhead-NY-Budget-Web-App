@@ -66,6 +66,13 @@ copy.
   Brookhaven Airport reported would have read as Riverhead's own when Gabreski's
   report said nothing about the sky.)
 
+- Take a person's title for an earlier year from that year's own Board records: the January
+  salary list, hourly staff included, then the Town Clerk's index of the year's resolutions.
+  Carry one from another year only where the years on either side agree, never back from a
+  later job, and check that an office with one holder shows one person in it. (2026-12-31: the
+  owner sent three of the Clerk's indexes because titles for 2018 to 2020 were wrong. Later
+  jobs had been written into earlier years, and the lists' hourly staff had been skipped.)
+
 - When one status stands for several votes, give it words for the night when only some
   are on record, and test that state as well as all and none. (2026-12-31, from the
   review of #275: with five of eight salary lists recorded, the pages would have said

@@ -77,7 +77,7 @@
       "id": "payroll/records",
       "web": "payroll/records.json",
       "ios": "payroll-records.json",
-      "sha256": "786a6b665ba4b1ed09ff533d53ac6a3003441a16550156a8bcf4141145c54f91",
+      "sha256": "5ae3024d741206f0b6d2d6b267947e04adda98b9ccfa1973e62061843397bfd7",
       "android": "payroll/records.json"
     },
     {

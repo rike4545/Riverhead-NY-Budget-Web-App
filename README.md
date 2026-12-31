@@ -746,6 +746,7 @@ resolutions and their votes off the site.
 | --- | --- |
 | `parse_salary_schedule.py` / `parse_salary_2026.py` | The salaries the Board set each January, 2018 to 2026, and the raises from 2025 to 2026 |
 | `parse_payroll.py` | Per-employee actual pay 2018–2025 (from slimmed CSVs in `etl/data/`) |
+| `payroll_titles.py` / `january_titles.py` | Read by the script above: job titles for 2018 to 2021, which the Town's payroll report leaves out, from the January salary lists and the year's other resolutions |
 | `build_top_earners.py` | Who the Town paid the most, counted the way Newsday counts it |
 | `build_pay_and_inflation.py` | What each 2026 salary's job paid in 2019, from the Board's salary lists and the union contracts, with the pay proposed for 2027, the hours behind an hourly rate and the pay scales |
 | `salary_rows_missed.py` / `salary_draft_2027.py` / `pay_scale.py` | Read by the script above: the salaries the list parsers skip (the sewer district's), the draft 2027 lists and raises, and the civilian contract's steps and work weeks |
@@ -805,6 +806,9 @@ downloaded again from the Town's Financial Reports page on each run.
 - **Who holds each elected office, and until when:**
   `web/public/data/office-terms.json`, with its sources. Update it after an
   election, an appointment or a resignation; attendance is counted by it.
+- **Job titles named in resolutions, 2018 to 2021:**
+  `etl/data/salary/title-records.json`, each with the resolution, the page and
+  its words. It covers people the January salary lists leave out.
 - **The 2026 election result:** `web/lib/election-results-2026.ts`, unofficial
   until the County certifies the count.
 - **The facts about each official on `/campaign-finance/`** (committees, salary
@@ -930,6 +934,13 @@ and committees.
 - [2003 and 2024 plans compared](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/comprehensive-plans/)
 
 #### Corrected
+- **Job titles from 2018 to 2021.** The Town's payroll report has no titles for those years,
+  and the payroll page had filled many in with a job the person held later. They now come from
+  the Board's own resolutions at the time, found through the Town Clerk's yearly index: 2,119
+  of 2,203, up from 1,128. Another 58 are carried from another year, where the record supports it,
+  and 26 are blank. Each says which.
+- **Row counts on the downloads page.** Six of the ten were out of date. The page now counts
+  each file when the site is built.
 - **The $2,550 on top of police pay.** The payroll page called it an unexplained add-on, likely
   holiday pay. It is the pay officers get for wearing body cameras, under an agreement the
   Board approved on August 5, 2025.
