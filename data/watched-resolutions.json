@@ -64,6 +64,87 @@
    "ayes": null,
    "nays": 0,
    "note": null
+  },
+  {
+   "id": "salary-lists-2027",
+   "meetingDate": "2027-01-05",
+   "agendaItem": "X.8 to X.15",
+   "match": "Sets Salaries of",
+   "pages": [
+    "/pay-and-inflation/",
+    "/payroll/"
+   ],
+   "followUps": [
+    "If adopted: compare the minutes' 2027 salary lists with the draft of December 30, 2026 (etl/data/salary/draft-packet-2027-01-05.txt), correct any salary that changed, and say on /pay-and-inflation/ that the figures are the adopted ones.",
+    "If adopted: add 2027 to etl/parse_salary_schedule.py so the salary pages can use the adopted lists."
+   ],
+   "status": "pending",
+   "number": null,
+   "title": null,
+   "voteTag": null,
+   "ayes": null,
+   "nays": null,
+   "note": "The meeting has no parsed record yet.",
+   "each": []
+  },
+  {
+   "id": "salary-raises-2027",
+   "meetingDate": "2027-01-05",
+   "agendaItem": "X.19 to X.31 and X.68 to X.71",
+   "match": "Approves Salary",
+   "pages": [
+    "/pay-and-inflation/"
+   ],
+   "followUps": [
+    "If any was not adopted: take that raise out of etl/salary_draft_2027.py and run etl/build_pay_and_inflation.py."
+   ],
+   "status": "pending",
+   "number": null,
+   "title": null,
+   "voteTag": null,
+   "ayes": null,
+   "nays": null,
+   "note": "The meeting has no parsed record yet.",
+   "each": []
+  },
+  {
+   "id": "bond-counsel-2027",
+   "meetingDate": "2027-01-05",
+   "agendaItem": "X.50",
+   "match": "Professional Services Agreement for Bond Counsel",
+   "pages": [
+    "/capital-debt/"
+   ],
+   "followUps": [
+    "If adopted: say on /capital-debt/ that Orrick's fees apply from 2027, and check the adopted schedule against web/lib/borrowing-costs.ts."
+   ],
+   "status": "pending",
+   "number": null,
+   "title": null,
+   "voteTag": null,
+   "ayes": null,
+   "nays": null,
+   "note": "The meeting has no parsed record yet."
+  },
+  {
+   "id": "ambulance-bond-2027",
+   "meetingDate": "2027-01-05",
+   "agendaItem": "X.61",
+   "match": "Facilities of the Riverhead Ambulance District",
+   "pages": [
+    "/capital-debt/",
+    "/rvac-funding/"
+   ],
+   "followUps": [
+    "If adopted: read the adopted text for who repays the bonds. The September 1, 2026 order expected the ambulance corps' lease payments to cover them; the December 30 draft does not mention the lease."
+   ],
+   "status": "pending",
+   "number": null,
+   "title": null,
+   "voteTag": null,
+   "ayes": null,
+   "nays": null,
+   "note": "The meeting has no parsed record yet."
   }
  ]
 }
