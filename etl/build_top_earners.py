@@ -9,9 +9,13 @@ parse_payroll.py).
 
 - Paid: anyone with gross pay in the year, including part-time and seasonal
   staff and people who left during it.
-- Police: a title naming the police or a detective rank, so the Chief and the
-  captains outside any union count, and civilian dispatchers don't. Only the
-  2022 and later reports carry titles, so earlier years have no police figure.
+- Titles: the job each person held that year, as /payroll/ has it
+  (records.json, written by parse_payroll.py from the Board's records). The
+  reports have no titles before 2022, and after that give the job held when the
+  file was made, which can be a later one.
+- Police: a job naming the police or a detective rank, so the Chief and the
+  captains outside any union count, and civilian dispatchers don't. Someone who
+  changed jobs in the year counts by the one held longer.
 - Buy-outs: the report's leave and termination buy-out codes (sick and
   vacation buy-backs, severance, health-insurance opt-out buy-backs).
 - Other pay: everything that is not regular pay, overtime or a buy-out.
@@ -19,8 +23,8 @@ parse_payroll.py).
   reports name them (the squads, COPE, Detectives, Headquarters, K-9 and the
   rest), so part-time officers and the civilian staff assigned there count too.
   Newsday's December 2026 story averages this group: its $152,158 for Riverhead
-  in 2025 is this group's gross pay divided by its headcount. Departments, like
-  titles, are on file only from 2022.
+  in 2025 is this group's gross pay divided by its headcount. Departments are on
+  file only from 2022.
 
 Writes web/public/data/payroll/top-earners.json.
 """
@@ -34,9 +38,11 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 PAYROLL = ROOT / "etl/data/payroll"
+RECORDS = ROOT / "web/public/data/payroll/records.json"
 OUT = ROOT / "web/public/data/payroll/top-earners.json"
 SOURCE = {"title": "Town of Riverhead Gross Earnings reports", "url": "https://www.townofriverheadny.gov/206/Financial-Reports"}
 THRESHOLDS = (100_000, 200_000, 300_000)
+FIRST_TITLED = 2022  # the first report with titles and departments
 POLICE = re.compile(r"\b(police|detective)\b", re.I)
 LEFT = {"Retired", "Terminated", "Deceased"}
 # The Police Department's units: "Squad 1 - Police" to "Squad 5 - Police", "COPE
@@ -56,8 +62,21 @@ def money(value: str | None) -> float:
         return 0.0
 
 
-def load(path: Path) -> list[dict]:
-    """The year's rows with any pay, as numbers."""
+def titles() -> dict[tuple[int, str], tuple[str, str]]:
+    """(year, name) -> every job the person held that year, as /payroll/ shows them, and the one to count them by: the one held longest.
+
+    The reports from 2022 name nearly everyone's job. A title /payroll/ carries into those years from an earlier one is shown but not
+    counted: it can be the job of someone the Town still pays long after they retired.
+    """
+    held = {}
+    for r in json.loads(RECORDS.read_text(encoding="utf-8"))["records"]:
+        carried = "t" in r.get("i", "") and r["y"] >= FIRST_TITLED
+        held[r["y"], r["n"]] = (r["t"], "" if carried else r.get("j") or r["t"])
+    return held
+
+
+def load(path: Path, held: dict[tuple[int, str], tuple[str, str]] | None = None) -> list[dict]:
+    """The year's rows with any pay, as numbers, with the titles in `held`. Without it, the report's own titles stand."""
     rows = []
     with path.open(newline="", encoding="utf-8") as fh:
         for r in csv.DictReader(fh):
@@ -65,9 +84,12 @@ def load(path: Path) -> list[dict]:
             if gross <= 0:
                 continue
             regular, overtime, buyouts = money(r.get("regular")), money(r.get("overtime")), money(r.get("buyout"))
+            name, reported = (r.get("name") or "").strip(), r.get("title") or ""
+            title, job = held[int(r["year"]), name] if held else (reported, reported)
             rows.append({
-                "name": (r.get("name") or "").strip(),
-                "title": " ".join((r.get("title") or "").split()),
+                "name": name,
+                "title": " ".join(title.split()),
+                "job": " ".join(job.split()),
                 "department": " ".join((r.get("department") or "").split()),
                 "status": (r.get("status") or "").strip(),
                 "pay_class": " ".join((r.get("pay_class") or "").split()),
@@ -82,7 +104,7 @@ def load(path: Path) -> list[dict]:
 
 
 def is_police(row: dict) -> bool:
-    return bool(POLICE.search(row["title"]))
+    return bool(POLICE.search(row["job"]))
 
 
 def total(rows: list[dict], key: str) -> float:
@@ -90,15 +112,16 @@ def total(rows: list[dict], key: str) -> float:
 
 
 def police_department(rows: list[dict]) -> dict | None:
-    """Everyone paid in the Police Department's units, or None before 2022."""
+    """Everyone paid in the Police Department's units, or None before 2022: part-time officers, full-time officers and the rest."""
     if not any(r["department"] for r in rows):
         return None
     unit = [r for r in rows if POLICE_UNITS.search(r["department"])]
-    full_time = [r for r in unit if is_police(r) and r["pay_class"] != PART_TIME]
+    regular = [r for r in unit if r["pay_class"] != PART_TIME]
+    full_time = [r for r in regular if is_police(r)]
     return {
         "paid": len(unit),
-        "civilians": sum(1 for r in unit if not is_police(r)),
-        "partTime": sum(1 for r in unit if r["pay_class"] == PART_TIME),
+        "civilians": len(regular) - len(full_time),
+        "partTime": len(unit) - len(regular),
         **{key: total(unit, key) for key in ("gross", "regular", "overtime", "buyouts", *PARTS)},
         "over200k": sum(1 for r in unit if r["gross"] >= 200_000),
         "fullTime": {
@@ -134,7 +157,7 @@ def summarize(year: int, rows: list[dict]) -> dict:
     }
 
 
-LISTED_FIELDS = ("name", "title", "department", "status", "gross", "regular", "overtime", "buyouts", "other")
+LISTED_FIELDS = ("name", "title", "job", "department", "status", "gross", "regular", "overtime", "buyouts", "other")
 
 
 def person(row: dict) -> dict:
@@ -160,7 +183,8 @@ def build(by_year: dict[int, list[dict]]) -> dict:
 
 def main() -> int:
     files = sorted(PAYROLL.glob("gross-earnings-20??.csv"))
-    by_year = {int(f.stem[-4:]): load(f) for f in files}
+    held = titles()
+    by_year = {int(f.stem[-4:]): load(f, held) for f in files}
     data = build(by_year)
     OUT.write_text(json.dumps(data, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     last = data["years"][-1]

@@ -77,14 +77,14 @@
       "id": "payroll/records",
       "web": "payroll/records.json",
       "ios": "payroll-records.json",
-      "sha256": "5ae3024d741206f0b6d2d6b267947e04adda98b9ccfa1973e62061843397bfd7",
+      "sha256": "b55bbc8a3f25afbdf2a67c69c2b50abeacb829b26ce7fe5456bd2d432f0dccd4",
       "android": "payroll/records.json"
     },
     {
       "id": "payroll/titles-by-year",
       "web": "payroll/titles-by-year.json",
       "ios": "titles-by-year.json",
-      "sha256": "e04f19f8aa996a57e8e6d2dd1811852c5cc03468131c40bd41bb1fd0cdb2cc1a",
+      "sha256": "7316393babdf928b566020817b0a0815d26151e31bf001fb0d383b6e219adb86",
       "android": "payroll/titles-by-year.json"
     },
     {
@@ -122,7 +122,7 @@
     {
       "id": "payroll/purchasing-power",
       "web": "payroll/purchasing-power.json",
-      "sha256": "1ec84d6b51142b5705f5b3f10b9037957f161eaea6e5273fabb8e43ee2977ba4",
+      "sha256": "e976b95c1ab91e01f09014bf3ef492cfb59d20b277cc6ae800d69a44fd9f5623",
       "android": "payroll/purchasing-power.json",
       "note": "Each 2026 authorized salary against the first salary on file for the same person, carried forward by the New York-area CPI-U (etl/build_purchasing_power.py). Superseded by salary/pay-and-inflation. iOS versions up to December 2026 ship their own copy for the Purchasing Power view."
     },
@@ -130,7 +130,7 @@
       "id": "salary/pay-and-inflation",
       "web": "salary/pay-and-inflation.json",
       "ios": "pay-and-inflation.json",
-      "sha256": "ceb997ee655c8d5e5869875a62105da9a1afdf42a90a970fa0581322452bccf9",
+      "sha256": "7f5ac5482c95cde5f1d34ebd2ff25717726790f459f2558f20af05888072d8ce",
       "note": "What each 2026 salary's job paid in 2019, and each person's own pay since, before inflation (etl/build_pay_and_inflation.py). iOS reads it with price-index.json for the Pay and inflation view. Android gets it with the salary folder."
     },
     {
@@ -144,7 +144,7 @@
       "id": "salary/peer-title-pay",
       "web": "salary/peer-title-pay.json",
       "ios": "peer-title-pay.json",
-      "sha256": "e351354a723a3754fffd8cd9edecc91a1d84d02ed2937f44ef713a42aa6d3212",
+      "sha256": "96cbf9b184d8217af3998ccb931e569fbeb5746401a58f3b22915ecc5a6ce433",
       "android": "salary/peer-title-pay.json",
       "note": "The same job title in Riverhead, Southampton and Southold in 2022, 2024 and 2026, from each town's own salary records (etl/build_peer_title_pay.py). iOS reads it for the Purchasing Power view."
     },

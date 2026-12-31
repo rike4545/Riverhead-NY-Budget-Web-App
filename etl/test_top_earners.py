@@ -49,6 +49,28 @@ class TopEarners(unittest.TestCase):
         rows = te.load(csv_file([row("A, A", "", 100000, 0, 120000)]))
         self.assertIsNone(te.summarize(2019, rows)["police"])
 
+    def test_the_job_held_that_year_beats_the_reports_later_one(self):
+        # The report's title is the job held when the file was made; `held` has the year's own, and the longer job of two.
+        path = csv_file([row("Later, L", "Police Officer", 60000, 900, 61000), row("Both, B", "Lieutenant  Police-Towns and Village", 190000, 0, 205000)])
+        held = {(2025, "Later, L"): ("Office Assistant",) * 2, (2025, "Both, B"): ("Sergeant; Lieutenant", "Police Sergeant")}
+        rows = te.load(path, held)
+        self.assertEqual([r["title"] for r in rows], ["Office Assistant", "Sergeant; Lieutenant"])
+        police = te.summarize(2025, rows)["police"]
+        self.assertEqual((police["paid"], police["overtime"], police["over"]["200000"]), (1, 0, 1))
+        with self.assertRaises(KeyError):  # someone the payroll records leave out stops the build
+            te.load(path, {(2025, "Later, L"): ("Clerk", "Clerk")})
+
+    def test_every_year_has_its_police_from_the_payroll_records(self):
+        held = te.titles()
+        paid = {y: te.load(te.PAYROLL / f"gross-earnings-{y}.csv", held) for y in range(2018, 2026)}
+        for year, rows in paid.items():
+            police = te.summarize(year, rows)["police"]
+            self.assertTrue(100 <= police["paid"] <= 130, (year, police["paid"]))
+            # Nobody paid $100,000 or more, or any overtime, is without a job to count by.
+            self.assertEqual([r["name"] for r in rows if not r["job"] and (r["gross"] >= 100_000 or r["overtime"])], [])
+        # Last on the Board's list in 2014 and marked retired. The Town still pays them a buy-out code, but they are not an officer at work.
+        self.assertNotIn("Parkin, Christopher T", [r["name"] for r in paid[2025] if te.is_police(r)])
+
     def test_latest_year_lists_and_people_who_left(self):
         old = te.load(csv_file([row("Old, O", "Clerk", 50000, 0, 50000)]))
         new = te.load(csv_file([
@@ -93,7 +115,7 @@ class TopEarners(unittest.TestCase):
         self.assertEqual(set(listed), set(te.LISTED_FIELDS) | {"police", "left"})
 
     def test_reads_the_real_2025_report(self):
-        rows = te.load(te.PAYROLL / "gross-earnings-2025.csv")
+        rows = te.load(te.PAYROLL / "gross-earnings-2025.csv", te.titles())
         s = te.summarize(2025, rows)
         self.assertEqual((s["paid"], s["over"]["100000"], s["over"]["200000"]), (574, 137, 31))
         self.assertEqual(s["police"]["over"]["200000"], 28)

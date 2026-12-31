@@ -1,7 +1,8 @@
-"""Job titles from the Town Board's January salary lists, 2018 to 2021.
+"""Job titles from the Town Board's January salary lists, 2018 to 2021: a second reading, to check the first.
 
 The Town's payroll export has no job titles for these four years, so /payroll/ takes them from the lists the Board adopts each
-January. parse_salary_schedule.py reads those lists for salaries. It leaves out everyone with no yearly figure (crossing guards,
+January, through the checked copy of every list since 2009 (job_records.py). test_job_records.py holds that copy to this one, line
+by line. parse_salary_schedule.py reads those lists for salaries. It leaves out everyone with no yearly figure (crossing guards,
 part-time police officers, homemakers and other hourly staff), and rows that wrap onto a second line in 2018. It also keeps the
 lists' shorthand. This module reads the same texts for titles alone:
 

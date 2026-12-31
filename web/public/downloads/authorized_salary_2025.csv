@@ -112,7 +112,7 @@ name,grade,title,department,group,annual_salary,is_stipend
 "Gregorovius, Eva",4/4,Purchasing Technician,,General Fund,62057.57,False
 "Coyne, Raymond",,Superintendent of Recreation I,,General Fund,133573.52,False
 "Coyne, Raymond",,Stipend,,General Fund,8000.0,True
-"Rebecca, Adams-Korn",4/5,Cultural Affairs Supervisor,,General Fund,63938.2,False
+"Adams-Korn, Rebecca",4/5,Cultural Affairs Supervisor,,General Fund,63938.2,False
 "Eastwood, Colleen",4/18,Recreation Supervisor,,General Fund,88386.35,False
 "Harden, Jordan",2/9A,Recreation Leader,,General Fund,59753.49,False
 "Keller, Elizabeth",4/7A,Community Relations Specialist,,General Fund,68639.77,False
@@ -162,31 +162,31 @@ name,grade,title,department,group,annual_salary,is_stipend
 "Del Vecchio, Carol",15/17A,Senior Account Clerk,,General Fund,80029.96,False
 "Apicello, John",,Deputy Highway Superintendent,,General Fund,95247.6,False
 "Mottern, Joan",5/10A,Administrative Assistant (HWY),,General Fund,80712.13,False
-"Sokoloski, Roy",,Member- Chair,,Boards,3000.0,False
-"McNeill, John",,Board Member,,Boards,3000.0,False
-"Ariizumi, Hideaki",,Board Member,,Boards,3000.0,False
-"Barth, Judy",,Board Member,,Boards,3000.0,False
-"Carrick, Megan",,Board Member,,Boards,3000.0,False
-"Acevedo, Marjorie",,Member,,Boards,1200.0,False
-"Hogan, Jeanne",,Member,,Boards,1200.0,False
-"Mills, Brian",,Member,,Boards,1200.0,False
-"Mills, Brian",,Chairman,,Boards,100.0,False
-"McCabe Sr., Sean M",,Member-Chair,,Boards,1940.0,False
-"Kujawski, Robert",,Member-Vice Chair,,Boards,1540.0,False
-"Reichel, Michael",,Member,,Boards,1540.0,False
-"Fox, Robert",,Member,,Boards,1540.0,False
-"Lewin, Duane",,Member,,Boards,1540.0,False
-"Thomas, Charles",,Member,,Boards,1540.0,False
-"Woodhull, George",,Member,,Boards,1540.0,False
-"Densieski, Edward",,Member-Chair,,Boards,14400.0,False
-"Hogan, John",,Member-Vice Chair,,Boards,11750.0,False
-"Baier, Joseph H",,Member,,Boards,10800.0,False
-"Zilnicki, Kenneth",,Member,,Boards,10800.0,False
-"Nunnaro, George",,Member,,Boards,10800.0,False
-"Wittmeier, Otto",,Member-Chair,,Boards,9600.0,False
-"Gazzillo, Ralph",,Member-Vice Chair,,Boards,7200.0,False
-"Barnes, Leroy",,Member,,Boards,7200.0,False
-"Zaweski, Daniel",,Member,,Boards,7200.0,False
+"Sokoloski, Roy",,Member- Chair,Architectural Review Board,Boards,3000.0,False
+"McNeill, John",,Board Member,Architectural Review Board,Boards,3000.0,False
+"Ariizumi, Hideaki",,Board Member,Architectural Review Board,Boards,3000.0,False
+"Barth, Judy",,Board Member,Architectural Review Board,Boards,3000.0,False
+"Carrick, Megan",,Board Member,Architectural Review Board,Boards,3000.0,False
+"Acevedo, Marjorie",,Member,Board of Assessment Review,Boards,1200.0,False
+"Hogan, Jeanne",,Member,Board of Assessment Review,Boards,1200.0,False
+"Mills, Brian",,Member,Board of Assessment Review,Boards,1200.0,False
+"Mills, Brian",,Chairman,Board of Assessment Review,Boards,100.0,True
+"McCabe Sr., Sean M",,Member-Chair,Conservation Advisory Council,Boards,1940.0,False
+"Kujawski, Robert",,Member-Vice Chair,Conservation Advisory Council,Boards,1540.0,False
+"Reichel, Michael",,Member,Conservation Advisory Council,Boards,1540.0,False
+"Fox, Robert",,Member,Conservation Advisory Council,Boards,1540.0,False
+"Lewin, Duane",,Member,Conservation Advisory Council,Boards,1540.0,False
+"Thomas, Charles",,Member,Conservation Advisory Council,Boards,1540.0,False
+"Woodhull, George",,Member,Conservation Advisory Council,Boards,1540.0,False
+"Densieski, Edward",,Member-Chair,Planning Board,Boards,14400.0,False
+"Hogan, John",,Member-Vice Chair,Planning Board,Boards,11750.0,False
+"Baier, Joseph H",,Member,Planning Board,Boards,10800.0,False
+"Zilnicki, Kenneth",,Member,Planning Board,Boards,10800.0,False
+"Nunnaro, George",,Member,Planning Board,Boards,10800.0,False
+"Wittmeier, Otto",,Member-Chair,Zoning Board of Appeals,Boards,9600.0,False
+"Gazzillo, Ralph",,Member-Vice Chair,Zoning Board of Appeals,Boards,7200.0,False
+"Barnes, Leroy",,Member,Zoning Board of Appeals,Boards,7200.0,False
+"Zaweski, Daniel",,Member,Zoning Board of Appeals,Boards,7200.0,False
 "Frost, Edward",,Chief,,Police,224030.0,False
 "Frost, Edward",,Emergency Services Coordinator,,Police,6000.0,False
 "Willsey, Danielle",,Captain,,Police,203190.0,False
@@ -303,7 +303,7 @@ name,grade,title,department,group,annual_salary,is_stipend
 "Stettner, Robert",6/5A,Automotive Equipment Operator,,Highway,56709.74,False
 "Vance, Scott",6/8A,Automotive Equipment Operator,,Highway,60919.27,False
 "Wandolowski, William",6/5A,Automotive Equipment Operator,,Highway,56709.74,False
-"Wignington, James",6/5,Automotive Equipment Operator,,Highway,56008.16,False
+"Wigington, James",6/5,Automotive Equipment Operator,,Highway,56008.16,False
 "Hayes, Jarrod",9/13A,Construction Equip Operator,,Highway,71680.8,False
 "Renten, William",9/12A,Construction Equip Operator,,Highway,70198.04,False
 "Arteaga, David",9/14,Construction Equipment Operator,,Highway,72422.17,False
@@ -326,10 +326,10 @@ name,grade,title,department,group,annual_salary,is_stipend
 "Fink, Keith",12/11,Maintenance Mechanic IV HWY,,Highway,71506.26,False
 "Commins, Michael",15/19,Electrical Services Supervisor,,Street Lighting,88132.62,False
 "Merker, William",8/15,Maintenance Mechanic III,,Street Lighting,72493.18,False
-"Merker, William",,License Stipend,,Street Lighting,3000.0,False
+"Merker, William",,License Stipend,,Street Lighting,3000.0,True
 "Pressgrove, Andrew",7/P,Maintenance Mechanic II,,Street Lighting,54165.26,False
 "Smith, James",8/16A,Maintenance Mechanic III,,Street Lighting,74661.61,False
-"Smith, James",,License Stipend,,Street Lighting,3000.0,False
+"Smith, James",,License Stipend,,Street Lighting,3000.0,True
 "Mancini, Frank",,Water District Superintendent Type I B,,Water District,183685.31,False
 "Flynn, John",,Asst Water Dist Superintendent Type I B,,Water District,151671.75,False
 "Albee, Keith",15/4,Water Treatment Plant Operator Type II B,,Water District,63583.67,False
@@ -349,3 +349,21 @@ name,grade,title,department,group,annual_salary,is_stipend
 "Rocco, Travis",15/4,Water Treatment Plant Operator IIB,,Water District,63583.67,False
 "Visek, Jonathan",7/P,Maintenance Mechanic II,,Water District,54165.26,False
 "Wulffraat, Nicholas",15/6A,Water Treatment Plant Operator Type II B,,Water District,67675.15,False
+"Tam, Christopher",,Police Sergeant,,Police,174553.97,False
+"Allen, Timothy",,Assistant Wastewater Dist. Super.,,Sewer / Scavenger Waste,141216.47,False
+"Arrigo, John",14/17A,Wastewater Tmt Plant Oper II,,Sewer / Scavenger Waste,84281.88,False
+"Attridge, Douglas",18/15,Sr Waste Water Trmt Plant Operator IIIA,,Sewer / Scavenger Waste,85326.79,False
+"Berry, Justin",8/8A,Maintenance Mechanic III,,Sewer / Scavenger Waste,63096.68,False
+"Crohan, Tyler",17/7,Wastewater Treatment Plant Operator 3A,,Sewer / Scavenger Waste,70604.82,False
+"Cybulski, Brian",18/10,Sr. Wastewater Treatment Plant Operator 3A,,Sewer / Scavenger Waste,76798.98,False
+"Gallo, Thomas",17/8A,Wastewater Treatment Plant Operator 3A,,Sewer / Scavenger Waste,73123.37,False
+"Hartmann, Joseph",9/P,Wastewater Treatment Plant Operator Trainee,,Sewer / Scavenger Waste,56111.91,False
+"Hodun, Mark",9/5,Wastewater Treatment Plant Operator Trainee,,Sewer / Scavenger Waste,59077.71,False
+"Hubbard, Gina",11/15A,Senior Account Clerk,,Sewer / Scavenger Waste,69948.0,False
+"Kirsch, Alex",17/7,Wastewater Treatment Plant Operator 3A,,Sewer / Scavenger Waste,70604.82,False
+"Okula, Kevin",14/5A,Waste Water Treatment Plant Operator II,,Sewer / Scavenger Waste,64992.85,False
+"Quesada, Caeser",9/4,Wastewater Trt Plnt Operator Trainee,,Sewer / Scavenger Waste,57594.66,False
+"Reichel, Michael",,Wastewater Dist. Super.,,Sewer / Scavenger Waste,176520.57,False
+"Schroeher, Christopher",8/19,Maintenance Mechanic III,,Sewer / Scavenger Waste,78275.65,False
+"Sloan, Daniel",9/5A,Wastewater Trt Plnt Operator Trainee,,Sewer / Scavenger Waste,59818.79,False
+"Van der Loos, Skye",7/P,Maintenance Mechanic II,,Sewer / Scavenger Waste,54165.26,False

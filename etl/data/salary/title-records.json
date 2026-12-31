@@ -1,5 +1,5 @@
 {
- "note": "Job titles that Town Board resolutions gave people in 2018 to 2021, for everyone paid that year whom the January salary list leaves out. Read from the Town Clerk’s index of each year’s resolutions and from the lists attached to them. \"title\" is the resolution’s wording with shorthand spelled out; \"words\" is what the document says, and \"file\" and \"page\" are where. The 2019 to 2021 indexes are scans, so a stray character in \"words\" is the scan’s.",
+ "note": "Job titles that Town Board resolutions gave people in 2018 to 2021, for everyone paid that year whom the January salary list leaves out, and a few in 2017, 2022 and 2025 for people the payroll export has no title for. Read from the Town Clerk’s index of each year’s resolutions and from the lists attached to them, and checked against the resolutions themselves, whose wording is used where the index shortens a title or gives a wrong name. \"title\" is the resolution’s wording with shorthand spelled out; \"words\" is what the document says, and \"file\" and \"page\" are where. The 2019 to 2021 indexes are scans, so a stray character in \"words\" is the scan’s.",
  "basis": {
   "appointment": "the Board appointed the person",
   "reappointment": "the Board kept the person in a job already held",
@@ -38,6 +38,12 @@
    "event": 1295,
    "meeting": "2021-01-05",
    "sha256": "12b6c6e1f42d8218b196fdece346698616aab01bf396e7e0e8e944835c34cb1b"
+  },
+  "2718": {
+   "title": "Town Board minutes, 2020-01-07",
+   "event": 1313,
+   "meeting": "2020-01-07",
+   "sha256": "992cbe0c97dd4d5dfd59eb1eab0f5b752b9ee561544516a93ccce9cfd8abf9cb"
   },
   "2875": {
    "title": "Town Board minutes, 2021-01-20",
@@ -81,11 +87,29 @@
    "meeting": "2021-04-06",
    "sha256": "736151fec35ef3ab0e885da0f74326c545caf89daf107ed5f59bf65f356ecefd"
   },
+  "3948": {
+   "title": "Minutes",
+   "event": 2121,
+   "meeting": "2025-04-15",
+   "sha256": "517917a29716624622c0c7908556a15c3e8e3b0c2baf88c0307e05ceb016ca07"
+  },
   "3969": {
    "title": "Town Board minutes, 2019-04-16",
    "event": 2134,
    "meeting": "2019-04-16",
    "sha256": "15e0744f4d094cf3f083ca38f04ac69eb4abca6f664494cdf9594d98553187fb"
+  },
+  "4042": {
+   "title": "Minutes",
+   "event": 2178,
+   "meeting": "2022-04-19",
+   "sha256": "842994885aac3e8e453a6ba6ab0cf6201ff1c225626a9e858aff2bcc8b1b5a83"
+  },
+  "4068": {
+   "title": "Town Board minutes, 2021-04-20",
+   "event": 2192,
+   "meeting": "2021-04-20",
+   "sha256": "de13830bef6edec2233ee07db126a27739b14fef1b069af7620661c36e5a4849"
   },
   "4156": {
    "title": "Town Board agenda packet, 2018-05-01",
@@ -110,6 +134,24 @@
    "event": 2342,
    "meeting": "2019-05-07",
    "sha256": "4c65eb27c31f90b3f94fea1dfc3fc49e4e5e0c47d1c9be0137c3708edc2f17dd"
+  },
+  "4360": {
+   "title": "Town Board agenda packet, 2018-05-16",
+   "event": 2394,
+   "meeting": "2018-05-16",
+   "sha256": "1e67c986ed8f2df3c20b2387cc940633c92966611da06c54d75531a9ce148b4d"
+  },
+  "4378": {
+   "title": "Agenda packet",
+   "event": 2407,
+   "meeting": "2017-05-17",
+   "sha256": "08098a65c56b423f0349ccf5f517bb2f0262cc97fbbd4dc661cb0037cda755d7"
+  },
+  "4411": {
+   "title": "Minutes",
+   "event": 2423,
+   "meeting": "2022-05-18",
+   "sha256": "b3aaa2636e17ac921151c946505730fd0e1df0a615076b511bb5ce98e44be7f0"
   },
   "4483": {
    "title": "Town Board minutes, 2019-05-22",
@@ -153,6 +195,12 @@
    "meeting": "2020-06-16",
    "sha256": "99c7026ddc1418ea5d1d65351a2553a7b9541fd3af3c377381c78ae0e947e7e6"
   },
+  "4806": {
+   "title": "Minutes",
+   "event": 2671,
+   "meeting": "2025-06-17",
+   "sha256": "0019e132e29a31166acc4028806f4230e8b8d827b1e1bb3be1e6c1ffd11b820d"
+  },
   "4829": {
    "title": "Town Board minutes, 2019-06-18",
    "event": 2686,
@@ -176,6 +224,12 @@
    "event": 2809,
    "meeting": "2018-07-03",
    "sha256": "becc3779318029e05474fcde3579e58845dca55d1bb0acd8ebf47b65c6b84eca"
+  },
+  "5043": {
+   "title": "Agenda packet",
+   "event": 2827,
+   "meeting": "2017-07-05",
+   "sha256": "c3b501dfee3736e9b9cd0a93dbac443bcd62d70d99ef913c65bbe41eb123abff"
   },
   "5103": {
    "title": "Town Board minutes, 2020-07-07",
@@ -201,6 +255,18 @@
    "meeting": "2019-07-16",
    "sha256": "c931e03861e5891f802d0891cfe88d9dc2082ff7f290fe01592d34ea63e4a402"
   },
+  "5218": {
+   "title": "Agenda packet",
+   "event": 2936,
+   "meeting": "2017-07-18",
+   "sha256": "7f05a20be31d974422d3f9429ffb653d90d815fca68e9ac5c9e03d0d0cd17f04"
+  },
+  "5269": {
+   "title": "Town Board minutes, 2021-07-20",
+   "event": 2963,
+   "meeting": "2021-07-20",
+   "sha256": "928f48c95fa688256993bdad4d89fdb76e2ac4ca1aea37b3496215426c6dcecf"
+  },
   "5418": {
    "title": "Town Board minutes, 2020-08-04",
    "event": 3061,
@@ -219,6 +285,12 @@
    "meeting": "2021-08-17",
    "sha256": "caf1dcb012befa1f4cbe5f13f835fb7d21e4ccf1f4e5769f0b2c83834acd28c3"
   },
+  "5811": {
+   "title": "Agenda packet",
+   "event": 3315,
+   "meeting": "2018-09-05",
+   "sha256": "6c38f76e8c638eb2c3a0acc6e71568023f8e7ec2eae53926d879b62b8cbe65ee"
+  },
   "6177": {
    "title": "Town Board minutes, 2018-10-02",
    "event": 3548,
@@ -230,6 +302,12 @@
    "event": 3549,
    "meeting": "2019-10-02",
    "sha256": "4449cc3cb5a08aa43a7dde83152a292f187d86653913c0f242955ecfe4f589f1"
+  },
+  "6203": {
+   "title": "Agenda packet",
+   "event": 3564,
+   "meeting": "2017-10-03",
+   "sha256": "e75a19b6f5a6ad165b608140dd5245031d721a1c93e3061bea802c5a910c4e2a"
   },
   "6282": {
    "title": "Town Board minutes, 2020-10-06",
@@ -261,14 +339,36 @@
    "meeting": "2019-11-06",
    "sha256": "e25e2c10cf14b370e10f055e480f0c95fc6eaa6a8d4a64b3c6dd81014b9b2dc0"
   },
+  "7047": {
+   "title": "Town Board minutes, 2018-12-04",
+   "event": 4131,
+   "meeting": "2018-12-04",
+   "sha256": "34b41a2812149120ebd3c4f05fd5cf04f2f61704f1960246a7a571bf21319e5c"
+  },
+  "7114": {
+   "title": "Town Board minutes, 2021-12-07",
+   "event": 4169,
+   "meeting": "2021-12-07",
+   "sha256": "983fd37fb643c2b1b3d3a41125be6a8894cf3003d653c7de74f5858c0bb765b8"
+  },
   "7200": {
    "title": "Town Board minutes, 2019-12-17",
    "event": 4228,
    "meeting": "2019-12-17",
    "sha256": "ab2aab570bafcd77bc4e7c37ad5173c35db3a8331cfa138224e8b3d3e6ee01fb"
+  },
+  "7248": {
+   "title": "Agenda packet",
+   "event": 4257,
+   "meeting": "2017-12-19",
+   "sha256": "07b39e4bf842b680deb1db07feba8154828be73d31669a52a7baa7ef3bb50cdc"
   }
  },
  "records": [
+  {"year": 2017, "name": "Arturi, Scott T", "title": "Seasonal Traffic Control Officer", "basis": "appointment", "resolution": "2017-350", "file": 4378, "page": 24, "words": "that this Town Board hereby appoints Scott Arturi to the position of Seasonal Traffic Control Officer effective May 22, 2017 at the hourly rate of $10.50"},
+  {"year": 2017, "name": "Falah, Taha Jeremy", "title": "Seasonal Traffic Control Officer", "basis": "appointment", "resolution": "2017-547", "file": 5218, "page": 24, "words": "that this Town Board hereby appoints Taha Falah to the position of Seasonal Traffic Control Officer effective July 19, 2017 at the hourly rate of $14.00"},
+  {"year": 2017, "name": "Godfrey, Robert", "title": "Seasonal Park Attendant II", "basis": "appointment", "resolution": "2017-505", "file": 5043, "page": 16, "words": "that effective June 16, 2017 through September 15, 2017, this Town Board hereby ratifies the appointment of Robert Godfrey to the position of Seasonal Park Attendant II, Level III, to be paid the rate of $11.65 per hour"},
+  {"year": 2017, "name": "Tew, Andrea M.", "title": "Call-In Clerk", "basis": "appointment", "resolution": "2017-759", "file": 6203, "page": 25, "words": "this Town Board hereby appoints the following Call-In Clerks to the Recreation Department … Call-In Clerk: Andrea Tew $16.75"},
   {"year": 2018, "name": "Abrahamsen, Indira", "title": "Clerk Typist", "basis": "appointment", "resolution": "2018-522", "file": 2588, "page": 73, "words": "Appoints a Clerk Typist (Indira Abrahamsen)"},
   {"year": 2018, "name": "Alfano, James A", "title": "Part-Time Public Safety Dispatcher I", "basis": "appointment", "resolution": "2018-734", "file": 2588, "page": 75, "words": "Appoints a Part-Time Public Safety Dispatcher I (James Alfano)"},
   {"year": 2018, "name": "Allen, Sean P", "title": "Lifeguard", "basis": "appointment", "resolution": "2018-475", "file": 4855, "page": 33, "words": "Allen Sean Lifeguard"},
@@ -301,6 +401,7 @@
   {"year": 2018, "name": "Brown, Jalyn N", "title": "Call-In Assistant Recreation Leader", "basis": "pay list", "resolution": "2018-233", "file": 3795, "page": 73, "words": "Jalyn Brown Call-In Assistant Rec Leader"},
   {"year": 2018, "name": "Brown, Joyce A", "title": "Call-In Recreation Specialist (Lifeguard Training)", "basis": "pay list", "resolution": "2018-233", "file": 3795, "page": 74, "words": "Joyce Brown Call-In Rec Spec. (Lifeguard Training)"},
   {"year": 2018, "name": "Calandra, Salvatore A", "title": "Seasonal Pump Out Boat Operator", "basis": "reappointment", "resolution": "2018-314", "file": 4156, "page": 17, "words": "reappoints the following Seasonal Pump Out Boat Operators: Salvatore Calandra $14.00 per hour Richard Quick $14.00 per hour Keith Davis $14.00 per hour Kevin Nehrbauer $14.00 per hour Benjamin Schmidt $14.00 per hour"},
+  {"year": 2018, "name": "Cammarano, Michael R", "title": "Temporary Part-Time Laborer", "basis": "appointment", "resolution": "2018-700", "file": 5811, "page": 19, "words": "that effective August 26, 2018 and continuing through October 31, 2018, this Town Board hereby appoints Michael Cammarano to the position of temporary Part-Time Laborer at an hourly rate of $11.50"},
   {"year": 2018, "name": "Carey, Nicholas E", "title": "Police Officer", "basis": "appointment", "resolution": "2018-665", "file": 2588, "page": 74, "words": "Appoints a Police Officer to the Police Department (Nicholas E. Carey)"},
   {"year": 2018, "name": "Carroll, Bryan", "title": "Town Budget Officer", "basis": "departure", "resolution": "2018-262", "file": 2588, "page": 85, "words": "Resolution to Acknowledge Supervisor Termination of the Town Budget Officer (Bryan Carroll)"},
   {"year": 2018, "name": "Chandler, Darnell J", "title": "Call-In Assistant Recreation Leader", "basis": "appointment", "resolution": "2018-553", "file": 2588, "page": 74, "words": "Appoints a Call-In Assistant Recreation Leader to the Recreation (Darnell Chandler)"},
@@ -350,7 +451,7 @@
   {"year": 2018, "name": "Griffin, Ethel Elizabeth", "title": "Call-In Recreation Bus Driver", "basis": "pay list", "resolution": "2018-233", "file": 3795, "page": 74, "words": "Ethel Griffin Call-In Rec Bus Driver"},
   {"year": 2018, "name": "Guthy, Helga", "title": "Call-In Gate Attendant", "basis": "pay list", "resolution": "2018-233", "file": 3795, "page": 73, "words": "Helga Guthy Call-in Gate Attendant"},
   {"year": 2018, "name": "Harris, Autumn", "title": "Lifeguard", "basis": "appointment", "resolution": "2018-425", "file": 4645, "page": 128, "words": "Harris Autumn Lifeguard"},
-  {"year": 2018, "name": "Heerbrandt, David J.", "title": "Seasonal Water Treatment Plant Operator", "basis": "appointment", "resolution": "2018-364", "file": 2588, "page": 71, "words": "Appoints a Seasonal Water Treatment Plant Operator (David Heerbrandt)"},
+  {"year": 2018, "name": "Heerbrandt, David J.", "title": "Seasonal Water Treatment Plant Operator IIB", "basis": "appointment", "resolution": "2018-364", "file": 4360, "page": 54, "words": "hereby appoints David Heerbrandt to the position of seasonal Water Treatment Plant Operator IIB"},
   {"year": 2018, "name": "Hernandez, Jazmin", "title": "Assistant Beach Manager", "basis": "appointment", "resolution": "2018-422", "file": 4645, "page": 120, "words": "Hernandez Jazmin Assistant Beach Manager"},
   {"year": 2018, "name": "Hernandez, Jazmin", "title": "Beach Attendant", "basis": "appointment", "resolution": "2018-423", "file": 4645, "page": 123, "words": "Hernandez Jazmin Beach Attendant"},
   {"year": 2018, "name": "Hogan, Jeanne M", "title": "Temporary Secretary, Board of Assessment Review", "basis": "appointment", "resolution": "2018-156", "file": 2588, "page": 11, "words": "Appoints Temporary Secretary to the Board of Assessment Review (Jeanne Hogan)"},
@@ -385,6 +486,7 @@
   {"year": 2018, "name": "Lehman, Abigail R", "title": "Summer Recreation Aide II", "basis": "appointment", "resolution": "2018-426", "file": 4645, "page": 131, "words": "Lehman Abby Summer Recreation Aide II"},
   {"year": 2018, "name": "Leslie, Madison T", "title": "Recreation Aide I", "basis": "appointment", "resolution": "2018-477", "file": 4855, "page": 39, "words": "Leslie Madison Recreation Aide I"},
   {"year": 2018, "name": "Leslie, Madison T", "title": "Recreation Specialist", "basis": "appointment", "resolution": "2018-546", "file": 5016, "page": 105, "words": "Leslie Madison Recreation Specialist"},
+  {"year": 2018, "name": "Lessard, Jamie", "title": "Student Intern II", "basis": "appointment", "resolution": "2017-917", "file": 7248, "page": 24, "words": "that effective December 18, 2017 through January 19, 2018 Jamie Lessard is hereby appointed to the position of Student Intern II at the hourly rate of $11.00"},
   {"year": 2018, "name": "Ligon, Frederick", "title": "Call-In Recreation Specialist (Sports)", "basis": "appointment", "resolution": "2018-765", "file": 2588, "page": 75, "words": "Appoints a Call-In Recreation Specialist (Sports) to the Recreation Department (Frederick Ligon)"},
   {"year": 2018, "name": "Ligon, Kimberlyn", "title": "Call-In Recreation Aide I", "basis": "pay list", "resolution": "2018-233", "file": 3795, "page": 74, "words": "Kimberlyn Ligon Call-In Rec Aide I"},
   {"year": 2018, "name": "Ligon, Kimberlyn", "title": "Summer Recreation Aide II", "basis": "appointment", "resolution": "2018-426", "file": 4645, "page": 131, "words": "Ligon Kim Summer Recreation Aide II"},
@@ -470,6 +572,7 @@
   {"year": 2018, "name": "Santoro, Madison", "title": "Lifeguard", "basis": "appointment", "resolution": "2018-460", "file": 4645, "page": 254, "words": "Santoro Madison Lifeguard"},
   {"year": 2018, "name": "Schmidt, Benjamin Peter", "title": "Seasonal Pump Out Boat Operator", "basis": "reappointment", "resolution": "2018-314", "file": 4156, "page": 17, "words": "reappoints the following Seasonal Pump Out Boat Operators: Salvatore Calandra $14.00 per hour Richard Quick $14.00 per hour Keith Davis $14.00 per hour Kevin Nehrbauer $14.00 per hour Benjamin Schmidt $14.00 per hour"},
   {"year": 2018, "name": "Schmidt, Timothy M", "title": "Seasonal Traffic Control Officer", "basis": "appointment", "resolution": "2018-519", "file": 2588, "page": 73, "words": "Ratifies the Appointment of a Seasonal Traffic Control Officer (Timothy Schmidt)"},
+  {"year": 2018, "name": "Schmidt, Timothy M", "title": "Student Intern II", "basis": "appointment", "resolution": "2018-891", "file": 7047, "page": 38, "words": "Timothy Schmidt is hereby appointed to the position of Student Intern II"},
   {"year": 2018, "name": "Seal, Kaleigh A", "title": "Call-In Recreation Aide", "basis": "appointment", "resolution": "2018-767", "file": 6177, "page": 66, "words": "Seal Kaleigh Call-in Recreation Aide"},
   {"year": 2018, "name": "Seuling, Catherine", "title": "Call-In Registered Nurse", "basis": "appointment", "resolution": "2018-421", "file": 2588, "page": 72, "words": "Appoints Call-In Registered Nurses to the Recreation Department (Catherine Seuling, Audry Luciano)"},
   {"year": 2018, "name": "Sforza, Jessica", "title": "Beach Attendant", "basis": "appointment", "resolution": "2018-461", "file": 4645, "page": 257, "words": "Sforza Jessica Beach Attendant"},
@@ -495,7 +598,7 @@
   {"year": 2018, "name": "Thomas, Julia E", "title": "Call-In Park Attendant I", "basis": "pay list", "resolution": "2018-233", "file": 3795, "page": 73, "words": "Julia Thomas Call-In Park Attendant I"},
   {"year": 2018, "name": "Thomas, Julia E", "title": "Call-In Recreation Aide I", "basis": "pay list", "resolution": "2018-233", "file": 3795, "page": 74, "words": "Julia Thomas Call-In Rec Aide I"},
   {"year": 2018, "name": "Thomas, Julia E", "title": "Call-In Recreation Aide II", "basis": "appointment", "resolution": "2018-551", "file": 2588, "page": 74, "words": "Appoints a Call-In Recreation Aide II to the Recreation Department (Julia Thomas)"},
-  {"year": 2018, "name": "Thomas, Kerry C", "title": "Student Intern", "basis": "appointment", "resolution": "2018-218", "file": 2588, "page": 71, "words": "Appoints Student Intern to the Accounting Department (Kerry Thomas)"},
+  {"year": 2018, "name": "Thomas, Kerry C", "title": "Student Intern II", "basis": "appointment", "resolution": "2018-218", "file": 3795, "page": 5, "words": "Kerry Thomas is hereby appointed to the position of Student Intern II"},
   {"year": 2018, "name": "Tocci, Grace", "title": "Call-In Recreation Aide I", "basis": "pay list", "resolution": "2018-233", "file": 3795, "page": 74, "words": "Grace Tocci Call-In Rec Aide I"},
   {"year": 2018, "name": "Traore, Samba", "title": "Call-In Recreation Specialist (Sports)", "basis": "appointment", "resolution": "2018-548", "file": 2588, "page": 73, "words": "Appoints a Call-In Recreation Specialist (Sports) to the Recreation Department (Samba Traore)"},
   {"year": 2018, "name": "Trojanowski, Heather L", "title": "Provisional Building Permits Examiner", "basis": "appointment", "resolution": "2018-884", "file": 2588, "page": 76, "words": "Appoints a Provisional Building Permits Examiner (Heather Trojanowski)"},
@@ -504,7 +607,7 @@
   {"year": 2018, "name": "Turner, Antonia", "title": "Call-In Recreation Bus Driver", "basis": "pay list", "resolution": "2018-233", "file": 3795, "page": 74, "words": "Antonia Turner Call-In Rec Bus Driver"},
   {"year": 2018, "name": "Vail, John B", "title": "Temporary Student Intern II", "basis": "appointment", "resolution": "2018-162", "file": 2588, "page": 71, "words": "Appoints a Temporary Student Intern II to the Engineering Department (John B. Vail)"},
   {"year": 2018, "name": "Vail, John B", "title": "Temporary Student Intern II", "basis": "reappointment", "resolution": "2018-361", "file": 2588, "page": 71, "words": "Reappoints a Temporary Student Intern II to the Engineering Department (John B. Vail)"},
-  {"year": 2018, "name": "Van Bommel, Meghan T", "title": "Student Intern", "basis": "appointment", "resolution": "2018-352", "file": 2588, "page": 71, "words": "Appoints Student Intern to the Accounting Department (Meghan Van Bommel)"},
+  {"year": 2018, "name": "Van Bommel, Meghan T", "title": "Student Intern II", "basis": "appointment", "resolution": "2018-352", "file": 4360, "page": 28, "words": "Meghan Van Bommel is hereby appointed to the position of Student Intern II"},
   {"year": 2018, "name": "Vankurin, Rachel L", "title": "Account Clerk Typist", "basis": "appointment", "resolution": "2018-357", "file": 2588, "page": 71, "words": "Appoints an Account Clerk Typist (Rachel Vankurin)"},
   {"year": 2018, "name": "Vanston, Karla", "title": "Call-In Recreation Aide II", "basis": "pay list", "resolution": "2018-233", "file": 3795, "page": 74, "words": "Karla Vanston Call-In Rec Aide II"},
   {"year": 2018, "name": "Vanston, Karla", "title": "Beach Attendant", "basis": "appointment", "resolution": "2018-461", "file": 4645, "page": 257, "words": "Vanston Karla Beach Attendant"},
@@ -612,9 +715,9 @@
   {"year": 2019, "name": "Halpin, Patrick M", "title": "Maintenance Mechanic II", "basis": "appointment", "resolution": "2019-162", "file": 2549, "page": 70, "words": "Appoints Maintenance Mechanic II’s to the Riverhead Water District (Patrick Halpin)"},
   {"year": 2019, "name": "Hamilton, Jared J", "title": "Traffic Control Specialist", "basis": "appointment", "resolution": "2019-735", "file": 2549, "page": 75, "words": "Appoints Traffic Control Specialists to the Police Department (John Sganga, Taylor Rando, Jared Hamilton)"},
   {"year": 2019, "name": "Hansen, Debra Ann", "title": "Call-In Mini-Bus Driver", "basis": "appointment", "resolution": "2019-805", "file": 2549, "page": 75, "words": "Ratifies the Appointment of a Call-In Minibus Driver (Debra Hansen)"},
-  {"year": 2019, "name": "Harris, Melina N", "title": "Student Intern", "basis": "appointment", "resolution": "2019-308", "file": 2549, "page": 71, "words": "Appoints Student Intern to the Accounting Department (Melina Harris)"},
+  {"year": 2019, "name": "Harris, Melina N", "title": "Student Intern II", "basis": "appointment", "resolution": "2019-308", "file": 4290, "page": 28, "words": "Melina Harris is hereby appointed to the position of Student Intern II"},
   {"year": 2019, "name": "Hatzinikolaou, Katerina", "title": "Part-Time Police Officer", "basis": "appointment", "resolution": "2019-436", "file": 4621, "page": 64, "words": "appointed Jason Bonne`, Logan Frati and Katerina Hatzinikolaou to the position of Part-time Police Officer"},
-  {"year": 2019, "name": "Heerbrandt, David J.", "title": "Seasonal Water Treatment Plant Operator", "basis": "reappointment", "resolution": "2019-386", "file": 2549, "page": 72, "words": "Reappoints a Seasonal Water Treatment Plant Operator (David Heerbrandt)"},
+  {"year": 2019, "name": "Heerbrandt, David J.", "title": "Seasonal Water Treatment Plant Operator IIB", "basis": "reappointment", "resolution": "2019-386", "file": 4483, "page": 82, "words": "hereby reappoints David Heerbrandt to the position of seasonal Water Treatment Plant Operator IIB"},
   {"year": 2019, "name": "Hernandez, Jazmin", "title": "Assistant Beach Manager", "basis": "appointment", "resolution": "2019-318", "file": 4290, "page": 50, "words": "Hernandez Jazmin Assistant Beach Manager"},
   {"year": 2019, "name": "Herold, Michael T", "title": "Temporary Student Intern II", "basis": "appointment", "resolution": "2019-311", "file": 2549, "page": 71, "words": "Appoints a Temporary Student Intern II to the Fire Marshal’s Division of the Department of the Land Management (Michael Herold)"},
   {"year": 2019, "name": "Hubbard, Daniel", "title": "Temporary Student Intern II", "basis": "reappointment", "resolution": "2018-945", "file": 2588, "page": 76, "words": "Reappoints a Temporary Student Intern II to the Department of Land Management (Daniel Hubbard)"},
@@ -740,7 +843,7 @@
   {"year": 2019, "name": "Sawaya, Luke J", "title": "Seasonal Assistant Recreation Leader", "basis": "appointment", "resolution": "2019-373", "file": 2549, "page": 72, "words": "Appoints a Seasonal Assistant Recreation Leader (Luke Sawaya)"},
   {"year": 2019, "name": "Sawaya, Luke J", "title": "Temporary Full-Time Food Service Worker", "basis": "appointment", "resolution": "2019-638", "file": 2549, "page": 74, "words": "Appoints a Temporary Full-Time Food Service Worker to the Seniors Programs (Luke Sawaya)"},
   {"year": 2019, "name": "Schmidt, Benjamin Peter", "title": "Seasonal Pump Out Boat Operator", "basis": "reappointment", "resolution": "2019-387", "file": 4483, "page": 84, "words": "the reappointment of the following Seasonal Pump Out Boat Operators: Salvatore Calandra $14.25 per hour Richard Quick $14.25 per hour Keith Davis $14.25 per hour Kevin Nehrbauer $14.25 per hour Benjamin Schmidt $14.25 per hour"},
-  {"year": 2019, "name": "Schmidt, Timothy M", "title": "Student Intern", "basis": "appointment", "resolution": "2018-891", "file": 2588, "page": 76, "words": "Appoints Student Intern (Timothy Schmidt)"},
+  {"year": 2019, "name": "Schmidt, Timothy M", "title": "Student Intern II", "basis": "appointment", "resolution": "2018-891", "file": 7047, "page": 38, "words": "Timothy Schmidt is hereby appointed to the position of Student Intern II"},
   {"year": 2019, "name": "Seal, Kaleigh A", "title": "Call-In Recreation Aide I", "basis": "pay list", "resolution": "2019-106", "file": 3054, "page": 114, "words": "Kaleigh Seal Call-In Rec Aide I"},
   {"year": 2019, "name": "Seal, Kaleigh A", "title": "Summer Recreation Program Aide", "basis": "appointment", "resolution": "2019-379", "file": 4483, "page": 66, "words": "Seal Kaleigh Summer Recreation Program Aide"},
   {"year": 2019, "name": "Seuling, Catherine", "title": "Seasonal Registered Nurse", "basis": "appointment", "resolution": "2019-542", "file": 2549, "page": 74, "words": "Ratifies the Appointment of a Seasonal Registered Nurse to the Recreation Department (Catherine Seuling)"},
@@ -756,7 +859,7 @@
   {"year": 2019, "name": "Stephenson, Kyle A", "title": "Call-In Chaperone", "basis": "pay list", "resolution": "2019-106", "file": 3054, "page": 115, "words": "Kyle Stephenson Call-In Chaperone"},
   {"year": 2019, "name": "Stephenson, Kyle A", "title": "Summer Recreation Program Leader", "basis": "appointment", "resolution": "2019-379", "file": 4483, "page": 66, "words": "Stephenson Kyle Summer Recreation Program Leader"},
   {"year": 2019, "name": "Stokley, Patrice Deaidra", "title": "Call-In Recreation Bus Driver", "basis": "pay list", "resolution": "2019-106", "file": 3054, "page": 114, "words": "Patrice Stokely Call-In Rec Bus Driver"},
-  {"year": 2019, "name": "Stromski, Jordyn Nicole", "title": "Student Intern", "basis": "appointment", "resolution": "2019-309", "file": 2549, "page": 71, "words": "Appoints Student Intern to the Accounting Department (Jordyn Stromski)"},
+  {"year": 2019, "name": "Stromski, Jordyn Nicole", "title": "Student Intern II", "basis": "appointment", "resolution": "2019-309", "file": 4290, "page": 30, "words": "Jordyn Stromski is hereby appointed to the position of Student Intern II"},
   {"year": 2019, "name": "Stromski, Jordyn Nicole", "title": "Lifeguard", "basis": "appointment", "resolution": "2019-382", "file": 4483, "page": 74, "words": "Stromski Jordyn Lifeguard"},
   {"year": 2019, "name": "Stromski, Madison L", "title": "Call-In Recreation Aide I", "basis": "pay list", "resolution": "2019-106", "file": 3054, "page": 114, "words": "Madison Stromski Call-In Rec Aide I"},
   {"year": 2019, "name": "Stromski, Madison L", "title": "Summer Recreation Aide II", "basis": "appointment", "resolution": "2019-379", "file": 4483, "page": 66, "words": "Stromski Madison Summer Recreation Aide II"},
@@ -774,9 +877,9 @@
   {"year": 2019, "name": "Trypuc, Nicole M", "title": "Recreation Aide II", "basis": "appointment", "resolution": "2019-509", "file": 4991, "page": 40, "words": "Trypuc Nicole Recreation Aide II"},
   {"year": 2019, "name": "Turner, Antonia", "title": "Call-In Recreation Bus Driver", "basis": "pay list", "resolution": "2019-106", "file": 3054, "page": 114, "words": "Antonia Turner Call-In Rec Bus Driver"},
   {"year": 2019, "name": "Vail, Melanie E", "title": "Lifeguard", "basis": "appointment", "resolution": "2019-492", "file": 4829, "page": 68, "words": "Vail Melanie Lifeguard"},
-  {"year": 2019, "name": "Vail, Timothy L", "title": "Student Intern", "basis": "appointment", "resolution": "2019-310", "file": 2549, "page": 71, "words": "Appoints Student Intern to the Accounting Department (Timothy Vail)"},
-  {"year": 2019, "name": "Van Bommel, Meghan T", "title": "Student Intern", "basis": "appointment", "resolution": "2018-890", "file": 2588, "page": 76, "words": "Appoints Student Intern (Meghan Van Bommel)"},
-  {"year": 2019, "name": "Van Bommel, Meghan T", "title": "Student Intern", "basis": "appointment", "resolution": "2019-366", "file": 2549, "page": 72, "words": "Appoints Student Intern to the Accounting Department (Meghan Van Bommel)"},
+  {"year": 2019, "name": "Vail, Timothy L", "title": "Student Intern II", "basis": "appointment", "resolution": "2019-310", "file": 4290, "page": 32, "words": "Timothy Vail is hereby appointed to the position of Student Intern II"},
+  {"year": 2019, "name": "Van Bommel, Meghan T", "title": "Student Intern II", "basis": "appointment", "resolution": "2018-890", "file": 7047, "page": 36, "words": "Meghan Van Bommel is hereby appointed to the position of Student Intern II"},
+  {"year": 2019, "name": "Van Bommel, Meghan T", "title": "Student Intern II", "basis": "appointment", "resolution": "2019-366", "file": 4483, "page": 35, "words": "Meghan Van bommel is hereby appointed to the position of Student Intern II"},
   {"year": 2019, "name": "Vasey, Craig J", "title": "Police Officer", "basis": "appointment", "resolution": "2019-684", "file": 2549, "page": 74, "words": "Appoints Police Officers to the Police Department (Peter J. Anderson, Daniel G. Clark, Cameron D. Oswald, Craig J. Vasey)"},
   {"year": 2019, "name": "Viseckas, Mark A", "title": "Senior Building Inspector", "basis": "appointment", "resolution": "2019-599", "file": 2549, "page": 74, "words": "Appoints a Senior Building Inspector (Mark Viseckas)"},
   {"year": 2019, "name": "Visintin, Nichole A", "title": "Lifeguard", "basis": "appointment", "resolution": "2019-382", "file": 4483, "page": 74, "words": "Visintin Nichole Lifeguard"},
@@ -861,10 +964,10 @@
   {"year": 2020, "name": "Gazzillo, Ralph T", "title": "Member, Zoning Board of Appeals", "basis": "appointment", "resolution": "2020-135", "file": 3216, "page": 132, "words": "Ralph Gazzillo is hereby appointed as a member of the Town of Riverhead Zoning Board of Appeals"},
   {"year": 2020, "name": "Goff, Monique R", "title": "Call-In Food Service Worker", "basis": "appointment", "resolution": "2020-465", "file": 2496, "page": 54, "words": "Appoints Call-In Food Service Workers to the Riverhead Seniors Center (Nicholas Caporusso, Monique Goff)"},
   {"year": 2020, "name": "Guthy, Helga", "title": "Call-In Gate Attendant", "basis": "pay list", "resolution": "2020-123", "file": 3216, "page": 85, "words": "Helga Guthy Call-in Gate Attendant"},
-  {"year": 2020, "name": "Heerbrandt, David J.", "title": "Seasonal Water Treatment Plant Operator", "basis": "reappointment", "resolution": "2020-219", "file": 2496, "page": 53, "words": "Reappoints a Seasonal Water Treatment Plant Operator (David Heerbrandt)"},
+  {"year": 2020, "name": "Heerbrandt, David J.", "title": "Seasonal Water Treatment Plant Operator IIB", "basis": "reappointment", "resolution": "2020-219", "file": 4247, "page": 62, "words": "hereby reappoints David Heerbrandt to the position of seasonal Water Treatment Plant Operator IIB"},
   {"year": 2020, "name": "Hernandez, Jazmin", "title": "Assistant Beach Manager", "basis": "appointment", "resolution": "2020-248", "file": 4572, "page": 90, "words": "Hernandez Jazmin Assistant Beach Manager"},
+  {"year": 2020, "name": "Herold, Michael T", "title": "Temporary Student Intern II", "basis": "reappointment", "resolution": "2020-18", "file": 2718, "page": 60, "words": "hereby ratifies the reappointment of Michael Herold to the position of temporary Student Intern II"},
   {"year": 2020, "name": "Herold, Michael T", "title": "Part-Time Fire Prevention Inspector", "basis": "appointment", "resolution": "2020-247", "file": 2496, "page": 53, "words": "Appoints a Part-Time Fire Prevention Inspector (Michael Herold)"},
-  {"year": 2020, "name": "Herold, Michael T", "title": "Fire Marshal I", "basis": "appointment", "resolution": "2020-379", "file": 2496, "page": 54, "words": "Appoints a Fire Marshal | (Michael Herald)"},
   {"year": 2020, "name": "Hotchkiss, Cheryl J", "title": "Senior Assessment Clerk", "basis": "departure", "resolution": "2019-915", "file": 2549, "page": 89, "words": "Accepts the Retirement of a Senior Assessment Clerk (Cheryl Hotchkiss)"},
   {"year": 2020, "name": "Hubbard, Matthew F", "title": "Lifeguard", "basis": "appointment", "resolution": "2020-248", "file": 4572, "page": 90, "words": "Hubbard Matthew Lifeguard"},
   {"year": 2020, "name": "Iannacchino, Cristina I", "title": "Head Lifeguard", "basis": "appointment", "resolution": "2020-248", "file": 4572, "page": 90, "words": "Iannachino Christina Head Lifeguard"},
@@ -1049,7 +1152,7 @@
   {"year": 2021, "name": "Erickson, Shawn M", "title": "Automotive Equipment Operator", "basis": "appointment", "resolution": "2021-78", "file": 2875, "page": 121, "words": "to appoint Shawn Erickson effective January 25, 2021 to the position of Automotive Equipment Operator"},
   {"year": 2021, "name": "Evje, Dylan C", "title": "Call-In Park Attendant I", "basis": "pay list", "resolution": "2021-114", "file": 3013, "page": 163, "words": "Dylan Evje Call-In Park Attendant I"},
   {"year": 2021, "name": "Evje, Dylan C", "title": "Park Attendant", "basis": "appointment", "resolution": "2021-394", "file": 4754, "page": 121, "words": "Evje Dylan Park Attendant"},
-  {"year": 2021, "name": "Evje, Dylan C", "title": "Call-In Recreation Aide", "basis": "appointment", "resolution": "2021-497", "file": 2497, "page": 71, "words": "Appoints a Call-In Recreation Aide to the Recreation Department (Dylan Evje)"},
+  {"year": 2021, "name": "Evje, Dylan C", "title": "Call-In Recreation Aide II", "basis": "appointment", "resolution": "2021-497", "file": 5269, "page": 80, "words": "hereby appoints Dylan Evje to the position of Level I Call-In Recreation Aide II"},
   {"year": 2021, "name": "Flaim, Thomas M", "title": "Beach Attendant", "basis": "appointment", "resolution": "2021-308", "file": 4224, "page": 104, "words": "Flaim Thomas Beach Attendant- Level 1"},
   {"year": 2021, "name": "Fliss, Corey A", "title": "Electrical Inspector", "basis": "appointment", "resolution": "2021-412", "file": 2497, "page": 70, "words": "Appoints an Electrical Inspector (Corey Fliss)"},
   {"year": 2021, "name": "Foley, Patrick D", "title": "Part-Time Maintenance Mechanic II", "basis": "appointment", "resolution": "2021-418", "file": 2497, "page": 71, "words": "Appoints a Part-Time Maintenance Mechanic II to the Seniors Programs (Patrick Foley)"},
@@ -1065,7 +1168,7 @@
   {"year": 2021, "name": "Grams, Amanda L", "title": "Beach Attendant", "basis": "appointment", "resolution": "2021-360", "file": 4576, "page": 104, "words": "Grams Amanda Beach Attendant- Level 1"},
   {"year": 2021, "name": "Guglielmo, Matthew T", "title": "Water Treatment Plant Operator Trainee", "basis": "appointment", "resolution": "2021-249", "file": 2497, "page": 69, "words": "Appoints a Water Treatment Plant Operator Trainee (Matthew Gugliemo)"},
   {"year": 2021, "name": "Guthy, Helga", "title": "Call-In Gate Attendant", "basis": "pay list", "resolution": "2021-114", "file": 3013, "page": 163, "words": "Helga Guthy Call-in Gate Attendant"},
-  {"year": 2021, "name": "Heerbrandt, David J.", "title": "Seasonal Water Treatment Plant Operator", "basis": "reappointment", "resolution": "2021-253", "file": 2497, "page": 69, "words": "Reappoints a Seasonal Water Treatment Plant Operator (David Heerbrandt)"},
+  {"year": 2021, "name": "Heerbrandt, David J.", "title": "Seasonal Water Treatment Plant Operator IIB", "basis": "reappointment", "resolution": "2021-253", "file": 4068, "page": 37, "words": "hereby reappoints David Heerbrandt to the position of seasonal Water Treatment Plant Operator IIB"},
   {"year": 2021, "name": "Hodun, Heather N", "title": "Office Assistant", "basis": "appointment", "resolution": "2021-173", "file": 2497, "page": 69, "words": "Appoints an Office Assistant (Heather Hodun)"},
   {"year": 2021, "name": "Hodun, Mark A", "title": "Maintenance Mechanic II", "basis": "appointment", "resolution": "2021-604", "file": 2497, "page": 72, "words": "Appoints a Maintenance Mechanic II to the Sewer District (Mark Hodun)"},
   {"year": 2021, "name": "Homfeld, Amber N", "title": "Part-Time Account Clerk", "basis": "appointment", "resolution": "2021-442", "file": 2497, "page": 71, "words": "Appoints a Part-Time Account Clerk (Amber Homfeld)"},
@@ -1098,6 +1201,7 @@
   {"year": 2021, "name": "Magee, Dylan R", "title": "Park Attendant", "basis": "appointment", "resolution": "2021-394", "file": 4754, "page": 121, "words": "Magee Dylan Park Attendant"},
   {"year": 2021, "name": "Magee, Prince D", "title": "Call-In Park Attendant II", "basis": "pay list", "resolution": "2021-114", "file": 3013, "page": 163, "words": "Prince Magee Call-In Park Attendant II"},
   {"year": 2021, "name": "Magee, Prince D", "title": "Park Attendant II", "basis": "appointment", "resolution": "2021-394", "file": 4754, "page": 121, "words": "Magee Prince Park Attendant II"},
+  {"year": 2021, "name": "Magee, Prince D", "title": "Custodial Worker I", "basis": "appointment", "resolution": "2021-764", "file": 7114, "page": 129, "words": "hereby appoints call-in Park Attendant Prince Magee to the position of Custodial Worker I"},
   {"year": 2021, "name": "Martell, Brendan G", "title": "Lifeguard", "basis": "appointment", "resolution": "2021-308", "file": 4224, "page": 104, "words": "Martell Brendan Lifeguard- Level 1"},
   {"year": 2021, "name": "Matthew, Martell", "title": "Lifeguard", "basis": "appointment", "resolution": "2021-304", "file": 4224, "page": 94, "words": "Martell Matthew Lifeguard- Level 3"},
   {"year": 2021, "name": "McGuire, Lauren K", "title": "Probationary Police Officer", "basis": "appointment", "resolution": "2021-301", "file": 2497, "page": 69, "words": "Ratifies the Appointment of Probationary Police Officers to the Police Department (Stephen A. Ady, Lauren K. McGuire)"},
@@ -1199,6 +1303,10 @@
   {"year": 2021, "name": "Wilkinson, Orangielee A", "title": "Call-In Recreation Aide I", "basis": "pay list", "resolution": "2021-114", "file": 3013, "page": 164, "words": "Orangielee Wilkinson Call-In Rec Aide I"},
   {"year": 2021, "name": "Wilkinson, Orangielee A", "title": "Summer Recreation Aide II", "basis": "appointment", "resolution": "2021-359", "file": 4576, "page": 98, "words": "Wilkinson Orangielee Summer Recreation Aide II"},
   {"year": 2021, "name": "Wulffraat, Nicholas T", "title": "Water Treatment Plant Operator Trainee", "basis": "appointment", "resolution": "2021-171", "file": 2497, "page": 69, "words": "Appoints a Water Treatment Plant Operator Trainee (Nicholas Wulffraat)"},
-  {"year": 2021, "name": "Zaweski, Daniel W", "title": "Member, Zoning Board of Appeals", "basis": "appointment", "resolution": "2021-545", "file": 5582, "page": 121, "words": "Daniel Zaweski is hereby appointed to fill the vacancy on the Zoning Board of Appeals"}
+  {"year": 2021, "name": "Zaweski, Daniel W", "title": "Member, Zoning Board of Appeals", "basis": "appointment", "resolution": "2021-545", "file": 5582, "page": 121, "words": "Daniel Zaweski is hereby appointed to fill the vacancy on the Zoning Board of Appeals"},
+  {"year": 2022, "name": "Carver, Christopher H", "title": "Beach Attendant", "basis": "appointment", "resolution": "2022-295", "file": 4042, "page": 47, "words": "Carver Christopher Beach Attendant- Level 1"},
+  {"year": 2022, "name": "Catanzaro, Benjamin R", "title": "Call-In Recreation Aide II", "basis": "appointment", "resolution": "2022-367", "file": 4411, "page": 44, "words": "that effective May 18, 2022 this Town Board hereby appoints Benjamin Catanzaro to the position of Call-In Recreation Aide II Level 1, to be paid the rate of $16.00 per hour to the Recreation Department"},
+  {"year": 2025, "name": "Mannetta, Lucia A", "title": "Assistant Recreation Leader", "basis": "appointment", "resolution": "2025-540", "file": 4806, "page": 101, "words": "Mannetta Lucia Assistant Recreation Leader"},
+  {"year": 2025, "name": "Strand, Trinity O", "title": "Beach Attendant", "basis": "appointment", "resolution": "2025-332", "file": 3948, "page": 33, "words": "Strand Trinity Beach Attendant- Level 1"}
  ]
 }

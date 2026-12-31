@@ -414,8 +414,8 @@ def _derive_hourly(wage_by_title, reso_source):
 #   2. Every filled value is flagged in the record's "i" string, so the site can
 #      mark it as inferred and any analysis that needs ground truth can drop it.
 #
-# Titles are not among these fields: payroll_titles.py fills them from the
-# Board's resolutions of the same year first, and has its own rule for carrying.
+# Titles are not among these fields: payroll_titles.py takes them from the
+# Board's records of the same year first, and has its own rule for carrying.
 CARRY_FIELDS = [("department", "d"), ("pay_class", "c"), ("union", "u")]
 
 
@@ -533,13 +533,14 @@ def union_from_pay_class(rows):
     return filled
 
 
-# The 2018-2021 exports have no titles or departments. payroll_titles.py takes the
-# titles from the Board's resolutions of the same year: the January salary list,
-# which names every job on the Town's payroll with its pay group, and for anyone
-# hired or named later the year's other resolutions. The list's pay group fills a
-# blank department where the group is itself a department.
+# The 2018-2021 exports have no titles or departments, and the later ones give
+# the title held when the file was made, not the one held that year.
+# payroll_titles.py takes the titles from the Board's records of the year: the
+# January salary list, the votes that changed a job during the year, and for
+# anyone the lists leave out the year's other resolutions or the export. The
+# list's pay group fills a blank department where the group is a department.
 #
-# Flags are upper-case, T and D, so the site can say where the value came from
+# Flags are upper-case, T, L and D, so the site can say where the value came from
 # and every analysis that counts only the export's own fields can still drop it.
 GROUP_DEPARTMENTS = {
     "Police": "Police", "Highway": "Highway", "Water District": "Water District",
@@ -559,8 +560,9 @@ def fields_from_resolutions(rows, file_numbers):
             r["department"] = dept
             r["_inferred"] = r.get("_inferred", "") + "D"
             departments += 1
-    print(f"Titles for 2018-2021: {counts['january']} from the January lists, {counts['resolution']} from the year's other "
+    print(f"Titles for 2018-2021: {counts['january']} from the January lists and the year's votes, {counts['resolution']} from its other "
           f"resolutions; {counts['carried']} carried from another year; {counts['none']} left blank. {departments} departments filled")
+    print(f"Titles from 2022: {counts['corrected']} name the job held that year where the export has a different one; {counts['added']} add a second job that year")
     return counts
 
 
@@ -611,6 +613,12 @@ def build():
             d["i"] = r["_inferred"]
         if r.get("_title_res"):
             d["q"] = ", ".join(r["_title_res"])
+        if r.get("_job") and r["_job"] != r["title"]:
+            d["j"] = r["_job"]
+        if r.get("_export_title"):
+            d["x"] = r["_export_title"]
+        if r.get("_listed"):
+            d["l"] = 1
         k = [round(r.get(b, 0) or 0, 2) for b in BUCKETS]
         if any(k):
             d["k"] = k
@@ -624,8 +632,8 @@ def build():
     (OUT / "records.json").write_text(json.dumps({
         "source": {"title": "Town of Riverhead Gross Earnings reports", "url": "https://www.townofriverheadny.gov/206/Financial-Reports"},
         # The iPhone app shows this note to readers as it is, so it names no field.
-        "note": "Actual paid earnings (including overtime) by employee and year. The Town's export has department, title and pay class only from 2022 on. For 2018 to 2021, a title comes from the Town Board's own resolutions at the time: the January salary list or, for anyone it leaves out, the resolution that appointed them, set their pay or accepted their resignation. Where no resolution names the person, the title can be from another year, if the record supports it. Each is marked.",
-        "fields": {"y": "year", "n": "name", "f": "payroll file number", "d": "department", "t": "title", "c": "pay class", "u": "union", "r": "regular earnings", "o": "overtime", "g": "gross pay", "k": "[longevity, holiday/differential, stipends, buy-outs, retro] breakdown of other pay", "h": "hire date from the export's Hire Date column (YYYY-MM-DD), or the hire year alone (YYYY) where only the year is on file", "i": "fields not in this year's export: lower case carried from the same person's other years (d=department, t=title, c=pay class, u=union, h=hire date); upper case taken from a Board resolution of the year (T=title; D=department, from the January salary list's pay group)", "q": "the resolution a title comes from, when it is not the January salary list"},
+        "note": "Actual paid earnings (including overtime) by employee and year. A title is the job held that year, from the Town Board's own records: the January salary list and any vote that changed the job later in the year. Someone who changed jobs has each title, in order. For anyone the lists leave out, a 2018 to 2021 title comes from the resolution that appointed them, set their pay or accepted their resignation, and a later one from the Town's payroll export. The export has no titles before 2022, and since then has given the job held when the file was made, which can be a later one. Where no record of the year names the person, the title can be from another year, if the record supports it. Each is marked.",
+        "fields": {"y": "year", "n": "name", "f": "payroll file number", "d": "department", "t": "title: the job held that year, or each job in order where there was more than one", "c": "pay class", "u": "union", "r": "regular earnings", "o": "overtime", "g": "gross pay", "k": "[longevity, holiday/differential, stipends, buy-outs, retro] breakdown of other pay", "h": "hire date from the export's Hire Date column (YYYY-MM-DD), or the hire year alone (YYYY) where only the year is on file", "i": "fields not from this year's export: lower case carried from the same person's other years (d=department, t=title, c=pay class, u=union, h=hire date); upper case from the Board's records of the year (T=title; L=part of it from the January salary list and part from a resolution; D=department, from the January salary list's pay group)", "q": "the resolution a title comes from, when it is not simply the January salary list", "j": "the job held for most of the year, where the title lists more than one: counts by job use it", "x": "the title in the Town's export, where it is a different job from the one the Board's records give for the year", "l": "1 for someone who has been on staff on a January salary list since 2009, so job-history.json has every job they held"},
         "unionLabels": UNION_LABELS,
         "count": len(records),
         "records": records,
@@ -695,12 +703,12 @@ def build():
         "yearSummaries": years_summary,
     }, separators=(",", ":")))
 
-    # The counts by title below are in the export's own wording. A few people have
-    # no title in a 2022+ export and take one here from an earlier resolution;
-    # their titles are shown on /payroll/ and left out of the counts.
+    # The counts by title below are in the export's own wording, one job a person a
+    # year: the job held longest. A few people have no title in a 2022+ export and
+    # take one here from an earlier resolution; their titles are shown on /payroll/
+    # and left out of the counts.
     for r in all_rows:
-        if r.get("_resolution_wording"):
-            r["title"] = ""
+        r["title"] = "" if r.get("_resolution_wording") else r.get("_counted") or r["title"]
 
     # Headcount by title and year (for the "Workforce by Title" view — how each
     # job's staffing changes over time). The Town's exports carry titles from
@@ -980,7 +988,7 @@ def build():
     titles_out.sort(key=lambda x: (-x["latest"], x["title"]))
     (OUT / "titles-by-year.json").write_text(json.dumps({
         "years": title_years,
-        "note": "Distinct employees paid under each civil-service title, by year. Titles are available 2022 onward; seasonal and part-time roles (lifeguards, recreation aides, beach attendants) inflate summer headcounts.",
+        "note": "Distinct employees paid under each civil-service title, by year. The payroll report gives titles from 2022 on; seasonal and part-time roles (lifeguards, recreation aides, beach attendants) inflate summer headcounts.",
         "source": {"title": "Town of Riverhead Gross Earnings reports", "url": "https://www.townofriverheadny.gov/206/Financial-Reports"},
         "titles": titles_out,
         "churnYears": [y for y in dept_churn_years],

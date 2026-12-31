@@ -1,15 +1,16 @@
 #!/usr/bin/env python3
-"""What each Town salary's job paid in 2019, set beside what it pays in 2026.
+"""What each Town salary's job paid in 2009 and 2019, set beside what it pays in 2026.
 
 Writes web/public/data/salary/pay-and-inflation.json for /pay-and-inflation/ and
 the apps. The file holds pay as the record gives it, before inflation. The page
-applies the price index (web/lib/inflation.ts), so a new month of prices needs no
-rebuild here.
+applies the price index (web/lib/inflation.ts) and the Bureau of Labor Statistics'
+index of private-sector pay (web/public/data/private-pay.json), so a new month of
+either needs no rebuild here.
 
 Records used:
-- the Town Board's January salary lists, 2018 to 2026
-  (web/public/data/salary/authorized-YYYY.json, and etl/salary_rows_missed.py for
-  the sewer district and two other rows those files leave out);
+- the Town Board's January salary lists: 2018 to 2026 from the site's salary files
+  (web/public/data/salary/authorized-YYYY.json), and 2009 to 2017, with who is who
+  across all of them, from job_records.py;
 - the salaries proposed for 2027 in the draft agenda for January 5, 2027
   (etl/salary_draft_2027.py);
 - the civilian contract's step tables, and the hours a week payroll has each person
@@ -18,7 +19,7 @@ Records used:
   (etl/data/salary/union-contracts-excerpt.txt), with the 2026 to 2029 civilian
   terms from web/lib/raises-2027.ts.
 
-WHY IT STARTS IN 2019. A January list shows the pay in force that day, and three
+WHY THE JOB-BY-JOB PART STARTS IN 2019. A January list shows the pay in force that day, and three
 of them missed a raise that was approved later and dated back:
 - January 2018, police: their contract had run out at the end of 2015. The next
   one, for 2016 to 2020, was approved in October 2018, so the 2018 list still has
@@ -29,13 +30,24 @@ of them missed a raise that was approved later and dated back:
 2019 is the first year every unit's settled pay is known. settled() puts the two
 later gaps right.
 
+SINCE 2009. Many people were hired long before 2019, so each person's own first
+salary comes from the January 2009 list on ("began"), and "long" follows a few
+jobs from 2009. The January 2009 list was already at that year's pay: the civilian
+contract for 2008 to 2010 (Resolution 2009-363) raises every step 3.8% in each of
+the three years, and the 2010 list is exactly 3.8% above the 2009 one. Officers'
+pay went up 4% on the 2010 list and 4% on the 2011 one. The 2016 to 2018 lists
+have police at 2015 pay, as above, so the first pay of an officer hired in those
+years is what the list gave that January, before the back pay.
+
 HOW A CIVILIAN STEP IS CARRIED BACK. The lists give a group and step for each
 person ("9/11") but not which of the four schedules it is on. Every step moves by
 the same terms each year, though: comparing the same title and step from one list
 to the next gives the raise to the cent (CSEA, checked in checks()). So a 2026
 salary is walked back through those raises to 2019. A second test does not use
 the raises at all: steps in a group are evenly spaced, so the 2019 pay has to sit
-on the line through the group's other entries on the 2018 and 2019 lists.
+on the line through the group's other entries on the 2018 and 2019 lists. The same
+walk goes on to 2009 through LISTED_RAISES, which reproduce every matching title
+and step on the lists of 2009 to 2018 to within 2 cents (checks_before()).
 """
 from __future__ import annotations
 
@@ -45,15 +57,16 @@ import json
 import re
 from pathlib import Path
 
+import job_records
 import pay_scale
 import salary_draft_2027 as draft
-import salary_rows_missed as missed
+from salary_rows_missed import MISPRINTS as MISPRINTS_OF_NAMES
 
 ROOT = Path(__file__).resolve().parent.parent
 LISTS = ROOT / "web/public/data/salary"
 OUT = LISTS / "pay-and-inflation.json"
 
-START, NOW = 2019, 2026
+FIRST, START, NOW = 2009, 2019, 2026
 YEARS = range(2018, NOW + 1)
 MIN_ANNUAL = 20_000  # below this a line is a part-time stipend, not a salary
 CENTS = 0.35  # a carried step is within 3 cents of the next list, but for two on the 2025 list, off by 11 and 30 cents
@@ -64,6 +77,10 @@ CENTS = 0.35  # a carried step is within 3 cents of the next list, but for two o
 CSEA = {2019: (1.25, 0), 2020: (1, 0), 2021: (1, 0), 2022: (0.25, 0), 2023: (5, 1500), 2024: (2, 0), 2025: (2, 0), 2026: (2, 1500)}
 # The same contract's terms for 2027, which the draft 2027 lists match to the cent.
 CSEA_NEXT = (2.5, 1000)
+# What each January list added to the one before it, from 2010 to 2018, in percent. A list not here added nothing. 2010 is the
+# contract's own figure (2009-363, article XVI). The 2015 to 2018 contract was approved in November 2016, so 2017 has two years' raises.
+LISTED_RAISES = {2010: [3.8], 2013: [1], 2014: [1.5], 2017: [0.75, 0.75], 2018: [0.75]}
+MISPRINTS = {("Automotive Equipment Operator", "6/4", 2011): 44_730.63}  # printed $44,703.63 in 2011, and $44,730.63 the years on each side
 
 # Officers climb seven steps. These are the 2019 list's seven rates and the 2023
 # to 2026 contract's schedule, Appendix B, which the 2026 list exceeds by the
@@ -160,10 +177,8 @@ TIDY = {
     "Water District Superintendent Type I B": "Water District Superintendent",
     "Water Treatment Plant Operator Type II B": "Water Treatment Plant Operator IIB",
 }
-# The same person, spelled one way through 2025 and another in 2026.
-SAME_PERSON = {"Adla, Taleb": "Adlah, Taleb", "Christopher, Tam": "Tam, Christopher"}
-# And on the 2026 list and in the 2027 draft: three people the draft has under another surname, and one spelling.
-SAME_NEXT = {"Froelich, Shaye-Ann": "Cassara, Shaye-Ann", "Pilo, Victoria": "Ceru, Victoria", "Tam, Christopher": "Christopher, Tam", "Wigington, James E": "Wignington, James"}
+# Two people the 2026 list and the 2027 draft have under different surnames.
+SAME_NEXT = {"Froelich, Shaye-Ann": "Cassara, Shaye-Ann", "Pilo, Victoria": "Ceru, Victoria"}
 
 ELECTED = {
     "Assessor", "Assessor, Chairperson", "Councilman", "Councilwoman", "Receiver of Taxes",
@@ -174,6 +189,12 @@ SUPERVISOR_NOTE = {"office": 118_919, "text": "The office’s salary for 2026 is
 EXCERPT = "etl/data/salary/union-contracts-excerpt.txt"
 # "event", "file" and "page" find the words in the Town's portal: the meeting, its agenda packet and the packet's page.
 CONTRACTS = [
+    {"union": "CSEA", "years": "2008 to 2010", "resolution": "2009-363", "approved": "2009-04-21", "event": 2205, "file": 4085, "page": 40,
+     "words": "Effective January 1, 2010, each step of the 2009 salary schedule shall be increased 3.8%.",
+     "did": "Civilian staff: 3.8% in each of the three years."},
+    {"union": "CSEA", "years": "2015 to 2018", "resolution": "2016-856", "approved": "2016-11-15", "event": 3957, "file": 6775, "page": 76,
+     "words": "hereby ratifies and approves the 2015-2018 Memorandum of Agreement",
+     "did": "Civilian staff: two raises of 0.75% arrived together on the January 2017 list, and another on the 2018 one."},
     {"union": "PBA", "years": "2016 to 2020", "resolution": "2018-789", "approved": "2018-10-16", "event": 3675, "file": 6373, "page": 32,
      "words": "for the contract period January 1, 2016 through December 31, 2020",
      "did": "Officers and detectives. Four raises, for 2016 to 2019, arrived together on the January 2019 list; 1.5% followed in 2020."},
@@ -219,11 +240,54 @@ def grade(rec: dict) -> str | None:
     return g if STEP.match(g) else None
 
 
+CALVERTON = "Calverton Sewer Superintendent"
+
+
 def salaries(year: int) -> list[dict]:
+    """Every yearly salary of $20,000 or more on a January list, each with the person it belongs to and the job it is for.
+
+    'title' is what the list prints, "H.E.O" in one year and "Heavy Equipment Operator" in another, and 'job' is one name for both.
+    """
     doc = json.loads((LISTS / f"authorized-{year}.json").read_text())
-    kept = [r for r in doc["records"] if not r["isStipend"] and r["group"] != "Boards" and r["annual"] >= MIN_ANNUAL and not re.search(r"\d", r["name"])]
-    # From 2019 on the sewer district's rows come whole from salary_rows_missed, not from the part of them this file has.
-    return [r for r in kept if year == START - 1 or r["group"] != missed.SEWER] + missed.rows(year)
+    jobs = {(r["person"], r["amount"]): r["title"] for r in job_records.rows() if r["year"] == year}
+    # The 2024 list gives one part-timer an hourly rate as well as a yearly figure; hourly pay is left out.
+    kept = [{**r, "job": jobs[r["person"], r["annual"]]} for r in doc["records"] if not r["isStipend"] and not r["hourly"] and r["group"] != "Boards"]
+    # The sewer superintendent's 2018 and 2019 pay is in two parts, the second for the Calverton sewer. One salary since.
+    for part in [r for r in kept if r["title"] == CALVERTON]:
+        main = next(r for r in kept if r["person"] == part["person"] and r is not part)
+        main["annual"] = round(main["annual"] + part["annual"], 2)
+        kept.remove(part)
+    return [r for r in kept if r["annual"] >= MIN_ANNUAL]
+
+
+def paid_for(person: str, title: str, job: str, step: str | None) -> str:
+    """The title for a salary: the list's, unless it still prints an old one beside the new job's pay.
+
+    Robert Tedesco's vote (2025-29) made him a Construction Equipment Operator in group 9. The 2026 list pays him in group 9 and
+    prints "Heavy Equipment Operator", a job in group 7. Where the list has the old job's pay too, its title stands.
+    """
+    late = job_records.behind().get((person, NOW))
+    if not late or not step or job != late["printed"]:
+        return title
+    vote = next(c for c in job_records.changes_by_person()[person] if c["resolution"] == late["resolution"] and c["to"] == late["held"])
+    return late["held"] if (vote.get("step") or "").split("/")[0] == step.split("/")[0] else title
+
+
+def began(person: str) -> dict | None:
+    """Someone's first yearly salary of $20,000 or more on a January list, from 2009 on: the year, the pay the list gives and the job."""
+    for year, lines in sorted(job_records.by_person()[person].items()):
+        yearly = [r for r in lines if r["per"] == "year" and r["group"] != "Boards" and not r["since"]]
+        if yearly and (main := job_records.main_line(yearly))["amount"] >= MIN_ANNUAL:
+            pay = main["amount"] + sum(r["amount"] for r in yearly if r["title"] == CALVERTON)
+            return {"year": year, "pay": round(pay, 2), "title": main["title"]}
+    return None
+
+
+def hired() -> dict[str, str]:
+    """The hire date in payroll for each person it has, from the latest year that gives one."""
+    people = job_records.payroll_names()
+    rows = json.loads((ROOT / "web/public/data/payroll/records.json").read_text())["records"]
+    return {people[r["n"]]: r["h"] for r in sorted(rows, key=lambda r: r["y"]) if r.get("h") and r["n"] in people}
 
 
 def is_officer(rec: dict) -> bool:
@@ -257,6 +321,55 @@ def step_pay(pay_now: float) -> dict[int, float]:
     return {y: round(v, 2) for y, v in sorted(out.items())}
 
 
+def listed_before(pay_start: float) -> dict[int, float]:
+    """One civilian step's pay on each January list before START, walked back from its settled pay in START."""
+    pay = pay_start / (1 + CSEA[START][0] / 100)  # the January 2019 list came before that year's raise, so it matches 2018's
+    out = {}
+    for y in range(START - 1, FIRST - 1, -1):
+        out[y] = round(pay, 2)
+        for percent in LISTED_RAISES.get(y, []):
+            pay /= 1 + percent / 100
+    return dict(sorted(out.items()))
+
+
+def checks_before() -> list[dict]:
+    """The raises before START against the lists: every title and step on two lists running, 2009 to 2018."""
+    cells: dict[int, dict] = {}
+    for y in range(FIRST, START):
+        seen = collections.defaultdict(set)
+        for r in job_records.rows():
+            if r["year"] == y and r["per"] == "year" and STEP.match(r["step"]):
+                seen[(clean(r["title"]), r["step"])].add(MISPRINTS.get((r["title"], r["step"], y), r["amount"]))
+        cells[y] = {k: min(v) for k, v in seen.items() if len(v) == 1}
+    out = []
+    for y in range(FIRST + 1, START):
+        both = set(cells[y - 1]) & set(cells[y])
+        up = 1.0
+        for percent in LISTED_RAISES.get(y, []):
+            up *= 1 + percent / 100
+        out.append({"list": y, "matched": len(both), "largestMiss": round(max(abs(cells[y - 1][k] * up - cells[y][k]) for k in both), 2)})
+    return out
+
+
+def longer(rows: list[dict], own: dict[str, dict[int, float]]) -> dict:
+    """A few jobs' pay on every list since 2009: the 2026 civilian jobs at the same steps, and four posts. Settled from START on."""
+    before = [listed_before(step_pay(r["pay"])[START]) for r in rows if r["kind"] == "civilian" and r["then"]]
+    series = {"civilian": {y: round(sum(b[y] for b in before), 2) for y in range(FIRST, START)}}
+    posts = {"officer": {"Police Officer"}, "sergeant": {"Police Sergeant"}, "council": {"Councilman", "Councilwoman"}, "supervisor": {"Town Supervisor"}}
+    for name, titles in posts.items():
+        series[name] = {y: max(r["amount"] for r in job_records.rows() if r["year"] == y and r["title"] in titles and r["per"] == "year") for y in range(FIRST, NOW + 1)}
+    # The office's 2026 salary, not the lower one the Supervisor took (SUPERVISOR_NOTE).
+    series["supervisor"][NOW] = SUPERVISOR_NOTE["office"]
+    for name, settled_pay in own.items():
+        series[name] = {**series.get(name, {}), **settled_pay}
+    return {
+        "first": FIRST,
+        "series": [{"id": k, "pay": {str(y): v[y] for y in range(FIRST, NOW + 1)}} for k, v in series.items()],
+        "raises": [{"list": y, "percent": p} for y, p in LISTED_RAISES.items()],
+        "checked": checks_before(),
+    }
+
+
 def checks(lists: dict[int, list[dict]]) -> dict:
     """The raises against the lists: every title and step on two lists running."""
     cells = {}
@@ -264,7 +377,7 @@ def checks(lists: dict[int, list[dict]]) -> dict:
         seen = collections.defaultdict(set)
         for r in rows:
             if grade(r):
-                seen[(clean(r["title"]), grade(r))].add(r["annual"])
+                seen[(clean(r["job"]), grade(r))].add(r["annual"])
         cells[y] = {k: min(v) for k, v in seen.items() if len(v) == 1}
     # What one January list should show, given the one before and the raises between
     # them. A raise approved after a list came out shows up on the next one.
@@ -314,11 +427,16 @@ class Weeks:
 
     def __init__(self, latest: list[dict]):
         self.payroll = pay_scale.weeks()
+        # A name can be spelled otherwise in payroll, so each person's names there count too.
+        for name, person in job_records.payroll_names().items():
+            for r in latest:
+                if r["person"] == person and draft.key(name) in self.payroll:
+                    self.payroll.setdefault(draft.key(r["name"]), self.payroll[draft.key(name)])
         self.titles: dict[str, set[int]] = collections.defaultdict(set)
         for r in latest:
-            week = self.payroll.get(draft.key(SAME_PERSON.get(r["name"], r["name"])))
+            week = self.payroll.get(draft.key(r["name"]))
             if week and grade(r):
-                self.titles[clean(r["title"])].add(week)
+                self.titles[clean(r["job"])].add(week)
         split = [t for t, w in self.titles.items() if len(w) > 1]
         if split:
             raise SystemExit(f"payroll has these titles on both work weeks: {split}")
@@ -328,7 +446,7 @@ class Weeks:
             return None  # no set hours: elected, or a department head by payroll's class
         if kind == "police":
             return 40  # payroll: "PBA 8-40", "PBA 10-40" and the same for superior officers
-        own = self.payroll.get(draft.key(SAME_PERSON.get(name, name)))
+        own = self.payroll.get(draft.key(name))
         if kind == "manager":
             return own
         # Someone hired since the last payroll file has the week of others in the title, or of the pay schedule.
@@ -337,7 +455,7 @@ class Weeks:
 
 def proposed(latest: list[dict], weeks: Weeks) -> tuple[dict, list]:
     """The draft 2027 lists beside the 2026 one: a block for the page, and the same job's draft pay for each 2026 salary."""
-    found = draft.lists()
+    found = [{**r, "name": MISPRINTS_OF_NAMES.get(r["name"], r["name"])} for r in draft.lists()]  # the draft prints the same misspellings
     now = {draft.key(SAME_NEXT.get(n, n)): r for r in latest for n in [r["name"]]}
     people = {}
     for r in found:
@@ -379,15 +497,16 @@ def proposed(latest: list[dict], weeks: Weeks) -> tuple[dict, list]:
         jobs.append(pay)
 
     def row(k, p) -> dict:
-        kind = kind_of(p["title"], p["grade"])
+        title = paid_for(now[k]["person"], p["title"], p["title"], p["grade"]) if k in now else p["title"]
+        kind = kind_of(title, p["grade"])
         schedule = pay_scale.find(p["grade"], p["annual"], draft.SOURCE["year"]) if p["grade"] else None
         return {
             "name": p["name"],
-            "title": TIDY.get(p["title"], p["title"]),
+            "title": TIDY.get(title, title),
             "step": step_name(p["grade"]) if p["grade"] else STEPS[OFFICER_NEXT.index(p["annual"])] if p["title"] == "Police Officer" else None,
             "kind": kind,
             "scale": schedule,
-            "week": weeks.of(SAME_NEXT.get(p["name"], p["name"]), p["title"], kind, schedule),
+            "week": weeks.of(SAME_NEXT.get(p["name"], p["name"]), title, kind, schedule),
             "was": now[k]["annual"] if k in now else None,
             "list": p["annual"],
             "raised": p["raised"],
@@ -419,24 +538,29 @@ def build() -> dict:
     for r in lists[START - 1] + first_list:
         if grade(r):
             group, step, a, probation = STEP.match(grade(r)).groups()
-            groups[clean(r["title"])].add(group)
+            groups[clean(r["job"])].add(group)
             old[int(group)].add((None if probation else 2 * int(step) + bool(a), r["annual"]))
 
-    people = {y: {r["name"]: r for r in rows} for y, rows in lists.items()}
+    people = {y: {r["person"]: r for r in rows} for y, rows in lists.items()}
+    hire = hired()
     officer_now = [round(p + CAMERA["PBA"], 2) for p in OFFICER_CONTRACT[NOW]]
 
     rows, confirmed, tested = [], 0, 0
     latest = sorted(latest, key=lambda r: r["name"])
+    for r in latest:
+        title = paid_for(r["person"], r["title"], r["job"], grade(r))
+        if title != r["title"]:
+            r.update(title=title, job=title)
     weeks = Weeks(latest)
     coming, jobs_next = proposed(latest, weeks)
     for r, job_next in zip(latest, jobs_next):
-        title, pay = r["title"], r["annual"]
+        title, pay = r["title"], r["annual"]  # already the job the pay is for (paid_for)
         then, note, step = None, None, None
         if grade(r):
             kind = "civilian"
             group = grade(r).split("/")[0]
             step = step_name(grade(r))
-            was = groups.get(clean(title))
+            was = groups.get(clean(r["job"]))
             if was and group not in was:
                 note = MOVED_GROUP
             else:
@@ -473,19 +597,22 @@ def build() -> dict:
         else:
             raise SystemExit(f"{r['name']}, {title}: not on the pay scale, and in neither MANAGERS nor NOT_COMPARED")
 
-        name = SAME_PERSON.get(r["name"], r["name"])
-        since = next((y for y in range(START, NOW) if name in people[y]), None)
+        who = r["person"]
+        since = next((y for y in range(START, NOW) if who in people[y]), None)
         first = None
         if since:
-            was = people[since][name]
+            was = people[since][who]
             first = {"year": since, "pay": settled(was, since),
-                     "same": was["title"] == title and grade(was) == grade(r) and (title != "Police Officer" or since == START and abs(was["annual"] - OFFICER_2019[-1]) < 0.02)}
-        own = {str(y): settled(people[y][name], y) for y in range(START, NOW) if name in people[y]} | {str(NOW): pay}
+                     "same": clean(was["job"]) == clean(r["job"]) and grade(was) == grade(r) and (title != "Police Officer" or since == START and abs(was["annual"] - OFFICER_2019[-1]) < 0.02)}
+        own = {str(y): settled(people[y][who], y) for y in range(START, NOW) if who in people[y]} | {str(NOW): pay}
+        start = began(who)
+        if start and start["year"] >= START:
+            start = {**start, "year": since, "pay": first["pay"]} if since else None
         if kind != kind_of(title, grade(r)):
             raise SystemExit(f"{r['name']}, {title}: {kind} here, {kind_of(title, grade(r))} in the 2027 comparison")
         schedule = pay_scale.find(grade(r), pay, NOW) if grade(r) else None
-        rows.append({"name": r["name"], "title": TIDY.get(title, title), "step": step, "kind": kind, "scale": schedule, "week": weeks.of(r["name"], title, kind, schedule), "pay": pay,
-                     "then": then, "next": job_next, "note": note, "first": first, "own": own})
+        rows.append({"name": r["name"], "person": who, "title": TIDY.get(title, title), "step": step, "kind": kind, "scale": schedule, "week": weeks.of(r["name"], title, kind, schedule), "pay": pay,
+                     "then": then, "next": job_next, "note": note, "first": first, "hired": hire.get(who), "began": start, "own": own})
 
     # The same civilian steps, every year: what the compared jobs would have cost.
     scale = [step_pay(r["pay"]) for r in rows if r["kind"] == "civilian" and r["then"]]
@@ -494,19 +621,20 @@ def build() -> dict:
     sergeant = {y: max(x["annual"] for x in lists[y] if x["title"] == "Sergeant") for y in range(START, NOW + 1)}
     council = {y: max(x["annual"] for x in lists[y] if x["title"] in ("Councilman", "Councilwoman")) for y in range(START, NOW + 1)}
 
-    # The first and last years only: the lists between them have rows neither parser reads (two salaries for one person in 2021,
-    # for example), and nothing on the page needs their totals.
+    # The first and last years only: nothing on the page needs the totals between them.
     whole = [{"year": y, "salaries": len(lists[y]), "pay": round(sum(settled(r, y) for r in lists[y]), 2)} for y in (START, NOW)]
 
     return {
         "title": "Town salaries in 2019 and 2026, before inflation",
         "start": START,
         "now": NOW,
-        "source": "Riverhead Town Board: January salary lists, 2018 to 2026, and union contracts",
+        "source": "Riverhead Town Board: January salary lists, 2009 to 2026, and union contracts",
         "note": (
             "Pay is each job's yearly base salary, without overtime, longevity or other pay, and nothing here is adjusted "
             "for inflation. 'then' is what the same step, rank, office or title paid in 2019, with the raises approved "
             "later that year. 'first' is the person's own first salary on a January list from 2019 on, and 'own' every one since. "
+            "'began' is the first since 2009, as that January's list gives it, and 'hired' the hire date in payroll. "
+            "'long' follows a few jobs from 2009, and has the raises on the January lists of 2010 to 2018. "
             "'next' is what the draft agenda for January 5, 2027 would pay the same job in 2027, before any vote. "
             "'scale' is the civilian pay schedule the salary is on, and 'week' the hours a week it is for, where a record says."
         ),
@@ -521,6 +649,7 @@ def build() -> dict:
             {"id": "sergeant", "pay": {str(y): v for y, v in sergeant.items()}},
             {"id": "council", "pay": {str(y): v for y, v in council.items()}},
         ],
+        "long": longer(rows, {"civilian": {y: round(sum(s[y] for s in scale), 2) for y in range(START, NOW + 1)}, "officer": top, "sergeant": sergeant, "council": council}),
         "lists": whole,
         "hours": pay_scale.HOURS,
         "scale": {
