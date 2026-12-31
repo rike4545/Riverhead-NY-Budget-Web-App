@@ -17,7 +17,16 @@
     "200000": 8,
     "300000": 0
    },
-   "police": null,
+   "police": {
+    "paid": 105,
+    "over": {
+     "100000": 75,
+     "200000": 8,
+     "300000": 0
+    },
+    "overtime": 859926.78,
+    "gross": 13443664.68
+   },
    "policeDept": null
   },
   {
@@ -32,7 +41,16 @@
     "200000": 15,
     "300000": 1
    },
-   "police": null,
+   "police": {
+    "paid": 103,
+    "over": {
+     "100000": 74,
+     "200000": 15,
+     "300000": 1
+    },
+    "overtime": 1096241.05,
+    "gross": 14001800.4
+   },
    "policeDept": null
   },
   {
@@ -47,7 +65,16 @@
     "200000": 19,
     "300000": 1
    },
-   "police": null,
+   "police": {
+    "paid": 101,
+    "over": {
+     "100000": 75,
+     "200000": 19,
+     "300000": 1
+    },
+    "overtime": 1075762.64,
+    "gross": 14607355.19
+   },
    "policeDept": null
   },
   {
@@ -62,7 +89,16 @@
     "200000": 18,
     "300000": 0
    },
-   "police": null,
+   "police": {
+    "paid": 117,
+    "over": {
+     "100000": 74,
+     "200000": 18,
+     "300000": 0
+    },
+    "overtime": 1268901.27,
+    "gross": 14554492.63
+   },
    "policeDept": null
   },
   {
@@ -78,18 +114,18 @@
     "300000": 0
    },
    "police": {
-    "paid": 118,
+    "paid": 117,
     "over": {
      "100000": 70,
      "200000": 21,
      "300000": 0
     },
-    "overtime": 1198152.49,
-    "gross": 14882111.73
+    "overtime": 1195235.36,
+    "gross": 14810962.77
    },
    "policeDept": {
     "paid": 126,
-    "civilians": 8,
+    "civilians": 9,
     "partTime": 0,
     "gross": 15337561.55,
     "regular": 8264128.29,
@@ -101,8 +137,8 @@
     "retro": 117511.17,
     "over200k": 21,
     "fullTime": {
-     "paid": 118,
-     "gross": 14882111.73,
+     "paid": 117,
+     "gross": 14810962.77,
      "left": 30
     }
    }
@@ -120,18 +156,18 @@
     "300000": 2
    },
    "police": {
-    "paid": 123,
+    "paid": 121,
     "over": {
      "100000": 76,
      "200000": 24,
      "300000": 2
     },
     "overtime": 1057748.7,
-    "gross": 15759476.34
+    "gross": 15744877.24
    },
    "policeDept": {
     "paid": 131,
-    "civilians": 8,
+    "civilians": 9,
     "partTime": 4,
     "gross": 16266703.96,
     "regular": 8777627.96,
@@ -143,8 +179,8 @@
     "retro": 483710.58,
     "over200k": 24,
     "fullTime": {
-     "paid": 119,
-     "gross": 15737304.12,
+     "paid": 118,
+     "gross": 15734666.62,
      "left": 25
     }
    }
@@ -204,14 +240,14 @@
     "300000": 1
    },
    "police": {
-    "paid": 111,
+    "paid": 109,
     "over": {
      "100000": 90,
      "200000": 28,
      "300000": 1
     },
     "overtime": 1084759.7,
-    "gross": 17658423.0
+    "gross": 17593411.22
    },
    "policeDept": {
     "paid": 120,
@@ -238,6 +274,7 @@
   {
    "name": "McDermott, Patrick O",
    "title": "Detective Sergeant",
+   "job": "Detective Sergeant",
    "department": "Detectives",
    "status": "Active",
    "gross": 380613.36,
@@ -250,7 +287,8 @@
   },
   {
    "name": "Frost, Edward J",
-   "title": "Police Chief III",
+   "title": "Police Chief III; Emergency Services Coordinator",
+   "job": "Police Chief III",
    "department": "Headquarters",
    "status": "Active",
    "gross": 298549.08,
@@ -264,6 +302,7 @@
   {
    "name": "Devereaux, Jonathan",
    "title": "Lieutenant Police-Towns and Village",
+   "job": "Lieutenant Police-Towns and Village",
    "department": "Headquarters",
    "status": "Active",
    "gross": 269749.01,
@@ -277,6 +316,7 @@
   {
    "name": "Isgro, Dino",
    "title": "Lieutenant Police-Towns and Village",
+   "job": "Lieutenant Police-Towns and Village",
    "department": "Headquarters",
    "status": "Active",
    "gross": 268073.18,
@@ -290,6 +330,7 @@
   {
    "name": "Willsey, Danielle E",
    "title": "Captain Police-Towns and Village",
+   "job": "Captain Police-Towns and Village",
    "department": "Headquarters",
    "status": "Active",
    "gross": 259091.66,
@@ -303,6 +344,7 @@
   {
    "name": "Montalbano, Anthony S",
    "title": "Sergeant Police-Towns and Village",
+   "job": "Sergeant Police-Towns and Village",
    "department": "Squad 4 - Police",
    "status": "Active",
    "gross": 258784.49,
@@ -316,6 +358,7 @@
   {
    "name": "Clements, Brian T",
    "title": "Lieutenant Police-Towns and Village",
+   "job": "Lieutenant Police-Towns and Village",
    "department": "Headquarters",
    "status": "Active",
    "gross": 257032.33,
@@ -329,6 +372,7 @@
   {
    "name": "Hogan, Daniel J",
    "title": "Detective",
+   "job": "Detective",
    "department": "Detectives",
    "status": "Active",
    "gross": 242917.33,
@@ -342,6 +386,7 @@
   {
    "name": "Murphy, Timothy J",
    "title": "Police Officer",
+   "job": "Police Officer",
    "department": "COPE Comm Oriented Police Enforce",
    "status": "Active",
    "gross": 239427.14,
@@ -355,6 +400,7 @@
   {
    "name": "Mauceri, Charles F",
    "title": "Detective",
+   "job": "Detective",
    "department": "Detectives",
    "status": "Active",
    "gross": 238033.41,
@@ -368,6 +414,7 @@
   {
    "name": "Anderson, Richard",
    "title": "Detective",
+   "job": "Detective",
    "department": "Detectives",
    "status": "Active",
    "gross": 237383.15,
@@ -380,7 +427,8 @@
   },
   {
    "name": "Reichel, Michael P",
-   "title": "Wastewater Dist Superintendent Type II",
+   "title": "Wastewater Dist Superintendent Type II; Member, Conservation Advisory Council",
+   "job": "Wastewater Dist Superintendent Type II",
    "department": "Planning / Zoning / CAC/AARB",
    "status": "Retired",
    "gross": 235202.22,
@@ -394,6 +442,7 @@
   {
    "name": "Vail, John H",
    "title": "Sergeant Police-Towns and Village",
+   "job": "Sergeant Police-Towns and Village",
    "department": "Squad 1 - Police",
    "status": "Active",
    "gross": 234020.25,
@@ -407,6 +456,7 @@
   {
    "name": "Schmidt, Michael J",
    "title": "Detective",
+   "job": "Detective",
    "department": "Detectives",
    "status": "Active",
    "gross": 232998.5,
@@ -420,6 +470,7 @@
   {
    "name": "Welsh, James P",
    "title": "Sergeant Police-Towns and Village",
+   "job": "Sergeant Police-Towns and Village",
    "department": "COPE Comm Oriented Police Enforce",
    "status": "Active",
    "gross": 226480.34,
@@ -435,6 +486,7 @@
   {
    "name": "Murphy, Timothy J",
    "title": "Police Officer",
+   "job": "Police Officer",
    "department": "COPE Comm Oriented Police Enforce",
    "status": "Active",
    "gross": 239427.14,
@@ -448,6 +500,7 @@
   {
    "name": "Wooten, Travis P",
    "title": "Police Officer",
+   "job": "Police Officer",
    "department": "COPE Comm Oriented Police Enforce",
    "status": "Active",
    "gross": 190619.85,
@@ -461,6 +514,7 @@
   {
    "name": "Hogan, Daniel J",
    "title": "Detective",
+   "job": "Detective",
    "department": "Detectives",
    "status": "Active",
    "gross": 242917.33,
@@ -474,6 +528,7 @@
   {
    "name": "Nava, Eduardo M",
    "title": "Police Officer",
+   "job": "Police Officer",
    "department": "Squad 1 - Police",
    "status": "Active",
    "gross": 217971.86,
@@ -487,6 +542,7 @@
   {
    "name": "McDermott, Patrick O",
    "title": "Detective Sergeant",
+   "job": "Detective Sergeant",
    "department": "Detectives",
    "status": "Active",
    "gross": 380613.36,
@@ -500,6 +556,7 @@
   {
    "name": "Suprina, Matthew T",
    "title": "Police Officer",
+   "job": "Police Officer",
    "department": "COPE Comm Oriented Police Enforce",
    "status": "Active",
    "gross": 208415.26,
@@ -513,6 +570,7 @@
   {
    "name": "Montalbano, Anthony S",
    "title": "Sergeant Police-Towns and Village",
+   "job": "Sergeant Police-Towns and Village",
    "department": "Squad 4 - Police",
    "status": "Active",
    "gross": 258784.49,
@@ -526,6 +584,7 @@
   {
    "name": "Schmidt, Michael J",
    "title": "Detective",
+   "job": "Detective",
    "department": "Detectives",
    "status": "Active",
    "gross": 232998.5,
@@ -539,6 +598,7 @@
   {
    "name": "Evans, Sean M",
    "title": "Detective",
+   "job": "Detective",
    "department": "Detectives",
    "status": "Active",
    "gross": 213848.11,
@@ -552,6 +612,7 @@
   {
    "name": "Brogan, Raymond",
    "title": "Police Officer",
+   "job": "Police Officer",
    "department": "Headquarters",
    "status": "Active",
    "gross": 225141.15,
@@ -567,6 +628,7 @@
   {
    "name": "McDermott, Patrick O",
    "title": "Detective Sergeant",
+   "job": "Detective Sergeant",
    "department": "Detectives",
    "status": "Active",
    "gross": 380613.36,
@@ -580,6 +642,7 @@
   {
    "name": "Rothaar, William J",
    "title": "Chief Accountant",
+   "job": "Chief Accountant",
    "department": "Accounting Management",
    "status": "Retired",
    "gross": 99352.04,
@@ -592,7 +655,8 @@
   },
   {
    "name": "Reichel, Michael P",
-   "title": "Wastewater Dist Superintendent Type II",
+   "title": "Wastewater Dist Superintendent Type II; Member, Conservation Advisory Council",
+   "job": "Wastewater Dist Superintendent Type II",
    "department": "Planning / Zoning / CAC/AARB",
    "status": "Retired",
    "gross": 235202.22,
@@ -606,6 +670,7 @@
   {
    "name": "Brogan, Raymond",
    "title": "Police Officer",
+   "job": "Police Officer",
    "department": "Headquarters",
    "status": "Active",
    "gross": 225141.15,
@@ -618,7 +683,8 @@
   },
   {
    "name": "Allen, Timothy M",
-   "title": "Sr. Wastewater Trmnt Plant Op 4A",
+   "title": "Sr Waste Water Trmt Plant Operator IIIA; Sr. Wastewater Trmnt Plant Op 4A",
+   "job": "Sr. Wastewater Trmnt Plant Op 4A",
    "department": "Sewer / Scavenger Waste Management",
    "status": "Active",
    "gross": 206577.83,
@@ -632,6 +698,7 @@
   {
    "name": "Lombardo, Michael",
    "title": "Police Officer",
+   "job": "Police Officer",
    "department": "Squad 5 - Police",
    "status": "Retired",
    "gross": 28965.74,
@@ -645,6 +712,7 @@
   {
    "name": "Stromski, Mark",
    "title": "Detective",
+   "job": "Detective",
    "department": "Detectives",
    "status": "Retired",
    "gross": 27778.41,
@@ -658,6 +726,7 @@
   {
    "name": "Montalbano, Anthony S",
    "title": "Sergeant Police-Towns and Village",
+   "job": "Sergeant Police-Towns and Village",
    "department": "Squad 4 - Police",
    "status": "Active",
    "gross": 258784.49,
@@ -671,6 +740,7 @@
   {
    "name": "Isgro, Dino",
    "title": "Lieutenant Police-Towns and Village",
+   "job": "Lieutenant Police-Towns and Village",
    "department": "Headquarters",
    "status": "Active",
    "gross": 268073.18,
@@ -684,6 +754,7 @@
   {
    "name": "Devereaux, Jonathan",
    "title": "Lieutenant Police-Towns and Village",
+   "job": "Lieutenant Police-Towns and Village",
    "department": "Headquarters",
    "status": "Active",
    "gross": 269749.01,
