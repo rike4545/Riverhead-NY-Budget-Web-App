@@ -32,7 +32,7 @@ export default function GfoaPage() {
   return (
     <PageShell
       title="Measured against the national standard"
-      subtitle={`GFOA's revised Distinguished Budget Presentation Award criteria, which take effect ${day(REVISED_CRITERIA.optionalFrom)}: nine content categories worth 150 points and five material-type categories worth 50. On this site's own reading it scores ${gfoaSummary.totalScore} of ${gfoaSummary.totalPossible}. GFOA gives the award for more than ${gfoaSummary.threshold}. Read the two caveats before the number.`}
+      subtitle={`GFOA's revised Distinguished Budget Presentation Award criteria, which take effect ${day(REVISED_CRITERIA.optionalFrom)}, have nine content categories worth 150 points and five material-type categories worth 50. On this site's own reading it scores ${gfoaSummary.totalScore} of ${gfoaSummary.totalPossible}. GFOA gives the award for more than ${gfoaSummary.threshold}. Read the two caveats before the number.`}
     >
       <PlainCallout
         tips={[

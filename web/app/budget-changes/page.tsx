@@ -25,7 +25,7 @@ export default function BudgetChangesPage() {
   return (
     <PageShell contents
       title="Budget Changes, Live"
-      subtitle={`Every resolution the Town Board has adopted in ${year} that adds money to a Town budget or moves it between lines, totalled by where the money came from. Through the ${budgetChanges.latestMeeting ? longDate(budgetChanges.latestMeeting) : 'latest'} meeting, and it keeps itself current while it is open.`}
+      subtitle={`This page lists every resolution the Town Board has adopted in ${year} that adds money to a Town budget or moves it between lines, totalled by where the money came from. It runs through the ${budgetChanges.latestMeeting ? longDate(budgetChanges.latestMeeting) : 'latest'} meeting and keeps itself current while it is open.`}
     >
       <PlainCallout
         tips={[

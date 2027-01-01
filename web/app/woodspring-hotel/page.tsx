@@ -38,7 +38,7 @@ export default function WoodspringHotelPage() {
   return (
     <PageShell contents
       title="The WoodSpring Suites rezoning"
-      subtitle="A developer wants to build a 122-room extended-stay hotel between the two Tanger centers. Why most of the Board resists, and what the record does and doesn’t show."
+      subtitle="A developer wants to build a 122-room extended-stay hotel between the two Tanger centers. Here is why most of the Board resists, and what the record does and doesn’t show."
     >
       <PlainCallout
         tips={[

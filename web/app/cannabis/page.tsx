@@ -49,7 +49,7 @@ export default function CannabisPage() {
   return (
     <PageShell contents
       title="Cannabis shops in Riverhead"
-      subtitle="You found the page that isn’t in the menu. What legal weed shops have brought the Town, what worries people, and how State law took over the argument."
+      subtitle="You found the page that isn’t in the menu. It covers what legal weed shops have brought the Town, what worries people, and how State law took over the argument."
     >
       <PlainCallout
         tips={[

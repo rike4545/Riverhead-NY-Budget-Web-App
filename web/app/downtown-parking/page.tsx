@@ -62,7 +62,7 @@ export default function DowntownParkingPage() {
   return (
     <PageShell contents
       title="Paid parking downtown"
-      subtitle="A consultant’s draft would charge for parking in three downtown lots. What a visit would cost, the case for and against, and how the Town could handle it well."
+      subtitle="A consultant’s draft would charge for parking in three downtown lots. Here is what a visit would cost, the case for and against, and how the Town could handle it well."
     >
       <PlainCallout
         tips={[

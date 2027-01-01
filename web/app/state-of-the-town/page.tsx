@@ -254,7 +254,7 @@ export default function StateOfTheTownPage() {
         <ul style={{ ...prose, paddingLeft: 18 }}>
           <li><strong>Give it after the budget is adopted.</strong> The Town Board adopts the next year’s budget each November. An address early
             in the year can explain decisions that are final, not proposals that may still change.</li>
-          <li><strong>State the hard numbers first.</strong> The tax rate, the levy, any use of savings and any new borrowing, each matching the
+          <li><strong>State the hard numbers first.</strong> Give the tax rate, the levy, any use of savings and any new borrowing, each matching the
             adopted budget and the <a href={`${base}/annual-report/`} style={link}>annual financial report</a>.</li>
           <li><strong>Publish the full text, with sources.</strong> This site has not found the text of any address posted as a Town record. Posting it, with
             each figure tied to its document, lets residents check it without relying on a transcript or a news report.</li>

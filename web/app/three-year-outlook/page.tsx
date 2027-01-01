@@ -49,7 +49,7 @@ export default function ThreeYearOutlookPage() {
   return (
     <PageShell contents
       title="Three-year outlook, 2028 to 2030"
-      subtitle="What today’s Town services would cost over the next three years, and how far a 2% tax increase would go. This is our own projection, not the Town’s."
+      subtitle="This page estimates what today’s Town services would cost over the next three years, and how far a 2% tax increase would go. This is our own projection, not the Town’s."
     >
       <PlainCallout
         tips={[

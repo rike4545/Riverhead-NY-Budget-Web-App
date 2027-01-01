@@ -139,7 +139,7 @@ export default function ExplorePage() {
   return (
     <PageShell
       title="Explore the Riverhead Town Budget"
-      subtitle="A short, guided tour: thirteen stops that take you from “what is the budget?” all the way to the raw data, in plain English. Follow it top to bottom, or jump to whatever you came for."
+      subtitle="This short, guided tour has thirteen stops that take you from “what is the budget?” all the way to the raw data, in plain English. Follow it top to bottom, or jump to whatever you came for."
     >
       <PreliminaryUpdate />
       <div style={{ position: 'relative', display: 'grid', gap: 16 }}>

@@ -77,7 +77,7 @@ export default function BudgetAdoptionPage() {
   return (
     <PageShell
       title="How Riverhead adopts its budget"
-      subtitle={`Every budget from ${first} to ${last}: what the Town Board changed in each Supervisor’s Tentative, whether it changed it before or after the public hearing, and whether it voted to adopt the result. Read from the Town’s own budget books and minutes.`}
+      subtitle={`For every budget from ${first} to ${last}, this page shows what the Town Board changed in each Supervisor’s Tentative, whether it changed it before or after the public hearing, and whether it voted to adopt the result. It is read from the Town’s own budget books and minutes.`}
     >
       <UnofficialElectionResult />
       <PreliminaryUpdate />

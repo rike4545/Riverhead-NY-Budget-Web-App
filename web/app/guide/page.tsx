@@ -66,7 +66,7 @@ export default function GuidePage() {
   return (
     <PageShell
       title="Start Here"
-      subtitle="New to town budgets? This page explains, in everyday language, what each part of the site does and what the budget words mean. No finance background needed."
+      subtitle="New to town budgets? This page explains, in everyday language, what each part of the site does and what the budget words mean. You don’t need a finance background."
     >
       <section style={{ ...card, marginBottom: 18, background: 'var(--rbl-info-bg)', border: '1px solid var(--rbl-info-border)' }}>
         <h2 style={{ marginTop: 0, color: 'var(--rbl-title)' }}>What is this website?</h2>

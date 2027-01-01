@@ -41,7 +41,7 @@ export default function PayrollPage() {
   return (
     <PageShell
       title="Riverhead Payroll Explorer"
-      subtitle={`What the Town paid each employee in each year from ${payrollYears[0]} to ${payrollYears[payrollYears.length - 1]}. Start with the totals, then open anyone’s details for their jobs, dates, overtime and other pay.`}
+      subtitle={`See what the Town paid each employee in each year from ${payrollYears[0]} to ${payrollYears[payrollYears.length - 1]}. Start with the totals, then open anyone’s details for their jobs, dates, overtime and other pay.`}
     >
       <ProposalLineStageNotice />
       <PlainCallout

@@ -87,7 +87,7 @@ export default function KeyTownJobsPage() {
   return (
     <PageShell contents
       title="Why a public information officer and a budget officer matter"
-      subtitle="One tells residents what the Town is doing. The other works out what the Town can afford. How East Hampton and Brookhaven fill the two jobs, and where Riverhead stands."
+      subtitle="One tells residents what the Town is doing. The other works out what the Town can afford. Here is how East Hampton and Brookhaven fill the two jobs, and where Riverhead stands."
     >
       <PlainCallout
         tips={[

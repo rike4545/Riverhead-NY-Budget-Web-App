@@ -91,7 +91,7 @@ export default function JobHistoryPage() {
             <strong>Pay the Board set.</strong> This is the yearly salary or hourly rate on January 1, or on the first day for someone who started later.
           </li>
           <li>
-            <strong>Comes to by December 31.</strong> The figure adds up that salary over the days in the job, counting each raise from its own date. It covers the
+            <strong>Comes to by December 31.</strong> This is the salary added up over the days in the job, counting each raise from its own date. It covers the
             main job and leaves out a second post. It stops on the day someone retired or resigned, or on the last day a vote gives a temporary job.
           </li>
           <li>

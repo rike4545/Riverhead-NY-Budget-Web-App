@@ -568,7 +568,7 @@ export default function CapitalDebtPage() {
             <li><strong>Bonds.</strong> Interest assumes even yearly payments.</li>
             <li><strong>Bond counsel.</strong> A public sale includes the firm’s charges for reviewing the official statement, the disclosure papers and, at Orrick, the tax papers. A private sale includes only Orrick’s tax review.</li>
             <li><strong>Hawkins’s maximum.</strong> Its list says “the above calculation” is limited, which is read here as the whole fee. If the limit covers only the part that grows with the amount, add up to $3,000 for bonds or $700 for a note.</li>
-            <li><strong>Left out.</strong> The rating agency’s fee, printing and legal notices, and a one-time charge for writing each bond resolution ($260 at Orrick, $300 at Hawkins).</li>
+            <li><strong>Left out.</strong> These figures leave out the rating agency’s fee, printing and legal notices, and a one-time charge for writing each bond resolution ($260 at Orrick, $300 at Hawkins).</li>
             <li><strong>Cash-flow notes.</strong> The Town’s audits for 2019, 2020 and 2022 to 2025 show no tax, revenue or budget notes, so those prices are only a what-if. The 2021 audit is a scan, and only parts of it could be read.</li>
             <li><strong>Sources.</strong> Orrick’s list is on pages 229 to 232 of the January 5, 2027 draft packet, and the advisor’s, Munistat Services, on page 153. Hawkins’s was adopted January 6, 2026 (Resolution 2026-37, pages 118 and 119 of that packet). The Town Hall notes are in the “subsequent events” note of the 2022, 2023, 2024 and 2025 audits.</li>
           </ul>

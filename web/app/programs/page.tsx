@@ -26,7 +26,7 @@ export default function ProgramsPage() {
   return (
     <PageShell contents
       title="What the Town Does, and What It Costs"
-      subtitle={`Every budget from ${first.label} to the ${last.label} budget, regrouped into services rather than funds: full cost including pension and health insurance, fees earned back, and what each one leaves for the tax levy. Pick a year and compare it with any other. In ${current.title}: ${usd(perResident.everything)} per resident, all in.`}
+      subtitle={`Every budget from ${first.label} to the ${last.label} budget is regrouped here into services rather than funds, with the full cost including pension and health insurance, fees earned back, and what each one leaves for the tax levy. Pick a year and compare it with any other. In ${current.title} the Town spends ${usd(perResident.everything)} per resident, all in.`}
     >
       <ProposalLineStageNotice />
       <PlainCallout

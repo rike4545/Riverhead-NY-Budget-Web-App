@@ -14,7 +14,7 @@ export default function AnswersPage() {
   return (
     <PageShell contents
       title="What do you want to know?"
-      subtitle={`${answerCount} questions residents ask, each answered with a real number and a link to the page that shows the work. Nothing here is new analysis: it is the same figures the rest of the site publishes, arranged the way you would ask for them.`}
+      subtitle={`Here are ${answerCount} questions residents ask, each answered with a real number and a link to the page that shows the work. Nothing here is new analysis: it is the same figures the rest of the site publishes, arranged the way you would ask for them.`}
     >
       <section style={{ background: 'var(--rbl-fill-brand)', color: 'white', borderRadius: 16, padding: '20px 22px', marginBottom: 18 }}>
         <h2 style={{ fontSize: 23, margin: '4px 0 6px', color: 'inherit' }}>Start with the question, not the spreadsheet.</h2>

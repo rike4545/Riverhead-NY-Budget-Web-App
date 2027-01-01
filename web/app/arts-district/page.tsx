@@ -30,7 +30,7 @@ export default function ArtsDistrictPage() {
   return (
     <PageShell contents
       title="A downtown arts district"
-      subtitle="Riverhead has had an arts overlay district for almost 30 years. What it allows, what the Town’s own plans asked of it, how it could be widened, and why it matters for community life."
+      subtitle="Riverhead has had an arts overlay district for almost 30 years. This page covers what it allows, what the Town’s own plans asked of it, how it could be widened, and why it matters for community life."
     >
       <PlainCallout
         tips={[
@@ -51,12 +51,12 @@ export default function ArtsDistrictPage() {
         <h2 id="today" style={h2}>What the district is today</h2>
         <p style={prose}>The Town’s 2024 Comprehensive Plan describes it this way: <Q k="overlay" /></p>
         <ul style={list}>
-          <li><strong>The law.</strong> The {CODE.name}, {CODE.cite}. Adopted {CODE.adopted}.</li>
-          <li><strong>Where.</strong> The Main Street core, from the Peconic River north to the railroad, roughly between Griffing and Union
+          <li><strong>The law.</strong> The district is set out in the {CODE.name}, {CODE.cite}, adopted {CODE.adopted}.</li>
+          <li><strong>Where.</strong> It covers the Main Street core, from the Peconic River north to the railroad, roughly between Griffing and Union
             Avenues. The official map and boundary description are in the code.</li>
-          <li><strong>What it allows.</strong> Galleries and studios, with an artist’s home as an accessory use.</li>
-          <li><strong>Who may live there.</strong> Only a resident the Town Board has certified as an artist, by resolution, for a permit that
-            lasts one year or until the artist moves in. The law’s definition covers the fine, performing and creative arts and music.</li>
+          <li><strong>What it allows.</strong> It allows galleries and studios, with an artist’s home as an accessory use.</li>
+          <li><strong>Who may live there.</strong> Only a resident the Town Board has certified as an artist may live there. The Board certifies by
+            resolution, for a permit that lasts one year or until the artist moves in. The law’s definition covers the fine, performing and creative arts and music.</li>
           <li><strong>What it does not do.</strong> It offers no tax break, no extra height or floor area and no help with rent.</li>
         </ul>
         <p style={{ ...help, margin: 0 }}>

@@ -115,10 +115,10 @@ export default function ArmoryPage() {
         </p>
         <blockquote style={{ ...quoteBox, marginBottom: 12 }}>“{grant.purpose}” “{grant.size}”</blockquote>
         <ul style={{ ...prose, paddingLeft: 20, display: 'grid', gap: 8 }}>
-          <li><strong>Who gets it.</strong> The YMCA, not the Town. The money is from the State’s {grant.program}.</li>
-          <li><strong>When it is paid.</strong> After the YMCA has spent its own. The program’s rules say <q>{grant.rules.paid.text}</q>, and that{' '}
+          <li><strong>Who gets it.</strong> The YMCA gets it, not the Town. The money is from the State’s {grant.program}.</li>
+          <li><strong>When it is paid.</strong> It is paid after the YMCA has spent its own. The program’s rules say <q>{grant.rules.paid.text}</q>, and that{' '}
             <q>{grant.rules.license.text}</q>.</li>
-          <li><strong>How long the offer lasts.</strong> Two years from the day the YMCA accepts it, under the same rules.</li>
+          <li><strong>How long the offer lasts.</strong> The offer lasts two years from the day the YMCA accepts it, under the same rules.</li>
           <li><strong>How far it goes.</strong> Councilman Bob Kern has put the whole project at {million(PROJECT_COST.low)} to {million(PROJECT_COST.high)}{' '}
             (news report below). {million(grant.amount)} is {share(PROJECT_COST.high)} to {share(PROJECT_COST.low)} of that.</li>
           <li><strong>What isn’t settled.</strong> The letter of intent lists the rooms the YMCA plans, and a child care center is not among them. It

@@ -22,7 +22,7 @@ export default function WorkforceByTitlePage() {
   return (
     <PageShell
       title="Workforce by Title"
-      subtitle="Who runs what: the offices residents elect, the departments the Town Board oversees, and every job title inside each. Then how many people hold each title and work in each department, 2022 to 2025."
+      subtitle="This page shows who runs what: the offices residents elect, the departments the Town Board oversees, and every job title inside each. It then counts how many people hold each title and work in each department, 2022 to 2025."
     >
       <PlainCallout
         tips={[

@@ -37,7 +37,7 @@ export default function SocialSecurityPage() {
   return (
     <PageShell contents
       title="Social Security and Riverhead"
-      subtitle={`Nearly half of Riverhead’s households get Social Security. The program’s trustees say retirement checks would be cut about ${CUT}% in late 2032 unless Congress acts. What that would mean here.`}
+      subtitle={`Nearly half of Riverhead’s households get Social Security. The program’s trustees say retirement checks would be cut about ${CUT}% in late 2032 unless Congress acts. This page shows what that would mean here.`}
     >
       <PlainCallout
         tips={[

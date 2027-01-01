@@ -41,7 +41,7 @@ export function YearTotals({ all, p }: { all: History; p: Person }) {
   const paid = new Map(p.y.map((y) => [y.y, y.g]))
   if (!reports.some((y) => paid.get(y) !== undefined)) {
     const from = p.y[0].y, to = p.y[p.y.length - 1].y
-    return <span className="yt-none">{to < first ? `Here ${from === to ? `in ${from}` : `${from} to ${to}`}, before the pay reports on file start in ${first}.` : from > last ? `Started in ${from}. The pay reports on file end with ${last}.` : `Not in the Town’s pay reports, which run from ${first} to ${last}.`}</span>
+    return <span className="yt-none">{to < first ? `On the Town’s records ${from === to ? `in ${from}` : `from ${from} to ${to}`}, before the pay reports on file start in ${first}.` : from > last ? `Started in ${from}. The pay reports on file end with ${last}.` : `Not found in the Town’s pay reports, which run from ${first} to ${last}.`}</span>
   }
   return (
     <span className="yt">
@@ -60,7 +60,7 @@ export const isVote = (v: Partial<Vote>): v is Vote => v.r !== undefined
 /** "$54,110 a year, up from $48,227", each amount marked with its year so the inflation switch adjusts it from there. */
 function Pay({ j }: { j: Job }) {
   const pay = payWords(j)
-  if (!pay) return <>Pay not in the resolution</>
+  if (!pay) return <>The resolution gives no pay</>
   const hourly = j.u === 'h'
   return <><span data-dollars={hourly ? 'none' : pay.year}>{pay.now}</span>{pay.was && <>, <span data-dollars={hourly ? 'none' : pay.before}>{pay.was}</span></>}{j.n && isVote(j) ? ', from the next January list' : ''}</>
 }
@@ -119,7 +119,7 @@ function Years({ all, p, open }: { all: History; p: Person; open: boolean }) {
   const salaried = p.y.some((y) => y.e !== undefined), paid = p.y.some((y) => y.g !== undefined)
   const first = p.y[0].y, last = p.y[p.y.length - 1].y
   const set = (y: Year) => (y.p !== undefined ? <span data-dollars={y.u ? 'none' : y.y}>{y.u ? rate(y.p, true) : dollars(y.p)}</span>
-    : <span style={small}>{y.c !== undefined ? `No vote found. Payroll has “${all.titles[y.c]}”` : y.q ? 'Paid after leaving' : 'Not in the vote'}</span>)
+    : <span style={small}>{y.c !== undefined ? `No vote found; payroll has “${all.titles[y.c]}”` : y.q ? 'Paid after leaving' : 'Not in the vote'}</span>)
   return (
     <details open={open}>
       <summary>Pay the Board set, year by year, {first === last ? first : `${first} to ${last}`}</summary>

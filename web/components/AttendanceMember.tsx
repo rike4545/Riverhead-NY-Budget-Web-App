@@ -113,7 +113,7 @@ export default function AttendanceMember({ last, folded = false }: { last: strin
         <p>{serving || started ? `On the Board since ${since}` : `On the Board from ${since} to ${monthYear(records[0].ends)}`}</p>
       </header>
       <div>
-        {started && <p className="rbl-att-how">A new term began {longDate(started.starts)} and runs to {longDate(started.ends)}. No meeting of it has minutes yet.</p>}
+        {started && <p className="rbl-att-how">A new term began {longDate(started.starts)}, and it runs to {longDate(started.ends)}. No meeting of it has minutes yet.</p>}
         {terms}
       </div>
     </article>

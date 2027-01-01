@@ -27,7 +27,7 @@ export default function SpendingByYearPage() {
   return (
     <PageShell earlierDollars
       title="Spending by year"
-      subtitle={`What the Town spent each year from ${first} to ${LAST_SPENT}, and what it has budgeted for ${budgets.join(' and ')}. Pick a year, then open a row to see what it’s made of.`}
+      subtitle={`See what the Town spent each year from ${first} to ${LAST_SPENT}, and what it has budgeted for ${budgets.join(' and ')}. Pick a year, then open a row to see what it’s made of.`}
     >
       <PlainCallout
         tips={[

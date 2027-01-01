@@ -49,7 +49,7 @@ export default function AssessmentPage() {
   return (
     <PageShell contents
       title="Assessment roll"
-      subtitle="What the Town's property is worth, by kind, from the Assessor's 2026 tentative and final assessment rolls. Totals only: no owner, address or single property."
+      subtitle="This page shows what the Town's property is worth, by kind, from the Assessor's 2026 tentative and final assessment rolls. It gives totals only, with no owner, address or single property."
     >
       <PlainCallout
         tips={[

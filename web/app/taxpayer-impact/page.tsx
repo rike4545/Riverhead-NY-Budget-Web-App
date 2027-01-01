@@ -36,7 +36,7 @@ export default function TaxpayerImpactPage() {
   return (
     <PageShell
       title="Where your Town levy goes"
-      subtitle={`The Town’s ${year} tax levy, by fund, from the ${year} Adopted Budget. This is how the Town levy is divided, not your whole property-tax bill or every dollar the Town spends.`}
+      subtitle={`Here is the Town’s ${year} tax levy, by fund, from the ${year} Adopted Budget. This is how the Town levy is divided, not your whole property-tax bill or every dollar the Town spends.`}
     >
       <div style={{ display: 'grid', gap: 16 }}>
         <section style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(190px,1fr))', gap: 12 }}>
