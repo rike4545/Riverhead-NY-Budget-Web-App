@@ -55,7 +55,7 @@ export default function AnnualReportPage() {
   return (
     <PageShell
       title="2025 Annual Financial Report"
-      subtitle="What actually happened with the Town's money in 2025: the independent audit's General Fund result, and the year-end results for every fund filed with the New York State Comptroller, compared with the prior two years and with the 2025 budget plan."
+      subtitle="See what actually happened with the Town's money in 2025: the independent audit's General Fund result, and the year-end results for every fund filed with the New York State Comptroller, compared with the prior two years and with the 2025 budget plan."
     >
       <PlainCallout
         tips={[

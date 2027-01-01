@@ -73,7 +73,7 @@ export default function ElectionMapPage() {
   return (
     <PageShell contents
       title="Election map"
-      subtitle="How each of Riverhead's 22 election districts voted, from the 2013 Supervisor race to 2026, with any two candidates compared district by district."
+      subtitle="See how each of Riverhead's 22 election districts voted, from the 2013 Supervisor race to 2026, and compare any two candidates district by district."
     >
       <PlainCallout
         tips={[

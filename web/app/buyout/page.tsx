@@ -28,11 +28,11 @@ export default function BuyoutPage() {
   return (
     <PageShell contents
       title="2026 Early Retirement Buyout"
-      subtitle="The Town’s 2026 Voluntary Retirement Incentive Program: the final, executed terms offered to eligible CSEA, police (PBA), and superior-officer (SOA) employees who retired by October 1, 2026."
+      subtitle="These are the final, executed terms of the Town’s 2026 Voluntary Retirement Incentive Program, offered to eligible CSEA, police (PBA), and superior-officer (SOA) employees who retired by October 1, 2026."
     >
       <PlainCallout
         tips={[
-          { label: 'What a buyout is', text: 'a one-time payment the Town offers to encourage eligible longtime employees to retire now, so it can reshape or trim staffing and reduce future payroll cost.' },
+          { label: 'What a buyout is', text: 'it is a one-time payment the Town offers to encourage eligible longtime employees to retire now, so it can reshape or trim staffing and reduce future payroll cost.' },
           { label: 'This is final language', text: 'these are the actual executed union agreements (not a proposal or a model), transcribed from the Town Board agenda.' },
           { label: 'Two deadlines', text: 'an eligible employee had to commit in writing by September 1, 2026, and retire by October 1, 2026. Both have passed.' },
         ]}

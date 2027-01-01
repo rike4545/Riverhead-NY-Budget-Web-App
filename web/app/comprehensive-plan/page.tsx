@@ -78,12 +78,12 @@ export default function ComprehensivePlanPage() {
   return (
     <PageShell contents
       title="Comprehensive Plan tracker"
-      subtitle={`What the Town Board has and has not adopted from the ${plan.title}, recommendation by recommendation, as of ${longDate(planAsOf)}.`}
+      subtitle={`This page tracks what the Town Board has and has not adopted from the ${plan.title}, recommendation by recommendation, as of ${longDate(planAsOf)}.`}
     >
       <PlainCallout
         tips={[
-          { label: 'Comprehensive plan', text: 'the Town’s long-range guide for land use. It is not law by itself; zoning changes put it into effect.' },
-          { label: 'Local law', text: 'a change to the Town Code, adopted by the Town Board after a public hearing.' },
+          { label: 'Comprehensive plan', text: 'it is the Town’s long-range guide for land use. It is not law by itself; zoning changes put it into effect.' },
+          { label: 'Local law', text: 'this is a change to the Town Code, adopted by the Town Board after a public hearing.' },
           { label: 'No action found', text: 'this site found no Town Board resolution on the item. Work may still be going on in a department.' },
         ]}
       >

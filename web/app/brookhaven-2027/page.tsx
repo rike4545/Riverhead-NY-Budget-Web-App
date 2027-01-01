@@ -64,13 +64,13 @@ export default function BrookhavenComparisonPage() {
   return (
     <PageShell
       title="Brookhaven’s 2027 Tentative beside Riverhead’s"
-      subtitle={`The Town of Brookhaven’s 2027 Tentative Operating Budget, dated ${BROOKHAVEN_SOURCE.dated}, set beside Riverhead’s: how each balances, how fast each grows, what each tells residents, and what Riverhead could borrow.`}
+      subtitle={`This page sets the Town of Brookhaven’s 2027 Tentative Operating Budget, dated ${BROOKHAVEN_SOURCE.dated}, beside Riverhead’s. It shows how each balances, how fast each grows, what each tells residents, and what Riverhead could borrow.`}
     >
       <ProposalLineStageNotice basis="tentative" />
       <PlainCallout
         tips={[
           { label: 'Two Tentatives', text: 'both are the Supervisors’ September proposals. Riverhead’s Town Board amended its Tentative and adopted the 2027 budget on November 17, 2026 (Resolution 2026-995, 5–0); this site has not read Brookhaven’s adopted budget.' },
-          { label: 'Savings', text: '“appropriated fund balance”: money left from earlier years that a budget counts as income. The Funds Explorer shows how Riverhead’s funds use it.' },
+          { label: 'Savings', text: 'this is “appropriated fund balance”, money left from earlier years that a budget counts as income. The Funds Explorer shows how Riverhead’s funds use it.' },
           { label: 'Read from a scan', text: 'Brookhaven’s copy has no text layer, so its figures were read from the page images and checked by adding up its own tables.' },
         ]}
       >

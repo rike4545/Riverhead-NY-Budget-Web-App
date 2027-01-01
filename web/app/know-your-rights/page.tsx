@@ -23,7 +23,7 @@ export default function KnowYourRightsPage() {
   return (
     <PageShell contents
       title="Know Your Rights"
-      subtitle="Your rights when immigration agents come to your door, your job, or stop you on the road, plus the six protections New York wrote into the FY27 budget in May 2026, and the numbers to call from Riverhead."
+      subtitle="Learn your rights when immigration agents come to your door, your job, or stop you on the road. The page also covers the six protections New York wrote into the FY27 budget in May 2026, and the numbers to call from Riverhead."
     >
       <PlainCallout
         title="Why this is on a budget site"

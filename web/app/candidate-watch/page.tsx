@@ -40,7 +40,7 @@ export default function CandidateWatchPage() {
   return (
     <PageShell
       title="2026 Candidate Watch"
-      subtitle="Who was on the November 3, 2026 ballot for Riverhead Town office, with each candidate's campaign links and, in their own words, what they ran on."
+      subtitle="See who was on the November 3, 2026 ballot for Riverhead Town office, with each candidate's campaign links and, in their own words, what they ran on."
     >
       <UnofficialElectionResult />
       <div style={{ ...card, marginBottom: 18, background: 'var(--rbl-teal-bg)' }}>

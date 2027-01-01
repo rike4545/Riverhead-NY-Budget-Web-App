@@ -63,13 +63,13 @@ export default function SoutholdComparisonPage() {
   return (
     <PageShell
       title="Southold’s 2027 Tentative beside Riverhead’s"
-      subtitle={`The Town of Southold’s 2027 Tentative Operating Budget, filed with its Town Clerk on ${SOUTHOLD_SOURCE.received}, set beside Riverhead’s: savings, the tax cap, police, revenue estimates, garbage, and what each budget book tells residents.`}
+      subtitle={`This page sets the Town of Southold’s 2027 Tentative Operating Budget, filed with its Town Clerk on ${SOUTHOLD_SOURCE.received}, beside Riverhead’s: savings, the tax cap, police, revenue estimates, garbage, and what each budget book tells residents.`}
     >
       <ProposalLineStageNotice basis="tentative" />
       <PlainCallout
         tips={[
           { label: 'Two Tentatives', text: 'both are the Supervisors’ September proposals. Riverhead’s Town Board amended its Tentative and adopted the 2027 budget on November 17, 2026 (Resolution 2026-995, 5–0); this site has not read Southold’s adopted budget.' },
-          { label: 'Savings', text: '“appropriated fund balance”, which Southold’s Summary calls “unexpended balance”: money left from earlier years that a budget counts as income.' },
+          { label: 'Savings', text: 'this means “appropriated fund balance”, which Southold’s Summary calls “unexpended balance”. It is money left from earlier years that a budget counts as income.' },
           { label: 'Read from a scan', text: 'Southold’s copy has no text layer, so its figures were read from the page images and checked by adding up its own tables.' },
         ]}
       >

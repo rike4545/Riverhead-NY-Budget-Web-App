@@ -26,7 +26,7 @@ export default function ContractsPage() {
   return (
     <PageShell contents
       title="Contracts and bids"
-      subtitle="Who the Town Board agreed to pay in 2026: bid awards, bid extensions, purchases, change orders and service agreements, each with the vendor and amount in the resolution’s own words."
+      subtitle="Look up who the Town Board agreed to pay in 2026: bid awards, bid extensions, purchases, change orders and service agreements, each with the vendor and amount in the resolution’s own words."
     >
       <section style={card}>
         <p style={{ margin: 0, color: 'var(--rbl-text-strong)', fontSize: 15.5, lineHeight: 1.6 }}>

@@ -31,13 +31,13 @@ export default function ArmoryPage() {
   return (
     <PageShell contents
       title="The former armory and the YMCA"
-      subtitle={`What a new State law allows at ${property.address}, and what the Town has agreed with the YMCA so far, as of ${longDate(armoryAsOf)}.`}
+      subtitle={`Learn what a new State law allows at ${property.address}, and what the Town has agreed with the YMCA so far, as of ${longDate(armoryAsOf)}.`}
     >
       <PlainCallout
         tips={[
-          { label: 'Home rule request', text: 'a local government’s formal request that the Legislature pass a bill that affects only it. The State Constitution requires one for most such bills, and one was filed for this bill.' },
-          { label: 'Reverter', text: 'a condition that sends the land back to the State if it stops being used as the law says.' },
-          { label: 'Letter of intent', text: 'a non-binding outline of a deal. Either side can walk away.' },
+          { label: 'Home rule request', text: 'it is a local government’s formal request that the Legislature pass a bill that affects only it. The State Constitution requires one for most such bills, and one was filed for this bill.' },
+          { label: 'Reverter', text: 'this clause sends the land back to the State if it stops being used as the law says.' },
+          { label: 'Letter of intent', text: 'this is a non-binding outline of a deal. Either side can walk away.' },
         ]}
       >
         The State gave the armory to the Town under a 2011 law that limited it to <strong>police, court, public safety and police-run recreation</strong>.

@@ -106,14 +106,14 @@ export default function TopEarnersPage() {
   return (
     <PageShell contents
       title="Top earners and overtime"
-      subtitle={`Who the Town paid $100,000 and $200,000 or more in ${d.latest}, how Riverhead compares with Newsday’s count of Long Island’s towns and cities, and what makes up its police pay, the region’s highest on average.`}
+      subtitle={`Find out who the Town paid $100,000 and $200,000 or more in ${d.latest}, how Riverhead compares with Newsday’s count of Long Island’s towns and cities, and what makes up its police pay, the region’s highest on average.`}
     >
       <PlainCallout
         tips={[
-          { label: 'Paid', text: 'anyone the Town paid that year, including part-time and seasonal staff and people who left during it.' },
-          { label: 'Gross pay', text: 'everything the Town paid the person in the year, before taxes. Health insurance and pension costs are not in it.' },
-          { label: 'Police titles', text: 'every police title, from officer to chief, including the chief and captains who aren’t in a union. Civilian dispatchers aren’t counted.' },
-          { label: 'Police department', text: 'everyone paid in the department’s units, as Newsday counts it: officers, part-time officers and the civilian staff assigned there.' },
+          { label: 'Paid', text: 'the count takes in anyone the Town paid that year, including part-time and seasonal staff and people who left during it.' },
+          { label: 'Gross pay', text: 'it means everything the Town paid the person in the year, before taxes. Health insurance and pension costs are not in it.' },
+          { label: 'Police titles', text: 'this covers every police title, from officer to chief, including the chief and captains who aren’t in a union. Civilian dispatchers aren’t counted.' },
+          { label: 'Police department', text: 'it includes everyone paid in the department’s units, as Newsday counts it: officers, part-time officers and the civilian staff assigned there.' },
         ]}
       >
         <a href={nd.url} style={link}>Newsday&apos;s analysis</a> of {nd.year} pay at Long Island&apos;s 13 towns and two cities found

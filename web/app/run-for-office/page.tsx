@@ -39,13 +39,13 @@ export default function RunForOfficePage() {
   return (
     <PageShell contents
       title="Running for Town office in 2027"
-      subtitle="Who can run, which seats are on the ballot, how many signatures a petition needs, and the steps from the first signature to Election Day."
+      subtitle="Find out who can run, which seats are on the ballot, how many signatures a petition needs, and the steps from the first signature to Election Day."
     >
       <PlainCallout
         tips={[
-          { label: 'Designating petition', text: 'the petition that puts a candidate on a party’s line. Only voters enrolled in that party may sign it.' },
-          { label: 'Independent petition', text: 'the petition that puts a candidate on a line of their own. Any registered voter in Riverhead may sign it.' },
-          { label: 'Enrolled voter', text: 'a registered voter who chose a party when registering.' },
+          { label: 'Designating petition', text: 'this is the petition that puts a candidate on a party’s line. Only voters enrolled in that party may sign it.' },
+          { label: 'Independent petition', text: 'it is the petition that puts a candidate on a line of their own. Any registered voter in Riverhead may sign it.' },
+          { label: 'Enrolled voter', text: 'the term means a registered voter who chose a party when registering.' },
         ]}
       >
         {words[seatCount] ?? seatCount} Town seats are on the ballot on {fmt(DATES.general)}: two Council seats, the Town Clerk, the Receiver of Taxes,

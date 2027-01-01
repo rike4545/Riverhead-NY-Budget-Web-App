@@ -31,13 +31,13 @@ export default function GrantsPage() {
   return (
     <PageShell contents
       title="Grants"
-      subtitle={`What the Town received in grants and State and federal aid from ${firstYear.year} to ${lastYear.year}, and, for each grant the Town Board accepted since 2025, the award and the Town's share of the cost.`}
+      subtitle={`The page totals what the Town received in grants and State and federal aid from ${firstYear.year} to ${lastYear.year}. For each grant the Town Board accepted since 2025, it also gives the award and the Town's share of the cost.`}
     >
       <PlainCallout
         tips={[
-          { label: 'Award', text: 'what the grant promises. Most grants pay the Town back after it spends the money, so an award can be received over several years.' },
-          { label: 'Received', text: 'the grant money the Town recorded as revenue in a year, as it reported to the State Comptroller.' },
-          { label: 'Cost share (match)', text: 'the part of a project the Town or a partner must pay itself. Some grants require none; the page says so only where the resolution states it.' },
+          { label: 'Award', text: 'this is what the grant promises. Most grants pay the Town back after it spends the money, so an award can be received over several years.' },
+          { label: 'Received', text: 'the page counts the grant money the Town recorded as revenue in a year, as it reported to the State Comptroller.' },
+          { label: 'Cost share (match)', text: 'it means the part of a project the Town or a partner must pay itself. Some grants require none; the page says so only where the resolution states it.' },
         ]}
       >
         From {firstYear.year} to {lastYear.year} the Town received <strong>{big(totalReceived)}</strong> in grants and State and federal

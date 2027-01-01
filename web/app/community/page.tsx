@@ -18,12 +18,12 @@ export default function CommunityPage() {
   return (
     <PageShell
       title="Community & tax base"
-      subtitle="Who and what the Town taxes: population sets the scale of demand for services, and the tax base, the assessed value of all taxable property, is what the levy is spread across."
+      subtitle="This page looks at who and what the Town taxes. Population sets the scale of demand for services, and the tax base, the assessed value of all taxable property, is what the levy is spread across."
     >
       <PlainCallout
         tips={[
-          { label: 'Population', text: 'roughly 36,000 residents: the number of people the Town’s services and budget must cover.' },
-          { label: 'Tax base', text: 'the total value of taxable property. A few big commercial parcels carry an outsized share.' },
+          { label: 'Population', text: 'Riverhead has roughly 36,000 residents. That is the number of people the Town’s services and budget must cover.' },
+          { label: 'Tax base', text: 'it is the total value of taxable property. A few big commercial parcels carry an outsized share.' },
           { label: 'Why it matters', text: 'when a large taxpayer wins an assessment reduction, the same levy is re-spread onto everyone else, so the tax base’s health is a resident’s concern.' },
         ]}
       >

@@ -65,9 +65,9 @@ export default function HousingPlanPage() {
     >
       <PlainCallout
         tips={[
-          { label: 'What the law offers', text: `a ${(HOUSING_FUND_RATE * 100).toFixed(1)}% real-estate transfer tax on top of the CPF's 2%, dedicated to community housing, but a town may not spend a dollar of it until it adopts a community housing plan by local law.` },
+          { label: 'What the law offers', text: `the law allows a ${(HOUSING_FUND_RATE * 100).toFixed(1)}% real-estate transfer tax on top of the CPF's 2%, dedicated to community housing, but a town may not spend a dollar of it until it adopts a community housing plan by local law.` },
           { label: 'Where Riverhead stands', text: 'it is the only one of the five Peconic Bay towns with no plan and no fund. The Town Board declined to put the question on the 2022 ballot, so Riverhead residents never voted on it: the other four towns’ residents did, and all four said yes.' },
-          { label: 'What this page is', text: 'a gap analysis, not an accusation. The board made a policy choice it was entitled to make and gave its reasons: they are laid out here alongside the case for revisiting it, and the dollar estimate is shown with the assumptions that would move it.' },
+          { label: 'What this page is', text: 'it is a gap analysis, not an accusation. The board made a policy choice it was entitled to make and gave its reasons: they are laid out here alongside the case for revisiting it, and the dollar estimate is shown with the assumptions that would move it.' },
         ]}
       >
         Since collections began {statute.collectionsBegan}, the four participating towns have raised about{' '}

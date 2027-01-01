@@ -40,9 +40,9 @@ export default function FringeBenefitsPage() {
     >
       <PlainCallout
         tips={[
-          { label: 'Deferred compensation', text: 'a retirement savings account (a “457” plan). Riverhead uses the New York State Deferred Compensation Plan.' },
-          { label: 'Roth 457', text: 'the after-tax version: tax is paid now, and withdrawals in retirement are tax-free. The Town opted in by Resolution 2017-495.' },
-          { label: 'Annuity', text: 'an insurance contract that pays out later, often for life.' },
+          { label: 'Deferred compensation', text: 'it is a retirement savings account (a “457” plan). Riverhead uses the New York State Deferred Compensation Plan.' },
+          { label: 'Roth 457', text: 'this is the after-tax version: tax is paid now, and withdrawals in retirement are tax-free. The Town opted in by Resolution 2017-495.' },
+          { label: 'Annuity', text: 'the term means an insurance contract that pays out later, often for life.' },
         ]}
       >
         In {LATEST.year} the Town paid <strong>{usd(LATEST.elected)}</strong> to each of {LATEST.electedPaid} elected

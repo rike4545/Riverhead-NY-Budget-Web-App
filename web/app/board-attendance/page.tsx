@@ -53,12 +53,12 @@ export default function BoardAttendancePage() {
   return (
     <PageShell contents
       title="Board attendance"
-      subtitle="How many meetings each Town Board member has missed, by term and by year, since January 2015."
+      subtitle="This page shows how many meetings each Town Board member has missed, by term and by year, since January 2015."
     >
       <PlainCallout
         tips={[
-          { label: 'A meeting', text: 'any regular or special Town Board meeting whose minutes show who attended. Work sessions take no votes and aren’t counted.' },
-          { label: 'Missed', text: 'listed as absent, left off the list of those present, or missing from every vote.' },
+          { label: 'A meeting', text: 'the page counts any regular or special Town Board meeting whose minutes show who attended. Work sessions take no votes and aren’t counted.' },
+          { label: 'Missed', text: 'a member missed a meeting if listed as absent, left off the list of those present, or missing from every vote.' },
           { label: 'Why', text: 'the minutes almost never say. Illness, family and Town business can all keep a member away.' },
         ]}
       >

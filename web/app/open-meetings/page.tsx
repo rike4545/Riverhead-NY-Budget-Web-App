@@ -87,14 +87,14 @@ export default function OpenMeetingsPage() {
   return (
     <PageShell contents
       title="The Open Meetings Law in Riverhead"
-      subtitle="What New York’s Open Meetings Law requires of the Town Board and the Town’s other boards, how the Board’s own rules compare, and what you can do."
+      subtitle="This page explains what New York’s Open Meetings Law requires of the Town Board and the Town’s other boards, how the Board’s own rules compare, and what you can do."
     >
       <PlainCallout
         tips={[
-          { label: 'Public body', text: 'any board of two or more members that needs a quorum to act, such as the Town Board, its committees and the Planning Board.' },
-          { label: 'Quorum', text: 'the number of members needed to hold a meeting. For the five-member Town Board it is three.' },
-          { label: 'Executive session', text: 'a part of a meeting closed to the public, allowed only for the reasons the law lists.' },
-          { label: 'Work session', text: 'the Board’s Thursday meeting, where it discusses business without voting. It is still a meeting under the law.' },
+          { label: 'Public body', text: 'it is any board of two or more members that needs a quorum to act, such as the Town Board, its committees and the Planning Board.' },
+          { label: 'Quorum', text: 'this is the number of members needed to hold a meeting. For the five-member Town Board it is three.' },
+          { label: 'Executive session', text: 'the Board closes part of a meeting to the public, which the law allows only for the reasons it lists.' },
+          { label: 'Work session', text: 'the Board holds this meeting on Thursdays and discusses business without voting. It is still a meeting under the law.' },
         ]}
       >
         New York’s Open Meetings Law says the public’s business has to be done in public. It covers the Town Board and the

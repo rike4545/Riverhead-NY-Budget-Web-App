@@ -43,8 +43,8 @@ export default function WoodspringHotelPage() {
       <PlainCallout
         tips={[
           { label: 'Where it stands', text: `the Town Board heard the plan on ${PLAN.shown}. It has not voted or set a public hearing.` },
-          { label: 'Extended stay', text: 'a hotel with small kitchens, priced by the night, week or month.' },
-          { label: 'Rezoning', text: 'changing what the law allows on a piece of land. Only the Town Board can do it.' },
+          { label: 'Extended stay', text: 'this is a hotel with small kitchens, priced by the night, week or month.' },
+          { label: 'Rezoning', text: 'it means changing what the law allows on a piece of land. Only the Town Board can do it.' },
         ]}
       >
         <strong>It is a zoning question first.</strong> Hotels aren’t allowed on this lot, so the Board has to change the rules

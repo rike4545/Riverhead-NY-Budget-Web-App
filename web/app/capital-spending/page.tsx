@@ -41,13 +41,13 @@ export default function CapitalSpendingPage() {
   return (
     <PageShell contents
       title="Seven years of capital spending"
-      subtitle="What the Town bought and built from 2019 to 2025, who paid for it, and how its reports to the State compare with the audits."
+      subtitle="Track what the Town bought and built from 2019 to 2025, who paid for it, and how its reports to the State compare with the audits."
     >
       <PlainCallout
         tips={[
-          { label: 'Capital Projects Fund', text: 'the Town’s account for things that last, such as land, buildings, roads and parks. It has no yearly budget. The Board sets one for each project.' },
-          { label: 'Short-term note', text: 'a loan of about a year that the Town renews until it sells long-term bonds. Officials call it a BAN.' },
-          { label: 'Audit', text: 'the yearly check of the Town’s books by an outside accounting firm.' },
+          { label: 'Capital Projects Fund', text: 'it is the Town’s account for things that last, such as land, buildings, roads and parks. It has no yearly budget. The Board sets one for each project.' },
+          { label: 'Short-term note', text: 'this is a loan of about a year that the Town renews until it sells long-term bonds. Officials call it a BAN.' },
+          { label: 'Audit', text: 'an outside accounting firm checks the Town’s books each year.' },
         ]}
       >
         The fund spent <strong>{usd(TOTAL.spent)}</strong> in seven years, by the audits’ count. Land and Town buildings took{' '}

@@ -61,7 +61,7 @@ export default function CreditRatingPage() {
     >
       <PlainCallout
         tips={[
-          { label: 'What a rating is', text: 'an independent agency\'s opinion of how likely a town is to repay its debt on time: a higher rating usually means lower interest costs when the Town borrows.' },
+          { label: 'What a rating is', text: 'it is an independent agency\'s opinion of how likely a town is to repay its debt on time: a higher rating usually means lower interest costs when the Town borrows.' },
           { label: 'Aa2 vs. AAA', text: 'both are "investment grade," but AAA is the top of the scale; Aa2 sits two notches below it on Moody\'s ladder.' },
           { label: 'Sourcing here', text: 'primary rating-agency documents were not directly reachable while building this page: every reported quote and figure below is flagged VERIFIED (from an audited Town filing already used elsewhere on this site) or REPORTED (from news coverage, not independently confirmed).' },
         ]}

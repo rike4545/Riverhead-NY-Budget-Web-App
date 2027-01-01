@@ -41,8 +41,8 @@ export default function SocialSecurityPage() {
     >
       <PlainCallout
         tips={[
-          { label: 'Trust fund', text: 'the savings Social Security draws on when payroll taxes don’t cover the checks.' },
-          { label: 'Payroll tax', text: `${TAX.now}% of pay for Social Security. Workers pay half and employers pay half.` },
+          { label: 'Trust fund', text: 'these are the savings Social Security draws on when payroll taxes don’t cover the checks.' },
+          { label: 'Payroll tax', text: `it takes ${TAX.now}% of pay for Social Security. Workers pay half and employers pay half.` },
           { label: 'Not a forecast of Congress', text: 'the report shows what happens if the law stays as it is.' },
         ]}
       >

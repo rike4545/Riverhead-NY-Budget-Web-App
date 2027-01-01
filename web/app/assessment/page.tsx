@@ -54,7 +54,7 @@ export default function AssessmentPage() {
       <PlainCallout
         tips={[
           { label: 'Assessed value', text: `Riverhead assesses property at ${upct(uniformPercent)} of its market value (the State calls this the uniform percentage). An assessed value of ${usd(example)} means a market value of about ${usd(marketOf(example))}.` },
-          { label: 'Taxable value', text: 'the assessed value less exemptions. Tax rates are applied to it, so an exemption on one property shifts its share of the levy onto everyone else.' },
+          { label: 'Taxable value', text: 'it is the assessed value less exemptions. Tax rates are applied to it, so an exemption on one property shifts its share of the levy onto everyone else.' },
           { label: 'Two rolls', text: 'the tentative roll comes out in May; owners can grieve their assessment; the final roll in September is what the 2027 tax bills use.' },
         ]}
       >

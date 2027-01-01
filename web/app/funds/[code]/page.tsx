@@ -46,7 +46,7 @@ export default async function FundDetailPage({ params }: { params: Promise<{ cod
   return (
     <PageShell
       title={`${fund.name} (${fund.code})`}
-      subtitle={meta?.description ?? `Account-level appropriations and revenues for the ${fund.name}.`}
+      subtitle={meta?.description ?? `This page shows account-level appropriations and revenues for the ${fund.name}.`}
     >
       <ProposalLineStageNotice />
       <a href={`${base}/funds/`} style={{ color: 'var(--rbl-accent)', fontWeight: 800, display: 'inline-block', marginBottom: 14 }}>
@@ -54,9 +54,9 @@ export default async function FundDetailPage({ params }: { params: Promise<{ cod
       </a>
       <PlainCallout
         tips={[
-          { label: 'Departments', text: 'group the spending. Click one to expand it and see its individual spending lines.' },
-          { label: 'The columns', text: lineSource ? `show what was budgeted in 2025 and 2026, what the ${TENTATIVE_YEAR} ${PROPOSAL_LABEL} ${PROPOSAL_VERB}, the change from 2026, and a trend line back to 2020. The Tentative is the Supervisor’s proposal and the Preliminary adds the Board’s changes${PROPOSAL_ADOPTED ? `. ${PROPOSAL_STATUS}` : '; the Board can change either before it adopts a budget by November 20.'}` : 'show what was budgeted in 2024, 2025, and 2026, the change, and a mini trend line back to 2020.' },
-          { label: 'Categories', text: 'Personal Services = salaries, Contractual = vendor/operating costs, Equipment = one-time purchases, Benefits = health/retirement.' },
+          { label: 'Departments', text: 'they group the spending. Click one to expand it and see its individual spending lines.' },
+          { label: 'The columns', text: lineSource ? `these show what was budgeted in 2025 and 2026, what the ${TENTATIVE_YEAR} ${PROPOSAL_LABEL} ${PROPOSAL_VERB}, the change from 2026, and a trend line back to 2020. The Tentative is the Supervisor’s proposal and the Preliminary adds the Board’s changes${PROPOSAL_ADOPTED ? `. ${PROPOSAL_STATUS}` : '; the Board can change either before it adopts a budget by November 20.'}` : 'these show what was budgeted in 2024, 2025, and 2026, the change, and a mini trend line back to 2020.' },
+          { label: 'Categories', text: 'Personal Services means salaries, Contractual covers vendor and operating costs, Equipment is one-time purchases, and Benefits are health and retirement costs.' },
         ]}
       >
         This is the detailed breakdown of one fund. It shows <strong>exactly what the money inside this fund is budgeted

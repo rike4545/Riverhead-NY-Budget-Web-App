@@ -67,7 +67,7 @@ export default function OutlierWatchPage() {
         tips={[
           {
             label: 'What counts as an outlier',
-            text: `a fund whose appropriation moved at least ${PCT_THRESHOLD}% and at least ${usd(DOLLAR_THRESHOLD)} from one budget to the next: each adopted budget against the one before it${proposal ? `, and the ${proposal.to.label} against the ${proposal.from.label} adopted budget` : ''}.`,
+            text: `it is a fund whose appropriation moved at least ${PCT_THRESHOLD}% and at least ${usd(DOLLAR_THRESHOLD)} from one budget to the next: each adopted budget against the one before it${proposal ? `, and the ${proposal.to.label} against the ${proposal.from.label} adopted budget` : ''}.`,
           },
           { label: 'Why two thresholds', text: 'percent alone flags small funds swinging on a tiny base (a $15,000 fund going to $25,000 is "+67%" but immaterial); dollars alone would flag the General Fund almost every year simply because it is the biggest fund.' },
           ...(proposal

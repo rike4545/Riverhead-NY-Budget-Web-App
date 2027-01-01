@@ -54,13 +54,13 @@ export default function BudgetReconciliationPage() {
   return (
     <PageShell contents
       title="Budget reconciliation"
-      subtitle={`The ${LEDGER.year} adopted budget beside the same budget with every resolution the Town Board adopted to change it applied, through the ${longDate(LEDGER.through!)} meeting.`}
+      subtitle={`Compare the ${LEDGER.year} adopted budget with the same budget once every resolution the Town Board adopted to change it is applied, through the ${longDate(LEDGER.through!)} meeting.`}
     >
       <PlainCallout
         tips={[
-          { label: 'Adopted budget', text: `the spending plan the Board adopted for ${LEDGER.year}, line by line, as the Town’s 2027 Budget Supplement prints it.` },
-          { label: 'Amended budget', text: 'the adopted budget plus every change the Board has voted on since. It is this site’s running total, not a Town document.' },
-          { label: 'Reconcile', text: 'check that the two agree once every change is counted, and find the changes that do not add up.' },
+          { label: 'Adopted budget', text: `this is the spending plan the Board adopted for ${LEDGER.year}, line by line, as the Town’s 2027 Budget Supplement prints it.` },
+          { label: 'Amended budget', text: 'it is the adopted budget plus every change the Board has voted on since. It is this site’s running total, not a Town document.' },
+          { label: 'Reconcile', text: 'to reconcile is to check that the two agree once every change is counted, and to find the changes that do not add up.' },
         ]}
       >
         During the year the Board changes the budget by resolution: it accepts a grant, uses savings, borrows for a project or moves

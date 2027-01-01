@@ -50,7 +50,7 @@ export default function TownHistoryPage() {
   return (
     <PageShell contents
       title="Elected officials and their terms"
-      subtitle="Who holds each elected Town office, when their term ends, and who has held the Supervisor’s and Council seats over the last two decades."
+      subtitle="Check who holds each elected Town office, when their term ends, and who has held the Supervisor’s and Council seats over the last two decades."
     >
       <section id="now" aria-labelledby="now-heading" style={card}>
         <h2 id="now-heading" style={{ ...h2, marginTop: 0 }}>In office now</h2>

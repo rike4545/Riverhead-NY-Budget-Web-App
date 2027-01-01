@@ -52,13 +52,13 @@ export default function CommunicationsPlanPage() {
   return (
     <PageShell contents
       title="A 90-day communications plan"
-      subtitle="What the Town tells residents now, where it goes quiet, and a plan to make Town news regular, easy to find and easy to read."
+      subtitle="This page looks at what the Town tells residents now and where it goes quiet. It also offers a plan to make Town news regular, easy to find and easy to read."
     >
       <PlainCallout
         tips={[
           { label: 'Whose plan', text: 'it is a proposal by the person who runs this site. The Town did not write it or adopt it.' },
-          { label: 'Notify Me', text: 'the Town’s free email and text alerts. You choose the lists you want.' },
-          { label: 'Press release', text: 'a notice written for reporters. The Town posts its own on its news page.' },
+          { label: 'Notify Me', text: 'these are the Town’s free email and text alerts. You choose the lists you want.' },
+          { label: 'Press release', text: 'it is a notice written for reporters. The Town posts its own on its news page.' },
         ]}
       >
         This is a proposal for how the Town could keep residents informed, mostly with what it already has: a shorter newsletter on set

@@ -120,14 +120,14 @@ export default function BudgetAmendmentsPage() {
     <PageShell
       title="The amendments to the 2027 budget"
       subtitle={adopted
-        ? `The Town Board adopted six amendments on October 20, with no votes against, and on November 17 adopted the budget with them in it. They raise ${usd(-tw.change)} less in town-wide property taxes than the Supervisor’s Tentative. What each one changes, line by line, and what it means for savings and a tax bill.`
-        : `The Town Board adopted six amendments on October 20, with no votes against. They would raise ${usd(-tw.change)} less in town-wide property taxes than the Supervisor’s Tentative. What each one changes, line by line, and what it means for savings and a tax bill.`}
+        ? `The Town Board adopted six amendments on October 20, with no votes against, and on November 17 adopted the budget with them in it. They raise ${usd(-tw.change)} less in town-wide property taxes than the Supervisor’s Tentative. Below you can see what each one changes, line by line, and what it means for savings and a tax bill.`
+        : `The Town Board adopted six amendments on October 20, with no votes against. They would raise ${usd(-tw.change)} less in town-wide property taxes than the Supervisor’s Tentative. Below you can see what each one changes, line by line, and what it means for savings and a tax bill.`}
     >
       <PlainCallout
         tips={[
-          { label: 'Preliminary budget', text: `the Supervisor’s Tentative as the Board changes it. The Board holds a public hearing on it, then adopts a budget by November 20.${adopted ? ' The Board adopted the 2027 one on November 17.' : ''}` },
-          { label: 'Levy', text: 'the total the Town raises from property taxes. The town-wide levy pays for the General, Highway and Street Lighting funds.' },
-          { label: 'Savings', text: '“fund balance”: money left from earlier years. A budget can count some of it as income, called appropriated fund balance.' },
+          { label: 'Preliminary budget', text: `this is the Supervisor’s Tentative as the Board changes it. The Board holds a public hearing on it, then adopts a budget by November 20.${adopted ? ' The Board adopted the 2027 one on November 17.' : ''}` },
+          { label: 'Levy', text: 'it is the total the Town raises from property taxes. The town-wide levy pays for the General, Highway and Street Lighting funds.' },
+          { label: 'Savings', text: 'the budget’s term is “fund balance”, which means money left from earlier years. A budget can count some of it as income, called appropriated fund balance.' },
         ]}
       >
         The Board adopted all six on {PACKET.meeting.date}, with no votes against, and they became part of the Preliminary Budget the

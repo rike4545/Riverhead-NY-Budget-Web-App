@@ -53,9 +53,9 @@ export default function CannabisPage() {
     >
       <PlainCallout
         tips={[
-          { label: 'Dispensary', text: 'the State’s word for a licensed cannabis shop. Buyers must be 21 or older.' },
-          { label: 'Preempted', text: 'overruled because a higher law already covers the subject.' },
-          { label: 'Opt out', text: 'a one-time chance for towns to ban shops. It ended on December 31, 2021.' },
+          { label: 'Dispensary', text: 'it is the State’s word for a licensed cannabis shop. Buyers must be 21 or older.' },
+          { label: 'Preempted', text: 'it means overruled because a higher law already covers the subject.' },
+          { label: 'Opt out', text: 'this was a one-time chance for towns to ban shops. It ended on December 31, 2021.' },
         ]}
       >
         Riverhead is one of four Long Island towns that didn’t ban cannabis shops when they had the chance. Two are open and

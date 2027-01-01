@@ -41,7 +41,7 @@ export default function FiscalHistoryPage() {
   return (
     <PageShell
       title="Riverhead’s fiscal history"
-      subtitle="How the Town’s budget, actual operating results and debt have changed — with each series labelled by what it measures, when it is available and where it comes from."
+      subtitle="Follow how the Town’s budget, actual operating results and debt have changed. Each series is labeled by what it measures, when it is available and where it comes from."
     >
       <PlainCallout
         tips={[

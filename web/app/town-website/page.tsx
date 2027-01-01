@@ -40,8 +40,8 @@ export default function TownWebsitePage() {
     >
       <PlainCallout
         tips={[
-          { label: 'The rule', text: 'a 2024 rule under the Americans with Disabilities Act. It names one standard for government websites and apps: WCAG 2.1, Level AA.' },
-          { label: 'Screen reader', text: 'software that reads a page aloud, or sends it to a braille display, for someone who can’t see it.' },
+          { label: 'The rule', text: 'it is a 2024 rule under the Americans with Disabilities Act. It names one standard for government websites and apps: WCAG 2.1, Level AA.' },
+          { label: 'Screen reader', text: 'this is software that reads a page aloud, or sends it to a braille display, for someone who can’t see it.' },
           { label: 'Not a legal finding', text: 'we are volunteers with testing tools. Only the Town, the Justice Department or a court can say whether the site meets the rule.' },
         ]}
       >

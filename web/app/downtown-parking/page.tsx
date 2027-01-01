@@ -67,8 +67,8 @@ export default function DowntownParkingPage() {
       <PlainCallout
         tips={[
           { label: 'Where it stands', text: 'the Town Board reviewed the draft on December 17, 2026. It took no vote and set no public hearing.' },
-          { label: 'Parking district', text: 'a downtown taxing district that runs the public lots. The Town Board also acts as its board.' },
-          { label: 'Valet spaces', text: 'spaces where hotel staff would park guests’ cars.' },
+          { label: 'Parking district', text: 'it is a downtown taxing district that runs the public lots. The Town Board also acts as its board.' },
+          { label: 'Valet spaces', text: 'these are spaces where hotel staff would park guests’ cars.' },
         ]}
       >
         The draft would charge for {paidSpaces} spaces in the three lots closest to Main Street. The hours would be noon to

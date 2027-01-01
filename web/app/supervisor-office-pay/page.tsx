@@ -67,13 +67,13 @@ export default function SupervisorOfficePayPage() {
   return (
     <PageShell contents
       title="Supervisor’s office pay compared"
-      subtitle={`The 2026 salaries of the five roles in the Riverhead Supervisor’s office, beside the same roles in ${townNames}, from each town’s own records.`}
+      subtitle={`Compare the 2026 salaries of the five roles in the Riverhead Supervisor’s office with the same roles in ${townNames}, taken from each town’s own records.`}
     >
       <PlainCallout
         tips={[
           { label: 'Five roles, four people', text: 'in the 2026 schedule, Riverhead’s Chief of Staff was also its Town Budget Officer, paid one salary.' },
-          { label: 'Base salary', text: 'pay before benefits, longevity and overtime. The towns’ records differ in what else they list.' },
-          { label: 'Counterpart', text: 'the title doing the same job in another town. Where a town has none, the table says so.' },
+          { label: 'Base salary', text: 'it means pay before benefits, longevity and overtime. The towns’ records differ in what else they list.' },
+          { label: 'Counterpart', text: 'this is the title doing the same job in another town. Where a town has none, the table says so.' },
         ]}
       >
         Riverhead’s figures come from the Town’s 2026 salary schedule, in the January 6, 2026 agenda packet. Each other town’s come from its own

@@ -81,7 +81,7 @@ export default function DataQualityPage() {
   const details = meta.datasetDetails ?? {}
 
   return (
-    <PageShell title="Data Quality & Freshness" subtitle="A transparent status page for the datasets behind Riverhead Budget Live: what is official, what is calculated, how current each source is, and what the deployment checks automatically.">
+    <PageShell title="Data Quality & Freshness" subtitle="Check the status of the datasets behind Riverhead Budget Live: what is official, what is calculated, how current each source is, and what the deployment checks automatically.">
       <section style={{ ...card, marginBottom: 18, borderColor: freshnessTone[pipeline.state] }}>
         <div style={{ color: freshnessTone[pipeline.state], fontWeight: 700, fontSize: 13.5, display: 'flex', alignItems: 'center', gap: 6 }}><span aria-hidden="true" style={{ width: 8, height: 8, borderRadius: 999, background: 'currentColor' }} />Pipeline status: {freshnessLabel[pipeline.state]}</div>
         <h2 style={{ margin: '6px 0 5px' }}>Last pipeline snapshot: {meta.generatedAtDisplay}</h2>

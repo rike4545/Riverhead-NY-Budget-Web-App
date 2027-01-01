@@ -56,7 +56,7 @@ export default function BudgetAccuracyPage() {
         tips={[
           { label: 'Why it matters', text: 'if the Town repeatedly budgets too little for a cost, the original budget can understate what the service is likely to cost. The Town may have to move money from other accounts later.' },
           { label: 'Not the same as overspending', text: 'spending above a line’s budget does not automatically mean waste or misconduct. Costs may have risen, or the original estimate may have been too low. The records help identify which lines need an explanation.' },
-          { label: 'What is excluded', text: 'required costs such as pensions, workers’ compensation, insurance, debt payments, and payroll taxes, along with revenue lines. These items are driven by legal obligations or timing and are not treated as ordinary discretionary spending.' },
+          { label: 'What is excluded', text: 'the page leaves out required costs such as pensions, workers’ compensation, insurance, debt payments, and payroll taxes, along with revenue lines. These items are driven by legal obligations or timing and are not treated as ordinary discretionary spending.' },
         ]}
       >
         Of the {curatedFlags.length} researched lines below, <strong>{critical}</strong> ran over budget in both {flagYears.first} and{' '}

@@ -83,7 +83,7 @@ export default function BudgetAdoptionPage() {
       <PreliminaryUpdate />
       <PlainCallout
         tips={[
-          { label: 'The Supervisor proposes', text: 'the Tentative, by Sept 30. It appropriates nothing.' },
+          { label: 'The Supervisor proposes', text: 'the proposal is the Tentative, due by Sept 30. It appropriates nothing.' },
           { label: 'The Board decides', text: 'it can change the Tentative into a Preliminary before the hearing, change it again after, and must adopt by Nov 20.' },
           { label: 'If the Board never votes', text: `the Preliminary becomes the budget on Nov 20 anyway (Town Law §109(3)). That has happened ${withoutVote} times since ${firstWithoutVote}.` },
         ]}

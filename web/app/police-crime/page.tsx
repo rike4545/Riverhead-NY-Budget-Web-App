@@ -32,11 +32,11 @@ export default function PoliceCrimePage() {
   return (
     <PageShell
       title="Police spending and reported crime"
-      subtitle="What the Town appropriates for its Police Department, next to the Index Crime the department reports to New York State: shown as two series, not one line arguing with itself."
+      subtitle="This page shows what the Town appropriates for its Police Department next to the Index Crime the department reports to New York State. They appear as two series, not one line arguing with itself."
     >
       <PlainCallout
         tips={[
-          { label: 'Index Crime', text: 'the FBI’s seven-offence definition: murder, rape, robbery, aggravated assault, burglary, larceny, motor-vehicle theft. It is what New York State publishes by agency, and it is far from everything a police department does.' },
+          { label: 'Index Crime', text: 'it is the FBI’s seven-offense definition: murder, rape, robbery, aggravated assault, burglary, larceny, motor-vehicle theft. It is what New York State publishes by agency, and it is far from everything a police department does.' },
           { label: 'Self-reported', text: 'the counts come from the department itself. A change in how incidents are recorded moves the line without anything changing on the street.' },
           { label: 'Adopted, not spent', text: 'the dollars are adopted appropriations. Police overtime in particular routinely runs above the adopted line.' },
           { label: 'Why no single chart', text: 'dollars and crime counts have nothing to do with each other numerically. Drawing them on one axis with two scales is the oldest way to make two unrelated lines look related, so this page does not.' },

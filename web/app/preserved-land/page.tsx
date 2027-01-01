@@ -30,13 +30,13 @@ export default function PreservedLandPage() {
   return (
     <PageShell
       title="Preserved land"
-      subtitle="Every Riverhead farm whose development rights have been bought or restricted, mapped from Suffolk County's records: who holds the rights, how many acres, and when."
+      subtitle="This page maps every Riverhead farm whose development rights have been bought or restricted, using Suffolk County's records. It shows who holds the rights, how many acres, and when."
     >
       <PlainCallout
         tips={[
           { label: 'Development rights', text: 'when a town, the County or the State buys a farm’s development rights, the owner keeps the land and can farm it, but it can never be built on.' },
           { label: 'Who pays', text: 'the Town buys development rights through its Community Preservation Fund, the 2% tax on real-estate sales; the County and State have their own programs.' },
-          { label: 'What is not here', text: 'parks and open space the Town owns outright, which the County keeps in other layers. This page is the farmland.' },
+          { label: 'What is not here', text: 'the map leaves out parks and open space the Town owns outright, which the County keeps in other layers. This page is the farmland.' },
         ]}
       >
         The County&apos;s records show <strong>{acres(totalAcres)} acres</strong> of preserved farmland in Riverhead, on {farmShapes.length}{' '}

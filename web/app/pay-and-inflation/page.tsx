@@ -65,10 +65,10 @@ export default function PayAndInflationPage() {
       <div data-dollars="none">
         <PlainCallout
           tips={[
-            { label: 'A raise', text: 'what the same job pays now against then. Here a step up or a promotion is not a raise.' },
-            { label: 'Private companies', text: 'the federal government’s measure of raises for the same jobs at private companies in the New York area.' },
+            { label: 'A raise', text: 'it compares what the same job pays now against then. Here a step up or a promotion is not a raise.' },
+            { label: 'Private companies', text: 'the figure is the federal government’s measure of raises for the same jobs at private companies in the New York area.' },
             { label: `In ${NOW} dollars`, text: `$1,000 in ${START} bought what about ${usd(1000 * worth(START))} buys now.` },
-            { label: 'Pay', text: 'the yearly base salary the Board sets. Overtime and benefits are not in it.' },
+            { label: 'Pay', text: 'this means the yearly base salary the Board sets. Overtime and benefits are not in it.' },
           ]}
         >
           <p style={{ margin: '0 0 10px' }}>

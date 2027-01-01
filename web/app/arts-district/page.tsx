@@ -34,9 +34,9 @@ export default function ArtsDistrictPage() {
     >
       <PlainCallout
         tips={[
-          { label: 'Overlay district', text: 'a zoning layer drawn over existing districts. It adds rules or allowed uses on top of the zoning already there.' },
-          { label: 'Live/work', text: 'a home where the resident also makes or sells work, such as a studio apartment with a workshop.' },
-          { label: 'Certification', text: 'the Town’s decision that an applicant is an artist, which the 1997 law requires before anyone may live in an artist dwelling.' },
+          { label: 'Overlay district', text: 'this is a zoning layer drawn over existing districts. It adds rules or allowed uses on top of the zoning already there.' },
+          { label: 'Live/work', text: 'it means a home where the resident also makes or sells work, such as a studio apartment with a workshop.' },
+          { label: 'Certification', text: 'it is the Town’s decision that an applicant is an artist, which the 1997 law requires before anyone may live in an artist dwelling.' },
         ]}
       >
         A December 2026 guest column asks Riverhead to revive its arts district. The district already exists. In 1997 the Town Board

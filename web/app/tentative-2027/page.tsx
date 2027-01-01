@@ -49,13 +49,13 @@ export default function Tentative2027Page() {
   return (
     <PageShell
       title={`The ${YEAR} Tentative Budget`}
-      subtitle={`This site’s independent ${YEAR} projection against the Town’s own Tentative, fund by fund, and what the record says about whether a Tentative changes before it is adopted.`}
+      subtitle={`This page weighs this site’s independent ${YEAR} projection against the Town’s own Tentative, fund by fund. It also shows what the record says about whether a Tentative changes before it is adopted.`}
     >
       <PreliminaryUpdate />
       <PlainCallout
         tips={[
           { label: 'A Tentative is a proposal', text: 'it appropriates nothing. Only the budget the Board adopts by Nov 20 creates the authority to spend (Town Law §109).' },
-          { label: 'Who prepares it', text: 'the budget officer: the Supervisor, or someone the Supervisor appoints to serve at the Supervisor’s pleasure (Town Law §103).' },
+          { label: 'Who prepares it', text: 'the budget officer prepares it. That is the Supervisor, or someone the Supervisor appoints to serve at the Supervisor’s pleasure (Town Law §103).' },
           { label: 'What happened next', text: 'the Board amended it on Oct 20, held the public hearing on Nov 5 and adopted the budget on Nov 17, 2026, 5–0.' },
         ]}
       >

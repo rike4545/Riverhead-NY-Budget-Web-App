@@ -127,8 +127,8 @@ export default function DownloadsPage() {
     >
       <PlainCallout
         tips={[
-          { label: 'CSV', text: 'opens directly in Excel, Google Sheets, or Numbers.' },
-          { label: 'JSON', text: 'the same data in the structured format this site runs on.' },
+          { label: 'CSV', text: 'it opens directly in Excel, Google Sheets, or Numbers.' },
+          { label: 'JSON', text: 'this is the same data in the structured format this site runs on.' },
           { label: 'Attribution', text: 'data is derived from public Town of Riverhead records; verify against the official documents before publishing.' },
         ]}
       >

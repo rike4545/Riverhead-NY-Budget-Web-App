@@ -28,13 +28,13 @@ export default function EnergyBillsPage() {
   return (
     <PageShell contents
       title="Energy bills and what Albany could do"
-      subtitle="What the State Comptroller found about rising utility bills, what it means for Riverhead households, and steps the Legislature could take."
+      subtitle="Read what the State Comptroller found about rising utility bills, what it means for Riverhead households, and steps the Legislature could take."
     >
       <PlainCallout
         tips={[
-          { label: 'LIPA', text: 'the Long Island Power Authority, the State authority that owns Riverhead’s electric system. PSEG Long Island runs it under contract.' },
-          { label: 'Delivery charge', text: 'the part of a bill that pays for poles, wires and pipes, as opposed to the energy itself.' },
-          { label: 'Ratepayer', text: 'anyone who pays a utility bill.' },
+          { label: 'LIPA', text: 'it stands for the Long Island Power Authority, the State authority that owns Riverhead’s electric system. PSEG Long Island runs it under contract.' },
+          { label: 'Delivery charge', text: 'this is the part of a bill that pays for poles, wires and pipes, as opposed to the energy itself.' },
+          { label: 'Ratepayer', text: 'the word means anyone who pays a utility bill.' },
         ]}
       >
         In December 2026 the State Comptroller reported that New Yorkers are using less energy and paying more for it, mostly because

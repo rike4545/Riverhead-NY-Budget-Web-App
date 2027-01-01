@@ -32,8 +32,8 @@ export default function ProgramsPage() {
       <PlainCallout
         tips={[
           { label: 'Full cost, not just the department line', text: 'pension and health insurance are pushed back onto the programs whose staff earned them, so Police costs what Police actually costs.' },
-          { label: '"Earns back"', text: 'is fees paid by the people who use the service (permits, water bills, beach passes) not taxes.' },
-          { label: 'Net is what general revenue covers', text: 'property and sales taxes, mortgage tax, PILOTs and state aid. A program with a high cost and high recovery may ask less of you than a cheaper one that charges nobody.' },
+          { label: '"Earns back"', text: 'it means fees paid by the people who use the service (permits, water bills, beach passes), not taxes.' },
+          { label: 'Net is what general revenue covers', text: 'general revenue means property and sales taxes, mortgage tax, PILOTs and state aid. A program with a high cost and high recovery may ask less of you than a cheaper one that charges nobody.' },
           { label: 'Every year, the same way', text: `each budget from ${first.label} on is regrouped by the same rules, so a change from one year to the next is a change in the budget, not in the method.` },
         ]}
       >

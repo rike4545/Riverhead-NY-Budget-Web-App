@@ -36,7 +36,7 @@ export default function GfoaPage() {
     >
       <PlainCallout
         tips={[
-          { label: 'What GFOA is', text: 'the Government Finance Officers Association. Its Distinguished Budget Presentation Award is the recognized standard for how a government should present a budget.' },
+          { label: 'What GFOA is', text: 'it is the Government Finance Officers Association. Its Distinguished Budget Presentation Award is the recognized standard for how a government should present a budget.' },
           { label: 'What the revision changes', text: 'mandatory criteria give way to a 200-point scale, the content criteria become questions a member of the public would ask, and the award takes in every kind of budget communication, from websites and dashboards to videos, not just the budget document.' },
           { label: 'Why bother', text: 'the criteria are a checklist for whether budget information has been presented completely and without omissions, including the parts this site gets wrong.' },
         ]}

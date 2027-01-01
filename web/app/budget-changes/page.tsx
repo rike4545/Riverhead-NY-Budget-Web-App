@@ -29,8 +29,8 @@ export default function BudgetChangesPage() {
     >
       <PlainCallout
         tips={[
-          { label: 'What counts', text: 'a resolution the Town identifies as changing a budget. It may add spending, move money between budget lines, or use savings. The dashboard follows the Town’s resolution titles and the financial-impact forms attached to each item.' },
-          { label: 'Where the numbers come from', text: 'the financial-impact form attached to each resolution in the meeting packet. Amounts are read from the individual account lines. Savings are counted using the same method as the How Savings Were Used page.' },
+          { label: 'What counts', text: 'the page counts a resolution the Town identifies as changing a budget. It may add spending, move money between budget lines, or use savings. The dashboard follows the Town’s resolution titles and the financial-impact forms attached to each item.' },
+          { label: 'Where the numbers come from', text: 'they come from the financial-impact form attached to each resolution in the meeting packet. Amounts are read from the individual account lines. Savings are counted using the same method as the How Savings Were Used page.' },
           { label: 'Not every change is totalled', text: `${c.notTotalled} of the ${c.changes} changes do not provide amounts that can be reliably added—for example, a transfer table may show a revenue account instead of a spending account, or may omit dollar amounts. They remain listed separately; the site does not guess at a total.` },
           { label: 'Live', text: 'the site checks the Town’s meeting records twice a day. If this page stays open, it checks for updated figures every five minutes.' },
         ]}

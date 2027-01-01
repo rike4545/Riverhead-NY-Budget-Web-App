@@ -62,15 +62,15 @@ export default function FundsPage() {
   return (
     <PageShell
       title="Funds Explorer"
-      subtitle={`Every operating fund, drilled down to departments, spending categories and individual account lines: the 2026 adopted budget, reconciled to the dollar, beside what the ${TENTATIVE_YEAR} ${PROPOSAL_LABEL} Budget ${PROPOSAL_VERB}.`}
+      subtitle={`Drill into every operating fund, down to departments, spending categories and individual account lines. The 2026 adopted budget, reconciled to the dollar, sits beside the ${TENTATIVE_YEAR} ${PROPOSAL_LABEL} Budget.`}
     >
       <ProposalLineStageNotice />
       <PlainCallout
         tips={[
-          { label: 'A fund', text: 'is a separate pot of money for a purpose: General (most services), Highway, Water, Sewer and so on. Each has its own balanced budget.' },
-          { label: 'Open any fund', text: `to see the departments and individual spending lines inside it, with what each was budgeted for 2025 and 2026 and what the ${TENTATIVE_YEAR} ${PROPOSAL_LABEL} ${PROPOSAL_VERB}.` },
-          { label: PROPOSAL_LABEL, text: `${PROPOSAL_ADOPTED ? 'the budget the Town Board voted to adopt' : PROPOSAL_LABEL === 'Preliminary' ? 'the Supervisor’s Tentative with the Town Board’s changes' : 'the Supervisor’s proposal'} for ${TENTATIVE_YEAR}. ${PROPOSAL_STATUS}` },
-          { label: 'Savings used', text: 'money left over from earlier years that a fund counts as income to balance its budget. A section below shows which funds use it and how much.' },
+          { label: 'A fund', text: 'it is a separate pot of money for a purpose: General (most services), Highway, Water, Sewer and so on. Each has its own balanced budget.' },
+          { label: 'Open any fund', text: `open one to see the departments and individual spending lines inside it, with what each was budgeted for 2025 and 2026 and what the ${TENTATIVE_YEAR} ${PROPOSAL_LABEL} ${PROPOSAL_VERB}.` },
+          { label: PROPOSAL_LABEL, text: `this is ${PROPOSAL_ADOPTED ? 'the budget the Town Board voted to adopt' : PROPOSAL_LABEL === 'Preliminary' ? 'the Supervisor’s Tentative with the Town Board’s changes' : 'the Supervisor’s proposal'} for ${TENTATIVE_YEAR}. ${PROPOSAL_STATUS}` },
+          { label: 'Savings used', text: 'it means money left over from earlier years that a fund counts as income to balance its budget. A section below shows which funds use it and how much.' },
           { label: 'Reconciled', text: 'our line totals add up exactly to the Town’s official published numbers.' },
         ]}
       >

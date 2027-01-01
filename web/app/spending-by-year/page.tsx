@@ -32,7 +32,7 @@ export default function SpendingByYearPage() {
       <PlainCallout
         tips={[
           { label: 'Pick a year', text: 'choose any bar, and the list below it changes to that year.' },
-          { label: 'Sort the money', text: 'by the service it paid for, by the fund it came from, or by what was bought.' },
+          { label: 'Sort the money', text: 'you can sort it by the service it paid for, by the fund it came from, or by what was bought.' },
           { label: 'Adjust for inflation', text: 'the button above redraws the years at today’s prices, which is the fair way to compare them.' },
         ]}
       >

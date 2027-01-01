@@ -78,14 +78,14 @@ export default function CapitalDebtPage() {
   return (
     <PageShell contents
       title="Capital & Debt"
-      subtitle={`Every bond and note the Town owes, itemised: ${usd(debtIssueTotals.all)} outstanding across ${debtIssues.length} issues as of ${debtProfile.asOf}, plus the repayment schedule through 2053 and a calculator for the two ways a town finances a capital project.`}
+      subtitle={`This page lists every bond and note the Town owes, itemized: ${usd(debtIssueTotals.all)} outstanding across ${debtIssues.length} issues as of ${debtProfile.asOf}, plus the repayment schedule through 2053 and a calculator for the two ways a town finances a capital project.`}
     >
       <ProposalLineStageNotice />
       <PlainCallout
         tips={[
-          { label: 'BAN', text: 'a Bond Anticipation Note: short-term borrowing a town uses while a project is underway, later paid off or replaced with a long-term bond once the final cost is known.' },
-          { label: 'Serial bond', text: 'the long-term borrowing that eventually replaces a BAN: principal repaid in installments over the bond’s term, with interest on the declining balance.' },
-          { label: 'EFC bond', text: 'a bond sold through the NYS Environmental Facilities Corporation for clean-water work. They carry subsidised rates: one of Riverhead’s is interest-free.' },
+          { label: 'BAN', text: 'it is a Bond Anticipation Note, the short-term borrowing a town uses while a project is underway, later paid off or replaced with a long-term bond once the final cost is known.' },
+          { label: 'Serial bond', text: 'this is the long-term borrowing that eventually replaces a BAN. Its principal is repaid in installments over the bond’s term, with interest on the declining balance.' },
+          { label: 'EFC bond', text: 'these bonds are sold through the NYS Environmental Facilities Corporation for clean-water work. They carry subsidized rates, and one of Riverhead’s is interest-free.' },
           { label: 'Why the debt limit ignores water and sewer', text: 'those districts charge their own users, so State law leaves their debt out of the constitutional limit on town borrowing.' },
         ]}
       >

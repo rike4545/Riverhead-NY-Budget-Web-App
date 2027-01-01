@@ -53,8 +53,8 @@ export default function ThreeYearOutlookPage() {
     >
       <PlainCallout
         tips={[
-          { label: 'General Fund', text: 'the Town’s main account. It pays for police, Town Hall, parks and most other services.' },
-          { label: 'Levy', text: 'the total the Town collects in property taxes. Your own bill also depends on your assessment.' },
+          { label: 'General Fund', text: 'this is the Town’s main account. It pays for police, Town Hall, parks and most other services.' },
+          { label: 'Levy', text: 'it is the total the Town collects in property taxes. Your own bill also depends on your assessment.' },
           { label: 'Unofficial', text: 'only the Town Board can adopt a financial plan, and the Town has not published one.' },
         ]}
       >

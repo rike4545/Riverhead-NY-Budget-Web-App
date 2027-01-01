@@ -23,11 +23,11 @@ export default function ResolutionBuilderPage() {
   return (
     <PageShell
       title="Resolution builder"
-      subtitle="For Town staff drafting a Town Board resolution: write what each clause says, and the builder lays it out the way the Town’s agenda packets print it, with the joining words, capitals, budget table and closing clauses in place."
+      subtitle="This tool is for Town staff drafting a Town Board resolution. Write what each clause says, and the builder lays it out the way the Town’s agenda packets print it, with the joining words, capitals, budget table and closing clauses in place."
     >
       <PlainCallout
         tips={[
-          { label: 'Starting points', text: 'a donation, a budget transfer, an appointment and an agreement, each following an adopted 2026 resolution’s wording with blanks in square brackets.' },
+          { label: 'Starting points', text: 'there are four: a donation, a budget transfer, an appointment and an agreement, each following an adopted 2026 resolution’s wording with blanks in square brackets.' },
           { label: 'Checks', text: 'the builder flags blanks left in brackets, a budget table that does not balance, an amount in the clauses that differs from the table, and fund balance that the Fiscal Impact Statement must not mark absorbed.' },
           { label: 'Private', text: 'everything runs in your browser. The draft is kept in this browser only, and nothing is sent anywhere.' },
         ]}

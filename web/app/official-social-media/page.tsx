@@ -35,7 +35,7 @@ export default function OfficialSocialMediaPage() {
       <PlainCallout
         title="Why this sits on a budget site"
         tips={[
-          { label: 'The test is post by post', text: 'not account by account. The same page can carry official posts and personal ones.' },
+          { label: 'The test is post by post', text: 'it is not applied account by account. The same page can carry official posts and personal ones.' },
           { label: 'A label does most of the work', text: 'an account marked personal gets a strong presumption; one carrying the office does not.' },
           { label: 'Blocking is blunter than deleting', text: 'it shuts someone out of everything, which is what creates the exposure.' },
         ]}
