@@ -26,13 +26,13 @@ export default function CommunityPreservationFundPage() {
   return (
     <PageShell
       title="Peconic Bay Community Preservation Fund"
-      subtitle="The 2% real-estate transfer tax that pays for land preservation: its revenue history, what it owes, and what talk of raising the rate turns on."
+      subtitle="The 2% real-estate transfer tax pays for land preservation. This page covers its revenue history, what it owes, and what talk of raising the rate turns on."
     >
       <PlainCallout
         tips={[
-          { label: 'What the CPF is', text: `a ${pct(cpfMechanics.ratePercent, 0)} tax on real-estate sales above $${(cpfMechanics.unimprovedThreshold / 1000).toFixed(0)}K (unimproved) or $${(cpfMechanics.improvedThreshold / 1000).toFixed(0)}K (improved), dedicated to farmland, open space, and historic-site preservation.` },
+          { label: 'What the CPF is', text: `it is a ${pct(cpfMechanics.ratePercent, 0)} tax on real-estate sales above $${(cpfMechanics.unimprovedThreshold / 1000).toFixed(0)}K (unimproved) or $${(cpfMechanics.improvedThreshold / 1000).toFixed(0)}K (improved), dedicated to farmland, open space, and historic-site preservation.` },
           { label: 'Why it swings', text: 'the tax is a cut of real-estate sale prices, so its revenue rises and falls with the housing market, not with anything the Town controls year to year.' },
-          { label: 'This page', text: 'lays out the real numbers so residents can judge the volatility question themselves. It is not an argument for or against a rate increase.' },
+          { label: 'This page', text: 'it lays out the real numbers so residents can judge the volatility question themselves. It is not an argument for or against a rate increase.' },
         ]}
       >
         Since {cpfMechanics.authorityBeganYear}, the CPF has funded{' '}

@@ -61,7 +61,7 @@ export default function RevenuePage() {
   return (
     <PageShell contents
       title="Where revenue comes from"
-      subtitle={`Every revenue stream in the Town's Budget Supplements, ${revenueActualYears[0]} through ${YEAR}: what each source was estimated to bring in, what it did, what has come in so far this year, and what the ${YEAR} ${STAGE} budget expects.`}
+      subtitle={`This page tracks every revenue stream in the Town's Budget Supplements, ${revenueActualYears[0]} through ${YEAR}: what each source was estimated to bring in, what it did, what has come in so far this year, and what the ${YEAR} ${STAGE} budget expects.`}
     >
       <ProposalLineStageNotice />
       <PlainCallout

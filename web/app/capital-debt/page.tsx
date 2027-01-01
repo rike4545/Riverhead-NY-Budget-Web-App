@@ -78,14 +78,14 @@ export default function CapitalDebtPage() {
   return (
     <PageShell contents
       title="Capital & Debt"
-      subtitle={`Every bond and note the Town owes, itemised: ${usd(debtIssueTotals.all)} outstanding across ${debtIssues.length} issues as of ${debtProfile.asOf}, plus the repayment schedule through 2053 and a calculator for the two ways a town finances a capital project.`}
+      subtitle={`This page lists every bond and note the Town owes, itemized: ${usd(debtIssueTotals.all)} outstanding across ${debtIssues.length} issues as of ${debtProfile.asOf}, plus the repayment schedule through 2053 and a calculator for the two ways a town finances a capital project.`}
     >
       <ProposalLineStageNotice />
       <PlainCallout
         tips={[
-          { label: 'BAN', text: 'a Bond Anticipation Note: short-term borrowing a town uses while a project is underway, later paid off or replaced with a long-term bond once the final cost is known.' },
-          { label: 'Serial bond', text: 'the long-term borrowing that eventually replaces a BAN: principal repaid in installments over the bond’s term, with interest on the declining balance.' },
-          { label: 'EFC bond', text: 'a bond sold through the NYS Environmental Facilities Corporation for clean-water work. They carry subsidised rates: one of Riverhead’s is interest-free.' },
+          { label: 'BAN', text: 'it is a Bond Anticipation Note, the short-term borrowing a town uses while a project is underway, later paid off or replaced with a long-term bond once the final cost is known.' },
+          { label: 'Serial bond', text: 'this is the long-term borrowing that eventually replaces a BAN. Its principal is repaid in installments over the bond’s term, with interest on the declining balance.' },
+          { label: 'EFC bond', text: 'these bonds are sold through the NYS Environmental Facilities Corporation for clean-water work. They carry subsidized rates, and one of Riverhead’s is interest-free.' },
           { label: 'Why the debt limit ignores water and sewer', text: 'those districts charge their own users, so State law leaves their debt out of the constitutional limit on town borrowing.' },
         ]}
       >
@@ -568,7 +568,7 @@ export default function CapitalDebtPage() {
             <li><strong>Bonds.</strong> Interest assumes even yearly payments.</li>
             <li><strong>Bond counsel.</strong> A public sale includes the firm’s charges for reviewing the official statement, the disclosure papers and, at Orrick, the tax papers. A private sale includes only Orrick’s tax review.</li>
             <li><strong>Hawkins’s maximum.</strong> Its list says “the above calculation” is limited, which is read here as the whole fee. If the limit covers only the part that grows with the amount, add up to $3,000 for bonds or $700 for a note.</li>
-            <li><strong>Left out.</strong> The rating agency’s fee, printing and legal notices, and a one-time charge for writing each bond resolution ($260 at Orrick, $300 at Hawkins).</li>
+            <li><strong>Left out.</strong> These figures leave out the rating agency’s fee, printing and legal notices, and a one-time charge for writing each bond resolution ($260 at Orrick, $300 at Hawkins).</li>
             <li><strong>Cash-flow notes.</strong> The Town’s audits for 2019, 2020 and 2022 to 2025 show no tax, revenue or budget notes, so those prices are only a what-if. The 2021 audit is a scan, and only parts of it could be read.</li>
             <li><strong>Sources.</strong> Orrick’s list is on pages 229 to 232 of the January 5, 2027 draft packet, and the advisor’s, Munistat Services, on page 153. Hawkins’s was adopted January 6, 2026 (Resolution 2026-37, pages 118 and 119 of that packet). The Town Hall notes are in the “subsequent events” note of the 2022, 2023, 2024 and 2025 audits.</li>
           </ul>

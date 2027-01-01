@@ -22,12 +22,12 @@ export default function AccessibilityPage() {
   return (
     <PageShell
       title="Accessibility of this site"
-      subtitle="What we do to make this site work for people with disabilities, what still falls short, and how to tell us when something doesn’t work for you."
+      subtitle="Here is what we do to make this site work for people with disabilities, what still falls short, and how to tell us when something doesn’t work for you."
     >
       <PlainCallout
         tips={[
-          { label: 'WCAG', text: 'the Web Content Accessibility Guidelines, the standard most laws on accessible websites point to.' },
-          { label: 'Screen reader', text: 'software that reads a page aloud, or sends it to a braille display, for someone who can’t see it.' },
+          { label: 'WCAG', text: 'it stands for the Web Content Accessibility Guidelines, the standard most laws on accessible websites point to.' },
+          { label: 'Screen reader', text: 'this is software that reads a page aloud, or sends it to a braille display, for someone who can’t see it.' },
         ]}
       >
         <strong>We want everyone to be able to use this site, and we keep working on it.</strong> We aim for WCAG 2.2, Level AA. That

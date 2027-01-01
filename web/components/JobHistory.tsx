@@ -86,7 +86,7 @@ function Change({ all, r }: { all: History; r: Row }) {
   return (
     <>
       <strong style={strong}>{all.titles[r.j.t]}</strong>
-      <span style={under}>{r.more ? 'The same job again' : how(r.j).replace(/\. No vote found$/, '')}{until ? `. ${until}` : ''}{r.move ? `. Before: ${lastCalled(all, r.p.j[r.i - 1])}` : ''}</span>
+      <span style={under}>{r.more ? 'The same job again' : how(r.j).replace(/, with no vote found$/, '')}{until ? `. ${until}` : ''}{r.move ? `. Before: ${lastCalled(all, r.p.j[r.i - 1])}` : ''}</span>
     </>
   )
 }

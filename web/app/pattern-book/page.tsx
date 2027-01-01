@@ -24,13 +24,13 @@ export default function PatternBookPage() {
   return (
     <PageShell contents
       title="The downtown Pattern Book"
-      subtitle="What the 2021 design guide asks for, why it was never written into the zoning code, and why doing that now may be a hard sell."
+      subtitle="Learn what the 2021 design guide asks for, why it was never written into the zoning code, and why doing that now may be a hard sell."
     >
       <PlainCallout
         tips={[
-          { label: 'Pattern Book', text: 'a design guide for new buildings: how tall, how much of the lot, what they look like from the street.' },
-          { label: 'DC-1', text: 'the Main Street zoning district downtown, where the book’s standards would apply.' },
-          { label: 'Codify', text: 'write into the zoning code, so a rule binds rather than advises.' },
+          { label: 'Pattern Book', text: 'it is a design guide for new buildings: how tall, how much of the lot, what they look like from the street.' },
+          { label: 'DC-1', text: 'this is the Main Street zoning district downtown, where the book’s standards would apply.' },
+          { label: 'Codify', text: 'it means to write something into the zoning code, so a rule binds rather than advises.' },
         ]}
       >
         In January 2021 the Town Board adopted the Pattern Book, a guide written by Urban Design Associates after public surveys and

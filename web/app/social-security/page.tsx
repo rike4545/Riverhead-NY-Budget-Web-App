@@ -37,12 +37,12 @@ export default function SocialSecurityPage() {
   return (
     <PageShell contents
       title="Social Security and Riverhead"
-      subtitle={`Nearly half of Riverhead’s households get Social Security. The program’s trustees say retirement checks would be cut about ${CUT}% in late 2032 unless Congress acts. What that would mean here.`}
+      subtitle={`Nearly half of Riverhead’s households get Social Security. The program’s trustees say retirement checks would be cut about ${CUT}% in late 2032 unless Congress acts. This page shows what that would mean here.`}
     >
       <PlainCallout
         tips={[
-          { label: 'Trust fund', text: 'the savings Social Security draws on when payroll taxes don’t cover the checks.' },
-          { label: 'Payroll tax', text: `${TAX.now}% of pay for Social Security. Workers pay half and employers pay half.` },
+          { label: 'Trust fund', text: 'these are the savings Social Security draws on when payroll taxes don’t cover the checks.' },
+          { label: 'Payroll tax', text: `it takes ${TAX.now}% of pay for Social Security. Workers pay half and employers pay half.` },
           { label: 'Not a forecast of Congress', text: 'the report shows what happens if the law stays as it is.' },
         ]}
       >

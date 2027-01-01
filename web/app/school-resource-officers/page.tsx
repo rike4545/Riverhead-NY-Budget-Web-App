@@ -32,10 +32,10 @@ export default function SchoolResourceOfficersPage() {
     >
       <PlainCallout
         tips={[
-          { label: 'What an SRO is', text: 'a sworn Riverhead police officer assigned to work inside school buildings. They are Town employees on the Town payroll, not school district staff.' },
-          { label: 'What was tabled', text: 'a one-year renewal through June 30, 2027. Tabling it does not end the program, the officers are still working, it declines to sign this version of the deal.' },
+          { label: 'What an SRO is', text: 'an SRO is a sworn Riverhead police officer assigned to work inside school buildings. They are Town employees on the Town payroll, not school district staff.' },
+          { label: 'What was tabled', text: 'the Board tabled a one-year renewal through June 30, 2027. Tabling it does not end the program, and the officers are still working. The Board has only declined to sign this version of the deal.' },
           { label: 'Why it is hard', text: 'the officers are paid out of the Police department, so no budget line anywhere shows what the program costs or what the district pays back.' },
-          { label: 'Where the numbers come from', text: 'press reporting of the Board’s own discussion. The Town publishes no SRO line and does not publish the agreement, so these are the only figures in the public record.' },
+          { label: 'Where the numbers come from', text: 'they come from press reporting of the Board’s own discussion. The Town publishes no SRO line and does not publish the agreement, so these are the only figures in the public record.' },
         ]}
       >
         The program runs about <strong>{usd(costHistory[1].total)}</strong> a year for <strong>{officers}</strong> officers,

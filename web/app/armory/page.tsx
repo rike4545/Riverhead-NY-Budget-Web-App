@@ -31,13 +31,13 @@ export default function ArmoryPage() {
   return (
     <PageShell contents
       title="The former armory and the YMCA"
-      subtitle={`What a new State law allows at ${property.address}, and what the Town has agreed with the YMCA so far, as of ${longDate(armoryAsOf)}.`}
+      subtitle={`Learn what a new State law allows at ${property.address}, and what the Town has agreed with the YMCA so far, as of ${longDate(armoryAsOf)}.`}
     >
       <PlainCallout
         tips={[
-          { label: 'Home rule request', text: 'a local government’s formal request that the Legislature pass a bill that affects only it. The State Constitution requires one for most such bills, and one was filed for this bill.' },
-          { label: 'Reverter', text: 'a condition that sends the land back to the State if it stops being used as the law says.' },
-          { label: 'Letter of intent', text: 'a non-binding outline of a deal. Either side can walk away.' },
+          { label: 'Home rule request', text: 'it is a local government’s formal request that the Legislature pass a bill that affects only it. The State Constitution requires one for most such bills, and one was filed for this bill.' },
+          { label: 'Reverter', text: 'this clause sends the land back to the State if it stops being used as the law says.' },
+          { label: 'Letter of intent', text: 'this is a non-binding outline of a deal. Either side can walk away.' },
         ]}
       >
         The State gave the armory to the Town under a 2011 law that limited it to <strong>police, court, public safety and police-run recreation</strong>.
@@ -115,10 +115,10 @@ export default function ArmoryPage() {
         </p>
         <blockquote style={{ ...quoteBox, marginBottom: 12 }}>“{grant.purpose}” “{grant.size}”</blockquote>
         <ul style={{ ...prose, paddingLeft: 20, display: 'grid', gap: 8 }}>
-          <li><strong>Who gets it.</strong> The YMCA, not the Town. The money is from the State’s {grant.program}.</li>
-          <li><strong>When it is paid.</strong> After the YMCA has spent its own. The program’s rules say <q>{grant.rules.paid.text}</q>, and that{' '}
+          <li><strong>Who gets it.</strong> The YMCA gets it, not the Town. The money is from the State’s {grant.program}.</li>
+          <li><strong>When it is paid.</strong> It is paid after the YMCA has spent its own. The program’s rules say <q>{grant.rules.paid.text}</q>, and that{' '}
             <q>{grant.rules.license.text}</q>.</li>
-          <li><strong>How long the offer lasts.</strong> Two years from the day the YMCA accepts it, under the same rules.</li>
+          <li><strong>How long the offer lasts.</strong> The offer lasts two years from the day the YMCA accepts it, under the same rules.</li>
           <li><strong>How far it goes.</strong> Councilman Bob Kern has put the whole project at {million(PROJECT_COST.low)} to {million(PROJECT_COST.high)}{' '}
             (news report below). {million(grant.amount)} is {share(PROJECT_COST.high)} to {share(PROJECT_COST.low)} of that.</li>
           <li><strong>What isn’t settled.</strong> The letter of intent lists the rooms the YMCA plans, and a child care center is not among them. It

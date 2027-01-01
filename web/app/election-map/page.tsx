@@ -73,7 +73,7 @@ export default function ElectionMapPage() {
   return (
     <PageShell contents
       title="Election map"
-      subtitle="How each of Riverhead's 22 election districts voted, from the 2013 Supervisor race to 2026, with any two candidates compared district by district."
+      subtitle="See how each of Riverhead's 22 election districts voted, from the 2013 Supervisor race to 2026, and compare any two candidates district by district."
     >
       <PlainCallout
         tips={[
@@ -97,7 +97,7 @@ export default function ElectionMapPage() {
         <h2 id="findings-heading" style={h2}>What the districts show</h2>
         <ul style={prose}>
           <li style={{ marginBottom: 8 }}>
-            <strong>2026 Supervisor.</strong> Halpin {num(v(sup26, HALPIN))}, Rothwell {num(v(sup26, ROTHWELL))}. Rothwell&apos;s widest lead
+            <strong>2026 Supervisor.</strong> Halpin had {num(v(sup26, HALPIN))} votes and Rothwell had {num(v(sup26, ROTHWELL))}. Rothwell&apos;s widest lead
             was in district {rothBest.label}{rothBest.area ? ` (${rothBest.area})` : ''}, {num(sup26.districts[rothBest.ed].votes[ROTHWELL])} to{' '}
             {num(sup26.districts[rothBest.ed].votes[HALPIN])}. Halpin&apos;s was in district {halpinBest.label}{halpinBest.area ? ` (${halpinBest.area})` : ''},{' '}
             {num(sup26.districts[halpinBest.ed].votes[HALPIN])} to {num(sup26.districts[halpinBest.ed].votes[ROTHWELL])}.

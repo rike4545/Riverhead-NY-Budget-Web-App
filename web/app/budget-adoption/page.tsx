@@ -77,13 +77,13 @@ export default function BudgetAdoptionPage() {
   return (
     <PageShell
       title="How Riverhead adopts its budget"
-      subtitle={`Every budget from ${first} to ${last}: what the Town Board changed in each Supervisor’s Tentative, whether it changed it before or after the public hearing, and whether it voted to adopt the result. Read from the Town’s own budget books and minutes.`}
+      subtitle={`For every budget from ${first} to ${last}, this page shows what the Town Board changed in each Supervisor’s Tentative, whether it changed it before or after the public hearing, and whether it voted to adopt the result. It is read from the Town’s own budget books and minutes.`}
     >
       <UnofficialElectionResult />
       <PreliminaryUpdate />
       <PlainCallout
         tips={[
-          { label: 'The Supervisor proposes', text: 'the Tentative, by Sept 30. It appropriates nothing.' },
+          { label: 'The Supervisor proposes', text: 'the proposal is the Tentative, due by Sept 30. It appropriates nothing.' },
           { label: 'The Board decides', text: 'it can change the Tentative into a Preliminary before the hearing, change it again after, and must adopt by Nov 20.' },
           { label: 'If the Board never votes', text: `the Preliminary becomes the budget on Nov 20 anyway (Town Law §109(3)). That has happened ${withoutVote} times since ${firstWithoutVote}.` },
         ]}

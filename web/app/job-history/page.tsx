@@ -48,22 +48,22 @@ const Say = (n: number) => say(n).replace(/^./, (c) => c.toUpperCase())
 
 export const metadata = {
   title: 'Titles and promotions since 2009',
-  description: `Who held which Town of Riverhead job, when, and at what pay: ${num(people.length)} people since ${history.first}, with every hire, promotion and new job the Town Board voted and each year’s pay.`,
+  description: `Who held each Town of Riverhead job, when and at what pay. The page covers ${num(people.length)} people since ${history.first}, with every hire, promotion and new job the Town Board voted on and each year’s pay.`,
 }
 
 export default function JobHistoryPage() {
   return (
     <PageShell contents earlierDollars
       title="Titles and promotions since 2009"
-      subtitle="Who held which Town job, when, and at what pay. Every title on the January salary lists, and every hire, promotion and departure the Town Board voted in between."
+      subtitle="See who held each Town job, when they held it and what it paid. The page covers every title on the January salary lists and every hire, promotion and departure the Town Board voted on between them."
     >
       <PlainCallout
         tips={[
           { label: 'Promoted', text: 'the resolution says “promotes” or “promotion.”' },
           { label: 'Other new jobs', text: 'the Board appointed someone who already worked for the Town to another job. Most are steps up.' },
           { label: 'New title', text: 'the Board reclassified the person’s position, often into a higher pay group.' },
-          { label: 'Seasonal, temporary, call-in', text: 'work for a season, for a set time or only when needed. These are marked, and never counted as promotions.' },
-          { label: 'See details', text: 'each person starts with what the Town paid them, by year. This opens every job, date and vote.' },
+          { label: 'Seasonal, temporary, call-in', text: 'the work lasts for a season or a set time, or comes up only when needed. These jobs are marked, and they are never counted as promotions.' },
+          { label: 'See details', text: 'each person’s entry first shows what the Town paid them each year. This button opens every job, date and vote.' },
         ]}
       >
         <p style={{ margin: '0 0 10px' }}>
@@ -88,10 +88,10 @@ export default function JobHistoryPage() {
         <p style={prose}>Each person’s details have a table with up to three figures for each year.</p>
         <ul style={list}>
           <li>
-            <strong>Pay the Board set.</strong> The yearly salary or hourly rate on January 1, or on the first day for someone who started later.
+            <strong>Pay the Board set.</strong> This is the yearly salary or hourly rate on January 1, or on the first day for someone who started later.
           </li>
           <li>
-            <strong>Comes to by December 31.</strong> What that salary adds up to for the days in the job, counting each raise from its own date. It covers the
+            <strong>Comes to by December 31.</strong> This is the salary added up over the days in the job, counting each raise from its own date. It covers the
             main job and leaves out a second post. It stops on the day someone retired or resigned, or on the last day a vote gives a temporary job.
           </li>
           <li>
@@ -99,15 +99,15 @@ export default function JobHistoryPage() {
             high.
           </li>
           <li>
-            <strong>“At least.”</strong> Police officers in their first years move up a pay step partway through the year, on a day the lists don’t give. So the
+            <strong>“At least.”</strong> Police officers in their first years move up a pay step partway through the year, on a day the lists don’t give, so their
             year came to more than the January pay.
           </li>
           <li>
-            <strong>When that is blank.</strong> The pay is by the hour, and the votes don’t give the hours. Or the person was gone by the next list, with no
-            leaving date on record.
+            <strong>When that is blank.</strong> “Comes to by December 31” is left blank when the pay is by the hour and the votes don’t give the hours, or
+            when the person was gone by the next list with no leaving date on record.
           </li>
           <li>
-            <strong>What the Town paid.</strong> Everything in the Town’s pay reports for {reports}, with overtime, stipends and payouts. In a full year the
+            <strong>What the Town paid.</strong> It takes in everything the Town’s pay reports for {reports} show, including overtime, stipends and payouts. In a full year the
             typical person was paid <strong>{more}% more</strong> than the salary. Some were paid less, as after unpaid leave.
           </li>
           <li>
@@ -116,7 +116,7 @@ export default function JobHistoryPage() {
             in the year. This is our arithmetic; we haven’t found where the Town says so.
           </li>
           <li>
-            <strong>{history.last} is an estimate.</strong> There is no later list to check yet, so it assumes people stayed to December 31 unless the Board
+            <strong>{history.last} is an estimate.</strong> There is no later list to check it against yet, so the figure assumes people stayed to December 31 unless the Board
             accepted that they were leaving.
           </li>
         </ul>
@@ -146,15 +146,15 @@ export default function JobHistoryPage() {
         </div>
         <ul style={{ ...list, marginTop: 14 }}>
           <li>
-            <strong>Recreation and interns.</strong> Lifeguards, camp staff, park and beach attendants, instructors, recreation bus drivers and student interns.
+            <strong>Recreation and interns.</strong> This column counts lifeguards, camp staff, park and beach attendants, instructors, recreation bus drivers and student interns.
             Many are teenagers, so their jobs are not listed here. What they were paid is on <a href={`${base}/payroll/`} style={link}>employee pay</a>.
           </li>
           <li>
-            <strong>Appointed boards.</strong> Members of the Planning Board and others like it, who are not staff.
+            <strong>Appointed boards.</strong> These are members of the Planning Board and boards like it, who are not Town staff.
           </li>
           {unplaced.length > 0 && (
             <li>
-              <strong>Not placed yet.</strong> {Say(unplaced.reduce((n, [, c]) => n + c.other, 0))} people paid in {unplaced.map(([y]) => y).join(' and ')}. We have not matched them to a job here.
+              <strong>Not placed yet.</strong> {Say(unplaced.reduce((n, [, c]) => n + c.other, 0))} people paid in {unplaced.map(([y]) => y).join(' and ')} have not been matched to a job here yet.
             </li>
           )}
           <li>
@@ -174,7 +174,7 @@ export default function JobHistoryPage() {
         <h2 id="how" style={h2}>How this list was made</h2>
         <ul style={list}>
           <li>
-            <strong>What was read.</strong> {num(history.read.resolutions)} resolutions from {history.read.meetings} Town Board meetings, {longDate(history.read.first)} to {longDate(history.read.last)}, and
+            <strong>What was read.</strong> We read {num(history.read.resolutions)} resolutions from {history.read.meetings} Town Board meetings held from {longDate(history.read.first)} to {longDate(history.read.last)}, and
             the {history.last - history.first + 1} January salary lists. They are on the <a href="https://riverheadny.portal.civicclerk.com/" style={link}>Town’s meeting portal</a>.
           </li>
           <li>
@@ -193,7 +193,7 @@ export default function JobHistoryPage() {
             <strong>No vote found.</strong> {num(noVote)} jobs show up on a January list with no vote behind them that we could find. They are marked.
           </li>
           <li>
-            <strong>Start dates.</strong> The day in the resolution, or in a later one that corrected it. For {num(undated)} jobs the resolution gives none, so the day of the
+            <strong>Start dates.</strong> Each job starts on the day its resolution gives, or the day a later resolution corrected it to. For {num(undated)} jobs the resolution gives none, so the day of the
             vote is shown.
           </li>
           <li>

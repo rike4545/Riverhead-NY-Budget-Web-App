@@ -28,11 +28,11 @@ export default function ComprehensivePlansPage() {
   return (
     <PageShell contents
       title="The 2003 and 2024 Comprehensive Plans compared"
-      subtitle="What changed in the Town’s long-range plan in twenty years, subject by subject, in each plan’s own words."
+      subtitle="Compare what changed in the Town’s long-range plan in twenty years, subject by subject, in each plan’s own words."
     >
       <PlainCallout
         tips={[
-          { label: 'Comprehensive plan', text: 'the Town’s long-range guide to land use. State law says zoning must agree with it, but the plan itself does not change any zoning.' },
+          { label: 'Comprehensive plan', text: 'it is the Town’s long-range guide to land use. State law says zoning must agree with it, but the plan itself does not change any zoning.' },
           { label: 'Transfer of development rights', text: 'a farm owner sells the right to build homes on the farm, and a builder uses it to build more somewhere the Town wants growth.' },
           { label: 'Update', text: 'the 2024 plan replaces the 2003 plan; it is not an addendum to it.' },
         ]}

@@ -28,8 +28,8 @@ const ADOPTED = adopted2027 !== null
 const STAGE = ADOPTED ? 'Adopted' : 'Tentative'
 const title = `What Changed: ${PRIOR} → ${YEAR} ${STAGE}`
 const subtitle = ADOPTED
-  ? `The resident version of the year-over-year story: what the ${YEAR} budget the Town Board adopted on November 17, 2026, changes from the ${PRIOR} adopted budget, with a direct path to the underlying records.`
-  : `The resident version of the year-over-year story: what the Supervisor’s ${YEAR} Tentative Budget changes from the ${PRIOR} adopted budget, with a direct path to the underlying records.`
+  ? `This is the resident version of the year-over-year story: what the ${YEAR} budget the Town Board adopted on November 17, 2026, changes from the ${PRIOR} adopted budget, with a direct path to the underlying records.`
+  : `This is the resident version of the year-over-year story: what the Supervisor’s ${YEAR} Tentative Budget changes from the ${PRIOR} adopted budget, with a direct path to the underlying records.`
 
 export const metadata = {
   title: `What changed in the ${YEAR} ${ADOPTED ? 'adopted budget' : 'Tentative Budget'}`,
@@ -124,8 +124,8 @@ export default function WhatChangedPage() {
         </section>
 
         <RecordTrail title="Primary records" items={[
-          { label: `${YEAR} ${STAGE} Budget`, text: `${h.source.title}: the Summary’s fund totals and its “Total Town Wide” rows.`, href: '/tentative-2027/' },
-          { label: `${PRIOR} Adopted Budget`, text: 'The same Summary rows as adopted, for the comparison.', href: '/compare/' },
+          { label: `${YEAR} ${STAGE} Budget`, text: `${h.source.title}: it gives the Summary’s fund totals and its “Total Town Wide” rows.`, href: '/tentative-2027/' },
+          { label: `${PRIOR} Adopted Budget`, text: 'It gives the same Summary rows as adopted, for the comparison.', href: '/compare/' },
           { label: 'Supervisor’s budget letter', text: `${READ_BY_HAND[YEAR]?.dated ? `Dated ${READ_BY_HAND[YEAR]?.dated}; it` : 'It'} gives the tax cap limit${h.statedLimitPct !== null ? ` of ${h.statedLimitPct}%` : ''}.`, href: '/tentative-2027/' },
         ]} />
       </div>

@@ -49,13 +49,13 @@ export default function BoardVotesPage() {
   return (
     <PageShell contents
       title="Board votes"
-      subtitle="How each Town Board member voted when the Board did not agree, and how often each pair voted alike."
+      subtitle="Here is how each Town Board member voted when the Board did not agree, and how often each pair voted alike."
     >
       <PlainCallout
         tips={[
-          { label: 'Contested', text: 'a resolution where the members present did not all cast the same vote: someone voted no or abstained while others voted yes.' },
+          { label: 'Contested', text: 'this is a resolution where the members present did not all cast the same vote: someone voted no or abstained while others voted yes.' },
           { label: 'Abstaining', text: 'a member may abstain because of a conflict, such as a vote on their own appointment or pay. An abstention is not always a disagreement.' },
-          { label: 'Absences', text: 'are not counted as disagreement. They are in each member’s totals below.' },
+          { label: 'Absences', text: 'they are not counted as disagreement. They are in each member’s totals below.' },
         ]}
       >
         From {longDate(d.from)} to {longDate(d.to)}, the Board voted on <strong>{num(d.resolutions)}</strong> resolutions at {d.meetings} meetings,

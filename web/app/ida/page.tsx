@@ -47,13 +47,13 @@ export default function IdaPage() {
   return (
     <PageShell contents
       title="Industrial Development Agency tax breaks"
-      subtitle={`What the Riverhead IDA’s projects were spared in taxes, what they paid back, and the jobs they reported, ${t.firstYear} to ${t.lastYear}.`}
+      subtitle={`See what the Riverhead IDA’s projects were spared in taxes, what they paid back, and the jobs they reported, ${t.firstYear} to ${t.lastYear}.`}
     >
       <PlainCallout
         tips={[
-          { label: 'Tax break', text: 'taxes a project did not have to pay because of its IDA deal: property tax, sales tax on construction and equipment, and mortgage recording tax.' },
-          { label: 'PILOT', text: 'a “payment in lieu of taxes”: what a project pays instead of full property tax while its deal lasts.' },
-          { label: 'Net tax break', text: 'the tax break minus the PILOTs paid. This is the part that went uncollected.' },
+          { label: 'Tax break', text: 'these are the taxes a project did not have to pay because of its IDA deal: property tax, sales tax on construction and equipment, and mortgage recording tax.' },
+          { label: 'PILOT', text: 'this is a “payment in lieu of taxes,” the amount a project pays instead of full property tax while its deal lasts.' },
+          { label: 'Net tax break', text: 'it is the tax break minus the PILOTs paid. This is the part that went uncollected.' },
         ]}
       >
         The Riverhead Industrial Development Agency is a public benefit corporation, separate from the Town Board, that can give businesses tax

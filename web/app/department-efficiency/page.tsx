@@ -39,12 +39,12 @@ export default function DepartmentEfficiencyPage() {
   return (
     <PageShell contents
       title="Department efficiency"
-      subtitle={`How each department and cost center has spent, against its budget, from ${Math.min(...actualYears)} to ${lastYear}, with the lines and questions a review would start with, and survey kits to hear from residents and staff.`}
+      subtitle={`Track how each department and cost center has spent, against its budget, from ${Math.min(...actualYears)} to ${lastYear}. The page also lists the lines and questions a review would start with, and survey kits to hear from residents and staff.`}
     >
       <PlainCallout
         tips={[
-          { label: 'Cost center', text: 'a fund and function in the Town’s accounts, such as the General Fund’s Police (A01-3120) or the Highway Fund’s snow removal (DA1-5142).' },
-          { label: 'From budget', text: 'how far actual spending landed from the original adopted budget, on average. Smaller means the budget was a better guide.' },
+          { label: 'Cost center', text: 'this is a fund and function in the Town’s accounts, such as the General Fund’s Police (A01-3120) or the Highway Fund’s snow removal (DA1-5142).' },
+          { label: 'From budget', text: 'it shows how far actual spending landed from the original adopted budget, on average. Smaller means the budget was a better guide.' },
           { label: 'Not a finding', text: 'the measures point to questions. Only the department can say why a number moved.' },
         ]}
       >

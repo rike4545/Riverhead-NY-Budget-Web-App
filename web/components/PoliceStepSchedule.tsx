@@ -62,7 +62,7 @@ export default function PoliceStepSchedule() {
         tips={[
           { label: 'Two separate raises', text: 'every year the WHOLE schedule gets an across-the-board % increase (the PBA contract rate), and separately, each officer with under 6 years of service moves up one step on that new schedule.' },
           { label: 'Steps compound with the raise', text: 'an officer climbing the ladder gets both effects at once, so their actual year-over-year pay jump is much bigger than the contract’s headline %.' },
-          { label: 'Two-tier system', text: 'officers hired before 12/3/2012 reach the same top pay a year sooner than officers hired on or after that date: a cost-saving structure the Town negotiated for future hires.' },
+          { label: 'Two-tier system', text: 'officers hired before 12/3/2012 reach the same top pay a year sooner than officers hired on or after that date. It is a cost-saving structure the Town negotiated for future hires.' },
         ]}
       >
         Police pay grows two ways at once: the <strong>across-the-board contract increase</strong> that raises every step on

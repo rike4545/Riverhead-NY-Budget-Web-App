@@ -65,7 +65,7 @@ export const isMove = (titles: string[], p: Person, i: number) => i > 0 && !STAR
 export const SAYS: Record<Kind, string> = {
   here: 'Already in this job on the first list on file',
   first: 'First job on record',
-  listed: 'First seen on this January’s list. No vote found',
+  listed: 'First seen on this January’s list, with no vote found',
   again: 'Back at work for the Town',
   promoted: 'Promoted',
   appointed: 'Appointed to another job',
@@ -73,7 +73,7 @@ export const SAYS: Record<Kind, string> = {
   transferred: 'Transferred',
   retitled: 'The job got a new title',
   back: 'Returned to an earlier job',
-  list: 'Another job on this January’s list. No vote found',
+  list: 'Another job on this January’s list, with no vote found',
 }
 
 /** How someone left, said the way the record says it. The Board can accept a retirement weeks ahead. */

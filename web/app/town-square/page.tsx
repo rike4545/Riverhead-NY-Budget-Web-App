@@ -47,13 +47,13 @@ export default function TownSquarePage() {
   return (
     <PageShell
       title="Town Square"
-      subtitle={`The Town's largest downtown project, gathered in one place: what is being built, how the land was assembled, and what the ${usd(acquisition.offer)} taking of 111 East Main Street and the note paydown do to the General Fund balance.`}
+      subtitle={`The Town's largest downtown project is gathered here in one place: what is being built, how the land was assembled, and what the ${usd(acquisition.offer)} taking of 111 East Main Street and the note paydown do to the General Fund balance.`}
     >
       <PlainCallout
         tips={[
-          { label: 'Eminent domain', text: 'a government taking private property for public use, which it may do, but it must pay fair value, and the owner can argue in court about what fair is.' },
-          { label: 'Vesting order', text: 'the court order that transfers title. Once it and the acquisition map are filed with the county clerk, the land is the Town’s.' },
-          { label: 'Fund balance', text: 'accumulated surplus from past years. Spending it is not borrowing (no interest, no repayment) but it is finite, and it is the cushion the reserve policy exists to protect.' },
+          { label: 'Eminent domain', text: 'it means a government taking private property for public use, which it may do, but it must pay fair value, and the owner can argue in court about what fair is.' },
+          { label: 'Vesting order', text: 'this is the court order that transfers title. Once it and the acquisition map are filed with the county clerk, the land is the Town’s.' },
+          { label: 'Fund balance', text: 'it is the accumulated surplus from past years. Spending it is not borrowing (no interest, no repayment) but it is finite, and it is the cushion the reserve policy exists to protect.' },
         ]}
       >
         On <strong>September 1, 2026</strong>, the Town Board voted unanimously to offer{' '}

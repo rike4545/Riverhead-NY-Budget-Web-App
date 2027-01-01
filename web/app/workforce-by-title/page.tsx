@@ -22,11 +22,11 @@ export default function WorkforceByTitlePage() {
   return (
     <PageShell
       title="Workforce by Title"
-      subtitle="Who runs what: the offices residents elect, the departments the Town Board oversees, and every job title inside each. Then how many people hold each title and work in each department, 2022 to 2025."
+      subtitle="This page shows who runs what: the offices residents elect, the departments the Town Board oversees, and every job title inside each. It then counts how many people hold each title and work in each department, 2022 to 2025."
     >
       <PlainCallout
         tips={[
-          { label: 'What a count shows', text: 'the number of distinct employees paid under that title or in that department during the year.' },
+          { label: 'What a count shows', text: 'it shows the number of distinct employees paid under that title or in that department during the year.' },
           { label: 'Seasonal spikes', text: 'part-time and seasonal roles, such as lifeguards, recreation aides and beach attendants, run high because everyone paid during the summer counts for that year.' },
           { label: 'Why it starts in 2022', text: 'the Town’s payroll reports give job titles only from 2022 on. Titles and promotions, linked here, goes back to 2009.' },
           { label: 'Hired vs. moved', text: 'a net change hides its two sides. “Hired” and “left” mean the person was not on the Town payroll at all in the other year; “moved” means they stayed and were retitled or reassigned.' },

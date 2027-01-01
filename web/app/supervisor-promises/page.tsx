@@ -153,16 +153,16 @@ export default function SupervisorPromisesPage() {
   return (
     <PageShell
       title="The Supervisor’s promises and the record"
-      subtitle={`What Supervisor ${SUPERVISOR} said he would do, what he says he has done, and what the Town’s own records show.`}
+      subtitle={`Here is what Supervisor ${SUPERVISOR} said he would do, what he says he has done, and what the Town’s own records show.`}
     >
       <UnofficialElectionResult />
       <PlainCallout
         tips={[
-          { label: 'Tentative budget', text: 'the Supervisor’s proposed budget for next year. The Town Board can change it before adopting the final budget by November 20.' },
-          { label: 'Levy', text: 'the total amount the Town raises from property taxes.' },
-          { label: 'Tax cap', text: statedLimitPct !== null ? `the State’s limit on how much the levy can grow each year. It starts from 2% and adjusts for things like new construction; his 2027 budget letter puts Riverhead’s limit at ${statedLimitPct}%. The Board can vote to go over it.` : 'the State’s limit on how much the levy can grow each year, usually about 2%. The Board can vote to go over it.' },
-          { label: 'Fund balance', text: 'money left over from past years: the Town’s savings. Spending it helps one year’s taxes, but then it’s gone.' },
-          { label: 'Roll call', text: 'how each of the five Town Board members voted.' },
+          { label: 'Tentative budget', text: 'this is the Supervisor’s proposed budget for next year. The Town Board can change it before adopting the final budget by November 20.' },
+          { label: 'Levy', text: 'it is the total amount the Town raises from property taxes.' },
+          { label: 'Tax cap', text: statedLimitPct !== null ? `it means the State’s limit on how much the levy can grow each year. It starts from 2% and adjusts for things like new construction; his 2027 budget letter puts Riverhead’s limit at ${statedLimitPct}%. The Board can vote to go over it.` : 'it means the State’s limit on how much the levy can grow each year, usually about 2%. The Board can vote to go over it.' },
+          { label: 'Fund balance', text: 'it refers to money left over from past years: the Town’s savings. Spending it helps one year’s taxes, but then it’s gone.' },
+          { label: 'Roll call', text: 'the roll call records how each of the five Town Board members voted.' },
         ]}
       >
         {SUPERVISOR} became Town Supervisor in January 2026 and ran again on {ELECTION}. {supervisorRaceStands} This page checks

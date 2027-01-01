@@ -87,13 +87,13 @@ export default function KeyTownJobsPage() {
   return (
     <PageShell contents
       title="Why a public information officer and a budget officer matter"
-      subtitle="One tells residents what the Town is doing. The other works out what the Town can afford. How East Hampton and Brookhaven fill the two jobs, and where Riverhead stands."
+      subtitle="One tells residents what the Town is doing. The other works out what the Town can afford. Here is how East Hampton and Brookhaven fill the two jobs, and where Riverhead stands."
     >
       <PlainCallout
         tips={[
-          { label: 'Public information officer', text: 'the person who tells residents and reporters what a town is doing. Some towns say director of communications.' },
-          { label: 'Budget officer', text: 'the person who writes the first draft of a town’s budget. By law it is the Supervisor, unless the Supervisor appoints someone else.' },
-          { label: 'Tentative budget', text: 'that first draft, due by September 30.' },
+          { label: 'Public information officer', text: 'this is the person who tells residents and reporters what a town is doing. Some towns say director of communications.' },
+          { label: 'Budget officer', text: 'it is the person who writes the first draft of a town’s budget. By law it is the Supervisor, unless the Supervisor appoints someone else.' },
+          { label: 'Tentative budget', text: 'it is that first draft, and it is due by September 30.' },
         ]}
       >
         Riverhead’s records show no one in either job as of {longDate(CHECKED)}. Its Town Budget Officer resigned in November, so the work

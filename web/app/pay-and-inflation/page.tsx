@@ -60,15 +60,15 @@ export default function PayAndInflationPage() {
   return (
     <PageShell contents
       title="Has Town pay kept up with prices?"
-      subtitle={`Raises for Town jobs since ${SINCE}, beside prices and raises at private companies. Look up any salary, by job or by name.`}
+      subtitle={`This page sets raises for Town jobs since ${SINCE} beside prices and raises at private companies. Look up any salary, by job or by name.`}
     >
       <div data-dollars="none">
         <PlainCallout
           tips={[
-            { label: 'A raise', text: 'what the same job pays now against then. Here a step up or a promotion is not a raise.' },
-            { label: 'Private companies', text: 'the federal government’s measure of raises for the same jobs at private companies in the New York area.' },
+            { label: 'A raise', text: 'it compares what the same job pays now against then. Here a step up or a promotion is not a raise.' },
+            { label: 'Private companies', text: 'the figure is the federal government’s measure of raises for the same jobs at private companies in the New York area.' },
             { label: `In ${NOW} dollars`, text: `$1,000 in ${START} bought what about ${usd(1000 * worth(START))} buys now.` },
-            { label: 'Pay', text: 'the yearly base salary the Board sets. Overtime and benefits are not in it.' },
+            { label: 'Pay', text: 'this means the yearly base salary the Board sets. Overtime and benefits are not in it.' },
           ]}
         >
           <p style={{ margin: '0 0 10px' }}>
@@ -363,11 +363,11 @@ export default function PayAndInflationPage() {
                 the raises match every title and step that is on two lists in a row, to within 2 cents.
               </li>
               <li>
-                <strong>Police.</strong> The same step or rank on each list. The {NOW} salaries match the contracts to the cent, with the {usd(2550)} for wearing body cameras that is now
+                <strong>Police.</strong> Each salary is compared with the same step or rank on each list. The {NOW} salaries match the contracts to the cent, with the {usd(2550)} for wearing body cameras that is now
                 part of an officer’s base pay ({usd(2620)} for sergeants and lieutenants).
               </li>
               <li>
-                <strong>Elected offices and managers.</strong> The same office or title. A manager’s title is compared only if one person held it in {START}. The sewer
+                <strong>Elected offices and managers.</strong> Each is compared with the same office or title. A manager’s title is compared only if one person held it in {START}. The sewer
                 superintendent’s {START} pay came in two parts, which are added together.
               </li>
               <li>
@@ -379,11 +379,11 @@ export default function PayAndInflationPage() {
           <Fold id="how-measured" title="How prices and private raises are measured" fact="Two federal figures for the New York area">
             <ul>
               <li>
-                <strong>Prices.</strong> The <a href={PRICES.url}>{PRICES.source}’ Consumer Price Index</a> for the New York area, which includes Suffolk
-                County: {PRICES.then.toFixed(1)} for {START} and {PRICES.now.toFixed(1)} for {NOW}, {PRICES.months}.
+                <strong>Prices.</strong> Prices come from the <a href={PRICES.url}>{PRICES.source}’ Consumer Price Index</a> for the New York area, which includes Suffolk
+                County. It stood at {PRICES.then.toFixed(1)} for {START} and {PRICES.now.toFixed(1)} for {NOW}, {PRICES.months}.
               </li>
               <li>
-                <strong>Private raises.</strong> The Bureau’s <a href={PRIVATE.url}>Employment Cost Index</a>, wages and salaries at private companies in the New York area, through {PRIVATE.through}. It
+                <strong>Private raises.</strong> These come from the Bureau’s <a href={PRIVATE.url}>Employment Cost Index</a> for wages and salaries at private companies in the New York area, through {PRIVATE.through}. It
                 follows the same jobs over time, as this page does for the Town. For one area the Bureau publishes only the change over 12 months, so the years were multiplied
                 together.
               </li>

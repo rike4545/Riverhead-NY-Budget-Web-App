@@ -1,7 +1,7 @@
 {
   "title": "How the current Town Board was elected",
   "asOf": "2026",
-  "intro": "How many actual votes put each current Riverhead Town Board member in office, and how that compares to the town's total population and its registered voters. A low share isn't an accusation; it's the normal reality of low-turnout local elections, and a useful reminder of how few votes decide who controls the Town's budget.",
+  "intro": "This page shows how many actual votes put each current Riverhead Town Board member in office, and how that compares to the town's total population and its registered voters. A low share isn't an accusation; it's the normal reality of low-turnout local elections, and a useful reminder of how few votes decide who controls the Town's budget.",
   "denominators": {
     "population": 35902,
     "populationSource": "U.S. Census Bureau, 2020 Census: Town of Riverhead population 35,902.",

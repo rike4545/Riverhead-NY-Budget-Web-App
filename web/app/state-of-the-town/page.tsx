@@ -155,13 +155,13 @@ export default function StateOfTheTownPage() {
   return (
     <PageShell contents
       title="State of the Town and inaugural addresses"
-      subtitle={`Why these speeches matter, what the law asks of a Supervisor, and what each Riverhead Supervisor did from ${firstYear} to ${asOfLong}.`}
+      subtitle={`Read why these speeches matter, what the law asks of a Supervisor, and what each Riverhead Supervisor did from ${firstYear} to ${asOfLong}.`}
     >
       <PlainCallout
         tips={[
-          { label: 'Inaugural address', text: 'the remarks a Supervisor gives when sworn in, usually on January 1, setting out what they mean to do.' },
-          { label: 'State of the Town', text: 'a yearly speech in which the Supervisor reports how the Town is doing and what comes next.' },
-          { label: 'Annual financial report', text: 'the report on the Town’s money that State law does require the Supervisor to file each year.' },
+          { label: 'Inaugural address', text: 'these are the remarks a Supervisor gives when sworn in, usually on January 1, setting out what they mean to do.' },
+          { label: 'State of the Town', text: 'it is a yearly speech in which the Supervisor reports how the Town is doing and what comes next.' },
+          { label: 'Annual financial report', text: 'this is the report on the Town’s money that State law does require the Supervisor to file each year.' },
         ]}
       >
         Riverhead had a State of the Town address in <strong>{addressCount} of the {marks.length} years</strong> from {firstYear} to{' '}
@@ -254,7 +254,7 @@ export default function StateOfTheTownPage() {
         <ul style={{ ...prose, paddingLeft: 18 }}>
           <li><strong>Give it after the budget is adopted.</strong> The Town Board adopts the next year’s budget each November. An address early
             in the year can explain decisions that are final, not proposals that may still change.</li>
-          <li><strong>State the hard numbers first.</strong> The tax rate, the levy, any use of savings and any new borrowing, each matching the
+          <li><strong>State the hard numbers first.</strong> Give the tax rate, the levy, any use of savings and any new borrowing, each matching the
             adopted budget and the <a href={`${base}/annual-report/`} style={link}>annual financial report</a>.</li>
           <li><strong>Publish the full text, with sources.</strong> This site has not found the text of any address posted as a Town record. Posting it, with
             each figure tied to its document, lets residents check it without relying on a transcript or a news report.</li>

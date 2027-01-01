@@ -40,13 +40,13 @@ export default function LegalCostsPage() {
   return (
     <PageShell contents
       title="Legal costs"
-      subtitle={`What the Town spends on lawyers, inside and outside the Town Attorney's office, and what it pays on claims against it, ${firstYear} to the ${budgetYear} ${proposalLabel} budget.`}
+      subtitle={`See what the Town spends on lawyers, inside and outside the Town Attorney's office, and what it pays on claims against it, ${firstYear} to the ${budgetYear} ${proposalLabel} budget.`}
     >
       <PlainCallout
         tips={[
-          { label: 'Where the figures come from', text: 'the Town’s own Budget Supplements, which print each account’s actual spending for past years, its adopted budget, and what it had spent by June 30 of the current year.' },
-          { label: 'What is counted', text: 'the Town Attorney’s office and every account the Supplements label as legal professional services. Claims paid by the Town’s self-insurance fund are shown on their own, because they pay claimants, not lawyers.' },
-          { label: 'What is not here', text: 'which firm was paid for which case. The Supplements show one line for all outside counsel; the invoices behind it are in the Town’s claims records.' },
+          { label: 'Where the figures come from', text: 'they come from the Town’s own Budget Supplements, which print each account’s actual spending for past years, its adopted budget, and what it had spent by June 30 of the current year.' },
+          { label: 'What is counted', text: 'the page counts the Town Attorney’s office and every account the Supplements label as legal professional services. Claims paid by the Town’s self-insurance fund are shown on their own, because they pay claimants, not lawyers.' },
+          { label: 'What is not here', text: 'the Supplements don’t say which firm was paid for which case. They show one line for all outside counsel; the invoices behind it are in the Town’s claims records.' },
         ]}
       >
         The Town Attorney&apos;s line for outside lawyers was budgeted at {usd(outsideCurrent.budget)} for {currentYear} and has cost more

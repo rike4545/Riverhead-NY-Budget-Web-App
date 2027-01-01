@@ -42,11 +42,11 @@ export default function GeneralFundPage() {
   return (
     <PageShell
       title={`General Fund History, ${g.firstYear}–${g.lastYear}`}
-      subtitle={`How the Town's principal operating fund has grown from ${g.firstYear} to ${g.lastYear}: appropriations, tax levy, estimated revenues, and reserve use, straight from the adopted budgets.`}
+      subtitle={`The charts trace how the Town's principal operating fund has grown from ${g.firstYear} to ${g.lastYear}: appropriations, tax levy, estimated revenues, and reserve use, straight from the adopted budgets.`}
     >
       <PlainCallout
         tips={[
-          { label: 'Appropriations', text: 'the dark line = total planned spending. Tax levy (gold) = the amount raised from property taxes. Revenues (green) = other income like fees and state aid.' },
+          { label: 'Appropriations', text: 'the dark line shows total planned spending. Tax levy (gold) is the amount raised from property taxes. Revenues (green) are other income like fees and state aid.' },
           { label: 'Why it matters', text: 'when the tax-levy line rises faster than spending, more of the budget is being paid for by property taxes.' },
           { label: 'Adopted figures', text: 'these are the budgeted plans approved each year, not the final year-end actuals.' },
         ]}

@@ -63,9 +63,9 @@ export default function ZeroPercent2027Page() {
     >
       <PlainCallout
         tips={[
-          { label: 'Levy', text: 'the total the Town raises from property taxes. The town-wide levy pays for the General, Highway and Street Lighting funds.' },
-          { label: 'Rate', text: 'dollars of tax per $1,000 of assessed value. The tax cap limits the levy; a tax bill follows the rate.' },
-          { label: 'Savings', text: '“fund balance”: money left from earlier years. A budget can count some of it as income. It is one-time money.' },
+          { label: 'Levy', text: 'it is the total the Town raises from property taxes. The town-wide levy pays for the General, Highway and Street Lighting funds.' },
+          { label: 'Rate', text: 'the rate is the dollars of tax per $1,000 of assessed value. The tax cap limits the levy; a tax bill follows the rate.' },
+          { label: 'Savings', text: 'this is “fund balance”, the money left from earlier years. A budget can count some of it as income. It is one-time money.' },
         ]}
       >
         The Supervisor’s 2027 Tentative raised the town-wide levy by {usd(summary.tentativeRise)}, or {summary.tentativePct.toFixed(2)}%. {adoptedAsPreliminary(2027) ? 'The six amendments the Board adopted cut' : 'Six amendments before the Town Board would cut'}{' '}

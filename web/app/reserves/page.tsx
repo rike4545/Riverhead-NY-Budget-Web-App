@@ -171,16 +171,16 @@ export default function ReservesPage() {
   return (
     <PageShell
       title="Reserves &amp; fund balance policy"
-      subtitle="How the Town's savings stack up against its own reserve rules, what a disciplined one-time deployment plan could look like, and how Riverhead's posture compares to nearby towns."
+      subtitle="Check how the Town's savings stack up against its own reserve rules, what a disciplined one-time deployment plan could look like, and how Riverhead's posture compares to nearby towns."
     >
       <PlainCallout
         tips={[
           { label: 'Unassigned fund balance', text: reserveYearAudited
-            ? 'the "rainy-day" savings with no strings attached: the FY2025 year-end figure from the independent audit the Town Board accepted on September 1, 2026, not a mid-year estimate. It is one of five classifications; the other four are shown below.'
-            : 'the "rainy-day" savings with no strings attached: the FY2025 year-end figure from the Town\u2019s Annual Financial Report, not a mid-year estimate. It is one of five classifications; the other four are shown below.' },
+            ? 'these are the "rainy-day" savings with no strings attached: the FY2025 year-end figure from the independent audit the Town Board accepted on September 1, 2026, not a mid-year estimate. It is one of five classifications; the other four are shown below.'
+            : 'these are the "rainy-day" savings with no strings attached: the FY2025 year-end figure from the Town\u2019s Annual Financial Report, not a mid-year estimate. It is one of five classifications; the other four are shown below.' },
           { label: 'Policy floor', text: `Riverhead's policy, Resolution 918 of 2011, sets a 15% floor and no ceiling. It says money above the floor may be used to cut the next year's property taxes, for one-time capital costs, or for natural emergencies.` },
           { label: 'One-time vs. recurring', text: 'money above the floor is one-time money: good for debt paydown, capital or one year of tax relief, not for permanent new spending.' },
-          { label: 'Opening vs. available', text: `the ${reserveYearAudited ? 'audited' : 'reported'} figure for December 31, 2025. The Board has voted against it all year, so what is left is the smaller number, and it is the one every plan here is priced against.` },
+          { label: 'Opening vs. available', text: `the opening number is the ${reserveYearAudited ? 'audited' : 'reported'} figure for December 31, 2025. The Board has voted against it all year, so what is left is the smaller number, and it is the one every plan here is priced against.` },
         ]}
       >
         The General Fund ended FY2025 with <strong>{dollars(unassignedFundBalance)}</strong> in unassigned reserves —{' '}

@@ -32,11 +32,11 @@ export default function GfoaPage() {
   return (
     <PageShell
       title="Measured against the national standard"
-      subtitle={`GFOA's revised Distinguished Budget Presentation Award criteria, which take effect ${day(REVISED_CRITERIA.optionalFrom)}: nine content categories worth 150 points and five material-type categories worth 50. On this site's own reading it scores ${gfoaSummary.totalScore} of ${gfoaSummary.totalPossible}. GFOA gives the award for more than ${gfoaSummary.threshold}. Read the two caveats before the number.`}
+      subtitle={`GFOA's revised Distinguished Budget Presentation Award criteria, which take effect ${day(REVISED_CRITERIA.optionalFrom)}, have nine content categories worth 150 points and five material-type categories worth 50. On this site's own reading it scores ${gfoaSummary.totalScore} of ${gfoaSummary.totalPossible}. GFOA gives the award for more than ${gfoaSummary.threshold}. Read the two caveats before the number.`}
     >
       <PlainCallout
         tips={[
-          { label: 'What GFOA is', text: 'the Government Finance Officers Association. Its Distinguished Budget Presentation Award is the recognized standard for how a government should present a budget.' },
+          { label: 'What GFOA is', text: 'it is the Government Finance Officers Association. Its Distinguished Budget Presentation Award is the recognized standard for how a government should present a budget.' },
           { label: 'What the revision changes', text: 'mandatory criteria give way to a 200-point scale, the content criteria become questions a member of the public would ask, and the award takes in every kind of budget communication, from websites and dashboards to videos, not just the budget document.' },
           { label: 'Why bother', text: 'the criteria are a checklist for whether budget information has been presented completely and without omissions, including the parts this site gets wrong.' },
         ]}

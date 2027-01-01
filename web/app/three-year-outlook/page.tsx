@@ -49,12 +49,12 @@ export default function ThreeYearOutlookPage() {
   return (
     <PageShell contents
       title="Three-year outlook, 2028 to 2030"
-      subtitle="What today’s Town services would cost over the next three years, and how far a 2% tax increase would go. This is our own projection, not the Town’s."
+      subtitle="This page estimates what today’s Town services would cost over the next three years, and how far a 2% tax increase would go. This is our own projection, not the Town’s."
     >
       <PlainCallout
         tips={[
-          { label: 'General Fund', text: 'the Town’s main account. It pays for police, Town Hall, parks and most other services.' },
-          { label: 'Levy', text: 'the total the Town collects in property taxes. Your own bill also depends on your assessment.' },
+          { label: 'General Fund', text: 'this is the Town’s main account. It pays for police, Town Hall, parks and most other services.' },
+          { label: 'Levy', text: 'it is the total the Town collects in property taxes. Your own bill also depends on your assessment.' },
           { label: 'Unofficial', text: 'only the Town Board can adopt a financial plan, and the Town has not published one.' },
         ]}
       >

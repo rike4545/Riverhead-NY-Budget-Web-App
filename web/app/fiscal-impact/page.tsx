@@ -65,11 +65,11 @@ export default function FiscalImpactPage() {
     >
       <PlainCallout
         tips={[
-          { label: 'What the form is', text: 'a one-page checklist the Town attaches to each resolution: does it have a fiscal impact (yes/no), can it be “absorbed” by the current budget, and what’s the funding source.' },
+          { label: 'What the form is', text: 'it is a one-page checklist the Town attaches to each resolution: does it have a fiscal impact (yes/no), can it be “absorbed” by the current budget, and what’s the funding source.' },
           { label: 'What it does not prove', text: 'a fiscal-impact form is not proof that the resolution was finally adopted or that every member voted a particular way. The meeting record and any separately published adopted-resolution document answer those questions.' },
           { label: 'Why correct it', text: 'the answer is sometimes “no” even when the resolution commits real dollars, such as a new salary, a union agreement or a hired consultant.' },
           { label: 'How we read it', text: 'the Town’s own Yes/No answer sits next to a plain-English read. The Town’s account codes and the resolution’s own words come first: a training “at no cost to the Town” costs nothing, and an unpaid committee seat adds nothing. Where neither settles it, the read goes by the kind of vote and says “likely”. Dollar figures are shown only where they can be tied to a source without guessing.' },
-          { label: 'What the resolution states', text: 'under each title, every dollar figure in the resolution’s own text, quoted as printed and labelled: a cost, a fee paid to the Town, money coming in, the size of a grant program applied to, a budget-table line, borrowing, a developer’s security, or background. Insurance an applicant must carry is left out. Only a figure that reads as the Town paying out counts as a stated cost. Where the statement names less than the resolution’s own budget table moves, both figures are shown.' },
+          { label: 'What the resolution states', text: 'under each title, the page lists every dollar figure in the resolution’s own text, quoted as printed and labeled: a cost, a fee paid to the Town, money coming in, the size of a grant program applied to, a budget-table line, borrowing, a developer’s security, or background. Insurance an applicant must carry is left out. Only a figure that reads as the Town paying out counts as a stated cost. Where the statement names less than the resolution’s own budget table moves, both figures are shown.' },
         ]}
       >
         Across <strong>{meetingCount}</strong> Town Board meetings since {since}, the Town marked{' '}

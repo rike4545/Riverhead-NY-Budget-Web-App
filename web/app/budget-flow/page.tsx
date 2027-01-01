@@ -44,13 +44,13 @@ export default function BudgetFlowPage() {
   return (
     <PageShell
       title="Budget flow"
-      subtitle={`One picture of the ${flowYear} ${lineStageLabel(flowYear).toLowerCase()} budget: every dollar from its kind of revenue, through the Town's funds, to what it pays for.`}
+      subtitle={`This one picture follows every dollar of the ${flowYear} ${lineStageLabel(flowYear).toLowerCase()} budget from its kind of revenue, through the Town's funds, to what it pays for.`}
     >
       <PlainCallout
         tips={[
-          { label: 'Left', text: 'where the money comes from, grouped by the State’s revenue codes.' },
-          { label: 'Middle', text: 'the funds it goes into. Each fund is its own account; the General Fund is the largest.' },
-          { label: 'Right', text: 'what it pays for, grouped by the State’s function codes.' },
+          { label: 'Left', text: 'this side shows where the money comes from, grouped by the State’s revenue codes.' },
+          { label: 'Middle', text: 'these are the funds it goes into. Each fund is its own account; the General Fund is the largest.' },
+          { label: 'Right', text: 'here you see what it pays for, grouped by the State’s function codes.' },
         ]}
       >
         The {flowYear} {lineStageLabel(flowYear).toLowerCase()} budget is <strong>{usd(flowTotal)}</strong> across all funds.{' '}

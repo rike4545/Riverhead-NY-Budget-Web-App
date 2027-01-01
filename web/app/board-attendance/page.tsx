@@ -53,12 +53,12 @@ export default function BoardAttendancePage() {
   return (
     <PageShell contents
       title="Board attendance"
-      subtitle="How many meetings each Town Board member has missed, by term and by year, since January 2015."
+      subtitle="This page shows how many meetings each Town Board member has missed, by term and by year, since January 2015."
     >
       <PlainCallout
         tips={[
-          { label: 'A meeting', text: 'any regular or special Town Board meeting whose minutes show who attended. Work sessions take no votes and aren’t counted.' },
-          { label: 'Missed', text: 'listed as absent, left off the list of those present, or missing from every vote.' },
+          { label: 'A meeting', text: 'the page counts any regular or special Town Board meeting whose minutes show who attended. Work sessions take no votes and aren’t counted.' },
+          { label: 'Missed', text: 'a member missed a meeting if listed as absent, left off the list of those present, or missing from every vote.' },
           { label: 'Why', text: 'the minutes almost never say. Illness, family and Town business can all keep a member away.' },
         ]}
       >
@@ -197,7 +197,7 @@ export default function BoardAttendancePage() {
             so a member missing from every vote is counted as away.
           </li>
           <li>
-            <strong>Votes.</strong> Counted from September 2018, when the minutes began to record how each member voted. An abstention or
+            <strong>Votes.</strong> Votes are counted from September 2018, when the minutes began to record how each member voted. An abstention or
             recusal isn&apos;t a missed vote: the member was there and chose not to take sides.
           </li>
           <li>
@@ -211,7 +211,7 @@ export default function BoardAttendancePage() {
             ))}. They are counted as away from the meeting, and the votes are left as the minutes have them.
           </li>
           <li>
-            <strong>Terms.</strong> From election results, the Town&apos;s resolutions and local reporting; each is sourced
+            <strong>Terms.</strong> Terms come from election results, the Town&apos;s resolutions and local reporting, and each is sourced
             on <a href={`${base}/town-history/#now`} style={link}>Elected officials and their terms</a>. A term that began before 2015 is counted from
             January 2015, and one still running is counted so far.
           </li>

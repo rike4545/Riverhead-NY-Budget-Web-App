@@ -26,14 +26,14 @@ export default function ProgramsPage() {
   return (
     <PageShell contents
       title="What the Town Does, and What It Costs"
-      subtitle={`Every budget from ${first.label} to the ${last.label} budget, regrouped into services rather than funds: full cost including pension and health insurance, fees earned back, and what each one leaves for the tax levy. Pick a year and compare it with any other. In ${current.title}: ${usd(perResident.everything)} per resident, all in.`}
+      subtitle={`Every budget from ${first.label} to the ${last.label} budget is regrouped here into services rather than funds, with the full cost including pension and health insurance, fees earned back, and what each one leaves for the tax levy. Pick a year and compare it with any other. In ${current.title} the Town spends ${usd(perResident.everything)} per resident, all in.`}
     >
       <ProposalLineStageNotice />
       <PlainCallout
         tips={[
           { label: 'Full cost, not just the department line', text: 'pension and health insurance are pushed back onto the programs whose staff earned them, so Police costs what Police actually costs.' },
-          { label: '"Earns back"', text: 'is fees paid by the people who use the service (permits, water bills, beach passes) not taxes.' },
-          { label: 'Net is what general revenue covers', text: 'property and sales taxes, mortgage tax, PILOTs and state aid. A program with a high cost and high recovery may ask less of you than a cheaper one that charges nobody.' },
+          { label: '"Earns back"', text: 'it means fees paid by the people who use the service (permits, water bills, beach passes), not taxes.' },
+          { label: 'Net is what general revenue covers', text: 'general revenue means property and sales taxes, mortgage tax, PILOTs and state aid. A program with a high cost and high recovery may ask less of you than a cheaper one that charges nobody.' },
           { label: 'Every year, the same way', text: `each budget from ${first.label} on is regrouped by the same rules, so a change from one year to the next is a change in the budget, not in the method.` },
         ]}
       >

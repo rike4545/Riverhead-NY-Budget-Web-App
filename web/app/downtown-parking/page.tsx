@@ -62,13 +62,13 @@ export default function DowntownParkingPage() {
   return (
     <PageShell contents
       title="Paid parking downtown"
-      subtitle="A consultant’s draft would charge for parking in three downtown lots. What a visit would cost, the case for and against, and how the Town could handle it well."
+      subtitle="A consultant’s draft would charge for parking in three downtown lots. Here is what a visit would cost, the case for and against, and how the Town could handle it well."
     >
       <PlainCallout
         tips={[
           { label: 'Where it stands', text: 'the Town Board reviewed the draft on December 17, 2026. It took no vote and set no public hearing.' },
-          { label: 'Parking district', text: 'a downtown taxing district that runs the public lots. The Town Board also acts as its board.' },
-          { label: 'Valet spaces', text: 'spaces where hotel staff would park guests’ cars.' },
+          { label: 'Parking district', text: 'it is a downtown taxing district that runs the public lots. The Town Board also acts as its board.' },
+          { label: 'Valet spaces', text: 'these are spaces where hotel staff would park guests’ cars.' },
         ]}
       >
         The draft would charge for {paidSpaces} spaces in the three lots closest to Main Street. The hours would be noon to

@@ -19,7 +19,7 @@ const newest = isNew ? NEW_PAGES.slice(0, 2) : []
 
 export default function Page() {
   return (
-    <PageShell title="Riverhead Budget Live" subtitle="An independent guide to how Riverhead Town raises, spends, and manages public money." hero={<HomeHero />}>
+    <PageShell title="Riverhead Budget Live" subtitle="This is an independent guide to how Riverhead Town raises, spends, and manages public money." hero={<HomeHero />}>
       <div className="home-page">
         <div className="home-now">
           {rates2027 && (

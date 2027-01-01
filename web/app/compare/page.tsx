@@ -51,7 +51,7 @@ export default function ComparePage() {
 
       <PlainCallout
         tips={[
-          { label: 'Appropriations', text: 'means planned spending. An appropriation increase does not automatically equal the same increase in your property-tax bill.' },
+          { label: 'Appropriations', text: 'the word means planned spending. An appropriation increase does not automatically equal the same increase in your property-tax bill.' },
           { label: 'Start here', text: 'use “Biggest $ change” to find the largest budget movements; use “Biggest % change” to spot smaller funds with unusually large swings.' },
           { label: 'Follow the evidence', text: 'click a fund name to move from the comparison into that fund’s detailed records and multi-year history.' },
         ]}

@@ -34,12 +34,12 @@ export default function DonationMapPage() {
   return (
     <PageShell
       title="Donation map"
-      subtitle="Where the itemized contributions to Riverhead’s elected officials, recent former Board members and party committees came from, by ZIP code."
+      subtitle="The map shows where the itemized contributions to Riverhead’s elected officials, recent former Board members and party committees came from, by ZIP code."
     >
       <PlainCallout
         tips={[
           { label: 'ZIP codes, not names', text: 'the map adds up money by the ZIP code on each filing. It does not show donors’ names or street addresses, though the filings themselves are public.' },
-          { label: 'Itemized contributions', text: 'money from people, businesses and others that the committee itemized on its filings (Schedules A, B and C). Transfers from other committees, in-kind gifts and loans are left out, and so are small contributions a committee did not itemize.' },
+          { label: 'Itemized contributions', text: 'this means money from people, businesses and others that the committee itemized on its filings (Schedules A, B and C). Transfers from other committees, in-kind gifts and loans are left out, and so are small contributions a committee did not itemize.' },
           { label: 'ZIP codes cross town lines', text: 'Wading River (11792), Calverton (11933) and Manorville (11949) reach into Brookhaven, and Riverhead’s own 11901 takes in Flanders and Riverside across the river in Southampton, so “reach into Riverhead” includes some money from outside the Town.' },
         ]}
       >

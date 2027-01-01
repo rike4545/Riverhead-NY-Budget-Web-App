@@ -22,7 +22,7 @@ export default function WeatherPage() {
   return (
     <PageShell
       title="Weather and warnings in Riverhead"
-      subtitle="From the National Weather Service, for the whole Town: warnings first, then the weather now, the next twelve hours, the week ahead and the water."
+      subtitle="Everything here comes from the National Weather Service and covers the whole Town: warnings first, then the weather now, the next twelve hours, the week ahead and the water."
       live
     >
       <RiverheadWeather>

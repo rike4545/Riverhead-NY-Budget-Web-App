@@ -50,7 +50,7 @@ export default function TownHistoryPage() {
   return (
     <PageShell contents
       title="Elected officials and their terms"
-      subtitle="Who holds each elected Town office, when their term ends, and who has held the Supervisor’s and Council seats over the last two decades."
+      subtitle="Check who holds each elected Town office, when their term ends, and who has held the Supervisor’s and Council seats over the last two decades."
     >
       <section id="now" aria-labelledby="now-heading" style={card}>
         <h2 id="now-heading" style={{ ...h2, marginTop: 0 }}>In office now</h2>
@@ -77,7 +77,7 @@ export default function TownHistoryPage() {
         </p>
         <details>
           <summary style={{ cursor: 'pointer', color: 'var(--rbl-accent)', fontWeight: 600, fontSize: 15.5 }}>Sources, checked {longDate(TERMS_CHECKED)}</summary>
-          <ul style={{ ...prose, fontSize: 14.5, paddingLeft: 20, margin: '8px 0 0' }}>
+          <ul style={{ ...prose, fontSize: 14.5, paddingLeft: 20, margin: '8px 0 0', display: 'grid', gap: 8 }}>
             {used.map((s) => <li key={s}><a href={TERM_SOURCES[s].url} style={link}>{TERM_SOURCES[s].label}</a></li>)}
           </ul>
         </details>

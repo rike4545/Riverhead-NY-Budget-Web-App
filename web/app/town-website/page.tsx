@@ -40,8 +40,8 @@ export default function TownWebsitePage() {
     >
       <PlainCallout
         tips={[
-          { label: 'The rule', text: 'a 2024 rule under the Americans with Disabilities Act. It names one standard for government websites and apps: WCAG 2.1, Level AA.' },
-          { label: 'Screen reader', text: 'software that reads a page aloud, or sends it to a braille display, for someone who can’t see it.' },
+          { label: 'The rule', text: 'it is a 2024 rule under the Americans with Disabilities Act. It names one standard for government websites and apps: WCAG 2.1, Level AA.' },
+          { label: 'Screen reader', text: 'this is software that reads a page aloud, or sends it to a braille display, for someone who can’t see it.' },
           { label: 'Not a legal finding', text: 'we are volunteers with testing tools. Only the Town, the Justice Department or a court can say whether the site meets the rule.' },
         ]}
       >
@@ -91,19 +91,19 @@ export default function TownWebsitePage() {
           <Fold id="rule" title="What the rule asks" fact={`WCAG 2.1, Level AA, by ${RULE.fromText}`}>
             <ul style={list}>
               <li><strong>Who and when.</strong> Governments of fewer than {RULE.limit.toLocaleString('en-US')} people have until {RULE.fromText}. The 2020 Census counted {RULE.population.toLocaleString('en-US')} people in Riverhead. Larger ones have until April 26, 2027.</li>
-              <li><strong>What it covers.</strong> Web pages, documents, videos and apps, including pages other companies run for the Town, such as payment systems.</li>
-              <li><strong>What it leaves out.</strong> Old records kept in a marked archive, and most documents posted before the date. Forms people still use to apply for something are covered however old they are.</li>
+              <li><strong>What it covers.</strong> It covers web pages, documents, videos and apps, including pages other companies run for the Town, such as payment systems.</li>
+              <li><strong>What it leaves out.</strong> It leaves out old records kept in a marked archive, and most documents posted before the date. Forms people still use to apply for something are covered however old they are.</li>
               <li><strong>What applies now.</strong> The Americans with Disabilities Act already says the Town must communicate effectively with people with disabilities. Nobody has to wait for 2028 to ask for something in a form they can use.</li>
             </ul>
             <p style={help}>From <S k="rule" />.</p>
           </Fold>
           <Fold id="how" title="How we tested, and what we couldn’t" fact={`${PAGES.tried} pages, ${DOCUMENTS.all} documents and ${RECORDINGS.meetings} recordings`}>
             <ul style={list}>
-              <li><strong>What we opened.</strong> On {TESTED}, the home page, the Town’s own pages it links to, and three pages for residents with disabilities: {PAGES.tried} in all, one of which no longer exists. We left out the calendar, news, bids and questions pages, which the site asks automated visitors to skip.</li>
+              <li><strong>What we opened.</strong> On {TESTED}, we opened the home page, the Town’s own pages it links to, and three pages for residents with disabilities, {PAGES.tried} in all, one of which no longer exists. We left out the calendar, news, bids and questions pages, which the site asks automated visitors to skip.</li>
               <li><strong>How.</strong> We ran <a href="https://github.com/dequelabs/axe-core" style={link}>axe-core</a>, a free testing tool, at laptop and phone size. Then we measured movement, words over photos, keyboard use and page width, and looked at each fault ourselves.</li>
-              <li><strong>What a tool can’t tell.</strong> Whether a page makes sense to someone listening to it. That takes people who use screen readers every day.</li>
+              <li><strong>What a tool can’t tell.</strong> A tool can’t tell whether a page makes sense to someone listening to it. That takes people who use screen readers every day.</li>
               <li><strong>What turned us away.</strong> The rental permit site asks automated visitors to stay out. The Town Code, recreation and YouTube sites blocked our test, so we can’t say whether captions there were checked by a person. The water bill page came up blank and the parking ticket page was down for maintenance.</li>
-              <li><strong>What we didn’t do.</strong> Sign in, send a form or pay for anything.</li>
+              <li><strong>What we didn’t do.</strong> We didn’t sign in, send a form or pay for anything.</li>
             </ul>
             <p style={help}><a href={`${base}/data/town-website-test.json`} style={link}>Download the test results</a>. We held this site to the same standard: see <a href={`${base}/accessibility/`} style={link}>how it did</a>.</p>
           </Fold>

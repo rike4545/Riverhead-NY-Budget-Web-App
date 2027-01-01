@@ -63,13 +63,13 @@ export default function AccountingBasicsPage() {
   return (
     <PageShell
       title="How the Town’s books work"
-      subtitle="The accounting ideas behind Riverhead’s budget, its audit and its savings, explained with the Town’s own figures."
+      subtitle="This page explains the accounting ideas behind Riverhead’s budget, its audit and its savings, using the Town’s own figures."
     >
       <PlainCallout
         tips={[
           { label: 'Funds', text: 'the Town keeps its money in separate accounts, each with its own budget and savings.' },
           { label: 'Bases of accounting', text: 'the budget, the State report and the audit count some things at different times, so their totals can differ.' },
-          { label: 'Fund balance', text: 'what a fund has left after its bills, sorted into five tiers by how freely it can be spent.' },
+          { label: 'Fund balance', text: 'it is what a fund has left after its bills, sorted into five tiers by how freely it can be spent.' },
         ]}
       >
         A household has one bank balance. A town has many, and the law decides how each one is counted and spent. This page explains how

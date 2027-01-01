@@ -109,10 +109,10 @@ export default function TrainStationPage() {
     >
       <PlainCallout
         tips={[
-          { label: 'Transit-oriented development (TOD)', text: 'homes and shops built close to a train station, so people can get around with less driving. This is the Town’s name for the project.' },
-          { label: 'Request for proposals', text: 'a public invitation to developers to say what they would build and what they would pay.' },
-          { label: 'Overlay district', text: 'extra zoning rules on top of the usual ones. This one allows taller buildings and more homes.' },
-          { label: 'Qualified and eligible', text: 'the finding about a developer that lets the Town sell renewal land to it without an auction or sealed bids.' },
+          { label: 'Transit-oriented development (TOD)', text: 'it means homes and shops built close to a train station, so people can get around with less driving. This is the Town’s name for the project.' },
+          { label: 'Request for proposals', text: 'this is a public invitation to developers to say what they would build and what they would pay.' },
+          { label: 'Overlay district', text: 'it adds extra zoning rules on top of the usual ones. This one allows taller buildings and more homes.' },
+          { label: 'Qualified and eligible', text: 'it is the finding about a developer that lets the Town sell renewal land to it without an auction or sealed bids.' },
         ]}
       >
         The Town has been planning to rebuild the blocks around the Riverhead train station since the 1990s. The main piece is a parking

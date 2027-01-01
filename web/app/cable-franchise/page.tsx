@@ -30,13 +30,13 @@ export default function CableFranchisePage() {
   return (
     <PageShell contents
       title="The Optimum cable franchise and Verizon"
-      subtitle={`What Riverhead’s cable franchise with Optimum provides, what it brings the Town, when it is due for renewal, and whether Verizon or another provider could compete, as of ${longDate(cableAsOf)}.`}
+      subtitle={`Find out what Riverhead’s cable franchise with Optimum provides, what it brings the Town, when it is due for renewal, and whether Verizon or another provider could compete, as of ${longDate(cableAsOf)}.`}
     >
       <PlainCallout
         tips={[
-          { label: 'Cable franchise', text: 'the Town’s agreement letting a cable company use Town roads and rights-of-way, in return for fees and services.' },
-          { label: 'Franchise fee', text: 'a share of the company’s cable revenue paid to the Town. Federal law caps it at 5 percent.' },
-          { label: 'PEG channels', text: 'public, educational and government access channels, such as the channel that airs Town Board meetings.' },
+          { label: 'Cable franchise', text: 'this is the Town’s agreement letting a cable company use Town roads and rights-of-way, in return for fees and services.' },
+          { label: 'Franchise fee', text: 'it is a share of the company’s cable revenue paid to the Town. Federal law caps it at 5 percent.' },
+          { label: 'PEG channels', text: 'these are public, educational and government access channels, such as the channel that airs Town Board meetings.' },
         ]}
       >
         Optimum (formerly Cablevision) serves Riverhead under a <strong>ten-year franchise</strong> the Town Board approved on{' '}

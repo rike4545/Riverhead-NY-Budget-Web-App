@@ -50,13 +50,13 @@ export default function EpcalPage() {
   return (
     <PageShell
       title="EPCAL: the Town’s land at Calverton"
-      subtitle="Where the failed sale and the lawsuit stand, what the land earns and costs today, and what the record suggests weighing before the next deal."
+      subtitle="Learn where the failed sale and the lawsuit stand, what the land earns and costs today, and what the record suggests weighing before the next deal."
     >
       <PlainCallout
         tips={[
-          { label: 'EPCAL', text: 'the Enterprise Park at Calverton, the former Navy and Grumman aircraft plant, with its two runways.' },
-          { label: 'CDA', text: 'the Town’s Community Development Agency, which owns and manages the land. The Town Board sits as its board.' },
-          { label: 'Notice of pendency', text: 'a claim recorded against land during a lawsuit, which keeps it from being sold or leased cleanly.' },
+          { label: 'EPCAL', text: 'the name is short for the Enterprise Park at Calverton, the former Navy and Grumman aircraft plant, with its two runways.' },
+          { label: 'CDA', text: 'this is the Town’s Community Development Agency, which owns and manages the land. The Town Board sits as its board.' },
+          { label: 'Notice of pendency', text: 'it is a claim recorded against land during a lawsuit, which keeps it from being sold or leased cleanly.' },
         ]}
       >
         The Town has about 1,643 acres at Calverton that it has tried for years to sell for business use. The last attempt, a $40 million sale to

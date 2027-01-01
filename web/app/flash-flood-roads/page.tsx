@@ -97,12 +97,12 @@ export default function FlashFloodRoadsPage() {
   return (
     <PageShell
       title="Roads that could flash flood"
-      subtitle="Which Riverhead roads go under in a hard rain, why so many of them run past farm fields, and what it would cost to catch the water first."
+      subtitle="Find out which Riverhead roads go under in a hard rain, why so many of them run past farm fields, and what it would cost to catch the water first."
     >
       <PlainCallout
         tips={[
-          { label: 'Flash flood', text: 'a flood that starts within six hours of heavy rain, and often within three.' },
-          { label: 'Basin', text: 'a wide, open pit that holds storm water while it soaks into the ground. Many people here call it a sump.' },
+          { label: 'Flash flood', text: 'it is a flood that starts within six hours of heavy rain, and often within three.' },
+          { label: 'Basin', text: 'this is a wide, open pit that holds storm water while it soaks into the ground. Many people here call it a sump.' },
           { label: 'Beside farmland', text: 'at least a fifth of the stretch is within 60 feet of land the assessor classes as farm.' },
         ]}
       >

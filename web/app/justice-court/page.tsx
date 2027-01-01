@@ -33,12 +33,12 @@ export default function JusticeCourtPage() {
   return (
     <PageShell contents
       title="200 Howell Avenue and the new Justice Court"
-      subtitle={`The plan to turn the former Town Hall into the Town Justice Court: what the Board has decided, what it costs, what has not happened yet, and the grants that could help, as of ${longDate(courtAsOf)}.`}
+      subtitle={`This page follows the plan to turn the former Town Hall into the Town Justice Court: what the Board has decided, what it costs, what has not happened yet, and the grants that could help, as of ${longDate(courtAsOf)}.`}
     >
       <PlainCallout
         tips={[
-          { label: 'Justice Court', text: 'the Town’s own court. It hears traffic tickets, Town Code violations, small claims, misdemeanors and the first stages of felony cases.' },
-          { label: 'Bond resolution', text: 'the Board’s permission to borrow. The Town borrows only when it sells the bonds or notes.' },
+          { label: 'Justice Court', text: 'this is the Town’s own court. It hears traffic tickets, Town Code violations, small claims, misdemeanors and the first stages of felony cases.' },
+          { label: 'Bond resolution', text: 'it is the Board’s permission to borrow. The Town borrows only when it sells the bonds or notes.' },
           { label: 'Permissive referendum', text: 'residents may petition to put the borrowing to a public vote within a set time after it is adopted.' },
         ]}
       >

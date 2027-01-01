@@ -27,8 +27,8 @@ export default function ManagementCompensationPage() {
     >
       <PlainCallout
         tips={[
-          { label: 'Exempt position', text: 'an appointed, at-will job that serves at the pleasure of the Supervisor. No union contract, no step ladder: the Board sets the terms directly by resolution.' },
-          { label: 'Premium contribution', text: 'the share of a health insurance premium the employee pays. Moving it from 25% to zero is worth money to the employee and costs the Town money, but it is not a raise and never appears on a salary line.' },
+          { label: 'Exempt position', text: 'this is an appointed, at-will job that serves at the pleasure of the Supervisor. There is no union contract and no step ladder: the Board sets the terms directly by resolution.' },
+          { label: 'Premium contribution', text: 'it is the share of a health insurance premium the employee pays. Moving it from 25% to zero is worth money to the employee and costs the Town money, but it is not a raise and never appears on a salary line.' },
           { label: 'Why both matter together', text: 'the salary schedule is published every January and a resident can read it. The benefit change is a single resolution in a 252-page packet. Read apart, each looks routine.' },
         ]}
       >

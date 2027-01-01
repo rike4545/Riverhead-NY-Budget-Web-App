@@ -88,8 +88,8 @@ export default function Predict2027Page() {
     <PageShell
       title={adoptedBook ? '2027 budget: what this site predicted, and what the Board adopted' : '2027 budget outlook: what the model says, and what the tax cap really means'}
       subtitle={adoptedBook
-        ? 'Two predictions this site made before the vote, set against the budget the Town Board adopted on November 17, 2026: a line-by-line model from September, built from recent cost trends and contract raises, and an October update built from the Tentative and its six amendments. They were projections, not the Town’s budget and not a record of what happened.'
-        : 'What this site now expects the Town Board to adopt for 2027, beside the line-by-line model it made before the Tentative, the legal tax-cap calculation and the Board’s choices. This is an independent prediction, not the Town’s budget.'}
+        ? 'This page sets two predictions this site made before the vote against the budget the Town Board adopted on November 17, 2026. One is a line-by-line model from September, built from recent cost trends and contract raises, and the other is an October update built from the Tentative and its six amendments. They were projections, not the Town’s budget and not a record of what happened.'
+        : 'Here is what this site now expects the Town Board to adopt for 2027, beside the line-by-line model it made before the Tentative, the legal tax-cap calculation and the Board’s choices. This is an independent prediction, not the Town’s budget.'}
     >
       <div style={{ background: 'var(--rbl-warn-bg)', border: '1px solid var(--rbl-warn-border)', borderColor: 'var(--rbl-warn-border)', borderRadius: 12, padding: '14px 16px', marginBottom: 16, color: 'var(--rbl-warn-strong)', fontSize: 14.5, lineHeight: 1.55 }}>
         <strong>Read the levy number as a baseline, not a filed tax-cap calculation.</strong>{' '}

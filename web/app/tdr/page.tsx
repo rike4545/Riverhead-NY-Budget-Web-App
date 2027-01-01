@@ -31,13 +31,13 @@ export default function TdrPage() {
   return (
     <PageShell contents
       title="Transfer of development rights"
-      subtitle="How Riverhead lets a builder buy extra building room by paying a farmer not to build: which land can sell credits, where they can be used, what one costs, and how the Walmart expansion on Route 58 uses them."
+      subtitle="Learn how Riverhead lets a builder buy extra building room by paying a farmer not to build: which land can sell credits, where they can be used, what one costs, and how the Walmart expansion on Route 58 uses them."
     >
       <PlainCallout
         tips={[
-          { label: 'Sending land', text: `farmland in the ${tdr.sending.district}. Its owner can sell credits, ${tdr.sending.yield.replace('one (1) right', 'one credit')} (one acre), and the land is then preserved for good.` },
-          { label: 'Receiving land', text: 'places the Town wants growth, such as Route 58, Calverton and some residential districts. A builder there can exceed the normal limit by buying credits.' },
-          { label: 'Preservation credit', text: 'the Code’s name for one development right once it has been separated from the farm and put on a certificate.' },
+          { label: 'Sending land', text: `this is farmland in the ${tdr.sending.district}. Its owner can sell credits, ${tdr.sending.yield.replace('one (1) right', 'one credit')} (one acre), and the land is then preserved for good.` },
+          { label: 'Receiving land', text: 'these are places where the Town wants growth, such as Route 58, Calverton and some residential districts. A builder there can exceed the normal limit by buying credits.' },
+          { label: 'Preservation credit', text: 'it is the Code’s name for one development right once it has been separated from the farm and put on a certificate.' },
         ]}
       >
         A credit sells for <strong>about {usd(price)}</strong>, the Town&apos;s planners say. On Route 58 one credit lets a store build{' '}

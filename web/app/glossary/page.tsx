@@ -15,7 +15,7 @@ export default function GlossaryPage() {
   return (
     <PageShell
       title="Glossary of budget and Town terms"
-      subtitle={`${glossaryEntries.length} words used in Riverhead’s budgets, audits and Town Board meetings, each in a sentence or two of plain English.`}
+      subtitle={`Here are ${glossaryEntries.length} words used in Riverhead’s budgets, audits and Town Board meetings, each explained in a sentence or two of plain English.`}
     >
       <PlainCallout
         tips={[

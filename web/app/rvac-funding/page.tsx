@@ -47,14 +47,14 @@ export default function RvacFundingPage() {
   return (
     <PageShell contents
       title="Riverhead Volunteer Ambulance Corps: where the funding comes from"
-      subtitle="A line-by-line look at the Town’s Ambulance District budget, the contract with RVAC, and the 2026 adjustments that corrected the original appropriation."
+      subtitle="This page takes a line-by-line look at the Town’s Ambulance District budget, the contract with RVAC, and the 2026 adjustments that corrected the original appropriation."
     >
       <PlainCallout
         tips={[
-          { label: 'RVAC', text: 'Riverhead Volunteer Ambulance Corps, the service provider paid under contract.' },
-          { label: 'Ambulance District', text: 'A separate Town fund (SM1), not the Town General Fund. Its revenues and reserves are not interchangeable with General Fund money.' },
+          { label: 'RVAC', text: 'It stands for Riverhead Volunteer Ambulance Corps, the service provider paid under contract.' },
+          { label: 'Ambulance District', text: 'It is a separate Town fund (SM1), not the Town General Fund. Its revenues and reserves are not interchangeable with General Fund money.' },
           { label: 'Budget vs. cash', text: 'An appropriation is permission to spend, and a revenue estimate is a plan. Neither proves how much was ultimately collected or paid.' },
-          { label: 'Fund balance', text: 'Accumulated surplus from earlier years. Using it can fund a one-time shortfall, but it is not recurring revenue.' },
+          { label: 'Fund balance', text: 'This is the accumulated surplus from earlier years. Using it can fund a one-time shortfall, but it is not recurring revenue.' },
         ]}
       >
         The key distinction: <strong>RVAC’s contract is one line inside a much larger Ambulance District budget.</strong> The original adopted 2026 budget set that line at {usd(1_274_924)}. Resolution 2026-156 moved {usd(100_000)} out of the RVAC line to other Ambulance District lines; Resolution 2026-470 later added {usd(99_322)} back. The calculated line after both changes is <strong>{usd(revisedContract)}</strong>—{usd(678)} below the original adopted amount. The May addition used {usd(80_000)} of fund balance and a {usd(19_322)} reduction to the vehicle line. These are budget authorizations, not a claim that this exact amount has already been paid.
