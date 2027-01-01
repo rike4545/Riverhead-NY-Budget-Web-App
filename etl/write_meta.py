@@ -51,11 +51,21 @@ def freshness_from_date(now, value, current_days, stale_days):
     return "stale", f"Source date is {age_days} days old; verify against the publisher before relying on it."
 
 
-def freshness_from_year(now, year, expected_lag_years, stale_after_lag_years):
+# A town of 20,000 people or more files its annual report "within one hundred twenty days after the close of the fiscal year"
+# (General Municipal Law § 30(5)(b)): by April 30. Payroll has no due date of its own, so it goes by the same one. Without it, both
+# read "Delayed" from New Year's Day, when nobody could have published the year just ended.
+YEARLY_REPORT_DUE = "04-30"
+
+
+def freshness_from_year(now, year, expected_lag_years, stale_after_lag_years, due=""):
+    """`due` is the month and day by which last year's report is due; until then the one before it is the newest to expect."""
     if year is None:
         return "unknown", "No source year is available."
-    lag = now.year - int(year)
+    early = now.strftime("%m-%d") <= due
+    lag = now.year - int(year) - (1 if early else 0)
     if lag <= expected_lag_years:
+        if early and now.year - int(year) > expected_lag_years:
+            return "current", f"The report for {int(year) + 1} isn't late until after April 30, {now.year}."
         return "current", f"{year} is the expected annual release for the current cycle."
     if lag <= stale_after_lag_years:
         return "delayed", f"Latest indexed annual release is {year}; a newer release may now be available."
@@ -142,8 +152,8 @@ def build():
     if latest_budget is not None and latest_adopted is not None and latest_budget < latest_adopted:
         budget_note += f" The line-item count is the {latest_budget} account history."
     meetings_fresh, meetings_note = freshness_from_date(now, latest_meeting, 28, 56)
-    payroll_fresh, payroll_note = freshness_from_year(now, latest_payroll, 1, 2)
-    afr_fresh, afr_note = freshness_from_year(now, latest_afr, 1, 2)
+    payroll_fresh, payroll_note = freshness_from_year(now, latest_payroll, 1, 2, YEARLY_REPORT_DUE)
+    afr_fresh, afr_note = freshness_from_year(now, latest_afr, 1, 2, YEARLY_REPORT_DUE)
     pipeline_fresh, pipeline_note = freshness_from_date(now, generated_iso[:10], 7, 14)
 
     meta = {
@@ -174,7 +184,7 @@ def build():
                 as_of=latest_meeting,
                 source_date=latest_meeting_dt.strftime("%Y-%m-%d") if latest_meeting_dt else None,
                 status="official",
-                cadence="Checked weekly as the Town publishes minutes; meetings are not held every week.",
+                cadence="Checked twice a day as the Town publishes minutes; meetings are not held every week.",
                 records=meeting_totals.get("votes", 0),
                 freshness=meetings_fresh,
                 note=meetings_note,
@@ -188,7 +198,7 @@ def build():
                 records=None,
                 freshness=payroll_fresh,
                 note=payroll_note,
-                policy={"mode": "year", "expectedLagYears": 1, "staleAfterLagYears": 2},
+                policy={"mode": "year", "expectedLagYears": 1, "staleAfterLagYears": 2, "due": YEARLY_REPORT_DUE},
             ),
             "annualReport": detail(
                 label="Annual Financial Report",
@@ -198,7 +208,7 @@ def build():
                 records=None,
                 freshness=afr_fresh,
                 note=afr_note,
-                policy={"mode": "year", "expectedLagYears": 1, "staleAfterLagYears": 2},
+                policy={"mode": "year", "expectedLagYears": 1, "staleAfterLagYears": 2, "due": YEARLY_REPORT_DUE},
             ),
             "projection": detail(
                 label="2027 projection model",
