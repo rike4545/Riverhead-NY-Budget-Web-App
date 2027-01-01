@@ -4,14 +4,16 @@
 // "no fiscal impact" probably costs money). These are not: each is a
 // statement whose own answers disagree with its own section G, or whose
 // section G disagrees with the budget table the Board adopted. Only adopted
-// resolutions count.
+// resolutions count, from every meeting given: the page covers them all, so the
+// first meeting of a new year adds to the list and never empties it.
 //
 // - table-mismatch: section G names a smaller amount than the adopted budget
 //   table moves (parse_fiscal_impact.py's statementBelowTable).
 // - absorbed-fund-balance: E(a) is initialed, "the fiscal impact can be
 //   absorbed by Town/Department existing resources set forth in approved Town
 //   Annual Budget", yet section G appropriates fund balance, money that is not
-//   in the approved budget.
+//   in the approved budget. Not where the adopted table only gives money back to
+//   that balance: 2026-937 names $70,000 of it and lowers it.
 // - no-impact-funded: D answers "No" fiscal impact, yet section G names an
 //   account to charge, a revenue account, or fund balance.
 //
@@ -25,6 +27,7 @@ export type StatementRecord = {
   townFiscalImpact: string
   townTreatment: string
   statementBelowTable?: { statement: number; table: number } | null
+  tableFundBalance?: { reads?: string | null }[] | null
   vote?: { adopted: boolean | null } | null
   funding?: { accounts?: { code: string }[] | null; drawsFundBalance?: boolean | null; amount?: number | null; sourceText?: string | null } | null
 }
@@ -36,9 +39,11 @@ export type Contradiction = { number: string; date: string; title: string; kinds
 const isRevenueCode = (code: string) => !/^[A-Z]{1,3}\d{1,2}-\d-\d{4}-/.test(code)
 const isFundBalance = (code: string) => /-9999-/.test(code)
 
-export function statementContradictions(meetings: StatementMeeting[], year: number) {
-  const inYear = meetings.filter((m) => m.meetingDate.startsWith(`${year}-`))
-  const adopted = inYear.flatMap((m) => m.resolutions.filter((r) => r.vote?.adopted === true && r.number).map((r) => ({ r, date: m.meetingDate })))
+/** The adopted table takes nothing out of the fund balance the form names: every row on it is money going back, or a swap. */
+const takesNothing = (r: StatementRecord) => !!r.tableFundBalance?.length && r.tableFundBalance.every((t) => t.reads === 'return' || t.reads === 'swap')
+
+export function statementContradictions(meetings: StatementMeeting[]) {
+  const adopted = meetings.flatMap((m) => m.resolutions.filter((r) => r.vote?.adopted === true && r.number).map((r) => ({ r, date: m.meetingDate })))
   const out: Contradiction[] = []
   for (const { r, date } of adopted) {
     const f = r.funding ?? {}
@@ -50,7 +55,7 @@ export function statementContradictions(meetings: StatementMeeting[], year: numb
       kinds.push('table-mismatch')
       details.push(`Section G names $${r.statementBelowTable.statement.toLocaleString('en-US')}; the adopted budget table moves $${r.statementBelowTable.table.toLocaleString('en-US')}.`)
     }
-    if (r.townTreatment === 'absorbed' && f.drawsFundBalance) {
+    if (r.townTreatment === 'absorbed' && f.drawsFundBalance && !takesNothing(r)) {
       kinds.push('absorbed-fund-balance')
       details.push('E(a) is initialed as absorbed by the approved budget, yet section G draws on fund balance.')
     }

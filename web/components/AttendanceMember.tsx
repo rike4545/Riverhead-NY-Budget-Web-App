@@ -9,7 +9,7 @@ const num = (n: number) => n.toLocaleString('en-US')
 const pct = (part: number, whole: number) => `${((part / whole) * 100).toFixed(1)}%`
 const list = (items: string[]) => new Intl.ListFormat('en', { style: 'long', type: 'conjunction' }).format(items)
 const shortDate = (iso: string) => new Date(`${iso}T12:00:00`).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })
-const ofMeetings = (missed: number, meetings: number) => (missed === 0 ? `Missed none of ${num(meetings)} meetings` : `Missed ${num(missed)} of ${num(meetings)} meetings`)
+const ofMeetings = (missed: number, meetings: number) => (meetings === 1 ? (missed === 0 ? 'At the only meeting' : 'Missed the only meeting') : missed === 0 ? `Missed none of ${num(meetings)} meetings` : `Missed ${num(missed)} of ${num(meetings)} meetings`)
 const KIND: Record<string, string> = { p: 'here', m: 'part', a: 'away', '-': 'none' }
 
 /** A bar for each of a year's meetings, tall and dark for one missed. The words beside it say the same. */

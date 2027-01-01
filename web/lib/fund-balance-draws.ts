@@ -26,6 +26,7 @@
 // catch, and this repository has made that mistake once already.
 
 import {
+  COMMITMENT_YEAR,
   generalFundCommitments2026,
   committedTotal,
   otherTierGeneralFundDraws,
@@ -177,7 +178,8 @@ export const generalFundUseThisYear = generalFundBudgetedUse + chargedToFundBala
 type FiscalRes = { funding?: { accounts?: unknown[] } | null }
 type FiscalMeeting = { resolutions: FiscalRes[] }
 
-const fiscalMeetings: FiscalMeeting[] = (fiscalIndex.meetings as string[]).map(
+const slugs = (fiscalIndex.meetings as string[]).filter((slug) => slug.startsWith(`${COMMITMENT_YEAR}-`))
+const fiscalMeetings: FiscalMeeting[] = slugs.map(
   (slug) => require(`../public/data/meetings/${slug}-fiscal.json`) as FiscalMeeting,
 )
 
@@ -189,8 +191,8 @@ const withAccounts = fiscalMeetings.reduce(
 
 export const coverage = {
   meetings: fiscalMeetings.length,
-  earliest: [...(fiscalIndex.meetings as string[])].sort()[0],
-  latest: [...(fiscalIndex.meetings as string[])].sort().slice(-1)[0],
+  earliest: [...slugs].sort()[0],
+  latest: [...slugs].sort().slice(-1)[0],
   resolutionsWithStatement: fiscalResolutions,
   resolutionsWithAccounts: withAccounts,
   accountSharePct: fiscalResolutions === 0 ? 0 : (withAccounts / fiscalResolutions) * 100,

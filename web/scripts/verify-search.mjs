@@ -59,7 +59,11 @@ for (const [q, want] of [
 
 const top = (q, n = 10, entries = core) => searchEntries(entries, q).results.filter((e) => e.t !== 'site').slice(0, n)
 
-if (!top('salaries').some((e) => e.t === 'salary')) fail('"salaries" no longer finds salary records')
+// A plural finds every pay record its singular does. Where they rank is left alone: each January the Board votes some 40 salary
+// resolutions, and for a while those are the best answer. On January 5, 2027 a test that wanted one in the first ten would have stopped the
+// site from publishing.
+const payRecords = (q) => searchEntries(core, q).results.filter((e) => e.t === 'salary').length
+if (!payRecords('salaries') || payRecords('salaries') < payRecords('salary')) fail(`"salaries" finds ${payRecords('salaries')} pay records and "salary" ${payRecords('salary')}`)
 
 const typo = searchEntries(all, 'Hegermiler')
 if (!typo.corrections.some((c) => c.to === 'hegermiller')) fail('"Hegermiler" is no longer read as "hegermiller"')

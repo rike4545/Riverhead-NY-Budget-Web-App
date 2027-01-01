@@ -49,28 +49,28 @@ type FiscalRes = {
 }
 type FiscalMeeting = { slug: string; meetingDate: string; resolutions: FiscalRes[] }
 
+/**
+ * The year these commitments were made in. Everything here is read from that
+ * year's meetings only, so the first meeting of the next year never counts as a
+ * 2026 commitment. lib/budget-changes.ts reports the same year.
+ */
+export const COMMITMENT_YEAR = 2026
+
 // Load every fiscal companion the index names. Done with require so the set can
 // grow with new meetings without editing this file.
-const meetings: FiscalMeeting[] = (fiscalIndex.meetings as string[]).map(
+const slugs = (fiscalIndex.meetings as string[]).filter((slug) => slug.startsWith(`${COMMITMENT_YEAR}-`))
+const meetings: FiscalMeeting[] = slugs.map(
   (slug) => require(`../public/data/meetings/${slug}-fiscal.json`) as FiscalMeeting,
 )
 
 export const corpus = {
   meetings: meetings.length,
-  earliest: [...(fiscalIndex.meetings as string[])].sort()[0],
-  latest: [...(fiscalIndex.meetings as string[])].sort().slice(-1)[0],
+  earliest: [...slugs].sort()[0],
+  latest: [...slugs].sort().slice(-1)[0],
   resolutions: meetings.reduce((n, m) => n + m.resolutions.length, 0),
 }
 
-/**
- * The year these commitments were made in. Draws and recurring costs are read
- * from that year's meetings only, so the first meeting of the next year never
- * counts as a 2026 commitment. lib/budget-changes.ts reports the same year.
- */
-export const COMMITMENT_YEAR = 2026
-
 const allRes = meetings
-  .filter((m) => m.meetingDate.startsWith(`${COMMITMENT_YEAR}-`))
   .flatMap((m) => m.resolutions.map((r) => ({ ...r, meetingDate: m.meetingDate })))
 const isAdopted = (r: { vote: { adopted: boolean | null } }) => r.vote?.adopted === true
 

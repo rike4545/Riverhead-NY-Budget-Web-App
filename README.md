@@ -1009,7 +1009,8 @@ and committees.
 - **Savings on the tax cap letter page** (`/tax-cap-letter`). It gave the General Fund's
   savings as 0.4% of the budget and the Town's policy floor as 0.15%. They are 41.7% and 15%.
 - **A budget change read backwards** (`/fiscal-impact`). Amendment 3 to the 2027 budget lowers
-  the use of savings by $70,000. The October 20 meeting had counted it as a draw.
+  the use of savings by $70,000. The October 20 meeting had counted it as a draw, and the page
+  had listed its form among those that contradict themselves. There are 39 of them, not 40.
 - **Yearly reports called late on New Year's Day** (`/data-quality`). State law gives a town of
   20,000 people or more 120 days after the year ends to file its annual report, so the page now
   waits until after April 30.
