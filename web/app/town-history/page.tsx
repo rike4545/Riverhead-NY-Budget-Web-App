@@ -77,7 +77,7 @@ export default function TownHistoryPage() {
         </p>
         <details>
           <summary style={{ cursor: 'pointer', color: 'var(--rbl-accent)', fontWeight: 600, fontSize: 15.5 }}>Sources, checked {longDate(TERMS_CHECKED)}</summary>
-          <ul style={{ ...prose, fontSize: 14.5, paddingLeft: 20, margin: '8px 0 0' }}>
+          <ul style={{ ...prose, fontSize: 14.5, paddingLeft: 20, margin: '8px 0 0', display: 'grid', gap: 8 }}>
             {used.map((s) => <li key={s}><a href={TERM_SOURCES[s].url} style={link}>{TERM_SOURCES[s].label}</a></li>)}
           </ul>
         </details>
