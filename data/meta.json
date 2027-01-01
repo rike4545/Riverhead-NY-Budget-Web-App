@@ -1,7 +1,7 @@
 {
- "generatedAt": "2027-01-01T00:38:26Z",
+ "generatedAt": "2027-01-01T02:46:36Z",
  "generatedAtDisplay": "January 1, 2027",
- "dataVersion": "fe338fade15f6324",
+ "dataVersion": "d6577d1ea8efbc74",
  "datasets": {
   "meetings": 55,
   "votes": 2331,
@@ -38,7 +38,7 @@
    "label": "Town Board minutes and votes",
    "asOf": "December 15, 2026",
    "status": "official",
-   "cadence": "Checked weekly as the Town publishes minutes; meetings are not held every week.",
+   "cadence": "Checked twice a day as the Town publishes minutes; meetings are not held every week.",
    "records": 2331,
    "freshness": "current",
    "freshnessNote": "Source date is 17 days old, inside the expected window.",
@@ -55,12 +55,13 @@
    "status": "official",
    "cadence": "Annual published payroll; the prior calendar year is normally the latest complete year.",
    "records": null,
-   "freshness": "delayed",
-   "freshnessNote": "Latest indexed annual release is 2025; a newer release may now be available.",
+   "freshness": "current",
+   "freshnessNote": "The report for 2026 isn't late until after April 30, 2027.",
    "freshnessPolicy": {
     "mode": "year",
     "expectedLagYears": 1,
-    "staleAfterLagYears": 2
+    "staleAfterLagYears": 2,
+    "due": "04-30"
    }
   },
   "annualReport": {
@@ -69,12 +70,13 @@
    "status": "official",
    "cadence": "Annual audited / filed financial reporting",
    "records": null,
-   "freshness": "delayed",
-   "freshnessNote": "Latest indexed annual release is 2025; a newer release may now be available.",
+   "freshness": "current",
+   "freshnessNote": "The report for 2026 isn't late until after April 30, 2027.",
    "freshnessPolicy": {
     "mode": "year",
     "expectedLagYears": 1,
-    "staleAfterLagYears": 2
+    "staleAfterLagYears": 2,
+    "due": "04-30"
    }
   },
   "projection": {
