@@ -47,7 +47,7 @@ export default function FiscalImpactPage() {
     0
   )
   const police = meetings.flatMap((m) => m.resolutions).filter((r) => r.number === '2026-1020' || r.number === '2026-1021')
-  const policeNo = police.length === 2 && police.every((r) => r.townFiscalImpact === 'No')
+  const policeNo = police.length === 2 && police.every((r) => r.townFiscalImpact === 'No' && r.vote?.adopted === true)
   const year = Number((meetings[0]?.meetingDate ?? '2026').slice(0, 4))
   const contra = statementContradictions(meetings as unknown as StatementMeeting[], year)
   const totalReserveDraw = meetings.reduce(

@@ -381,7 +381,8 @@ const REPAYMENT: Record<string, string> = {
 // included only because the ETL tags them with the same "reserve-draw" flag it
 // gives capital and debt items. Nothing belongs in this list unless it is capital,
 // debt, or a draw the record explicitly states comes from fund balance.
-const supersededLabels = Object.keys(SUPERSEDES).map((n) => SUPERSEDES[n].label)
+// A replacement drops the curated entry only while it is counted itself, so the paydown can't fall out of both.
+const supersededLabels = documentedGeneralFundDraws.flatMap((d) => (d.number && SUPERSEDES[d.number] ? [SUPERSEDES[d.number].label] : []))
 
 export const generalFundCommitments2026: Commitment[] = [
   // Documented first — the Town's own booked figures.

@@ -726,6 +726,8 @@ class OwnWords(unittest.TestCase):
         title = "Authorizes Amendment #3 to the 2027 Preliminary Budget"
         r = p.next_budget_read({"flag": "reserve-draw"}, "Yes", title)
         self.assertEqual((r["flag"], r["verdict"]), ("agrees", "Changes the 2027 budget, not this year's"))
+        for written in ("Amendment No. 3", "Amendment No 3", "Amendment Number 3", "Amendment 3"):
+            self.assertEqual(p.next_budget_read({"flag": "reserve-draw"}, "Yes", title.replace("Amendment #3", written))["flag"], "agrees", written)
         kept = {"flag": "reserve-draw"}
         self.assertIs(p.next_budget_read(kept, "Yes", "Budget Transfer for 2026 Legal Fees"), kept)
 
@@ -762,6 +764,16 @@ class DrawsOnSavings(unittest.TestCase):
         plant = {"code": "EW3-8-8320-250-000-82424", "kind": "appropriation", "fund": "EW3", "name": None, "amount": 1459900.0}
         r = p.apply_funding_evidence(p.realistic_read("capital", "Yes"), {"accounts": [bond, plant], "sources": ["borrowing"]}, "capital")
         self.assertEqual((r["flag"], r["evidence"]), ("future-debt", "account-code"))
+
+    def test_a_form_that_names_savings_is_never_said_not_to(self):
+        # The form charges 9999 and the adopted table only gives money back to it, so the vote draws nothing (adopted_draws returns []).
+        p = parse_fiscal_impact
+        named = g_lines(("A01-9999-000-00000-0", 70000.0), funds=["General Fund"])
+        named["accounts"].append({"code": "A01-1-1355-101-000-00000", "kind": "appropriation", "fund": "A01", "name": "Assessors - Personal Services", "amount": None})
+        r = p.apply_funding_evidence(p.realistic_read("capital", "Yes"), {**named, "drawsFundBalance": True}, "capital", [])
+        self.assertEqual(r["flag"], "agrees")
+        self.assertIn("Section G names a fund-balance account", r["reason"])
+        self.assertNotIn("names no fund-balance account", r["reason"])
 
     def test_only_a_lasting_cost_is_called_recurring(self):
         p = parse_fiscal_impact

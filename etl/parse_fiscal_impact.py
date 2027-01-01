@@ -276,7 +276,7 @@ def realistic_read(category: str, fiscal_impact: str, title: str = "") -> dict:
 # "Authorizes Amendment #3 to the 2027 Preliminary Budget" changes a budget the Board has not adopted yet, so the accounts on its form
 # are that budget's. Amendment 3 (2026-937) names $70,000 of fund balance and lowers it: "additional reductions to the property tax
 # levy and appropriated fund balance for 2027". Read as this year's, it came out as a draw on savings.
-AMENDS_NEXT = re.compile(r"\bAmendment\s+#?\s*\d+\s+to\s+the\s+(20\d\d)\s+(?:Tentative|Preliminary)\s+Budget\b", re.I)
+AMENDS_NEXT = re.compile(r"\bAmendment\s+(?:#|No\.?|Number)?\s*\d+\s+to\s+the\s+(20\d\d)\s+(?:Tentative|Preliminary)\s+Budget\b", re.I)
 
 
 def next_budget_read(realistic: dict, fiscal_impact: str, title: str) -> dict:
@@ -1179,6 +1179,14 @@ def apply_funding_evidence(realistic: dict, funding: dict, category: str, draws:
                 "reason": f"Section G names bond or note money as {source}. Nothing leaves savings today, and the cost comes back as debt payments in later budgets.",
                 "flag": "future-debt",
                 "evidence": "account-code",
+            }
+        if funding.get("drawsFundBalance"):
+            # The form names fund balance and the adopted table takes nothing out of it, so "names no fund-balance account" would be untrue.
+            return {
+                "verdict": "Takes nothing out of savings — on the budget table the Board adopted",
+                "reason": "Section G names a fund-balance account, but the budget table the Board adopted only returns money to that balance or swaps it for other income.",
+                "flag": "agrees",
+                "evidence": "resolution-text",
             }
         line = next((a["name"] for a in accounts if a["kind"] == "appropriation" and a.get("name")), None)
         if any(a["kind"] == "appropriation" for a in accounts):
