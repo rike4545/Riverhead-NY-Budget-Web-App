@@ -18,7 +18,10 @@
 // row moved out of the balance into spending lines is a draw ("draw"): 2026-767
 // buys a $650,000 sewer truck from the ES7 fund while its section G is blank.
 // A row given back to the balance ("return") or moved to another revenue line
-// ("swap") is not a draw, in any fund.
+// ("swap") is not a draw, in any fund. Where that is all the table does with a
+// fund's balance, section G's line on it is not a draw either: 2026-937 names
+// $70,000 of fund balance and lowers it. One table uses 917, the State's code for
+// unassigned fund balance, in place of 9999 (2026-23).
 //
 // No imports, so scripts/verify-fund-balance-lines.mjs can load this file
 // directly and test it on cases the published data does not contain yet.
@@ -99,14 +102,16 @@ const countsInNamedFund = (t: TableLine) => t.reads == null || t.reads === 'draw
 export function drawsByFund(funding: FundBalanceFunding, table: TableLine[] | null | undefined = []): FundDraw[] {
   const lines = fundBalanceLines(funding)
   const funds = Array.from(new Set(lines.map((l) => l.fundName)))
-  const named: FundDraw[] = funds.map((fund) => {
+  const named: FundDraw[] = funds.flatMap((fund) => {
     const own = lines.filter((l) => l.fundName === fund)
     const priced = own.filter((l) => l.amount != null)
     const codes = new Set(own.map((l) => l.fund))
-    const voted = (table ?? []).filter((t) => codes.has(t.fund) && countsInNamedFund(t))
+    const printed = (table ?? []).filter((t) => codes.has(t.fund))
+    const voted = printed.filter(countsInNamedFund)
+    if (printed.length && !voted.length) return []
     const statement = priced.length ? cents(priced.reduce((s, l) => s + (l.amount as number), 0)) : null
     const tableSum = voted.length ? cents(voted.reduce((s, t) => s + t.amount, 0)) : null
-    return {
+    return [{
       fund,
       amount: tableSum ?? statement,
       statement,
@@ -115,7 +120,7 @@ export function drawsByFund(funding: FundBalanceFunding, table: TableLine[] | nu
       unpricedLines: tableSum === null ? own.length - priced.length : 0,
       tiers: own.map((l) => l.tier),
       named: true,
-    }
+    }]
   })
   const namedCodes = new Set(lines.map((l) => l.fund))
   const tableOnly = (table ?? []).filter((t) => t.reads === 'draw' && !namedCodes.has(t.fund))
@@ -128,8 +133,8 @@ export function drawsByFund(funding: FundBalanceFunding, table: TableLine[] | nu
 }
 
 /** True when the resolution draws on any fund's balance: section G says so, or the adopted table moves a 9999 row into spending. */
-export const drawsFundBalance = (r: { funding?: { drawsFundBalance?: boolean } | null; tableFundBalance?: TableLine[] | null }) =>
-  r.funding?.drawsFundBalance === true || (r.tableFundBalance ?? []).some((t) => t.reads === 'draw')
+export const drawsFundBalance = (r: { funding?: FundBalanceFunding; tableFundBalance?: TableLine[] | null }) =>
+  drawsByFund(r.funding, r.tableFundBalance).length > 0
 
 /** True when the adopted table puts a different figure on this fund's draw than section G. */
 export const tableCorrects = (d: FundDraw) => d.table !== null && d.table !== d.statement

@@ -4,19 +4,21 @@
 // etl/parse_fiscal_impact.py reads sections H to M of every statement and
 // keeps only whether the preparer (J) and the Accounting Office (M) dated it.
 // A dated block shows someone signed; it does not show how closely they read.
-// "Understates" is this site's realistic read (flag understated or
-// reserve-draw), not an audit finding.
+// "Understates" is a "No" this site reads as costing something (flag
+// understated or reserve-draw), not an audit finding. A "Yes" is not
+// understated, even where the vote draws on savings.
 //
 // No imports, so scripts/verify-fiscal-signoff.mjs can load it directly.
 
 export type SignoffResolution = {
   category: string
+  townFiscalImpact: string
   realistic: { flag: string }
   signoff?: { preparerDated: boolean; accountingDated: boolean } | null
 }
 export type SignoffMeeting = { meetingDate: string; resolutions: SignoffResolution[] }
 
-const understates = (r: SignoffResolution) => r.realistic.flag === 'understated' || r.realistic.flag === 'reserve-draw'
+const understates = (r: SignoffResolution) => r.townFiscalImpact === 'No' && (r.realistic.flag === 'understated' || r.realistic.flag === 'reserve-draw')
 
 export type Split = { signed: number; signedWrong: number; unsigned: number; unsignedWrong: number; z: number | null }
 

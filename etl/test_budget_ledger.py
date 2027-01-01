@@ -10,7 +10,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "etl"))
 from parse_fiscal_impact import budget_tables, table_sides  # noqa: E402
-from build_budget_ledger import clean_name, effect, kind_of, zero_key  # noqa: E402
+from build_budget_ledger import clean_name, effect, kind_of, source_of, zero_key  # noqa: E402
 
 LEDGER = json.loads((ROOT / "web/public/data/budget-ledger-2026.json").read_text())
 BASELINE = {l["account"]: l for l in json.loads((ROOT / "web/public/data/budget-supplement/current-lines.json").read_text())["lines"]}
@@ -71,6 +71,8 @@ class SignsTest(unittest.TestCase):
     def test_code_shapes(self):
         self.assertEqual(kind_of("A01-1-1010-101-NON-00000"), "appropriation")
         self.assertEqual(kind_of("A01-2705-000-00000-7"), "revenue")
+        # 2026-23 takes $500 from the State's code for unassigned fund balance, where other tables print 9999.
+        self.assertEqual((kind_of("A01-917-000-00000"), source_of("A01-917-000-00000")), ("revenue", "savings"))
         self.assertEqual(zero_key("A06-7-7310-415-00000-00000"), zero_key("A06-7-7310-415-000-00000"))
 
 

@@ -7,7 +7,7 @@ type Resolution = { number: string | null; title: string; amount: number | null 
 type Meeting = {
   slug: string
   meetingDate: string
-  summary: { total: number; markedNo: number; markedYes: number; understated: number; identifiedDollarsAtStake: number; pricedResolutions: number }
+  summary: { total: number; markedNo: number; markedYes: number; understatedMarkedNo: number; identifiedDollarsAtStake: number; pricedResolutions: number }
   resolutions: Resolution[]
 }
 
@@ -29,7 +29,7 @@ export default function MeetingImpact() {
     const s = m.summary
     return {
       slug: m.slug, short: day(m.meetingDate, { month: 'short', day: 'numeric' }), long: day(m.meetingDate, { month: 'long', day: 'numeric', year: 'numeric' }),
-      dollars: s.identifiedDollarsAtStake, priced: s.pricedResolutions, total: s.total, markedNo: s.markedNo, markedYes: s.markedYes, understated: s.understated,
+      dollars: s.identifiedDollarsAtStake, priced: s.pricedResolutions, total: s.total, markedNo: s.markedNo, markedYes: s.markedYes, understated: s.understatedMarkedNo,
       top: top?.amount ? { number: top.number, title: top.title, amount: top.amount } : null,
     }
   })

@@ -10,7 +10,8 @@ const card = { background: 'var(--rbl-surface)', border: '1px solid var(--rbl-bo
 type Freshness = 'current' | 'delayed' | 'stale' | 'unknown'
 type Policy =
   | { mode: 'date' | 'pipeline'; currentDays: number; staleDays: number }
-  | { mode: 'year'; expectedLagYears: number; staleAfterLagYears: number }
+  // due: the month and day by which last year's report is due (etl/write_meta.py).
+  | { mode: 'year'; expectedLagYears: number; staleAfterLagYears: number; due?: string }
 type Detail = {
   label: string
   asOf: string | null
@@ -48,7 +49,13 @@ function liveFreshness(detail: Detail, now: number | null): { state: Freshness; 
   if (policy.mode === 'year') {
     const year = Number(detail.asOf)
     if (!Number.isFinite(year)) return { state: 'unknown', note: 'No source year is available.' }
-    const lag = new Date(now).getFullYear() - year
+    const today = new Date(now)
+    const monthDay = `${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`
+    const early = !!policy.due && monthDay <= policy.due
+    const lag = today.getFullYear() - year - (early ? 1 : 0)
+    if (early && lag <= policy.expectedLagYears && today.getFullYear() - year > policy.expectedLagYears) {
+      return { state: 'current', note: `The report for ${year + 1} isn’t late until after April 30, ${today.getFullYear()}.` }
+    }
     if (lag <= policy.expectedLagYears) return { state: 'current', note: `${year} is the expected annual release for the current cycle.` }
     if (lag <= policy.staleAfterLagYears) return { state: 'delayed', note: `Latest indexed annual release is ${year}; a newer release may now be available.` }
     return { state: 'stale', note: `Latest indexed annual release is ${year}; this dataset is more than one release cycle behind.` }

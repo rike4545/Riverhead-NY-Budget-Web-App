@@ -157,8 +157,8 @@ export default function FiscalImpactMeetings({ meetings }: { meetings: FiscalMee
       <section style={{ ...card, display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(170px,100%),1fr))', gap: 12 }}>
         <Stat label="Resolutions" value={String(s.total)} sub={`on ${fmtDate(m.meetingDate)}`} />
         <Stat label="Marked “no fiscal impact”" value={String(s.markedNo)} sub={`of ${s.total}`} />
-        <Stat label="…that plainly move money" value={String(understatedNo.length)} sub="marked “no impact”" accent />
-        <Stat label="Marked “absorbed”, but draws reserves" value={String(reserveDraw.length)} sub="the other half of the corrections" accent />
+        <Stat label="…that likely move money" value={String(understatedNo.length)} sub="marked “no impact”" accent={understatedNo.length > 0} />
+        <Stat label="Draw on savings" value={String(reserveDraw.length)} sub="by account code or adopted table" accent={reserveDraw.length > 0} />
         {s.identifiedDollarsAtStake > 0 && <Stat label="Identified dollars in play" value={usd(s.identifiedDollarsAtStake)} sub="cost items we could price" />}
         {!!s.statedCostResolutions && <Stat label="State a cost in their own text" value={String(s.statedCostResolutions)} sub={s.statedCostMarkedNo ? `${s.statedCostMarkedNo} of them marked “no impact”` : 'none marked “no impact”'} accent={!!s.statedCostMarkedNo} />}
         {!!s.fundBalanceDrawTotal && s.fundBalanceDrawTotal > 0 && <Stat label="Drawn from fund balance" value={usd(s.fundBalanceDrawTotal)} sub={`${s.fundBalanceDraws ?? 0} resolution${s.fundBalanceDraws === 1 ? '' : 's'} charging Appropriated Fund Balance`} accent />}
@@ -182,7 +182,7 @@ export default function FiscalImpactMeetings({ meetings }: { meetings: FiscalMee
 
       {!lu && sc?.number && scRes && <section style={{ ...card, borderColor: 'var(--rbl-warn-border)' }}><h3 style={{ marginTop: 0 }}>Stated in the resolution, answered “No”</h3><p style={{ color: 'var(--rbl-text-strong)', fontSize: 15, lineHeight: 1.6, margin: 0 }}>Resolution <strong>{sc.number}</strong> — “{scRes.title}” — answers <strong>“No”</strong> on its fiscal-impact statement, but its own text states a cost of <strong style={{ color: 'var(--rbl-danger)' }}>{usd(sc.amount)}</strong>{scQuote ? <>: <q>{scQuote}</q></> : '.'}</p><a href={`${meetingHref}&q=${encodeURIComponent(sc.number)}`} style={{ display: 'inline-block', marginTop: 10, color: 'var(--rbl-link)', fontWeight: 900, fontSize: 13, textDecoration: 'none' }}>Open resolution {sc.number} in the meeting record →</a></section>}
 
-      {corrections.length > 0 && <p style={{ color: 'var(--rbl-text-body)', fontSize: 14.5, lineHeight: 1.55, margin: 0 }}>Of the <strong>{s.total}</strong> resolutions, <strong>{corrections.length}</strong> get a different answer here than the Town gave. <strong>{understatedNo.length}</strong> were marked <strong>no fiscal impact</strong> yet commit or change real money. Another <strong>{reserveDraw.length}</strong> the Town did flag as having an impact, but called <strong>absorbed by the existing budget</strong>, on a realistic read those draw on reserves, fund balance or borrowing, which is not the same as costing nothing.</p>}
+      {corrections.length > 0 && <p style={{ color: 'var(--rbl-text-body)', fontSize: 14.5, lineHeight: 1.55, margin: 0 }}>Of the <strong>{s.total}</strong> resolutions, <strong>{understatedNo.length}</strong> {understatedNo.length === 1 ? 'was' : 'were'} marked <strong>no fiscal impact</strong> and probably {understatedNo.length === 1 ? 'does' : 'do'} commit or change money. <strong>{reserveDraw.length}</strong> {reserveDraw.length === 1 ? 'draws' : 'draw'} on savings (fund balance), by the Town’s own account codes or the budget table the Board adopted.</p>}
 
       <FiscalImpactTable resolutions={m.resolutions} meetingRecord={meetingRecord} voteDetailState={evidence.kind} />
 

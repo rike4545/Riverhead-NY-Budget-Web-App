@@ -10,7 +10,7 @@ import {
   levy2026, capAllowed, onePercent,
 } from '../../lib/budget-2027-options'
 import {
-  drawCounts, recurringCostCounts, generalFundCommitments2026, committedTotal, openingSurplusAbovePolicy,
+  drawCounts, yearlyBudgetCounts, generalFundCommitments2026, committedTotal, openingSurplusAbovePolicy,
   remainingHeadroomCeiling, reductionPct, effectOnOptions, limits as commitmentLimits, corpus,
   headroomLedger, supersessions, documentedChangedTotalBy, committedDocumented, committedAtCeiling,
   otherTierGeneralFundDraws,
@@ -73,6 +73,15 @@ const predictedPct = le.levyIncreasePct
 const signedPct = (n: number) => `${n > 0 ? '+' : n < 0 ? '−' : ''}${Math.abs(n).toFixed(2)}%`
 const signedUsd = (n: number) => `${n > 0 ? '+' : n < 0 ? '−' : ''}${usd(Math.abs(n))}`
 const cell = (r: PredictionRow, n: number) => (r.kind === 'pct' ? signedPct(n) : usd(n))
+/** The adopted draws with no dollar figure, as the end of "N of them state a dollar figure". */
+const unpricedDraws = (() => {
+  const { unpriced, unpricedGeneralFund } = drawCounts
+  if (unpriced === 0) return ''
+  if (unpriced === 1) return `, and the other is ${unpricedGeneralFund === 0 ? 'not ' : ''}on the General Fund`
+  const others = `the other ${unpriced === 2 ? 'two' : unpriced}`
+  if (unpricedGeneralFund === 0) return `, and ${unpriced === 2 ? 'neither' : 'none'} of ${others} is on the General Fund`
+  return `, and ${unpricedGeneralFund} of ${others} ${unpricedGeneralFund === 1 ? 'is' : 'are'} on the General Fund`
+})()
 
 export default function Predict2027Page() {
   return (
@@ -556,29 +565,30 @@ export default function Predict2027Page() {
 
         <div style={{ background: 'var(--rbl-warn-bg)', border: '1px solid var(--rbl-warn-border)', borderRadius: 10, padding: '12px 14px', marginBottom: 12 }}>
           <strong style={{ color: 'var(--rbl-warn-strong)', fontSize: 14 }}>
-            And {drawCounts.unpriced} more adopted draws carry no published amount
+            What the total above can’t include
           </strong>
           <p style={{ color: 'var(--rbl-text-strong)', fontSize: 13.6, lineHeight: 1.55, margin: '4px 0 0' }}>
-            Across {corpus.resolutions.toLocaleString()} resolutions in {corpus.meetings} meetings, this site reads{' '}
-            <strong>{drawCounts.adopted}</strong> adopted capital or debt resolutions as drawing on fund balance. Only{' '}
-            <strong>{drawCounts.priced}</strong> state a dollar figure. The Town&apos;s Fiscal Impact Statements answer
-            Yes/No and &ldquo;absorbed by existing budget&rdquo;; the amounts sit in backup tables that don&apos;t tie
-            cleanly to a single resolution, so this site leaves them blank rather than guessing. The total above is
-            therefore a <strong>floor</strong>, and the remaining headroom a <strong>ceiling</strong>.
+            Across {corpus.resolutions.toLocaleString()} resolutions in {corpus.meetings} meetings, the Town’s own account
+            codes or the budget tables the Board adopted show <strong>{drawCounts.adopted}</strong> adopted resolutions
+            that draw on fund balance, counting the General Fund and every other fund. <strong>{drawCounts.priced}</strong> of
+            them state a dollar figure{unpricedDraws}.
+            Many other statements answer &ldquo;Yes&rdquo; or &ldquo;absorbed by existing budget&rdquo; and name no
+            account, so a draw behind one of those would not show here. The total above is therefore
+            a <strong>floor</strong>, and the remaining headroom a <strong>ceiling</strong>.
           </p>
         </div>
 
         <div style={{ background: 'var(--rbl-surface-2)', border: '1px solid var(--rbl-border-subtle)', borderRadius: 10, padding: '12px 14px', marginBottom: 12 }}>
           <strong style={{ color: 'var(--rbl-title)', fontSize: 14 }}>
-            A separate {recurringCostCounts.adopted} adopted resolutions commit recurring money
+            A separate {yearlyBudgetCounts.adopted} adopted resolutions change the yearly budget
           </strong>
           <p style={{ color: 'var(--rbl-text-body)', fontSize: 13.6, lineHeight: 1.6, margin: '4px 0 0' }}>
-            Salaries and appointments ({recurringCostCounts.byCategory.personnel ?? 0}), contracts
-            ({recurringCostCounts.byCategory.contract ?? 0}), fee changes ({recurringCostCounts.byCategory.fees ?? 0})
-            and labour agreements ({recurringCostCounts.byCategory['labor-contract'] ?? 0}). These are a real budget
-            pressure and they land in the <em>levy</em>, not in accumulated surplus, so they are counted here but
-            never netted against the headroom above. Mixing the two would overstate the draw on reserves roughly
-            threefold, which is exactly what an earlier version of this page did.
+            Salaries and appointments ({yearlyBudgetCounts.byCategory.personnel ?? 0}), contracts and bids
+            ({yearlyBudgetCounts.byCategory.contract ?? 0}), fees ({yearlyBudgetCounts.byCategory.fees ?? 0})
+            and labor agreements ({yearlyBudgetCounts.byCategory['labor-contract'] ?? 0}), each answered &ldquo;Yes&rdquo; on
+            the Town’s form. Some come back every year, such as a year-round job. Others, such as an appraisal, are paid
+            once. Where a form names an account, it is a line in the yearly budget and not savings, so these are counted
+            here and never netted against the headroom above.
           </p>
         </div>
 
@@ -686,7 +696,7 @@ export default function Predict2027Page() {
             <div style={{ background: 'var(--rbl-surface)', border: '1px solid var(--rbl-border-subtle)', borderRadius: 9, padding: '10px 12px' }}>
               <div style={{ color: 'var(--rbl-text-muted)', fontSize: 13, fontWeight: 700 }}>Retirement saving 2027 carries and 2026 does not</div>
               <strong style={{ fontSize: 19, color: 'var(--rbl-success-strong)' }}>
-                {usd(retirementAnnualisation.increment2027Low)}–{usd(retirementAnnualisation.increment2027High)}
+                {usd(retirementAnnualisation.increment2027)}
               </strong>
               <div style={{ color: 'var(--rbl-text-muted)', fontSize: 12.3, marginTop: 2 }}>
                 of {usd(retirementAnnualisation.fullYearSaving)} a year from {retirementAnnualisation.swornCount} sworn retirements
@@ -707,10 +717,11 @@ export default function Predict2027Page() {
               </div>
             </div>
             <div style={{ background: 'var(--rbl-surface)', border: '1px solid var(--rbl-border-subtle)', borderRadius: 9, padding: '10px 12px' }}>
-              <div style={{ color: 'var(--rbl-text-muted)', fontSize: 13, fontWeight: 700 }}>Staff hired to start in the second half of 2026</div>
+              <div style={{ color: 'var(--rbl-text-muted)', fontSize: 13, fontWeight: 700 }}>Year-round staff who started in the second half of 2026</div>
               <strong style={{ fontSize: 19, color: 'var(--rbl-title)' }}>{appointmentTiming.secondHalf}</strong>
               <div style={{ color: 'var(--rbl-text-muted)', fontSize: 12.3, marginTop: 2 }}>
-                of {appointmentTiming.total} hired in 2026, counting hourly and seasonal staff: {Math.round(appointmentTiming.firstHalfShare * 100)}% started by June
+                of {appointmentTiming.total} hired in 2026. By the end of June, {appointmentTiming.firstHalf} had started
+                {appointmentTiming.startIn2027 > 0 && <>, and {appointmentTiming.startIn2027} {appointmentTiming.startIn2027 === 1 ? 'starts' : 'start'} in January 2027</>}.
               </div>
             </div>
           </div>
@@ -739,19 +750,21 @@ export default function Predict2027Page() {
 
           <div style={{ background: 'var(--rbl-surface)', border: '1px solid var(--rbl-border-subtle)', borderRadius: 9, padding: '10px 12px', marginBottom: 10 }}>
             <strong style={{ color: 'var(--rbl-title)', fontSize: 13.4 }}>Salaried staff by title, January to now</strong>
-            <p style={{ color: 'var(--rbl-text-strong)', fontSize: 13.3, lineHeight: 1.55, margin: '4px 0 6px' }}>
+            <p data-staff-count style={{ color: 'var(--rbl-text-strong)', fontSize: 13.3, lineHeight: 1.55, margin: '4px 0 6px' }}>
               The January 2026 salary resolutions set pay for <strong>{headcount.january}</strong> salaried employees. Since then the
-              Board has hired <strong>{headcount.hired}</strong> year-round staff and accepted <strong>{headcount.left}</strong>{' '}
-              departures from salaried titles, which leaves about <strong>{headcount.now}</strong>. Hires add{' '}
+              Board has hired <strong>{headcount.hired}</strong> year-round staff and voted on <strong>{headcount.left}</strong>{' '}
+              departures from salaried titles, which leaves about <strong>{headcount.now}</strong>.
+              {headcount.hiredOnLeave > 0 && <> Of the new hires, {headcount.hiredOnLeave} {headcount.hiredOnLeave === 1 ? 'is a police officer' : 'are police officers'} on unpaid leave until the police academy’s next class.</>} Hires add{' '}
               {usd(hireAnnualisation.carriedInto2027)} to 2027 and civilian departures take away{' '}
               {usd(departureAnnualisation.carriedInto2027)}, a net {netStaffChange2027 >= 0 ? 'cost' : 'saving'} of{' '}
               <strong>{usd(Math.abs(netStaffChange2027))}</strong> before the sworn retirements above.
-              {' '}{headcount.leftNotOnSalariedList} more departures were from hourly or part-time posts and are left out of the count.
+              {' '}The count leaves out {headcount.leftNotOnSalariedList} departures from hourly or part-time posts
+              {headcount.leftTitleNotStated > 0 && <> and {headcount.leftTitleNotStated} {headcount.leftTitleNotStated === 1 ? 'vote' : 'votes'} that ended a job without saying what it was</>}.
             </p>
             <div style={{ overflowX: 'auto' }}>
               <table style={{ borderCollapse: 'collapse', fontSize: 12.6, width: '100%', minWidth: 420 }}>
                 <caption style={{ textAlign: 'left', color: 'var(--rbl-text-muted)', fontSize: 12.3, paddingBottom: 4 }}>
-                  Titles with a 2026 hire, departure or promotion. Promotions move a person between titles without changing the total.
+                  Titles with a 2026 hire, departure or promotion. Moving from one Town job to another doesn’t change the total.
                 </caption>
                 <thead>
                   <tr style={{ textAlign: 'right', color: 'var(--rbl-text-muted)' }}>
@@ -759,7 +772,7 @@ export default function Predict2027Page() {
                     <th scope="col" style={{ padding: '3px 6px' }}>January</th>
                     <th scope="col" style={{ padding: '3px 6px' }}>Hired</th>
                     <th scope="col" style={{ padding: '3px 6px' }}>Left</th>
-                    <th scope="col" style={{ padding: '3px 6px' }}>Promoted in or out</th>
+                    <th scope="col" style={{ padding: '3px 6px' }}>Moved in or out</th>
                     <th scope="col" style={{ padding: '3px 6px' }}>Now</th>
                   </tr>
                 </thead>

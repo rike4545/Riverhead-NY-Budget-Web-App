@@ -31,7 +31,7 @@ import { AUDITED_GENERAL_FUND, AUDITED_OPERATIONS } from './audits'
 import { PACKET, scaledRate } from './budget-amendments-2027'
 import { amendmentEffect } from './budget-amendments-effect'
 import { stageDoc, TOWN_WIDE_FUNDS } from './budget-stages'
-import { committedTotal, drawCounts, remainingHeadroomCeiling } from './fiscal-commitments-2027'
+import { committedTotal, remainingHeadroomCeiling } from './fiscal-commitments-2027'
 import { lineSource } from './funds-2027'
 import { generalFund } from './general-fund'
 import { corpus as laborCorpus, openUnits, triborough } from './labor-contracts-2027'
@@ -287,7 +287,6 @@ export const savings = {
   floor: minimumRequired,
   aboveFloor: surplusAboveFloor,
   committed: committedTotal,
-  unpriced: drawCounts.unpriced,
   ceiling: remainingHeadroomCeiling,
 }
 

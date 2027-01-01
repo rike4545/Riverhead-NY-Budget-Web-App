@@ -123,7 +123,7 @@ CATEGORY_RULES: list[tuple[str, list[str]]] = [
     ("capital", ["capital project", "capital improvement", "capital budget", "capital reserve",
                  "budget adjustment", "budget transfer", "transfer of funds",
                  "change order", "purchase of", "purchase and", "authorizes purchase",
-                 "awards bid", "award bid", "bid award", "rehabilitation of"]),
+                 "awards bid", "award bid", "award of bid", "bid award", "rehabilitation of"]),
     # Settlements and claims pay real money and had no rule at all.
     ("litigation", ["settlement of", "settle the claim", "authorizes settlement",
                     "stipulation of settlement", "notice of claim", "tax certiorari"]),
@@ -135,14 +135,16 @@ CATEGORY_RULES: list[tuple[str, list[str]]] = [
     ("labor-contract", ["collective bargaining", "cba", "union", "pba", "csea", "soa", "memorandum of agreement",
                         "benevolent association", "superior officers association", "bargaining unit"]),
     ("personnel-out", ["retirement", "resignation", "separation", "terminate", "termination"]),
-    ("personnel", ["appoint", "hire", "salary", "salaries", "promote", "promotion", "provisional",
+    ("personnel", ["appoint", "reappoint", "hire", "rehire", "salary", "salaries", "promote", "promotion", "provisional",
                    "permanent appointment", "part-time", "full-time", "stipend",
                    "reclassif",  # a reclassification is a pay-grade change
                    ]),
-    ("appointment-volunteer", ["board", "committee", "task force", "council on", "commission"]),
-    ("fees", ["fee schedule", "set fees", "fees", "rate", "charge"]),
+    ("appointment-volunteer", ["committee", "task force", "council on", "commission"]),
+    ("fees", ["fee schedule", "set fees", "fees", "rate"]),
     ("permit", ["permit", "license", "special event", "road closure", "block party", "mass gathering"]),
-    ("contract", ["contract", "agreement", "professional services", "award bid", "bid award", "renew", "extension"]),
+    ("contract", ["contract", "agreement", "professional services", "award bid", "bid award", "renew", "extension",
+                  "extends bid", "extends nunc pro tunc bid",
+                  "special counsel", "authorization for an appraisal", "conduct an appraisal"]),
     ("escrow-neutral", ["escrow", "performance bond", "letter of credit", "release of"]),
     ("legislative", ["local law", "introductory", "public hearing", "amend chapter", "zoning"]),
     # Attending a conference is not free: there is a registration fee and there
@@ -185,23 +187,32 @@ def realistic_read(category: str, fiscal_impact: str, title: str = "") -> dict:
             ),
             "flag": "future-debt",
         }
+    # A "Yes" is the Town saying the vote costs something, and this read agrees. It is a draw on savings only where the Town's own
+    # account codes or the adopted budget table say so (apply_funding_evidence). Until December 31, 2026 the category alone put
+    # "draws reserves" on 154 "Yes" votes, "Sets Salaries of General Town Employees" among them; the codes show a draw on 34.
+    agrees = {
+        "verdict": "Real cost — the Town says so" if category in ("personnel", "labor-contract", "contract", "capital", "debt", "board-seat") else
+                   "Real effect on the budget — the Town says so",
+        "reason": "The Town answered “Yes”, and this read agrees. The statement names no account, so it doesn’t show whether this year’s budget, savings or borrowing pays.",
+        "flag": "agrees",
+    }
+    if category == "board-seat":
+        return agrees if yes else {
+            "verdict": "No new cost \u2014 a seat on a board or committee",
+            "reason": "The vote fills a seat on a board or committee. It hires nobody.",
+            "flag": "fair",
+        }
     if category in ("capital", "debt"):
-        if yes:
-            return {
-                "verdict": "Understated — 'absorbed by existing budget'",
-                "reason": "It commits capital or debt-service dollars, typically drawn from reserves, fund balance, or borrowing — not truly cost-free even if 'absorbed'.",
-                "flag": "reserve-draw",
-            }
-        return {
-            "verdict": "Understated — the form says 'no fiscal impact'",
-            "reason": "A capital or debt item marked 'no fiscal impact' still moves money the Town must fund.",
+        return agrees if yes else {
+            "verdict": "Likely understated — the form says 'no fiscal impact'",
+            "reason": "A capital or debt item marked 'no fiscal impact' usually still moves money the Town must fund.",
             "flag": "understated",
         }
     if category == "litigation":
         return {
             "verdict": "Real cost — a payment the Town owes",
             "reason": "A settlement or claim is money leaving the Town, usually from the General Fund or an insurance reserve, whatever the form says about absorption.",
-            "flag": "reserve-draw" if yes else "understated",
+            "flag": "agrees" if yes else "understated",
         }
     if category in ("grant", "donation", "escrow-neutral"):
         return {
@@ -216,14 +227,8 @@ def realistic_read(category: str, fiscal_impact: str, title: str = "") -> dict:
             "flag": "saving",
         }
     if category in ("personnel", "labor-contract", "fees", "contract"):
-        if yes:
-            return {
-                "verdict": "Real, recurring cost",
-                "reason": "A salary, raise, contract, or fee change that commits ongoing money.",
-                "flag": "reserve-draw",
-            }
-        return {
-            "verdict": "Understated — the form says 'no fiscal impact'",
+        return agrees if yes else {
+            "verdict": "Likely understated — the form says 'no fiscal impact'",
             "reason": "A salary, contract, or fee item marked 'no fiscal impact' typically still moves money.",
             "flag": "understated",
         }
@@ -249,7 +254,7 @@ def realistic_read(category: str, fiscal_impact: str, title: str = "") -> dict:
                 "flag": "small-cost",
             }
         return {
-            "verdict": "Understated — the form says 'no fiscal impact'",
+            "verdict": "Likely understated — the form says 'no fiscal impact'",
             "reason": (
                 "Attending a training, seminar or conference carries a registration fee and mileage or "
                 "travel reimbursement. Both are charged to a budget line. On other, near-identical "
@@ -257,17 +262,32 @@ def realistic_read(category: str, fiscal_impact: str, title: str = "") -> dict:
             ),
             "flag": "understated",
         }
-    if category == "appointment-volunteer":
-        return {
-            "verdict": "No direct cost",
-            "reason": "Appointment to an unpaid advisory board, committee, or task force — no salary attached.",
-            "flag": "fair",
-        }
-    # procedural, permit, legislative, warrant, admin, other
+    # Until December 31, 2026 a "Yes" here read "no direct levy cost identified", on the vote that adopted the 2027 budget among others.
+    if yes:
+        return agrees
+    # procedural, permit, legislative, committees, other
     return {
-        "verdict": "No direct cost" if not yes else "Administrative / offsetting",
-        "reason": "A procedural, permit, or administrative action with no direct levy cost identified.",
+        "verdict": "No direct cost",
+        "reason": "The title names a procedural, permit or administrative step, and the resolution states no cost.",
         "flag": "fair",
+    }
+
+
+# "Authorizes Amendment #3 to the 2027 Preliminary Budget" changes a budget the Board has not adopted yet, so the accounts on its form
+# are that budget's. Amendment 3 (2026-937) names $70,000 of fund balance and lowers it: "additional reductions to the property tax
+# levy and appropriated fund balance for 2027". Read as this year's, it came out as a draw on savings.
+AMENDS_NEXT = re.compile(r"\bAmendment\s+(?:#|No\.?|Number)?\s*\d+\s+to\s+the\s+(20\d\d)\s+(?:Tentative|Preliminary)\s+Budget\b", re.I)
+
+
+def next_budget_read(realistic: dict, fiscal_impact: str, title: str) -> dict:
+    m = AMENDS_NEXT.search(title)
+    if not m or fiscal_impact != "Yes":
+        return realistic
+    return {
+        "verdict": f"Changes the {m.group(1)} budget, not this year's",
+        "reason": f"The Board changed the {m.group(1)} budget before adopting it. This vote spends nothing this year and takes nothing out of savings.",
+        "flag": "agrees",
+        "evidence": "resolution-text",
     }
 
 
@@ -448,6 +468,102 @@ def closeout_read(realistic: dict, fiscal_impact: str) -> dict:
         "flag": "fair",
         "evidence": "resolution-text",
     }
+
+
+# ── What the resolution itself says about cost ──────────────────────────────
+#
+# The category read is a guess from the title. Until December 31, 2026 it called 270 of the Town's 752 "No" answers understated
+# or a draw on savings, and 119 of those were seats on boards and committees. Others said "at no cost to the Town", published a
+# notice, called a hearing or accepted someone else's money. So a "No" is only called understated on the category alone when the
+# resolution's own words don't settle it. Each quotation is the resolution's, as printed.
+NO_COST = re.compile(r"\bno\s+(?:additional\s+|direct\s+|further\s+)?(?:cost|expense)s?(?:\s*/\s*no\s+time\s+change|\s+to\s+the\s+(?:Town|(?:Riverhead\s+)?(?:Sewer\s+|Water\s+)?District))\b", re.I)
+TOWN_PAYS = re.compile(r"\bsole\s+cost\s+of\s+the\s+Town\b", re.I)
+DEVELOPER_PAYS = re.compile(r"\ball\s+costs\s+associated\s+with\s+this\s+\w+\s+shall\s+be\s+borne\s+by\s+the\s+(?:petitioner|developer|owner)s?\b", re.I)
+OWNER_CHARGED = re.compile(r"\bshall\s+be\s+levied\s+and\s+assessed\s+against\s+the\s+premises\b", re.I)
+UNPAID = re.compile(r"\bshall\s+be\s+unpaid\b|\bwithout\s+compensation\b|\bunpaid\s+intern(?:ship)?\b", re.I)
+SAME_PAY = re.compile(r"\bno\s+(?:other\s+)?changes?\s+(?:to|in)\s+(?:(?:his|her|their|the)\s+)?(?:current\s+|hourly\s+)?(?:salar|compensation|rate|pay)\w*", re.I)
+MOVES_A_DATE = re.compile(r"\bamended\s+to\s+reflect\s+(?:a\s+rain\s+date|an\s+effective\s+date)\b", re.I)
+ACCEPTS_FUNDS = re.compile(r"\baccept\s+funds\b", re.I)
+APPLIES = re.compile(r"\bto\s+Apply\s+for\b|\bApplication\s+for\b.*\b(?:Assistance|Grant|Funding|Funds)\b", re.I)
+LOCAL_MATCH = re.compile(r"\b(?:required\s+)?\d+%\s+(?:grant\s+|local\s+)?match\b|\bas\s+a\s+\d+%\s+match\b", re.I)
+# The boards the January 2026 salary resolutions pay (etl/data/salary/january-lists.csv). No other board is on them.
+PAID_BOARDS = re.compile(r"\bPlanning\s+Board\b|\bZoning\s+Board\b|\bBoard\s+of\s+Assessment\s+Review\b|\bConservation\s+Advisory\b|\bArchitectural\s+Review\b", re.I)
+
+
+def own_words(title: str, body: str, personnel: dict | None) -> dict | None:
+    """What the resolution's own words say about a cost the category read would only guess at, or None."""
+    text = _flat(body)
+    fair = lambda verdict, reason, flag="fair": {"verdict": verdict, "reason": reason, "flag": flag, "evidence": "resolution-text"}
+    said = lambda m: f"\u201c{m.group(0)}\u201d"
+    # A vote that only starts something comes first: a hearing on a main the Town would pay for commits nothing yet.
+    if re.search(r"\bPublic\s+Hearing\b", title, re.I) and re.match(r"(?:Authoriz|Resolution\s+Calling|Calls|Sets)", title, re.I):
+        return fair("No cost yet \u2014 it calls a public hearing", "This vote sets a hearing and commits no money. If the Town goes ahead, a later vote does.")
+    if re.search(r"\bNotice\s+to\s+Bidders\b|\bRequest\s+for\s+(?:Qualifications|Proposals)\b", title, re.I):
+        return fair("No cost yet \u2014 it asks for bids or proposals", "This vote publishes a notice and commits no money. If the Town goes ahead, a later vote does.")
+    if re.match(r"Rejects?\b.*\bBids?\b", title, re.I):
+        return fair("No cost \u2014 the bids were turned down", "The Board turned down the bids, so this vote buys nothing.")
+    if (personnel or {}).get("kind", "").startswith("board-"):
+        seat = f"{personnel.get('board') or ''} {title}"
+        why = ("The January salary resolution already set what this board\u2019s members are paid, so filling the seat adds nothing to it."
+               if PAID_BOARDS.search(seat) else
+               "The resolution says the seat is unpaid." if (personnel.get("pay") or {}).get("basis") == "unpaid" else
+               "The resolution states no pay for the seat, and the January salary resolutions list none for this board.")
+        return fair("No new cost \u2014 a seat on a board or committee", why)
+    if (m := NO_COST.search(text)) and not TOWN_PAYS.search(text):
+        return fair("No cost to the Town \u2014 the resolution says so", f"The resolution\u2019s own words are {said(m)}. The Town\u2019s \u2018no fiscal impact\u2019 is fair.")
+    if (m := DEVELOPER_PAYS.search(text)) and not TOWN_PAYS.search(text):
+        return fair("The developer pays \u2014 the resolution says so", f"The resolution\u2019s own words are {said(m)}.")
+    if (m := OWNER_CHARGED.search(text)):
+        return fair("Charged to the property owner", f"The Town paid for the work and bills the property: the cost {said(m)}.", "neutral")
+    pay = (personnel or {}).get("pay") or {}
+    m = UNPAID.search(text)
+    if pay.get("basis") == "unpaid" or (m and not pay.get("amount")):
+        return fair("No cost \u2014 the post is unpaid", f"The resolution\u2019s own words are {said(m)}." if m else "The resolution says the post is unpaid.")
+    if (personnel or {}).get("kind") == "status-change" and (m := SAME_PAY.search(text)):
+        return fair("No new cost \u2014 same job, same pay", f"The vote settles the status of someone already in the job. The resolution\u2019s own words are {said(m)}.")
+    if (m := MOVES_A_DATE.search(text)):
+        return fair("No new cost \u2014 it changes a date", f"The resolution\u2019s own words are {said(m)}. An earlier vote made the commitment.")
+    if re.search(r"\bMarriage\s+Officer\b", title, re.I) and not pay.get("amount"):
+        return fair("No cost stated", "The resolution states no pay for the post, and the January salary resolutions list none.")
+    match = LOCAL_MATCH.search(text)
+    if APPLIES.search(title):
+        if match:
+            return fair("Grant with a local share \u2014 not cost-free", f"The Town is applying for a grant that needs money of its own beside it: {said(match)}.", "understated")
+        return fair("An application \u2014 no money moves yet", "The Town is applying for someone else\u2019s money. An award, and any share the Town has to pay, would take a later vote.", "neutral")
+    if ACCEPTS_FUNDS.search(text) and not match:
+        return fair("Money coming in", "The resolution has the Town accept money from someone else, and states no share for the Town to pay.", "neutral")
+    return None
+
+
+def own_words_read(realistic: dict, fiscal_impact: str, words: dict | None, category: str = "",
+                   personnel: dict | None = None, stated_cost: float | None = None, stated: list | None = None) -> dict:
+    """Let the resolution's own words overrule, or bear out, a "No" that only the category read called understated."""
+    if fiscal_impact != "No" or realistic.get("evidence") != "category":
+        return realistic
+    states = lambda reason: {"verdict": "Understated — the resolution states a cost", "reason": reason, "flag": "understated", "evidence": "resolution-text"}
+    if realistic.get("flag") == "fair" and category != "board-seat":
+        # Few votes of these kinds cost anything. The ones that do say so: a $1,278 music license (2026-45), a bond of up to $1,880,000 (2026-328).
+        borrowed = max((a["amount"] for a in stated or [] if a.get("role") == "debt" and a.get("clause") == "resolved"), default=None)
+        return (states(f"The resolution approves borrowing up to ${borrowed:,.0f}, which later budgets would repay.") if borrowed else
+                states(f"The resolution’s own text states a cost of ${stated_cost:,.0f}.") if stated_cost else realistic)
+    if realistic.get("flag") != "understated" and category != "board-seat":
+        return realistic
+    if words:
+        return words
+    pay = (personnel or {}).get("pay") or {}
+    each = f" for each of {personnel['people']} people" if ((personnel or {}).get("people") or 1) > 1 else ""
+    sets = (f"The resolution sets a salary of ${pay['amount']:,.2f} a year{each}." if pay.get("basis") == "annual" and pay.get("amount") else
+            f"The resolution sets pay of ${pay['amount']:,.2f} an hour{each}." if pay.get("basis") == "hourly" and pay.get("amount") else
+            f"The resolution’s own text states a cost of ${stated_cost:,.0f}." if stated_cost else None)
+    if sets:
+        return states(sets)
+    # A seminar can cost a fee and mileage. Where the resolution names neither, that is a guess, not a reading.
+    if category == "training":
+        spent = max((a["amount"] for a in stated or [] if a.get("role") in ("cost", "fee", "rate", "revenue")), default=None)
+        if spent:
+            return states(f"The resolution allows up to ${spent:,.0f} in expenses.")
+        return {"verdict": "No cost stated", "reason": "Attending a seminar can carry a fee and mileage. This resolution states neither.", "flag": "fair", "evidence": "resolution-text"}
+    return realistic
 
 
 # ── Section G: the Town's own statement of who pays ─────────────────────────
@@ -645,7 +761,7 @@ def _section(block_text: str, start_pat: str, end_pat: str) -> str:
 # matching it tagged 138 of 143 statements as grant-funded on the first pass.
 # What matters is what the preparer WROTE, not what the form asks.
 FORM_LABELS = re.compile(
-    r"(Grant or other Revenue Source|Appropriation Account to be Charged"
+    r"(G?rant or other Revenue Source|Appropriation Account to be Charged"
     r"|Appropriation Transfer \(list account\(s\) and amount\)|Appropriation Transfer"
     r"|Proposed Source of Funding|The description/explanation of fiscal impact is set forth as follows"
     r"|total Financial Cost of Funding over|the current fiscal year)",
@@ -692,7 +808,8 @@ def _accounts_in(field_text: str, role: str) -> list[dict]:
         tail = field_text[m.end(): hits[i + 1].start() if i + 1 < len(hits) else len(field_text)]
         money = MONEY_RE.search(tail)
         label = tail[: money.start()] if money else tail
-        label = " ".join(FORM_LABELS.sub(" ", label).split()).strip(" -–—:")
+        # Onto one line first: a label the PDF breaks in two ("Revenue\nSource") was being kept as the account's name.
+        label = " ".join(re.sub(r"\(\s*\)", " ", FORM_LABELS.sub(" ", " ".join(label.split()))).split()).strip(" -–—:(")
         code = re.sub(r"\s+", "", m.group(1))
         parts = code.split("-")
         # An appropriation code that lost its trailing project segment to a PDF
@@ -841,14 +958,26 @@ def funding_from_block(block_text: str, title: str = "", purpose: str = "") -> d
     }
 
 
-def apply_funding_evidence(realistic: dict, funding: dict, category: str, draws: list[dict] | None = None) -> dict:
+# A year-round job or a union agreement is in the next budget too, without another vote. A summer or temporary job may not be, and
+# a contract can be for an appraisal or a design that is paid for once.
+SHORT_JOB = re.compile(r"\btemporary\b|\bseasonal\b|\bintern(?:ship)?s?\b|\bcall-?\s?in\b", re.I)
+
+
+def comes_back(category: str, title: str, personnel: dict | None) -> bool:
+    """Whether the cost of a vote goes on into the next budget by itself."""
+    if category == "personnel":
+        return bool(personnel) and not personnel.get("through") and not SHORT_JOB.search(title)
+    return category == "labor-contract"
+
+
+def apply_funding_evidence(realistic: dict, funding: dict, category: str, draws: list[dict] | None = None, lasting: bool = False) -> dict:
     """Let the Town's own account codes overrule a keyword guess.
 
     The category read is an inference from the resolution's title. Section G,
     when it names accounts, is the Town's accounting. Where the two disagree the
     accounting wins, and the read records which one it used. `draws` is the
     fund-balance draw by fund (adopted_draws), where the budget table the Board
-    adopted can correct section G's figure.
+    adopted can correct section G's figure. `lasting` is comes_back's answer.
     """
     accounts = funding.get("accounts") or []
 
@@ -898,7 +1027,7 @@ def apply_funding_evidence(realistic: dict, funding: dict, category: str, draws:
         return {
             "verdict": "Draws fund balance — on the budget table the Board adopted",
             "reason": (
-                f"The budget table the Board adopted moves ${total:,.0f} out of Appropriated Fund Balance in the "
+                f"The budget table the Board adopted moves ${total:,.0f} out of fund balance in the "
                 f"{where} and into spending lines (\u201c{rows}\u201d). Section G of the statement names no "
                 "fund-balance account, but the vote is the appropriation: every dollar of it is surplus that is "
                 "no longer available for anything else."
@@ -917,11 +1046,10 @@ def apply_funding_evidence(realistic: dict, funding: dict, category: str, draws:
     # true, and the one the Town wrote in its ledger is the one that governs. An
     # earlier guard here had the precedence backwards and suppressed the largest
     # documented draw in the corpus.
-    if funding.get("drawsFundBalance"):
-        drawn = funding.get("fundBalanceFunds") or funding.get("funds") or []
+    if funding.get("drawsFundBalance") and draws != []:
+        drawn = list(dict.fromkeys(funding.get("fundBalanceFunds") or funding.get("funds") or []))
         where = " and ".join(drawn) if drawn else "a Town fund"
         draw = funding.get("fundBalanceDraw")
-        sized = f"{draw:,.0f} " if draw else ""
         also_debt = realistic.get("flag") == "future-debt"
         # Where the budget table the Board adopted puts a different figure on
         # the account, the read leads with the vote and quotes section G. A
@@ -943,7 +1071,8 @@ def apply_funding_evidence(realistic: dict, funding: dict, category: str, draws:
                 f"in the {where}; {g_says}. The vote is the appropriation, so the draw is ${total:,.0f}. "
             )
         else:
-            lead = f"Section G charges ${sized}to Appropriated Fund Balance in the {where}. "
+            lead = (f"Section G charges ${draw:,.0f} to Appropriated Fund Balance in the {where}. " if draw else
+                    f"Section G charges Appropriated Fund Balance in the {where} and gives no amount. ")
         unnamed = [d for d in draws or [] if not d.get("named", True)]
         if unnamed:
             lead += (
@@ -990,33 +1119,25 @@ def apply_funding_evidence(realistic: dict, funding: dict, category: str, draws:
             "evidence": "account-code",
         }
 
-    # A PAYROLL LINE IS NOT A RESERVE. The category read gives personnel,
-    # contract, fees and labour-contract items the "reserve-draw" flag, whose
-    # label reads "Draws reserves" — while its own verdict for them says "Real,
-    # recurring cost". Both cannot be right, and the accounts settle it: an
-    # appointment charged to DA1-5-5110-101-NON-00000, Repair - Personal
-    # Services in the Highway Fund, is levy-funded payroll. It is a real and
-    # recurring cost and it draws no reserve at all.
-    #
-    # So where the statement names only appropriation accounts and no 9999, a
-    # recurring item is reported as what it is. Capital and debt are untouched:
-    # those genuinely do reach for reserves, borrowing or fund balance.
-    RECURRING = ("personnel", "labor-contract", "fees", "contract")
+    # A PAYROLL LINE IS NOT A RESERVE. An appointment charged to
+    # DA1-5-5110-101-NON-00000, Repair - Personal Services in the Highway Fund,
+    # is levy-funded payroll. So where the statement names only appropriation
+    # accounts and no 9999, a cost that comes back every year is reported as what it is.
     charges_only = accounts and all(a["kind"] == "appropriation" for a in accounts)
     if (
-        realistic.get("flag") == "reserve-draw"
-        and category in RECURRING
+        realistic.get("flag") == "agrees"
+        and lasting
         and charges_only
         and not funding.get("drawsFundBalance")
     ):
         lines = [a["name"] for a in accounts if a.get("name")]
         where = f" ({lines[0]})" if lines else ""
         return {
-            "verdict": "Real, recurring cost — funded by the levy",
+            "verdict": "Real, recurring cost — paid from the yearly budget",
             "reason": (
                 f"Section G charges this to an appropriation account{where} and names no fund-balance "
-                "account. It is ongoing operating money the tax levy carries, not a draw on accumulated "
-                "surplus — a distinction the form itself does not draw."
+                "account. It is ongoing money in the yearly budget, paid for by taxes and the fund's other "
+                "income, not a draw on savings."
             ),
             "flag": "recurring",
             "evidence": "account-code",
@@ -1048,13 +1169,63 @@ def apply_funding_evidence(realistic: dict, funding: dict, category: str, draws:
             "evidence": "account-code",
         }
 
+    # What is left is a "Yes" with accounts and no draw on savings among them: bond money, or a line already in a budget.
+    if realistic.get("flag") == "agrees":
+        bonds = [a for a in accounts if a["kind"] == "revenue" and re.match(r"[A-Z0-9]+-57[0-9]{2}-", a["code"])]
+        if bonds:
+            source = "part of the source" if any(a["kind"] == "revenue" and a not in bonds for a in accounts) else "the source"
+            return {
+                "verdict": "Paid with borrowing — stated on the Town's own form",
+                "reason": f"Section G names bond or note money as {source}. Nothing leaves savings today, and the cost comes back as debt payments in later budgets.",
+                "flag": "future-debt",
+                "evidence": "account-code",
+            }
+        if funding.get("drawsFundBalance"):
+            # The form names fund balance and the adopted table takes nothing out of it, so "names no fund-balance account" would be untrue.
+            return {
+                "verdict": "Takes nothing out of savings — on the budget table the Board adopted",
+                "reason": "Section G names a fund-balance account, but the budget table the Board adopted only returns money to that balance or swaps it for other income.",
+                "flag": "agrees",
+                "evidence": "resolution-text",
+            }
+        line = next((a["name"] for a in accounts if a["kind"] == "appropriation" and a.get("name")), None)
+        if any(a["kind"] == "appropriation" for a in accounts):
+            return {
+                "verdict": "Real cost — charged to a budget line",
+                "reason": f"Section G charges this to {f'an appropriation account ({line})' if line else 'an appropriation account'} and names no fund-balance account, so the Town's own form shows no draw on savings.",
+                "flag": "agrees",
+                "evidence": "account-code",
+            }
+
     return {**realistic, "evidence": "category"}
 
 
+# A keyword starts a word. Matched anywhere, "termination" was found in "Determination" and "rate" in "Hydrated Lime": until
+# December 31, 2026 a finding under the Eminent Domain Procedure Law read as "Actually a saving: a departure reduces payroll".
+CATEGORY_WORDS = [(category, re.compile("|".join(rf"(?<![a-z]){re.escape(k.strip())}" + (r"(?![a-z])" if k.endswith(" ") else "") for k in kws)))
+                  for category, kws in CATEGORY_RULES]
+# Votes whose title carries a staff, fee or contract word and that hire, release or pay nobody.
+NOT_ABOUT_PAY = re.compile(
+    r"\bStandard Work Day\b|\bOfficial\b.{0,20}\bNewspapers?\b|\bDisciplinary Charges\b|\bHold Harmless\b|\bExtension of Time to Remit\b"
+    r"|\bPolling Place\b|\bStudent Intern Agreement\b|\bto Establish Fees by Resolution\b"
+    r"|^(?!.*appoint).*\bLeave of Absence\b", re.I)
+ENDS_AGREEMENT = re.compile(r"\bTerminat\w+\s+(?:the\s+|an?\s+)?(?:\w+\s+){0,2}(?:Agreement|Contract|Lease|License|Easement)\b", re.I)
+ENDS_LEAVE = re.compile(r"\bTerminat\w+\s+(?:the\s+|an?\s+)?(?:LOA|Leave)\b", re.I)
+# "Grants Special Permit Approval" gives permission, and "Granting the State of New York Authority to Perform the Adjustment" lets the
+# State do its own road work. Neither is a grant of money.
+GIVES_PERMISSION = re.compile(r"\bGrants\s+(?:Special|Administrative|Approval|Extension|Preliminary|Final|Conditional|In-?\s*Part)\b|\bGranting\s+the\s+State\b", re.I)
+
+
 def classify(title: str, purpose: str) -> str:
+    if NOT_ABOUT_PAY.search(title):
+        return "procedural"
+    if GIVES_PERMISSION.search(title):
+        return "permit"
     hay = f" {title} {purpose} ".lower()
-    for category, kws in CATEGORY_RULES:
-        if any(kw in hay for kw in kws):
+    for category, words in CATEGORY_WORDS:
+        if category == "personnel-out" and (ENDS_AGREEMENT.search(title) or ENDS_LEAVE.search(title)):
+            continue
+        if words.search(hay):
             return category
     return "procedural"
 
@@ -1109,6 +1280,8 @@ CLAUSE_WORD = re.compile(r"\b(WHEREAS|RESOLVED)\b")
 # "...to accept funds from Suffolk County Office for the Aging ... in an amount
 # not to exceed $408,211.00" (2026-255) reads "not to exceed" and is money IN.
 STATED_ROLES: list[tuple[str, re.Pattern]] = [
+    # The one kind of license the Town buys: ASCAP's and SESAC's, for the music it plays (2026-45, 2026-80).
+    ("cost", re.compile(r"\bASCAP\b|\bSESAC\b|\bBMI\b")),
     # Coverage a third party must carry. Not money the Town pays or receives.
     ("insurance", re.compile(r"insur|polic(?:y|ies)\s+limit|per\s+occurrence|aggregate|additional\s+insured", re.I)),
     # A developer's security the Town holds or releases.
@@ -1267,8 +1440,13 @@ def statement_below_table(funding: dict | None, amounts: list[dict]) -> dict | N
 # counts: the table is then the only record of it.
 
 
+# 917 is the State's account code for unassigned fund balance. One table uses it: "FROM A01-917-000-00000 Unassigned Fund Balance
+# $500.00" (2026-23).
+TABLE_BALANCE_OBJECTS = (FUND_BALANCE_OBJECT, "917")
+
+
 def table_fund_balance(body: str) -> list[dict]:
-    """Every 9999 account the resolution's RESOLVED clauses name, with the
+    """Every 9999 or 917 account the resolution's RESOLVED clauses name, with the
     first dollar figure after it and the row as printed, whitespace collapsed.
 
     A row runs from the account code to its figure, wrapped labels included
@@ -1286,7 +1464,7 @@ def table_fund_balance(body: str) -> list[dict]:
     for i, m in enumerate(hits):
         code = re.sub(r"\s+", "", m.group(1))
         parts = code.split("-")
-        if len(parts) < 2 or parts[1] != FUND_BALANCE_OBJECT:
+        if len(parts) < 2 or parts[1] not in TABLE_BALANCE_OBJECTS:
             continue
         tail = resolved[m.end(): hits[i + 1].start() if i + 1 < len(hits) else len(resolved)]
         end = TABLE_END.search(tail)
@@ -1384,7 +1562,11 @@ def adopted_draws(funding: dict | None, table: list[dict] | None) -> list[dict]:
         codes = {a["fund"] for a in own}
         named_codes |= codes
         priced = [a["amount"] for a in own if a.get("amount") is not None]
-        rows = [t for t in table or [] if t["fund"] in codes and t.get("reads") in (None, "draw")]
+        printed = [t for t in table or [] if t["fund"] in codes]
+        rows = [t for t in printed if t.get("reads") in (None, "draw")]
+        # The adopted table only puts money back into this balance, or swaps it, so the line on the form is not a draw (2026-937).
+        if printed and not rows:
+            continue
         statement = round(sum(priced), 2) if priced else None
         voted = round(sum(t["amount"] for t in rows), 2) if rows else None
         out.append({
@@ -1495,7 +1677,7 @@ def signoff(block_text: str) -> dict | None:
 # out, never inferred. Terminations and discipline name only a payroll file
 # number and are left to etl/build_personnel_actions.py, which gates names.
 
-PERSONNEL_CATEGORIES = ("personnel", "personnel-out", "appointment-volunteer")
+PERSONNEL_CATEGORIES = ("personnel", "personnel-out", "board-seat", "appointment-volunteer")
 
 PT_MONTH = r"(?:January|February|March|April|May|June|July|August|September|October|November|December)"
 PT_DATE = rf"{PT_MONTH}\.?\s+\d{{1,2}}(?:st|nd|rd|th)?,?\s+20\d\d(?!\d)"
@@ -1508,7 +1690,8 @@ BOARD_WORDS = re.compile(
 NOT_A_BOARD = re.compile(r"\bTown Board\b(?! Coordinator)", re.I)
 # Professionals retained by resolution (counsel, advisers, hearing officers) are
 # contracts, not jobs; /contracts/ covers them.
-PROFESSIONAL = re.compile(r"Counsel|Financial Advis|Legal Representation|Hearing Officer|Professional Services|Marriage Officer|\bAgreement\b|\bFirm\b", re.I)
+# A Youth Counselor is on staff; bond counsel is not.
+PROFESSIONAL = re.compile(r"\bCounsel\b|Financial Advis|Legal Representation|Hearing Officer|Professional Services|Marriage Officer|\bAgreement\b|\bFirm\b", re.I)
 PT_SEPARATION = (
     ("retirement", re.compile(r"\bretire", re.I)),
     ("resignation", re.compile(r"\bresign", re.I)),
@@ -1548,7 +1731,8 @@ def _operative(flat: str) -> str:
 
 def _pay(text: str) -> dict | None:
     """The rate the resolution sets, as it states it."""
-    if re.search(r"\bunpaid\b|without compensation|no compensation", text, re.I):
+    # An "unpaid leave of absence" until the police academy starts is not the job's rate of pay.
+    if re.search(r"\bunpaid\b(?!\s+leave)|without compensation|no compensation", text, re.I):
         return {"basis": "unpaid", "amount": 0}
     if re.search(r"no change to (?:his|her|their|the)?\s*(?:current )?salar", text, re.I):
         return {"basis": "no-change", "amount": None}
@@ -1586,9 +1770,12 @@ def _effective(text: str) -> tuple[str | None, str | None]:
     if period:
         return pt_iso(period.group(1)), pt_iso(period.group(2))
     start = re.search(rf"effective\s+(?:date\s+of\s+|on\s+|as of\s+|today,?\s+|close of business,?\s+)?({PT_DATE})", text, re.I) \
+        or re.search(rf"\bwill\s+start\s+as\b[^.;$]{{0,80}}?\bon\s+({PT_DATE})", text, re.I) \
         or re.search(rf"(?:commenc\w*|deemed to have commenced)\s+(?:on\s+)?({PT_DATE})", text, re.I) \
         or re.search(rf"\bas of\s+({PT_DATE})", text, re.I)
-    end = re.search(rf"(?:through|expir\w*\s+(?:on\s+)?|set to expire\s+(?:on\s+)?|until)\s*({PT_DATE})", text, re.I)
+    # "On an unpaid leave until June 8, 2026" says when the pay starts, not when the job ends.
+    ends = re.sub(rf"\bunpaid\s+leave(?:\s+of\s+absence)?\s+until\s+{PT_DATE}", "", text, flags=re.I)
+    end = re.search(rf"(?:through|expir\w*\s+(?:on\s+)?|set to expire\s+(?:on\s+)?|until)\s*({PT_DATE})", ends, re.I)
     return (pt_iso(start.group(1)) if start else None), (pt_iso(end.group(1)) if end else None)
 
 
@@ -1600,18 +1787,29 @@ def _position(text: str) -> str | None:
     return title[:1].upper() + title[1:] if title else None
 
 
+PT_NAME = r"[A-Z][a-z'’.-]+(?:\s+[A-Z]\.?)?\s+(?:Mc|Mac)?[A-Z][a-z'’-]+(?:-[A-Z][a-z'’-]+)?(?:\s+(?:Jr|Sr|II|III|IV)\.?)?"
+
+
+def _on_leave(text: str) -> int:
+    """How many the clause appoints and puts on unpaid leave until the police academy's next class."""
+    m = re.search(rf"((?:{PT_NAME},?\s+(?:and\s+)?)+)(?:are|is)\s+hereby\s+appointed\b[^;]{{0,160}}?\bunpaid\s+leave\s+of\s+absence\s+until\b", text)
+    return len(re.findall(PT_NAME, m.group(1))) if m else 0
+
+
 def _people(text: str, title: str) -> int | None:
-    """How many people the clause appoints, from the names it lists."""
-    word = re.search(r"\b(?:Appoints|Hires|Rehires)\s+(Two|Three|Four|Five|Six|Seven|Eight|Nine|Ten)\b", title, re.I)
+    """How many people the clause appoints, from the names it lists; None where it points to an attached list instead."""
+    if re.search(r"\battached\s+list\s+of\b", text, re.I):
+        return None
+    word = re.search(r"\b(?:Appoints|Hires|Rehires|Promotes)\s+(Two|Three|Four|Five|Six|Seven|Eight|Nine|Ten)\b", title, re.I)
     if word:
         return ["two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"].index(word.group(1).lower()) + 2
-    NAME = r"[A-Z][a-z'’.-]+(?:\s+[A-Z]\.?)?\s+[A-Z][a-z'’-]+(?:-[A-Z][a-z'’-]+)?(?:\s+(?:Jr|Sr|II|III|IV)\.?)?"
-    listed = re.findall(rf"({NAME})\s+effective\s+{PT_DATE}", text)
+    listed = re.findall(rf"({PT_NAME})\s+effective\s+{PT_DATE}", text)
     if len(listed) > 1:
         return len(listed)
-    passive = re.search(rf"((?:{NAME},?\s+(?:and\s+)?)+)(?:are|is)\s+hereby\s+appointed", text)
+    # Six police officers can be appointed in three clauses, so every one counts.
+    passive = {n for m in re.finditer(rf"((?:{PT_NAME},?\s+(?:and\s+)?)+)(?:are|is)\s+hereby\s+(?:appointed|promoted)", text) for n in re.findall(PT_NAME, m.group(1))}
     if passive:
-        return max(1, len(re.findall(NAME, passive.group(1))))
+        return len(passive)
     m = re.search(r"(?:hereby\s+)?(?:appoints?|appointment of|rehires?|promotion of)\s*:?\s+(.{3,260}?)(?=\s+(?:to the (?:position|title|rank)|as\b|effective\b|and sets\b|to the\b)|;)", text, re.I)
     if not m:
         return 1
@@ -1643,6 +1841,9 @@ def board_name(text: str) -> str | None:
 def personnel_terms(title: str, body: str) -> dict | None:
     """The personnel action a resolution's own words take, or None."""
     if re.match(r"(?:Establishes|Ratifies Name Change|Increases|Changes the Name)\b", title, re.I):
+        return None
+    # Naming the Town's official newspaper, or ending a license agreement, puts nobody in or out of a job.
+    if NOT_ABOUT_PAY.search(title) or ENDS_AGREEMENT.search(title):
         return None
     flat = _flat(body)
     text = _operative(flat)
@@ -1721,14 +1922,17 @@ def personnel_terms(title: str, body: str) -> dict | None:
             "quote": text[:420],
         }
     for kind, pat in PT_HIRE:
-        if pat.search(title) or (kind == "appointment" and pat.search(text[:200])):
-            if kind == "appointment" and not re.search(r"appoint|hire", head, re.I):
-                continue
+        # "Appoints an Account Clerk" can be a vote that "removes the provisional status" of someone already in the job.
+        if pat.search(title) or (kind == "appointment" and pat.search(text[:200])) or (kind == "status-change" and re.search(r"\bremov\w+\s+(?:the|his|her|their)\s+provisional\s+status", text, re.I)):
             pay = _pay(text)
             position = _position(text)
             heading = re.search(r"\b(?:Appoints|Hires|Promotes|Reclassifies)\s+(?:(?:an|a|two|three|four)\s+)?(.{3,70}?)\s+(?:to\s+the\b|$)", title, re.I)
             if heading and (not position or (heading.group(1).lower().startswith(position.lower()) and len(heading.group(1)) > len(position))):
                 position = heading.group(1).strip()
+            if not position:
+                # "Approves a Temporary Part-time Account Clerk" names the job in its title alone.
+                approved = re.search(r"\bApproves\s+an?\s+(?:(?:temporary|part-?\s?time|seasonal)\s+)+([A-Z].{2,60})$", title.strip(), re.I)
+                position = approved.group(1).strip() if approved else None
             moved_from = None
             if kind in ("promotion", "reclassification"):
                 move = re.search(
@@ -1748,6 +1952,7 @@ def personnel_terms(title: str, body: str) -> dict | None:
                 "pay": pay,
                 "partTime": bool(re.search(r"part-?\s?time|call-?\s?in|seasonal|temporary|intern", f"{title} {text}", re.I)),
                 "people": _people(text, title) if kind not in ("salary-adjustment",) else None,
+                **({"onLeave": _on_leave(text)} if _on_leave(text) else {}),
                 "quote": text[:420],
             }
     return None
@@ -1797,7 +2002,8 @@ def parse_packet(text: str) -> list[dict]:
             "tableFundBalance": table_row_reads(table_fund_balance(body), tables),
             "budgetTables": tables,
             "signoff": signoff(b),
-            "personnel": personnel_terms(title, body),
+            "personnel": (terms := personnel_terms(title, body)),
+            "ownWords": own_words(title, body, terms),
         })
     return out
 
@@ -1856,6 +2062,7 @@ def derived_summary(resolutions: list[dict]) -> dict:
     these come from the parse attached to every merged resolution, so they are
     recomputed for it too; kept from the hand file, they would be missing."""
     funding = [r.get("funding") or {} for r in resolutions]
+    drawn = [d for d in (adopted_draws(r.get("funding"), r.get("tableFundBalance")) for r in resolutions) if d]
     stated_no = [r for r in resolutions if r.get("statedCost") and r.get("townFiscalImpact") == "No"]
     largest = max(stated_no, key=lambda r: r["statedCost"], default=None)
     return {
@@ -1866,19 +2073,9 @@ def derived_summary(resolutions: list[dict]) -> dict:
         "accountEvidence": sum(1 for r in resolutions if (r.get("realistic") or {}).get("evidence") == "account-code"),
         # A resolution whose section G names no fund-balance account but whose
         # adopted table draws on one counts too (table_row_reads).
-        "fundBalanceDraws": sum(
-            1 for r in resolutions
-            if (r.get("funding") or {}).get("drawsFundBalance")
-            or any(not d["named"] for d in adopted_draws(r.get("funding"), r.get("tableFundBalance")))),
-        # At the figure the Board adopted: section G's draws, moved to the
-        # budget table's figure where it puts a different one on a fund's 9999
-        # account (2026-765).
-        "fundBalanceDrawTotal": round(
-            sum(f.get("fundBalanceDraw") or 0 for f in funding)
-            + sum(d["table"] - (d["statement"] or 0)
-                  for r in resolutions
-                  for d in table_corrections(adopted_draws(r.get("funding"), r.get("tableFundBalance")))),
-            2),
+        "fundBalanceDraws": len(drawn),
+        # At the figure the Board adopted, where the budget table and section G differ (2026-765).
+        "fundBalanceDrawTotal": round(sum(d["amount"] or 0 for draws in drawn for d in draws), 2),
         # Resolutions whose own text states a cost, and those of them the Town
         # answered "No" fiscal impact on.
         "statedCostResolutions": sum(1 for r in resolutions if r.get("statedCost")),
@@ -1908,7 +2105,7 @@ def build_meeting(date: str, packet_text: str) -> dict | None:
 
     by_number = {r.get("number"): r for r in meeting_res if r.get("number")}
     resolutions = []
-    for seq, p in enumerate(parsed, start=1):
+    for p in parsed:
         printed = p.get("printedNumber")
         matched = by_number.get(printed) if printed else None
         number_source = "printed" if matched else None
@@ -1916,17 +2113,26 @@ def build_meeting(date: str, packet_text: str) -> dict | None:
             matched = match_resolution(p["title"], meeting_res)
             number_source = "title" if matched else None
         category = classify(p["title"], p["purpose"])
+        # A seat on a board or committee is not a job, so it is kept out of the counts of hiring and pay.
+        if category == "personnel" and ((p.get("personnel") or {}).get("kind") or "").startswith("board-"):
+            category = "board-seat"
         funding = p.get("funding") or {}
         table_fb = p.get("tableFundBalance") or []
         draws = adopted_draws(funding, table_fb)
         realistic = apply_funding_evidence(
-            realistic_read(category, p["fiscalImpact"], p["title"]), funding, category, draws
+            realistic_read(category, p["fiscalImpact"], p["title"]), funding, category, draws,
+            comes_back(category, p["title"], p.get("personnel")),
         )
         # Section G's figure, corrected where the adopted table puts a
         # different one on a fund's 9999 account.
         amount = corrected_amount(funding.get("amount"), table_corrections(draws))
+        realistic = next_budget_read(realistic, p["fiscalImpact"], p["title"])
         if p.get("closesProject"):
             realistic = closeout_read(realistic, p["fiscalImpact"])
+        realistic = own_words_read(realistic, p["fiscalImpact"], p.get("ownWords"), category, p.get("personnel"), p.get("statedCost"), p.get("statedAmounts"))
+        # Nothing the Town answered "Yes" to is understated.
+        if p["fiscalImpact"] == "Yes" and realistic["flag"] == "understated":
+            realistic = {**realistic, "flag": "agrees"}
         vote = None
         if matched:
             vote = {
@@ -1940,10 +2146,17 @@ def build_meeting(date: str, packet_text: str) -> dict | None:
         number = (matched.get("number") if matched else None) or printed
         if number and (number_source is None or (number == printed and not (matched or {}).get("number"))):
             number_source = "printed"
+        # A packet can print one resolution's form two or three times (2026-175, 2026-227, 2026-452), once unsigned and again signed.
+        # It is still one resolution, so it is listed once, and it counts as signed if any copy is.
+        first = next((r for r in resolutions if number and number_source == "title" and (r["number"], r["title"]) == (number, p["title"])), None)
+        if first:
+            dated = [s for s in (first["signoff"], p.get("signoff")) if s]
+            first["signoff"] = {k: any(s[k] for s in dated) for k in ("preparerDated", "accountingDated")} if dated else None
+            continue
         resolutions.append({
             "number": number,
             "numberSource": number_source,
-            "seq": seq,
+            "seq": len(resolutions) + 1,
             "title": p["title"],
             "category": category,
             "townFiscalImpact": p["fiscalImpact"],
@@ -1985,8 +2198,9 @@ def build_meeting(date: str, packet_text: str) -> dict | None:
         },
         "method": (
             "Each resolution's Town 'Fiscal Impact Statement' answer (Yes/No and absorbed vs. detailed) is "
-            "transcribed as-published from the agenda packet, alongside a plain-English realistic read keyed on "
-            "the resolution's category. The amount comes from section G of the statement, where the preparer "
+            "transcribed as-published from the agenda packet, alongside a plain-English read. The Town's account codes and "
+            "the resolution's own words come first; where neither settles it, the read goes by the kind of vote and says "
+            "'likely'. The amount comes from section G of the statement, where the preparer "
             "wrote one. Where the budget table the Board adopted puts a different figure on a fund's Appropriated "
             "Fund Balance account, the table's figure is used, because the vote is the appropriation, and section "
             "G's is shown beside it. Separately, every dollar figure the resolution's own text states is listed and quoted, "
@@ -2016,6 +2230,10 @@ def agenda_packet_file_id(event: dict) -> int | None:
             return f.get("fileId")
     return None
 
+
+
+# The reads that say a vote commits the Town's money, whichever way the Town answered.
+COMMITS_MONEY = ("understated", "reserve-draw", "agrees", "future-debt", "recurring")
 
 
 def merge_hand_curated(date: str, parsed: dict) -> dict:
@@ -2081,10 +2299,9 @@ def merge_hand_curated(date: str, parsed: dict) -> dict:
     # drift from the hand amounts again: 2026-642's $7,212,941 was added to the
     # hand file in September and never reached its stored total. The hand
     # file's definition of dollars in play is kept -- the amounts on the
-    # resolutions it reads as understated or drawing reserves -- which
+    # resolutions it reads as committing the Town's money -- which
     # reproduces the $3,622,209 it was built with.
-    corrections = [r for r in out if r.get("amount")
-                   and (r.get("realistic") or {}).get("flag") in ("understated", "reserve-draw")]
+    corrections = [r for r in out if r.get("amount") and (r.get("realistic") or {}).get("flag") in COMMITS_MONEY]
     result["summary"] = {
         **(hand.get("summary") or {}),
         **count_summary(out),

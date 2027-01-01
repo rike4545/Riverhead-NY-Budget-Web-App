@@ -29,6 +29,7 @@ import {
   generalFundCommitments2026,
   committedTotal,
   otherTierGeneralFundDraws,
+  untieredGeneralFundDraws,
   otherTierDrawTotal,
   otherFundDraws,
   otherFundDrawTotal,
@@ -202,7 +203,7 @@ const listPhrase = (items: string[]) =>
 export const limits = [
   'These are appropriations, not expenditures. Adopting the resolution creates the authority to spend the money; whether it was then obligated or paid is a separate question this site does not track. An encumbrance in the accounting sense, a purchase order reserving part of an appropriation, happens later and is not published in a form this site reads.',
   `Only ${coverage.resolutionsWithAccounts} of the ${coverage.resolutionsWithStatement.toLocaleString()} resolutions with a parsed fiscal impact statement (${coverage.accountSharePct.toFixed(0)}%) itemise their accounts. The rest name a funding source without the account detail that identifies a fund balance draw, so a draw among them cannot be counted here. Every total on this page is a floor.`,
-  `${documentedDraws.length} of the ${chargedToFundBalanceCount} General Fund draws name no GASB 54 tier on the account itself. The object code alone does not distinguish Unassigned from Assigned or Committed, so an unnamed draw is treated as unassigned. That is by far the usual case, but it is an assumption rather than a fact from the record.`,
+  `${untieredGeneralFundDraws} of the ${chargedToFundBalanceCount} General Fund draws name no GASB 54 tier on the account itself. The object code alone does not distinguish Unassigned from Assigned or Committed, so an unnamed draw is treated as unassigned. That is by far the usual case, but it is an assumption rather than a fact from the record.`,
   'A draw split across two tiers is held out whole. The Meals on Wheels truck (2026-645) charges A01-9999 twice: $48,128.53 of Assigned Fund Balance for Senior Day Care and $31,871.47 of Appropriated Fund Balance. The rule that keeps Assigned money out of the unassigned cushion applies to the resolution rather than to each account, so all $80,000 sits in the reported-not-netted section. The $31,871.47 genuinely is unassigned, so the cushion is described as very slightly larger than the record supports. Splitting the draw by account would be more exact; this site does not do that yet.',
   ...(otherTierGeneralFundDraws.length
     ? [`${otherTierGeneralFundDraws.length === 1 ? 'One General Fund draw is' : `${otherTierGeneralFundDraws.length} General Fund draws are`} reported and deliberately not netted against the unassigned cushion, because the account itself names another GASB 54 tier: ${listPhrase(otherTierGeneralFundDraws.map((d) => `resolution ${d.number ?? '\u2014'} (${usd(d.amount)}, ${d.tiers.join(' and ')} fund balance)`))}. They are money spent by Board votes, but they do not come out of the unassigned tier this site measures the cushion on.`]

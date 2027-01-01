@@ -10,16 +10,16 @@
  },
  "through": "2026-12-15",
  "counts": {
-  "applied": 108,
+  "applied": 109,
   "byMethod": {
-   "resolution table": 107,
+   "resolution table": 108,
    "section G": 1
   },
   "superseded": 1,
   "otherBudgets": 7,
-  "needsReview": 7,
+  "needsReview": 6,
   "notAdopted": 0,
-  "accountsChanged": 213,
+  "accountsChanged": 214,
   "issues": 0
  },
  "funds": [
@@ -28,10 +28,10 @@
    "operating": true,
    "adoptedAppropriations": 69113159.0,
    "adoptedRevenues": 69113159.0,
-   "appropriationChange": 4661597.83,
-   "revenueChange": 5325788.28,
-   "amendedAppropriations": 73774756.83,
-   "amendedRevenues": 74438947.28
+   "appropriationChange": 4662097.83,
+   "revenueChange": 5326288.28,
+   "amendedAppropriations": 73775256.83,
+   "amendedRevenues": 74439447.28
   },
   {
    "fund": "A04",
@@ -775,13 +775,18 @@
    "operatingFund": true,
    "changes": [
     {
+     "number": "2026-23",
+     "date": "2026-01-06",
+     "delta": 500.0
+    },
+    {
      "number": "2026-930",
      "date": "2026-10-20",
      "delta": 480.0
     }
    ],
-   "netChange": 480.0,
-   "amended": 12480.0
+   "netChange": 980.0,
+   "amended": 12980.0
   },
   {
    "code": "A01-7-7310-450-000-00000",
@@ -928,6 +933,25 @@
    ],
    "netChange": 2088777.0,
    "amended": 5143627.0
+  },
+  {
+   "code": "A01-917-000-00000",
+   "fund": "A01",
+   "kind": "revenue",
+   "name": "FROM Unassigned Fund Balance",
+   "adopted": null,
+   "inAdoptedBudget": false,
+   "operatingFund": true,
+   "changes": [
+    {
+     "number": "2026-23",
+     "date": "2026-01-06",
+     "delta": 500.0
+    }
+   ],
+   "netChange": 500.0,
+   "amended": 500.0,
+   "note": "Not a line in the 2026 adopted budget; starts at $0."
   },
   {
    "code": "A01-9999-000-00000-0",
@@ -4745,6 +4769,43 @@
    }
   },
   {
+   "number": "2026-23",
+   "date": "2026-01-06",
+   "title": "Authorizes Eagle Scout Project",
+   "category": "procedural",
+   "method": "resolution table",
+   "lines": [
+    {
+     "code": "A01-917-000-00000",
+     "name": "FROM Unassigned Fund Balance",
+     "kind": "revenue",
+     "side": "from",
+     "changes": "revenue",
+     "delta": 500.0,
+     "source": "savings"
+    },
+    {
+     "code": "A01-7-7110-415-000-00000",
+     "name": "TO Parks – Supplies",
+     "kind": "appropriation",
+     "side": "to",
+     "changes": "appropriation",
+     "delta": 500.0
+    }
+   ],
+   "impact": {
+    "spendingAdded": 500.0,
+    "movedFromOtherLines": 0,
+    "newMoney": {
+     "savings": 500.0
+    },
+    "revenueReduced": 0,
+    "funds": [
+     "A01"
+    ]
+   }
+  },
+  {
    "number": "2026-61",
    "date": "2026-01-21",
    "title": "Water District Capital Project 82601 Q’Doba Restaurant 949 Old Country Rd Budget Adoption",
@@ -4838,7 +4899,7 @@
    "number": "2026-63",
    "date": "2026-01-21",
    "title": "Amends Town Board Resolution 2026-17",
-   "category": "appointment-volunteer",
+   "category": "procedural",
    "method": "resolution table",
    "lines": [
     {
@@ -9826,16 +9887,6 @@
  ],
  "needsReview": [
   {
-   "number": "2026-23",
-   "date": "2026-01-06",
-   "title": "Authorizes Eagle Scout Project",
-   "category": "procedural",
-   "reasons": [
-    "Account A01-917-000-00000 is not in a shape this reader knows.",
-    "Its fiscal impact statement lists no accounts."
-   ]
-  },
-  {
    "number": "2026-598",
    "date": "2026-06-16",
    "title": "2025 Budget Transfers",
@@ -9879,7 +9930,7 @@
    "number": "2026-963",
    "date": "2026-10-20",
    "title": "Authorizes Highway Department Charge Back To Riverhead Water District For Site Work At The Riverhead Water District Wading River Above Ground Storage Tank",
-   "category": "fees",
+   "category": "procedural",
    "reasons": [
     "The resolution prints no budget-adjustment table.",
     "Some of its accounts are listed without an amount."

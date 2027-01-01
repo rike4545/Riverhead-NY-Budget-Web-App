@@ -54,13 +54,13 @@ export function budgetChangeReason(title: string, accounts: ChangeAccount[], dra
 /**
  * What kind of money a revenue account is, from its revenue code: the second
  * segment, 2705 in A01-2705-000-00000-7. 9999 is the Town's Appropriated Fund
- * Balance; 57xx are bond and note proceeds; 50xx are transfers from other Town
+ * Balance, and 917 is the State's code for unassigned fund balance; 57xx are bond and note proceeds; 50xx are transfers from other Town
  * funds; 3xxx and 4xxx are State and federal aid; 2705 and 2706 are gifts,
  * donations and county aid as the Town labels them.
  */
 export function sourceOf(revenueAccount: string): Source {
   const code = revenueAccount.split('-')[1] ?? ''
-  if (code === '9999') return 'savings'
+  if (code === '9999' || code === '917') return 'savings'
   if (code.startsWith('57')) return 'borrowed'
   if (code.startsWith('50')) return 'moved'
   if (code.startsWith('3') || code.startsWith('4') || code === '2705' || code === '2706') return 'grants'

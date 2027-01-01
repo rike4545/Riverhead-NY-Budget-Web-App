@@ -997,6 +997,22 @@ and committees.
 - [2003 and 2024 plans compared](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/comprehensive-plans/)
 
 #### Corrected
+- **How many "no fiscal impact" answers look wrong** (`/fiscal-impact`). The page said 270 of
+  the Town's 752 "no" answers plainly move money, and that 154 of its "yes" answers draw on
+  reserves or borrowing. Both counts came from the kind of vote alone, so they took in seats
+  on committees and trainings "at no cost to the Town". They also missed a few, such as a bond
+  of up to $1,880,000 for a highway garage. Read against each resolution's own words, its
+  account codes and its budget table, the counts are 90 and 33.
+- **Staff hired in 2026** (`/predict-2027`). The page said the Board had hired 46 people and
+  42 had left. It had counted people who only changed Town jobs, and missed six police
+  officers. It is 44 hired and 38 gone, which leaves about 333 salaried staff.
+- **Savings on the tax cap letter page** (`/tax-cap-letter`). It gave the General Fund's
+  savings as 0.4% of the budget and the Town's policy floor as 0.15%. They are 41.7% and 15%.
+- **A budget change read backwards** (`/fiscal-impact`). Amendment 3 to the 2027 budget lowers
+  the use of savings by $70,000. The October 20 meeting had counted it as a draw.
+- **Yearly reports called late on New Year's Day** (`/data-quality`). State law gives a town of
+  20,000 people or more 120 days after the year ends to file its annual report, so the page now
+  waits until after April 30.
 - **Job titles from 2018 to 2021.** The Town's payroll report has no titles for those years,
   and the payroll page had filled many in with a job the person held later. They now come from
   the Board's own resolutions at the time, found through the Town Clerk's yearly index: 2,119

@@ -31,7 +31,8 @@ const GENERAL_FUND = 'General Fund'
  * G's 9999 lines grouped by fund, each group replaced by the adopted table's
  * rows in the same fund where the ETL read any (a row read as a return or a
  * swap aside), then each fund section G does not name where the table moves a
- * 9999 row into spending (reads "draw"). null where nothing is priced.
+ * 9999 row into spending (reads "draw"). null where nothing is priced. A fund
+ * whose rows in the table are all returns or swaps is not drawn on (2026-937).
  */
 function adoptedByFund(r) {
   const names = r.funding?.fundBalanceFunds ?? []
@@ -47,11 +48,14 @@ function adoptedByFund(r) {
       if (a.amount != null) g.amounts.push(a.amount)
       groups.set(fund, g)
     })
-  const out = new Map(Array.from(groups, ([fund, g]) => {
-    const rows = (r.tableFundBalance ?? []).filter((t) => g.codes.has(t.fund) && t.reads !== 'return' && t.reads !== 'swap').map((t) => t.amount)
+  const out = new Map()
+  for (const [fund, g] of groups) {
+    const printed = (r.tableFundBalance ?? []).filter((t) => g.codes.has(t.fund))
+    const rows = printed.filter((t) => t.reads !== 'return' && t.reads !== 'swap').map((t) => t.amount)
+    if (printed.length && !rows.length) continue
     const used = rows.length ? rows : g.amounts
-    return [fund, used.length ? used.reduce((s, n) => s + n, 0) : null]
-  }))
+    out.set(fund, used.length ? used.reduce((s, n) => s + n, 0) : null)
+  }
   for (const t of r.tableFundBalance ?? []) {
     if (t.reads !== 'draw' || named.has(t.fund)) continue
     const fund = t.fundName ?? t.fund
@@ -60,7 +64,7 @@ function adoptedByFund(r) {
   return out
 }
 /** An adopted draw, by section G or by the adopted table alone. */
-const isDraw = (r) => r.funding?.drawsFundBalance === true || (r.tableFundBalance ?? []).some((t) => t.reads === 'draw')
+const isDraw = (r) => adoptedByFund(r).size > 0
 
 // ── 1. The split, on made-up statements ──────────────────────────────────────
 const line = (code, amount, kind = 'revenue') => ({ code, kind, fund: code.split('-')[0], amount })
@@ -153,6 +157,18 @@ const cases = [
     table: [row('DA1-9999-000-00000-0', 171284.25, 'draw', 'Highway Fund'), row('ES7-9999-000-00000-0', 650000, 'draw', 'Sewer Denitrification Reserve (ES7)')],
     want: [{ fund: 'Highway Fund', amount: 171284.25, unpricedLines: 0 }, { fund: 'Sewer Denitrification Reserve (ES7)', amount: 650000, unpricedLines: 0 }],
   },
+  {
+    name: 'a fund balance line the adopted table lowers (2026-937)',
+    funding: statement([line('A01-9999-000-00000-0', 70000)], [GENERAL_FUND]),
+    table: [row('A01-9999-000-00000-0', 70000, 'return', GENERAL_FUND)],
+    want: [],
+  },
+  {
+    name: 'the State code for unassigned fund balance (2026-23)',
+    funding: null,
+    table: [row('A01-917-000-00000', 500, 'draw', GENERAL_FUND)],
+    want: [{ fund: GENERAL_FUND, amount: 500, unpricedLines: 0 }],
+  },
 ]
 for (const c of cases) {
   const entries = drawsByFund(c.funding, c.table ?? [])
@@ -197,7 +213,7 @@ for (const { slug, r } of draws) {
   if (new Set(funds).size !== funds.length) fail(`${r.number}: a fund appears twice in its split`)
   const adopted = adoptedByFund(r)
   if (adopted.size !== entries.length) fail(`${r.number}: ${entries.length} entries for ${adopted.size} funds`)
-  const namedFunds = new Set(lines.map((l) => l.fundName)).size
+  const namedFunds = new Set(lines.map((l) => l.fundName).filter((fund) => adopted.has(fund))).size
   if (entries.filter((e) => e.named).length !== namedFunds) fail(`${r.number}: ${entries.filter((e) => e.named).length} entries marked as named for ${namedFunds} section G funds`)
   for (const t of r.tableFundBalance ?? []) {
     if (!['draw', 'return', 'swap', null].includes(t.reads)) fail(`${r.number}: table row ${t.code} has no read (${t.reads})`)

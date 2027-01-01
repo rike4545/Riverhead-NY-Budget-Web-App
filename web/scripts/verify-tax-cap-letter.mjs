@@ -68,6 +68,18 @@ else {
   for (const figure of [usd(benefitGrowth2027), usd(REFUSE_2027.tentative2027)]) {
     if (!html.includes(figure)) fail(`The built page does not show ${figure}`)
   }
+  // The savings sentence gives dollars and shares of the same budget, so the shares can be worked out from the dollars. Until January 2027
+  // it printed the shares as 0.4%, 0.3% and 0.15%: fractions with a percent sign.
+  const words = html.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ')
+  const savings = words.match(/ended 2025 with \$([\d,]+) of unassigned fund balance, according to its audit: ([\d.]+)% of the \$([\d,]+) 2026 General Fund budget\. .*?at most \$([\d,]+) is left, ([\d.]+)%\. The Town’s own policy floor is ([\d.]+)%\./)
+  if (!savings) fail('The built page no longer gives its savings sentence in the form this check reads')
+  else {
+    const [, opening, openingShare, budget, left, leftShare, floor] = savings
+    const share = (n) => ((money(n) / money(budget)) * 100).toFixed(1)
+    if (openingShare !== share(opening)) fail(`The page says savings were ${openingShare}% of the budget; $${opening} of $${budget} is ${share(opening)}%`)
+    if (leftShare !== share(left)) fail(`The page says ${leftShare}% is left; $${left} of $${budget} is ${share(left)}%`)
+    if (floor !== '15') fail(`The page gives the policy floor as ${floor}%; Resolution 918 of 2011 sets 15%`)
+  }
   if (adoptedGrowth !== null) {
     const i = html.indexOf('data-adopted-benefits')
     const said = i === -1 ? '' : html.slice(i, html.indexOf('</span>', i))

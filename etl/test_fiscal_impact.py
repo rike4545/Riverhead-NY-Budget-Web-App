@@ -392,6 +392,12 @@ class AdoptedTable(unittest.TestCase):
         self.assertEqual(adopted_draws(g_lines(("CM5-9999-000-00000-8", None), funds=["Community Preservation — capital"]),
                                        t_rows(("CM5-9999-000-00000-8", 25000.0)))[0]["amount"], 25000.0)
 
+    def test_the_state_code_for_unassigned_fund_balance(self):
+        # 2026-23, January 6, 2026, answered "No": $500 for an Eagle Scout's kiosk at Carter Park.
+        row = table_fund_balance("RESOLVED, that the Supervisor be, and is hereby authorized to establish the following budget adjustments; FROM "
+                                 "A01-917-000-00000 Unassigned Fund Balance $500.00 TO A01-7-7110-415-000-00000 Parks – Supplies $500.00 And be it further")
+        self.assertEqual([(r["code"], r["name"], r["amount"]) for r in row], [("A01-917-000-00000", "Unassigned Fund Balance", 500.0)])
+
     def test_the_legal_fees_transfer_counts_what_the_board_adopted(self):
         meeting = build_meeting("2099-01-01", LEGAL_FEES_PACKET)
         r = meeting["resolutions"][0]
@@ -498,6 +504,14 @@ class TableSides(unittest.TestCase):
         self.assertEqual([(d["fund"], d["table"], d["named"]) for d in named],
                          [("General Fund", 100.0, True), ("Sewer Denitrification Reserve (ES7)", 650000.0, False)])
 
+    def test_a_line_the_adopted_table_lowers_is_not_a_draw(self):
+        # 2026-937, October 20, 2026: "additional reductions to the property tax levy and appropriated fund balance for 2027".
+        lowered = [{**t_rows(("A01-9999-000-00000-0", 70000.0))[0], "reads": "return", "fundName": "General Fund"}]
+        named = g_lines(("A01-9999-000-00000-0", 70000.0), funds=["General Fund"])
+        self.assertEqual(adopted_draws(named, lowered), [])
+        summary = derived_summary([{"funding": {**named, "drawsFundBalance": True, "fundBalanceDraw": 70000.0}, "tableFundBalance": lowered}])
+        self.assertEqual((summary["fundBalanceDraws"], summary["fundBalanceDrawTotal"]), (0, 0))
+
     def test_the_vactor_truck_is_counted_from_the_table(self):
         meeting = build_meeting("2099-01-01", VACTOR_PACKET)
         r = meeting["resolutions"][0]
@@ -507,9 +521,30 @@ class TableSides(unittest.TestCase):
         self.assertEqual(r["amount"], 650000.0)
         self.assertEqual((r["realistic"]["flag"], r["realistic"]["evidence"]), ("reserve-draw", "adopted-table"))
         self.assertTrue(r["realistic"]["reason"].startswith(
-            "The budget table the Board adopted moves $650,000 out of Appropriated Fund Balance in the "
+            "The budget table the Board adopted moves $650,000 out of fund balance in the "
             "Sewer Denitrification Reserve (ES7) and into spending lines"))
         self.assertEqual((meeting["summary"]["fundBalanceDraws"], meeting["summary"]["fundBalanceDrawTotal"]), (1, 650000.0))
+
+
+class RepeatedForms(unittest.TestCase):
+    def test_a_form_printed_twice_is_one_resolution(self):
+        # 2026-227's form is in the April 7 packet three times: once without the Accounting Office's date, twice with it.
+        form = lambda title, number, accounting: {
+            "title": title, "purpose": title, "fiscalImpact": "No", "treatment": "described", "funding": {}, "printedNumber": number,
+            "signoff": {"preparerDated": True, "accountingDated": accounting}}
+        parsed = [form("Extends Bid for Auto Parts", "2099-7", False), form("Extends Bid for Auto Parts", None, True), form("Extends Bid for Hardware", "2099-8", False)]
+        meeting = {"resolutions": [{"number": "2099-7", "title": "Extends Bid for Auto Parts", "adopted": True}, {"number": "2099-8", "title": "Extends Bid for Hardware", "adopted": True}]}
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(parse_fiscal_impact, "MEETINGS", Path(tmp)), \
+                mock.patch.object(parse_fiscal_impact, "parse_packet", lambda _: parsed):
+            (Path(tmp) / "2099-01-01.json").write_text(json.dumps(meeting), encoding="utf-8")
+            out = build_meeting("2099-01-01", "")
+        self.assertEqual([(r["number"], r["seq"], r["signoff"]["accountingDated"]) for r in out["resolutions"]], [("2099-7", 1, True), ("2099-8", 2, False)])
+        self.assertEqual((out["summary"]["total"], out["summary"]["markedNo"]), (2, 2))
+
+    def test_no_published_meeting_lists_a_resolution_twice(self):
+        for f in sorted(MEETINGS.glob("2026-*-fiscal.json")):
+            listed = [(r["number"], r["title"]) for r in json.loads(f.read_text(encoding="utf-8"))["resolutions"] if r["number"]]
+            self.assertEqual(len(listed), len(set(listed)), f.name)
 
 
 class Summaries(unittest.TestCase):
@@ -530,7 +565,7 @@ class Summaries(unittest.TestCase):
         }
         parsed = {"resolutions": [
             {"number": "2026-634", "amount": None, "statedAmounts": [], "statedCost": None, "statementBelowTable": None,
-             "funding": {"accounts": [{}], "drawsFundBalance": True, "fundBalanceDraw": 227683.0}},
+             "funding": {**g_lines(("EW1-9999-000-00000-0", 227683.0), funds=["Water District"]), "drawsFundBalance": True, "fundBalanceDraw": 227683.0}},
             {"number": "2026-641", "amount": None, "statedCost": 660000.0, "statementBelowTable": None,
              "statedAmounts": [{"amount": 660000.0, "role": "cost", "clause": "resolved", "quote": "$660,000"}],
              "funding": {"accounts": [{}]}},
@@ -566,6 +601,200 @@ class Summaries(unittest.TestCase):
         r = lambda answer, flag: {"townFiscalImpact": answer, "realistic": {"flag": flag}}
         s = count_summary([r("No", "understated"), r("No", "reserve-draw"), r("Yes", "reserve-draw"), r("No", "neutral")])
         self.assertEqual((s["markedNo"], s["understated"], s["understatedMarkedNo"]), (3, 3, 2))
+
+
+class OwnWords(unittest.TestCase):
+    """The resolution's own words come before a guess from what kind of vote it is. Each case quotes the Town's resolution."""
+
+    @staticmethod
+    def read(title, body, answer="No", purpose=""):
+        p = parse_fiscal_impact
+        terms = p.personnel_terms(title, body)
+        category = p.classify(title, purpose)
+        if category == "personnel" and ((terms or {}).get("kind") or "").startswith("board-"):
+            category = "board-seat"
+        realistic = p.apply_funding_evidence(p.realistic_read(category, answer, title), {}, category)
+        return category, p.own_words_read(realistic, answer, p.own_words(title, body, terms), category, terms)
+
+    def test_a_keyword_starts_a_word(self):
+        # 2026-553, 2026-960, 2026-409 and 2026-1052: "termination" is in "Determination", "board" in "Outboard" and "rate" in both others.
+        c = parse_fiscal_impact.classify
+        self.assertEqual(c("Resolution Adopting Findings and Determination Pursuant to Article 2 of the Eminent Domain Procedure Law", ""), "procedural")
+        self.assertEqual(c("Authorizes Town Clerk to Publish and Post Notice to Bidders for Used 2008 or later Yamaha 9.9 HP Outboard Motor", ""), "procedural")
+        self.assertEqual(c("Extends Bid for Dry Hydrated Lime", ""), "contract")
+        self.assertEqual(c("Authorize Supervisor to Sign a Professional Services Agreement with Accelerated Information Systems, Inc.,", ""), "contract")
+        self.assertEqual(c("Ratifies Award of Bid for Twin Honda Outboard Motors, or Equal", ""), "capital")
+        self.assertEqual(c("Ratifies the Termination of a Maintenance Mechanic II", ""), "personnel-out")
+        self.assertEqual(c("Reappoints a Temporary Office Assistant to the Tax Receiver's Office", ""), "personnel")
+
+    def test_votes_that_release_or_pay_nobody(self):
+        c = parse_fiscal_impact.classify
+        for title in ("Police Disciplinary Charges", "Establishes Standard Work Day for Elected and Appointed Officials",
+                      "Appoints Official Print Newspaper for The Town of Riverhead 2027", "Ratifies the Extension of an Unpaid Leave of Absence",
+                      "Terminates Agreement Authorized by Resolution # 2026-795 and Ratifies Authorization for the Supervisor to Sign Replacement License"):
+            self.assertNotIn(c(title, ""), ("personnel", "personnel-out", "fees", "contract"), title)
+        # They come back from leave, so nobody left (2026-318); and a hire placed on leave is still a hire (2026-901).
+        self.assertEqual(c("Terminates LOA and Ratifies the Reappointment of Part-Time Police Officers", ""), "personnel")
+        self.assertEqual(c("Ratifies the Appointment of Part-time Police Officers and Places them on a Leave of Absence", ""), "personnel")
+
+    def test_a_committee_seat_costs_nothing_new(self):
+        # 2026-1082, December 15, 2026.
+        category, r = self.read("Reappoints Matt Wells to the Farmland Preservation Committee",
+            "RESOLVED, that the Town Board hereby reappoints Matt Wells to the Farmland Preservation Committee for a two (2) year term "
+            "effective December 31, 2026 to expire December 31, 2028; and be it further,")
+        self.assertEqual((category, r["flag"], r["evidence"]), ("board-seat", "fair", "resolution-text"))
+        self.assertIn("states no pay for the seat", r["reason"])
+        # The Zoning Board is paid, from the January list, whoever sits on it (2026-1088).
+        _, paid = self.read("Reappoints Otto Wittmeier To Serve As Chairman Of The Zoning Board Of Appeals Of The Town Of Riverhead",
+            "RESOLVED, that as of January 1, 2027, Otto Wittmeier is hereby reappointed Chairman of the Zoning Board of Appeals of the "
+            "Town of Riverhead for the calendar year 2027, at an annual salary as determined by the Town Board;")
+        self.assertIn("January salary resolution already set", paid["reason"])
+
+    def test_no_cost_to_the_town_is_quoted(self):
+        # 2026-28, January 6, 2026.
+        _, r = self.read("Authorizes Attendance at Seminar by Fire Marshal",
+            "RESOLVED, that the Town Board hereby authorizes Fire Marshal Liam Keating to attend the above-mentioned seminar at no cost "
+            "to the Town or the employee;")
+        self.assertEqual(r["flag"], "fair")
+        self.assertIn("\u201cno cost to the Town\u201d", r["reason"])
+        # 2026-20: the change order is in the recital.
+        _, r = self.read("Approves Sewer District Request For Change Order No. 1 Related To The Class A Biosolids Upgrade Project",
+            "WHEREAS, the Sewer District has reviewed the Change Order No. 1 (at no cost/no time change) along with H2M Architects; now, "
+            "RESOLVED, that the Town Supervisor be and is hereby authorized to execute Change Order No. 1;")
+        self.assertEqual((r["flag"], r["evidence"]), ("fair", "resolution-text"))
+
+    def test_the_towns_own_water_main_is_not_free(self):
+        # 2026-1105 sets a hearing on a main "at the sole cost of the Town of Riverhead and at no cost to the District".
+        body = ("WHEREAS, a petition has been filed for the lateral water main extension, Riverhead, New York, at the sole cost of the Town of "
+                "Riverhead and at no cost to the District; RESOLVED, that the Town Clerk publish a Notice of Public Hearing;")
+        hearing = parse_fiscal_impact.own_words("Resolution Calling Public Hearing Regarding a Capital Improvement for the Proposed Lateral Water Main Extension", body, None)
+        self.assertIn("public hearing", hearing["verdict"])
+        self.assertIsNone(parse_fiscal_impact.own_words("Order Establishing the Lateral Water Main Extension", body, None))
+
+    def test_a_salary_the_resolution_sets_bears_the_read_out(self):
+        # 2026-974, November 5, 2026, answered "No".
+        _, r = self.read("Appoints a Custodial Worker I",
+            "RESOLVED, that this Town Board hereby appoints Tyler Allen to the position of Custodial Worker I effective November 16, 2026 and "
+            "sets his salary at a rate of pay as found on Group 3, Step P of the CSEA Operational and Technical Salary Schedule which is $50,798.19 per annum;")
+        self.assertEqual((r["flag"], r["evidence"]), ("understated", "resolution-text"))
+        self.assertIn("$50,798.19 a year", r["reason"])
+
+    def test_hired_help_is_a_cost(self):
+        # 2026-1122 and 2026-400, both answered "No"; 2026-815, for the same kind of work, was answered "Yes" at $8,500.
+        for title in ("Authorizes Town Attorney To Retain Special Counsel For Perfection Of An Appeal",
+                      "Ratify Authorization for an Appraisal for a Portion of Property Commonly Known as Nassau County 4h Camp"):
+            category, r = self.read(title, "RESOLVED, that the Town Attorney is authorized")
+            self.assertEqual((category, r["flag"], r["evidence"]), ("contract", "understated", "category"), title)
+
+    def test_a_permission_is_not_a_grant_of_money(self):
+        # 2026-401, 2026-543 and 2026-749.
+        c = parse_fiscal_impact.classify
+        for title in ("Grants Special Permit Approval for the Special Permit Application Entitled Hampton Jitney Battery Energy Storage System",
+                      "Grants Approval for Site Plan Modification application entitled Riveredge, LLC",
+                      "Resolution Granting the State of New York Authority to Perform the Adjustment for the Owner and Agreeing to Maintain Facilities"):
+            self.assertEqual(c(title, ""), "permit", title)
+        self.assertEqual(c("Ratifies the Authorization for the Police Department to Apply for a Grant", ""), "grant")
+
+    def test_a_quiet_vote_that_states_a_cost(self):
+        p = parse_fiscal_impact
+        def read(category, title, body):
+            stated = p.stated_amounts(body)
+            return p.own_words_read(p.apply_funding_evidence(p.realistic_read(category, "No", title), {}, category), "No", None, category, None, p.stated_cost(stated), stated)
+        # 2026-45, January 6, 2026: the Town pays for the music it plays. The figure read as money coming in.
+        sesac = ("WHEREAS, SESAC LLC will provide a license granting permission to the Town of Riverhead to play all of the works of copyright holders "
+                 "SESAC LLC represents for a fee of $1,278.00 for calendar year 2026. NOW THEREFORE BE IT RESOLVED, that the Supervisor")
+        self.assertEqual([(a["role"], a["amount"]) for a in p.stated_amounts(sesac)], [("cost", 1278.0)])
+        r = read("permit", "Authorizes The Supervisor to Execute A 2026 Musical Works License Agreement With SESAC", sesac)
+        self.assertEqual((r["flag"], r["evidence"]), ("understated", "resolution-text"))
+        # 2026-328, April 7, 2026: a highway garage in Wading River.
+        r = read("procedural", "Resolution to Classify an Action Pursuant to SEQRA", "RESOLVED, the Town Board, subject to permissive referendum and "
+                 "separate adoption of bond authorization, approves a 10 year bond for the Highway Garage in such amount not to exceed $1,880,000.00;")
+        self.assertEqual(r["flag"], "understated")
+        self.assertIn("borrowing up to $1,880,000", r["reason"])
+        # A vote that states no cost stays as it is.
+        self.assertEqual(read("permit", "Approves Special Event", "RESOLVED, that the event is approved;")["flag"], "fair")
+
+    def test_a_yes_is_never_called_costless(self):
+        # 2026-995 adopted the 2027 budget, answered "Yes", and read "no direct levy cost identified".
+        p = parse_fiscal_impact
+        for category in ("procedural", "permit", "legislative", "appointment-volunteer"):
+            r = p.realistic_read(category, "Yes", "Adopts Town of Riverhead 2027 Annual Budget")
+            self.assertEqual(r["flag"], "agrees", category)
+
+    def test_a_change_to_next_years_budget_is_not_this_years(self):
+        p = parse_fiscal_impact
+        title = "Authorizes Amendment #3 to the 2027 Preliminary Budget"
+        r = p.next_budget_read({"flag": "reserve-draw"}, "Yes", title)
+        self.assertEqual((r["flag"], r["verdict"]), ("agrees", "Changes the 2027 budget, not this year's"))
+        for written in ("Amendment No. 3", "Amendment No 3", "Amendment Number 3", "Amendment 3"):
+            self.assertEqual(p.next_budget_read({"flag": "reserve-draw"}, "Yes", title.replace("Amendment #3", written))["flag"], "agrees", written)
+        kept = {"flag": "reserve-draw"}
+        self.assertIs(p.next_budget_read(kept, "Yes", "Budget Transfer for 2026 Legal Fees"), kept)
+
+    def test_a_grant_that_needs_a_match_is_not_free(self):
+        # 2026-696, July 21, 2026.
+        r = parse_fiscal_impact.own_words("Authorizes the Riverhead Police Department to Apply for DHS FEMA Funding to Support the Purchase of a Patrol Vessel",
+            "WHEREAS, the general fund balance may serve as the required 25% grant match. NOW THEREFORE BE IT RESOLVED, that the Riverhead Police "
+            "Department is authorized to apply for DHS/FEMA funding;", None)
+        self.assertEqual(r["flag"], "understated")
+        self.assertIn("required 25% grant match", r["reason"])
+
+    def test_words_never_change_a_yes(self):
+        _, r = self.read("Reappoints Joseph Baier as Member to the Town of Riverhead Planning Board",
+            "RESOLVED, that Joseph Baier is hereby reappointed as a member of the Town of Riverhead Planning Board for a five (5) year term set to "
+            "expire on December 31, 2030; at an annual salary as determined by the Town Board;", answer="Yes")
+        self.assertEqual(r["flag"], "agrees")
+
+
+class DrawsOnSavings(unittest.TestCase):
+    """Only the Town's account codes, or the budget table the Board adopted, say a vote draws on savings."""
+
+    def test_a_yes_alone_is_not_a_draw(self):
+        for category in ("personnel", "contract", "capital", "debt", "litigation", "fees", "labor-contract"):
+            r = parse_fiscal_impact.apply_funding_evidence(parse_fiscal_impact.realistic_read(category, "Yes"), {}, category)
+            self.assertEqual((category, r["flag"]), (category, "agrees"))
+
+    def test_a_budget_line_and_bond_money_are_not_draws(self):
+        p = parse_fiscal_impact
+        line = {"code": "DA1-5-5130-240-000-00000", "kind": "appropriation", "fund": "DA1", "name": "Machinery - Equipment", "amount": None}
+        r = p.apply_funding_evidence(p.realistic_read("capital", "Yes"), {"accounts": [line], "funds": ["Highway Fund"]}, "capital")
+        self.assertEqual((r["flag"], r["evidence"]), ("agrees", "account-code"))
+        # 2026-62, January 21, 2026: a water plant paid for with bonds.
+        bond = {"code": "EW3-5710-000-82424-8", "kind": "revenue", "fund": "EW3", "name": "Serial Bonds", "amount": 1894900.0}
+        plant = {"code": "EW3-8-8320-250-000-82424", "kind": "appropriation", "fund": "EW3", "name": None, "amount": 1459900.0}
+        r = p.apply_funding_evidence(p.realistic_read("capital", "Yes"), {"accounts": [bond, plant], "sources": ["borrowing"]}, "capital")
+        self.assertEqual((r["flag"], r["evidence"]), ("future-debt", "account-code"))
+
+    def test_a_form_that_names_savings_is_never_said_not_to(self):
+        # The form charges 9999 and the adopted table only gives money back to it, so the vote draws nothing (adopted_draws returns []).
+        p = parse_fiscal_impact
+        named = g_lines(("A01-9999-000-00000-0", 70000.0), funds=["General Fund"])
+        named["accounts"].append({"code": "A01-1-1355-101-000-00000", "kind": "appropriation", "fund": "A01", "name": "Assessors - Personal Services", "amount": None})
+        r = p.apply_funding_evidence(p.realistic_read("capital", "Yes"), {**named, "drawsFundBalance": True}, "capital", [])
+        self.assertEqual(r["flag"], "agrees")
+        self.assertIn("Section G names a fund-balance account", r["reason"])
+        self.assertNotIn("names no fund-balance account", r["reason"])
+
+    def test_only_a_lasting_cost_is_called_recurring(self):
+        p = parse_fiscal_impact
+        line = {"code": "A01-1-1355-101-000-00000", "kind": "appropriation", "fund": "A01", "name": "Assessors - Personal Services", "amount": None}
+        def flag(category, title, personnel=None):
+            return p.apply_funding_evidence(p.realistic_read(category, "Yes", title), {"accounts": [line]}, category, None, p.comes_back(category, title, personnel))["flag"]
+        hired = {"kind": "appointment", "through": None}
+        self.assertEqual(flag("personnel", "Appoints an Assessment Clerk", hired), "recurring")  # 2026-966
+        self.assertEqual(flag("labor-contract", "Authorizes the Supervisor to Enter into an Agreement with the CSEA"), "recurring")
+        # A job that ends (2026-483), a summer job (2026-692), and an appraisal (2026-552), which is paid for once.
+        self.assertEqual(flag("personnel", "Approves a Temporary Part-time Account Clerk", {**hired, "through": "2026-07-31"}), "agrees")
+        self.assertEqual(flag("personnel", "Appoints Seasonal Pump-out Boat Operator", hired), "agrees")
+        self.assertEqual(flag("contract", "Authorizes Supervisor To Execute An Agreement With Goodman-Marks Associates, Inc. To Conduct An Appraisal"), "agrees")
+
+    def test_every_published_draw_rests_on_an_account_or_a_table(self):
+        for f in sorted(MEETINGS.glob("2026-*-fiscal.json")):
+            for r in json.loads(f.read_text(encoding="utf-8"))["resolutions"]:
+                if r["realistic"]["flag"] == "reserve-draw":
+                    self.assertIn(r["realistic"].get("evidence"), ("account-code", "adopted-table"), (f.name, r["number"]))
+                if r["category"] == "board-seat" and r["townFiscalImpact"] == "No":
+                    self.assertEqual(r["realistic"]["flag"], "fair", (f.name, r["number"]))
 
 
 class Index(unittest.TestCase):
@@ -640,7 +869,7 @@ class Datasets(unittest.TestCase):
         self.assertEqual((july["2026-634"]["amount"], july["2026-634"]["realistic"]["flag"]), (227683, "fair"))
         data = json.loads((MEETINGS / "2026-07-07-fiscal.json").read_text(encoding="utf-8"))
         corrections = [r["amount"] for r in data["resolutions"]
-                       if r.get("amount") and r["realistic"]["flag"] in ("understated", "reserve-draw")]
+                       if r.get("amount") and r["realistic"]["flag"] in parse_fiscal_impact.COMMITS_MONEY]
         self.assertEqual(data["summary"]["identifiedDollarsAtStake"], round(sum(corrections), 2))
         self.assertEqual(data["summary"]["largestUnderstatedMarkedNo"][:2], [113497.14, "2026-655"])
 
@@ -673,10 +902,10 @@ class Datasets(unittest.TestCase):
         # A new disagreement between a statement and the vote is counted at the
         # table automatically, so read the packet before adding it here.
         self.assertEqual(corrected, {"2026-765": (150000.0, 280000.0)})
-        # Draws section G does not name, counted from the table: three Highway
-        # truck purchases and the ES7 Vactor truck. Read each new one against
-        # its packet before adding it here.
-        self.assertEqual(unnamed, {"2026-284": 399625.0, "2026-285": 256395.0, "2026-286": 248270.0, "2026-767": 650000.0})
+        # Draws section G does not name, counted from the table: $500 for an
+        # Eagle Scout's kiosk, three Highway truck purchases and the ES7 Vactor
+        # truck. Read each new one against its packet before adding it here.
+        self.assertEqual(unnamed, {"2026-23": 500.0, "2026-284": 399625.0, "2026-285": 256395.0, "2026-286": 248270.0, "2026-767": 650000.0})
         # Rows the table reads as something other than a draw, kept, not
         # counted: a Chapter 251 cleanup whose cost moves to the property-tax
         # line, and two closeouts returning Community Benefit Funds.

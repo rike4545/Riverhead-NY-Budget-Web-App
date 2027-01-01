@@ -43,12 +43,14 @@ export type FiscalResolution = {
 type VoteDetailState = 'available' | 'pending' | 'omitted' | 'unindexed'
 
 const FLAG_STYLE: Record<string, { bg: string; fg: string; label: string }> = {
-  understated: { bg: 'var(--rbl-danger-bg)', fg: 'var(--rbl-danger-strong)', label: 'Understated' },
-  'reserve-draw': { bg: 'var(--rbl-warn-bg)', fg: 'var(--rbl-warn)', label: 'Draws reserves' },
+  understated: { bg: 'var(--rbl-danger-bg)', fg: 'var(--rbl-danger-strong)', label: 'Likely understated' },
+  // Only where the Town's account codes or the adopted budget table take money out of fund balance.
+  'reserve-draw': { bg: 'var(--rbl-warn-bg)', fg: 'var(--rbl-warn)', label: 'Draws on savings' },
+  // The Town said yes, and nothing on its form says otherwise.
+  agrees: { bg: 'var(--rbl-surface-3)', fg: 'var(--rbl-text-body)', label: 'Real, as the Town says' },
   // Levy-funded operating money. Real and recurring, but it reaches for no
-  // reserve — which is what "Draws reserves" wrongly said about a highway
-  // operator's salary line before the account codes settled it.
-  recurring: { bg: 'var(--rbl-surface-3)', fg: 'var(--rbl-text-body)', label: 'Recurring levy cost' },
+  // reserve.
+  recurring: { bg: 'var(--rbl-surface-3)', fg: 'var(--rbl-text-body)', label: 'Recurring cost' },
   neutral: { bg: 'var(--rbl-info-bg)', fg: 'var(--rbl-info-text)', label: 'Net-neutral' },
   saving: { bg: 'var(--rbl-success-bg)', fg: 'var(--rbl-success-strong)', label: 'Saving' },
   positive: { bg: 'var(--rbl-success-bg)', fg: 'var(--rbl-success-strong)', label: 'Revenue in' },
@@ -66,7 +68,7 @@ const FLAG_STYLE: Record<string, { bg: string; fg: string; label: string }> = {
 // A read that rests on more than the resolution's category says what it rests on.
 const EVIDENCE_BADGE: Record<string, { label: string; title: string }> = {
   'account-code': { label: 'from the account code', title: "Read from the account code the Town wrote in section G, not inferred from the resolution's title." },
-  'resolution-text': { label: 'from the resolution', title: 'Read from what the resolution itself orders, closing a finished capital project, not inferred from its title.' },
+  'resolution-text': { label: 'from the resolution', title: 'Read from the resolution’s own words, not inferred from its title.' },
   'adopted-table': { label: 'from the adopted budget table', title: 'Read from the budget table the Board adopted in the resolution, which moves money out of fund balance; section G of the statement names no fund-balance account.' },
 }
 

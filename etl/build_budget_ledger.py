@@ -92,7 +92,8 @@ def kind_of(code: str) -> str | None:
         return None
     if len(parts[1]) == 1 and parts[1].isdigit():
         return "appropriation"
-    if len(parts[1]) == 4 and parts[1].isdigit():
+    # 917 is the State's code for unassigned fund balance: savings, as 9999 is (2026-23).
+    if parts[1] == "917" or (len(parts[1]) == 4 and parts[1].isdigit()):
         return "revenue"
     return None
 
@@ -100,7 +101,7 @@ def kind_of(code: str) -> str | None:
 def source_of(code: str) -> str:
     """What kind of money a revenue line is, as budget-change-rules.ts sourceOf()."""
     seg = code.split("-")[1] if "-" in code else ""
-    if seg == "9999":
+    if seg in ("9999", "917"):
         return "savings"
     if seg.startswith("57"):
         return "borrowed"

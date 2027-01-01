@@ -1,7 +1,7 @@
 {
- "generatedAt": "2026-12-31T21:39:32Z",
- "generatedAtDisplay": "December 31, 2026",
- "dataVersion": "fe338fade15f6324",
+ "generatedAt": "2027-01-01T00:59:33Z",
+ "generatedAtDisplay": "January 1, 2027",
+ "dataVersion": "d6577d1ea8efbc74",
  "datasets": {
   "meetings": 55,
   "votes": 2331,
@@ -30,18 +30,18 @@
    "freshnessNote": "2027 is the expected annual release for the current cycle. The line-item count is the 2026 account history.",
    "freshnessPolicy": {
     "mode": "year",
-    "expectedLagYears": -1,
-    "staleAfterLagYears": 0
+    "expectedLagYears": 0,
+    "staleAfterLagYears": 1
    }
   },
   "meetings": {
    "label": "Town Board minutes and votes",
    "asOf": "December 15, 2026",
    "status": "official",
-   "cadence": "Checked weekly as the Town publishes minutes; meetings are not held every week.",
+   "cadence": "Checked twice a day as the Town publishes minutes; meetings are not held every week.",
    "records": 2331,
    "freshness": "current",
-   "freshnessNote": "Source date is 16 days old, inside the expected window.",
+   "freshnessNote": "Source date is 17 days old, inside the expected window.",
    "freshnessPolicy": {
     "mode": "date",
     "currentDays": 28,
@@ -56,11 +56,12 @@
    "cadence": "Annual published payroll; the prior calendar year is normally the latest complete year.",
    "records": null,
    "freshness": "current",
-   "freshnessNote": "2025 is the expected annual release for the current cycle.",
+   "freshnessNote": "The report for 2026 isn't late until after April 30, 2027.",
    "freshnessPolicy": {
     "mode": "year",
     "expectedLagYears": 1,
-    "staleAfterLagYears": 2
+    "staleAfterLagYears": 2,
+    "due": "04-30"
    }
   },
   "annualReport": {
@@ -70,16 +71,17 @@
    "cadence": "Annual audited / filed financial reporting",
    "records": null,
    "freshness": "current",
-   "freshnessNote": "2025 is the expected annual release for the current cycle.",
+   "freshnessNote": "The report for 2026 isn't late until after April 30, 2027.",
    "freshnessPolicy": {
     "mode": "year",
     "expectedLagYears": 1,
-    "staleAfterLagYears": 2
+    "staleAfterLagYears": 2,
+    "due": "04-30"
    }
   },
   "projection": {
    "label": "2027 projection model",
-   "asOf": "December 31, 2026",
+   "asOf": "January 1, 2027",
    "status": "projected",
    "cadence": "Regenerated with the ETL pipeline",
    "records": null,
@@ -90,11 +92,11 @@
     "currentDays": 7,
     "staleDays": 14
    },
-   "sourceDate": "2026-12-31"
+   "sourceDate": "2027-01-01"
   },
   "search": {
    "label": "Unified search index",
-   "asOf": "December 31, 2026",
+   "asOf": "January 1, 2027",
    "status": "calculated",
    "cadence": "Regenerated with source datasets",
    "records": 17659,
@@ -105,7 +107,7 @@
     "currentDays": 7,
     "staleDays": 14
    },
-   "sourceDate": "2026-12-31",
+   "sourceDate": "2027-01-01",
    "format": "sharded",
    "bytes": 5970529
   }

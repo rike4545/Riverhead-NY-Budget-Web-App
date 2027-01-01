@@ -26,6 +26,12 @@ appointees are named, as the Town's own titles name them.
 
 Only resolutions the vote record shows as adopted are listed; the rest are
 counted under "notAdopted".
+
+The reader can miscount: one vote can hire six people in three clauses, and
+"Appoints a Senior Accountant" can move someone from another Town job. The votes
+kept in etl/data/salary/job-changes.json were read by hand, so where one is on
+file it settles how many people a vote gave a job, how many of them were new to
+the salaried staff, and the last day of someone who was leaving (checked_votes).
 """
 from __future__ import annotations
 
@@ -39,16 +45,19 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "etl"))
 from build_peer_title_pay import canonical  # noqa: E402
-from build_purchasing_power import is_salary  # noqa: E402
+from build_purchasing_power import MIN_ANNUAL  # noqa: E402
+import job_records  # noqa: E402
+from parse_fiscal_impact import PT_DATE, pt_iso  # noqa: E402
 
 MEETINGS = ROOT / "web/public/data/meetings"
 OUT = MEETINGS / "resolution-events.json"
-AUTHORIZED = ROOT / "web/public/data/salary/authorized-{year}.json"
 
 HIRES = ("appointment", "reappointment", "rehire", "promotion", "reclassification",
          "status-change", "salary-adjustment", "salary-schedule")
 DEPARTURES = ("retirement", "resignation", "termination", "separation")
 BOARDS = ("board-appointment", "board-reappointment")
+# "Immediately places her on an unpaid leave until June 8, 2026": hired on one day and paid from a later one (2026-487).
+UNPAID_UNTIL = re.compile(rf"\bunpaid\s+leave(?:\s+of\s+absence)?\s+until\s+({PT_DATE})", re.I)
 
 
 def appointee(title: str) -> str | None:
@@ -84,17 +93,71 @@ def year_round(e: dict) -> bool:
     return not e.get("partTime") and (e.get("pay") or {}).get("basis") not in ("hourly", "unpaid", "no-change")
 
 
+def salaried_in_january(year: int) -> dict[str, dict]:
+    """person id -> their job's line, for everyone the January salary resolutions put on a yearly salary.
+
+    From the lists checked by hand, which spell a job one way ("Assistant Superintendent of Recreatiob" is the Assistant
+    Superintendent of Recreation I) and tell someone's job from a second post or a stipend. Where the list still printed a job
+    the Board had already changed, the title is the one the person held.
+    """
+    held = {b["person"]: b["held"] for b in job_records.record()["behind"] if b["year"] == year}
+    lines = {p: job_records.on_staff(p).get(year) for p in job_records.by_person()}
+    return {p: {**r, "title": held.get(p, r["title"])} for p, r in lines.items() if r and r["per"] == "year" and r["amount"] >= MIN_ANNUAL}
+
+
+def checked_votes(events: list[dict], year: int) -> None:
+    """Put the votes read by hand over what the reader took from the packets, for one year's events.
+
+    Adds, where the vote is on file: "job", the job's title as the checked lists spell it; "newStaff", how many of the people
+    hired were not already salaried staff; "fromPosition", the salaried job someone moved from; and for a departure
+    "salaried", whether the person was on a yearly salary, and the day it took effect.
+    """
+    record = job_records.record()
+    gave: dict[str, list[dict]] = defaultdict(list)
+    ended: dict[str, list[dict]] = defaultdict(list)
+    for key, votes in (("changes", gave), ("left", ended)):
+        for c in record[key]:
+            if c.get("resolution"):
+                votes[c["resolution"]].append(c)
+    staff = {p: r["title"] for p, r in salaried_in_january(year).items()}
+    for e in sorted(events, key=lambda e: e.get("meeting") or ""):
+        if not (e.get("meeting") or "").startswith(str(year)):
+            continue
+        if e["group"] == "departure" and e["number"] in ended:
+            gone = ended[e["number"]]
+            # The day is often in the letter the resolution quotes, not in the clause the reader reads.
+            e["effective"] = e.get("effective") or max(c["effective"] for c in gone)
+            e["salaried"] = all(c["person"] in staff for c in gone)
+            jobs = {staff.pop(c["person"], None) for c in gone}
+            if e["salaried"] and len(jobs) == 1:
+                e["job"] = jobs.pop()
+        elif e["group"] == "hire" and e["number"] in gave and e["kind"] != "salary-adjustment":
+            people = {c["person"]: c["to"] for c in gave[e["number"]]}
+            held = {staff[p] for p in people if p in staff}
+            e["people"], e["newStaff"] = len(people), sum(p not in staff for p in people)
+            e.pop("fromPosition", None)
+            jobs = set(people.values())
+            if len(jobs) == 1:
+                e["job"] = next(iter(jobs))
+            # A post held along with a job, such as Chief of Staff in 2026, moves nobody out of the job.
+            if any(c.get("second") for c in gave[e["number"]]):
+                continue
+            if not e["newStaff"] and len(held) == 1 and held != jobs:
+                e["fromPosition"] = next(iter(held))
+            if year_round(e):
+                staff.update(people)
+
+
 def headcount_ledger(events: list[dict], year: int) -> dict:
     """Salaried positions by title: the January salary resolutions, then each
     adopted hire, departure and move between titles in the year."""
-    doc = json.loads(Path(str(AUTHORIZED).format(year=year)).read_text())
     january: dict[str, list[float]] = defaultdict(list)
     label: dict[str, str] = {}
-    for r in doc["records"]:
-        if is_salary(r) and r.get("title"):
-            k = title_key(r["title"])
-            january[k].append(float(r["annual"]))
-            label.setdefault(k, r["title"])
+    for r in salaried_in_january(year).values():
+        k = title_key(r["title"])
+        january[k].append(r["amount"])
+        # Detective Grade I, II and III are one title here, so they go by the name they share.
+        label[k] = r["title"] if label.get(k, r["title"]) == r["title"] else k[:1].upper() + k[1:]
     def on_list(k: str | None) -> str | None:
         # "Public Safety Dispatcher" hires are to the list's "Public Safety Dispatcher I".
         if k and k not in january and f"{k} i" in january:
@@ -104,34 +167,43 @@ def headcount_ledger(events: list[dict], year: int) -> dict:
     rows: dict[str, Counter] = defaultdict(Counter)
     untitled = 0
     not_salaried = 0
-    for e in events:
-        if not (e.get("meeting") or "").startswith(str(year)) or not year_round(e):
+    on_leave = 0
+    def seat(title: str | None, checked: bool = True) -> str | None:
+        k = title_key(title) if checked else on_list(title_key(title))
+        if k:
+            label.setdefault(k, title)
+        return k
+
+    for e in sorted(events, key=lambda e: e.get("meeting") or ""):
+        if not (e.get("meeting") or "").startswith(str(year)):
             continue
         n = e.get("people") or 1
-        if e["kind"] in ("appointment", "rehire"):
-            k = on_list(title_key(e.get("position")))
-            if k:
-                rows[k]["hired"] += n
-                label.setdefault(k, e["position"])
-        elif e["group"] == "departure":
-            k = on_list(title_key(e.get("position")))
-            if not k:
-                untitled += n
-            elif k not in january and not (rows.get(k) or {}).get("hired"):
-                # A title neither on the January salary list nor hired into this
-                # year is an hourly or part-time post (Traffic Control
-                # Specialist); it is not a salaried seat.
+        title = e.get("job") or e.get("position")
+        if e["group"] == "departure":
+            if (e.get("effective") or e["meeting"]) < f"{year}-01-01":
+                # Gone before the January salary resolutions, though the Board voted on it after.
+                continue
+            k = seat(title, bool(e.get("job"))) if year_round(e) else None
+            filled = k in january or any((rows.get(k) or {}).get(x) for x in ("hired", "movedIn"))
+            if not year_round(e) or e.get("salaried") is False or (k and not filled):
+                # An hourly or part-time post (Traffic Control Specialist), or a title neither on the January list nor
+                # filled this year, is not a salaried seat.
                 not_salaried += n
+            elif not k:
+                # "Ratifies the Termination of an Employee": the vote doesn't say what the job was, so it can't be called salaried.
+                untitled += n
             else:
                 rows[k]["left"] += n
-                label.setdefault(k, e["position"])
-        elif e["kind"] in ("promotion", "reclassification") and e.get("fromPosition"):
-            src, dst = on_list(title_key(e["fromPosition"])), on_list(title_key(e.get("position")))
+        elif not year_round(e):
+            continue
+        elif e.get("fromPosition") and e["kind"] in ("appointment", "rehire", "promotion", "reclassification"):
+            src, dst = seat(e["fromPosition"], bool(e.get("job"))), seat(title, bool(e.get("job")))
             if src and dst and src != dst:
                 rows[src]["movedOut"] += n
                 rows[dst]["movedIn"] += n
-                label.setdefault(src, e["fromPosition"])
-                label.setdefault(dst, e["position"])
+        elif e["kind"] in ("appointment", "rehire") and title and e.get("newStaff", n):
+            rows[seat(title, bool(e.get("job")))]["hired"] += e.get("newStaff", n)
+            on_leave += e.get("onLeave") or 0
     out = []
     for k, c in rows.items():
         start = len(january.get(k, []))
@@ -145,12 +217,13 @@ def headcount_ledger(events: list[dict], year: int) -> dict:
     out.sort(key=lambda r: (-(r["hired"] + r["left"] + r["movedIn"] + r["movedOut"]), r["title"]))
     jan_total = sum(len(v) for v in january.values())
     hired = sum(r["hired"] for r in out)
-    left = sum(r["left"] for r in out) + untitled
+    left = sum(r["left"] for r in out)
     return {
         "year": year,
-        "source": f"Town Board January {year} salary resolutions (web/public/data/salary/authorized-{year}.json), salaried titles only",
+        "source": f"Town Board January {year} salary resolutions (etl/data/salary/january-lists.csv), salaried jobs only",
         "january": jan_total,
         "hired": hired,
+        "hiredOnLeave": on_leave,
         "left": left,
         "leftTitleNotStated": untitled,
         "leftNotOnSalariedList": not_salaried,
@@ -194,6 +267,8 @@ def build() -> dict:
             }
             if kind in BOARDS:
                 event["person"] = appointee(res.get("title") or "")
+            if event["group"] == "hire" and (unpaid := UNPAID_UNTIL.search(terms.get("quote") or "")):
+                event["paidFrom"] = pt_iso(unpaid.group(1))
             events.append(event)
 
     # An amending resolution changes the one it names: a later start date
@@ -213,13 +288,14 @@ def build() -> dict:
         target.setdefault("amendedBy", []).append(e["number"])
         e["appliedTo"] = target["number"]
 
+    checked_votes(events, 2026)
     ledger = headcount_ledger(events, 2026)
     # A year-round departure priced at the median January salary for its title,
     # never at a named person's pay: the resolution states no salary for one.
     for e in events:
         if e["group"] != "departure" or not year_round(e):
             continue
-        k = title_key(e.get("position"))
+        k = title_key(e.get("job") or e.get("position"))
         if k and k not in ledger["medianSalary"] and f"{k} i" in ledger["medianSalary"]:
             k = f"{k} i"
         median = ledger["medianSalary"].get(k) if k else None

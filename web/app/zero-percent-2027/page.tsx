@@ -218,8 +218,8 @@ export default function ZeroPercent2027Page() {
               The General Fund’s unassigned balance was {usd(savings.unassigned)} at the end of {savings.unassignedYear}, {savings.shareOfAppropriations.toFixed(1)}%
               of its 2026 budget. The Town’s policy, Resolution 918 of 2011, sets a floor of {savings.floorPct}% ({usd(savings.floor)}) and no ceiling,
               and the first use it lists for money above the floor is “to reduce the subsequent year’s property taxes.” Resolutions adopted in 2026 have
-              committed {usd(savings.committed)} of the {usd(savings.aboveFloor)} above the floor, and {savings.unpriced} more adopted draws carry no
-              published amount, so at most {usd(savings.ceiling)} is left.
+              committed {usd(savings.committed)} of the {usd(savings.aboveFloor)} above the floor, so at most {usd(savings.ceiling)} is left. A
+              fiscal impact statement that names no account could hide another draw.
             </P>
             <P>
               <span data-draws>

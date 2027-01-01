@@ -120,6 +120,7 @@ if (existsSync(fiscalIndexPath)) {
   const index = JSON.parse(readFileSync(fiscalIndexPath, 'utf8'))
   let stated = 0
   let corrected = 0
+  const all = []
   for (const entry of index.meetings ?? []) {
     const slug = typeof entry === 'string' ? entry : entry.slug
     const file = join(meetingsDir, `${slug}-fiscal.json`)
@@ -133,6 +134,7 @@ if (existsSync(fiscalIndexPath)) {
     // The summary drives the meeting's stat tiles and callouts, so it must
     // count this meeting's own resolutions -- a hand-curated meeting included.
     const rs = data.resolutions ?? []
+    all.push(...rs)
     const counted = {
       statedCostResolutions: rs.filter((r) => r.statedCost).length,
       statementBelowTable: rs.filter((r) => r.statementBelowTable).length,
@@ -144,6 +146,16 @@ if (existsSync(fiscalIndexPath)) {
     const lu = data.summary?.largestUnderstatedMarkedNo
     if (lu != null && !(Array.isArray(lu) && lu.length === 3)) fail(`${slug}: summary.largestUnderstatedMarkedNo is not [amount, number, title]`)
     for (const r of rs) {
+      // What a read may rest on. Before December 31, 2026 the kind of vote decided alone, and the page counted three times too many.
+      const flag = r.realistic?.flag
+      if (r.category === 'board-seat' && !['fair', 'agrees'].includes(flag)) fail(`${slug} ${r.number}: a seat on a board is read as "${flag}"`)
+      if (r.townFiscalImpact === 'Yes' && flag === 'understated') fail(`${slug} ${r.number}: the Town answered "Yes", so nothing is understated`)
+      if (flag === 'reserve-draw' && !r.funding?.drawsFundBalance && !(r.tableFundBalance ?? []).some((t) => t.reads === 'draw')) {
+        fail(`${slug} ${r.number}: read as a draw on savings with no fund-balance account in the statement or the adopted table`)
+      }
+      if (flag === 'understated' && r.realistic.evidence === 'category' && /^Understated/.test(r.realistic.verdict)) {
+        fail(`${slug} ${r.number}: the kind of vote alone can only say "likely understated"`)
+      }
       for (const a of r.statedAmounts ?? []) {
         if (!figures(a.quote ?? '').some((f) => Math.abs(f - a.amount) < 0.005)) fail(`${slug} ${r.number}: quote for ${a.amount} does not carry the figure`)
       }
@@ -171,6 +183,21 @@ if (existsSync(fiscalIndexPath)) {
   }
   if (stated === 0) fail('No resolution carries a stated cost; the stated-amount read did not run')
   if (corrected === 0) fail('No draw is counted at its adopted table; 2026-765 should be ($280,000 adopted, $150,000 in section G)')
+
+  // The page's opening counts, recounted here from the resolutions themselves.
+  const page = existsSync(path('out/fiscal-impact/index.html'))
+    ? readFileSync(path('out/fiscal-impact/index.html'), 'utf8').replace(/<script[\s\S]*?<\/script>/g, '').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ')
+    : ''
+  const n = (list) => list.length.toLocaleString('en-US')
+  const no = all.filter((r) => r.townFiscalImpact === 'No')
+  const wrong = no.filter((r) => ['understated', 'reserve-draw'].includes(r.realistic?.flag))
+  for (const text of [
+    `the Town marked ${n(no)} resolutions as having no fiscal impact`,
+    `${n(wrong)} of them probably do commit or change money`,
+    `the resolution’s own words say so for ${n(wrong.filter((r) => r.realistic.evidence !== 'category'))}, and the rest`,
+    `${n(all.filter((r) => r.townFiscalImpact === 'Yes' && r.realistic?.flag === 'reserve-draw'))} resolutions the Town did mark as having an impact draw on savings`,
+    'Correction. An earlier version of this page said that 270',
+  ]) if (page && !page.includes(text)) fail(`/fiscal-impact/ does not say "${text}"`)
 }
 
 if (process.exitCode) process.exit(process.exitCode)
