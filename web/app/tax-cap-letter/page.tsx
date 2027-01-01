@@ -152,7 +152,7 @@ export default function TaxCapLetterPage() {
             </P>
             <H3>Reserves</H3>
             <P>
-              Riverhead’s General Fund ended 2025 with {usd(openingUnassigned)} of unassigned fund balance, according to its audit: {pct(openingPercentOfAppropriations)} of the {usd(gfAppropriations2026)} 2026 General Fund budget. After the {usd(committedThisYear)} the Board committed by resolution during 2026, at most {usd(unassignedCeiling)} is left, {pct(ceilingPercentOfAppropriations)}. The Town’s own policy floor is {policyMinimumPercent}%. Reserves are one-time money and cannot pay a cost that recurs every year. But they matter to how urgent the problem is, and the letter, as reported, does not mention them.
+              Riverhead’s General Fund ended 2025 with {usd(openingUnassigned)} of unassigned fund balance, according to its audit: {pct(openingPercentOfAppropriations * 100)} of the {usd(gfAppropriations2026)} 2026 General Fund budget. After the {usd(committedThisYear)} the Board committed by resolution during 2026, at most {usd(unassignedCeiling)} is left, {pct(ceilingPercentOfAppropriations * 100)}. The Town’s own policy floor is {pct(policyMinimumPercent * 100, 0)}. Reserves are one-time money and cannot pay a cost that recurs every year. But they matter to how urgent the problem is, and the letter, as reported, does not mention them.
             </P>
             <H3>Results, not just budgets</H3>
             <P>
