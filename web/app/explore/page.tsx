@@ -106,7 +106,7 @@ const stops: Stop[] = [
   },
   {
     n: 10, kicker: 'Who decides', title: 'Every dollar is a vote', accent: 'var(--rbl-series-violet)',
-    body: <>Nothing gets spent without the Town Board voting for it. We’ve logged <b>{votes.votes.toLocaleString()}</b> votes across <b>{votes.meetings}</b> meetings: most pass unanimously, but <b>{votes.contested}</b> were contested. You can see how each member voted, and read a plain-English fiscal-impact read on recent resolutions (including where the Town’s own “no fiscal impact” box was wrong).</>,
+    body: <>Nothing gets spent without the Town Board voting for it. We’ve logged <b>{votes.votes.toLocaleString()}</b> votes across <b>{votes.meetings}</b> meetings: most pass unanimously, but <b>{votes.contested}</b> were contested. You can see how each member voted, and read a plain-English fiscal-impact read on recent resolutions (including where the Town’s own “no fiscal impact” answer looks wrong).</>,
     stats: [{ label: 'Votes on record', value: votes.votes.toLocaleString() }, { label: 'Contested', value: String(votes.contested) }],
     href: `${base}/meetings/`, cta: 'See the votes',
   },

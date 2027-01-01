@@ -39,10 +39,6 @@ const meetings: Meeting[] = (fiscalIndex.meetings as string[]).map(
   (slug) => require(`../public/data/meetings/${slug}-fiscal.json`) as Meeting,
 )
 
-/** NY chart of accounts object codes on the personal-services lines. */
-const OBJECT = { fullTime: '101', partTime: '102', overtime: '103' } as const
-const objectOf = (code: string) => code.split('-')[3] ?? ''
-
 const personnel = meetings.flatMap((m) =>
   m.resolutions
     .filter((r) => r.category === 'personnel')
@@ -96,36 +92,39 @@ export const linesWithRepeatedActions = (() => {
     .sort((a, b) => b.actions - a.actions)
 })()
 
-// ── The side the record does support: departures ────────────────────────────
+// ── Sworn retirements ───────────────────────────────────────────────────────
 //
-// Retirements carry an effective date bounded by the incentive itself — no later
-// than October 1, 2026 — and the saving per sworn retirement is already derived
-// from the contract step schedule. So the 2027 increment can be bracketed, and
-// bracketed is how it is reported: two bounds, not a point estimate.
-const MONTHS_IN_YEAR = 12
+// Each resolution quotes the retiree's letter, which gives the day the retirement
+// takes effect (resolution-events.json carries it), and the saving per sworn
+// retirement is derived from the contract step schedule. So the part 2026 caught
+// and the part 2027 adds are worked out from the days themselves.
 
-function monthsRemainingIn2026(iso: string): number {
-  const month = Number(iso.slice(5, 7))
-  const day = Number(iso.slice(8, 10))
-  return Math.max(0, MONTHS_IN_YEAR - (month - 1) - day / 30)
+/** The share of a year still to come on a date: all of it before the year starts, none after it ends. */
+function shareLeft(iso: string, year: number): number {
+  const start = Date.UTC(Number(iso.slice(0, 4)), Number(iso.slice(5, 7)) - 1, Number(iso.slice(8, 10)))
+  const end = Date.UTC(year + 1, 0, 1)
+  return Math.max(0, Math.min(1, (end - start) / (365 * 86_400_000)))
 }
+
+/** The day each departure took effect, by resolution, where the resolution gives one. */
+const leftOn = new Map(
+  (eventsDoc.events as unknown as HireEvent[]).filter((e) => e.group === 'departure' && e.number && e.effective).map((e) => [e.number, e.effective as string]),
+)
 
 export const retirementAnnualisation = (() => {
   const full = savingEstimate.annualFromSworn
-  // Earliest: each retirement effective the day the Board accepted it.
-  const earliestMonths = sworn.reduce((s, r) => s + monthsRemainingIn2026(r.meetingDate), 0)
-  const caught2026Earliest = (full * earliestMonths) / (sworn.length * MONTHS_IN_YEAR || 1)
-  // Latest: every one effective on the October 1 deadline.
-  const caught2026Latest = (full * 3) / MONTHS_IN_YEAR
+  const each = sworn.length ? full / sworn.length : 0
+  const days = sworn.map((r) => leftOn.get(r.number) ?? r.meetingDate)
+  const in2026 = days.reduce((s, day) => s + each * shareLeft(day, 2026), 0)
   return {
     fullYearSaving: full,
     swornCount: sworn.length,
-    caught2026Low: Math.round(caught2026Latest),
-    caught2026High: Math.round(caught2026Earliest),
-    increment2027Low: Math.round(full - caught2026Earliest),
-    increment2027High: Math.round(full - caught2026Latest),
-    note:
-      'Bracketed because the resolutions state the Board accepted a retirement, not the day it took effect. The low bound assumes every one landed on the October 1 deadline; the high bound assumes each took effect the day it was accepted.',
+    /** How many of them a resolution dates; any other would be dated by its meeting. */
+    datedByResolution: sworn.filter((r) => leftOn.has(r.number)).length,
+    first: [...days].sort()[0] ?? null,
+    last: [...days].sort().slice(-1)[0] ?? null,
+    caught2026: Math.round(in2026),
+    increment2027: Math.round(full - in2026),
     counterweight:
       'This runs the other way if the seats are slow to fill. The per-retirement figure is a steady-state number that already nets a replacement at the entry step, so a seat left empty saves more than it says in the months it stays empty, and 2027 gives that back once the seat is filled.',
   }
@@ -148,28 +147,33 @@ type HireEvent = {
   through?: string | null
   partTime?: boolean
   people?: number | null
+  /** How many of them were new to the salaried staff, where a person has read the vote. */
+  newStaff?: number
+  /** The salaried job they left for this one: a move, not a hire. */
+  fromPosition?: string | null
+  /** Appointed, but on unpaid leave until the police academy's next class. */
+  onLeave?: number
+  /** The day the pay starts, where the resolution puts the person on unpaid leave until then. */
+  paidFrom?: string | null
   pay?: { basis: string; amount: number | null; group?: string; step?: string; schedule?: string } | null
   account?: { code: string; name: string | null; fund: string | null } | null
 }
-const hireEvents = (eventsDoc.events as HireEvent[]).filter((e) => e.group === 'hire')
+const hireEvents = (eventsDoc.events as unknown as HireEvent[]).filter((e) => e.group === 'hire')
 const NEW_HIRES = new Set(['appointment', 'rehire'])
+/** Someone the Board moved from one salaried Town job to another is already in the budget, so only the rest are hires. */
+const isNewHire = (e: HireEvent) => NEW_HIRES.has(e.kind) && !e.fromPosition && e.newStaff !== 0
 
-function shareOf2026Left(iso: string): number {
-  const start = Date.UTC(Number(iso.slice(0, 4)), Number(iso.slice(5, 7)) - 1, Number(iso.slice(8, 10)))
-  const end = Date.UTC(2027, 0, 1)
-  return Math.max(0, Math.min(1, (end - start) / (365 * 86_400_000)))
-}
 
 export const hireAnnualisation = (() => {
-  const newHires = hireEvents.filter((e) => NEW_HIRES.has(e.kind))
+  const newHires = hireEvents.filter(isNewHire)
   const priceable = newHires.filter(
     (e) => e.pay?.basis === 'annual' && e.pay.amount && e.effective?.startsWith('2026') && !e.through && !e.partTime,
   )
   const rows = priceable
     .map((e) => {
-      const people = e.people ?? 1
+      const people = e.newStaff ?? e.people ?? 1
       const full = (e.pay!.amount as number) * people
-      const in2026 = full * shareOf2026Left(e.effective as string)
+      const in2026 = full * shareLeft((e.paidFrom ?? e.effective) as string, 2026)
       return {
         number: e.number,
         position: e.position ?? null,
@@ -202,8 +206,9 @@ export const hireAnnualisation = (() => {
       noRateOrDate: unpriced.filter((e) => !e.pay || (e.pay.basis === 'annual' && !e.effective?.startsWith('2026'))).length,
     },
     note:
-      'Each row is a 2026 appointment the Board set at an annual salary with a stated start date, priced at that salary for the rest of 2026 and for all of 2027. ' +
+      'Each hire here is a 2026 appointment the Board set at an annual salary with a stated start date, priced at that salary for the rest of 2026 and for all of 2027. ' +
       'It shows what the hires cost in each year, not whether the 2027 budget funds the seats: most fill positions the budget already carries. ' +
+      'Someone the Board moved from one salaried Town job to another isn’t counted as a hire. ' +
       'Hourly, seasonal and temporary hires, contract-rate promotions and appointments with no stated start are counted but not priced.',
   }
 })()
@@ -214,13 +219,13 @@ export const hireAnnualisation = (() => {
 // salary, so each year-round one is priced at the median salary the January
 // 2026 salary resolutions set for that title (resolution-events.json carries it
 // as estimatedSalary). Sworn retirements are left out: retirementAnnualisation
-// above prices them from the contract steps. A departure with no stated
-// effective date is dated by the meeting that accepted it, which is usually a
-// little after the last day worked, so the 2027 figure leans high.
+// above prices them from the contract steps. Each is dated by the day its
+// resolution gives, or by the meeting where it gives none. Someone gone before
+// January 1, 2026 is left out: 2026 already carried the whole of that saving.
 type DepartureEvent = HireEvent & { estimatedSalary?: { amount: number; basis: string; holders: number | null } }
 const SWORN_TITLE = /police|detective|sergeant|lieutenant|captain/i
-const departures = (eventsDoc.events as DepartureEvent[]).filter(
-  (e) => e.group === 'departure' && (e.meeting ?? '').startsWith('2026'),
+const departures = (eventsDoc.events as unknown as DepartureEvent[]).filter(
+  (e) => e.group === 'departure' && (e.meeting ?? '').startsWith('2026') && (e.effective ?? e.meeting) >= '2026-01-01',
 )
 
 export const departureAnnualisation = (() => {
@@ -230,7 +235,7 @@ export const departureAnnualisation = (() => {
     .map((e) => {
       const dated = e.effective ?? e.meeting
       const full = e.estimatedSalary!.amount
-      const in2026 = full * shareOf2026Left(dated)
+      const in2026 = full * shareLeft(dated, 2026)
       return {
         number: e.number,
         kind: e.kind,
@@ -240,7 +245,8 @@ export const departureAnnualisation = (() => {
         salary: full,
         fullYear: Math.round(full),
         in2026: Math.round(in2026),
-        carriedInto2027: Math.round(full - in2026),
+        // Someone who leaves in January 2027 saves the rest of 2027, not all of it.
+        carriedInto2027: Math.round(full * shareLeft(dated, 2027) - in2026),
       }
     })
     .sort((a, b) => a.date.localeCompare(b.date))
@@ -257,6 +263,7 @@ export const departureAnnualisation = (() => {
     note:
       'Each row is a 2026 civilian resignation, termination or retirement of a year-round employee, priced at the median salary the January 2026 salary resolutions set for the title. ' +
       'The resolutions name no salary for the person who left, so this is the going rate for the seat, not that person’s pay. ' +
+      'Each is dated by the day its resolution gives, or by the meeting where it gives none. ' +
       'It is a saving only while the seat stays empty: a replacement hire shows up on the hire side above, and the two net. ' +
       'Part-time posts and titles not on the January salary list are counted, not priced.',
   }
@@ -268,61 +275,52 @@ export const headcount = eventsDoc.headcount
 /** What 2027 carries from 2026's staff changes, hires less civilian departures, before sworn retirements. */
 export const netStaffChange2027 = hireAnnualisation.carriedInto2027 - departureAnnualisation.carriedInto2027
 
-/** When the 2026 staff hires started, which decides how much carries into 2027. */
+/** When the year-round staff hired in 2026 started, which decides how much carries into 2027. */
 export const appointmentTiming = (() => {
-  // New staff hires only (not board seats or pay changes), counted in people and
-  // dated by the start the resolution states, or the meeting where it states none.
-  const hires = hireEvents.filter((e) => NEW_HIRES.has(e.kind) && (e.meeting ?? '').startsWith('2026'))
-  const byMonth = new Map<string, number>()
-  const fullTimeByMonth = new Map<string, number>()
-  for (const e of hires) {
-    const month = (e.effective ?? e.meeting).slice(0, 7)
-    const n = e.people ?? 1
-    byMonth.set(month, (byMonth.get(month) ?? 0) + n)
-    if (!e.partTime && objectOf(e.account?.code ?? '') === OBJECT.fullTime) fullTimeByMonth.set(month, (fullTimeByMonth.get(month) ?? 0) + n)
-  }
-  const months = Array.from(byMonth.keys()).sort()
-  const total = months.reduce((s, m) => s + (byMonth.get(m) ?? 0), 0)
-  const firstHalf = months.filter((m) => m <= '2026-06').reduce((s, m) => s + (byMonth.get(m) ?? 0), 0)
+  // Only year-round jobs, counted in people and dated by the start the resolution states, or the meeting where it states none.
+  // Hourly and seasonal staff are left out: many are hired from an attached list whose length the resolution doesn't give.
+  const AS_STAFF = new Set(['hourly', 'unpaid', 'no-change'])
+  const hires = hireEvents.filter((e) => isNewHire(e) && e.position && !e.partTime && !AS_STAFF.has(e.pay?.basis ?? '') && (e.meeting ?? '').startsWith('2026'))
+  const starts = hires.map((e) => ({ day: e.effective ?? e.meeting, people: e.newStaff ?? e.people ?? 1 }))
+  const count = (from: string, before: string) => starts.filter((x) => x.day >= from && x.day < before).reduce((s, x) => s + x.people, 0)
+  const total = starts.reduce((s, x) => s + x.people, 0)
+  const firstHalf = count('2026-01-01', '2026-07-01')
+  const later = count('2027-01-01', '2028-01-01')
   const h = hireAnnualisation
   const r = retirementAnnualisation
   const usd0 = (n: number) => `$${Math.round(n).toLocaleString('en-US')}`
-  const range = `${usd0(r.increment2027Low)}–${usd0(r.increment2027High)}`
-  const compare =
-    h.carriedInto2027 > r.increment2027High
-      ? `more than the ${range} the sworn retirements save running the other way`
-      : h.carriedInto2027 < r.increment2027Low
-        ? `less than the ${range} the sworn retirements save running the other way`
-        : `about what the sworn retirements save running the other way (${range})`
+  const compare = `${h.carriedInto2027 > r.increment2027 ? 'more' : 'less'} than the ${usd0(r.increment2027)} the sworn retirements save running the other way`
   return {
     total,
-    byMonth: months.map((m) => ({ month: m, count: byMonth.get(m) ?? 0, fullTime: fullTimeByMonth.get(m) ?? 0 })),
     firstHalf,
-    secondHalf: total - firstHalf,
-    firstHalfShare: total > 0 ? firstHalf / total : 0,
+    secondHalf: total - firstHalf - later,
+    /** Hired in 2026 to start in 2027, which carries the whole of their pay. */
+    startIn2027: later,
     reading:
       `The ${h.people} people the Board hired at an annual salary cost ${usd0(h.in2026)} in 2026 and ${usd0(h.fullYear)} in a full year, ` +
       `so 2027 carries ${usd0(h.carriedInto2027)} more for the same people: ${compare}.`,
   }
 })()
 
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
+const monthOf = (iso: string | null) => (iso ? MONTHS[Number(iso.slice(5, 7)) - 1] : '')
+
 export const bothDirections = {
   headline: 'Part-year 2026, full-year 2027, and it runs both ways',
   body:
     `Two things in the 2026 record change size in 2027 without anyone voting on them again. ` +
-    `${appointmentTiming.secondHalf} of the year’s ${appointmentTiming.total} staff hires started in the second half of the year, ` +
-    `and each year-round one will draw a full twelve months from the same appropriation line next year. Running against that, ` +
-    `${sworn.length} sworn retirements took effect between July and October, so 2027 is the first budget to carry the ` +
-    `whole of that saving rather than a part of it. The departures are priced from the contract step schedule; the ` +
+    `${appointmentTiming.secondHalf} of the ${appointmentTiming.total} year-round staff hired in 2026 started in the second half of the year, ` +
+    `and each will draw a full twelve months from the same appropriation line next year. Running against that, ` +
+    `${sworn.length} sworn retirements took effect between ${monthOf(retirementAnnualisation.first)} and ${monthOf(retirementAnnualisation.last)}, so 2027 is the first budget to carry the ` +
+    `whole of that saving rather than a part of it. The retirements are priced from the contract step schedule; the ` +
     `arrivals, where a resolution sets an annual salary and a start date, from the salary it sets.`,
   windowRetirements: inWindow.length,
 }
 
 export const limits = [
   'The hire side is priced only where a resolution states an annual salary and a 2026 start date; hourly, seasonal and temporary hires, contract-rate promotions and appointments with no stated start are counted, not priced. The salary is the rate the resolution set, before any 2027 raise.',
-  'Civilian departures are priced at the median January 2026 salary for the title, not the departing person’s pay, which the resolutions do not state. Where a resolution gives no effective date the meeting date stands in for it. Titles not on the January salary list (a title created later in the year, or an hourly post) and part-time posts are counted, not priced.',
-  'The headcount ledger starts from the January 2026 salary resolutions and moves each title by the hires, departures and promotions the Board adopted. It misses a change made without a resolution, and three departures name no title.',
-  'Appointment month is the meeting that approved or ratified the appointment, which is close to but not the same as the start date. Several resolutions ratify an appointment already made.',
+  'Civilian departures are priced at the median January 2026 salary for the title, not the departing person’s pay, which the resolutions do not state. Titles not on the January salary list (a title created later in the year, or an hourly post) and part-time posts are counted, not priced.',
+  'The headcount starts from the January 2026 salary resolutions and moves each title by the hires, departures and promotions the Board adopted, each checked against the resolution’s own words. It misses a change made without a resolution.',
   'Repeated actions on one payroll line are a signal of turnover, not proof of it: a line can be named twice for two different seats in the same department.',
   'Nothing here covers contractual step movement or an across-the-board raise. Those are separate 2027 pressures and are modeled elsewhere on this site.',
 ]

@@ -44,7 +44,7 @@ export default function FundBalanceDrawsPage() {
         The Town uses surplus through <strong>two separate channels</strong>, and only the first appears in the
         budget a resident can read. The 2026 adopted budget planned to use{' '}
         <strong>{usd(generalFundBudgetedUse)}</strong> of General Fund balance. Resolutions adopted during the year
-        have charged <strong>{usd(chargedToFundBalanceTotal)}</strong> more to that account.
+        have taken <strong>{usd(chargedToFundBalanceTotal)}</strong> more.
         {otherFundDraws.length > 0 && (
           <>
             {' '}Other funds drew <strong>{usd(otherFundDrawTotal)}</strong> from their own balances by resolution,
@@ -58,7 +58,7 @@ export default function FundBalanceDrawsPage() {
 
       <section style={{ ...card, display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(170px,1fr))', gap: 12, marginTop: 16, marginBottom: 16 }}>
         <Stat label="Budgeted up front" value={usd(generalFundBudgetedUse)} sub="General Fund, 2026 adopted budget" />
-        <Stat label="Charged by resolution" value={usd(chargedToFundBalanceTotal)} sub={`${chargedToFundBalanceCount} adopted votes charging A01-9999: ${usd(documentedTotal)} unassigned, ${usd(otherTierDrawTotal)} assigned`} accent />
+        <Stat label="Charged by resolution" value={usd(chargedToFundBalanceTotal)} sub={`${chargedToFundBalanceCount} adopted votes: ${usd(documentedTotal)} unassigned, ${usd(otherTierDrawTotal)} assigned`} accent />
         <Stat label="Combined, General Fund" value={usd(generalFundUseThisYear)} sub="see the caveat below" />
         {otherFundDraws.length > 0 && (
           <Stat label="Other funds, by resolution" value={usd(otherFundDrawTotal)} sub={`${otherFundVotes.priced} votes in ${otherFundsPriced} funds, kept apart${otherFundVotes.unpriced ? `; ${otherFundVotes.unpriced} ${otherFundVotes.unpriced === 1 ? 'vote names' : 'votes name'} an account with no amount` : ''}`} />
@@ -134,7 +134,8 @@ export default function FundBalanceDrawsPage() {
       <section style={{ ...card, marginBottom: 16 }}>
         <h3 style={{ marginTop: 0, color: 'var(--rbl-title)' }}>Channel two: resolutions adopted during the year</h3>
         <p style={{ color: 'var(--rbl-text-body)', fontSize: 14.5, lineHeight: 1.6, marginTop: 0 }}>
-          Each of these charged the General Fund&apos;s Appropriated Fund Balance account, A01-9999. The amounts are
+          Each of these charged the General Fund&apos;s Appropriated Fund Balance account, A01-9999
+          {documentedDraws.some((c) => c.account) && ', or named the same savings by the State’s code, A01-917'}. The amounts are
           the Town&apos;s, not this site&apos;s: taken from section G of the fiscal impact statement rather than
           inferred from the resolution text
           {documentedDraws.some((c) => c.tableGap?.counted === 'table')

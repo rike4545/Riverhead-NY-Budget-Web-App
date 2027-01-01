@@ -23,7 +23,11 @@ export default function FiscalSignoff({ meetings, year }: { meetings: SignoffMee
   const r = signoffReport(meetings)
   if (!r.read) return null
   const o = r.overall
-  const clear = o.z !== null && Math.abs(o.z) >= 2
+  const clear = o.z !== null && o.z <= -2
+  const rate = (k: number, n: number) => (n ? k / n : 0)
+  const less = rate(o.signedWrong, o.signed) < rate(o.unsignedWrong, o.unsigned)
+  // The kinds of vote whose signed statements are read that way more often than signed statements as a whole.
+  const more = r.byCategory.filter((c) => c.signed >= 20 && rate(c.signedWrong, c.signed) > rate(o.signedWrong, o.signed)).map((c) => c.label.toLowerCase())
   const latest = r.byMeeting[0]
   return (
     <section id="signoff" aria-labelledby="signoff-heading" data-fiscal-signoff style={{ ...card, margin: '18px 0' }}>
@@ -35,11 +39,11 @@ export default function FiscalSignoff({ meetings, year }: { meetings: SignoffMee
         {latest && latest.read ? <> At the latest meeting, {shortDate(latest.date)}, Accounting dated {of(latest.accountingDated, latest.read)}.</> : null}
       </p>
       <p style={{ margin: '0 0 10px', color: 'var(--rbl-text-body)', fontSize: 16, lineHeight: 1.6, maxWidth: '78ch' }}>
-        Signed statements are read as understating the cost less often: <strong>{pct(o.signedWrong, o.signed)}</strong>, against{' '}
+        Signed statements are read as understating the cost {less ? 'less' : 'no less'} often: <strong>{pct(o.signedWrong, o.signed)}</strong>, against{' '}
         <strong>{pct(o.unsignedWrong, o.unsigned)}</strong> of unsigned ones.{' '}
-        {clear ? 'The gap is too large to be chance, so the review does catch something. ' : ''}
-        But a signature is no guarantee: about one signed statement in {Math.round(o.signed / Math.max(o.signedWrong, 1))} is still read that way, and more for
-        hiring and contracts. That pattern fits a review that checks the accounts and amounts and leaves the yes-or-no answer above them as written:
+        {clear ? 'The gap is larger than chance would explain, so the review probably does catch something. ' : ''}
+        But a signature is no guarantee: about one signed statement in {Math.round(o.signed / Math.max(o.signedWrong, 1))} is still read that way
+        {more.length > 0 && <>, and more for {more.join(', and for ')}</>}. That pattern fits a review that checks the accounts and amounts and leaves the yes-or-no answer above them as written:
         a cost the budget already holds is marked “no fiscal impact”, though the form’s own box for it, E(a), is reached only by answering “yes”.
       </p>
       <table className="rbl-stack" style={{ width: '100%', maxWidth: 720, borderCollapse: 'collapse', fontSize: 15, margin: '6px 0 12px' }}>

@@ -74,7 +74,7 @@ MOU = re.compile(r"RESOLVED[^;]{0,120}Memorandum of Understanding", re.I)
 LICENSE = re.compile(r"RESOLVED[^;]{0,200}\b(?:License|Lease) Agreement\b|shall (?:pay|reimburse) the Town|reimburse the Town for"
                      r"|utiliz\w+ of Town of Riverhead personnel", re.I)
 EMPLOYMENT = re.compile(r"conditions of employment|employment of\b", re.I)
-SKIP_CATEGORIES = {"labor-contract", "personnel", "personnel-out", "grant", "donation", "permit"}
+SKIP_CATEGORIES = {"labor-contract", "personnel", "personnel-out", "board-seat", "grant", "donation", "permit"}
 
 CONTACT = re.compile(r"\S+@\S+|\(?\b\d{3}\)?[\s.-]\d{3}[.-]\d{4}\b")
 ADDRESS = re.compile(r"^\d+[A-Za-z]?\s|^(?:P\.?\s?O\.?\s+)?Box\b|^Suite\b|\bFloor\b", re.I)

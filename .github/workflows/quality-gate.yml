@@ -88,6 +88,10 @@ jobs:
           python etl/test_job_records.py
           python etl/test_job_history.py
           python etl/test_private_pay.py
+          python etl/test_resolution_events.py
+          python etl/test_personnel_actions.py
+          python etl/test_budget_ledger.py
+          python etl/test_write_meta.py
           python - <<'PY'
           import bs4
           import cryptography

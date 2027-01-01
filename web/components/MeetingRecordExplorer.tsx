@@ -210,7 +210,7 @@ export default function MeetingRecordExplorer() {
               <div style={{ color: 'var(--rbl-warn)', fontWeight: 700, fontSize: 13.5 }}>Fiscal impact companion</div>
               <h3 style={{ margin: '4px 0 4px' }}>What the vote may mean financially</h3>
               <p style={{ margin: 0, color: 'var(--rbl-text-body)', lineHeight: 1.5, fontSize: 14 }}>
-                The Town filed fiscal-impact statements for {fiscal.summary.total} resolutions. {fiscalCorrections > 0 ? `${fiscalCorrections} deserve a closer read because the stated treatment may understate money moving through the budget, reserves, or contracts.` : 'No corrections are flagged in the current read.'}
+                The Town filed fiscal-impact statements for {fiscal.summary.total} resolutions. {fiscalCorrections > 0 ? `${fiscalCorrections} ${fiscalCorrections === 1 ? 'deserves' : 'deserve'} a closer read: the Town’s answer may leave out a cost, or the vote draws on savings (fund balance).` : 'None stands out on this read.'}
               </p>
             </div>
             <a href={`${base}/fiscal-impact/`} style={{ color: 'var(--rbl-link)', fontWeight: 800, fontSize: 13, textDecoration: 'none' }}>Open full fiscal-impact analysis →</a>

@@ -88,38 +88,23 @@ const amendsLaterBudget = (r: { title?: string | null }) => {
   return !!m && Number(m[1]) > COMMITMENT_YEAR
 }
 
-// THE ETL's "reserve-draw" FLAG CONFLATES TWO DIFFERENT THINGS, and only one of
-// them touches fund balance. etl/parse_fiscal_impact.py assigns the flag from the
-// resolution's CATEGORY and the Yes/No box alone — it never reads an amount — and
-// it applies the same flag to capital/debt items and to personnel, contract, fees
-// and labor-contract items. For that second group its own verdict text reads
-// "Real, recurring cost", which is right: a salary appointment is recurring
-// operating cost funded by the LEVY, not a draw against accumulated surplus. The
-// flag contradicts the verdict.
+// "reserve-draw" means what it says: the Town's own account code, or the budget
+// table the Board adopted, takes money out of Appropriated Fund Balance. Until
+// December 31, 2026 etl/parse_fiscal_impact.py put the flag on every capital,
+// debt, staff and contract vote the Town answered "Yes" on, so this page counted
+// 68 adopted draws when the record shows about half as many.
 //
-// Across the corpus that is not a rounding issue: of the adopted resolutions
-// carrying the flag, roughly a third are capital or debt and the rest are
-// recurring cost. Counting all of them as fund-balance draws overstates the draw
-// on surplus about threefold, so this file splits them and only the capital/debt
-// side is allowed anywhere near the headroom arithmetic.
-const FUND_BALANCE_CATEGORIES = new Set(['capital', 'debt'])
-
-// The ETL now settles most of this itself. Where a statement charges only
-// appropriation accounts and names no 9999, a personnel or contract item is
-// flagged "recurring" rather than "reserve-draw" — because a highway operator's
-// salary line is levy-funded payroll, not a reach for accumulated surplus. What
-// still arrives as "reserve-draw" on a non-capital category is an item whose
-// statement named no accounts at all, so the category split below is still
-// needed as the fallback for those.
-const flagged = allRes.filter((r) => r.realistic?.flag === 'reserve-draw')
-const reserveDraws = flagged.filter((r) => FUND_BALANCE_CATEGORIES.has(r.category))
-const recurringCosts = allRes.filter(
-  (r) =>
-    r.realistic?.flag === 'recurring' ||
-    (r.realistic?.flag === 'reserve-draw' && !FUND_BALANCE_CATEGORIES.has(r.category)),
+// A salary, a contract or a fee change works through the yearly budget, not
+// through surplus. Those arrive as "recurring" where the cost comes back every
+// year by itself (a year-round job, a union agreement), and as "agrees" where it
+// may not, or where the statement names no account.
+const YEARLY_BUDGET_CATEGORIES = new Set(['personnel', 'contract', 'fees', 'labor-contract'])
+const reserveDraws = allRes.filter((r) => r.realistic?.flag === 'reserve-draw' && !amendsLaterBudget(r))
+const yearlyBudgetVotes = allRes.filter(
+  (r) => ['recurring', 'agrees'].includes(r.realistic?.flag) && YEARLY_BUDGET_CATEGORIES.has(r.category),
 )
 const adoptedDraws = reserveDraws.filter(isAdopted)
-const adoptedRecurring = recurringCosts.filter(isAdopted)
+const adoptedYearly = yearlyBudgetVotes.filter(isAdopted)
 
 // Fund attribution for the UNPRICED draws is inferred from the resolution title,
 // which is the only signal the packet gives. It is good enough to say "most of
@@ -138,28 +123,29 @@ export const drawCounts = {
   adopted: adoptedDraws.length,
   priced: adoptedDraws.filter((r) => r.amount !== null).length,
   unpriced: adoptedDraws.filter((r) => r.amount === null).length,
+  /** Those of them on the General Fund, which the committed total below would be missing. */
+  unpricedGeneralFund: adoptedDraws.filter((r) => r.amount === null && (r.funding?.fundBalanceFunds ?? []).includes('General Fund')).length,
   adoptedLikelyGeneralFund: adoptedDraws.filter((r) => inferredFund(r.title) === null).length,
   adoptedOtherFunds: adoptedDraws.filter((r) => inferredFund(r.title) !== null).length,
   note:
-    'A resolution is counted here when it is a CAPITAL or DEBT item the Town answered "Yes" on its own Fiscal Impact Statement, and the record shows it was adopted. Fund attribution for the unpriced ones is inferred from the resolution title, the only signal the agenda packet offers, so it is used to characterise the mix, never to produce a dollar figure.',
+    'A resolution is counted here when the Town’s own account codes, or the budget table the Board adopted, take money out of Appropriated Fund Balance, and the record shows it was adopted. A vote that changes a later year’s budget is left out. Fund attribution for the unpriced ones is inferred from the resolution title, so it is used to characterise the mix, never to produce a dollar figure.',
 }
 
 /**
- * The other half of the ETL's flag: adopted resolutions that commit RECURRING
- * operating money — salaries, contracts, fee changes. These are a real budget
- * pressure and they belong on this site, but they are funded by the levy and do
- * not reduce accumulated surplus, so they are reported separately and never
+ * Adopted votes on pay, contracts and fees that the Town answered "Yes" on. They
+ * are a real pressure on the budget, but they work through its yearly lines and
+ * do not reduce accumulated surplus, so they are reported separately and never
  * netted against headroom.
  */
-export const recurringCostCounts = {
-  adopted: adoptedRecurring.length,
+export const yearlyBudgetCounts = {
+  adopted: adoptedYearly.length,
   byCategory: Object.fromEntries(
-    Array.from(new Set(adoptedRecurring.map((r) => r.category)))
-      .map((c) => [c, adoptedRecurring.filter((r) => r.category === c).length])
+    Array.from(new Set(adoptedYearly.map((r) => r.category)))
+      .map((c) => [c, adoptedYearly.filter((r) => r.category === c).length])
       .sort((a, b) => (b[1] as number) - (a[1] as number)),
   ) as Record<string, number>,
   note:
-    'Levy-funded operating commitments, not draws on surplus, so they are counted apart from the fund-balance arithmetic. Most now carry their own "recurring" flag from the ETL, decided by the accounts: a statement that charges an appropriation line and names no Appropriated Fund Balance account is payroll or contract money the levy carries. The remainder still arrive flagged "reserve-draw" because their statements named no accounts at all, and are separated here by category as before.',
+    'Votes the Town answered “Yes” on, sorted by the kind of vote. Where a statement names an account, it is a line in the yearly budget and no Appropriated Fund Balance account, so they are counted apart from the fund-balance arithmetic.',
 }
 
 export type Commitment = {
@@ -192,6 +178,8 @@ export type Commitment = {
   tableGap?: { statement: number | null; table: number; counted: 'table' | 'statement'; line?: string; named?: boolean }
   /** What the resolution says about repaying the draw, quoted. */
   repayment?: string
+  /** The account, where it is not the Town's usual A01-9999. */
+  account?: string
 }
 
 // ── Documented draws, from the Town's own Appropriated Fund Balance account ──
@@ -201,7 +189,11 @@ export type Commitment = {
 // from prose, because they carry a figure the Town booked rather than one this
 // site inferred or bounded. The amount is section G's, except where the budget
 // table the Board adopted puts a different figure on the account (tableGap).
-type DrawRow = { number: string | null; title: string; amount: number; tableGap?: Commitment['tableGap'] }
+type DrawRow = { number: string | null; title: string; amount: number; account: string; tableGap?: Commitment['tableGap'] }
+
+/** The account a General Fund draw names. One table uses 917, the State's code for unassigned fund balance, in place of 9999 (2026-23). */
+const USUAL_ACCOUNT = 'A01-9999 Appropriated Fund Balance'
+const accountNamed = (d: FundDraw) => (d.rows.length > 0 && d.rows.every((row) => row.startsWith('A01-917-')) ? 'A01-917 Unassigned Fund Balance' : USUAL_ACCOUNT)
 
 const usd0 = (n: number) => n.toLocaleString('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 })
 
@@ -275,7 +267,7 @@ const generalFundBalanceDraws = allRes.filter(
 
 const documentedGeneralFundDraws: DrawRow[] = generalFundBalanceDraws
   .filter(isUnassignedDraw)
-  .map((r) => ({ number: r.number, title: r.title, amount: generalFundDraw(r)!.amount as number, tableGap: tableGap(r, generalFundDraw(r)) }))
+  .map((r) => ({ number: r.number, title: r.title, amount: generalFundDraw(r)!.amount as number, account: accountNamed(generalFundDraw(r)!), tableGap: tableGap(r, generalFundDraw(r)) }))
   .sort((a, b) => b.amount - a.amount)
 
 /**
@@ -293,6 +285,9 @@ export const otherTierGeneralFundDraws = generalFundBalanceDraws
     tiers: Array.from(new Set(generalFundTiers(r).filter((c): c is string => !!c))),
   }))
   .sort((a, b) => b.amount - a.amount)
+
+/** General Fund draws whose account names no tier at all, which this page takes as unassigned. */
+export const untieredGeneralFundDraws = generalFundBalanceDraws.filter((r) => generalFundTiers(r).every((c) => c === null)).length
 
 export const otherTierDrawTotal = otherTierGeneralFundDraws.reduce((s, d) => s + d.amount, 0)
 
@@ -381,8 +376,8 @@ const REPAYMENT: Record<string, string> = {
 //
 // Two entries were removed after the first pass. The Engineering intern
 // appointments ($8,000) are personnel and the LVF Landscape Architects addendum
-// ($76,500) is a professional-services contract: both commit recurring operating
-// money funded by the levy, neither draws down accumulated surplus. They had been
+// ($76,500) is a professional-services contract: both are paid from the yearly
+// budget, and neither draws down accumulated surplus. They had been
 // included only because the ETL tags them with the same "reserve-draw" flag it
 // gives capital and debt items. Nothing belongs in this list unless it is capital,
 // debt, or a draw the record explicitly states comes from fund balance.
@@ -405,7 +400,8 @@ export const generalFundCommitments2026: Commitment[] = [
       certainty: 'documented' as const,
       fund: 'General Fund' as const,
       number: d.number,
-      source: `Resolution ${d.number ?? '—'}, ${gap?.counted === 'table' ? 'adopted budget table' : 'section G'} · A01-9999 Appropriated Fund Balance`,
+      source: `Resolution ${d.number ?? '—'}, ${gap?.counted === 'table' ? 'adopted budget table' : 'section G'} · ${d.account}`,
+      ...(d.account !== USUAL_ACCOUNT ? { account: d.account } : {}),
       note: repayment ? `${note} ${repayment}` : note,
       ...(replaced
         ? { supersedes: { label: replaced.label, was: replaced.ceiling, by: d.amount } }
@@ -499,7 +495,7 @@ export const effectOnOptions = {
   coverageBefore: openingSurplusAbovePolicy / zeroYearMustFind,
   coverageAfter: remainingHeadroomCeiling / zeroYearMustFind,
   body:
-    `The options above price a zero-percent year for 2027 against the surplus above the Town’s 15% policy floor, the money its fund balance policy says may be used to reduce the next year’s property taxes. On the audited opening position that surplus covered the freeze several times over, which made a reserve-funded freeze look almost costless. Netting only the draws already on the record cuts it by ${Math.round(reductionPct)}%, and ${drawCounts.unpriced} further adopted draws carry no published amount, so the real figure is lower again. A freeze was still affordable out of surplus, though not as comfortably as an un-netted number implies. The Board did not choose one, and what is left is what the 2028 budget can look to.`,
+    `The options above price a zero-percent year for 2027 against the surplus above the Town’s 15% policy floor, the money its fund balance policy says may be used to reduce the next year’s property taxes. On the audited opening position that surplus covered the freeze several times over, which made a reserve-funded freeze look almost costless. Netting the draws on the record cuts it by ${Math.round(reductionPct)}%. A statement that names no account could hide another draw, so the real figure may be lower again. A freeze was still affordable out of surplus, though not as comfortably as an un-netted number implies. The Board did not choose one, and what is left is what the 2028 budget can look to.`,
   caution:
     'This cuts both ways and the page should not pretend otherwise. The Town Square paydown is carried here at the $1,874,218 the Town booked against fund balance, and it is due back: resolution 2026-762 says the fund balance will be reimbursed once the sale closes, and the developer owes $2,493,750 by March 14, 2027, under an obligation the agreement calls “absolute and unconditional.” Money advanced against a contracted receipt is not the same as money spent. Treating every draw as permanently gone would overstate the problem exactly as ignoring them understates it.',
 }
@@ -508,7 +504,7 @@ export const limits = {
   headline: 'What this cannot tell you',
   points: [
     'There is no 2026 financial report. The audited position is December 31, 2025, so the true current fund balance is unknown and stays unknown until the Town files one.',
-    `Of ${drawCounts.adopted} adopted resolutions this site reads as drawing on reserves, only ${drawCounts.priced} carry a dollar amount. The Town’s Fiscal Impact Statements answer Yes/No and “absorbed by existing budget”; the amounts live in interleaved backup tables that do not reliably tie to a single resolution, so this site leaves them blank rather than guessing.`,
+    `Of ${drawCounts.adopted} adopted resolutions whose own account codes or budget tables draw on fund balance, ${drawCounts.priced} carry a dollar amount. Many other statements answer “Yes” or “absorbed by existing budget” and name no account, so a draw behind one of those would not show here.`,
     'Because of that, every total here is a floor on what was committed and every remaining-headroom figure is a ceiling on what is left. Neither is a balance.',
     'Fund balance also moves for reasons no resolution records: revenue beating budget, departments underspending. In 2023 those two together swung the General Fund $8.6 million to the good. Draws are one side of a ledger this page can only see half of.',
   ],

@@ -244,6 +244,39 @@ expect('the debt paragraph', block(miss, 'data-model-miss-debt', '</p>'), [
 // The September model is still on the page as it was made.
 expect('the September model', html, ['The September model, made before the Tentative', usd(prediction.totals.appropriations2027), `+${prediction.levyEstimate.levyIncreasePct}%`])
 
+// Who the Town hired and who left in 2026, counted again from the votes read by hand (etl/data/salary/job-changes.json) and the
+// money worked out again from each vote's salary and day. On December 31, 2026 the page counted a newspaper as a hire, a license
+// agreement as a departure and seven people who changed Town jobs as new.
+const events = read('public/data/meetings/resolution-events.json')
+const votes = read('../etl/data/salary/job-changes.json')
+const staffNow = events.headcount
+const left = (day, year) => Math.max(0, Math.min(1, (Date.UTC(year + 1, 0, 1) - Date.parse(`${day}T00:00:00Z`)) / (365 * 86_400_000)))
+const peopleIn = (key, number) => new Set(votes[key].filter((v) => v.resolution === number).map((v) => v.person)).size
+const priced = events.events.filter((e) => ['appointment', 'rehire'].includes(e.kind) && e.group === 'hire' && !e.fromPosition && e.newStaff !== 0
+  && e.pay?.basis === 'annual' && e.pay.amount && e.effective?.startsWith('2026') && !e.through && !e.partTime)
+for (const e of priced) if (peopleIn('changes', e.number) !== e.newStaff) fail(`${e.number}: ${e.newStaff} hired on the page, ${peopleIn('changes', e.number)} in the votes read by hand`)
+const hireCost = { people: sum(priced.map((e) => e.newStaff)), full: 0, carried: 0 }
+for (const e of priced) { const full = e.pay.amount * e.newStaff; hireCost.full += Math.round(full); hireCost.carried += Math.round(full - full * left(e.paidFrom ?? e.effective, 2026)) }
+const gone = events.events.filter((e) => e.group === 'departure' && e.meeting.startsWith('2026') && (e.effective ?? e.meeting) >= '2026-01-01' && e.estimatedSalary && !e.partTime
+  && !/police|detective|sergeant|lieutenant|captain/i.test(e.position ?? ''))
+const goneSaving = { count: gone.length, full: 0, carried: 0 }
+for (const e of gone) {
+  const by = votes.left.find((v) => v.resolution === e.number)?.effective
+  if (by && by !== e.effective) fail(`${e.number}: the page dates it ${e.effective}, the vote ${by}`)
+  const day = e.effective ?? e.meeting
+  goneSaving.full += Math.round(e.estimatedSalary.amount)
+  goneSaving.carried += Math.round(e.estimatedSalary.amount * left(day, 2027) - e.estimatedSalary.amount * left(day, 2026))
+}
+expect('the staff section', html, [
+  `The January 2026 salary resolutions set pay for ${staffNow.january} salaried employees`,
+  `hired ${staffNow.hired} year-round staff and voted on ${staffNow.left} departures from salaried titles, which leaves about ${staffNow.now}`,
+  `of ${usd(hireCost.full)} a year for ${hireCost.people} people hired at an annual salary in 2026`, usd(hireCost.carried),
+  `of ${usd(goneSaving.full)} a year for ${goneSaving.count} year-round civilians who left`, usd(goneSaving.carried),
+  `a net ${hireCost.carried >= goneSaving.carried ? 'cost' : 'saving'} of ${usd(Math.abs(hireCost.carried - goneSaving.carried))}`,
+])
+if (staffNow.now !== staffNow.january + staffNow.hired - staffNow.left) fail('the staff count does not add up')
+if (events.events.some((e) => ['hire', 'departure'].includes(e.group) && /newspaper|\bagreement\b/i.test(e.title) && !/employ|separation/i.test(e.title))) fail('a newspaper or an agreement is counted among the staff')
+
 // The pages that quote the prediction. Once 2027 is adopted the answers page gives the result instead.
 const adoptedDone = stages.transitions.some((x) => x.year === 2027 && x.to === 'adopted')
 for (const [page, needle] of [

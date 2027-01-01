@@ -48,7 +48,7 @@ export default function MeetingDollars({ bars, title, lede, source }: { bars: Me
         )}
         <p>
           Of {n(m.total, 'resolution')}, the Town marked {m.markedNo} as having no fiscal impact and {m.markedYes} as having one.
-          {m.understated > 0 && <> This site reads {m.understated} as possibly understating the cost: a likely concern, not a finding.</>}
+          {m.understated > 0 && <> This site reads {m.understated} of the “no” answers as probably understating the cost: a likely concern, not a finding.</>}
         </p>
         <a href={`${base}/meetings/?meeting=${m.slug}`}>See this meeting’s resolutions →</a>
       </div>
