@@ -48,8 +48,9 @@ export default function FiscalImpactPage() {
   )
   const police = meetings.flatMap((m) => m.resolutions).filter((r) => r.number === '2026-1020' || r.number === '2026-1021')
   const policeNo = police.length === 2 && police.every((r) => r.townFiscalImpact === 'No' && r.vote?.adopted === true)
-  const year = Number((meetings[0]?.meetingDate ?? '2026').slice(0, 4))
-  const contra = statementContradictions(meetings as unknown as StatementMeeting[], year)
+  // Every count here runs from the first meeting on file, so a new year's meetings add to them.
+  const since = new Date(`${meetings.at(-1)?.meetingDate ?? '2026-01-06'}T12:00:00`).toLocaleDateString('en-US', { month: 'long', year: 'numeric' })
+  const contra = statementContradictions(meetings as unknown as StatementMeeting[])
   const totalReserveDraw = meetings.reduce(
     // The ones the Town marked as having an impact: a "No" that draws fund
     // balance is counted with the "No" answers above (understatedMarkedNo).
@@ -71,7 +72,7 @@ export default function FiscalImpactPage() {
           { label: 'What the resolution states', text: 'under each title, every dollar figure in the resolution’s own text, quoted as printed and labelled: a cost, a fee paid to the Town, money coming in, the size of a grant program applied to, a budget-table line, borrowing, a developer’s security, or background. Insurance an applicant must carry is left out. Only a figure that reads as the Town paying out counts as a stated cost. Where the statement names less than the resolution’s own budget table moves, both figures are shown.' },
         ]}
       >
-        Across <strong>{meetingCount}</strong> Town Board meetings in 2026, the Town marked{' '}
+        Across <strong>{meetingCount}</strong> Town Board meetings since {since}, the Town marked{' '}
         <strong>{totalMarkedNo.toLocaleString()}</strong> resolutions as having <strong>no fiscal impact</strong>.
         Most of those answers look fair. On a closer read, <strong>{totalUnderstatedNo.toLocaleString()}</strong> of
         them probably do commit or change money: a figure, an account or the resolution’s own words say so for{' '}
@@ -89,9 +90,9 @@ export default function FiscalImpactPage() {
         adopted budget table counts as a draw on savings, and a form printed twice in a packet counts once.
       </p>
 
-      {contra.adopted > 0 && <ContradictionsSection c={contra} year={year} />}
+      {contra.adopted > 0 && <ContradictionsSection c={contra} since={since} />}
 
-      <FiscalSignoff meetings={meetings as unknown as SignoffMeeting[]} year={year} />
+      <FiscalSignoff meetings={meetings as unknown as SignoffMeeting[]} since={since} />
 
       {meetingCount === 0 ? (
         <section style={{ ...card }}>
@@ -136,7 +137,7 @@ function ContradictionList({ items, label }: { items: Contradiction[]; label: st
   )
 }
 
-function ContradictionsSection({ c, year }: { c: ReturnType<typeof statementContradictions>; year: number }) {
+function ContradictionsSection({ c, since }: { c: ReturnType<typeof statementContradictions>; since: string }) {
   const th = { textAlign: 'left', padding: '8px', borderBottom: '1px solid var(--rbl-border)', color: 'var(--rbl-text-strong)', fontWeight: 700 } as const
   const td = { padding: '8px', borderBottom: '1px solid var(--rbl-border-subtle)', color: 'var(--rbl-text-body)', verticalAlign: 'top' } as const
   const n = (k: 'charge' | 'revenue' | 'fund-balance') => c.noImpactFunded.filter((x) => x.noImpactKind === k).length
@@ -183,7 +184,7 @@ function ContradictionsSection({ c, year }: { c: ReturnType<typeof statementCont
         </table>
       </div>
       <p style={{ margin: '10px 0 0', color: 'var(--rbl-text-muted)', fontSize: 14, lineHeight: 1.5 }}>
-        Counted from the statements as parsed from the {year} agenda packets; a statement the parser misread may be missed, so this is a floor, not a
+        Counted from the statements as parsed from the agenda packets since {since}; a statement the parser misread may be missed, so this is a floor, not a
         full audit. These are likely errors on the form, not findings that any money was misspent. The{' '}
         <a href={`${base}/fiscal-impact-helper/`} style={{ color: 'var(--rbl-link)', fontWeight: 700 }}>fiscal impact statement helper</a> prevents all three:
         it writes section G and the budget table from the same entries, and does not let a statement be marked absorbed or “no impact” while it names

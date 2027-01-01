@@ -35,7 +35,9 @@ type Res = {
 }
 type Meeting = { meetingDate: string; resolutions: Res[] }
 
-const meetings: Meeting[] = (fiscalIndex.meetings as string[]).map(
+/** 2026's meetings only: what the Board votes in 2027 is not part of the 2026 record this page carries forward. */
+const during2026 = (date: string | null | undefined) => (date ?? '').startsWith('2026-')
+const meetings: Meeting[] = (fiscalIndex.meetings as string[]).filter((slug) => during2026(slug)).map(
   (slug) => require(`../public/data/meetings/${slug}-fiscal.json`) as Meeting,
 )
 
@@ -158,7 +160,7 @@ type HireEvent = {
   pay?: { basis: string; amount: number | null; group?: string; step?: string; schedule?: string } | null
   account?: { code: string; name: string | null; fund: string | null } | null
 }
-const hireEvents = (eventsDoc.events as unknown as HireEvent[]).filter((e) => e.group === 'hire')
+const hireEvents = (eventsDoc.events as unknown as HireEvent[]).filter((e) => e.group === 'hire' && during2026(e.meeting))
 const NEW_HIRES = new Set(['appointment', 'rehire'])
 /** Someone the Board moved from one salaried Town job to another is already in the budget, so only the rest are hires. */
 const isNewHire = (e: HireEvent) => NEW_HIRES.has(e.kind) && !e.fromPosition && e.newStaff !== 0
@@ -225,7 +227,7 @@ export const hireAnnualisation = (() => {
 type DepartureEvent = HireEvent & { estimatedSalary?: { amount: number; basis: string; holders: number | null } }
 const SWORN_TITLE = /police|detective|sergeant|lieutenant|captain/i
 const departures = (eventsDoc.events as unknown as DepartureEvent[]).filter(
-  (e) => e.group === 'departure' && (e.meeting ?? '').startsWith('2026') && (e.effective ?? e.meeting) >= '2026-01-01',
+  (e) => e.group === 'departure' && during2026(e.meeting) && (e.effective ?? e.meeting) >= '2026-01-01',
 )
 
 export const departureAnnualisation = (() => {

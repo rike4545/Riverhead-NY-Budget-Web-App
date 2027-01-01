@@ -151,7 +151,8 @@ else {
     const at = html.indexOf(`data-term="${r.last} ${r.starts}"`)
     const block = at < 0 ? '' : text(html.slice(at, html.indexOf('</section>', at)))
     if (!block.includes(`${long(r.starts)} to ${long(r.ends)}`)) fail(`the page does not give the dates of ${r.last}'s term from ${r.starts}`)
-    if (!block.includes(`Missed ${r.missed || 'none'} of ${r.meetings} meetings`)) fail(`the page does not give ${r.last}'s total from ${r.starts}: ${block.slice(0, 160)}`)
+    const total = r.meetings === 1 ? (r.missed ? 'Missed the only meeting' : 'At the only meeting') : `Missed ${r.missed || 'none'} of ${r.meetings} meetings`
+    if (!block.includes(total)) fail(`the page does not give ${r.last}'s total from ${r.starts}: ${block.slice(0, 160)}`)
   }
   // The year table, cell by cell.
   const years = Object.keys(d.years)

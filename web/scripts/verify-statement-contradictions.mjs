@@ -1,6 +1,7 @@
 // "Statements that contradict themselves" on /fiscal-impact/
 // (lib/statement-contradictions.ts).
-// - every listed statement is an adopted resolution of the year;
+// - every listed statement is an adopted resolution, and a meeting nobody has
+//   voted at yet changes nothing on the list;
 // - each "absorbed but fund balance" statement's own section G text names a
 //   9999 fund-balance account or fund balance, and each "no impact" one names
 //   an account;
@@ -16,8 +17,10 @@ const root = process.cwd()
 const fail = (m) => { console.error(`STATEMENT CONTRADICTIONS VERIFY FAILED: ${m}`); process.exitCode = 1 }
 const read = (p) => JSON.parse(readFileSync(join(root, p), 'utf8'))
 const meetings = read('public/data/meetings/fiscal-index.json').meetings.map((s) => read(`public/data/meetings/${s}-fiscal.json`))
-const year = Number([...meetings.map((m) => m.meetingDate)].sort().slice(-1)[0].slice(0, 4))
-const c = statementContradictions(meetings, year)
+const c = statementContradictions(meetings)
+// On January 5, 2027 the first packet of a new year, with no votes in it yet, would have emptied this list and stopped the site from publishing.
+const newYear = { meetingDate: '2099-01-05', resolutions: meetings[0].resolutions.map((r) => ({ ...r, number: null, vote: null })) }
+if (statementContradictions([newYear, ...meetings]).all.length !== c.all.length) fail('a new meeting with no votes yet changes the list')
 
 if (c.all.length === 0) fail('no contradictions found; the data or the rules have changed')
 let packetChecked = 0
@@ -29,6 +32,7 @@ for (const x of c.all) {
   if (x.kinds.includes('absorbed-fund-balance')) {
     if (r.townTreatment !== 'absorbed') fail(`${x.number} is not marked absorbed`)
     if (!/9999|fund balance/i.test(g)) fail(`${x.number}'s section G does not name fund balance: "${g.slice(0, 60)}"`)
+    if (r.tableFundBalance?.length && !r.tableFundBalance.some((t) => t.reads == null || t.reads === 'draw')) fail(`${x.number}'s adopted table takes nothing out of fund balance`)
   }
   if (x.kinds.includes('no-impact-funded')) {
     if (r.townFiscalImpact !== 'No') fail(`${x.number} does not answer No`)
@@ -62,4 +66,4 @@ else {
   for (const x of c.all) if (!html.includes(x.number)) fail(`the page does not list ${x.number}`)
 }
 
-if (!process.exitCode) console.log(`statement contradictions: ${c.all.length} of ${c.adopted} adopted ${year} statements (${c.tableMismatch.length} table mismatch, ${c.absorbedFundBalance.length} absorbed but fund balance, ${c.noImpactFunded.length} no impact but funded), each confirmed in its section G text, ${packetChecked} also in the packet on file.`)
+if (!process.exitCode) console.log(`statement contradictions: ${c.all.length} of ${c.adopted} adopted statements (${c.tableMismatch.length} table mismatch, ${c.absorbedFundBalance.length} absorbed but fund balance, ${c.noImpactFunded.length} no impact but funded), each confirmed in its section G text, ${packetChecked} also in the packet on file.`)

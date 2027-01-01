@@ -51,6 +51,15 @@ if (now.length === seats && inOffice.length !== now.length) fail(`officials-pens
 for (const want of [`Elected officials in office now ${inOffice.length} `, `collecting a public pension ${inOffice.filter((o) => o.status === 'pension').length} `]) if (!officials.includes(want)) fail(`/officials/ doesn't say “${want.trim()}”`)
 const elections = text(html('board-elections'))
 for (const t of board) if (!elections.includes(`Term ends ${date(t.ends, 'long')}`)) fail(`/board-elections/ doesn't give the end of ${t.name}'s term`)
+// A row is about one election. Once the term a later one won has begun, the row names that election too.
+for (const m of json('board-elections.json').members) {
+  const t = board.find((b) => m.name.endsWith(` ${b.last}`))
+  if (!t?.elected) continue
+  const won = new Date(`${t.elected}T12:00:00`).toLocaleDateString('en-US', { month: 'long', year: 'numeric' })
+  const later = Number(won.slice(-4)) > Number(m.electionLabel.slice(-4)), said = elections.includes(`Elected ${m.electionLabel} and again in ${won}`)
+  if (later && !said) fail(`/board-elections/ doesn't say ${m.name} was elected again in ${won}`)
+  if (!later && said) fail(`/board-elections/ calls ${m.name}'s ${won} election a later one than ${m.electionLabel}'s`)
+}
 for (const [name, body] of [['officials', officials], ['board-elections', elections], ['town-history', text(page)]]) {
   for (const m of body.matchAll(/next Supervisor election is in \D*(\d{4})/g)) if (`${m[1]}-11-08` < today) fail(`/${name}/ calls ${m[1]}'s election the next one`)
 }

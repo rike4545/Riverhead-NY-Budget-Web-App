@@ -19,7 +19,7 @@ function SplitCells({ s }: { s: Split }) {
   )
 }
 
-export default function FiscalSignoff({ meetings, year }: { meetings: SignoffMeeting[]; year: number }) {
+export default function FiscalSignoff({ meetings, since }: { meetings: SignoffMeeting[]; since: string }) {
   const r = signoffReport(meetings)
   if (!r.read) return null
   const o = r.overall
@@ -34,7 +34,7 @@ export default function FiscalSignoff({ meetings, year }: { meetings: SignoffMee
       <h2 id="signoff-heading" style={{ margin: '0 0 8px', color: 'var(--rbl-title)', fontSize: 22 }}>Who checked the forms</h2>
       <p style={{ margin: '0 0 10px', color: 'var(--rbl-text-body)', fontSize: 16, lineHeight: 1.6, maxWidth: '78ch' }}>
         The bottom of every statement has a place for the person who prepared it and for the Accounting Office to sign and date it. Of the{' '}
-        {r.read.toLocaleString('en-US')} statements filed in {year}, the Accounting Office dated <strong>{of(r.accountingDated, r.read)}</strong> (
+        {r.read.toLocaleString('en-US')} statements filed since {since}, the Accounting Office dated <strong>{of(r.accountingDated, r.read)}</strong> (
         {pct(r.accountingDated, r.read)}), and the preparer dated {of(r.preparerDated, r.read)} ({pct(r.preparerDated, r.read)}).
         {latest && latest.read ? <> At the latest meeting, {shortDate(latest.date)}, Accounting dated {of(latest.accountingDated, latest.read)}.</> : null}
       </p>
@@ -90,7 +90,7 @@ export default function FiscalSignoff({ meetings, year }: { meetings: SignoffMee
         </div>
       </details>
       <p style={{ margin: '10px 0 0', color: 'var(--rbl-text-muted)', fontSize: 14, lineHeight: 1.5 }}>
-        Read from sections H to M of each statement in the {year} agenda packets. A date in the block shows the form was signed; how closely it was read is
+        Read from sections H to M of each statement in the agenda packets since {since}. A date in the block shows the form was signed; how closely it was read is
         not recorded, and the names are left off this page. “Understating the cost” is this page’s realistic read of each form, and an audit could judge some of them differently. A question for the Board: when
         Accounting signs a statement, does it check the yes-or-no answer, or only the accounts?
       </p>

@@ -37,7 +37,7 @@ const maxShare = Math.max(...CHANGED_OPERATING.map((f) => Math.abs(f.appropriati
 
 export const metadata = {
   title: 'Budget Reconciliation',
-  description: `The 2026 adopted budget beside the same budget with every budget resolution the Town Board adopted in 2026 applied, fund by fund and line by line, with a list of resolutions that may need a second look.`,
+  description: `The 2026 adopted budget beside the same budget with every resolution the Town Board adopted to change it applied, fund by fund and line by line, with a list of resolutions that may need a second look.`,
 }
 
 function Tile({ value, label, note }: { value: string; label: string; note: string }) {
@@ -54,7 +54,7 @@ export default function BudgetReconciliationPage() {
   return (
     <PageShell contents
       title="Budget reconciliation"
-      subtitle={`The ${LEDGER.year} adopted budget beside the same budget with every budget resolution the Town Board adopted in ${LEDGER.year} applied, through the ${longDate(LEDGER.through!)} meeting.`}
+      subtitle={`The ${LEDGER.year} adopted budget beside the same budget with every resolution the Town Board adopted to change it applied, through the ${longDate(LEDGER.through!)} meeting.`}
     >
       <PlainCallout
         tips={[
