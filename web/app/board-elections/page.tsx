@@ -38,9 +38,10 @@ const num = (n: number) => n.toLocaleString()
 
 /** The end of the line "Elected November 2025": a later election whose term has begun, when the member's term ends, and the next one for someone already re-elected (lib/office-terms.ts). */
 function termEnds(name: string, election: string) {
-  const term = inOffice().find((t) => name.endsWith(t.last))
+  const term = inOffice().find((t) => name.endsWith(` ${t.last}`))
   const next = term && nextTerm(term)
-  const again = term?.elected && monthYear(term.elected) !== election ? ` and again in ${monthYear(term.elected)}` : ''
+  // Only a later one: a row for the next election, added before its term begins, says nothing about the one that won this term.
+  const again = term?.elected && Number(term.elected.slice(0, 4)) > Number(election.slice(-4)) ? ` and again in ${monthYear(term.elected)}` : ''
   return term ? `${again}. Term ends ${longDate(term.ends)}${next ? `; re-elected through ${longDate(next.ends)}` : ''}.` : ''
 }
 
