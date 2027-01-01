@@ -1,4 +1,4 @@
-// How the Town's payroll file numbers ("GFZ 000980") run. The Town has not
+// How the Town's payroll file numbers ("GFZ 000152") run. The Town has not
 // published how it assigns them; this is what its own roster shows when each
 // number is matched to the hire year in the payroll exports.
 //
@@ -6,6 +6,10 @@
 // gfz-code-lookup.csv: company code, name, file number) and the Gross Earnings
 // exports' hire year and status (etl/data/payroll/gross-earnings-*.csv).
 // scripts/verify-file-numbers.mjs re-derives every figure here from them.
+//
+// The page says how the numbers run and never whose is whose: the law's list of
+// what is public has no file number in it, and the Board uses one where it does
+// not want to name someone (lib/payroll-privacy.ts).
 
 export type FileNumberBlock = {
   from: string
@@ -51,5 +55,5 @@ export const fileNumbers = {
   // The highest number the Town Board has cited, as of the October 20, 2026
   // agenda packet: Resolution 2026-951 "terminates employee GFZ001716".
   latestCited: { number: '001716', resolution: '2026-951', meeting: 'October 20, 2026' },
-  example: { number: '000980', name: 'Carroll, Bryan', hired: 2018, yearFrom: '000975', yearTo: '001072' },
+  example: { hired: 2018, yearFrom: '000975', yearTo: '001072' },
 } as const

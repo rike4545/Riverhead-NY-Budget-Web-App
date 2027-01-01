@@ -18,13 +18,13 @@ export type PayrollRecordRaw = {
   t: string      // the job held that year; "Clerk; Senior Clerk" for someone who changed jobs in it
   j?: string     // the one of those held longest
   r: number; o: number; g: number
-  f?: string     // payroll file number (employee ID), joined from the Town roster
+  w?: string     // the name payroll has for the same person now, on a year under an earlier one ("Weber" for a year as "Altman")
   k?: number[]   // [longevity, holiday, stipend, buyout, retro] breakdown of "other"
   h?: string     // hire date (YYYY-MM-DD) from the export, or the hire year alone (YYYY)
   i?: string     // fields not from this year's export: d/t/c/u/h carried from the person's other years, D/T/L from the Board's records of the year
   q?: string     // the resolution a title comes from ("2018-522"), when it isn't simply the January salary list
   x?: string     // the export's title, where it is a different job from the one held that year
-  l?: 1          // on staff on a January salary list since 2009, so /job-history/ has every job they held
+  l?: 1          // /job-history/ has every job they held: on a January salary list since 2009, or given a job by a vote
 }
 
 export type PayComponent = { key: string; label: string; amount: number }
@@ -32,7 +32,8 @@ export type PayComponent = { key: string; label: string; amount: number }
 export type PayrollRecord = {
   year: number
   name: string
-  fileNumber: string   // payroll file number (employee ID); '' when not in the roster
+  /** The person's latest name in the payroll reports: the same for all their years, whatever a year's report calls them. */
+  person: string
   department: string
   /** The job held that year, or each one in order for someone who changed jobs in it. */
   title: string
@@ -123,8 +124,8 @@ export const payrollSource = {
   url: 'https://www.townofriverheadny.gov/206/Financial-Reports',
 }
 export const payrollNote =
-  'Actual paid earnings (including overtime) by employee and year: retired, deceased, terminated, and on-leave people ' +
-  'who earned nothing that year are excluded, so the count reflects who was actually paid, not the Town’s full roster. ' +
+  'Paid earnings (including overtime) by employee and year. People the report lists with no pay that year are left out, ' +
+  'so the count is of everyone the Town paid. ' +
   'A title is the job held that year, from the Town Board’s January salary list and its votes during the year where they name the person.'
 
 // Matches UNION_LABELS in etl/parse_payroll.py.
@@ -145,6 +146,9 @@ export const yearSummaries = summary.yearSummaries
 
 const r2 = (n: number) => Math.round(n * 100) / 100
 
+/** Who a row is about. Some people's names are written two ways, such as with a new surname or a middle initial from 2022 on. */
+export const personOf = (r: { n: string; w?: string }) => r.w ?? r.n
+
 export function mapRawRecords(raw: PayrollRecordRaw[]): PayrollRecord[] {
   return raw.map((r) => {
     // The residual after base pay and overtime — everything else in the gross.
@@ -163,7 +167,7 @@ export function mapRawRecords(raw: PayrollRecordRaw[]): PayrollRecord[] {
     if (Math.abs(misc) >= 1) components.push({ key: 'misc', label: 'Other pay & adjustments', amount: misc })
     const inf = r.i ?? ''
     return {
-      year: r.y, name: r.n, fileNumber: r.f ?? '', department: r.d, title: r.t, reportedTitle: r.x ?? '', hasHistory: r.l === 1, payClass: r.c, union: r.u,
+      year: r.y, name: r.n, person: personOf(r), department: r.d, title: r.t, reportedTitle: r.x ?? '', hasHistory: r.l === 1, payClass: r.c, union: r.u,
       regular: r.r, overtime: r.o, gross: r.g, other, components,
       inferredDepartment: inf.indexOf('D') >= 0 ? 'schedule' : inf.indexOf('d') >= 0 ? 'carried' : false,
       inferredTitle: inf.indexOf('L') >= 0 ? 'both' : r.q ? 'resolution' : inf.indexOf('T') >= 0 ? 'schedule' : inf.indexOf('t') >= 0 ? 'carried' : false,
@@ -180,9 +184,9 @@ export function yearSummary(year: number): YearSummary | undefined {
   return summary.yearSummaries.find((y) => y.year === year)
 }
 
-export function unionLabel(code: string): string {
-  if (!code) return 'Unspecified'
-  return unionLabels[code] ? `${code}: ${unionLabels[code]}` : code
+/** A payroll group code in words. The ones that aren't unions are read off the pay classes and titles that carry them. */
+export function groupName(code: string): string {
+  return { ...unionLabels, NON: 'Not in a union', APT: 'Appointed', CON: 'Individual contract', '': 'Not in the report' }[code] ?? code
 }
 
 // Town-wide totals across all available years.

@@ -1,5 +1,6 @@
 import PageShell from '../../components/PageShell'
 import PlainCallout from '../../components/PlainCallout'
+import { More } from '../../components/TownService'
 import { BODYCAM_2027, IMPLIED_RAISE, INCENTIVE_PAYOUTS, WATCH } from '../../lib/police-stipulations-2027'
 import { NEWSDAY as nd, newsdayQuote, TOP_EARNERS as d, type Person, type Year } from '../../lib/top-earners'
 import { statusPhrase, watched } from '../../lib/watched-resolutions'
@@ -307,12 +308,13 @@ export default function TopEarnersPage() {
       <section id="top" aria-labelledby="top-heading" style={card}>
         <h2 id="top-heading" style={h2}>The {d.top.length} highest paid in {d.latest}</h2>
         <p style={prose}>
-          Regular pay is salary or wages for scheduled hours. Buy-outs are the report&apos;s leave and termination buy-out codes: sick and vacation
+          Each amount is everything the Town paid the person in {d.latest}. Choose “See details” for their job and what the pay was made of. Regular
+          pay is salary or wages for scheduled hours. Buy-outs are the report&apos;s leave and termination buy-out codes: sick and vacation
           buy-backs, severance and health-insurance opt-out buy-backs. Other pay is everything else: longevity, holiday and shift differentials,
           stipends, retroactive pay and the report&apos;s remaining codes. {d.over200kLeft > 0 && <>The report lists {d.over200kLeft} of the{' '}
           {now.over['200000']} people paid $200,000 or more as retired or gone.</>}
         </p>
-        <PeopleTable people={d.top} />
+        <PeopleList people={d.top} by="gross" />
       </section>
 
       <section id="overtime" aria-labelledby="overtime-heading" style={card}>
@@ -330,7 +332,7 @@ export default function TopEarnersPage() {
         </p>
         <YearMoney years={years} pick={(y) => y.overtime} label="Overtime" policeShare={(y) => (y.police ? pct(y.police.overtime, y.overtime) : '')} />
         <h3 style={h3}>The most overtime in {d.latest}</h3>
-        <PeopleTable people={d.topOvertime} />
+        <PeopleList people={d.topOvertime} by="overtime" />
       </section>
 
       <section id="buyouts" aria-labelledby="buyouts-heading" style={card}>
@@ -347,7 +349,7 @@ export default function TopEarnersPage() {
         </p>
         <YearMoney years={years} pick={(y) => y.buyouts} label="Buy-outs" />
         <h3 style={h3}>The largest buy-outs in {d.latest}</h3>
-        <PeopleTable people={d.topBuyouts} />
+        <PeopleList people={d.topBuyouts} by="buyouts" />
       </section>
 
       <section id="method" aria-labelledby="method-heading" style={card}>
@@ -391,36 +393,22 @@ function article(word: string) {
   return /^[aeiou]/i.test(word) ? 'an' : 'a'
 }
 
-function PeopleTable({ people }: { people: Person[] }) {
+/** The people a list is about, each with the one figure it ranks. Their job and what the rest of the pay was open on request. */
+function PeopleList({ people, by }: { people: Person[]; by: 'gross' | 'overtime' | 'buyouts' }) {
+  const parts: [string, 'regular' | 'overtime' | 'buyouts' | 'other' | 'gross'][] = [['Regular pay', 'regular'], ['Overtime', 'overtime'], ['Buy-outs', 'buyouts'], ['Other pay', 'other'], ['Total pay', 'gross']]
   return (
-    <div data-dollars={d.latest} style={{ overflowX: 'auto' }}>
-      <table className="rbl-stack" style={{ width: '100%', borderCollapse: 'collapse', fontSize: 15 }}>
-        <thead>
-          <tr style={{ borderBottom: '1px solid var(--rbl-border)' }}>
-            {['Name and title', 'Gross pay', 'Regular', 'Overtime', 'Buy-outs', 'Other pay'].map((h, i) => (
-              <th key={h} scope="col" style={{ ...th, textAlign: i ? 'right' : 'left' }}>{h}</th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {people.map((p) => (
-            <tr key={p.name} data-person={p.name} style={{ borderBottom: '1px solid var(--rbl-border-subtle)' }}>
-              <th scope="row" style={{ ...td, textAlign: 'left', fontWeight: 600 }}>
-                {p.name}
-                <span style={{ display: 'block', fontSize: 13, fontWeight: 400, color: 'var(--rbl-text-muted)' }}>
-                  {p.title || 'Title not on file'}{p.left ? ` · listed as ${p.status.toLowerCase()}` : ''}
-                </span>
-              </th>
-              <td data-label="Gross pay" style={{ ...td, textAlign: 'right', fontWeight: 600 }}>{usd(p.gross)}</td>
-              <td data-label="Regular" style={{ ...td, textAlign: 'right' }}>{usd(p.regular)}</td>
-              <td data-label="Overtime" style={{ ...td, textAlign: 'right' }}>{usd(p.overtime)}</td>
-              <td data-label="Buy-outs" style={{ ...td, textAlign: 'right' }}>{usd(p.buyouts)}</td>
-              <td data-label="Other pay" style={{ ...td, textAlign: 'right' }}>{usd(p.other)}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
+    <ol data-dollars={d.latest} className="te-people">
+      {people.map((p) => (
+        <li key={p.name} data-person={p.name}>
+          <details>
+            <summary><strong>{p.name}</strong><b>{usd(p[by])}</b><More /></summary>
+            <p>{p.title || 'Job not on record'}.{p.left ? ' No longer on staff when the report was made.' : ''}</p>
+            <dl>{parts.map(([label, key]) => <div key={key}><dt>{label}</dt><dd>{usd(p[key])}</dd></div>)}</dl>
+            <p><a href={`${base}/payroll/?tab=actual&q=${encodeURIComponent(p.name)}&open=${d.latest}`} style={link}>Every job since 2009, and each year’s pay</a></p>
+          </details>
+        </li>
+      ))}
+    </ol>
   )
 }
 

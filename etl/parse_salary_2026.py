@@ -256,10 +256,11 @@ def compare(rows):
         row = next(r for r in rows if r["person"] == person and not r["isStipend"] and r["annual"] == line["amount"])
         now = job_records.pay_on(person, LISTED[2026]) or line["amount"]
         before = job_records.main_line(years[2025]) if 2025 in years else None
-        then = job_records.pay_on(person, LISTED[2025]) if before and before["per"] == "year" else None
+        # Someone who only sits on an appointed board has no staff job to follow, so the list's own line stands.
+        then = (job_records.pay_on(person, LISTED[2025]) or before["amount"]) if before and before["per"] == "year" else None
         rec = {
             "name": row["name"], "title2026": job_records.job_on(person, LISTED[2026]), "department": row["department"] or "", "group": row["group"],
-            "annual2026": now, "annual2025": then, "title2025": job_records.job_on(person, LISTED[2025]) if then else None,
+            "annual2026": now, "annual2025": then, "title2025": (job_records.job_on(person, LISTED[2025]) or before["title"]) if then else None,
         }
         # What the list itself printed, where a vote effective January 1 set another figure.
         if now != line["amount"]:

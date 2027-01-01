@@ -58,7 +58,8 @@ def complete(year: int, records: list[dict]) -> list[dict]:
         if not spots:
             unknown.append(f"{rec['name']} | {rec['title']} | {rec['annual']}")
             continue
-        out.append(shaped(year, spots.pop(0), {**rec, "name": name}))
+        spot = spots.pop(0)
+        out.append(shaped(year, spot, {**rec, "name": job_records.capitals(name, spot["person"])}))
     if unknown:
         raise SystemExit(f"{year}: the parser has rows the checked lists don't:\n  " + "\n  ".join(unknown))
     # A dated second salary on the 2021 list is a raise later in the year, not another job.

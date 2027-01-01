@@ -305,7 +305,7 @@ export const HOURLY = {
   /** The others with no set hours on file. */
   others: noHours.filter((s) => s.kind !== 'elected').map((s) => s.title),
 }
-if (HOURLY.others.length !== 5 || !HOURLY.others.includes('Chief of Police') || !HOURLY.others.includes('Police Captain')) throw new Error('pay-and-inflation: other jobs now have no set hours')
+if (HOURLY.others.length !== 4 || !HOURLY.others.includes('Chief of Police') || !HOURLY.others.includes('Police Captain')) throw new Error('pay-and-inflation: other jobs now have no set hours')
 
 /** One rung: its name, what it pays in each year, and how many people are on it on the 2026 list. */
 export type Rung = [step: string, pay: number[], people: number]

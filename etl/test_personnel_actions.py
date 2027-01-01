@@ -50,6 +50,26 @@ THE VOTE
 
 RESULT:
 
+TB Resolution 2026-1077
+
+RATIFIES THE REINSTATEMENT OF A POLICE DEPARTMENT EMPLOYEE
+
+Councilwoman Merrifield offered the following resolution,
+
+           WHEREAS, The Chief of Police, Edward J. Frost, has filed disciplinary charges against
+employee #GFZ000347.
+
+          NOW THEREFORE BE IT RESOLVED, that the Town Board hereby amends Town
+Board Resolution #2026-962 and authorizes the return to work of employee #GFZ000347
+against whom disciplinary charges have been filed. The date of return to work will be at the sole
+discretion of the Chief of Police.
+
+THE VOTE
+
+RESULT:
+
+MOVER: Councilwoman Denise Merrifield
+SECONDER: Councilwoman Joann Waski
 """
 
 
@@ -71,6 +91,19 @@ class ParseTest(unittest.TestCase):
     def test_results(self):
         self.assertEqual(self.found["2026-962"]["result"], "Adopted")
         self.assertIsNone(self.found["2026-827"]["result"])
+        # The packet left this one blank, and the line after it names the mover.
+        self.assertIsNone(self.found["2026-1077"]["result"])
+
+    def test_a_reinstatement_is_not_listed_as_charges(self):
+        r = self.found["2026-1077"]
+        self.assertEqual(pa.kind_of(r["title"]), "reinstatement")
+        self.assertEqual(
+            pa.quote(r["body"], "000347", act=True),
+            "RESOLVED, that the Town Board hereby amends Town Board Resolution #2026-962 and authorizes the return to work of "
+            "employee #GFZ000347 against whom disciplinary charges have been filed",
+        )
+        # Where nothing the Board did names the number, the recital does.
+        self.assertTrue(pa.quote(self.found["2026-962"]["body"], "000347", act=True).startswith("WHEREAS, Chief of Police"))
 
     def test_quote_is_the_resolutions_own_sentence(self):
         self.assertEqual(
@@ -175,6 +208,9 @@ class OutputTest(unittest.TestCase):
                     roster.setdefault(r["File Number"].strip(), []).append(r["Payroll Name"].strip())
         out = pa.build()
         self.assertTrue(out["actions"], "no personnel actions found")
+        # The December 15, 2026 packet has no result; the minutes, and so this site's meeting record, do.
+        back = next(a for a in out["actions"] if a["resolution"] == "2026-1077")
+        self.assertEqual((back["kind"], back["result"]), ("reinstatement", "ADOPTED [4 - 0]"))
         for a in out["actions"]:
             self.assertIn(a["kind"], {k for k, _ in pa.KINDS})
             # A published name is the roster's; anything else shows no name.

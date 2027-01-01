@@ -87,8 +87,6 @@ const shared = [...counts.values()].filter((c) => c > 1).length
 if (shared !== fileNumbers.sharedNumbers) fail(`${shared} numbers appear under two names, the page says ${fileNumbers.sharedNumbers}`)
 
 const ex = fileNumbers.example
-const exRow = roster.find((r) => r['File Number'] === ex.number)
-if (exRow?.['Payroll Name'] !== ex.name || people.get(ex.name)?.hire !== ex.hired) fail(`${ex.number} is not ${ex.name}, hired ${ex.hired}`)
 const sameYear = roster.filter((r) => people.get(r['Payroll Name']).hire === ex.hired && num(r['File Number']) < 900000).map((r) => num(r['File Number'])).sort((a, b) => a - b)
 if (sameYear[0] !== num(ex.yearFrom) || sameYear[sameYear.length - 1] !== num(ex.yearTo)) fail(`${ex.hired} hires run ${sameYear[0]}–${sameYear[sameYear.length - 1]}, the page says ${ex.yearFrom}–${ex.yearTo}`)
 
@@ -108,7 +106,7 @@ else {
   const i = html.indexOf('data-file-numbers')
   const text = i === -1 ? '' : html.slice(i, html.indexOf('</details>', i)).replace(/<!-- -->/g, '').replace(/<[^>]+>/g, ' ').replace(/&#x27;/g, "'").replace(/\s+/g, ' ')
   if (!text) fail('/payroll/ has no file-number section')
-  for (const s of [...fileNumbers.blocks.flatMap((b) => [b.from, b.to, b.hired]), ex.number, 'Resolution 2026-888', '#GFZ000152', `GFZ${cited.number}`, `Resolution ${cited.resolution}`]) {
+  for (const s of [...fileNumbers.blocks.flatMap((b) => [b.from, b.to, b.hired]), ex.yearFrom, ex.yearTo, 'Resolution 2026-888', '#GFZ000152', `GFZ${cited.number}`, `Resolution ${cited.resolution}`]) {
     if (text && !text.includes(s)) fail(`the file-number section does not show ${s}`)
   }
 }
@@ -142,6 +140,9 @@ for (const a of personnel.actions) {
   if (!want.length && a.review?.state !== 'no-match') fail(`${a.resolution}: GFZ${a.fileNumber} is not on the roster but is marked ${a.review?.state}`)
   for (const re of REDACTABLE) if (re.test(a.quote ?? '')) fail(`${a.resolution}: the quotation carries something the law requires police agencies to redact`)
   if (!KIND_CONTEXT[a.kind]) fail(`${a.resolution}: no note on what a ${a.kind} means`)
+  // A vote to let someone return to work also recites the charges, and must not be listed as charges.
+  if (/reinstat/i.test(a.title) && a.kind !== 'reinstatement') fail(`${a.resolution} is a reinstatement, listed as ${a.kind}`)
+  if (a.result && !/adopted|approved|unanimous|failed|defeated|tabled|withdrawn/i.test(a.result)) fail(`${a.resolution}: “${a.result}” is not the result of a vote`)
   if (!readFileSync(path('..', a.source), 'utf8').includes(a.fileNumber)) fail(`${a.resolution}: ${a.source} does not cite GFZ${a.fileNumber}`)
 }
 // Every review is for an action still in the table.

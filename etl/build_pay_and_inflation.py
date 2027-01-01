@@ -501,7 +501,7 @@ def proposed(latest: list[dict], weeks: Weeks) -> tuple[dict, list]:
         kind = kind_of(title, p["grade"])
         schedule = pay_scale.find(p["grade"], p["annual"], draft.SOURCE["year"]) if p["grade"] else None
         return {
-            "name": p["name"],
+            "name": job_records.capitals(p["name"], now[k]["person"]) if k in now else p["name"],
             "title": TIDY.get(title, title),
             "step": step_name(p["grade"]) if p["grade"] else STEPS[OFFICER_NEXT.index(p["annual"])] if p["title"] == "Police Officer" else None,
             "kind": kind,

@@ -49,13 +49,13 @@ export type Person = {
   /** The one held longest. */
   job: string
   department: string
-  status: string
   gross: number
   regular: number
   overtime: number
   buyouts: number
   other: number
   police: boolean
+  /** No longer on staff when the report was made. */
   left: boolean
 }
 export type TopEarners = {

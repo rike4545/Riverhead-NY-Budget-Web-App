@@ -314,7 +314,7 @@ class PayScaleTest(unittest.TestCase):
         apart = {t for s, rows in seen.items() for w, t in rows if w != pay_scale.SCHEDULES[s]["week"]}
         self.assertEqual(apart, {"Building Maintenance Manager"})
         none = {r["title"] for r in DOC["salaries"] if r["week"] is None and r["kind"] != "elected"}
-        self.assertEqual(none, {"Chief of Police", "Police Captain", "Legislative Secretary", "Secretary, Supervisor’s office", "Network and Systems Specialist II, acting deputy"})
+        self.assertEqual(none, {"Chief of Police", "Police Captain", "Secretary, Supervisor’s office", "Network and Systems Specialist II, acting deputy"})
         self.assertEqual({r["week"] for r in DOC["salaries"] if r["kind"] == "elected"}, {None})
 
 

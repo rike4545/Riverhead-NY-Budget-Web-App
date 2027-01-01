@@ -1,5 +1,5 @@
 // A link into the Payroll page that opens one view of it: which tab, what to
-// search for, which year and department, how to sort, and which row to open.
+// search for, which year and department, how to sort, and whose details to open.
 // Search results use these so a click lands on the person or department the
 // result is about, not the top of the page with an empty search box.
 //
@@ -19,10 +19,10 @@ export type PayrollLink = {
   year?: number | 'all'
   /** Employees & Pay: one department, exactly as the payroll names it. */
   dept?: string
-  /** Employees & Pay: sort by this column, largest or newest first (names A–Z). */
+  /** Employees & Pay: sort by total pay or overtime, largest first, or by name. Older links say "year" and "regular", and mean the total. */
   sort?: (typeof SORTS)[number]
-  /** Employees & Pay: open the pay breakdown of the first row paid in this year. */
-  open?: number
+  /** Employees & Pay: open the first person's details, at this year's pay. Only a link that says it leads to details has this; the list starts with totals. */
+  open?: number | 'all'
   /** Raises: which people to list. */
   only?: (typeof ONLY)[number]
 }
@@ -41,7 +41,7 @@ export function readPayrollLink(search: string): PayrollLink | null {
     year: p.get('year') === 'all' ? 'all' : yearOf(p.get('year')),
     dept: p.get('dept')?.trim() || undefined,
     sort: oneOf(SORTS, p.get('sort')),
-    open: yearOf(p.get('open')),
+    open: p.get('open') === 'all' ? 'all' : yearOf(p.get('open')),
     only: oneOf(ONLY, p.get('only')),
   }
   const namesAView = tab !== undefined || Object.entries(link).some(([key, value]) => key !== 'tab' && value !== undefined)

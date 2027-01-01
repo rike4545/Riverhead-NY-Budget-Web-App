@@ -37,15 +37,13 @@ const safePath = (value) => text(value) && !value.split('/').includes('..') && !
         if (!text(row.n)) fail(path, `${at}.n must contain an employee display name`)
         for (const key of ['r', 'o', 'g']) if (!finite(row[key])) fail(path, `${at}.${key} must be a finite amount`)
         for (const key of ['d', 't', 'c', 'u']) if (typeof row[key] !== 'string') fail(path, `${at}.${key} must be a string, including when unknown`)
-        if (row.f !== undefined && (typeof row.f !== 'string' || !/^\d{6}$/.test(row.f))) fail(path, `${at}.f must preserve a six-digit payroll file number as text`)
+        if (row.f !== undefined) fail(path, `${at}.f is a payroll file number, which this file must not publish (lib/payroll-privacy.ts)`)
+        if (row.w !== undefined && (typeof row.w !== 'string' || !row.w || row.w === row.n)) fail(path, `${at}.w must be the person's later name`)
         if (row.k !== undefined && (!Array.isArray(row.k) || row.k.length !== 5 || !row.k.every(finite))) fail(path, `${at}.k must be five finite other-pay components`)
-        // Only the Town's payroll file number is a reliable unique key.
-        // Older rows can lack it; names alone are not safe identifiers.
-        if (row.f !== undefined) {
-          const identity = `${row.y}|${row.f}`
-          if (seen.has(identity)) fail(path, `duplicate year/payroll-file key ${identity}`)
-          seen.add(identity)
-        }
+        // The pay list has one row for each name, so two people with one name in a year would be added together.
+        const identity = `${row.y}|${row.w ?? row.n}`
+        if (seen.has(identity)) fail(path, `two rows for ${row.w ?? row.n} in ${row.y}`)
+        seen.add(identity)
       }
     }
     if (!object(data.unionLabels) || Object.values(data.unionLabels).some((label) => !text(label))) fail(path, 'unionLabels must map codes to non-empty labels')

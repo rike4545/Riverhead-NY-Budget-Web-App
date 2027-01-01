@@ -102,6 +102,22 @@ copy.
   it came from. (2026-12-31: a $41,500 salary went in as $22.62 an hour, from another line of the
   same resolution.)
 
+- Check how a vote came out before resting anything on it: tabled, withdrawn, failed, or undone later. Never cite a
+  resolution that ended a job as the source of someone's title. Two resolutions can share a number in the files, so go by
+  the text. (2026-12-31: six job records on the live page rested on votes that never took effect, and four payroll titles
+  cited the vote that ended the job.)
+
+- Don't build a list of people from a yearly snapshot alone. Set it beside another source that would have the ones it
+  misses, and say on the page who is left out and why. (2026-12-31: the owner pointed out that the January lists miss
+  everyone hired during a year. 206 people had been left out.)
+
+- Label a seasonal, temporary, call-in, part-time or contract job as one, and never assume it ran to December 31. A seat on
+  an appointed board isn't a staff job. (2026-12-31: the owner asked how such hires were handled.)
+
+- Before counting people across years, join the ones whose name is written two ways: a new surname, or an initial one year
+  and not the next. Father and son can share a name, so look at the hire date and the jobs. (2026-12-31: 36 people had been
+  counted as leaving and being hired, which put 2022's turnover at 18.9% when it was 13.4%.)
+
 - Call a move what its resolution calls it: "promotes", "appoints", "reclassifies". Say "lower pay"
   where the pay is lower, and never "demoted" or why, unless the record does. (2026-12-31: six
   reclassified jobs had been counted as promotions.)
@@ -135,6 +151,10 @@ copy.
   decoration one too. (2026-12-24: the first weather drawing covered up to 12% of
   the top of a page and moved on every page, and the owner asked for one that isn't
   too distracting.)
+
+- Start any list of employees with a name and yearly totals, and put the job, dates and kinds of pay behind "See details".
+  Don't publish an identifier the Town uses to keep a name out of a vote. (2026-12-31: the owner asked for this level of
+  privacy, following New York's public records law.)
 
 - When one answer sets several saved choices, leave alone any the reader has already made.
   (2026-12-30, from the review of #272: the answer to the decorations card also changed the

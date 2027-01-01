@@ -7,7 +7,6 @@ or AI retrieval needs them. Each shard carries a content fingerprint so the
 browser can safely cache unchanged shards between deployments.
 """
 
-import csv
 import hashlib
 import json
 import re
@@ -111,15 +110,8 @@ def page_records(records):
     return out
 
 
-def loose_key(name):
-    """'last, first' with middle initials and punctuation dropped."""
-    last, _, rest = name.lower().replace(".", "").partition(",")
-    first = rest.split()
-    return f"{last.strip()}, {first[0] if first else ''}"
-
-
 def file_words(number, code="GFZ"):
-    """A payroll file number as residents type it: 000980, 980, GFZ000980."""
+    """The payroll file number a resolution cites, as residents type it: 001716, 1716, GFZ001716."""
     bare = number.lstrip("0") or "0"
     return " ".join(dict.fromkeys([number, bare, f"{code.lower()}{number}"]))
 
@@ -136,25 +128,11 @@ def build():
                 for it in dept["lineItems"]:
                     entries["line-item"].append({"t":"line-item","n":clean(it["name"],90),"x":f"{it['account']} · {dept['name']} · {fund['name']}","v":it.get("adopted2026"),"u":f"{BASE}/funds/{fund['code']}/"})
     payroll = load("payroll/records.json")
-    # Payroll file numbers by name, from the records and the roster lookup
-    # (etl/data/payroll/gfz-code-lookup.csv), which also gives the company code.
-    file_no, fn_code, loose = {}, {}, {}
-    roster = ROOT / "etl/data/payroll/gfz-code-lookup.csv"
-    if roster.exists():
-
-        with roster.open(newline="", encoding="utf-8") as fh:
-            for row in csv.DictReader(fh):
-                name = (row.get("Payroll Name") or "").strip().lower()
-                if name and row.get("File Number"):
-                    file_no[name] = row["File Number"].strip()
-                    fn_code[name] = (row.get("Payroll Company Code") or "GFZ").strip()
-                    loose.setdefault(loose_key(name), []).append(name)
     if payroll:
         latest, first = {}, {}
         for r in payroll["records"]:
-            k = r["n"].lower()
-            if r.get("f"):
-                file_no[k] = r["f"]
+            # One result a person: "w" is the name payroll has for them now, on a year under an earlier one.
+            k = r.get("w", r["n"]).lower()
             if k not in latest or r["y"] > latest[k]["y"]:
                 latest[k] = r
             first[k] = min(first.get(k, r["y"]), r["y"])
@@ -169,19 +147,11 @@ def build():
             # visible, not just the gross.
             overtime = r.get("o") or 0
             ot_text = f" · ${overtime:,.0f} overtime" if overtime > 0 else ""
-            # The link opens this person's pay for every year, newest first,
-            # with the latest year's breakdown open. "y" is the years on record,
-            # shown on the result and not searched.
-            # The payroll file number (the GFZ roster's employee number, e.g.
-            # "GFZ 000980"), so a resident holding one finds the person: a
-            # keyword, searched as typed, unpadded and with the company code
-            # attached. Not added to the context, whose length the ranker
-            # weighs; the payroll page the result opens shows it.
-            fn = file_no.get(k, "")
-            entry = {"t":"payroll","n":clean(r["n"],60),"x":f"{' · '.join(bits) or r.get('u') or 'Town employee'} · {r['y']} gross pay{ot_text}","v":r["g"],"u":payroll_link(q=r["n"], year="all", sort="year", open=r["y"]),"y":[first[k], r["y"]]}
-            if fn:
-                entry["k"] = file_words(fn, fn_code.get(k, "GFZ"))
-            entries["payroll"].append(entry)
+            # The link opens this person's total for every year; their details
+            # are one more click. "y" is the years on record, shown on the
+            # result and not searched. The payroll file number is not here: a
+            # name can't be looked up by it (see lib/payroll-privacy.ts).
+            entries["payroll"].append({"t":"payroll","n":clean(r["n"],60),"x":f"{' · '.join(bits) or r.get('u') or 'Town employee'} · {r['y']} gross pay{ot_text}","v":r["g"],"u":payroll_link(q=r["n"], year="all"),"y":[first[k], r["y"]]})
 
         # Department overtime totals, as records in their own right.
         #
@@ -243,18 +213,7 @@ def build():
             # comparison; the rest open the 2026 salary list. Either way the
             # search box holds the name.
             link = payroll_link(tab="raises", only="all", q=r["name"]) if compared else payroll_link(tab="authorized", year=2026, q=r["name"])
-            sk = r["name"].lower()
-            # The salary list drops the middle initial the roster carries
-            # ("Ady, Stephen" against "Ady, Stephen A"), so a name not found
-            # as written is matched on surname and first name, and only when
-            # exactly one roster entry fits.
-            if sk not in file_no and len(loose.get(loose_key(sk), [])) == 1:
-                sk = loose[loose_key(sk)][0]
-            fn = file_no.get(sk, "")
-            entry = {"t":"salary","n":clean(r["name"],60),"x":f"{r['title']} · {r['group']} · 2026 authorized salary{change}","v":r["annual"],"u":link}
-            if fn:
-                entry["k"] = file_words(fn, fn_code.get(sk, "GFZ"))
-            entries["salary"].append(entry)
+            entries["salary"].append({"t":"salary","n":clean(r["name"],60),"x":f"{r['title']} · {r['group']} · 2026 authorized salary{change}","v":r["annual"],"u":link})
     # A personnel resolution names the employee only by payroll file number.
     # build_personnel_actions.py pairs each with the roster's name, so a
     # resident who searches the name, or the number, finds the resolution.

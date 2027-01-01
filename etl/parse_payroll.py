@@ -22,6 +22,7 @@ import re
 from collections import Counter
 from pathlib import Path
 
+import job_records
 import payroll_titles
 
 try:
@@ -97,6 +98,31 @@ def load_file_numbers():
         if out:
             return out
     return {}
+
+
+def who_is_who(rows, file_numbers):
+    """Each payroll name -> one key for the person, whatever a year's report calls them.
+
+    The reports write some people two ways: a middle initial added in 2022, or a new surname. Counted by name, each
+    of them leaves in one year and is hired in the next. So a name is matched, in this order, to
+      - the person in the job records, which join a person's names by hand (etl/data/salary/job-changes.json);
+      - the payroll file number, where the Town's roster has the name;
+      - the name itself.
+    Two names are also one person when the surname, the first name and the full hire date are the same."""
+    on_record = job_records.payroll_names()
+    ids, same = {}, {}
+    for r in rows:
+        ids.setdefault(r["name"], on_record.get(r["name"]) or file_numbers.get(name_key(r["name"])) or name_key(r["name"]))
+        last, _, rest = name_key(r["name"]).partition(",")
+        if r.get("hire_date") and rest.split():
+            same.setdefault((last, rest.split()[0], r["hire_date"]), set()).add(r["name"])
+    for names in same.values():
+        # The job records' answer wins over a file number, and a number over a bare name.
+        best = min((ids[n] for n in names), key=lambda i: (i not in on_record.values(), not i.isdigit(), i))
+        old = {ids[n] for n in names}
+        if len(old) > 1:
+            ids = {n: best if i in old else i for n, i in ids.items()}
+    return ids
 
 
 def col_code(header):
@@ -419,25 +445,22 @@ def _derive_hourly(wage_by_title, reso_source):
 CARRY_FIELDS = [("department", "d"), ("pay_class", "c"), ("union", "u")]
 
 
-def carry_hire_dates(rows, file_numbers):
+def carry_hire_dates(rows, ids):
     """Fill a blank hire date from the same person's other years. The full date
     is only in the original exports (2018-2023 are on file; the 2024 and 2025
     exports are kept as slim copies, which hold only the hire year). A date is
     filled only when the person's other years agree on one date and that date's
     year matches this year's hire year, so a rehire is never given the earlier
     date. Each filled date is flagged "h" in the record's "i" string."""
-    def identity(row):
-        key = name_key(row["name"])
-        return file_numbers.get(key) or key
     seen = {}
     for r in rows:
         if r.get("hire_date"):
-            seen.setdefault(identity(r), set()).add(r["hire_date"])
+            seen.setdefault(ids[r["name"]], set()).add(r["hire_date"])
     filled = 0
     for r in rows:
         if r.get("hire_date") or not r.get("hire_year"):
             continue
-        dates = {d for d in seen.get(identity(r), set()) if int(d[:4]) == r["hire_year"]}
+        dates = {d for d in seen.get(ids[r["name"]], set()) if int(d[:4]) == r["hire_year"]}
         if len(dates) == 1:
             r["hire_date"] = dates.pop()
             r["_inferred"] = (r.get("_inferred") or "") + "h"
@@ -445,20 +468,13 @@ def carry_hire_dates(rows, file_numbers):
     return filled
 
 
-def carry_forward_static_fields(rows, file_numbers):
+def carry_forward_static_fields(rows, ids):
     """Fill blank department/title/pay_class/union from the same person's other
     years, but only where every observed value agrees. Mutates rows in place,
     setting row["_inferred"] to the short codes filled. Returns a count per field."""
-    def identity(row):
-        # Prefer the payroll File Number: it survives a name change (three people
-        # in this dataset appear under two surnames). Fall back to the normalized
-        # name when the lookup has no entry.
-        key = name_key(row["name"])
-        return file_numbers.get(key) or key
-
     people = {}
     for row in rows:
-        people.setdefault(identity(row), []).append(row)
+        people.setdefault(ids[row["name"]], []).append(row)
 
     counts = {code: 0 for _, code in CARRY_FIELDS}
     skipped = {code: 0 for _, code in CARRY_FIELDS}
@@ -548,11 +564,8 @@ GROUP_DEPARTMENTS = {
 }
 
 
-def fields_from_resolutions(rows, file_numbers):
-    def identity(row):
-        key = name_key(row["name"])
-        return file_numbers.get(key) or key
-    counts = payroll_titles.fill(rows, identity)
+def fields_from_resolutions(rows, ids):
+    counts = payroll_titles.fill(rows, lambda row: ids[row["name"]])
     departments = 0
     for r in rows:
         dept = GROUP_DEPARTMENTS.get(r.get("_group"))
@@ -586,14 +599,14 @@ def build():
     # Compact records: short keys keep the payload small for the static site.
     # "k" is the [longevity, holiday, stipend, buyout, retro] breakdown of the
     # pay beyond base and overtime; omitted when the employee has none of it.
-    file_numbers = load_file_numbers()
+    ids = who_is_who(all_rows, load_file_numbers())
 
     # Pay-class derivation runs FIRST so the unions it recovers become observed
     # values that carry-forward can then propagate to the person's other years.
     union_from_pay_class(all_rows)
-    inferred_counts = carry_forward_static_fields(all_rows, file_numbers)
-    fields_from_resolutions(all_rows, file_numbers)
-    hire_filled = carry_hire_dates(all_rows, file_numbers)
+    inferred_counts = carry_forward_static_fields(all_rows, ids)
+    fields_from_resolutions(all_rows, ids)
+    hire_filled = carry_hire_dates(all_rows, ids)
     print(f"Hire dates carried from the same person's other years: {hire_filled}")
 
     def rec(r):
@@ -602,9 +615,11 @@ def build():
             "c": r["pay_class"], "u": r["union"],
             "r": r["regular"], "o": r["overtime"], "g": r["gross"],
         }
-        fn = file_numbers.get(name_key(r["name"]))
-        if fn:
-            d["f"] = fn
+        # The payroll file number joins a person's years here and is never written to a published file: the record the law
+        # opens is "name, public office address, title and salary" (Public Officers Law section 87(3)(b)), and the Town Board
+        # uses the number in place of a name when it votes on discipline and terminations.
+        if latest_name[ids[r["name"]]] != r["name"]:
+            d["w"] = latest_name[ids[r["name"]]]
         if r.get("hire_date"):
             d["h"] = r["hire_date"]
         elif r.get("hire_year"):
@@ -623,17 +638,16 @@ def build():
         if any(k):
             d["k"] = k
         return d
+    latest_name = {ids[r["name"]]: r["name"] for r in sorted(all_rows, key=lambda r: r["year"])}
     records = [rec(r) for r in all_rows]
-    matched = sum(1 for x in records if x.get("f"))
-    print(f"File Numbers matched: {matched}/{len(records)} records "
-          f"({len({x['n'] for x in records if x.get('f')})} distinct employees)")
+    print(f"{len({x['n'] for x in records})} names, {len(set(ids.values()))} people: {len({x['n'] for x in records if x.get('w')})} names were later written another way")
 
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "records.json").write_text(json.dumps({
         "source": {"title": "Town of Riverhead Gross Earnings reports", "url": "https://www.townofriverheadny.gov/206/Financial-Reports"},
         # The iPhone app shows this note to readers as it is, so it names no field.
         "note": "Actual paid earnings (including overtime) by employee and year. A title is the job held that year, from the Town Board's own records: the January salary list and any vote that changed the job later in the year. Someone who changed jobs has each title, in order. For anyone the lists leave out, a 2018 to 2021 title comes from the resolution that appointed them, set their pay or accepted their resignation, and a later one from the Town's payroll export. The export has no titles before 2022, and since then has given the job held when the file was made, which can be a later one. Where no record of the year names the person, the title can be from another year, if the record supports it. Each is marked.",
-        "fields": {"y": "year", "n": "name", "f": "payroll file number", "d": "department", "t": "title: the job held that year, or each job in order where there was more than one", "c": "pay class", "u": "union", "r": "regular earnings", "o": "overtime", "g": "gross pay", "k": "[longevity, holiday/differential, stipends, buy-outs, retro] breakdown of other pay", "h": "hire date from the export's Hire Date column (YYYY-MM-DD), or the hire year alone (YYYY) where only the year is on file", "i": "fields not from this year's export: lower case carried from the same person's other years (d=department, t=title, c=pay class, u=union, h=hire date); upper case from the Board's records of the year (T=title; L=part of it from the January salary list and part from a resolution; D=department, from the January salary list's pay group)", "q": "the resolution a title comes from, when it is not simply the January salary list", "j": "the job held for most of the year, where the title lists more than one: counts by job use it", "x": "the title in the Town's export, where it is a different job from the one the Board's records give for the year", "l": "1 for someone who has been on staff on a January salary list since 2009, so job-history.json has every job they held"},
+        "fields": {"y": "year", "n": "name", "w": "the name payroll has for the same person now, on a year under an earlier one", "d": "department", "t": "title: the job held that year, or each job in order where there was more than one", "c": "pay class", "u": "union", "r": "regular earnings", "o": "overtime", "g": "gross pay", "k": "[longevity, holiday/differential, stipends, buy-outs, retro] breakdown of other pay", "h": "hire date from the export's Hire Date column (YYYY-MM-DD), or the hire year alone (YYYY) where only the year is on file", "i": "fields not from this year's export: lower case carried from the same person's other years (d=department, t=title, c=pay class, u=union, h=hire date); upper case from the Board's records of the year (T=title; L=part of it from the January salary list and part from a resolution; D=department, from the January salary list's pay group)", "q": "the resolution a title comes from, when it is not simply the January salary list", "j": "the job held for most of the year, where the title lists more than one: counts by job use it", "x": "the title in the Town's export, where it is a different job from the one the Board's records give for the year", "l": "1 for someone whose jobs are in job-history.json: on staff on a January salary list since 2009, or given a job by a vote"},
         "unionLabels": UNION_LABELS,
         "count": len(records),
         "records": records,
@@ -661,18 +675,17 @@ def build():
                 depts[r["department"]]["overtime"] += r["overtime"]
         # Turnover vs the prior year: people paid last year but not this year
         # (separations) against last year's paid headcount, and this year's new
-        # names (hires). Only when we have the prior year on record.
+        # people (hires). Only when we have the prior year on record.
         prev = per_year.get(year - 1)
         turnover = None
         if prev:
-            prev_names = {r["name"] for r in prev}
-            cur_names = {r["name"] for r in rows}
-            separations = len(prev_names - cur_names)
+            before, now = {ids[r["name"]] for r in prev}, {ids[r["name"]] for r in rows}
+            separations = len(before - now)
             turnover = {
-                "priorHeadcount": len(prev_names),
+                "priorHeadcount": len(before),
                 "separations": separations,
-                "newHires": len(cur_names - prev_names),
-                "ratePct": round(separations / len(prev_names) * 100, 1) if prev_names else None,
+                "newHires": len(now - before),
+                "ratePct": round(separations / len(before) * 100, 1) if before else None,
             }
         # Average tenure (years) for people whose hire year we know and isn't after
         # the pay year.
@@ -749,18 +762,14 @@ def build():
     # Reported as "moved" rather than "separated", that stops reading as
     # turnover.
     #
-    # Identity is the payroll file number where the roster supplies one, falling
-    # back to the normalized name. That is not cosmetic: three people in this
-    # dataset appear under two surnames, and on names alone each would count as
-    # a departure plus a hire every time. No name here carries two file numbers
-    # and nobody has one in some years and not others, so the two keys never
-    # split a person.
+    # People are matched across years by who_is_who(). On names alone, everyone
+    # whose name is written two ways would count as a departure plus a hire.
     #
     # Only reported years count, and only those whose predecessor is also
     # reported -- comparing a reported year against a carried-back one would
     # manufacture arrivals out of an inference.
     def _identity(row):
-        return file_numbers.get(name_key(row["name"])) or name_key(row["name"])
+        return ids[row["name"]]
 
     # Staff the Town does not put on a regular schedule, taken from its own pay
     # class rather than from a pay threshold this project invented. The classes
@@ -994,7 +1003,7 @@ def build():
         "churnYears": [y for y in dept_churn_years],
         "titleChurnYears": [y for y in title_churn_years],
         "townwideChurn": townwide_churn,
-        "churnNote": "Arrivals and departures behind each net change, counted for regular staff only. \"Hired\" and \"left\" mean the person was not on the Town payroll at all in the other year; \"moved\" means they kept working for the Town under a different title or department, which a net count would otherwise read as turnover. People are matched on payroll file number where the roster supplies one, so the three employees who appear under two surnames are not double-counted. Only years the Town reports are compared. Staff the Town places in its NON-TIME, Part Time or Seasonal pay classes are excluded from these flows and counted separately: lifeguards and recreation aides returning each summer are not a workforce turning over, and including them reported Recreation as hiring 123 people and losing 104 when its six permanent staff saw one of each. That group is not only seasonal — appointed board members paid a stipend file no time card either, so they fall in the same classes.",
+        "churnNote": "Arrivals and departures behind each net change, counted for regular staff only. \"Hired\" and \"left\" mean the person was not on the Town payroll at all in the other year; \"moved\" means they kept working for the Town under a different title or department, which a net count would otherwise read as turnover. People are matched even where a report writes a name another way, such as with a new surname or a middle initial, so no one is counted as leaving and being hired because of it. Only years the Town reports are compared. Staff the Town places in its NON-TIME, Part Time or Seasonal pay classes are excluded from these flows and counted separately: lifeguards and recreation aides returning each summer are not a workforce turning over, and including them reported Recreation as hiring 123 people and losing 104 when its six permanent staff saw one of each. That group is not only seasonal — appointed board members paid a stipend file no time card either, so they fall in the same classes.",
         "departmentYears": dept_years,
         "departmentNote": "Staff counted in each department the Town's payroll export names, by year. These are the payroll's own department codes rather than an organization chart: the Police Department appears as its squads, COPE, Detectives, K-9 and Headquarters instead of as one line. A title can sit in several departments, so the department counts are what add up to the workforce, not the sum of the titles listed under them. Departments start in 2022 because every earlier department value in this dataset was carried back from a later year rather than reported.",
         "departments": departments_out,

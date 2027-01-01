@@ -2,14 +2,14 @@
 
 import { useEffect, useId, useMemo, useRef, useState } from 'react'
 import LoadError from './LoadError'
+import { PersonCard, how, isVote, useHistory } from './TownService'
 import { LoadingCard } from './useFetchJson'
-import { fetchJSON } from '../lib/fetch-errors'
-import { HISTORY_URL, SAYS, isMove, lastCalled, longDate, payWords, rate, span, when, type History, type Job, type Kind, type Person, type Vote } from '../lib/job-history'
+import { isMove, isShort, jobLeft, lastCalled, left, longDate, term, when, type History, type Job, type Kind, type Leaving, type Person } from '../lib/job-history'
 
 // Titles and promotions since 2009 (/job-history/): look up a person or a job, then every change of job by year. Both read one
 // file, fetched when the page opens (etl/build_job_history.py). A link can name what to look up: /job-history/?q=Testa.
+// A person found starts with what the Town paid them each year. "See details" opens their full service (TownService.tsx).
 
-const base = process.env.NEXT_PUBLIC_BASE_PATH || ''
 const card = { background: 'var(--rbl-surface)', border: '1px solid var(--rbl-border-subtle)', borderRadius: 16, padding: 20, marginBottom: 16 } as const
 const h2 = { margin: '0 0 8px', color: 'var(--rbl-title)', fontSize: 21 } as const
 const prose = { margin: '0 0 12px', color: 'var(--rbl-text-body)', fontSize: 16, lineHeight: 1.6, maxWidth: '75ch' } as const
@@ -25,38 +25,9 @@ const FIRST = 20
 const start = (n: number) => (n <= FIRST + 5 ? n : FIRST)
 const TRY = ['Town Engineer', 'Chief of Police', 'Building Inspector']
 
-let kept: History | null = null
-function useHistory() {
-  const [data, setData] = useState<History | null>(kept)
-  const [error, setError] = useState<unknown>(null)
-  const [tries, setTries] = useState(0)
-  useEffect(() => {
-    if (kept) return
-    let here = true
-    setError(null)
-    fetchJSON<History>(HISTORY_URL, 'site').then((d) => { kept = d; if (here) setData(d) }).catch((e) => { if (here) setError(e) })
-    return () => { here = false }
-  }, [tries])
-  return { data, error, retry: () => setTries((n) => n + 1) }
-}
-
-/** "Resolution 2018-521, July 17, 2018 agenda packet, page 20" */
-function Source({ all, vote }: { all: History; vote: Vote }) {
-  const [event, meeting, title] = all.docs[vote.d]
-  return <><a href={all.link.replace('{event}', String(event))} style={link}>Resolution {vote.r}</a>, {longDate(meeting)} {title.toLowerCase()}, page {vote.g}</>
-}
-const isVote = (v: Partial<Vote>): v is Vote => v.r !== undefined
-
-/** "$54,110 a year, up from $48,227", each amount marked with its year so the inflation switch adjusts it from there. */
-function Pay({ j }: { j: Job }) {
-  const pay = payWords(j)
-  if (!pay) return <>Pay not in the resolution</>
-  const hourly = j.u === 'h'
-  return <><span data-dollars={hourly ? 'none' : pay.year}>{pay.now}</span>{pay.was && <>, <span data-dollars={hourly ? 'none' : pay.before}>{pay.was}</span></>}{j.n && isVote(j) ? ', from the next January list' : ''}</>
-}
-
 const words = (text: string) => text.trim().toLowerCase().split(/[\s,.]+/).filter(Boolean)
-type Found = { p: Person; job: number | null }
+/** `job` is the one a search for a title found, and `as` the other name a search for a person did. */
+type Found = { p: Person; job: number | null; as?: string }
 
 /** People whose name has every word, then people who held a job whose title does. A whole name beats part of one: "Shaw, Eric" is not Shawn Erickson. */
 function search(all: History, text: string): Found[] {
@@ -64,87 +35,60 @@ function search(all: History, text: string): Found[] {
   if (!want.length) return []
   const has = (s: string) => want.every((w) => s.toLowerCase().includes(w))
   const whole = (s: string) => { const in_ = words(s); return want.every((w) => in_.includes(w)) }
-  const named = (is: (s: string) => boolean) => all.people.filter((p) => is(p.n) || p.a?.some(is))
+  // Whoever goes by the name now comes before whoever used to.
+  const named = (is: (s: string) => boolean): Found[] => [
+    ...all.people.filter((p) => is(p.n)).map((p) => ({ p, job: null })),
+    ...all.people.filter((p) => !is(p.n) && p.a?.some(is)).map((p) => ({ p, job: null, as: p.a!.find(is) })),
+  ]
   const exact = named(whole)
   const byName = exact.length ? exact : named(has)
-  if (byName.length) return byName.map((p) => ({ p, job: null }))
+  if (byName.length) return byName
   const titles = all.titles.map(has)
   const held = all.people.flatMap((p): Found[] => {
     const i = p.j.map((j) => titles[j.t] || !!j.b?.some((b) => titles[b])).lastIndexOf(true)
     return i >= 0 ? [{ p, job: i }] : p.x?.some((x) => titles[x.t]) ? [{ p, job: null }] : []
   })
   // Whoever has it now comes first, then the most recent.
-  const ended = (f: Found) => (f.job === null ? 0 : span(f.p, f.job, all.last).startsWith('since') ? 9999 : Number(span(f.p, f.job, all.last).slice(-4)))
+  const ended = (f: Found) => { const j = f.job === null ? null : f.p.j[f.job]; return !j ? 0 : j.to === 0 ? 9999 : j.to ?? Number(j.s.slice(0, 4)) }
   return held.sort((a, b) => ended(b) - ended(a) || a.p.n.localeCompare(b.p.n))
 }
 
-function Entry({ all, p, i }: { all: History; p: Person; i: number }) {
-  const j = p.j[i]
-  return (
-    <li>
-      <span className="jh-when">{when(j)}</span>
-      <div>
-        <strong>{all.titles[j.t]}</strong>
-        <span className="jh-how">{SAYS[j.k]}{j.down ? ', at lower pay' : ''}</span>
-        {j.p !== undefined && <span><Pay j={j} /></span>}
-        {isVote(j) && <span className="jh-from"><Source all={all} vote={j} />{j.about ? '. It gives no start date, so this is the day of the vote' : ''}{j.fix && <>. Corrected by <Source all={all} vote={j.fix} /></>}</span>}
-        {j.b && <span className="jh-from">The January lists call the job {j.b.map((b) => all.titles[b]).join(', then ')}</span>}
-      </div>
-    </li>
-  )
+/** One line of the list by year: a job, one more season of it, or the day someone left. */
+type Row = { p: Person; s: string; i: number; move: boolean; short: boolean; more?: boolean } & ({ j: Job; q?: undefined } | { q: Leaving; j?: undefined })
+const listRows = (all: History): Row[] => all.people.flatMap((p) => [
+  ...p.j.flatMap((j, i): Row[] => {
+    const short = isShort(all.titles[j.t])
+    return [{ p, s: j.s, i, j, move: isMove(all.titles, p, i), short }, ...(j.z ?? []).map((z): Row => ({ p, s: z.s, i, j: { t: j.t, k: j.k, u: j.u, ...z }, move: false, short: true, more: true }))]
+  }),
+  ...(p.q ?? []).map((q): Row => ({ p, s: q.s, i: -1, q, move: false, short: false })),
+])
+
+type Choice = 'moves' | 'promoted' | 'other' | 'retitled' | 'back' | 'down' | 'fulltime' | 'starts' | 'short' | 'left'
+const moved = (...kinds: Kind[]) => (r: Row) => r.move && !!r.j && kinds.includes(r.j.k)
+const CHOICES: Record<Choice, { says: string; is: (r: Row) => boolean }> = {
+  moves: { says: 'Every change of job', is: (r) => r.move },
+  promoted: { says: 'Promotions', is: moved('promoted') },
+  other: { says: 'Other new jobs', is: moved('appointed', 'elected', 'transferred', 'list') },
+  retitled: { says: 'New titles for the same position', is: moved('retitled') },
+  back: { says: 'Back to an earlier job', is: moved('back') },
+  down: { says: 'Moves to lower pay', is: (r) => r.move && r.j?.down === 1 },
+  fulltime: { says: 'Part-time or hourly to full-time', is: (r) => r.move && r.j?.ft === 1 },
+  starts: { says: 'First jobs and returns', is: (r) => !!r.j && !r.move && !r.short && r.j.k !== 'here' },
+  short: { says: 'Seasonal, temporary and call-in jobs', is: (r) => r.short },
+  left: { says: 'Retirements and resignations', is: (r) => !!r.q },
 }
 
-function Card({ all, found, open }: { all: History; found: Found; open: boolean }) {
-  const { p, job } = found
-  const at = job ?? p.j.length - 1
-  const lists = p.l.map(([y]) => y)
+/** What changed, for the list by year: the new job, or how the person left. */
+function Change({ all, r }: { all: History; r: Row }) {
+  const strong = { color: 'var(--rbl-text-strong)' } as const, under = { ...help, display: 'block' } as const
+  if (r.q) return <><strong style={strong}>{left(r.q)}</strong><span style={under}>{all.titles[jobLeft(r.p, r.q).t]}</span></>
+  const until = term(r.j)
   return (
-    <details className="jh-person" open={open}>
-      <summary>
-        <strong>{p.n}</strong>
-        <span>{all.titles[p.j[at].t]}, {span(p, at, all.last)}</span>
-      </summary>
-      <div className="jh-body">
-        <ol className="jh-jobs">{p.j.map((_, i) => <Entry key={i} all={all} p={p} i={i} />)}</ol>
-        {p.x && (
-          <p><strong>Also held</strong> {p.x.map((x, i) => <span key={i}>{i > 0 && '; '}{all.titles[x.t]}, from {when(x)}{isVote(x) && <> (<Source all={all} vote={x} />)</>}</span>)}.</p>
-        )}
-        {p.r && (
-          <details>
-            <summary>{p.r.length === 1 ? 'A pay change' : `${p.r.length} pay changes`} the Board voted for this person</summary>
-            <ul>
-              {p.r.map((r, i) => (
-                <li key={i}>{longDate(r.s)}: {r.p !== undefined ? <span data-dollars={r.u ? 'none' : r.s.slice(0, 4)}>{rate(r.p, r.u === 'h')}</span> : `moved to Group ${r.step?.replace('/', ', step ')} of the pay scale`}. <span className="jh-from"><Source all={all} vote={r} />.</span></li>
-              ))}
-            </ul>
-          </details>
-        )}
-        {lists.length > 0 && (
-          <details>
-            <summary>Pay on each January list, {lists.length === 1 ? lists[0] : `${lists[0]} to ${lists[lists.length - 1]}`}</summary>
-            <ul className="jh-pay">
-              {p.l.map(([y, , pay, unit]) => <li key={y} data-dollars={unit ? 'none' : y}><span>{y}</span> <strong>{rate(pay, unit === 'h')}</strong></li>)}
-            </ul>
-          </details>
-        )}
-        <p style={{ ...help, margin: '10px 0 0' }}>
-          {p.a && <>Also in the records as {p.a.join('; ')}. </>}
-          {p.k ? <a href={`${base}/payroll/?tab=actual&year=all&q=${encodeURIComponent(p.k)}`} style={link}>What the Town paid {p.n.split(', ').reverse().join(' ')} each year</a> : 'Left before 2018, the first year of pay on file.'}
-        </p>
-      </div>
-    </details>
+    <>
+      <strong style={strong}>{all.titles[r.j.t]}</strong>
+      <span style={under}>{r.more ? 'The same job again' : how(r.j).replace(/\. No vote found$/, '')}{until ? `. ${until}` : ''}{r.move ? `. Before: ${lastCalled(all, r.p.j[r.i - 1])}` : ''}</span>
+    </>
   )
-}
-
-type Choice = 'moves' | 'promoted' | 'other' | 'retitled' | 'back' | 'down' | 'starts'
-const CHOICES: Record<Choice, { says: string; is: (j: Job, move: boolean) => boolean }> = {
-  moves: { says: 'Every change of job', is: (_, move) => move },
-  promoted: { says: 'Promotions', is: (j, move) => move && j.k === 'promoted' },
-  other: { says: 'Other new jobs', is: (j, move) => move && (['appointed', 'elected', 'transferred', 'list'] as Kind[]).includes(j.k) },
-  retitled: { says: 'New titles for the same position', is: (j, move) => move && j.k === 'retitled' },
-  back: { says: 'Back to an earlier job', is: (j, move) => move && j.k === 'back' },
-  down: { says: 'Moves to lower pay', is: (j, move) => move && j.down === 1 },
-  starts: { says: 'First jobs and returns', is: (j, move) => !move && j.k !== 'here' },
 }
 
 export default function JobHistory() {
@@ -155,6 +99,8 @@ export default function JobHistory() {
   const [year, setYear] = useState<number | 'all' | null>(null)
   const [choice, setChoice] = useState<Choice>('moves')
   const [more, setMore] = useState(false)
+  // The person chosen in the list by year, whose details open: choosing a name there asks for them.
+  const [opened, setOpened] = useState<string | null>(null)
   const top = useRef<HTMLElement>(null)
 
   useEffect(() => {
@@ -163,15 +109,17 @@ export default function JobHistory() {
   }, [])
 
   const found = useMemo(() => (data ? search(data, find) : []), [data, find])
-  const rows = useMemo(() => (data ? data.people.flatMap((p) => p.j.map((j, i) => ({ p, j, i, move: isMove(p, i) }))) : []), [data])
+  const rows = useMemo(() => (data ? listRows(data) : []), [data])
   const at = year ?? data?.last ?? null
+  const chosen = useMemo(() => rows.filter(CHOICES[choice].is), [rows, choice])
   const listed = useMemo(
-    () => rows.filter((r) => CHOICES[choice].is(r.j, r.move) && (at === 'all' || r.j.s.startsWith(String(at)))).sort((a, b) => b.j.s.localeCompare(a.j.s) || a.p.n.localeCompare(b.p.n)),
-    [rows, choice, at],
+    () => chosen.filter((r) => at === 'all' || r.s.startsWith(String(at))).sort((a, b) => b.s.localeCompare(a.s) || a.p.n.localeCompare(b.p.n)),
+    [chosen, at],
   )
   const years = data ? Array.from({ length: data.last - data.first + 1 }, (_, i) => data.last - i) : []
-  const count = (y: number) => rows.filter((r) => CHOICES[choice].is(r.j, r.move) && r.j.s.startsWith(String(y))).length
-  const show = (name: string) => { setFind(name); setAll(false); top.current?.scrollIntoView({ block: 'start' }) }
+  const count = (y: number) => chosen.filter((r) => r.s.startsWith(String(y))).length
+  const look = (text: string) => { setFind(text); setAll(false); setOpened(null) }
+  const show = (p: Person) => { setFind(p.n); setAll(false); setOpened(p.id); top.current?.scrollIntoView({ block: 'start' }) }
   const waiting = error
     ? <LoadError what="The job records didn’t load." still="The rest of this page is unaffected." error={error} onRetry={retry} />
     : <LoadingCard label="Loading the job records…" />
@@ -182,12 +130,12 @@ export default function JobHistory() {
         <h2 id="look-up" style={h2}>Look up a person or a job</h2>
         <div style={{ display: 'grid', gap: 4, maxWidth: 520 }}>
           <label htmlFor={`${id}-find`} style={label}>Name or job title</label>
-          <input id={`${id}-find`} type="search" autoComplete="off" value={find} onChange={(e) => { setFind(e.target.value); setAll(false) }} style={field} />
+          <input id={`${id}-find`} type="search" autoComplete="off" value={find} onChange={(e) => look(e.target.value)} style={field} />
         </div>
         {!find.trim() && (
           <div className="jh-try">
             <span style={help}>For example:</span>
-            {TRY.map((t) => <button key={t} type="button" onClick={() => setFind(t)}>{t}</button>)}
+            {TRY.map((t) => <button key={t} type="button" onClick={() => look(t)}>{t}</button>)}
           </div>
         )}
         {!data ? (error || find.trim() ? <div style={{ marginTop: 14 }}>{waiting}</div> : null) : find.trim() ? (
@@ -195,15 +143,15 @@ export default function JobHistory() {
             <p role="status" style={{ ...help, margin: '12px 0 8px' }}>
               {found.length === 0 ? `No name or job title matches “${find.trim()}”.` : found.length === 1 ? '1 person.' : all || start(found.length) === found.length ? `${found.length} people.` : `${FIRST} of ${found.length} people.`}
             </p>
-            {(all ? found : found.slice(0, start(found.length))).map((f) => <Card key={f.p.id} all={data} found={f} open={found.length === 1} />)}
+            {(all ? found : found.slice(0, start(found.length))).map((f) => <PersonCard key={`${f.p.id} ${opened}`} all={data} p={f.p} job={f.job} as={f.as} open={f.p.id === opened} />)}
             {start(found.length) < found.length && <button type="button" onClick={() => setAll((v) => !v)} style={btn} aria-expanded={all}>{all ? `Show the first ${FIRST}` : `Show all ${found.length}`}</button>}
           </>
         ) : null}
       </section>
 
       <section style={card} aria-labelledby="by-year">
-        <h2 id="by-year" style={h2}>Promotions and new jobs, year by year</h2>
-        <p style={prose}>Choose a year and what to list. Choose a name to see all of that person’s jobs.</p>
+        <h2 id="by-year" style={h2}>Promotions, new jobs and departures, year by year</h2>
+        <p style={prose}>Choose a year and what to list. Choose a name to see all of that person’s jobs and pay.</p>
         {!data ? waiting : (
           <>
             <div style={{ display: 'grid', gap: 12, gridTemplateColumns: 'repeat(auto-fit,minmax(min(220px,100%),1fr))', maxWidth: 560 }}>
@@ -211,7 +159,7 @@ export default function JobHistory() {
                 <label htmlFor={`${id}-year`} style={label}>Year</label>
                 <select id={`${id}-year`} value={String(at)} onChange={(e) => { setYear(e.target.value === 'all' ? 'all' : Number(e.target.value)); setMore(false) }} style={field}>
                   {years.map((y) => <option key={y} value={y}>{y} ({count(y)})</option>)}
-                  <option value="all">All years ({rows.filter((r) => CHOICES[choice].is(r.j, r.move)).length})</option>
+                  <option value="all">All years ({chosen.length})</option>
                 </select>
               </div>
               <div style={{ display: 'grid', gap: 4 }}>
@@ -228,20 +176,16 @@ export default function JobHistory() {
               <div data-scroll-region style={{ overflowX: 'auto' }}>
                 <table className="rbl-stack jh-table" style={{ width: '100%', borderCollapse: 'collapse', fontSize: 15 }}>
                   <caption className="rbl-sr-only">{CHOICES[choice].says}{at === 'all' ? ' since 2009' : ` in ${at}`}</caption>
-                  <thead><tr><th scope="col" style={th}>Who</th><th scope="col" style={th}>What changed</th><th scope="col" style={th}>Pay</th><th scope="col" style={th}>Vote</th></tr></thead>
+                  <thead><tr><th scope="col" style={th}>Who</th><th scope="col" style={th}>What changed</th><th scope="col" style={th}>Vote</th></tr></thead>
                   <tbody>
-                    {(more ? listed : listed.slice(0, start(listed.length))).map(({ p, j, i, move }) => (
-                      <tr key={`${p.id}-${i}`}>
+                    {(more ? listed : listed.slice(0, start(listed.length))).map((r, n) => (
+                      <tr key={`${r.p.id}-${r.s}-${n}`}>
                         <th scope="row" style={{ ...td, textAlign: 'left', fontWeight: 400 }}>
-                          <button type="button" className="jh-name" onClick={() => show(p.n)}>{p.n}</button>
-                          <span style={{ ...help, display: 'block' }}>{when(j)}</span>
+                          <button type="button" className="jh-name" onClick={() => show(r.p)}>{r.p.n}</button>
+                          <span style={{ ...help, display: 'block' }}>{r.q ? `${r.q.by ? 'By ' : ''}${longDate(r.s)}` : when(r.j)}</span>
                         </th>
-                        <td data-label="What changed" className="rbl-stack-prose" style={td}>
-                          <strong style={{ color: 'var(--rbl-text-strong)' }}>{data.titles[j.t]}</strong>
-                          <span style={{ ...help, display: 'block' }}>{SAYS[j.k].replace(/\. No vote found$/, '')}{j.down ? ', at lower pay' : ''}{move ? `. Before: ${lastCalled(data, p.j[i - 1])}` : ''}</span>
-                        </td>
-                        <td data-label="Pay" className="rbl-stack-prose" style={td}><Pay j={j} /></td>
-                        <td data-label="Vote" className="rbl-stack-prose" style={{ ...td, whiteSpace: 'nowrap' }}>{isVote(j) ? <a href={data.link.replace('{event}', String(data.docs[j.d][0]))} style={link}>Resolution {j.r}</a> : j.k === 'elected' ? 'An election' : 'None found'}</td>
+                        <td data-label="What changed" className="rbl-stack-prose" style={td}><Change all={data} r={r} /></td>
+                        <td data-label="Vote" className="rbl-stack-prose" style={{ ...td, whiteSpace: 'nowrap' }}>{(() => { const v = r.j ?? r.q; return isVote(v) ? <a href={data.link.replace('{event}', String(data.docs[v.d][0]))} style={link}>Resolution {v.r}</a> : r.j?.k === 'elected' ? 'An election' : 'None found' })()}</td>
                       </tr>
                     ))}
                   </tbody>

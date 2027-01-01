@@ -186,7 +186,7 @@ file, `web/lib/site-menu.ts`.
 
 **Pay**
 
-- [Employee pay and overtime](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/payroll/): what each employee was paid, 2018–2025 (base, overtime and total), the salaries the Board set for 2025 and 2026, and every raise between them. Each job title is the one held that year. Other tabs cover overtime and staffing, payments for unused leave and police pay steps.
+- [Employee pay and overtime](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/payroll/): what each employee was paid in each year, 2018–2025, and, for anyone you choose, every job, date and kind of pay. It also has the salaries the Board set for 2025 and 2026, every raise between them, and what New York law makes public and protects. Other tabs cover overtime and staffing, payments for unused leave and police pay steps.
 - [Top earners and overtime](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/top-earners/): how many people the Town paid $100,000 and $200,000 or more, how much of it was overtime and buy-outs, and how Riverhead compares with Newsday's 2025 count of Long Island's towns and cities.
 - [Pay and inflation](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/pay-and-inflation/): whether raises for Town jobs have kept up with prices, and with raises at private companies, since 2019 and since 2009. Look up any 2026 salary by job, or by person back to their first salary on file. Also whether the Town is saving money by it, the raises proposed for 2027, pay by the hour, every step on the pay scales, and what the contracts through 2030 need to keep up.
 - [Management pay and benefits](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/management-compensation/): the December 2025 vote that made health premiums fully Town-paid for four appointed positions, and the raises two of them got three weeks later.
@@ -200,7 +200,7 @@ file, `web/lib/site-menu.ts`.
 
 **Jobs**
 
-- [Titles and promotions](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/job-history/): who has held which Town job since 2009, with the day each began, the vote behind it and the pay. Look up a person or a job, or list one year's promotions.
+- [Titles and promotions](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/job-history/): who has held which Town job since 2009, with the day each began, the vote behind it and the pay. Look up a person or a job, or list one year's promotions, departures or summer and temporary jobs.
 - [Town jobs and staffing](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/workforce-by-title/): how many people hold each job title and work in each department, 2022 to 2025.
 - [Organization chart](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/workforce-by-title/#organization): the offices residents elect, the departments the Board oversees, and the job titles in each.
 - [Information and budget officers](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/information-and-budget-officers/): what a public information officer and a budget officer do for residents, how East Hampton and Brookhaven fill the two jobs, what East Hampton's deficits cost it, and where Riverhead stands now that both are open.
@@ -749,7 +749,7 @@ resolutions and their votes off the site.
 | `parse_salary_schedule.py` / `parse_salary_2026.py` | The salaries the Board set each January, 2018 to 2026, and the raises from 2025 to 2026 |
 | `parse_payroll.py` | Per-employee actual pay 2018–2025 (from slimmed CSVs in `etl/data/`) |
 | `payroll_titles.py` | Read by the script above: the job each person held that year. The payroll report has no titles before 2022, and from 2022 it gives the title on file when it was made, which can be a later one |
-| `build_job_history.py` | Every job each person has held since 2009, with the vote behind it, for `/job-history/` |
+| `build_job_history.py` | Every job each person has held since 2009, with the vote behind it and each year's pay, for `/job-history/` and the details on `/payroll/` |
 | `job_records.py` | Read by the two scripts above and the next ones: every January salary list since 2009, and every vote since then that gave someone a job or changed their pay. `january_titles.py` reads four of the lists a second way, to check it |
 | `build_top_earners.py` | Who the Town paid the most, counted the way Newsday counts it |
 | `build_pay_and_inflation.py` | What each 2026 salary's job paid in 2019, and what each person first earned since 2009, from the Board's salary lists and the union contracts, with the pay proposed for 2027, the hours behind an hourly rate and the pay scales |
@@ -849,6 +849,36 @@ from other projects.
 ## Changelog
 
 ### December 2026
+
+#### Yearly totals first, then "See details"
+- **[Employee pay](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/payroll/),
+  [Titles and promotions](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/job-history/),
+  [Top earners](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/top-earners/) and site
+  search** now start with a name and what the Town paid that person each year. "See details"
+  opens the rest: every job, date and vote, and what each year's pay was made of.
+- **What the law says.** Both pages now quote what New York law makes public about a public
+  employee and what it protects. Payroll file numbers are gone from the pay list, from
+  search and from the published data: they aren't on the law's list, and the Town Board
+  uses them in place of names.
+- **Correction: people counted as leaving who never left.** The Town's reports write 44 names
+  another way from one year to the next, such as a middle initial added in 2022 or a new
+  surname. The site had counted most of them as one person leaving and another being hired.
+  Turnover for 2022 is 13.4%, not 18.9%. The Separation Pay tab now looks at 235 departures,
+  not 260. It also said overtime falls at the end of a career, from ten police officers.
+  Seven of them still worked for the Town, and the other three are too few to show a pattern
+  either way, so the tab says that instead.
+
+#### Everyone the Town has hired since 2009
+- **[Titles and promotions](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/job-history/)**
+  now has 1,063 people. It had 857, because it listed only those on a January salary list
+  and missed anyone hired and gone between two of them. The page says who is still left out,
+  and why.
+- **Each year's pay**: what the Board set, what that comes to by December 31, and what the
+  Town paid. Seasonal, temporary, call-in and contract jobs are marked, and 480 retirements,
+  resignations and moves to another employer have their dates.
+- **Corrections.** Six entries rested on votes that were tabled, withdrawn or later undone,
+  and four payroll titles cited a resolution that ended the job. Two people with the same
+  name shared one entry, and one person had two. All are fixed.
 
 #### Titles and promotions since 2009
 - **[Titles and promotions](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/job-history/)**

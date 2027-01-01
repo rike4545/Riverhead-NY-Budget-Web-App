@@ -9,6 +9,7 @@ from pathlib import Path
 
 import january_titles as lists
 import job_records as jr
+import parse_payroll as pp
 import payroll_titles as titles
 from parse_salary_schedule import match_key
 
@@ -139,6 +140,29 @@ class SamePerson(unittest.TestCase):
                 people.setdefault(n, set()).add(WHO[name])
         self.assertEqual({n: ids for n, ids in people.items() if len(ids) > 1}, {})
 
+    def test_a_name_written_two_ways_is_one_person(self):
+        """parse_payroll.who_is_who: the job records join names first, then the file number, then the same name with the same hire date."""
+        row = lambda name, hired=None: {"name": name, "hire_date": hired}
+        ids = pp.who_is_who([
+            row("Allen, Timothy"), row("Allen, Timothy M"), row("Smith, Christie L"), row("Cassidy, Christie L"),  # the job records
+            row("Same, Number A"), row("Changed, Number A"),  # one file number
+            row("Milton, Kae'son Jaheim", "2018-05-01"), row("Milton, Kae'son", "2018-05-01"),  # one hire date
+            row("Fox, Robert A", "1999-07-04"), row("Fox, Robert H", "2009-10-20"),  # two people
+        ], {"SAME, NUMBER A": "000001", "CHANGED, NUMBER A": "000001"})
+        for a, b in (("Allen, Timothy", "Allen, Timothy M"), ("Smith, Christie L", "Cassidy, Christie L"), ("Same, Number A", "Changed, Number A"), ("Milton, Kae'son Jaheim", "Milton, Kae'son")):
+            self.assertEqual(ids[a], ids[b])
+        self.assertNotEqual(ids["Fox, Robert A"], ids["Fox, Robert H"])
+        self.assertEqual(len(set(ids.values())), 6)
+
+    def test_the_published_records_join_them_and_give_no_file_number(self):
+        self.assertFalse([r for r in PAYROLL if "f" in r])
+        later = {(r["n"], r["w"]) for r in PAYROLL if "w" in r}
+        self.assertIn(("Smith, Christie L", "Cassidy, Christie L"), later)
+        self.assertGreater(len(later), 40)
+        # Nobody is paid twice in a year under two names.
+        years = Counter((r.get("w", r["n"]), r["y"]) for r in PAYROLL)
+        self.assertEqual([k for k, n in years.items() if n > 1], [])
+
     def test_a_changed_surname_continues_at_the_next_step(self):
         """9/18A as Kozakiewicz in 2018, 9/19 as Kornafel in 2019: the same group, half a step on."""
         def step(year, name):
@@ -239,7 +263,7 @@ class Payroll(unittest.TestCase):
                 self.assertGreater(len(held(r)), 1, r["n"])
             self.assertFalse("t" in i and "T" in i, r["n"])
             self.assertEqual(len(held(r)), len(set(held(r))), r["n"])
-            self.assertEqual("l" in r, bool(jr.on_staff(WHO.get(r["n"], ""))), r["n"])
+            self.assertEqual("l" in r, jr.on_record(WHO.get(r["n"], "")), r["n"])
 
     def test_the_job_held_longest(self):
         dahlem = of(2022, "Dahlem, John")  # a police officer from July 20

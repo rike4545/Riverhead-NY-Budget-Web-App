@@ -13,6 +13,8 @@ ROOT = Path(__file__).resolve().parent.parent
 ROWS = jr.rows()
 RECORD = jr.record()
 VOTES = [c for c in RECORD["changes"] if c.get("resolution")]
+LEFT = RECORD["left"]
+FAILED = {x["resolution"]: x for x in RECORD["failed"]}
 YEARS = sorted(map(int, RECORD["lists"]))
 PEOPLE = {p["id"]: p for p in RECORD["people"]}
 ISO = re.compile(r"^20\d\d-\d\d-\d\d$")
@@ -79,10 +81,12 @@ class Changes(unittest.TestCase):
     def test_each_vote_says_where_it_is(self):
         self.assertGreater(len(VOTES), 900)
         self.assertGreater(len(RECORD["pay"]), 280)
-        for c in VOTES + RECORD["pay"]:
+        for c in VOTES + RECORD["pay"] + LEFT:
             at = f"{c['person']} {c['resolution']}"
             doc = RECORD["documents"][c["doc"]]
-            self.assertEqual(c["voted"], doc["meeting"], at)
+            # A vote put off to another meeting can have its text on file only in the first one's packet.
+            self.assertIn(doc["meeting"], (c["voted"], c.get("tabled")), at)
+            self.assertLess(c.get("tabled", ""), c["voted"], at)
             self.assertTrue(doc["event"] and doc["file"] and len(doc["sha256"]) == 64, at)
             self.assertRegex(c["resolution"], r"^20(?:09|1\d|2[0-6])-\d+[A-Z]?$", at)
             self.assertGreater(c["page"], 0, at)
@@ -90,10 +94,24 @@ class Changes(unittest.TestCase):
             # A vote can ratify a job already begun or fill one ahead of time, but not by years. One put a superintendent's pay right back to 2020.
             self.assertLess(abs(int(c["effective"][:4]) - int(c["voted"][:4])), 3 if c["resolution"] == "2022-69" else 2, at)
             self.assertIn(c["person"], PEOPLE)
-        self.assertEqual({c["doc"] for c in VOTES + RECORD["pay"]} | {c["corrected"]["doc"] for c in VOTES if "corrected" in c} | {x["doc"] for x in RECORD["lists"].values()}, set(RECORD["documents"]))
+        self.assertEqual({c["doc"] for c in VOTES + RECORD["pay"] + LEFT} | {c["corrected"]["doc"] for c in VOTES + RECORD["pay"] if "corrected" in c} | {x["doc"] for x in RECORD["lists"].values()}, set(RECORD["documents"]))
+
+    def test_nothing_rests_on_a_vote_that_failed(self):
+        """Six jobs once did: a tabled fire marshal, a legislative secretary, two attorneys. The Clerk's index doesn't always say how a vote came out."""
+        self.assertGreaterEqual(len(FAILED), 25)
+        for x in FAILED.values():
+            self.assertIn(x["what"], ("tabled", "withdrawn", "not adopted", "defeated", "rescinded"), x)
+            self.assertRegex(x["meeting"], ISO)
+            if "then" in x:
+                self.assertNotIn(x["then"], FAILED, x)
+        for c in VOTES + RECORD["pay"] + LEFT:
+            self.assertNotIn(c["resolution"], FAILED, c["person"])
+            self.assertNotIn(c.get("corrected", {}).get("resolution"), FAILED, c["person"])
+        for r in json.loads((ROOT / "etl/data/salary/title-records.json").read_text())["records"]:
+            self.assertNotIn(r["resolution"], FAILED, r["name"])
 
     def test_the_words_name_the_person_and_nothing_private(self):
-        votes = VOTES + RECORD["pay"]
+        votes = VOTES + RECORD["pay"] + LEFT
         unnamed = []
         for c in votes:
             self.assertFalse(PRIVATE.search(c["words"]), f"{c['person']} {c['resolution']}: {c['words'][:200]}")
@@ -111,7 +129,7 @@ class Changes(unittest.TestCase):
         checked = 0
         for c in VOTES + RECORD["pay"]:
             words = re.sub(r"\s+", " ", c["words"])
-            for unit, pattern in (("pay", r"annual salary (?:of|at|to be|to) \$ ?([\d,]+(?:\.\d\d)?)\b(?! per hour)"), ("hourly", r"(?:hourly rate|rate) of \$ ?(\d\d(?:\.\d+)?)\b")):
+            for unit, pattern in (("pay", r"annual salary (?:of|at|to be|to) \$ ?([\d,]+(?:\.\d\d)?)\b(?! per hour)"), ("hourly", r"(?:hourly rate|rate) of \$ ?(\d\d(?:\.\d+)?)\b(?![,.]\d)")):
                 found = [float(x.replace(",", "")) for x in re.findall(pattern, words)]
                 if len(found) != 1 or "corrected" in c or unit == "pay" and found[0] < 10_000:
                     continue
@@ -124,8 +142,9 @@ class Changes(unittest.TestCase):
         self.assertEqual({c["how"] for c in RECORD["changes"]}, set(RECORD["how"]))
         for c in RECORD["changes"]:
             self.assertFalse(SHORTHAND.search(c["to"]), c["to"])
-            self.assertEqual("resolution" in c, c["how"] not in ("list", "elected"), c)
-            self.assertEqual("list" in c, c["how"] in ("list", "elected"), c)
+            self.assertNotEqual("resolution" in c, "list" in c, c)
+            if c["how"] != "elected":  # an election has no vote of the Board, though one says when a justice could start
+                self.assertEqual("list" in c, c["how"] == "list", c)
         # /job-history/ says a promotion is one the resolution calls a promotion, and no other vote's words say so.
         said = {"promoted": r"promot", "appointed": r"^(?!.*promot(?:es|ed|ing|ion)\b)", "reclassified": r"^(?!.*promot(?:es|ed|ing|ion)\b).*(?:reclassif|title|amend|chang|upgrad)", "transferred": r"transfer", "reassigned": r"reassign|assign"}
         for c in VOTES:
@@ -160,6 +179,66 @@ class Changes(unittest.TestCase):
             self.assertFalse(PRIVATE.search(c["corrected"]["words"]), c["person"])
 
 
+class Leaving(unittest.TestCase):
+    """The retirements, resignations and moves to another employer the Board accepted ("left")."""
+
+    def test_each_is_what_its_resolution_says(self):
+        self.assertGreater(len(LEFT), 450)
+        self.assertEqual({x["how"] for x in LEFT}, {"retired", "resigned", "transferred"})
+        says = {"retired": r"retir", "resigned": r"resign", "transferred": r"transfer"}
+        for x in LEFT:
+            at = f"{x['person']} {x['resolution']}"
+            self.assertRegex(x["words"].lower(), says[x["how"]], at)
+            self.assertEqual("to" in x, x["how"] == "transferred", at)
+            # The day is in the words, or the entry says it isn't.
+            y, m, d = x["effective"].split("-")
+            month = ["", "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][int(m)]
+            dated = re.search(rf"{month}[a-z.]* ?0?{int(d)}\b|\b0?{int(m)}/0?{int(d)}/", x["words"], re.I)
+            self.assertTrue(dated or x.get("undated") or x["effective"] == x["voted"], f"{at}: {x['effective']} {x['words']}")
+            if "undated" in x:
+                self.assertEqual(x["effective"], x["voted"], at)
+        # Nobody leaves twice without coming back.
+        for person, xs in jr.leavings().items():
+            for a, b in zip(xs, xs[1:]):
+                back = any(a["effective"] < jr.starts(c) <= b["effective"] for c in jr.changes_by_person().get(person, [])) or any(a["effective"] < f"{y}-12-31" and y < int(b["effective"][:4]) + 1 and y > int(a["effective"][:4]) for y in jr.by_person().get(person, {}))
+                self.assertTrue(back, (person, a["effective"], b["effective"]))
+
+    def test_never_how_a_job_ended_otherwise(self):
+        for x in LEFT:
+            self.assertNotRegex(x["words"].lower(), r"terminat|charges|hearing officer|misconduct|disciplin|suspen|settlement", f"{x['person']} {x['resolution']}")
+
+    def test_a_list_that_still_prints_them(self):
+        """Eleven people are on a January list after the day they left, before any vote that brought them back."""
+        late = {(p, y) for p in jr.leavings() for y in jr.still_listed(p)}
+        self.assertEqual(len({p for p, _ in late}), 11)
+        for person, year in late:
+            self.assertIn(year, jr.by_person()[person])
+            self.assertFalse(any(s["start"] <= f"{year}-01-01" <= s["end"] for s in jr.spells(person)), (person, year))
+
+
+class Terms(unittest.TestCase):
+    """Seasonal, temporary and call-in work, which doesn't last a year."""
+
+    def test_the_last_day(self):
+        with_end = [c for c in VOTES if "ends" in c]
+        self.assertGreater(len(with_end), 60)
+        for c in with_end:
+            self.assertRegex(c["ends"], ISO, c)
+            self.assertGreaterEqual(c["ends"], jr.starts(c), c)
+            self.assertLess(int(c["ends"][:4]) - int(jr.starts(c)[:4]), 2, c)
+            self.assertNotIn("limit", c, c)
+        for c in VOTES:
+            if "limit" in c:
+                self.assertRegex(c["limit"], r"^\d+ (?:(?:working|business) )?days$", c)
+
+    def test_a_season_is_not_a_year(self):
+        # A pump-out boat operator since 2009, from spring to fall each year.
+        seasons = jr.spells("quick-richard")
+        self.assertGreater(len(seasons), 14)
+        self.assertEqual([(s["start"], s["end"]) for s in seasons[:2]], [("2009-05-18", "2009-09-15"), ("2010-05-15", "2010-09-15")])
+        self.assertIsNone(jr.rate_on("quick-richard", "2010-01-15"))
+
+
 class Following(unittest.TestCase):
     """What job_records.py makes of the two files."""
 
@@ -179,8 +258,31 @@ class Following(unittest.TestCase):
         # An elected job after a police one: the pay is the office's, not the officer's.
         self.assertEqual(jr.pay_on("hubbard-timothy", "2016-01-01"), 48_955.00)
         self.assertEqual(jr.rate_on("richards-lisa", "2020-01-21"), (41_500.00, "y"))
+        # A vote on a step of the pay scale, taken before the January list was adopted: the list has its pay.
+        self.assertEqual(jr.rate_on("smith-james", "2018-06-01"), (60_153.53, "y"))
+        # Nobody has pay after the day they left, or between two seasons.
+        self.assertIsNone(jr.rate_on("merrifield-denise", "2021-01-01"))
         # A month before the first list there is nothing to say.
         self.assertIsNone(jr.rate_on("greenwood-frank", "2008-12-31"))
+
+    def test_stretches_of_work_follow_one_another(self):
+        """spells(): each day has one job, and a stretch ends before the next begins."""
+        for person in PEOPLE:
+            days = jr.spells(person)
+            for a, b in zip(days, days[1:]):
+                self.assertLess(a["end"], b["start"], (person, a, b))
+            for s in days:
+                self.assertLessEqual(s["start"], s["end"], (person, s))
+                self.assertTrue(s["title"], (person, s))
+            for x in jr.leavings().get(person, []):
+                self.assertFalse(any(s["start"] <= x["effective"] < s["end"] for s in days), (person, x["effective"]))
+
+    def test_one_person_two_surnames(self):
+        """Found by a hire date in payroll, the same job on the next list, or a resolution with both names. Two people who share one stay apart."""
+        for pid, other in (("oliver-beatrice", "Normoyle"), ("boulier-stamintina", "Poulos"), ("merrifield-denise", "Timmons"), ("altman-courtney", "Weber")):
+            p = PEOPLE[pid]
+            self.assertTrue(any(other in n for n in [p["name"], *p.get("also", []), *p.get("payroll", [])]), pid)
+        self.assertTrue({"breitenbach-emil", "breitenbach-emil-jr"} <= set(PEOPLE))
 
     def test_names_in_payroll_belong_to_one_person(self):
         names = [n for p in RECORD["people"] for n in p.get("payroll", [])]

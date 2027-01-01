@@ -27,6 +27,12 @@
    "meeting": "2019-01-02",
    "sha256": "f34d96f99d5d064eb1a503d663c6738105c264861ca646f5814df12e0380be53"
   },
+  "2586": {
+   "title": "Agenda packet",
+   "event": 1262,
+   "meeting": "2018-01-03",
+   "sha256": "7dd823f619d4a7b04d81fca360e5636f28c85297beac4c5ef34775451bcdbda3"
+  },
   "2588": {
    "title": "The Town Clerk’s index of 2018 resolutions",
    "event": 1262,
@@ -62,6 +68,12 @@
    "event": 1533,
    "meeting": "2019-02-05",
    "sha256": "c7068808ac681f0e7a93682ce368acbf2fa79b060b7c0df5bdb9a68994c28271"
+  },
+  "3073": {
+   "title": "Agenda packet",
+   "event": 1544,
+   "meeting": "2018-02-06",
+   "sha256": "dc5257dafbb007482180ff2da205d478f4148c140a40d0fa147ef74c165d3829"
   },
   "3216": {
    "title": "Town Board minutes, 2020-02-19",
@@ -403,7 +415,7 @@
   {"year": 2018, "name": "Calandra, Salvatore A", "title": "Seasonal Pump Out Boat Operator", "basis": "reappointment", "resolution": "2018-314", "file": 4156, "page": 17, "words": "reappoints the following Seasonal Pump Out Boat Operators: Salvatore Calandra $14.00 per hour Richard Quick $14.00 per hour Keith Davis $14.00 per hour Kevin Nehrbauer $14.00 per hour Benjamin Schmidt $14.00 per hour"},
   {"year": 2018, "name": "Cammarano, Michael R", "title": "Temporary Part-Time Laborer", "basis": "appointment", "resolution": "2018-700", "file": 5811, "page": 19, "words": "that effective August 26, 2018 and continuing through October 31, 2018, this Town Board hereby appoints Michael Cammarano to the position of temporary Part-Time Laborer at an hourly rate of $11.50"},
   {"year": 2018, "name": "Carey, Nicholas E", "title": "Police Officer", "basis": "appointment", "resolution": "2018-665", "file": 2588, "page": 74, "words": "Appoints a Police Officer to the Police Department (Nicholas E. Carey)"},
-  {"year": 2018, "name": "Carroll, Bryan", "title": "Town Budget Officer", "basis": "departure", "resolution": "2018-262", "file": 2588, "page": 85, "words": "Resolution to Acknowledge Supervisor Termination of the Town Budget Officer (Bryan Carroll)"},
+  {"year": 2018, "name": "Carroll, Bryan", "title": "Town Budget Officer", "basis": "in post", "resolution": "2018-80", "file": 3073, "page": 25, "words": "Town Budget Officer to the Supervisor … shall be effective as of February 20, 2018"},
   {"year": 2018, "name": "Chandler, Darnell J", "title": "Call-In Assistant Recreation Leader", "basis": "appointment", "resolution": "2018-553", "file": 2588, "page": 74, "words": "Appoints a Call-In Assistant Recreation Leader to the Recreation (Darnell Chandler)"},
   {"year": 2018, "name": "Chavez, Cindy", "title": "Part-Time Spanish-Speaking Clerk", "basis": "appointment", "resolution": "2018-409", "file": 2588, "page": 71, "words": "Appoints a Part-Time Spanish-Speaking clerk to the Office of the Town Clerk (Cindy Chavez)"},
   {"year": 2018, "name": "Chizever, Chelsea B", "title": "Call-In Recreation Leader", "basis": "pay list", "resolution": "2018-233", "file": 3795, "page": 73, "words": "Chelsea Chizever Call-In Rec Leader"},
@@ -549,7 +561,7 @@
   {"year": 2018, "name": "Peters, Bethany A", "title": "Recreation Specialist", "basis": "appointment", "resolution": "2018-546", "file": 5016, "page": 105, "words": "Peters Bethany Recreation Specialist"},
   {"year": 2018, "name": "Peters, Caitlyn E", "title": "Assistant Beach Manager", "basis": "appointment", "resolution": "2018-422", "file": 4645, "page": 120, "words": "Peters Caitlyn Assistant Beach Manager"},
   {"year": 2018, "name": "Peters, Caitlyn E", "title": "Beach Attendant", "basis": "appointment", "resolution": "2018-423", "file": 4645, "page": 123, "words": "Peters Caitlyn Beach Attendant"},
-  {"year": 2018, "name": "Pineda, Tania", "title": "Detention Attendant", "basis": "departure", "resolution": "2018-854", "file": 2588, "page": 87, "words": "Terminates a Detention Attendant (Tania Pineda)"},
+  {"year": 2018, "name": "Pineda, Tania", "title": "Call-In Detention Attendant", "basis": "appointment", "resolution": "2017-347", "file": 4378, "page": 21, "words": "that this Town Board hereby appoints Tania Pineda to the position of Call-In Detention Attendant effective May 22, 2017 at the hourly rate of $15.00"},
   {"year": 2018, "name": "Piro, Michael J", "title": "Summer Recreation Program Leader", "basis": "appointment", "resolution": "2018-426", "file": 4645, "page": 132, "words": "Piro Michael Summer Recreation Program Leader"},
   {"year": 2018, "name": "Piro, Michael J", "title": "Call-In Recreation Leader II", "basis": "appointment", "resolution": "2018-767", "file": 6177, "page": 66, "words": "Piro Michael Call-in Recreation Leader II"},
   {"year": 2018, "name": "Plitt, Casey L", "title": "Summer Recreation Aide II", "basis": "appointment", "resolution": "2018-426", "file": 4645, "page": 131, "words": "Plitt Casey Summer Recreation Aide II"},
@@ -1003,7 +1015,7 @@
   {"year": 2020, "name": "MacIntosh, George J", "title": "Maintenance Mechanic IV", "basis": "appointment", "resolution": "2020-310", "file": 2496, "page": 54, "words": "Ratifies the Appointment of a Maintenance Mechanic IV to the Street Lighting Division of the Town Engineer’s Department (George Macintosh)"},
   {"year": 2020, "name": "Magee, Dylan R", "title": "Park Attendant I", "basis": "appointment", "resolution": "2020-380", "file": 5418, "page": 180, "words": "Magee Dylan Park Attendant I"},
   {"year": 2020, "name": "Magee, Prince D", "title": "Call-In Park Attendant I", "basis": "pay list", "resolution": "2020-123", "file": 3216, "page": 85, "words": "Prince Magee Call-In Park Attendant I"},
-  {"year": 2020, "name": "Marafino, John C.", "title": "Executive Assistant to the Supervisor", "basis": "departure", "resolution": "2019-917", "file": 2549, "page": 89, "words": "Terminates the Employment of the Executive Assistant to the Town Supervisor (John Marafino)"},
+  {"year": 2020, "name": "Marafino, John C.", "title": "Executive Assistant", "basis": "appointment", "resolution": "2018-18", "file": 2586, "page": 50, "words": "that John Marafino is hereby appointed to the exempt position of Executive Assistant effective January 1, 2018"},
   {"year": 2020, "name": "Markert, Cassandra N", "title": "Call-In Recreation Leader", "basis": "pay list", "resolution": "2020-123", "file": 3216, "page": 85, "words": "Cassandra Markert Call-In Rec Leader"},
   {"year": 2020, "name": "Martilotta, Rosemary", "title": "Call-In Recreation Specialist (Yoga)", "basis": "pay list", "resolution": "2020-123", "file": 3216, "page": 87, "words": "Rosemary Martilotta Call-In Rec Specialist (Yoga)"},
   {"year": 2020, "name": "Matthew, Martell", "title": "Lifeguard", "basis": "appointment", "resolution": "2020-248", "file": 4572, "page": 90, "words": "Martell Matthew Lifeguard"},
@@ -1098,7 +1110,7 @@
   {"year": 2020, "name": "Wilkinson, Orangielee A", "title": "Call-In Recreation Aide I", "basis": "pay list", "resolution": "2020-123", "file": 3216, "page": 86, "words": "Orangielee Wilkinson Call-In Rec Aide I"},
   {"year": 2020, "name": "Wilkinson, Orangielee A", "title": "Summer Recreation Aide II", "basis": "appointment", "resolution": "2020-314", "file": 5103, "page": 134, "words": "Wilkinson Orangielee Summer Recreation Aide II"},
   {"year": 2020, "name": "Wooten, James M", "title": "Part-Time Executive Assistant, Supervisor’s Office", "basis": "appointment", "resolution": "2020-638", "file": 2496, "page": 56, "words": "Ratifies the Appointment of a Part-Time executive assistant in the Town Supervisor’s Office (James Wooten)"},
-  {"year": 2020, "name": "Zegarelli, Meagan B", "title": "Town Budget Officer", "basis": "departure", "resolution": "2019-918", "file": 2549, "page": 89, "words": "Terminates the Employment of the Town Budget Officer (Meagan Zegarelli)"},
+  {"year": 2020, "name": "Zegarelli, Meagan B", "title": "Town Budget Officer", "basis": "appointment", "resolution": "2018-327", "file": 4156, "page": 108, "words": "that the Town Board hereby acknowledges the appointment and designation of Meagan Zegarelli as Town Budget Officer"},
   {"year": 2021, "name": "Adams-Korn, Rebecca K", "title": "Provisional Cultural Affairs Supervisor", "basis": "appointment", "resolution": "2021-576", "file": 2497, "page": 72, "words": "Appoints a Provisional Cultural Affairs Supervisor (Rebecca Adams-Korn)"},
   {"year": 2021, "name": "Ady, Stephen A", "title": "Probationary Police Officer", "basis": "appointment", "resolution": "2021-301", "file": 2497, "page": 69, "words": "Ratifies the Appointment of Probationary Police Officers to the Police Department (Stephen A. Ady, Lauren K. McGuire)"},
   {"year": 2021, "name": "Agostino, Timothy R", "title": "Lifeguard", "basis": "appointment", "resolution": "2021-304", "file": 4224, "page": 94, "words": "Agostino Timothy Lifeguard- Level 2"},

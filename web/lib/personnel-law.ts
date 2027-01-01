@@ -48,6 +48,7 @@ export const PERSONNEL_LAW: Record<'public' | 'redact' | 'charges' | 'suspension
 
 /** What each kind of action does and does not mean, shown with its row. */
 export const KIND_CONTEXT: Record<string, string> = {
+  reinstatement: 'A reinstatement lets an employee return to work. It is not by itself a decision on any charges, which are allegations until decided.',
   discipline:
     'Charges are allegations until decided. Whoever brings them must prove them at a hearing, and a suspension while they are pending is not a finding. A town police officer who is not convicted is paid in full for the suspension.',
   suspension: 'A suspension pending a hearing is not a finding or a penalty.',

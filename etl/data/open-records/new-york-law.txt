@@ -1,0 +1,28 @@
+The words of New York law that /payroll/ and /job-history/ quote on what is public about a public employee and what is not
+(web/lib/payroll-privacy.ts). web/scripts/verify-payroll-privacy.mjs checks each quotation against this file.
+
+Statutes: the State Legislature's own text, https://legislation.nysenate.gov/pdf/laws/PBO87, .../PBO89, .../PBO92 and .../LAB203-D.
+Opinion: the Committee on Open Government, https://docsopengovernment.dos.ny.gov/coog/ftext/13090.htm
+Downloaded December 31, 2026. Line breaks removed; nothing else changed.
+
+PUBLIC OFFICERS LAW, SECTION 87, SUBDIVISION 3(b)
+(b) a record setting forth the name, public office address, title and salary of every officer or employee of the agency; and
+
+PUBLIC OFFICERS LAW, SECTION 89, SUBDIVISION 2(b)
+(b) An unwarranted invasion of personal privacy includes, but shall not be limited to: i. disclosure of employment, medical or credit histories or personal references of applicants for employment; ii. disclosure of items involving the medical or personal records of a client or patient in a medical facility; iii. sale or release of lists of names and addresses if such lists would be used for solicitation or fund-raising purposes; iv. disclosure of information of a personal nature when disclosure would result in economic or personal hardship to the subject party and such information is not relevant to the work of the agency requesting or maintaining it;
+
+PUBLIC OFFICERS LAW, SECTION 89, SUBDIVISION 2-b(b)
+(b) the home addresses, personal telephone numbers, personal cell phone numbers, personal e-mail addresses of a person employed by a law enforcement agency as defined in section eighty-six of this article as a police officer, peace officer, or firefighter or firefighter/paramedic, or a family member of such a person, a complainant or any other person named in a law enforcement disciplinary record, except where required pursuant to article fourteen of the civil service law, or in accordance with subdivision four of section two hundred eight of the civil service law, or as otherwise required by law. This paragraph shall not prohibit other provisions of law regarding work-related, publicly available information such as title, salary, and dates of employment;
+
+PUBLIC OFFICERS LAW, SECTION 89, SUBDIVISION 7
+7. Nothing in this article shall require the disclosure of the home address of an officer or employee, former officer or employee, or of a retiree of a public retirement system of the state, as such term is defined in subdivision twenty-three of section five hundred one of the retirement and social security law; nor shall anything in this article require the disclosure of the name or home address of a beneficiary of a public retirement system of the state, as such term is defined in subdivision twenty-three of section five hundred one of the retirement and social security law, or of an applicant for appointment to public employment; provided however, that nothing in this subdivision shall limit or abridge the right of an employee organization, certified or recognized for any collective negotiating unit of an employer pursuant to article fourteen of the civil service law, to obtain the name or home address of any officer, employee or retiree of such employer, if such name or home address is otherwise available under this article.
+
+PUBLIC OFFICERS LAW, SECTION 92, SUBDIVISION 1 (Article 6-A, the Personal Privacy Protection Law)
+(1) Agency. The term "agency" means any state board, bureau, committee, commission, council, department, public authority, public benefit corporation, division, office or any other governmental entity performing a governmental or proprietary function for the state of New York, except the judiciary or the state legislature or any unit of local government and shall not include offices of district attorneys.
+
+LABOR LAW, SECTION 203-d
+§ 203-d. Employee personal identifying information. 1. An employer shall not unless otherwise required by law: (a) Publicly post or display an employee's social security number; (b) Visibly print a social security number on any identification badge or card, including any time card; (c) Place a social security number in files with unrestricted access; or (d) Communicate an employee's personal identifying information to the general public. For purposes of this section, "personal identifying information" shall include social security number, home address or telephone number, personal electronic mail address, Internet identification name or password, parent's surname prior to marriage, or drivers' license number.
+
+COMMITTEE ON OPEN GOVERNMENT, FOIL-AO-13090, December 26, 2001 (staff advisory opinion on the wage reports towns and villages file, form NYS-45-ATT)
+From my perspective, the columns indicating the names of public employees and the gross wages subject to withholding must be disclosed; the others may be withheld or deleted prior to disclosure.
+However, for reasons discussed earlier, those portions indicating public officers' or employees' names and gross wages must in my view be disclosed.
